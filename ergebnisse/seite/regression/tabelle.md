@@ -2,7 +2,7 @@
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
-| region_vereina | Region | veröffentlicht | 12 | Fehler? Topologie | GE 2→1, GS 1→2, W53 5→4 (Wunsch-Summe -6) | **GS 2 (Basis 1)** · GG 5 · GQ 1 · GT 2 · GE 1 | 0 | 2026-11-27T06:11 |
+| region_vereina | Region | veröffentlicht | 12 | Fehler? Topologie | GE 2→1, GS 1→2, W53 5→4 (Wunsch-Summe -6) | **GS 2 (Basis 1)** · GG 5 · GQ 1 · GT 2 · GE 1 | 0 | 2026-11-28T21:36 |
 | onnens_bonvillars | NE 6 · Neuchâtel – Yverdon | Archivbeginn (Abnahme 2026-10-26) | 9 | schlechter? | G2 1→2, W56 5→1, W59 6→1 (Wunsch-Summe -12) · OSM VA1 1, VA2 1, VB1 1, VD1 1 (kein Alt-Stand) | GG 1 · GT 1 | 0 | 2026-11-23T22:28 |
 | grandson | NE 6 · Neuchâtel – Yverdon | Archivbeginn (Abnahme 2026-10-20) | 6 | schlechter? | G2 0→1 · OSM ok (kein Alt-Stand) | 0 | 0 | 2026-11-21T15:24 |
 | chambrelien | NE 8 · Neuchâtel – La Chaux-de-Fonds | Archivbeginn (Abnahme 2026-10-20) | 5 | schlechter? | G2 1→0, T7 0→1 (Wunsch-Summe +8) · OSM VA1 1 (kein Alt-Stand) | 0 | 0 | 2026-11-22T15:43 |
@@ -13,7 +13,7 @@
 | saint_blaise_lac | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-15) | 1 | schlechter? | G2 0→1, T7 4→3 (Wunsch-Summe -8) · OSM VD1 1 (kein Alt-Stand) | 0 | 0 | 2026-11-21T15:24 |
 | region_szu | Region | veröffentlicht | 13 | schlechter? | GQ 4→5 | GS 3 · GG 3 · GQ 5 · GE 10 | 0 | 2026-11-27T06:41 |
 | region_ne | Region | veröffentlicht | 6 | schlechter? | G2 31→32 | GS 1 · GG 2 · GQ 1 · GE 3 | HT7 1 | 2026-11-27T06:27 |
-| region_mob | Region | veröffentlicht | 4 | schlechter? | G2 18→17, GE 23→22, W53 5→6 (Wunsch-Summe +6) | GS 3 · GG 3 · GQ 1 · GP 2 · **GT 1 (Basis 0)** · GE 22 | 0 | 2026-11-27T06:11 |
+| region_mob | Region | veröffentlicht | 4 | schlechter? | G2 18→17, GE 23→22, W53 5→6 (Wunsch-Summe +6) | GS 3 · GG 3 · GQ 1 · GP 2 · **GT 1 (Basis 0)** · GE 22 | 0 | 2026-11-28T21:36 |
 | auvernier | NE 6 · Neuchâtel – Yverdon | Archivbeginn (Abnahme 2026-10-20) | 14 | gleichwertig | OSM VB1 1, VD1 1 (kein Alt-Stand) | GG 1 · GT 1 | 0 | 2026-11-20T21:23 |
 | gampelen | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-15) | 11 | gleichwertig | OSM ok (kein Alt-Stand) | 0 | 0 | 2026-11-21T15:24 |
 | saint_blaise_cff | NE 5 · Neuchâtel – Biel | Archivbeginn (Abnahme 2026-10-15) | 9 | gleichwertig | OSM ok (kein Alt-Stand) | 0 | 0 | 2026-11-22T05:27 |
