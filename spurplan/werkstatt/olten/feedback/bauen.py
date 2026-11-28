@@ -73,6 +73,16 @@ if os.path.exists(os.path.join(HERE, "osm_verdacht.svg")):
     plans.append(dict(key="osm_verdacht", name="OSM-Verdacht und Herkunft", gruppe="Werkzeugkasten",
                       label="Bahnhofregister · Befund je Bahnhof, keine Sperre · Pin «A» = OSM korrigieren, «B» = Ausnahme (REGELN 6)",
                       svg=strip(open(os.path.join(HERE, "osm_verdacht.svg")).read()), counts=None, status=None))
+# Wirkung der Regeln je Planart (W0, 28.11.2026, Daniel 27.11.: «Wie soll ich wissen, was wo wirkt?»): aus REGELN.md,
+# Spalte «heute aktiv in» (code/wirkung.py) – dieselben Zahlen nennt die Stand-Zeile jeder Regionalplan-Karte
+_SPD = os.path.normpath(os.path.join(OL, "..", ".."))
+_wsp = importlib.util.spec_from_file_location("wirkung", os.path.join(_SPD, "code", "wirkung.py")); _W = importlib.util.module_from_spec(_wsp)
+_wsp.loader.exec_module(_W)
+_WR = _W.regeln(open(os.path.join(_SPD, "REGELN.md"), encoding="utf-8").read())
+open(os.path.join(HERE, "wirkung.svg"), "w").write(_W.svg(_WR, f"Stand REGELN.md {stand}"))
+plans.append(dict(key="wirkung", name="Wirkung der Regeln je Planart", gruppe="Werkzeugkasten",
+                  label="aus REGELN.md, Spalte «heute aktiv in» · gilt · teils · fehlt je Planart",
+                  svg=strip(open(os.path.join(HERE, "wirkung.svg")).read()), counts=None, status=None))
 # Prüfstand (Schritt 1, 8.11.2026): Kontaktbogen Bausteine × Drehungen vom Workflow «pruefstand» (Branch «ergebnisse»)
 if os.path.exists(os.path.join(HERE, "pruefstand.svg")):
     _pl = os.path.join(HERE, "pruefstand_label.txt")
@@ -192,10 +202,24 @@ def _sha_ergebnisse(pfad):
         m = re.search(r"\(([0-9a-f]{7,40})\)", t); return m.group(1)[:7] if m else None
     except Exception: return None
 _SHA = (os.environ.get("GITHUB_SHA") or "")[:7]
-_HEUTE = datetime.datetime.utcnow().strftime("%d.%m.%Y")
+_HEUTE = datetime.datetime.now(datetime.timezone.utc).strftime("%d.%m.%Y")
+def _code_commit(p_):
+    """Code-Stand aus dem Bericht des Laufs, der den Plan gerechnet hat (W0, 28.11.2026: der letzte Commit auf «ergebnisse», der
+    die Datei änderte, ist älter, wenn der neue Lauf dasselbe Bild ergab – dann stand fälschlich «neuerer Code wirkt nicht»)"""
+    k_ = p_["key"]; l_ = p_.get("label") or ""
+    if "Workflow plaene" in l_: b_ = _rber
+    elif "__" in k_ or (p_.get("gruppe") == "Region" and k_.startswith("region_")):
+        try: b_ = json.load(open(os.path.join(HERE, f"region_{k_.split('__')[0].replace('region_', '')}_bericht.json")))
+        except Exception: b_ = {}
+    else: return None
+    c_ = (b_ or {}).get("code_commit"); e_ = re.match(r"(\d{4})-(\d\d)-(\d\d)", (b_ or {}).get("erzeugt", ""))
+    return (c_[:7], f"{e_.group(3)}.{e_.group(2)}.{e_.group(1)}" if e_ else "?") if c_ else None
 for p_ in plans:
     l_ = p_.get("label") or ""
     if not l_.startswith("aus Code ·"): continue
+    cc_ = _code_commit(p_)
+    if cc_:
+        p_["label"] = f"aus Code {cc_[0]} {cc_[1]}" + l_[len("aus Code"):]; continue
     m_ = re.search(r"Workflow (regionen|plaene) (\d{4})-(\d\d)-(\d\d)", l_)
     if m_:
         k_ = p_["key"]
@@ -205,6 +229,35 @@ for p_ in plans:
         if sh_: p_["label"] = f"aus Code {sh_} {m_.group(4)}.{m_.group(3)}.{m_.group(2)}" + l_[len("aus Code"):]
     elif _SHA:
         p_["label"] = f"aus Code {_SHA} {_HEUTE}" + l_[len("aus Code"):]
+# Stand-Zeile je Karte (W0, 28.11.2026, Daniel 27.11.: «… was wo der aktuelle Stand des Code ist?»): welche Seite, aus welchem
+# Code-Stand dieser Plan gerechnet ist und welcher neuere Code (spurplan/code) hier noch nicht wirkt; Regionalpläne dazu die
+# Regeln, die dort fehlen oder nur teilweise wirken (Karte «Wirkung»). Fassung: spurplan/veroeffentlicht.json + 1.
+try: _VER = json.load(open(os.path.join(_SPD, "veroeffentlicht.json"))).get("version", 0) + 1
+except Exception: _VER = 0
+_JETZT = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=1))).strftime("%-d.%-m.%Y %H:%M")
+SEITE_STAND = f"Seite v{_VER} · gebaut {_JETZT} aus Code {_SHA or '?'}"
+def _neuer(sha_):
+    if not sha_ or not _SHA or _SHA.startswith(sha_) or sha_.startswith(_SHA): return []
+    r_ = _sp.run(["git", "log", "--format=%h %s", f"{sha_}..HEAD", "--", ":(top)spurplan/code", ":(top)spurplan/regionen"], capture_output=True, text=True)
+    if r_.returncode: return ["? (Commit nicht in der Geschichte)"]
+    return [z_ for z_ in r_.stdout.splitlines() if z_.strip()]
+def _kurz_c(z_):
+    t_ = re.sub(r"\s*\(.*$", "", z_.split(" ", 1)[-1]); return t_ if len(t_) <= 48 else t_[:47] + "…"
+_WSP = {"region": ["OB", "OR"], "region_ne": ["NB", "NR"]}
+for p_ in plans:
+    l_ = p_.get("label") or ""; m_ = re.match(r"aus Code ([0-9a-f]{7,40}) (\S+)", l_)
+    if l_.startswith("fest seit"): t_ = "fest – Datei, kein neuer Code wirkt hier"; alt_ = False
+    elif m_:
+        n_ = _neuer(m_.group(1)); alt_ = bool(n_)
+        t_ = f"Plan aus Code {m_.group(1)[:7]} ({m_.group(2)})" + (
+            f" · neuerer Code wirkt hier noch nicht: " + "; ".join(_kurz_c(z_) for z_ in n_[:3]) + (f" (+{len(n_) - 3})" if len(n_) > 3 else "")
+            if n_ else " · aktueller Code")
+    else: t_ = "Werkzeug"; alt_ = False
+    if p_.get("gruppe") == "Region":
+        sp_ = _WSP.get(p_["key"], ["LB", "LR"])
+        fe_, te_ = _W.fehlt_in(_WR, sp_)
+        t_ += f" · Regeln fehlen hier: {', '.join(fe_) or 'keine'}" + (f" · nur teilweise: {', '.join(te_)}" if te_ else "") + " (Karte «Wirkung»)"
+    p_["stand"] = f"{SEITE_STAND} · {t_}"; p_["stand_alt"] = alt_
 _ORDER = ["Region", "Werkzeugkasten", "Grosse Knoten", "Bahnhöfe ohne Regionalplan"]
 def _gk(p_):
     g_ = p_["gruppe"]
@@ -222,7 +275,7 @@ for p_ in plans:
         a_ = _anker(p_["key"])
         if a_: p_["anker"] = a_
 for p_ in plans: p_.pop("_zusatz", None)
-out = tpl.replace("/*PLANS*/[]", json.dumps(plans, ensure_ascii=False).replace("</", "<\\/")).replace("{{STAND}}", stand)
+out = tpl.replace("/*PLANS*/[]", json.dumps(plans, ensure_ascii=False).replace("</", "<\\/")).replace("{{STAND}}", SEITE_STAND)
 open(os.path.join(HERE, "index.html"), "w").write(out)
 if os.environ.get("PLAENE_DIR"):       # je Plan eine SVG-Datei (Workflow «seite»: Ausschnitte an den Hinweisstellen)
     os.makedirs(os.environ["PLAENE_DIR"], exist_ok=True)

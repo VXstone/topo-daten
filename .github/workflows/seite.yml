@@ -9,7 +9,7 @@ on:
       label: { description: "Label des Regionalplans Olten", required: false, default: "Region Olten" }
   push:
     branches: [main]
-    paths: ["spurplan/code/bahnhofregister.py", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
+    paths: ["spurplan/code/bahnhofregister.py", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/wirkung.py", "spurplan/code/vorschau.py", "spurplan/REGELN.md", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
   workflow_run:
     workflows: ["regionen", "plaene", "pruefstand"]
     types: [completed]
@@ -160,6 +160,13 @@ jobs:
             --ht /tmp/seite/hauptgleis --ht-basis spurplan/hauptgleis_basis.json \
             --seite /tmp/seite/index.html ${SEIT:+--seit $SEIT} 2>&1 | tee -a /tmp/seite/log.txt || true
           python3 spurplan/code/overrides_liste.py --out /tmp/seite 2>&1 | tee -a /tmp/seite/log.txt || true     # REGELN 6 (B1, 17.11.2026)
+      - name: Vorschau-Karten für Pläne mit neuem G0/HT-Befund (W0, 28.11.2026) – Hauptkarte bleibt veröffentlichte Fassung
+        run: |
+          SEIT=$(python3 -c "import json;print(json.load(open('spurplan/veroeffentlicht.json'))['ergebnisse'])" 2>/dev/null || true)
+          VER=$(python3 -c "import json;print(json.load(open('spurplan/veroeffentlicht.json'))['version'])" 2>/dev/null || echo 0)
+          python3 spurplan/code/vorschau.py --seite /tmp/seite/index.html --plaene /tmp/seite/plaene \
+            --log /tmp/seite/grundpruefung_log.txt --log /tmp/seite/hauptgleis_log.txt --seit "$SEIT" --version "$VER" \
+            --json /tmp/seite/vorschau.json 2>&1 | tee -a /tmp/seite/log.txt || true
       - name: Ergebnisse auf Branch «ergebnisse» (nur ergebnisse/seite ersetzen)
         if: always()
         run: |

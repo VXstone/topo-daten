@@ -35,6 +35,12 @@ Wird Abschnitt 6 länger als ~60 Zeilen, die ältesten Nachträge ins Archiv ver
   Regression sind Leitplanke, nicht Ziel. Die übrigen Schritte im Fahrplan beim Start ebenso mit Zielplan versehen.
 - **Regeln nur in `REGELN.md`** an ihrer Stelle der Hierarchie (13.11., Daniel: «keine Ergänzungs-md-Sachen mehr»); Nachträge
   hier verweisen auf «REGELN x.y». `regeln_lint.py` / Workflow `regeln` muss grün sein; Hinweise H1 (Schalter ohne Regel) abbauen.
+- **Kein Code-Stand bleibt länger als einen Chat unveröffentlicht (W0, 28.11., Daniel 27.11.: «wie soll ich wissen … was wo der
+  aktuelle Stand des Code ist?»).** Jeder Chat endet mit einer veröffentlichten Seite. Ist eine Sperre (G0/HT) rot, zeigt die Karte des
+  betroffenen Plans weiter die veröffentlichte Fassung, der neue Stand steht als Karte «Vorschau: …» daneben (`code/vorschau.py`,
+  Workflow `seite`) – das ist dann veröffentlichbar. Jede Karte hat eine **Stand-Zeile** (Seite vN, Code-Stand des Plans aus dem
+  Bericht des Laufs, neuerer Code, der dort noch nicht wirkt; Regionalpläne: Regeln, die dort fehlen/teils wirken), die Karte
+  **«Wirkung»** zeigt REGELN × Planart (REGELN Kopf «Felder je Regel»). Spalte «heute aktiv in» bei jeder Regeländerung ehrlich nachführen.
 - **Nie abnehmen, nie «erledigt» setzen** – das macht nur Daniel. Lösungen im Code, Overrides nur, wo keine Regel passt.
 - Jeder Hinweis Daniels, den der Prüfstand nicht erkennt, wird nach Möglichkeit ein neuer Prüfstand-Baustein.
 
@@ -155,6 +161,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [ ] **F2 Gleis auf Gleis (GG)** – Eichung + Behebung wie F0/F1
 - [ ] **F3 Abzweige und Fahrwege wie OSM (HT1–HT6)** – Eichung + Behebung; dazu R4 Rothrist-Regionalvariante, Klosters Einspurwechsel (4.2)
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
+- [ ] **W0 Stand-Zeile und Wirkungs-Karte** (Vorschlag 27.11., L1-Chat) – 28.11. abends, siehe Nachtrag W0
 - [ ] **L1 Teil 1 (Schritte 3–4) erledigt 27.11. früh** – Commits a57d5c3/b9e1607, nicht veröffentlicht (Nachtrag L1 Teil 1). Offen in L1:
   **L1b Olten auf das Achsen-Gerüst** (Lage `auto` statt Handlage; `strecke_hand`/`tunnel_hand`/Regionalvariante Olten Ost an Pixeln prüfen,
   Probelauf 27.11.: Aarau schräg, Kreuzungen Aarau, Rothrist schräg) **und G0 in der Lagesuche** (Schritt 7: GT/GS als Mass, MOB Chamby

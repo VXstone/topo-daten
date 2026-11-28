@@ -56,6 +56,12 @@ def lint():
         for i, z in enumerate(open(p, encoding="utf-8"), 1):
             if re.search(r"(Entscheid|Regel) (D\. Eckenstein|Daniel)|Daniel \d{1,2}\.\d{1,2}\.:", z) and "REGELN" not in z:
                 H.append(f"H2 {f}:{i} Entscheid ohne Verweis «REGELN x.y»")
+    # R5 (W0, 28.11.2026): Spalte «heute aktiv in» muss für die Karte «Wirkung» lesbar sein (code/wirkung.py)
+    import importlib.util as _iu
+    _sp = _iu.spec_from_file_location("wirkung", os.path.join(HERE, "wirkung.py")); _w = _iu.module_from_spec(_sp); _sp.loader.exec_module(_w)
+    for r in _w.regeln(regeln):
+        if r["unverstanden"] or r["wirkung"] is None:
+            F.append(f"R5 REGELN.md {r['nr']}: Spalte «heute aktiv in» nicht lesbar ({r['unverstanden']}) – Kürzel siehe Kopf «Felder je Regel»")
     return F, H, len(nummern)
 
 

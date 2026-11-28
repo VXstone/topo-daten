@@ -104,8 +104,13 @@ höhere Grundsatz.
 **Felder je Regel:** Nr (Ebene.Nr) · Regel · Auslöser (wann sie greift; leer = immer) · alt (frühere Nummern) · Code (Datei/cfg)
 · Prüfung · heute aktiv in. «heute aktiv in» zeigt die Lücke zum Entscheid 13.11.: **alle** = in allen Wegen, die neu rechnen
 (Linien-Regionen MOB/Vereina, Olten-Werkstatt, Repo-Bahnhöfe); **LR** = nur Linien-Regionen (`region_lauf.py`); **O** = nur
-Olten-Werkstatt; **Reg** = nur Regionalplan. Ziel (Schritt V2): überall «alle». Nicht neu gerechnet werden heute die
-NE-Bahnhöfe (fest seit 21.10., Schritt N2), Basel/Bern (P2b), Thun/Ins/Murten/Kerzers (Referenzen) und die Blaupausen.
+Olten-Werkstatt; **NE** = nur Werkstatt Neuchâtel; **Reg** / «Regionalpläne» / «alle Regionen» = nur Regionalplan; «alle
+Bahnhofspläne» = nur Bahnhofpläne; **MOB/Vereina/SZU** = nur diese Linien-Region; «Kürzel (Text)» = nur teilweise; «X: fehlt» = in
+X nicht; Text nach « – » ist Anmerkung. Ziel (Schritt V2): überall «alle». Nicht aus Code kommen Basel/Bern (P2b),
+Thun/Ins/Murten/Kerzers (Referenzen) und die Blaupausen. **Karte «Wirkung» (seit 28.11., W0, Daniel 27.11.: «Wie soll ich wissen,
+was wo wirkt?»):** `code/wirkung.py` liest diese Spalte und zeigt auf der Feedback-Seite die Tabelle Regel × Planart (gilt / teils / fehlt);
+jede Regionalplan-Karte nennt in ihrer Stand-Zeile die Regeln, die dort fehlen oder nur teilweise wirken. Eine Zelle, die der
+Leser nicht versteht, ist ein Lint-Fehler (R5). Die Spalte ist darum ehrlich nachzuführen, wenn eine Regel auf einen Weg kommt.
 
 ---
 
