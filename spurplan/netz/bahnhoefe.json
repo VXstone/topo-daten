@@ -6779,6 +6779,16 @@
    "art": "code",
    "regionalplan": true
   },
+  "wirkung": {
+   "key": "wirkung",
+   "name": "Wirkung der Regeln je Planart",
+   "gruppe": "Werkzeugkasten",
+   "region": null,
+   "quelle": "fest (zusatz_plaene.json)",
+   "workflow": "-",
+   "art": "fest",
+   "abk": []
+  },
   "basel": {
    "key": "basel",
    "name": "Basel SBB",
@@ -9052,7 +9062,9 @@
    ]
   }
  },
- "ohne_dienststelle": [],
+ "ohne_dienststelle": [
+  "wirkung"
+ ],
  "mehrfach": {
   "kerzers": [
    "werkstatt/olten",
