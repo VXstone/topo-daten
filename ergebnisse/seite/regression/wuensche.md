@@ -58,6 +58,7 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | vereina__vereina_sud | Vereina · Bahnhöfe | 0 |  | 1 | 3 |
 | szu__ringlikon | SZU · Bahnhöfe | 0 |  | 1 | 3 |
 | szu__zurich_giesshubel | SZU · Bahnhöfe | 0 |  | 1 | 3 |
+| wirkung | Werkzeugkasten | 0 |  |  | 0 |
 | konolfingen | Bahnhöfe ohne Regionalplan | 0 |  | 0 | 0 |
 | aarburg_oftringen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | 0 |  | 0 | 0 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | 0 |  | 0 | 0 |

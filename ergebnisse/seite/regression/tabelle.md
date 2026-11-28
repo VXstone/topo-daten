@@ -1,4 +1,4 @@
-148 Pläne, 48 geändert: 11 schlechter?, 1 Fehler? Topologie, 7 vermutlich besser, 29 gleichwertig
+149 Pläne, 48 geändert: 11 schlechter?, 1 Fehler? Topologie, 7 vermutlich besser, 29 gleichwertig
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|

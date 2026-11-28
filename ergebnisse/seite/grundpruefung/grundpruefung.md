@@ -1,6 +1,6 @@
 # Grundprüfung G0 (REGELN «Grundprüfung als Sperre») – nur gezeichnete Geometrie
 
-147 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
+148 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
@@ -149,6 +149,7 @@
 | vereina__vereina_nord | · | · | · | · | · | · | · | 24.0 |
 | vereina__vereina_sud | · | · | · | · | · | · | · | 24.0 |
 | wangen_bei_olten | · | · | · | · | · | · | · | 24.0 |
+| wirkung | · | · | · | · | · | · | · | 24.0 |
 | zihlbruecke | · | · | · | · | · | · | · | 24.0 |
 | zofingen | · | 1 | · | · | · | · | · | 24.0 |
 
