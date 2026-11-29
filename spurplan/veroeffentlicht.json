@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "177724e",
- "version": 190,
+ "ergebnisse": "e9e4988",
+ "version": 191,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -33,5 +33,6 @@
  "notiz_187": "26.11.2026: nur Fähigkeit «downloads» deklariert (Inhalt = v186)",
  "notiz_188": "26.11.2026: D1 – Knopf «SVG herunterladen» je Regionalplan (Vorlage seite.html, Fähigkeit downloads); alle 150 Pläne gleich wie v186; ergebnisse b38da97 (Commit 82fef04)",
  "notiz_189": "26.11.2026: F4a – Regionalstrecke knickt parallel (REGELN 2.7, netz_lage port_knick_parallel, ab 8°): qzk1 Giesshübel–Selnau, Saalsporthalle, MOB Vernex/Les Planches, Vereina Sasslatsch; Lagesuche dreht Selnau waagrecht (Region SZU flacher); Olten gleich, NE 1 Stelle gleichwertig; ergebnisse 8409209 (Commits 2dd8601, 32ce42a)",
- "notiz_190": "29.11.2026: W0 – Stand-Zeile je Karte, Karte «Wirkung» (REGELN × Planart), Vorschau-Karten: region_mob/region_vereina Hauptkarte = v189, L1-Stand als «Vorschau» (G0 GT/GS +1); region_szu/region_ne mit Achsen-Gerüst (L1 Teil 1, REGELN 4.15) auf der Hauptkarte, Olten unverändert (Handlage); ergebnisse 177724e (Commit 9b249f3)"
+ "notiz_190": "29.11.2026: W0 – Stand-Zeile je Karte, Karte «Wirkung» (REGELN × Planart), Vorschau-Karten: region_mob/region_vereina Hauptkarte = v189, L1-Stand als «Vorschau» (G0 GT/GS +1); region_szu/region_ne mit Achsen-Gerüst (L1 Teil 1, REGELN 4.15) auf der Hauptkarte, Olten unverändert (Handlage); ergebnisse 177724e (Commit 9b249f3)",
+ "notiz_191": "29.11.2026 spät: T0 – eine Wahrheit je Weiche (netz_lage zeichnet auf der Strecke nichts, was ein Bahnhofplan zeigt: Neuchâtel–Vauseyon u8yd, Aarau–Däniken/Abgang 650, Olten–Tecknau), Karte «Topologie-Inventur» (offen 743), REGELN Kopf «HT8»; ergebnisse e9e4988 (Commit dc48272). Geändert nur region und region_ne; region_mob/region_vereina als Vorschau (G0 GT/GS aus Lagesuche-Zeitbudget, nicht T0)"
 }

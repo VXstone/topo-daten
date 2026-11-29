@@ -177,6 +177,12 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Stellen über alle Pläne mit Bild, als Karte auf der Seite; Daniel tippt «Fehler/Ausnahme». Alte Topologie-Pins (z. B. NE 0uzf/u8yd, Olten
   Eppenberg 0k4j, Rothrist 3za5/jbs1/4xdm, Zweisimmen wvrp/q31m, Klosters wt3y) werden Zeilen dieser Liste. (3) Sperre absolut: Ziel 0, keine
   Basis. (4) Abbau nach Fehlerart. **Fertig nur, wenn die Liste leer oder jede Stelle bestätigte Ausnahme ist.** M1, F0–F3, L1b gehen darin auf.
+  **Stand 29.11. spät (Teil 1, v191):** (0)/(1) erledigt – Register `topologie_register.py` + `topologie_orte.py` (eine Funktion), HT8a–d,
+  netz_lage zeichnet nichts doppelt; (2) Karte «Topologie-Inventur» (offen 743: Kreuzungen 141, Gleis auf Gleis 143, Weichen-Orte 23,
+  Fahrwege 317, lose Enden 119) + Artefakt «Topologie-Inventur – Bilder» (Galerie, lokal aus `inventur.json` + Plänen gebaut);
+  Daniels Topologie-Pins = Zeilen (`topologie_hinweise.json`). Offen: (3) Sperre absolut (Daniel fragen: blockiert sonst jede
+  Veröffentlichung) und (4) Abbau nach Fehlerart, zuerst Kreuzungen. **Nächster Teil T0b:** Messung an Daniels Auge eichen
+  (Stichprobe je Fehlerart, 0a.2), dann Abbau Weichen-Orte (HT8: Colombier/Boudry, Rothrist Ost, Olten/Hauenstein geteilt) und Kreuzungen.
 - **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
 - [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
   ist bleibt parallel – schaffen wir es, Rabbit Holes zu durchbrechen?») – **vor L1b**. Einstieg: «Weiter mit UEBERGABE.md – Schritt M1:
@@ -1224,6 +1230,14 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Vorschau (`code/vorschau.py`, Schritt im Workflow `seite`): region_mob (G0 GT Chamby) und region_vereina (GS Klosters) Hauptkarte v189,
   L1-Stand als «Vorschau: …». SZU/NE mit Achsen-Gerüst auf der Hauptkarte. Sperre bleibt rot, Seite trotzdem veröffentlicht (Okay Daniel 29.11.).
 - Prüfstand-G0-Basis `osm_buendel_versatz_a60/region` GT 0→2 nachgezogen (Okay Daniel 29.11., gleicher Paarversatz wie Basis 27.11.).
+
+### 29.11.2026 ~23:25 – Schritt T0 Teil 1: Topologie-Register und -Inventur, Seite v191 (Commits b033248, a5ab4b2, dc48272; ergebnisse e9e4988)
+- Ursache NE-Pins u8yd/0uzf und Olten 0k4j: zwei Wahrheiten – netz_lage entschied «liegt im Plan» über `<plan>_fenster.json`, Hand-/Repo-Pläne
+  (Vauseyon) haben keins; Aarau-Weichen ~10× zusätzlich auf Däniken–Aarau (Eppenbergtunnel) und Richtung Abgang 650. Jetzt `topologie_orte.py`
+  für Zeichnen und Prüfen (REGELN Kopf «HT8»). Geändert nur region, region_ne (Differenzbilder: nur diese Stellen).
+- Colombier/Boudry (37226946 in beiden Plänen): Fenster des Nicht-Besitzers kürzen zerlegt Colombiers Hand-Linien (px) → zurückgenommen,
+  IDEEN_REVIEW. region_vereina GS 1→2 / region_mob GT 0→1 = Lagesuche mit Zeitbudget (Lauf ohne T0-Code gleich), als Vorschau-Karten.
+- Inventur absolut ohne Basis, Ausnahmen nur auf Daniels Wort in `topologie_ausnahmen.json` (Schlüssel aus `inventur.json`).
 
 ### 29.11.2026 ~22:10 – Schritt L1b versucht und zurückgenommen (Branch `l1b-versuch`, Commits 71d4da8/4e09f1c/b5d08a1, Revert; Seite bleibt v190)
 - Olten auf `auto` geht technisch (Handlage, `strecke_hand`, `kreuzung_tausch` weg), liegt aber ohne Regionsdrehung schräg (wie Probelauf 27.11.).
