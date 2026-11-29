@@ -1,0 +1,4773 @@
+{
+ "region": "region",
+ "plan": "region.svg",
+ "weichen": 286,
+ "orte": {
+  "plan": 232,
+  "strecke": 22
+ },
+ "offen": 8,
+ "stellen": [
+  {
+   "schluessel": "region:HT8b:331918720",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    331918720,
+    2055108115
+   ],
+   "orte": [],
+   "strecke": "Rothrist–Abzweig",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    -669.0,
+    753.2
+   ],
+   "lagen": [
+    [
+     -669.0,
+     753.2
+    ],
+    [
+     -669.0,
+     753.2
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/331918720",
+    "https://www.openstreetmap.org/node/2055108115"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8b:331919008",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    331919008,
+    2055108106
+   ],
+   "orte": [],
+   "strecke": "Aarburg-Oftringen–Abzweig",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    38.5,
+    650.0
+   ],
+   "lagen": [
+    [
+     38.5,
+     650.0
+    ],
+    [
+     37.5,
+     1223.0
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/331919008",
+    "https://www.openstreetmap.org/node/2055108106"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8b:635800748",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    635800748
+   ],
+   "orte": [],
+   "strecke": "Olten–Olten Hammer",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    -26.9,
+    51.2
+   ],
+   "lagen": [
+    [
+     -26.9,
+     51.2
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/635800748"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8d:1510193403",
+   "region": "region",
+   "regel": "HT8d",
+   "text": "Spurwechsel geteilt (Planrand schneidet ihn)",
+   "weichen": [
+    1510193403,
+    1510193404
+   ],
+   "orte": [
+    "plan:olten"
+   ],
+   "strecke": "Olten–Tecknau",
+   "grund": [
+    "Spurwechsel 137711933: Weiche 1510193403 ['plan:olten'], Weiche 1510193404 ['nirgends']"
+   ],
+   "lage": [
+    -16.0,
+    -408.7
+   ],
+   "lagen": [
+    [
+     -16.0,
+     -408.7
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1510193403",
+    "https://www.openstreetmap.org/node/1510193404"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8b:2055108102",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    2055108102
+   ],
+   "orte": [],
+   "strecke": "Zofingen–Abzweig",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    37.5,
+    1223.0
+   ],
+   "lagen": [
+    [
+     37.5,
+     1223.0
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/2055108102"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8b:2055108111",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    2055108111
+   ],
+   "orte": [],
+   "strecke": "Rothrist–Abzweig",
+   "grund": [
+    "weggelassen auf Rothrist–Abzweig"
+   ],
+   "lage": [
+    -669.0,
+    753.2
+   ],
+   "lagen": [
+    [
+     -669.0,
+     753.2
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/2055108111"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8d:3736070797",
+   "region": "region",
+   "regel": "HT8d",
+   "text": "Spurwechsel geteilt (Planrand schneidet ihn)",
+   "weichen": [
+    3736070797,
+    3736070800
+   ],
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "strecke": "Schönenwerd–Aarau",
+   "grund": [
+    "Spurwechsel 369861204: Weiche 3736070800 ['nirgends'], Weiche 3736070797 ['plan:schonenwerd']"
+   ],
+   "lage": [
+    2034.8,
+    -551.6
+   ],
+   "lagen": [
+    [
+     2034.8,
+     -551.6
+    ],
+    [
+     1770.0,
+     -550.8
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/3736070797",
+    "https://www.openstreetmap.org/node/3736070800"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8c:Zofingen–Abzweig",
+   "region": "region",
+   "regel": "HT8c",
+   "text": "Spurwechsel von Hand ohne OSM-Weiche",
+   "weichen": [],
+   "orte": [
+    "strecke:Zofingen–Abzweig"
+   ],
+   "strecke": "Zofingen–Abzweig",
+   "grund": null,
+   "lage": [
+    37.5,
+    1223.0
+   ],
+   "lagen": [
+    [
+     37.5,
+     1223.0
+    ]
+   ],
+   "osm": [],
+   "status": "offen"
+  }
+ ],
+ "register": [
+  {
+   "id": 25522391,
+   "lat": 47.3572842,
+   "lon": 7.9278704,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    136178071,
+    137022834,
+    313267373
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 34554368,
+   "lat": 47.3492603,
+   "lon": 7.9074156,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137713643,
+    207922002
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 522
+  },
+  {
+   "id": 73026385,
+   "lat": 47.4646971,
+   "lon": 7.8408341,
+   "orte": [],
+   "gleise": [
+    181133552,
+    1315693125,
+    1315693130
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 1484
+  },
+  {
+   "id": 81955697,
+   "lat": 47.3675474,
+   "lon": 7.9148084,
+   "orte": [
+    "strecke:Olten–Läufelfingen"
+   ],
+   "gleise": [
+    9978706,
+    48647172,
+    62311095
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Läufelfingen",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 159806730,
+   "lat": 47.2899857,
+   "lon": 7.8527182,
+   "orte": [
+    "strecke:Abzweig–Abgang 450"
+   ],
+   "gleise": [
+    87369578,
+    773830215,
+    780534819
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 251694977,
+   "lat": 47.355051,
+   "lon": 7.9086982,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578221,
+    230265777
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 685
+  },
+  {
+   "id": 251694993,
+   "lat": 47.3575241,
+   "lon": 7.9273928,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    96245531,
+    137022823,
+    313267373
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 259476097,
+   "lat": 47.3471708,
+   "lon": 7.9071355,
+   "orte": [],
+   "gleise": [
+    137216810,
+    783711749,
+    783711751
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 296
+  },
+  {
+   "id": 261001938,
+   "lat": 47.3189708,
+   "lon": 7.9100626,
+   "orte": [
+    "plan:aarburg_oftringen"
+   ],
+   "gleise": [
+    24059356,
+    195005886,
+    195005891,
+    971104035
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Abzweig",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 292639010,
+   "lat": 47.3923797,
+   "lon": 8.0562181,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109101145,
+    109103543,
+    702696963
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 305592935,
+   "lat": 47.284916,
+   "lon": 7.9451587,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    43482320,
+    48490619,
+    195100341
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abgang 500",
+   "abstand_strecke_m": 38
+  },
+  {
+   "id": 309185519,
+   "lat": 47.4492905,
+   "lon": 7.882813,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147018,
+    181147971,
+    1315701697
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 331918720,
+   "lat": 47.3136519,
+   "lon": 7.9068757,
+   "orte": [],
+   "gleise": [
+    30120198,
+    137215788,
+    640954961
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Abzweig",
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 331919008,
+   "lat": 47.3134861,
+   "lon": 7.916964,
+   "orte": [],
+   "gleise": [
+    248698888,
+    545534773,
+    545534777
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Abzweig",
+   "abstand_strecke_m": 3,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 360472204,
+   "lat": 47.301652,
+   "lon": 7.8661784,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    32063042,
+    157740707,
+    773830209
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 400",
+   "abstand_strecke_m": 1374
+  },
+  {
+   "id": 382373779,
+   "lat": 47.3920031,
+   "lon": 8.0542187,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33523752,
+    197777367,
+    1137808392
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 386898726,
+   "lat": 47.3872287,
+   "lon": 8.0358135,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789954,
+    538685735,
+    538685737
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 386898858,
+   "lat": 47.3927144,
+   "lon": 8.0573844,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109101145,
+    109103553,
+    588133263
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 389697651,
+   "lat": 47.3901506,
+   "lon": 8.0471393,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789963,
+    33789966,
+    384362242
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 389697690,
+   "lat": 47.3920989,
+   "lon": 8.0551814,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    34013596,
+    109103551,
+    902335244
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 389711776,
+   "lat": 47.3898839,
+   "lon": 8.0473207,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789951,
+    34012966,
+    902335236
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 33
+  },
+  {
+   "id": 389711790,
+   "lat": 47.3919347,
+   "lon": 8.0543925,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    34013597,
+    109103553,
+    377875378
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 389711799,
+   "lat": 47.3922702,
+   "lon": 8.0558007,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    34013597,
+    702696963,
+    902335244
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 14
+  },
+  {
+   "id": 390523655,
+   "lat": 47.3926241,
+   "lon": 8.0571817,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    34080222,
+    109103531,
+    109103543
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 390523674,
+   "lat": 47.3933094,
+   "lon": 8.0596343,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109103533,
+    109187485,
+    902335240
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 390523781,
+   "lat": 47.3931248,
+   "lon": 8.0587483,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33523752,
+    34080231,
+    902335241
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 569321352,
+   "lat": 47.3898434,
+   "lon": 8.0471937,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789951,
+    197751779
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 33
+  },
+  {
+   "id": 583411591,
+   "lat": 47.3071828,
+   "lon": 7.8816842,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    139103033,
+    207931222,
+    545534776
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 315
+  },
+  {
+   "id": 606951176,
+   "lat": 47.3218859,
+   "lon": 7.9816395,
+   "orte": [
+    "plan:safenwil"
+   ],
+   "gleise": [
+    200818863,
+    200823375,
+    396441213
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Zofingen",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 617750852,
+   "lat": 47.3468977,
+   "lon": 7.9071642,
+   "orte": [],
+   "gleise": [
+    48647440,
+    137216812,
+    783711749
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 266
+  },
+  {
+   "id": 619525628,
+   "lat": 47.3734386,
+   "lon": 8.0847007,
+   "orte": [],
+   "gleise": [
+    106158567,
+    384391044
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 635800687,
+   "lat": 47.3449426,
+   "lon": 7.907998,
+   "orte": [],
+   "gleise": [
+    52581315,
+    137216805,
+    384372573
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 43
+  },
+  {
+   "id": 635800748,
+   "lat": 47.3471787,
+   "lon": 7.9064862,
+   "orte": [],
+   "gleise": [
+    57016117,
+    57016126
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Hammer",
+   "abstand_strecke_m": 7,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 635800775,
+   "lat": 47.3479083,
+   "lon": 7.9069464,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062908,
+    52581348,
+    495230189
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Hammer",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 635800781,
+   "lat": 47.3483137,
+   "lon": 7.9071898,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    57016117,
+    783711750
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 420
+  },
+  {
+   "id": 635800787,
+   "lat": 47.3456883,
+   "lon": 7.907641,
+   "orte": [],
+   "gleise": [
+    52581307,
+    137713015,
+    384372572
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 129
+  },
+  {
+   "id": 635800790,
+   "lat": 47.3483674,
+   "lon": 7.907319,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    57016111,
+    137216806,
+    207922003
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 425
+  },
+  {
+   "id": 635800797,
+   "lat": 47.3487033,
+   "lon": 7.907198,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    57016126,
+    495230189,
+    977851900
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Hammer",
+   "abstand_strecke_m": 77
+  },
+  {
+   "id": 635800808,
+   "lat": 47.3491356,
+   "lon": 7.907275,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216808,
+    378309423,
+    977851900
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 509
+  },
+  {
+   "id": 635800825,
+   "lat": 47.3494968,
+   "lon": 7.9073366,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    230265794,
+    378309422,
+    976727147
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 549
+  },
+  {
+   "id": 635800831,
+   "lat": 47.3498658,
+   "lon": 7.9073656,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062913,
+    57016119,
+    976727147
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Hammer",
+   "abstand_strecke_m": 206
+  },
+  {
+   "id": 635800850,
+   "lat": 47.3506745,
+   "lon": 7.9072668,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062909,
+    230265758,
+    976727148
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Hammer",
+   "abstand_strecke_m": 294
+  },
+  {
+   "id": 635800855,
+   "lat": 47.3504917,
+   "lon": 7.9072917,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062913,
+    195008184,
+    976727148
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Hammer",
+   "abstand_strecke_m": 274
+  },
+  {
+   "id": 635800861,
+   "lat": 47.3485602,
+   "lon": 7.9073511,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216807,
+    207922003,
+    545852535
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 445
+  },
+  {
+   "id": 635800864,
+   "lat": 47.3493595,
+   "lon": 7.9075572,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216807,
+    196581722,
+    545852534
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 532
+  },
+  {
+   "id": 635800871,
+   "lat": 47.3492445,
+   "lon": 7.907474,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    173173291,
+    207922001,
+    545852535
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 519
+  },
+  {
+   "id": 635800874,
+   "lat": 47.3502831,
+   "lon": 7.9076676,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216811,
+    173173291,
+    195005895
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 633
+  },
+  {
+   "id": 635800896,
+   "lat": 47.3498346,
+   "lon": 7.9076784,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062881,
+    230265813,
+    545852534
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 583
+  },
+  {
+   "id": 635800898,
+   "lat": 47.3497934,
+   "lon": 7.9075945,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062914,
+    207922001,
+    230265780
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 579
+  },
+  {
+   "id": 635801025,
+   "lat": 47.3528461,
+   "lon": 7.9084611,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    115967219,
+    196578856,
+    230265756
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 915
+  },
+  {
+   "id": 635801148,
+   "lat": 47.3541348,
+   "lon": 7.9081405,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    230265783,
+    904059591,
+    1461527813
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 787
+  },
+  {
+   "id": 635801173,
+   "lat": 47.3538452,
+   "lon": 7.9083696,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062938,
+    176323316,
+    384362253
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 800
+  },
+  {
+   "id": 635801190,
+   "lat": 47.3542795,
+   "lon": 7.9083654,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578227,
+    441319477
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 764
+  },
+  {
+   "id": 635801196,
+   "lat": 47.3544037,
+   "lon": 7.9082703,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    195008190,
+    196578217,
+    904059591
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 759
+  },
+  {
+   "id": 635801201,
+   "lat": 47.354554,
+   "lon": 7.9083957,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    195008189,
+    230265798,
+    378309424
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 740
+  },
+  {
+   "id": 635801215,
+   "lat": 47.3547253,
+   "lon": 7.9087729,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062938,
+    230265754,
+    378516511
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 753
+  },
+  {
+   "id": 635801255,
+   "lat": 47.3544823,
+   "lon": 7.9083012,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    195008190,
+    1331904824
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 751
+  },
+  {
+   "id": 635801267,
+   "lat": 47.3550013,
+   "lon": 7.9087371,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578227,
+    702696954,
+    702696955
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 687
+  },
+  {
+   "id": 635801317,
+   "lat": 47.3550455,
+   "lon": 7.9087544,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062930,
+    230265770,
+    702696954
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 682
+  },
+  {
+   "id": 635801328,
+   "lat": 47.3551186,
+   "lon": 7.9090148,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062939,
+    378516511,
+    902335242
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 709
+  },
+  {
+   "id": 635801483,
+   "lat": 47.355615,
+   "lon": 7.9094002,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    173173290,
+    718445981,
+    902335242
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 650
+  },
+  {
+   "id": 635801508,
+   "lat": 47.3560035,
+   "lon": 7.9091565,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578224,
+    230265773,
+    441319477
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 589
+  },
+  {
+   "id": 635801598,
+   "lat": 47.3566326,
+   "lon": 7.9097079,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    195008189,
+    196578224,
+    1332412914
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 513
+  },
+  {
+   "id": 635801600,
+   "lat": 47.3562722,
+   "lon": 7.9092418,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    195008190,
+    679251571,
+    1331904823
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 565
+  },
+  {
+   "id": 635801812,
+   "lat": 47.356988,
+   "lon": 7.910014,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251571,
+    679251572,
+    1331908790
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 471
+  },
+  {
+   "id": 635802164,
+   "lat": 47.3570413,
+   "lon": 7.9116815,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    173173289,
+    230265809,
+    396181907
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 417
+  },
+  {
+   "id": 635802175,
+   "lat": 47.3568806,
+   "lon": 7.9112653,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062884,
+    50063026,
+    173173290
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 451
+  },
+  {
+   "id": 635802246,
+   "lat": 47.3573791,
+   "lon": 7.9123415,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    9976749,
+    50063026,
+    396181907
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 355
+  },
+  {
+   "id": 635802261,
+   "lat": 47.3574037,
+   "lon": 7.9123876,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    9976749,
+    50063027
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 351
+  },
+  {
+   "id": 635802361,
+   "lat": 47.3579506,
+   "lon": 7.9133628,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50062884,
+    50063027
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 257
+  },
+  {
+   "id": 635802397,
+   "lat": 47.3588004,
+   "lon": 7.9136615,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    197528374,
+    679251549,
+    679251553
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 131
+  },
+  {
+   "id": 635802407,
+   "lat": 47.3586703,
+   "lon": 7.9132186,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    136910732,
+    679251569,
+    679258585
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 167
+  },
+  {
+   "id": 635802712,
+   "lat": 47.3595334,
+   "lon": 7.9150956,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    702696959,
+    1003002464,
+    1332417468
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 14
+  },
+  {
+   "id": 635802715,
+   "lat": 47.3598143,
+   "lon": 7.915762,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251541,
+    679251568,
+    1332417469
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 635802986,
+   "lat": 47.3607747,
+   "lon": 7.9169426,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50063011,
+    136910732,
+    692444511
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 635803064,
+   "lat": 47.3615597,
+   "lon": 7.9176054,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    692444509,
+    692444511,
+    692444531
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 635803078,
+   "lat": 47.3618269,
+   "lon": 7.9177671,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    692444509,
+    692444530
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 635803109,
+   "lat": 47.3621135,
+   "lon": 7.9179231,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    692444509,
+    692444518,
+    692444534
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 635803164,
+   "lat": 47.3588079,
+   "lon": 7.9253526,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    137022830,
+    1134009348,
+    1134009350
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 635803168,
+   "lat": 47.3585229,
+   "lon": 7.9257247,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    136922085,
+    137022823,
+    384362240
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 635803172,
+   "lat": 47.3587113,
+   "lon": 7.9255974,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    50063046,
+    1332412899,
+    1332417462
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 91
+  },
+  {
+   "id": 635803227,
+   "lat": 47.3597226,
+   "lon": 7.9237605,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    48647222,
+    679257075,
+    702696960
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 19
+  },
+  {
+   "id": 635803246,
+   "lat": 47.3594977,
+   "lon": 7.9241918,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    1134009348,
+    1134009349,
+    1332417461
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 19
+  },
+  {
+   "id": 635803702,
+   "lat": 47.3622106,
+   "lon": 7.9179703,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    50063076,
+    692444534
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 635803754,
+   "lat": 47.362592,
+   "lon": 7.9181115,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    197528985,
+    692444534
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 635803776,
+   "lat": 47.3634705,
+   "lon": 7.9182841,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    181147974,
+    692444534,
+    1331908787
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Läufelfingen",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 635803999,
+   "lat": 47.3648281,
+   "lon": 7.9179877,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    26848404,
+    136910725,
+    1331908787
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Läufelfingen",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 635804013,
+   "lat": 47.3655803,
+   "lon": 7.9177487,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    136910725,
+    378516509,
+    1332412904
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 635804015,
+   "lat": 47.3661904,
+   "lon": 7.9175569,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    48647165,
+    181147972,
+    378516509
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 19
+  },
+  {
+   "id": 635804037,
+   "lat": 47.3659016,
+   "lon": 7.9177374,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    136910784,
+    173572107,
+    1525494919
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 27
+  },
+  {
+   "id": 635858094,
+   "lat": 47.3667438,
+   "lon": 7.9978851,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    545520139,
+    545520143,
+    545520145
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Schönenwerd",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 667976537,
+   "lat": 47.3461155,
+   "lon": 7.9035858,
+   "orte": [
+    "plan:olten_hammer"
+   ],
+   "gleise": [
+    23993058,
+    146645225
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Hammer",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 712911716,
+   "lat": 47.3764313,
+   "lon": 8.0861317,
+   "orte": [],
+   "gleise": [
+    95412125,
+    106158527,
+    396449513
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1016003731,
+   "lat": 47.3027035,
+   "lon": 7.8688521,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    139097765,
+    139103037,
+    773841114
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 1402
+  },
+  {
+   "id": 1016031779,
+   "lat": 47.3041985,
+   "lon": 7.8726537,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    139103034,
+    545534776,
+    773841114
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 1072
+  },
+  {
+   "id": 1016031795,
+   "lat": 47.3035253,
+   "lon": 7.870694,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    45838706,
+    87369575,
+    87371113
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 1237
+  },
+  {
+   "id": 1016031800,
+   "lat": 47.3042298,
+   "lon": 7.8726219,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    87371113,
+    545700258,
+    773841113
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 1072
+  },
+  {
+   "id": 1016031804,
+   "lat": 47.3022603,
+   "lon": 7.8676105,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    87371114,
+    773841113,
+    1371321891
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 1508
+  },
+  {
+   "id": 1106363391,
+   "lat": 47.3745086,
+   "lon": 8.0854639,
+   "orte": [],
+   "gleise": [
+    106158527,
+    200326155
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1106363587,
+   "lat": 47.3771842,
+   "lon": 8.0866407,
+   "orte": [],
+   "gleise": [
+    95412125,
+    95412126,
+    623035026
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 2150
+  },
+  {
+   "id": 1106363682,
+   "lat": 47.3773857,
+   "lon": 8.0868302,
+   "orte": [],
+   "gleise": [
+    95412132,
+    95412158,
+    623035026
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 2131
+  },
+  {
+   "id": 1222190288,
+   "lat": 47.3701903,
+   "lon": 8.0806556,
+   "orte": [],
+   "gleise": [
+    106158567,
+    545662592
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Abgang 504",
+   "abstand_strecke_m": 7467
+  },
+  {
+   "id": 1222190348,
+   "lat": 47.3715498,
+   "lon": 8.0824404,
+   "orte": [],
+   "gleise": [
+    106158516,
+    106175427,
+    384391044
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Abgang 504",
+   "abstand_strecke_m": 7668
+  },
+  {
+   "id": 1222190351,
+   "lat": 47.3699012,
+   "lon": 8.0802281,
+   "orte": [],
+   "gleise": [
+    51075632,
+    384391025,
+    545662592
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Abgang 504",
+   "abstand_strecke_m": 7422
+  },
+  {
+   "id": 1222190439,
+   "lat": 47.3705981,
+   "lon": 8.081257,
+   "orte": [],
+   "gleise": [
+    106175427,
+    396449929,
+    545662592
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Abgang 504",
+   "abstand_strecke_m": 7531
+  },
+  {
+   "id": 1222472284,
+   "lat": 47.3754187,
+   "lon": 8.085589,
+   "orte": [],
+   "gleise": [
+    106158583,
+    106195050
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 2324
+  },
+  {
+   "id": 1222472296,
+   "lat": 47.3742053,
+   "lon": 8.0852706,
+   "orte": [],
+   "gleise": [
+    106158583,
+    396449512,
+    396449514
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 2450
+  },
+  {
+   "id": 1250100879,
+   "lat": 47.3966761,
+   "lon": 8.0832424,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    88889205,
+    89041564,
+    109104546
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1250100882,
+   "lat": 47.3970726,
+   "lon": 8.0864028,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    87351106,
+    109104546,
+    109104547
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1502109996,
+   "lat": 47.3566718,
+   "lon": 7.9296018,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    55502416,
+    702696962,
+    1332417458
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1502110008,
+   "lat": 47.3566963,
+   "lon": 7.9291646,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    137022834,
+    230265805,
+    1332417455
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 1502110029,
+   "lat": 47.3567383,
+   "lon": 7.9294138,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    137022825,
+    137216147,
+    702696962
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1502110058,
+   "lat": 47.3575234,
+   "lon": 7.9275164,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    136922085,
+    137022830,
+    702696961
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1502110063,
+   "lat": 47.358051,
+   "lon": 7.926672,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    137216147,
+    1134009350,
+    1332412899
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1502127297,
+   "lat": 47.3479477,
+   "lon": 7.9071244,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216810,
+    195008192,
+    783711750
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 381
+  },
+  {
+   "id": 1503115167,
+   "lat": 47.3574568,
+   "lon": 7.9276563,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    137022825,
+    702696961,
+    1332417457
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1505191399,
+   "lat": 47.3487421,
+   "lon": 7.9072646,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137713643,
+    396181910,
+    977851899
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 466
+  },
+  {
+   "id": 1505191401,
+   "lat": 47.3483915,
+   "lon": 7.9072043,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216808,
+    783711750,
+    977851899
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 428
+  },
+  {
+   "id": 1505191403,
+   "lat": 47.3494073,
+   "lon": 7.907443,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216811,
+    207922002,
+    396181909
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 538
+  },
+  {
+   "id": 1510193403,
+   "lat": 47.371472,
+   "lon": 7.9156799,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137711933,
+    679020355,
+    1332412909
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3,
+   "befund": "HT8d",
+   "grund": [
+    "Spurwechsel 137711933: Weiche 1510193403 ['plan:olten'], Weiche 1510193404 ['nirgends']"
+   ]
+  },
+  {
+   "id": 1510193404,
+   "lat": 47.3720899,
+   "lon": 7.9155073,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137711933,
+    679020354,
+    1332412908
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1,
+   "befund": "HT8d",
+   "grund": [
+    "Spurwechsel 137711933: Weiche 1510193403 ['plan:olten'], Weiche 1510193404 ['nirgends']"
+   ]
+  },
+  {
+   "id": 1510193406,
+   "lat": 47.3731138,
+   "lon": 7.9150858,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    9496910,
+    1332412909,
+    1332412913
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1510193414,
+   "lat": 47.394028,
+   "lon": 7.9075147,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    137711931,
+    1332412912,
+    1332571315
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1510193415,
+   "lat": 47.3945984,
+   "lon": 7.9073585,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    137711931,
+    1332571307,
+    1332571316
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1510193419,
+   "lat": 47.3953626,
+   "lon": 7.9070314,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    1332412911,
+    1332412912,
+    1332571308
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1510209168,
+   "lat": 47.3458059,
+   "lon": 7.9075907,
+   "orte": [],
+   "gleise": [
+    57016111,
+    137216812,
+    1000352185
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 143
+  },
+  {
+   "id": 1511866352,
+   "lat": 47.3575464,
+   "lon": 7.9814308,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    136178074,
+    137875456,
+    197538459
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 250
+  },
+  {
+   "id": 1511885718,
+   "lat": 47.3512488,
+   "lon": 7.9646545,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    384362258,
+    565890926,
+    902335234
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 1511885728,
+   "lat": 47.3580474,
+   "lon": 7.9825589,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    197538459,
+    459631210,
+    549209085
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 351
+  },
+  {
+   "id": 1524617163,
+   "lat": 47.3078151,
+   "lon": 7.8842914,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    30120158,
+    139103033,
+    1371322674
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Abzweig",
+   "abstand_strecke_m": 107
+  },
+  {
+   "id": 1524643450,
+   "lat": 47.3018464,
+   "lon": 7.866808,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    87369577,
+    139103037,
+    195005893
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 1435
+  },
+  {
+   "id": 1524643454,
+   "lat": 47.3034373,
+   "lon": 7.8706052,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    139103034,
+    773841113
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 1248
+  },
+  {
+   "id": 1524688615,
+   "lat": 47.2949664,
+   "lon": 7.8559913,
+   "orte": [],
+   "gleise": [
+    87369574,
+    139107106,
+    773830214
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 345
+  },
+  {
+   "id": 1524688698,
+   "lat": 47.2995618,
+   "lon": 7.8616179,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    87369578,
+    139107107,
+    773830213
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 995
+  },
+  {
+   "id": 1524688700,
+   "lat": 47.3000307,
+   "lon": 7.8621773,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    87369574,
+    139107115,
+    774684631
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 1062
+  },
+  {
+   "id": 1550888321,
+   "lat": 47.3516296,
+   "lon": 7.9657665,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    396181911,
+    536943231
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1550888704,
+   "lat": 47.3557081,
+   "lon": 7.9768008,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    536937107,
+    536946314,
+    1005795904
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 16
+  },
+  {
+   "id": 1550888764,
+   "lat": 47.3584549,
+   "lon": 7.9835355,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    369865142,
+    438423760,
+    536963442
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 437
+  },
+  {
+   "id": 1551030532,
+   "lat": 47.3490816,
+   "lon": 7.8954495,
+   "orte": [
+    "plan:olten_hammer"
+   ],
+   "gleise": [
+    141697084,
+    1547192482
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1590028943,
+   "lat": 47.3317184,
+   "lon": 7.8484908,
+   "orte": [
+    "strecke:Wangen bei Olten–Abgang 410"
+   ],
+   "gleise": [
+    145623764,
+    607458371,
+    1316475014
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Abgang 410",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1590106289,
+   "lat": 47.3383396,
+   "lon": 7.8643334,
+   "orte": [
+    "plan:wangen_bei_olten"
+   ],
+   "gleise": [
+    145634087,
+    906803147,
+    1225882343
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Abgang 410",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1590106346,
+   "lat": 47.3428799,
+   "lon": 7.871938,
+   "orte": [
+    "plan:wangen_bei_olten"
+   ],
+   "gleise": [
+    52581368,
+    145634087,
+    1225882341
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1699843135,
+   "lat": 47.2908317,
+   "lon": 7.8533156,
+   "orte": [
+    "strecke:Abzweig–Abgang 450"
+   ],
+   "gleise": [
+    773830214,
+    773830215,
+    780534821
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1699887365,
+   "lat": 47.2884921,
+   "lon": 7.851508,
+   "orte": [
+    "strecke:Abzweig–Abgang 450"
+   ],
+   "gleise": [
+    157733586,
+    780534820,
+    780534821
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1699941401,
+   "lat": 47.3022162,
+   "lon": 7.8674994,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    157740707,
+    1371321891
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 1500
+  },
+  {
+   "id": 1699941410,
+   "lat": 47.302794,
+   "lon": 7.8688338,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    87369575,
+    87371114,
+    173176410,
+    545534775
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 1399
+  },
+  {
+   "id": 1764154202,
+   "lat": 47.2919738,
+   "lon": 7.9397509,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195100342,
+    195101324,
+    702942388
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Zofingen",
+   "abstand_strecke_m": 18
+  },
+  {
+   "id": 1765359532,
+   "lat": 47.3429256,
+   "lon": 7.8720829,
+   "orte": [
+    "plan:wangen_bei_olten"
+   ],
+   "gleise": [
+    52581368,
+    164945641
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1765359533,
+   "lat": 47.3432133,
+   "lon": 7.8732406,
+   "orte": [
+    "plan:wangen_bei_olten"
+   ],
+   "gleise": [
+    141697082,
+    164945641
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1799626403,
+   "lat": 47.3927351,
+   "lon": 8.0574711,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109103545,
+    168744389,
+    588133263
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1799626439,
+   "lat": 47.393014,
+   "lon": 8.0584481,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    168744389,
+    588133264,
+    588133265
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1799626453,
+   "lat": 47.3930372,
+   "lon": 8.0585528,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789989,
+    168744387,
+    588133264
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1799626510,
+   "lat": 47.3932887,
+   "lon": 8.0595315,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    168744387,
+    902335240,
+    902335241
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1799626687,
+   "lat": 47.3937325,
+   "lon": 8.0630412,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109103548,
+    197753128,
+    377871836
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1799626709,
+   "lat": 47.3942837,
+   "lon": 8.0665661,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109103532,
+    168744376,
+    197753128
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1799626782,
+   "lat": 47.3947609,
+   "lon": 8.0691456,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109187485,
+    168744386
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 1799626803,
+   "lat": 47.3947893,
+   "lon": 8.0693383,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    109187485,
+    168744385,
+    902335233
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 1799626827,
+   "lat": 47.395105,
+   "lon": 8.0717852,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789989,
+    168744384,
+    168744385
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1799639073,
+   "lat": 47.3915033,
+   "lon": 8.0527679,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    197751777,
+    1371903485
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 1800054193,
+   "lat": 47.3877351,
+   "lon": 8.0377415,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    384372574,
+    538685737,
+    538685738
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1800054201,
+   "lat": 47.387695,
+   "lon": 8.0373371,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    220130945,
+    393563366,
+    394411217
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1915747492,
+   "lat": 47.4648485,
+   "lon": 7.8420366,
+   "orte": [],
+   "gleise": [
+    181133551,
+    181133552,
+    1315693129
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 1394
+  },
+  {
+   "id": 1915747504,
+   "lat": 47.4648832,
+   "lon": 7.8422011,
+   "orte": [],
+   "gleise": [
+    1315693127,
+    1315693128,
+    1315693129
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 1382
+  },
+  {
+   "id": 1915831686,
+   "lat": 47.4411418,
+   "lon": 7.8904854,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    1315701712,
+    1332412910,
+    1332575188
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1915831691,
+   "lat": 47.4419068,
+   "lon": 7.8901484,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147019,
+    1315701700,
+    1315701713
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1915831692,
+   "lat": 47.4420435,
+   "lon": 7.8901477,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    1315701701,
+    1315701710,
+    1315701711
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1915831803,
+   "lat": 47.4496103,
+   "lon": 7.8822538,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147016,
+    1315701705,
+    1315701706
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1915831807,
+   "lat": 47.4499212,
+   "lon": 7.8816567,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147018,
+    1315701704,
+    1315701705
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1915831810,
+   "lat": 47.4500434,
+   "lon": 7.8814377,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147017,
+    181147970,
+    1315701704
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1915831812,
+   "lat": 47.4506442,
+   "lon": 7.8804519,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147017,
+    181147971
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 1915831813,
+   "lat": 47.4507085,
+   "lon": 7.8803622,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147022,
+    181147971
+   ],
+   "hauptgleis": true,
+   "strecke": "Tecknau–Abgang 500",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 1915868097,
+   "lat": 47.3906905,
+   "lon": 7.8570099,
+   "orte": [
+    "plan:laufelfingen"
+   ],
+   "gleise": [
+    57042500,
+    181150964
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Läufelfingen",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1915868109,
+   "lat": 47.3945599,
+   "lon": 7.854847,
+   "orte": [
+    "plan:laufelfingen"
+   ],
+   "gleise": [
+    57042500,
+    181150964,
+    678980186
+   ],
+   "hauptgleis": true,
+   "strecke": "Läufelfingen–Abgang 503",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2023056388,
+   "lat": 47.2905454,
+   "lon": 7.9410475,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    27118241,
+    195100773,
+    195101326
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Zofingen",
+   "abstand_strecke_m": 204
+  },
+  {
+   "id": 2055108102,
+   "lat": 47.3114223,
+   "lon": 7.9196201,
+   "orte": [],
+   "gleise": [
+    195005894,
+    195005904,
+    545534769
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 1,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 2055108106,
+   "lat": 47.3121052,
+   "lon": 7.9186889,
+   "orte": [],
+   "gleise": [
+    195005894,
+    195005903,
+    545534773
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 3,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 2055108111,
+   "lat": 47.3131146,
+   "lon": 7.9046267,
+   "orte": [],
+   "gleise": [
+    40661718,
+    195005892,
+    640954959
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Abzweig",
+   "abstand_strecke_m": 4,
+   "befund": "HT8b",
+   "grund": [
+    "weggelassen auf Rothrist–Abzweig"
+   ]
+  },
+  {
+   "id": 2055108113,
+   "lat": 47.3133312,
+   "lon": 7.9171575,
+   "orte": [
+    "strecke:Aarburg-Oftringen–Abzweig"
+   ],
+   "gleise": [
+    195005880,
+    545534773
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2055108115,
+   "lat": 47.3134573,
+   "lon": 7.9061268,
+   "orte": [],
+   "gleise": [
+    137215788,
+    195005892,
+    545534774
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Abzweig",
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "weggelassen auf Rothrist–Abzweig"
+   ]
+  },
+  {
+   "id": 2055108140,
+   "lat": 47.3187994,
+   "lon": 7.9102834,
+   "orte": [
+    "plan:aarburg_oftringen"
+   ],
+   "gleise": [
+    195005888,
+    1553423181,
+    1553423182
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 226
+  },
+  {
+   "id": 2055108146,
+   "lat": 47.3196297,
+   "lon": 7.9093461,
+   "orte": [
+    "plan:aarburg_oftringen"
+   ],
+   "gleise": [
+    51732628,
+    195005889,
+    195005891
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Abzweig",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2055108159,
+   "lat": 47.3225559,
+   "lon": 7.9055556,
+   "orte": [
+    "plan:aarburg_oftringen"
+   ],
+   "gleise": [
+    24059356,
+    157748046,
+    195005896
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2055859619,
+   "lat": 47.2908809,
+   "lon": 7.9405755,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195100348,
+    902335238
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 157
+  },
+  {
+   "id": 2055859622,
+   "lat": 47.2916796,
+   "lon": 7.9399585,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195100348,
+    195101326,
+    702942388
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Zofingen",
+   "abstand_strecke_m": 55
+  },
+  {
+   "id": 2055876706,
+   "lat": 47.2833356,
+   "lon": 7.9461149,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    43482320,
+    195100333,
+    195100338
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abgang 500",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2055876711,
+   "lat": 47.283941,
+   "lon": 7.9458417,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195098189,
+    195100335,
+    195100338
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abgang 500",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2055876712,
+   "lat": 47.2841924,
+   "lon": 7.9456947,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195098189,
+    195100336
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abgang 500",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2055876720,
+   "lat": 47.2846701,
+   "lon": 7.9454752,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195100334,
+    195100336,
+    195100337,
+    195100343
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abgang 500",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 2055876787,
+   "lat": 47.2911895,
+   "lon": 7.9403377,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195098191,
+    195100348
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 118
+  },
+  {
+   "id": 2055879903,
+   "lat": 47.2910691,
+   "lon": 7.9404563,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195098191,
+    195100773,
+    902335243
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 135
+  },
+  {
+   "id": 2068970911,
+   "lat": 47.3476449,
+   "lon": 7.8895413,
+   "orte": [
+    "plan:olten_hammer"
+   ],
+   "gleise": [
+    52581368,
+    196578220
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2068970921,
+   "lat": 47.3480247,
+   "lon": 7.8905968,
+   "orte": [
+    "plan:olten_hammer"
+   ],
+   "gleise": [
+    141697082,
+    196578220
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2068970923,
+   "lat": 47.3480602,
+   "lon": 7.8906877,
+   "orte": [
+    "plan:olten_hammer"
+   ],
+   "gleise": [
+    141697082,
+    196578218,
+    976727146
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2068970933,
+   "lat": 47.3483788,
+   "lon": 7.8914863,
+   "orte": [
+    "plan:olten_hammer"
+   ],
+   "gleise": [
+    141697080,
+    196578215
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2068970934,
+   "lat": 47.3484598,
+   "lon": 7.8915823,
+   "orte": [
+    "plan:olten_hammer"
+   ],
+   "gleise": [
+    52581367,
+    196578216,
+    976727145
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Olten Hammer",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2068970953,
+   "lat": 47.3538011,
+   "lon": 7.9080338,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578217,
+    230265798,
+    702696957
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 820
+  },
+  {
+   "id": 2068970958,
+   "lat": 47.3545076,
+   "lon": 7.9085678,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578226,
+    384362253,
+    702696955
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 735
+  },
+  {
+   "id": 2068970959,
+   "lat": 47.3545868,
+   "lon": 7.9085339,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578227,
+    384362259
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 730
+  },
+  {
+   "id": 2068970964,
+   "lat": 47.3550134,
+   "lon": 7.908686,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578226,
+    230265777,
+    384362259
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 689
+  },
+  {
+   "id": 2068970968,
+   "lat": 47.3557556,
+   "lon": 7.9089811,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    196578221,
+    441319477
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 616
+  },
+  {
+   "id": 2077484615,
+   "lat": 47.3575417,
+   "lon": 7.9111019,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    197523816,
+    197528374,
+    1332421867
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 369
+  },
+  {
+   "id": 2077484616,
+   "lat": 47.3579942,
+   "lon": 7.912073,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    197523816,
+    197528372,
+    378517710
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 280
+  },
+  {
+   "id": 2077484619,
+   "lat": 47.3580182,
+   "lon": 7.9121218,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    197523818,
+    197528372,
+    679251553
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 276
+  },
+  {
+   "id": 2077484622,
+   "lat": 47.3585788,
+   "lon": 7.9256329,
+   "orte": [
+    "plan:olten_ost"
+   ],
+   "gleise": [
+    384362240,
+    1134009349,
+    1332417460
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 2077484623,
+   "lat": 47.3588094,
+   "lon": 7.9138554,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251565,
+    679251566,
+    884583191
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 118
+  },
+  {
+   "id": 2077484624,
+   "lat": 47.3588153,
+   "lon": 7.9137805,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    197523818,
+    380867858,
+    679251563
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 123
+  },
+  {
+   "id": 2077564093,
+   "lat": 47.3545217,
+   "lon": 7.9734331,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    536937108,
+    536937111,
+    536946317
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2079515462,
+   "lat": 47.3895427,
+   "lon": 8.0460693,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    23938638,
+    197751779
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 32
+  },
+  {
+   "id": 2079515465,
+   "lat": 47.389812,
+   "lon": 8.0459567,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789962,
+    197751778
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2079515478,
+   "lat": 47.3917224,
+   "lon": 8.0536632,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    197751777,
+    377875378,
+    1515277114
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 14
+  },
+  {
+   "id": 2085171395,
+   "lat": 47.3901313,
+   "lon": 8.0470551,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    33789963,
+    197751778
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2102033093,
+   "lat": 47.3776431,
+   "lon": 8.0870522,
+   "orte": [],
+   "gleise": [
+    48835271,
+    95412132,
+    95412173
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 2107
+  },
+  {
+   "id": 2102033128,
+   "lat": 47.3816436,
+   "lon": 8.0917969,
+   "orte": [],
+   "gleise": [
+    48835271,
+    200208005,
+    545662593
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2103162195,
+   "lat": 47.374032,
+   "lon": 8.0852355,
+   "orte": [],
+   "gleise": [
+    106158527,
+    106158538,
+    384391044
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2103162196,
+   "lat": 47.3749155,
+   "lon": 8.0855688,
+   "orte": [],
+   "gleise": [
+    106158527,
+    396449512
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2107770178,
+   "lat": 47.3357286,
+   "lon": 8.026337,
+   "orte": [],
+   "gleise": [
+    9977728,
+    364740876,
+    545662591
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Abgang 504",
+   "abstand_strecke_m": 1878
+  },
+  {
+   "id": 2107828520,
+   "lat": 47.3218059,
+   "lon": 7.9857682,
+   "orte": [
+    "plan:safenwil"
+   ],
+   "gleise": [
+    200823375,
+    396441213,
+    396441215
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Abgang 504",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2107828536,
+   "lat": 47.3218781,
+   "lon": 7.9832081,
+   "orte": [
+    "plan:safenwil"
+   ],
+   "gleise": [
+    200823375,
+    200823376
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Zofingen",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2696569320,
+   "lat": 47.3317559,
+   "lon": 7.8485989,
+   "orte": [
+    "strecke:Wangen bei Olten–Abgang 410"
+   ],
+   "gleise": [
+    263977261,
+    1316475012,
+    1316475014
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Abgang 410",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2696569326,
+   "lat": 47.3321279,
+   "lon": 7.8498063,
+   "orte": [
+    "strecke:Wangen bei Olten–Abgang 410"
+   ],
+   "gleise": [
+    263977261,
+    607458362,
+    1316475013
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Abgang 410",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2696569337,
+   "lat": 47.3376571,
+   "lon": 7.8634085,
+   "orte": [
+    "plan:wangen_bei_olten"
+   ],
+   "gleise": [
+    263977262,
+    1225882344
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Abgang 410",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2696569345,
+   "lat": 47.3382712,
+   "lon": 7.8642355,
+   "orte": [
+    "plan:wangen_bei_olten"
+   ],
+   "gleise": [
+    263977262,
+    1225882343
+   ],
+   "hauptgleis": true,
+   "strecke": "Wangen bei Olten–Abgang 410",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2696673789,
+   "lat": 47.359343,
+   "lon": 7.9147274,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251549,
+    679258585,
+    702696959
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 33
+  },
+  {
+   "id": 3072077973,
+   "lat": 47.3870124,
+   "lon": 8.0343172,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    302923816,
+    1419225679
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 3736070795,
+   "lat": 47.3767767,
+   "lon": 8.0064358,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    137873566,
+    369861203,
+    751611806
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönenwerd–Aarau",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 3736070796,
+   "lat": 47.377347,
+   "lon": 8.0077386,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    137873569,
+    369861202,
+    369861203
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönenwerd–Aarau",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 3736070797,
+   "lat": 47.3780188,
+   "lon": 8.0093949,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    141686432,
+    369861202,
+    369861204
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönenwerd–Aarau",
+   "abstand_strecke_m": 0,
+   "befund": "HT8d",
+   "grund": [
+    "Spurwechsel 369861204: Weiche 3736070800 ['nirgends'], Weiche 3736070797 ['plan:schonenwerd']"
+   ]
+  },
+  {
+   "id": 3736070800,
+   "lat": 47.3787046,
+   "lon": 8.0111831,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    369861204,
+    751611806,
+    751611807
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönenwerd–Aarau",
+   "abstand_strecke_m": 4,
+   "befund": "HT8d",
+   "grund": [
+    "Spurwechsel 369861204: Weiche 3736070800 ['nirgends'], Weiche 3736070797 ['plan:schonenwerd']"
+   ]
+  },
+  {
+   "id": 3736070802,
+   "lat": 47.3860055,
+   "lon": 8.0305634,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    220130945,
+    302923816
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 3736070803,
+   "lat": 47.3870581,
+   "lon": 8.0345029,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    393563366,
+    448008749,
+    1419225679
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 3736105468,
+   "lat": 47.3536943,
+   "lon": 7.9709553,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    369865142,
+    438423757,
+    536946332
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 3804685632,
+   "lat": 47.3949337,
+   "lon": 8.0712736,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    289118753,
+    377871836
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 3992498530,
+   "lat": 47.3426528,
+   "lon": 8.0298272,
+   "orte": [],
+   "gleise": [
+    9977728,
+    364740876,
+    396443992
+   ],
+   "hauptgleis": true,
+   "strecke": "Safenwil–Abgang 504",
+   "abstand_strecke_m": 2638
+  },
+  {
+   "id": 4361689033,
+   "lat": 47.3519158,
+   "lon": 7.9664064,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    438423759,
+    536937111,
+    902335234
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 4361689036,
+   "lat": 47.3525989,
+   "lon": 7.9681455,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    197528369,
+    438423759,
+    902335235
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 4361689037,
+   "lat": 47.3527789,
+   "lon": 7.9686338,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    438423757,
+    536946320,
+    902335235
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 4361689051,
+   "lat": 47.3581041,
+   "lon": 7.9827109,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    197749619,
+    438423760,
+    549209085
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 364
+  },
+  {
+   "id": 4361689054,
+   "lat": 47.3586496,
+   "lon": 7.9840561,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    369865144,
+    536963442,
+    549209087
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 482
+  },
+  {
+   "id": 4361689055,
+   "lat": 47.3586169,
+   "lon": 7.984084,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    197749619,
+    549209088,
+    549209089
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 482
+  },
+  {
+   "id": 4894835317,
+   "lat": 47.319699,
+   "lon": 7.9092628,
+   "orte": [
+    "plan:aarburg_oftringen"
+   ],
+   "gleise": [
+    51732628,
+    497993073
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 101
+  },
+  {
+   "id": 4894835318,
+   "lat": 47.3219279,
+   "lon": 7.9064307,
+   "orte": [
+    "plan:aarburg_oftringen"
+   ],
+   "gleise": [
+    51732628,
+    497993072,
+    497993074
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarburg-Oftringen–Olten",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 5200337659,
+   "lat": 47.3553869,
+   "lon": 7.9756564,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    459631210,
+    536937105,
+    536946320
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 5200337660,
+   "lat": 47.3546746,
+   "lon": 7.9738436,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    536937105,
+    536937106,
+    536946317
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 5200337663,
+   "lat": 47.3537283,
+   "lon": 7.9714229,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    396181911,
+    536937107,
+    536937108
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 5200418075,
+   "lat": 47.3564152,
+   "lon": 7.9785931,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    136178074,
+    536937106,
+    536946345
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 5200418076,
+   "lat": 47.3560468,
+   "lon": 7.9777407,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    536946314,
+    536946337,
+    536946345
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 18
+  },
+  {
+   "id": 5272305424,
+   "lat": 47.3690597,
+   "lon": 7.9989471,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    545520139,
+    545520144,
+    1427690399
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Schönenwerd",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 5272305425,
+   "lat": 47.3679245,
+   "lon": 7.9984877,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    545520141,
+    545520144,
+    1427690400
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Schönenwerd",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 5272305426,
+   "lat": 47.3678567,
+   "lon": 7.9984573,
+   "orte": [
+    "plan:schonenwerd"
+   ],
+   "gleise": [
+    545520141,
+    545520142,
+    545520145
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Schönenwerd",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 5305294730,
+   "lat": 47.3594372,
+   "lon": 7.9861618,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    536946325,
+    549209087,
+    549209088
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Schönenwerd",
+   "abstand_strecke_m": 549
+  },
+  {
+   "id": 5305294733,
+   "lat": 47.3594326,
+   "lon": 7.9862634,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    137873579,
+    369865146,
+    549209089
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Schönenwerd",
+   "abstand_strecke_m": 542
+  },
+  {
+   "id": 5305294734,
+   "lat": 47.358239,
+   "lon": 7.9832832,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    137875456,
+    369865146,
+    549209091
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 807
+  },
+  {
+   "id": 5448805168,
+   "lat": 47.3515569,
+   "lon": 7.9655793,
+   "orte": [
+    "plan:daniken"
+   ],
+   "gleise": [
+    396181911,
+    565890920,
+    565890926
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Däniken",
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 6360514579,
+   "lat": 47.3576032,
+   "lon": 7.911401,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    378517711,
+    380867859,
+    679251563
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 346
+  },
+  {
+   "id": 6360514582,
+   "lat": 47.3582312,
+   "lon": 7.9127243,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    380867859,
+    679251567,
+    884583191
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 225
+  },
+  {
+   "id": 6360514584,
+   "lat": 47.3575941,
+   "lon": 7.911478,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251562,
+    679251567,
+    702696958
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 342
+  },
+  {
+   "id": 6360515785,
+   "lat": 47.3581766,
+   "lon": 7.9127188,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251562,
+    692444537,
+    718445977
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 229
+  },
+  {
+   "id": 6360515786,
+   "lat": 47.3582339,
+   "lon": 7.9128314,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251565,
+    692444537
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 218
+  },
+  {
+   "id": 6360515787,
+   "lat": 47.3588738,
+   "lon": 7.91399,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251541,
+    679251566,
+    1264378757
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 106
+  },
+  {
+   "id": 6746815797,
+   "lat": 47.3578315,
+   "lon": 7.912041,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    679251564,
+    718445977,
+    718445981
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Olten Ost",
+   "abstand_strecke_m": 292
+  },
+  {
+   "id": 7026304028,
+   "lat": 47.3554461,
+   "lon": 7.9354185,
+   "orte": [
+    "plan:dulliken"
+   ],
+   "gleise": [
+    751595646,
+    751595648,
+    751595649
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 7026304031,
+   "lat": 47.3551659,
+   "lon": 7.9374781,
+   "orte": [
+    "plan:dulliken"
+   ],
+   "gleise": [
+    137217412,
+    751595649
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 7026304033,
+   "lat": 47.3546941,
+   "lon": 7.9408981,
+   "orte": [
+    "plan:dulliken"
+   ],
+   "gleise": [
+    751595650,
+    751595651,
+    1332417456
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 7026304036,
+   "lat": 47.3551005,
+   "lon": 7.9380288,
+   "orte": [
+    "plan:dulliken"
+   ],
+   "gleise": [
+    137217412,
+    751595651,
+    921783457
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 7026304037,
+   "lat": 47.3542928,
+   "lon": 7.9439075,
+   "orte": [
+    "plan:dulliken"
+   ],
+   "gleise": [
+    751595654,
+    751595655,
+    921783459
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 7026304039,
+   "lat": 47.354617,
+   "lon": 7.9415506,
+   "orte": [
+    "plan:dulliken"
+   ],
+   "gleise": [
+    751595650,
+    751595655,
+    921783458
+   ],
+   "hauptgleis": true,
+   "strecke": "Dulliken–Olten Ost",
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 7223174972,
+   "lat": 47.3066381,
+   "lon": 7.8794351,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    139097762,
+    545700258,
+    773841116
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 495
+  },
+  {
+   "id": 7223242047,
+   "lat": 47.3073152,
+   "lon": 7.8818,
+   "orte": [
+    "plan:rothrist"
+   ],
+   "gleise": [
+    87373494,
+    773841116,
+    1371331840
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Abzweig",
+   "abstand_strecke_m": 300
+  },
+  {
+   "id": 7223639880,
+   "lat": 47.3108671,
+   "lon": 7.8958452,
+   "orte": [
+    "strecke:Rothrist–Abzweig"
+   ],
+   "gleise": [
+    45838712,
+    773887964,
+    773887965
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Abzweig",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 7223639881,
+   "lat": 47.3104549,
+   "lon": 7.8943812,
+   "orte": [
+    "strecke:Rothrist–Abzweig"
+   ],
+   "gleise": [
+    137215791,
+    773887965
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Abzweig",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 7288587584,
+   "lat": 47.2894367,
+   "lon": 7.8522977,
+   "orte": [
+    "strecke:Abzweig–Abgang 450"
+   ],
+   "gleise": [
+    62062321,
+    780534819,
+    780534820
+   ],
+   "hauptgleis": true,
+   "strecke": "Abzweig–Abgang 450",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8381211546,
+   "lat": 47.2916006,
+   "lon": 7.9399318,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    195098191,
+    902335237,
+    902335239
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 64
+  },
+  {
+   "id": 8381211547,
+   "lat": 47.2921824,
+   "lon": 7.9392898,
+   "orte": [
+    "plan:zofingen"
+   ],
+   "gleise": [
+    43482321,
+    902335238,
+    902335239
+   ],
+   "hauptgleis": true,
+   "strecke": "Zofingen–Abzweig",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 9233845854,
+   "lat": 47.3477405,
+   "lon": 7.9071584,
+   "orte": [
+    "plan:olten"
+   ],
+   "gleise": [
+    137216806,
+    207922002,
+    783711751
+   ],
+   "hauptgleis": true,
+   "strecke": "Rothrist–Olten",
+   "abstand_strecke_m": 358
+  },
+  {
+   "id": 10605866262,
+   "lat": 47.3928837,
+   "lon": 8.0578977,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    588133265,
+    1137808392
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 12196972111,
+   "lat": 47.385889,
+   "lon": 8.03035,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    538685738,
+    1317878522
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 12196972116,
+   "lat": 47.386814,
+   "lon": 8.0341548,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    538685735,
+    1317878522
+   ],
+   "hauptgleis": true,
+   "strecke": "Däniken–Aarau",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 12326821345,
+   "lat": 47.3723408,
+   "lon": 7.9154166,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    1332412908,
+    1332412913,
+    1332571309
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 12328279742,
+   "lat": 47.3948525,
+   "lon": 7.9072665,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    1332571307,
+    1332571308,
+    1332575168
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 12328327440,
+   "lat": 47.4168397,
+   "lon": 7.8992497,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    1332575164,
+    1332575173,
+    1332575177
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 12328327441,
+   "lat": 47.4174216,
+   "lon": 7.8990884,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    1332575174,
+    1332575175,
+    1332575177
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 12328327442,
+   "lat": 47.418212,
+   "lon": 7.8987523,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    1332575172,
+    1332575173,
+    1332575176
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 12328327443,
+   "lat": 47.4176249,
+   "lon": 7.8990147,
+   "orte": [
+    "strecke:Olten–Tecknau"
+   ],
+   "gleise": [
+    1332575175,
+    1332575176,
+    1332575186
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 12328327452,
+   "lat": 47.4402534,
+   "lon": 7.8907589,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147015,
+    1332575178,
+    1332575185
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 12328327453,
+   "lat": 47.4408575,
+   "lon": 7.8905886,
+   "orte": [
+    "plan:tecknau"
+   ],
+   "gleise": [
+    181147015,
+    1332412910,
+    1332575187
+   ],
+   "hauptgleis": true,
+   "strecke": "Olten–Tecknau",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 13043148474,
+   "lat": 47.3919231,
+   "lon": 8.0542183,
+   "orte": [
+    "plan:aarau"
+   ],
+   "gleise": [
+    1419400915,
+    1419400916
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Abgang 650",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": null,
+   "befund": "HT8c",
+   "strecke": "Zofingen–Abzweig",
+   "t": 0.1,
+   "orte": [
+    "strecke:Zofingen–Abzweig"
+   ]
+  }
+ ]
+}

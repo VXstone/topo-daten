@@ -1,0 +1,8283 @@
+{
+ "region": "region_ne",
+ "plan": "region_ne.svg",
+ "weichen": 562,
+ "orte": {
+  "plan": 217,
+  "strecke": 5
+ },
+ "offen": 3,
+ "stellen": [
+  {
+   "schluessel": "region_ne:HT8b:569100757",
+   "region": "region_ne",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    569100757
+   ],
+   "orte": [],
+   "strecke": "Gümmenen–Kerzers",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    2074.0,
+    -560.6
+   ],
+   "lagen": [
+    [
+     2074.0,
+     -560.6
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/569100757"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region_ne:HT8a:628087095",
+   "region": "region_ne",
+   "regel": "HT8a",
+   "text": "Weiche an zwei Orten gezeichnet",
+   "weichen": [
+    628087095,
+    628087097
+   ],
+   "orte": [
+    "plan:boudry",
+    "plan:colombier"
+   ],
+   "strecke": "Boudry–Colombier",
+   "grund": null,
+   "lage": [
+    -1966.7,
+    950.1
+   ],
+   "lagen": [
+    [
+     -1966.7,
+     950.1
+    ],
+    [
+     -1949.9,
+     945.3
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/628087095",
+    "https://www.openstreetmap.org/node/628087097"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region_ne:HT8b:1947953719",
+   "region": "region_ne",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    1947953719,
+    11296350764
+   ],
+   "orte": [],
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    -315.8,
+    -828.3
+   ],
+   "lagen": [
+    [
+     -315.8,
+     -828.3
+    ],
+    [
+     -346.3,
+     -800.3
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1947953719",
+    "https://www.openstreetmap.org/node/11296350764"
+   ],
+   "status": "offen"
+  }
+ ],
+ "register": [
+  {
+   "id": 29383735,
+   "lat": 46.9420316,
+   "lon": 7.3399447,
+   "orte": [
+    "plan:riedbach"
+   ],
+   "gleise": [
+    445228959,
+    586391653,
+    586391656
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Riedbach",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 29383770,
+   "lat": 46.9774328,
+   "lon": 7.1888699,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    108434315,
+    380141990,
+    380966234
+   ],
+   "hauptgleis": true,
+   "strecke": "Kerzers–Müntschemier",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 29383771,
+   "lat": 46.9912742,
+   "lon": 7.1491785,
+   "orte": [
+    "plan:muntschemier"
+   ],
+   "gleise": [
+    380268817,
+    413135398,
+    1041953927
+   ],
+   "hauptgleis": true,
+   "strecke": "Kerzers–Müntschemier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 29385652,
+   "lat": 47.0117509,
+   "lon": 6.9868588,
+   "orte": [
+    "plan:saint_blaise_lac"
+   ],
+   "gleise": [
+    36739886,
+    380141994,
+    1043513363
+   ],
+   "hauptgleis": true,
+   "strecke": "Marin-Epagnier–Saint Blaise-Lac",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 29385653,
+   "lat": 47.0121667,
+   "lon": 6.980754,
+   "orte": [
+    "plan:saint_blaise_lac"
+   ],
+   "gleise": [
+    36739886,
+    109460902,
+    380141993
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Saint Blaise-Lac",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 29385855,
+   "lat": 46.9919483,
+   "lon": 6.9195626,
+   "orte": [
+    "plan:neuchatel_vauseyon"
+   ],
+   "gleise": [
+    184485811,
+    507891442,
+    580054988
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 29386548,
+   "lat": 46.9427458,
+   "lon": 6.6775533,
+   "orte": [
+    "plan:travers"
+   ],
+   "gleise": [
+    27994981,
+    48024573,
+    507897178
+   ],
+   "hauptgleis": true,
+   "strecke": "Noiraigue–Travers",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 30889063,
+   "lat": 46.972943,
+   "lon": 7.1917407,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    146406269,
+    380966235,
+    964036924
+   ],
+   "hauptgleis": true,
+   "strecke": "Galmiz–Kerzers",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 30889073,
+   "lat": 46.9738236,
+   "lon": 7.1921615,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    27342734,
+    44889470,
+    380966235
+   ],
+   "hauptgleis": true,
+   "strecke": "Galmiz–Kerzers",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 31412010,
+   "lat": 46.9016209,
+   "lon": 7.4000106,
+   "orte": [],
+   "gleise": [
+    191710015,
+    627520949,
+    989343658
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 31412012,
+   "lat": 46.900142,
+   "lon": 7.4014653,
+   "orte": [],
+   "gleise": [
+    191710015,
+    627520948,
+    627520949
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 31469574,
+   "lat": 46.9410256,
+   "lon": 7.4164734,
+   "orte": [],
+   "gleise": [
+    52160427,
+    190602176,
+    625220068
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 140547689,
+   "lat": 47.0248046,
+   "lon": 7.2336903,
+   "orte": [
+    "plan:kallnach"
+   ],
+   "gleise": [
+    507810964,
+    507810965,
+    507810966
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Fräschels",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 140547691,
+   "lat": 47.0270688,
+   "lon": 7.2378346,
+   "orte": [
+    "plan:kallnach"
+   ],
+   "gleise": [
+    171241923,
+    186892370,
+    507810965
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 206958822,
+   "lat": 46.8232903,
+   "lon": 6.9711407,
+   "orte": [],
+   "gleise": [
+    131405673,
+    1292302050
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 213881629,
+   "lat": 46.8158858,
+   "lon": 6.8856833,
+   "orte": [],
+   "gleise": [
+    139081933,
+    187372664
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 213881792,
+   "lat": 46.8375314,
+   "lon": 6.8630827,
+   "orte": [],
+   "gleise": [
+    306378561,
+    470215560
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 213881852,
+   "lat": 46.8453402,
+   "lon": 6.8459613,
+   "orte": [],
+   "gleise": [
+    470220683,
+    470224370
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 213881875,
+   "lat": 46.8432231,
+   "lon": 6.8389478,
+   "orte": [],
+   "gleise": [
+    65706583,
+    470224368,
+    470224369
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 213882059,
+   "lat": 46.8001897,
+   "lon": 6.7509276,
+   "orte": [],
+   "gleise": [
+    187380074,
+    581171036
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 240238653,
+   "lat": 46.9318721,
+   "lon": 6.8129385,
+   "orte": [
+    "plan:bevaix"
+   ],
+   "gleise": [
+    37277976,
+    684421184
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Bevaix",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 240238762,
+   "lat": 46.8595845,
+   "lon": 6.74143,
+   "orte": [
+    "strecke:Gorgier-Saint-Aubin–Concise"
+   ],
+   "gleise": [
+    37884921,
+    184772119,
+    1106301363
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 240238822,
+   "lat": 46.8368981,
+   "lon": 6.6996088,
+   "orte": [
+    "plan:onnens_bonvillars"
+   ],
+   "gleise": [
+    184772134,
+    184785922
+   ],
+   "hauptgleis": true,
+   "strecke": "Concise–Onnens-Bonvillars",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 240238898,
+   "lat": 46.8079338,
+   "lon": 6.6452129,
+   "orte": [
+    "plan:grandson"
+   ],
+   "gleise": [
+    184779527,
+    313153840
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Onnens-Bonvillars",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 240248086,
+   "lat": 47.1275283,
+   "lon": 7.2594236,
+   "orte": [],
+   "gleise": [
+    27796956,
+    146663545,
+    1316186840
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 240248090,
+   "lat": 47.1273184,
+   "lon": 7.2595982,
+   "orte": [],
+   "gleise": [
+    146663545,
+    396551255
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 240248134,
+   "lat": 47.1237276,
+   "lon": 7.2695417,
+   "orte": [],
+   "gleise": [
+    146663545,
+    580150785
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 240248138,
+   "lat": 47.1237648,
+   "lon": 7.2699962,
+   "orte": [],
+   "gleise": [
+    146663545,
+    580146975
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 240248170,
+   "lat": 47.1228695,
+   "lon": 7.2794504,
+   "orte": [],
+   "gleise": [
+    146663545,
+    155817174
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 240248382,
+   "lat": 47.0842661,
+   "lon": 7.3070802,
+   "orte": [],
+   "gleise": [
+    395188859,
+    1092695143,
+    1092695145
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 246111789,
+   "lat": 47.0792544,
+   "lon": 7.2985377,
+   "orte": [],
+   "gleise": [
+    156336629,
+    185265487
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 5785
+  },
+  {
+   "id": 249162307,
+   "lat": 47.0569359,
+   "lon": 7.0588609,
+   "orte": [
+    "plan:le_landeron"
+   ],
+   "gleise": [
+    49785299,
+    184205541,
+    886128198
+   ],
+   "hauptgleis": true,
+   "strecke": "Le Landeron–Cressier",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 249162484,
+   "lat": 47.0916596,
+   "lon": 7.1514051,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    72727507,
+    78060461,
+    255557404
+   ],
+   "hauptgleis": true,
+   "strecke": "Twann–Ligerz",
+   "abstand_strecke_m": 64
+  },
+  {
+   "id": 249162513,
+   "lat": 47.096597,
+   "lon": 7.1656878,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    184195601,
+    255557403,
+    577789304
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Twann",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 251434878,
+   "lat": 46.9489527,
+   "lon": 7.1503545,
+   "orte": [
+    "plan:galmiz"
+   ],
+   "gleise": [
+    128969343,
+    186891759
+   ],
+   "hauptgleis": true,
+   "strecke": "Galmiz–Muntelier-Löwenberg",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 254442500,
+   "lat": 46.9052375,
+   "lon": 6.5840487,
+   "orte": [],
+   "gleise": [
+    61694325,
+    685304413
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Abgang 221",
+   "abstand_strecke_m": 871
+  },
+  {
+   "id": 254506522,
+   "lat": 46.8617486,
+   "lon": 7.2566879,
+   "orte": [],
+   "gleise": [
+    193308757,
+    193308761
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 254510752,
+   "lat": 46.900611,
+   "lon": 7.354749,
+   "orte": [],
+   "gleise": [
+    23501281,
+    191796979
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 262196314,
+   "lat": 47.1234144,
+   "lon": 6.9205169,
+   "orte": [],
+   "gleise": [
+    27433840,
+    157074597,
+    675202299
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 262217986,
+   "lat": 47.1574932,
+   "lon": 7.2643142,
+   "orte": [],
+   "gleise": [
+    24218049,
+    155062831,
+    430167237
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 262217999,
+   "lat": 47.1530267,
+   "lon": 7.260932,
+   "orte": [],
+   "gleise": [
+    36729934,
+    155062832,
+    430167234
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 266382752,
+   "lat": 47.0491959,
+   "lon": 6.8757797,
+   "orte": [
+    "plan:les_hauts_geneveys"
+   ],
+   "gleise": [
+    24497570,
+    679510836,
+    679550132
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 266382756,
+   "lat": 47.0447088,
+   "lon": 6.8727663,
+   "orte": [
+    "plan:les_hauts_geneveys"
+   ],
+   "gleise": [
+    39361732,
+    679550132,
+    1349646554
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 266382885,
+   "lat": 46.9903526,
+   "lon": 6.9140658,
+   "orte": [
+    "strecke:Les Deurres–Neuchâtel Vauseyon"
+   ],
+   "gleise": [
+    49801712,
+    150133740,
+    507891443
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Deurres–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 266382887,
+   "lat": 46.9914752,
+   "lon": 6.917892,
+   "orte": [
+    "plan:neuchatel_vauseyon"
+   ],
+   "gleise": [
+    37214725,
+    507891442,
+    1218245296
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Deurres–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 305460217,
+   "lat": 47.1333943,
+   "lon": 7.2404671,
+   "orte": [],
+   "gleise": [
+    146658731,
+    1229858412,
+    1233576654,
+    1241685446
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1979
+  },
+  {
+   "id": 305460807,
+   "lat": 47.1300438,
+   "lon": 7.2518727,
+   "orte": [],
+   "gleise": [
+    146663546,
+    429148808,
+    1199572638
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 305460810,
+   "lat": 47.1309251,
+   "lon": 7.2475572,
+   "orte": [],
+   "gleise": [
+    173435060,
+    1101531324,
+    1267225303
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 305460814,
+   "lat": 47.1336122,
+   "lon": 7.2394992,
+   "orte": [],
+   "gleise": [
+    146658730,
+    183856091,
+    1241685449,
+    1445094250
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1910
+  },
+  {
+   "id": 307412747,
+   "lat": 46.9126277,
+   "lon": 6.6119322,
+   "orte": [
+    "plan:motiers"
+   ],
+   "gleise": [
+    61695404,
+    696950940,
+    696950941
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Couvet",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 307412771,
+   "lat": 46.9256521,
+   "lon": 6.6382501,
+   "orte": [
+    "plan:couvet"
+   ],
+   "gleise": [
+    156298086,
+    696950942,
+    696950943
+   ],
+   "hauptgleis": true,
+   "strecke": "Couvet–La Presta - Mines d'Asphalte",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 307822670,
+   "lat": 46.877077,
+   "lon": 7.3690589,
+   "orte": [],
+   "gleise": [
+    191729729,
+    191729733,
+    987368930
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 307822686,
+   "lat": 46.8859544,
+   "lon": 7.387254,
+   "orte": [],
+   "gleise": [
+    191724824,
+    627514702,
+    987429784
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 307822687,
+   "lat": 46.88743,
+   "lon": 7.3897411,
+   "orte": [],
+   "gleise": [
+    191710013,
+    191724824,
+    627514701
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 308678323,
+   "lat": 46.9257405,
+   "lon": 7.1165895,
+   "orte": [
+    "plan:murten"
+   ],
+   "gleise": [
+    32211248,
+    33828900,
+    128969348
+   ],
+   "hauptgleis": true,
+   "strecke": "Murten–Muntelier-Löwenberg",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 308678326,
+   "lat": 46.9248267,
+   "lon": 7.1145993,
+   "orte": [
+    "plan:murten"
+   ],
+   "gleise": [
+    33828900,
+    186897457,
+    380542607
+   ],
+   "hauptgleis": true,
+   "strecke": "Murten–Münchenwiler-Courgevaux",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 335689386,
+   "lat": 46.8123604,
+   "lon": 7.1537539,
+   "orte": [],
+   "gleise": [
+    41213080,
+    193644595,
+    998404402
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 335689744,
+   "lat": 46.853076,
+   "lon": 7.1926593,
+   "orte": [],
+   "gleise": [
+    535601334,
+    535601344,
+    535601357
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 339212580,
+   "lat": 46.8394123,
+   "lon": 7.1318398,
+   "orte": [
+    "plan:pensier"
+   ],
+   "gleise": [
+    362102324,
+    362102334,
+    362102338
+   ],
+   "hauptgleis": true,
+   "strecke": "Pensier–Abgang 255",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 355559209,
+   "lat": 46.7827916,
+   "lon": 6.6374405,
+   "orte": [],
+   "gleise": [
+    31763460,
+    33851884,
+    508167118
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1818
+  },
+  {
+   "id": 359125844,
+   "lat": 46.9242744,
+   "lon": 7.1137016,
+   "orte": [
+    "plan:murten"
+   ],
+   "gleise": [
+    31798505,
+    32211248,
+    380542607
+   ],
+   "hauptgleis": true,
+   "strecke": "Murten–Münchenwiler-Courgevaux",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 360421611,
+   "lat": 46.9958258,
+   "lon": 6.9323402,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    32113624,
+    32113630,
+    1052497422
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 360421622,
+   "lat": 46.997855,
+   "lon": 6.9381293,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    33828813,
+    35567579,
+    230328441
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 218
+  },
+  {
+   "id": 360421628,
+   "lat": 46.996302,
+   "lon": 6.9337169,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    32113630,
+    49689316,
+    1219093733
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 360421649,
+   "lat": 46.9958278,
+   "lon": 6.9322252,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    32113632,
+    49689316,
+    1271585757
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 362777940,
+   "lat": 46.9261745,
+   "lon": 7.1174018,
+   "orte": [
+    "plan:murten"
+   ],
+   "gleise": [
+    128969352,
+    689501049,
+    1346422184
+   ],
+   "hauptgleis": true,
+   "strecke": "Murten–Muntelier-Löwenberg",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 369468052,
+   "lat": 46.9236727,
+   "lon": 7.1112681,
+   "orte": [
+    "plan:murten"
+   ],
+   "gleise": [
+    32790096,
+    32790097,
+    32790098
+   ],
+   "hauptgleis": true,
+   "strecke": "Faoug–Murten",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 369468053,
+   "lat": 46.924028,
+   "lon": 7.1124278,
+   "orte": [
+    "plan:murten"
+   ],
+   "gleise": [
+    32790095,
+    32790098,
+    33828899
+   ],
+   "hauptgleis": true,
+   "strecke": "Faoug–Murten",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 392476249,
+   "lat": 46.7809202,
+   "lon": 6.6435248,
+   "orte": [],
+   "gleise": [
+    34223523,
+    34223525,
+    79749149
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2202
+  },
+  {
+   "id": 393419061,
+   "lat": 46.9685127,
+   "lon": 6.8136389,
+   "orte": [
+    "plan:chambrelien"
+   ],
+   "gleise": [
+    27838827,
+    34306342,
+    507891446,
+    679284116
+   ],
+   "hauptgleis": true,
+   "strecke": "Chambrelien–Les Geneveys-sur-Coffrane",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 393419063,
+   "lat": 46.9689234,
+   "lon": 6.8139406,
+   "orte": [
+    "plan:chambrelien"
+   ],
+   "gleise": [
+    34306343,
+    39980751,
+    679284116
+   ],
+   "hauptgleis": true,
+   "strecke": "Chambrelien–Les Geneveys-sur-Coffrane",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 416411158,
+   "lat": 47.0563948,
+   "lon": 6.7423113,
+   "orte": [],
+   "gleise": [
+    50903399,
+    184962572,
+    507890157
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
+   "abstand_strecke_m": 9316
+  },
+  {
+   "id": 416783505,
+   "lat": 46.9983087,
+   "lon": 6.9391534,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35567579,
+    230328438,
+    1219093728
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 311
+  },
+  {
+   "id": 416783508,
+   "lat": 46.9982656,
+   "lon": 6.9391559,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    32113628,
+    35567581,
+    230328441
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 309
+  },
+  {
+   "id": 416783509,
+   "lat": 46.9984294,
+   "lon": 6.939524,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35567581,
+    184331539,
+    1315365883
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 342
+  },
+  {
+   "id": 416783517,
+   "lat": 46.9989426,
+   "lon": 6.9407587,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35567629,
+    579953620,
+    580046575
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 451
+  },
+  {
+   "id": 416783522,
+   "lat": 47.0009187,
+   "lon": 6.9469855,
+   "orte": [],
+   "gleise": [
+    35567630,
+    1199938588
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Saint-Blaise CFF",
+   "abstand_strecke_m": 261
+  },
+  {
+   "id": 416783533,
+   "lat": 47.0009389,
+   "lon": 6.9470543,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    49695777,
+    1150956391,
+    1199938588
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Saint-Blaise CFF",
+   "abstand_strecke_m": 255
+  },
+  {
+   "id": 416783548,
+   "lat": 46.9985225,
+   "lon": 6.9398542,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35567584,
+    579953618,
+    579953619
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 369
+  },
+  {
+   "id": 416783550,
+   "lat": 46.9980153,
+   "lon": 6.9387222,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    184331539,
+    579953618,
+    1219093725
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 267
+  },
+  {
+   "id": 416784036,
+   "lat": 47.0013249,
+   "lon": 6.9482586,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    37300269,
+    49695774,
+    1222936421
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Saint-Blaise CFF",
+   "abstand_strecke_m": 155
+  },
+  {
+   "id": 416784037,
+   "lat": 47.0012976,
+   "lon": 6.9481643,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    37300269,
+    49695777
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Saint-Blaise CFF",
+   "abstand_strecke_m": 162
+  },
+  {
+   "id": 416792779,
+   "lat": 46.9956749,
+   "lon": 6.9319036,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35567918,
+    1052497422,
+    1271585758
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 416792789,
+   "lat": 46.9959158,
+   "lon": 6.9327485,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    32113640,
+    35567917,
+    35567918
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 416792793,
+   "lat": 46.9951543,
+   "lon": 6.9302751,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35545993,
+    35567923,
+    1071302088
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 416792794,
+   "lat": 46.9954881,
+   "lon": 6.9313609,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35434218,
+    35567923,
+    1071302089
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 418017611,
+   "lat": 47.0996468,
+   "lon": 6.8281465,
+   "orte": [],
+   "gleise": [
+    392439311,
+    1052766918,
+    1052766919
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5718
+  },
+  {
+   "id": 418915470,
+   "lat": 46.9656748,
+   "lon": 6.809895,
+   "orte": [
+    "plan:chambrelien"
+   ],
+   "gleise": [
+    34306343,
+    954721708
+   ],
+   "hauptgleis": true,
+   "strecke": "Chambrelien–Corcelles-Peseux",
+   "abstand_strecke_m": 261
+  },
+  {
+   "id": 419859399,
+   "lat": 47.1103389,
+   "lon": 7.3017913,
+   "orte": [],
+   "gleise": [
+    116723014,
+    413158944
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 420299558,
+   "lat": 47.0091511,
+   "lon": 7.0142264,
+   "orte": [
+    "plan:marin_epagnier"
+   ],
+   "gleise": [
+    25648492,
+    35955618,
+    580113156
+   ],
+   "hauptgleis": true,
+   "strecke": "Marin-Epagnier–Zihlbrücke",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 420299566,
+   "lat": 47.0097072,
+   "lon": 7.0072844,
+   "orte": [
+    "plan:marin_epagnier"
+   ],
+   "gleise": [
+    35955618,
+    45581982,
+    580113157
+   ],
+   "hauptgleis": true,
+   "strecke": "Marin-Epagnier–Saint Blaise-Lac",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 420299570,
+   "lat": 47.0095464,
+   "lon": 7.0082453,
+   "orte": [
+    "plan:marin_epagnier"
+   ],
+   "gleise": [
+    35955619,
+    171038115,
+    580113157
+   ],
+   "hauptgleis": true,
+   "strecke": "Marin-Epagnier–Saint Blaise-Lac",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 420299579,
+   "lat": 47.0091478,
+   "lon": 7.0135671,
+   "orte": [
+    "plan:marin_epagnier"
+   ],
+   "gleise": [
+    171038115,
+    580113156,
+    580113158
+   ],
+   "hauptgleis": true,
+   "strecke": "Marin-Epagnier–Zihlbrücke",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 428562507,
+   "lat": 47.0998695,
+   "lon": 6.8295455,
+   "orte": [],
+   "gleise": [
+    36859381,
+    49804624
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5657
+  },
+  {
+   "id": 428562511,
+   "lat": 47.0998555,
+   "lon": 6.8294532,
+   "orte": [],
+   "gleise": [
+    36859381,
+    155134485,
+    392439313
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5661
+  },
+  {
+   "id": 428562548,
+   "lat": 47.0997812,
+   "lon": 6.8289414,
+   "orte": [],
+   "gleise": [
+    49804622,
+    392439313
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5684
+  },
+  {
+   "id": 428562567,
+   "lat": 47.0965414,
+   "lon": 6.8227278,
+   "orte": [],
+   "gleise": [
+    155121905,
+    331860394,
+    331865020
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5812
+  },
+  {
+   "id": 428562597,
+   "lat": 47.0971836,
+   "lon": 6.8236528,
+   "orte": [],
+   "gleise": [
+    155121905,
+    392439312,
+    392439313
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5800
+  },
+  {
+   "id": 430900016,
+   "lat": 46.9537553,
+   "lon": 6.7254817,
+   "orte": [
+    "plan:noiraigue"
+   ],
+   "gleise": [
+    37050294,
+    507897177,
+    971132702
+   ],
+   "hauptgleis": true,
+   "strecke": "Noiraigue–Champ du Moulin",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 430900028,
+   "lat": 46.9550261,
+   "lon": 6.7191459,
+   "orte": [
+    "plan:noiraigue"
+   ],
+   "gleise": [
+    27995033,
+    37050294,
+    507897177
+   ],
+   "hauptgleis": true,
+   "strecke": "Noiraigue–Travers",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 430913847,
+   "lat": 46.9785159,
+   "lon": 6.8701848,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    37136445,
+    49683640,
+    507897173
+   ],
+   "hauptgleis": true,
+   "strecke": "Auvernier–Colombier",
+   "abstand_strecke_m": 470
+  },
+  {
+   "id": 432502722,
+   "lat": 46.9787778,
+   "lon": 6.8714663,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    37585979,
+    187409611,
+    507897172
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 487
+  },
+  {
+   "id": 432502723,
+   "lat": 46.9786557,
+   "lon": 6.8707584,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    37226777,
+    37585978,
+    187409611
+   ],
+   "hauptgleis": true,
+   "strecke": "Auvernier–Colombier",
+   "abstand_strecke_m": 514
+  },
+  {
+   "id": 432502733,
+   "lat": 46.9784883,
+   "lon": 6.8695443,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    37585976,
+    37585978,
+    507897174
+   ],
+   "hauptgleis": true,
+   "strecke": "Bôle–Auvernier",
+   "abstand_strecke_m": 434
+  },
+  {
+   "id": 432502741,
+   "lat": 46.9791967,
+   "lon": 6.8741216,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    49683556,
+    49683560,
+    1104398025
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 280
+  },
+  {
+   "id": 432502743,
+   "lat": 46.9789435,
+   "lon": 6.8726752,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    37585979,
+    49683560,
+    507897173
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 393
+  },
+  {
+   "id": 432502754,
+   "lat": 46.9798215,
+   "lon": 6.8793437,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    37585980,
+    49683552
+   ],
+   "hauptgleis": true,
+   "strecke": "Bôle–Auvernier",
+   "abstand_strecke_m": 1164
+  },
+  {
+   "id": 432502758,
+   "lat": 46.9797465,
+   "lon": 6.8806633,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    49683552,
+    184176344,
+    1071335532
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 433343687,
+   "lat": 46.9926755,
+   "lon": 6.9221187,
+   "orte": [
+    "plan:neuchatel_vauseyon"
+   ],
+   "gleise": [
+    26253736,
+    580054970,
+    580054988
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 433555385,
+   "lat": 46.9703343,
+   "lon": 6.8561077,
+   "orte": [
+    "plan:colombier"
+   ],
+   "gleise": [
+    49447813,
+    683964670,
+    1104398029
+   ],
+   "hauptgleis": true,
+   "strecke": "Auvernier–Colombier",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 434086856,
+   "lat": 47.0969534,
+   "lon": 6.8233364,
+   "orte": [],
+   "gleise": [
+    155121905,
+    331865023
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5804
+  },
+  {
+   "id": 434086864,
+   "lat": 47.0976414,
+   "lon": 6.8246782,
+   "orte": [],
+   "gleise": [
+    37256820,
+    155134485,
+    331860394
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5771
+  },
+  {
+   "id": 434342830,
+   "lat": 46.9326548,
+   "lon": 6.8134982,
+   "orte": [
+    "plan:bevaix"
+   ],
+   "gleise": [
+    37277976,
+    684421185,
+    684421188
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Bevaix",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 434342847,
+   "lat": 46.929626,
+   "lon": 6.8115514,
+   "orte": [
+    "plan:bevaix"
+   ],
+   "gleise": [
+    37277980,
+    49168394,
+    684421186
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Bevaix",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 443249140,
+   "lat": 46.9013775,
+   "lon": 6.7843454,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    37787882,
+    42761846,
+    1271585759
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Bevaix",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 443249143,
+   "lat": 46.9008206,
+   "lon": 6.7835366,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    37787882,
+    42761848,
+    1271585760
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Bevaix",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 443249145,
+   "lat": 46.9006929,
+   "lon": 6.7833339,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    42761850,
+    684645117,
+    1271585760
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Bevaix",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 443249157,
+   "lat": 46.8966508,
+   "lon": 6.7768524,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    42761854,
+    184653998,
+    684645118
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 443249177,
+   "lat": 46.8990306,
+   "lon": 6.7808316,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    37787885,
+    184653998,
+    684645120
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 468098347,
+   "lat": 47.0153129,
+   "lon": 6.985239,
+   "orte": [
+    "plan:saint_blaise_cff"
+   ],
+   "gleise": [
+    39127424,
+    49773692,
+    580083435
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Saint-Blaise CFF",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 468197673,
+   "lat": 47.0359036,
+   "lon": 7.0188898,
+   "orte": [
+    "plan:cornaux"
+   ],
+   "gleise": [
+    1047225768,
+    1047225770,
+    1230148583
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Saint-Blaise CFF",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 468321644,
+   "lat": 47.0430982,
+   "lon": 7.0279698,
+   "orte": [
+    "plan:cornaux"
+   ],
+   "gleise": [
+    1047225773,
+    1047225774,
+    1047683018
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Cressier",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 468321675,
+   "lat": 47.0437458,
+   "lon": 7.0290853,
+   "orte": [
+    "plan:cornaux"
+   ],
+   "gleise": [
+    49776110,
+    1047225775,
+    1047683017
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Cressier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 468396891,
+   "lat": 47.0579591,
+   "lon": 7.0728138,
+   "orte": [
+    "plan:le_landeron"
+   ],
+   "gleise": [
+    39832533,
+    528742560,
+    528756767
+   ],
+   "hauptgleis": true,
+   "strecke": "Le Landeron–La Neuveville",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 471169184,
+   "lat": 47.0581572,
+   "lon": 7.0738123,
+   "orte": [
+    "plan:le_landeron"
+   ],
+   "gleise": [
+    49785302,
+    528756760,
+    528756767
+   ],
+   "hauptgleis": true,
+   "strecke": "Le Landeron–La Neuveville",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 471596482,
+   "lat": 47.0172599,
+   "lon": 6.8538855,
+   "orte": [
+    "plan:les_geneveys_sur_coffrane"
+   ],
+   "gleise": [
+    51951505,
+    184955033,
+    507891447
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 471599277,
+   "lat": 47.0487989,
+   "lon": 6.8756062,
+   "orte": [
+    "plan:les_hauts_geneveys"
+   ],
+   "gleise": [
+    39361732,
+    679510836,
+    679510857
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 479280063,
+   "lat": 46.9827598,
+   "lon": 6.881235,
+   "orte": [
+    "plan:corcelles_peseux"
+   ],
+   "gleise": [
+    49801560,
+    50826314,
+    680520074
+   ],
+   "hauptgleis": true,
+   "strecke": "Chambrelien–Corcelles-Peseux",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 479280066,
+   "lat": 46.9831261,
+   "lon": 6.8877029,
+   "orte": [
+    "plan:corcelles_peseux"
+   ],
+   "gleise": [
+    35536176,
+    49801559,
+    507891444
+   ],
+   "hauptgleis": true,
+   "strecke": "Corcelles-Peseux–Les Deurres",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 482736979,
+   "lat": 46.9400129,
+   "lon": 6.6728581,
+   "orte": [
+    "plan:travers"
+   ],
+   "gleise": [
+    153970769,
+    431913937,
+    1071302090
+   ],
+   "hauptgleis": true,
+   "strecke": "Noiraigue–Travers",
+   "abstand_strecke_m": 370
+  },
+  {
+   "id": 482736980,
+   "lat": 46.9401776,
+   "lon": 6.6730202,
+   "orte": [
+    "plan:travers"
+   ],
+   "gleise": [
+    27994981,
+    48024573,
+    1071302090
+   ],
+   "hauptgleis": true,
+   "strecke": "Noiraigue–Travers",
+   "abstand_strecke_m": 348
+  },
+  {
+   "id": 482736987,
+   "lat": 46.939377,
+   "lon": 6.6721302,
+   "orte": [
+    "plan:travers"
+   ],
+   "gleise": [
+    153970769,
+    184057390,
+    507897181
+   ],
+   "hauptgleis": true,
+   "strecke": "Travers–La Presta - Mines d'Asphalte",
+   "abstand_strecke_m": 406
+  },
+  {
+   "id": 482736992,
+   "lat": 46.9412269,
+   "lon": 6.6741332,
+   "orte": [
+    "plan:travers"
+   ],
+   "gleise": [
+    40109671,
+    184057390,
+    350949704
+   ],
+   "hauptgleis": true,
+   "strecke": "Travers–La Presta - Mines d'Asphalte",
+   "abstand_strecke_m": 644
+  },
+  {
+   "id": 482737002,
+   "lat": 46.9428723,
+   "lon": 6.6783446,
+   "orte": [
+    "plan:travers"
+   ],
+   "gleise": [
+    27995034,
+    507897178,
+    507897179
+   ],
+   "hauptgleis": true,
+   "strecke": "Noiraigue–Travers",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 482741489,
+   "lat": 46.9224605,
+   "lon": 6.6342239,
+   "orte": [
+    "plan:couvet"
+   ],
+   "gleise": [
+    40109981,
+    156298086,
+    696950943
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Couvet",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 482741524,
+   "lat": 46.9045795,
+   "lon": 6.5798601,
+   "orte": [],
+   "gleise": [
+    696949997,
+    696949998,
+    1474283843
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Abgang 221",
+   "abstand_strecke_m": 1194
+  },
+  {
+   "id": 529428549,
+   "lat": 46.9462883,
+   "lon": 7.4074236,
+   "orte": [],
+   "gleise": [
+    59343268,
+    176505622,
+    176525632
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 1818
+  },
+  {
+   "id": 534709416,
+   "lat": 46.9001554,
+   "lon": 6.7825529,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    42761849,
+    1292426421,
+    1292426422
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Bevaix",
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 569100123,
+   "lat": 46.9746544,
+   "lon": 7.1922362,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    44889470,
+    380966231,
+    1288904563,
+    1346422182
+   ],
+   "hauptgleis": true,
+   "strecke": "Gümmenen–Kerzers",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 569100720,
+   "lat": 46.9724599,
+   "lon": 7.1929389,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    108434317,
+    380966237,
+    585416587
+   ],
+   "hauptgleis": true,
+   "strecke": "Gümmenen–Kerzers",
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 569100757,
+   "lat": 46.9732529,
+   "lon": 7.1926095,
+   "orte": [],
+   "gleise": [
+    146406262,
+    380966237
+   ],
+   "hauptgleis": true,
+   "strecke": "Gümmenen–Kerzers",
+   "abstand_strecke_m": 6,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 569101885,
+   "lat": 46.9437021,
+   "lon": 7.2332354,
+   "orte": [
+    "plan:gummenen"
+   ],
+   "gleise": [
+    53012331,
+    121816269,
+    572527064
+   ],
+   "hauptgleis": true,
+   "strecke": "Gümmenen–Kerzers",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 575059481,
+   "lat": 47.0501122,
+   "lon": 6.7271675,
+   "orte": [],
+   "gleise": [
+    45277703,
+    184963706,
+    675225220
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
+   "abstand_strecke_m": 10193
+  },
+  {
+   "id": 575059494,
+   "lat": 47.0502419,
+   "lon": 6.7276027,
+   "orte": [],
+   "gleise": [
+    45277704,
+    675225220,
+    675225221
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
+   "abstand_strecke_m": 10166
+  },
+  {
+   "id": 575097054,
+   "lat": 46.9712894,
+   "lon": 6.8457205,
+   "orte": [
+    "plan:bole"
+   ],
+   "gleise": [
+    45279438,
+    49448902
+   ],
+   "hauptgleis": true,
+   "strecke": "Bôle–Auvernier",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 610650680,
+   "lat": 46.9425752,
+   "lon": 6.6770099,
+   "orte": [
+    "plan:travers"
+   ],
+   "gleise": [
+    40109671,
+    40266403,
+    507897179
+   ],
+   "hauptgleis": true,
+   "strecke": "Travers–La Presta - Mines d'Asphalte",
+   "abstand_strecke_m": 908
+  },
+  {
+   "id": 623768127,
+   "lat": 46.9587407,
+   "lon": 6.8324155,
+   "orte": [
+    "plan:boudry"
+   ],
+   "gleise": [
+    49170688,
+    683973531,
+    1104398038
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Bevaix",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 628087095,
+   "lat": 46.9627761,
+   "lon": 6.8411392,
+   "orte": [
+    "plan:boudry",
+    "plan:colombier"
+   ],
+   "gleise": [
+    37226946,
+    184648385,
+    1104398036
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Colombier",
+   "abstand_strecke_m": 0,
+   "befund": "HT8a"
+  },
+  {
+   "id": 628087097,
+   "lat": 46.9630306,
+   "lon": 6.8422196,
+   "orte": [
+    "plan:boudry",
+    "plan:colombier"
+   ],
+   "gleise": [
+    37226946,
+    683965122,
+    1104398035
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Colombier",
+   "abstand_strecke_m": 5,
+   "befund": "HT8a"
+  },
+  {
+   "id": 628087128,
+   "lat": 46.9647099,
+   "lon": 6.8455383,
+   "orte": [
+    "plan:colombier"
+   ],
+   "gleise": [
+    49447819,
+    507897671,
+    683965122
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Colombier",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 628087247,
+   "lat": 46.9697477,
+   "lon": 6.8547795,
+   "orte": [
+    "plan:colombier"
+   ],
+   "gleise": [
+    49447815,
+    49447825,
+    1104398030
+   ],
+   "hauptgleis": true,
+   "strecke": "Auvernier–Colombier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 628087253,
+   "lat": 46.9697535,
+   "lon": 6.854799,
+   "orte": [
+    "plan:colombier"
+   ],
+   "gleise": [
+    49447813,
+    1104398030
+   ],
+   "hauptgleis": true,
+   "strecke": "Auvernier–Colombier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 631505831,
+   "lat": 46.9852781,
+   "lon": 6.9071648,
+   "orte": [
+    "plan:serrieres"
+   ],
+   "gleise": [
+    507897166,
+    507897168,
+    507897169
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 631505851,
+   "lat": 46.9858753,
+   "lon": 6.9088272,
+   "orte": [
+    "plan:serrieres"
+   ],
+   "gleise": [
+    157267597,
+    507897170,
+    1104427583
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 631515016,
+   "lat": 46.978881,
+   "lon": 6.8720659,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    49683553,
+    49683555,
+    507897172
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 440
+  },
+  {
+   "id": 631515017,
+   "lat": 46.9791278,
+   "lon": 6.8732577,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    49683555,
+    507897174
+   ],
+   "hauptgleis": true,
+   "strecke": "Bôle–Auvernier",
+   "abstand_strecke_m": 710
+  },
+  {
+   "id": 631515516,
+   "lat": 46.9787607,
+   "lon": 6.8713676,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    49683640,
+    187409611
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 495
+  },
+  {
+   "id": 631547184,
+   "lat": 46.959486,
+   "lon": 6.7703679,
+   "orte": [
+    "plan:champ_du_moulin"
+   ],
+   "gleise": [
+    37051495,
+    49685156,
+    507897175
+   ],
+   "hauptgleis": true,
+   "strecke": "Noiraigue–Champ du Moulin",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 631547245,
+   "lat": 46.9606347,
+   "lon": 6.7777071,
+   "orte": [
+    "plan:champ_du_moulin"
+   ],
+   "gleise": [
+    37051495,
+    49685156,
+    507897176
+   ],
+   "hauptgleis": true,
+   "strecke": "Champ du Moulin–Bôle",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 631567415,
+   "lat": 46.992979,
+   "lon": 6.9235952,
+   "orte": [
+    "plan:neuchatel_vauseyon"
+   ],
+   "gleise": [
+    35434220,
+    580054970,
+    580054976
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 631631038,
+   "lat": 46.9958038,
+   "lon": 6.9321574,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    35545993,
+    507898420,
+    1271585757
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 631669656,
+   "lat": 46.9986746,
+   "lon": 6.9400748,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    184331530,
+    579953620,
+    1315365883
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 391
+  },
+  {
+   "id": 631669666,
+   "lat": 46.999113,
+   "lon": 6.9412411,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    49695773,
+    580046575,
+    1222936425
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 492
+  },
+  {
+   "id": 631669669,
+   "lat": 46.9994448,
+   "lon": 6.9423267,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    49695773,
+    579953619,
+    1222936424
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 582
+  },
+  {
+   "id": 632385979,
+   "lat": 47.0092382,
+   "lon": 7.0333058,
+   "orte": [
+    "plan:zihlbruecke"
+   ],
+   "gleise": [
+    27821631,
+    108258345,
+    180601994
+   ],
+   "hauptgleis": true,
+   "strecke": "Gampelen–Zihlbrücke",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 632441560,
+   "lat": 47.0358777,
+   "lon": 7.0187889,
+   "orte": [
+    "plan:cornaux"
+   ],
+   "gleise": [
+    49776111,
+    1047225770
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Saint-Blaise CFF",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 632441562,
+   "lat": 47.0356183,
+   "lon": 7.0176681,
+   "orte": [
+    "plan:cornaux"
+   ],
+   "gleise": [
+    49776111,
+    1047225769,
+    1230148584
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Saint-Blaise CFF",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 632441737,
+   "lat": 47.0409605,
+   "lon": 7.0249414,
+   "orte": [
+    "plan:cornaux"
+   ],
+   "gleise": [
+    49776112,
+    184206805,
+    1047704683
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Cressier",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 632441750,
+   "lat": 47.043232,
+   "lon": 7.0282157,
+   "orte": [
+    "plan:cornaux"
+   ],
+   "gleise": [
+    49776110,
+    1047225774,
+    1047683019
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Cressier",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 632541287,
+   "lat": 47.0584149,
+   "lon": 7.0753415,
+   "orte": [
+    "plan:le_landeron"
+   ],
+   "gleise": [
+    49785302,
+    528742555,
+    528756764
+   ],
+   "hauptgleis": true,
+   "strecke": "Le Landeron–La Neuveville",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 632750916,
+   "lat": 46.9826976,
+   "lon": 6.8806823,
+   "orte": [
+    "plan:corcelles_peseux"
+   ],
+   "gleise": [
+    49801558,
+    507891445,
+    680520074
+   ],
+   "hauptgleis": true,
+   "strecke": "Chambrelien–Corcelles-Peseux",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 632829978,
+   "lat": 47.0976995,
+   "lon": 6.8247799,
+   "orte": [],
+   "gleise": [
+    155134483,
+    155134485
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5769
+  },
+  {
+   "id": 632830035,
+   "lat": 47.0996601,
+   "lon": 6.8282085,
+   "orte": [],
+   "gleise": [
+    49804622,
+    1052766919,
+    1237351981
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5715
+  },
+  {
+   "id": 632830054,
+   "lat": 47.0997586,
+   "lon": 6.828953,
+   "orte": [],
+   "gleise": [
+    49804590,
+    155134485
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5681
+  },
+  {
+   "id": 632830072,
+   "lat": 47.0999598,
+   "lon": 6.8305117,
+   "orte": [],
+   "gleise": [
+    35541539,
+    49804624,
+    1237351981
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5611
+  },
+  {
+   "id": 649104839,
+   "lat": 47.0590613,
+   "lon": 6.7481061,
+   "orte": [],
+   "gleise": [
+    50903399,
+    184962572,
+    184963710
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
+   "abstand_strecke_m": 8994
+  },
+  {
+   "id": 662607448,
+   "lat": 47.0130343,
+   "lon": 6.8526349,
+   "orte": [
+    "plan:les_geneveys_sur_coffrane"
+   ],
+   "gleise": [
+    51951505,
+    184955016,
+    507891447
+   ],
+   "hauptgleis": true,
+   "strecke": "Chambrelien–Les Geneveys-sur-Coffrane",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 664509705,
+   "lat": 46.9415167,
+   "lon": 7.4135891,
+   "orte": [],
+   "gleise": [
+    56651931,
+    176525624,
+    625220065
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 664509720,
+   "lat": 46.9413377,
+   "lon": 7.4148724,
+   "orte": [],
+   "gleise": [
+    52160424,
+    190602178
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 664509728,
+   "lat": 46.9423537,
+   "lon": 7.410215,
+   "orte": [],
+   "gleise": [
+    176525624,
+    380134333,
+    625220059
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 664509771,
+   "lat": 46.9410482,
+   "lon": 7.4163702,
+   "orte": [],
+   "gleise": [
+    52160424,
+    190602176
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 664509775,
+   "lat": 46.9406705,
+   "lon": 7.4179392,
+   "orte": [],
+   "gleise": [
+    52160427,
+    190602178,
+    625220071
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 665342604,
+   "lat": 46.941748,
+   "lon": 7.4128147,
+   "orte": [],
+   "gleise": [
+    52284737,
+    56651960,
+    625220065
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 665342611,
+   "lat": 46.9416377,
+   "lon": 7.4131262,
+   "orte": [],
+   "gleise": [
+    52284735,
+    176525624
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 665342621,
+   "lat": 46.9413604,
+   "lon": 7.4147691,
+   "orte": [],
+   "gleise": [
+    52160423,
+    56651960,
+    190602178
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 665342622,
+   "lat": 46.9423871,
+   "lon": 7.4102329,
+   "orte": [],
+   "gleise": [
+    56651955,
+    380134342,
+    625220056
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 665342631,
+   "lat": 46.9422016,
+   "lon": 7.4109075,
+   "orte": [],
+   "gleise": [
+    52160423,
+    52284737,
+    380134333,
+    380134342
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 665343042,
+   "lat": 46.9467034,
+   "lon": 7.4097518,
+   "orte": [],
+   "gleise": [
+    59343285,
+    176525627,
+    194061353
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 1998
+  },
+  {
+   "id": 665343044,
+   "lat": 46.9467625,
+   "lon": 7.4097878,
+   "orte": [],
+   "gleise": [
+    176525632,
+    194061352,
+    625220062
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2001
+  },
+  {
+   "id": 665343064,
+   "lat": 46.9484982,
+   "lon": 7.4124625,
+   "orte": [],
+   "gleise": [
+    1013418501,
+    1041675844,
+    1052497423
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2227
+  },
+  {
+   "id": 665343075,
+   "lat": 46.9501152,
+   "lon": 7.4149842,
+   "orte": [],
+   "gleise": [
+    52284734,
+    827945369,
+    1041675844
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2449
+  },
+  {
+   "id": 708527342,
+   "lat": 46.9495816,
+   "lon": 7.4142093,
+   "orte": [],
+   "gleise": [
+    56651935,
+    827945369
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2379
+  },
+  {
+   "id": 708527558,
+   "lat": 46.9501931,
+   "lon": 7.4154525,
+   "orte": [],
+   "gleise": [
+    59355660
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2486
+  },
+  {
+   "id": 708527921,
+   "lat": 46.9462446,
+   "lon": 7.4068603,
+   "orte": [],
+   "gleise": [
+    59343260,
+    59343273,
+    1239333441
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 1775
+  },
+  {
+   "id": 718484463,
+   "lat": 46.942382,
+   "lon": 7.4100798,
+   "orte": [],
+   "gleise": [
+    57890911,
+    57977135,
+    625220059
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 718484510,
+   "lat": 46.9426168,
+   "lon": 7.4091931,
+   "orte": [],
+   "gleise": [
+    57890911,
+    57977138,
+    625220056
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 721019912,
+   "lat": 46.9471687,
+   "lon": 7.4108744,
+   "orte": [],
+   "gleise": [
+    56651964,
+    58114020,
+    1052453111
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 725338362,
+   "lat": 46.9472207,
+   "lon": 7.4107951,
+   "orte": [],
+   "gleise": [
+    58528233,
+    194061353,
+    380130841
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2082
+  },
+  {
+   "id": 725338431,
+   "lat": 46.9463457,
+   "lon": 7.4086803,
+   "orte": [],
+   "gleise": [
+    58114022,
+    625220062
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 725338472,
+   "lat": 46.9473867,
+   "lon": 7.4109674,
+   "orte": [],
+   "gleise": [
+    58528252,
+    1052497423
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2097
+  },
+  {
+   "id": 725338663,
+   "lat": 46.9497935,
+   "lon": 7.4146248,
+   "orte": [],
+   "gleise": [
+    58528242,
+    176500258,
+    1052453112
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 725338794,
+   "lat": 46.9492748,
+   "lon": 7.4137203,
+   "orte": [],
+   "gleise": [
+    56651935,
+    58528242,
+    1052497424
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2336
+  },
+  {
+   "id": 725338925,
+   "lat": 46.9464443,
+   "lon": 7.4090547,
+   "orte": [],
+   "gleise": [
+    4873771,
+    58114022
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 736035897,
+   "lat": 46.9462675,
+   "lon": 7.4058836,
+   "orte": [],
+   "gleise": [
+    59343273,
+    176505622,
+    1042016413
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 1701
+  },
+  {
+   "id": 768920927,
+   "lat": 46.905154,
+   "lon": 6.5832083,
+   "orte": [],
+   "gleise": [
+    696949995,
+    696949996,
+    696950007
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Abgang 221",
+   "abstand_strecke_m": 935
+  },
+  {
+   "id": 768920999,
+   "lat": 46.9051784,
+   "lon": 6.5836317,
+   "orte": [],
+   "gleise": [
+    685304413,
+    696949997,
+    696950007
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Abgang 221",
+   "abstand_strecke_m": 903
+  },
+  {
+   "id": 768931676,
+   "lat": 46.9125407,
+   "lon": 6.6115208,
+   "orte": [
+    "plan:motiers"
+   ],
+   "gleise": [
+    696950940
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Couvet",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 768931702,
+   "lat": 46.9114633,
+   "lon": 6.6097241,
+   "orte": [
+    "plan:motiers"
+   ],
+   "gleise": [
+    696950940
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Abgang 221",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 768931731,
+   "lat": 46.9113213,
+   "lon": 6.6095822,
+   "orte": [
+    "plan:motiers"
+   ],
+   "gleise": [
+    61695404,
+    685304413,
+    696950940
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Abgang 221",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 930731333,
+   "lat": 46.7840137,
+   "lon": 6.6352718,
+   "orte": [],
+   "gleise": [
+    79749151,
+    79756610,
+    1417591584
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1638
+  },
+  {
+   "id": 930731501,
+   "lat": 46.786783,
+   "lon": 6.6332178,
+   "orte": [],
+   "gleise": [
+    184796219,
+    322912797
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1302
+  },
+  {
+   "id": 930767945,
+   "lat": 46.7825262,
+   "lon": 6.6381289,
+   "orte": [],
+   "gleise": [
+    31763461,
+    508167117,
+    508167118
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1864
+  },
+  {
+   "id": 930922135,
+   "lat": 46.7806811,
+   "lon": 6.64446,
+   "orte": [],
+   "gleise": [
+    79760650,
+    79760651
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2261
+  },
+  {
+   "id": 930922268,
+   "lat": 46.7808731,
+   "lon": 6.6440609,
+   "orte": [],
+   "gleise": [
+    23365473,
+    79760629,
+    1190923020
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2227
+  },
+  {
+   "id": 930922457,
+   "lat": 46.7809091,
+   "lon": 6.6435665,
+   "orte": [],
+   "gleise": [
+    34223523,
+    79760615
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2205
+  },
+  {
+   "id": 930922480,
+   "lat": 46.7804486,
+   "lon": 6.6456534,
+   "orte": [],
+   "gleise": [
+    23365466,
+    33851883,
+    79760650
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2331
+  },
+  {
+   "id": 930937202,
+   "lat": 46.7803128,
+   "lon": 6.646257,
+   "orte": [],
+   "gleise": [
+    23365466,
+    79761194
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2368
+  },
+  {
+   "id": 930937213,
+   "lat": 46.7805155,
+   "lon": 6.645548,
+   "orte": [],
+   "gleise": [
+    23365473,
+    79761194
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2320
+  },
+  {
+   "id": 930937229,
+   "lat": 46.7800835,
+   "lon": 6.647434,
+   "orte": [],
+   "gleise": [
+    23365473,
+    184802869,
+    1240849476
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2439
+  },
+  {
+   "id": 930937294,
+   "lat": 46.7808328,
+   "lon": 6.6442113,
+   "orte": [],
+   "gleise": [
+    23365473,
+    79761190
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2237
+  },
+  {
+   "id": 1156502245,
+   "lat": 46.9284963,
+   "lon": 7.4180736,
+   "orte": [],
+   "gleise": [
+    23632239,
+    100034824
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1242293755,
+   "lat": 47.0002607,
+   "lon": 7.0964928,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    108247243,
+    108247245,
+    282851493
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Gampelen",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1242293763,
+   "lat": 46.9990106,
+   "lon": 7.1027549,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    108247241,
+    282850256,
+    282850266
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Müntschemier",
+   "abstand_strecke_m": 103
+  },
+  {
+   "id": 1244208593,
+   "lat": 46.97786,
+   "lon": 7.1876449,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    108434316,
+    380141992,
+    380966234
+   ],
+   "hauptgleis": true,
+   "strecke": "Kerzers–Müntschemier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1244528391,
+   "lat": 46.945641,
+   "lon": 7.3868459,
+   "orte": [],
+   "gleise": [
+    108469842,
+    689627372,
+    689627378
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 255
+  },
+  {
+   "id": 1244528397,
+   "lat": 46.9330324,
+   "lon": 7.2920342,
+   "orte": [
+    "plan:rosshausern"
+   ],
+   "gleise": [
+    572529485,
+    586385835,
+    621502355
+   ],
+   "hauptgleis": true,
+   "strecke": "Gümmenen–Rosshäusern",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1244528409,
+   "lat": 46.9464425,
+   "lon": 7.3934362,
+   "orte": [],
+   "gleise": [
+    176634872,
+    539403161,
+    1042679940
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 763
+  },
+  {
+   "id": 1244528420,
+   "lat": 46.9421921,
+   "lon": 7.3414846,
+   "orte": [
+    "plan:riedbach"
+   ],
+   "gleise": [
+    176540342,
+    586391653,
+    586391654
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Riedbach",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1283055799,
+   "lat": 46.973767,
+   "lon": 7.1924793,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    113019789,
+    380966237,
+    1288904563
+   ],
+   "hauptgleis": true,
+   "strecke": "Gümmenen–Kerzers",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1283055801,
+   "lat": 46.9746207,
+   "lon": 7.1925135,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    27342734,
+    113019789,
+    1288904564,
+    1288904565
+   ],
+   "hauptgleis": true,
+   "strecke": "Galmiz–Kerzers",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1296522382,
+   "lat": 46.9239329,
+   "lon": 7.4143661,
+   "orte": [],
+   "gleise": [
+    114451681,
+    114451690,
+    990161136
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1296522451,
+   "lat": 46.9251669,
+   "lon": 7.4154389,
+   "orte": [],
+   "gleise": [
+    114451681,
+    114451685,
+    507939257
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1296522463,
+   "lat": 46.9256377,
+   "lon": 7.4157508,
+   "orte": [],
+   "gleise": [
+    23632239,
+    114451690,
+    507939257
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1316031530,
+   "lat": 47.1459541,
+   "lon": 7.2735811,
+   "orte": [],
+   "gleise": [
+    116807936,
+    173082334,
+    1445957801
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1352967713,
+   "lat": 46.8428607,
+   "lon": 7.1372466,
+   "orte": [
+    "plan:pensier"
+   ],
+   "gleise": [
+    128492269,
+    362102334,
+    362102338
+   ],
+   "hauptgleis": true,
+   "strecke": "Courtepin–Pensier",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1353918245,
+   "lat": 46.8689888,
+   "lon": 7.1220781,
+   "orte": [
+    "plan:courtepin"
+   ],
+   "gleise": [
+    30672940,
+    362102337,
+    380542608
+   ],
+   "hauptgleis": true,
+   "strecke": "Courtepin–Cressier FR",
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1360518538,
+   "lat": 46.9335461,
+   "lon": 7.2940198,
+   "orte": [
+    "plan:rosshausern"
+   ],
+   "gleise": [
+    56651940,
+    171215661,
+    621502355
+   ],
+   "hauptgleis": true,
+   "strecke": "Gümmenen–Rosshäusern",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1419909112,
+   "lat": 46.8166314,
+   "lon": 7.1233912,
+   "orte": [],
+   "gleise": [
+    128492265,
+    128492266,
+    753696420
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1419909126,
+   "lat": 46.7829403,
+   "lon": 7.0676788,
+   "orte": [],
+   "gleise": [
+    277846509,
+    277846526,
+    1011559762
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1419909501,
+   "lat": 46.8304135,
+   "lon": 7.0594137,
+   "orte": [],
+   "gleise": [
+    193696757,
+    380552768
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1419909520,
+   "lat": 46.8311192,
+   "lon": 7.0623943,
+   "orte": [],
+   "gleise": [
+    193688795,
+    380552768,
+    380552771
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1423830980,
+   "lat": 46.926011,
+   "lon": 7.1170323,
+   "orte": [
+    "plan:murten"
+   ],
+   "gleise": [
+    128969340,
+    128969348,
+    689501049
+   ],
+   "hauptgleis": true,
+   "strecke": "Murten–Muntelier-Löwenberg",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1423831253,
+   "lat": 46.9412264,
+   "lon": 7.1380649,
+   "orte": [
+    "plan:muntelier_lowenberg"
+   ],
+   "gleise": [
+    128969332,
+    128969338,
+    128969352
+   ],
+   "hauptgleis": true,
+   "strecke": "Galmiz–Muntelier-Löwenberg",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1425181998,
+   "lat": 46.9980171,
+   "lon": 7.1077658,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    129118894,
+    282850266,
+    413135391
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Müntschemier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1425220174,
+   "lat": 46.9098674,
+   "lon": 7.1183393,
+   "orte": [
+    "plan:munchenwiler_courgevaux"
+   ],
+   "gleise": [
+    129123293,
+    362102322,
+    362102333
+   ],
+   "hauptgleis": true,
+   "strecke": "Cressier FR–Münchenwiler-Courgevaux",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1427022728,
+   "lat": 46.8218145,
+   "lon": 6.9427732,
+   "orte": [],
+   "gleise": [
+    140658916,
+    186818940,
+    470629289
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1427022751,
+   "lat": 46.8222517,
+   "lon": 6.943251,
+   "orte": [],
+   "gleise": [
+    186864800,
+    186899527,
+    470629284,
+    470629289
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3284
+  },
+  {
+   "id": 1427022787,
+   "lat": 46.8243224,
+   "lon": 6.9450388,
+   "orte": [],
+   "gleise": [
+    186888753,
+    470629290,
+    470629291
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3021
+  },
+  {
+   "id": 1447082278,
+   "lat": 46.8400951,
+   "lon": 6.8566917,
+   "orte": [],
+   "gleise": [
+    306378561
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1514802619,
+   "lat": 47.146851,
+   "lon": 7.274963,
+   "orte": [],
+   "gleise": [
+    151742936,
+    173082334,
+    496969596
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1516461405,
+   "lat": 46.8179147,
+   "lon": 6.9379282,
+   "orte": [],
+   "gleise": [
+    186818937,
+    380552766,
+    470629287
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3912
+  },
+  {
+   "id": 1516461431,
+   "lat": 46.8181762,
+   "lon": 6.9382565,
+   "orte": [],
+   "gleise": [
+    186818937,
+    547083125,
+    1136504385
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3874
+  },
+  {
+   "id": 1516461432,
+   "lat": 46.8183594,
+   "lon": 6.9385627,
+   "orte": [],
+   "gleise": [
+    470629287,
+    547051835
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3843
+  },
+  {
+   "id": 1516461439,
+   "lat": 46.8185324,
+   "lon": 6.9388269,
+   "orte": [],
+   "gleise": [
+    138315524,
+    186816599,
+    470629287
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3816
+  },
+  {
+   "id": 1519295703,
+   "lat": 47.136697,
+   "lon": 7.2592166,
+   "orte": [],
+   "gleise": [
+    147156792,
+    380861748,
+    380870059
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1519295721,
+   "lat": 47.1404915,
+   "lon": 7.2629717,
+   "orte": [],
+   "gleise": [
+    138551642,
+    155050696,
+    496969607
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1519295724,
+   "lat": 47.1410398,
+   "lon": 7.263617,
+   "orte": [],
+   "gleise": [
+    496958750,
+    496969607,
+    792459130,
+    792472887
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1519295748,
+   "lat": 47.1425288,
+   "lon": 7.2666089,
+   "orte": [],
+   "gleise": [
+    1001865452,
+    1001974976,
+    1267225325
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1519295778,
+   "lat": 47.1454166,
+   "lon": 7.2727764,
+   "orte": [],
+   "gleise": [
+    687183581,
+    1267225324,
+    1445957800
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1519295787,
+   "lat": 47.1457322,
+   "lon": 7.2732219,
+   "orte": [],
+   "gleise": [
+    687181932,
+    1001974510,
+    1267225324
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1519472917,
+   "lat": 46.8169742,
+   "lon": 6.9365211,
+   "orte": [],
+   "gleise": [
+    138315528,
+    138569056
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1519472928,
+   "lat": 46.8171665,
+   "lon": 6.9369762,
+   "orte": [],
+   "gleise": [
+    138569070,
+    267656059,
+    267656060
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 4022
+  },
+  {
+   "id": 1519472954,
+   "lat": 46.8177724,
+   "lon": 6.9377492,
+   "orte": [],
+   "gleise": [
+    138569066,
+    267656060,
+    380552766
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3933
+  },
+  {
+   "id": 1534580859,
+   "lat": 47.1473253,
+   "lon": 7.2758632,
+   "orte": [],
+   "gleise": [
+    151742934,
+    1267225323,
+    1319270873
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1540616218,
+   "lat": 46.8193861,
+   "lon": 6.9757599,
+   "orte": [],
+   "gleise": [
+    131405673,
+    140658915
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1540616376,
+   "lat": 46.8221268,
+   "lon": 6.943148,
+   "orte": [],
+   "gleise": [
+    138315522,
+    191472119,
+    470629284
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3300
+  },
+  {
+   "id": 1540616408,
+   "lat": 46.8229732,
+   "lon": 6.9439451,
+   "orte": [],
+   "gleise": [
+    186887858,
+    380552770
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1556318377,
+   "lat": 47.0959197,
+   "lon": 7.1638332,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    184195598,
+    577789310
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Twann",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1596791346,
+   "lat": 46.9798486,
+   "lon": 7.1948419,
+   "orte": [
+    "plan:kerzers"
+   ],
+   "gleise": [
+    380966229,
+    380966230,
+    380966232
+   ],
+   "hauptgleis": true,
+   "strecke": "Kerzers–Kerzers Papiliorama",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1599240127,
+   "lat": 47.1301789,
+   "lon": 7.2528674,
+   "orte": [],
+   "gleise": [
+    183854453,
+    1101531323,
+    1199572637
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1599240170,
+   "lat": 47.1306099,
+   "lon": 7.2489337,
+   "orte": [],
+   "gleise": [
+    173435053,
+    1199572633,
+    1257920627
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1599240171,
+   "lat": 47.1307243,
+   "lon": 7.2480312,
+   "orte": [],
+   "gleise": [
+    173086348,
+    173435060,
+    496958749,
+    1267225304
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1599240175,
+   "lat": 47.1308008,
+   "lon": 7.2482122,
+   "orte": [],
+   "gleise": [
+    147148869,
+    1199572636,
+    1267225308
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1599240176,
+   "lat": 47.130773,
+   "lon": 7.2484353,
+   "orte": [],
+   "gleise": [
+    147154534,
+    173086350,
+    1257920627
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1599240181,
+   "lat": 47.1311782,
+   "lon": 7.2466455,
+   "orte": [],
+   "gleise": [
+    147148860,
+    380130845,
+    496958749,
+    507901193
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 2425
+  },
+  {
+   "id": 1599240183,
+   "lat": 47.1313136,
+   "lon": 7.2466431,
+   "orte": [],
+   "gleise": [
+    173435052,
+    173435056,
+    173435060,
+    1257920626
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1599240188,
+   "lat": 47.1315045,
+   "lon": 7.2461929,
+   "orte": [],
+   "gleise": [
+    147148879,
+    155032998,
+    173435055,
+    173435056
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1599240273,
+   "lat": 47.1333198,
+   "lon": 7.2405716,
+   "orte": [],
+   "gleise": [
+    507901194,
+    1241685445,
+    1445094250
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1986
+  },
+  {
+   "id": 1599240282,
+   "lat": 47.1335145,
+   "lon": 7.2398761,
+   "orte": [],
+   "gleise": [
+    146658731,
+    1445094250
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1937
+  },
+  {
+   "id": 1599240289,
+   "lat": 47.1335151,
+   "lon": 7.2400417,
+   "orte": [],
+   "gleise": [
+    507901194,
+    1229858412
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1949
+  },
+  {
+   "id": 1599240300,
+   "lat": 47.1338295,
+   "lon": 7.2388693,
+   "orte": [],
+   "gleise": [
+    1346435710,
+    1346435711,
+    1346435712,
+    1346435713
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1868
+  },
+  {
+   "id": 1599286268,
+   "lat": 47.1387136,
+   "lon": 7.2610414,
+   "orte": [],
+   "gleise": [
+    1226971600,
+    1229699940
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603570815,
+   "lat": 47.1310763,
+   "lon": 7.2470938,
+   "orte": [],
+   "gleise": [
+    380130845,
+    380130849,
+    963990474,
+    1101531324
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 2458
+  },
+  {
+   "id": 1603570816,
+   "lat": 47.1312316,
+   "lon": 7.2471695,
+   "orte": [],
+   "gleise": [
+    146663542,
+    230328435,
+    230328436,
+    1199572640
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603570818,
+   "lat": 47.1313488,
+   "lon": 7.2466715,
+   "orte": [],
+   "gleise": [
+    155032998,
+    173086350,
+    230328435,
+    230328454
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603570825,
+   "lat": 47.1314711,
+   "lon": 7.2461611,
+   "orte": [],
+   "gleise": [
+    173435052,
+    173435058,
+    173435063,
+    230328454
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603570838,
+   "lat": 47.1317608,
+   "lon": 7.2455448,
+   "orte": [],
+   "gleise": [
+    147148879,
+    173435062,
+    1199572640
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603570915,
+   "lat": 47.1336065,
+   "lon": 7.2397227,
+   "orte": [],
+   "gleise": [
+    147148854,
+    1229858412,
+    1346435708
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1927
+  },
+  {
+   "id": 1603570919,
+   "lat": 47.1339085,
+   "lon": 7.2389472,
+   "orte": [],
+   "gleise": [
+    1346435699,
+    1346435706,
+    1346435707
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603646021,
+   "lat": 47.1308254,
+   "lon": 7.2484097,
+   "orte": [],
+   "gleise": [
+    147154537,
+    173435053,
+    173435065,
+    230328436
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603646028,
+   "lat": 47.1312113,
+   "lon": 7.2469511,
+   "orte": [],
+   "gleise": [
+    147154534,
+    1199572636,
+    1257920626
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603682242,
+   "lat": 47.1351321,
+   "lon": 7.2586698,
+   "orte": [],
+   "gleise": [
+    147156792,
+    184550749,
+    1267225326
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603682245,
+   "lat": 47.1351497,
+   "lon": 7.2586153,
+   "orte": [],
+   "gleise": [
+    140050827,
+    147156794,
+    380870059
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1603682301,
+   "lat": 47.1384149,
+   "lon": 7.2607483,
+   "orte": [],
+   "gleise": [
+    1226971600,
+    1229699942,
+    1229699943
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1645801894,
+   "lat": 47.1472715,
+   "lon": 7.2757723,
+   "orte": [],
+   "gleise": [
+    151742936,
+    687181935,
+    1267225323
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1645801896,
+   "lat": 47.1477174,
+   "lon": 7.2766161,
+   "orte": [],
+   "gleise": [
+    151742934,
+    687181934,
+    1319270874
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1645801900,
+   "lat": 47.1538521,
+   "lon": 7.28693,
+   "orte": [],
+   "gleise": [
+    151742937,
+    1319270873,
+    1319270879
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1645801901,
+   "lat": 47.1539818,
+   "lon": 7.2871494,
+   "orte": [],
+   "gleise": [
+    151742935,
+    1319270876,
+    1319270879
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1645801902,
+   "lat": 47.1544676,
+   "lon": 7.2880476,
+   "orte": [],
+   "gleise": [
+    151742935,
+    1319270874,
+    1319270878
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1662292711,
+   "lat": 46.8035728,
+   "lon": 6.6350608,
+   "orte": [
+    "plan:grandson"
+   ],
+   "gleise": [
+    184785966,
+    313153840,
+    530787094
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1662292718,
+   "lat": 46.8041715,
+   "lon": 6.6363358,
+   "orte": [
+    "plan:grandson"
+   ],
+   "gleise": [
+    530787093,
+    530787094,
+    530787095
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1662292724,
+   "lat": 46.8042276,
+   "lon": 6.636469,
+   "orte": [
+    "plan:grandson"
+   ],
+   "gleise": [
+    153576913,
+    184785953,
+    530787093
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1662292733,
+   "lat": 46.8045525,
+   "lon": 6.637141,
+   "orte": [
+    "plan:grandson"
+   ],
+   "gleise": [
+    153576913,
+    153576917
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1673367698,
+   "lat": 47.053635,
+   "lon": 7.2887892,
+   "orte": [],
+   "gleise": [
+    154868333,
+    168910590
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 3212
+  },
+  {
+   "id": 1674923197,
+   "lat": 47.139974,
+   "lon": 7.2624586,
+   "orte": [],
+   "gleise": [
+    155050696,
+    155050726,
+    496969600
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 3764
+  },
+  {
+   "id": 1674923206,
+   "lat": 47.1414773,
+   "lon": 7.2644301,
+   "orte": [],
+   "gleise": [
+    155050726,
+    792459130,
+    1001865444
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 3955
+  },
+  {
+   "id": 1676192637,
+   "lat": 47.0820134,
+   "lon": 7.1302435,
+   "orte": [
+    "plan:ligerz"
+   ],
+   "gleise": [
+    43797446,
+    184197820
+   ],
+   "hauptgleis": true,
+   "strecke": "La Neuveville–Ligerz",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1676192646,
+   "lat": 47.0825513,
+   "lon": 7.1317731,
+   "orte": [
+    "plan:ligerz"
+   ],
+   "gleise": [
+    43797446,
+    43797449,
+    184205544
+   ],
+   "hauptgleis": true,
+   "strecke": "La Neuveville–Ligerz",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1681680544,
+   "lat": 47.0989922,
+   "lon": 7.3184463,
+   "orte": [],
+   "gleise": [
+    156191677,
+    156191682,
+    395458136
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1681680545,
+   "lat": 47.0999099,
+   "lon": 7.3187402,
+   "orte": [],
+   "gleise": [
+    156191677,
+    395458135
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1681758727,
+   "lat": 47.1221076,
+   "lon": 7.2804429,
+   "orte": [],
+   "gleise": [
+    155817174,
+    155817176
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1681758743,
+   "lat": 47.1236025,
+   "lon": 7.2684581,
+   "orte": [],
+   "gleise": [
+    155817176,
+    580150785
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1681788069,
+   "lat": 46.8075079,
+   "lon": 6.6444693,
+   "orte": [
+    "plan:grandson"
+   ],
+   "gleise": [
+    184779527,
+    184785953
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Onnens-Bonvillars",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1684731808,
+   "lat": 47.0836476,
+   "lon": 7.3063586,
+   "orte": [],
+   "gleise": [
+    395188859,
+    1092695142,
+    1092695144
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1684731846,
+   "lat": 47.0942321,
+   "lon": 7.3158181,
+   "orte": [],
+   "gleise": [
+    156191672,
+    186895910
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1684731849,
+   "lat": 47.0950304,
+   "lon": 7.3162376,
+   "orte": [],
+   "gleise": [
+    156191672,
+    186895911
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1684731851,
+   "lat": 47.0952194,
+   "lon": 7.3163566,
+   "orte": [],
+   "gleise": [
+    156191667,
+    156191682,
+    186895911
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1684731852,
+   "lat": 47.0957043,
+   "lon": 7.3167097,
+   "orte": [],
+   "gleise": [
+    156191667,
+    186895910,
+    1289725576
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1684731857,
+   "lat": 47.0961598,
+   "lon": 7.3169841,
+   "orte": [],
+   "gleise": [
+    185263684,
+    186895908,
+    1289725576
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1684731933,
+   "lat": 47.1005039,
+   "lon": 7.3191016,
+   "orte": [],
+   "gleise": [
+    156191683,
+    395458131
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 8590
+  },
+  {
+   "id": 1684731937,
+   "lat": 47.1007348,
+   "lon": 7.3191849,
+   "orte": [],
+   "gleise": [
+    186895914,
+    395458131
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 8586
+  },
+  {
+   "id": 1684753320,
+   "lat": 47.0802125,
+   "lon": 7.3045987,
+   "orte": [],
+   "gleise": [
+    156194398,
+    186895907,
+    584219394
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1685957753,
+   "lat": 47.0778271,
+   "lon": 7.3057631,
+   "orte": [],
+   "gleise": [
+    185265078,
+    187636707,
+    584219396,
+    1529709066
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1685957759,
+   "lat": 47.0782988,
+   "lon": 7.3054158,
+   "orte": [],
+   "gleise": [
+    185265078,
+    380130836,
+    1289723588,
+    1529709065
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1685957777,
+   "lat": 47.0805611,
+   "lon": 7.3046991,
+   "orte": [],
+   "gleise": [
+    584219391,
+    584219396,
+    584219397
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1687506037,
+   "lat": 47.0429547,
+   "lon": 7.3790899,
+   "orte": [],
+   "gleise": [
+    187630346,
+    1065951357,
+    1092196570
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1687506156,
+   "lat": 47.0541673,
+   "lon": 7.3420838,
+   "orte": [],
+   "gleise": [
+    187629340,
+    584335785,
+    1065951357
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1687506159,
+   "lat": 47.0536093,
+   "lon": 7.3429588,
+   "orte": [],
+   "gleise": [
+    187629340,
+    584335786,
+    1065951355
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1687506437,
+   "lat": 47.072731,
+   "lon": 7.3082711,
+   "orte": [],
+   "gleise": [
+    156510233,
+    162050738,
+    170083705
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1687506440,
+   "lat": 47.0736456,
+   "lon": 7.3078544,
+   "orte": [],
+   "gleise": [
+    26826961,
+    156510222
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1687518220,
+   "lat": 47.0420751,
+   "lon": 7.3844667,
+   "orte": [],
+   "gleise": [
+    156511733,
+    156511736,
+    1092196574
+   ],
+   "hauptgleis": false,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 9867
+  },
+  {
+   "id": 1687518222,
+   "lat": 47.0421937,
+   "lon": 7.3834533,
+   "orte": [],
+   "gleise": [
+    156511733,
+    1092196571,
+    1092196572
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1687518251,
+   "lat": 47.0604566,
+   "lon": 7.3382303,
+   "orte": [],
+   "gleise": [
+    413162678,
+    584335785,
+    1092444395
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1688852743,
+   "lat": 46.9989871,
+   "lon": 7.1026933,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    129118894,
+    184335516,
+    193514015
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Müntschemier",
+   "abstand_strecke_m": 107
+  },
+  {
+   "id": 1688852745,
+   "lat": 46.9990191,
+   "lon": 7.1025327,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    156650888,
+    176540345,
+    184335516
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Müntschemier",
+   "abstand_strecke_m": 119
+  },
+  {
+   "id": 1688852748,
+   "lat": 46.9992681,
+   "lon": 7.1014717,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    108247245,
+    156650888,
+    282850256
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Gampelen",
+   "abstand_strecke_m": 151
+  },
+  {
+   "id": 1693080052,
+   "lat": 47.1507766,
+   "lon": 6.9973051,
+   "orte": [],
+   "gleise": [
+    157071118,
+    182189483,
+    254619169
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1693080158,
+   "lat": 47.1518598,
+   "lon": 7.0022016,
+   "orte": [],
+   "gleise": [
+    157071118,
+    157071120
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1693080186,
+   "lat": 47.1522877,
+   "lon": 7.0040917,
+   "orte": [],
+   "gleise": [
+    157071118,
+    254619168,
+    497997493
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1693112007,
+   "lat": 47.1265196,
+   "lon": 6.9265501,
+   "orte": [],
+   "gleise": [
+    157074597,
+    675202299
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1693772540,
+   "lat": 47.0155103,
+   "lon": 6.9863714,
+   "orte": [
+    "plan:saint_blaise_cff"
+   ],
+   "gleise": [
+    32737061,
+    49773692,
+    580083440
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Saint-Blaise CFF",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 1694785513,
+   "lat": 46.9853209,
+   "lon": 6.9072933,
+   "orte": [
+    "plan:serrieres"
+   ],
+   "gleise": [
+    157267597,
+    507897168,
+    1104427582
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1695917365,
+   "lat": 47.0410093,
+   "lon": 7.3901379,
+   "orte": [],
+   "gleise": [
+    156510238,
+    157371784,
+    1092196569
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1695917368,
+   "lat": 47.0412586,
+   "lon": 7.3889219,
+   "orte": [],
+   "gleise": [
+    23586243,
+    157371784
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1695917370,
+   "lat": 47.0413545,
+   "lon": 7.3883603,
+   "orte": [],
+   "gleise": [
+    23586243,
+    157371785,
+    1092196572
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1695917384,
+   "lat": 47.0415718,
+   "lon": 7.3874118,
+   "orte": [],
+   "gleise": [
+    156511736,
+    157371785,
+    1092196573
+   ],
+   "hauptgleis": false,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 10086
+  },
+  {
+   "id": 1735712726,
+   "lat": 47.0954317,
+   "lon": 7.1624584,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    184195598,
+    577789304,
+    577789315
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Twann",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1771446952,
+   "lat": 47.1111313,
+   "lon": 7.301138,
+   "orte": [],
+   "gleise": [
+    26983593,
+    165597549
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1771446955,
+   "lat": 47.1114394,
+   "lon": 7.3008331,
+   "orte": [],
+   "gleise": [
+    154867864,
+    165597549
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1800940960,
+   "lat": 47.0428328,
+   "lon": 7.2774316,
+   "orte": [],
+   "gleise": [
+    168910588,
+    491938228,
+    584226686
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 1867
+  },
+  {
+   "id": 1800941012,
+   "lat": 47.0461375,
+   "lon": 7.2804703,
+   "orte": [],
+   "gleise": [
+    168910589,
+    185273001,
+    491930231
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 2232
+  },
+  {
+   "id": 1800941024,
+   "lat": 47.0481651,
+   "lon": 7.2829988,
+   "orte": [],
+   "gleise": [
+    491930229,
+    491930230,
+    491930231
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 2510
+  },
+  {
+   "id": 1812340818,
+   "lat": 47.0734693,
+   "lon": 7.3079436,
+   "orte": [],
+   "gleise": [
+    26826961,
+    170083705
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1812340832,
+   "lat": 47.0807648,
+   "lon": 7.304632,
+   "orte": [],
+   "gleise": [
+    380130836,
+    584219392,
+    584219394
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1812434169,
+   "lat": 47.0829244,
+   "lon": 7.3056461,
+   "orte": [],
+   "gleise": [
+    170091123,
+    584219391,
+    1092695143
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1812434170,
+   "lat": 47.0835755,
+   "lon": 7.3062809,
+   "orte": [],
+   "gleise": [
+    170091123,
+    584219392,
+    1092695142
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1821345664,
+   "lat": 47.0149936,
+   "lon": 6.9839017,
+   "orte": [
+    "plan:saint_blaise_cff"
+   ],
+   "gleise": [
+    32737077,
+    171035995
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Saint-Blaise CFF",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1821345669,
+   "lat": 47.0152852,
+   "lon": 6.9851027,
+   "orte": [
+    "plan:saint_blaise_cff"
+   ],
+   "gleise": [
+    171035994,
+    580083435
+   ],
+   "hauptgleis": true,
+   "strecke": "Cornaux–Saint-Blaise CFF",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1822839640,
+   "lat": 46.9361568,
+   "lon": 7.3020694,
+   "orte": [
+    "plan:rosshausern"
+   ],
+   "gleise": [
+    586385836,
+    624407791,
+    1199689777
+   ],
+   "hauptgleis": true,
+   "strecke": "Riedbach–Rosshäusern",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1822839647,
+   "lat": 46.9366879,
+   "lon": 7.3035517,
+   "orte": [
+    "plan:rosshausern"
+   ],
+   "gleise": [
+    28056934,
+    624407791,
+    624407792
+   ],
+   "hauptgleis": true,
+   "strecke": "Riedbach–Rosshäusern",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 1871155546,
+   "lat": 46.9463354,
+   "lon": 7.3919776,
+   "orte": [],
+   "gleise": [
+    176634871,
+    1041668883,
+    1203263457
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 652
+  },
+  {
+   "id": 1871155547,
+   "lat": 46.9464275,
+   "lon": 7.3932763,
+   "orte": [],
+   "gleise": [
+    539403162,
+    1042679940
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 751
+  },
+  {
+   "id": 1871155549,
+   "lat": 46.9465488,
+   "lon": 7.3949957,
+   "orte": [],
+   "gleise": [
+    176634872,
+    540837925,
+    1042679941
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 882
+  },
+  {
+   "id": 1873334811,
+   "lat": 46.9424976,
+   "lon": 7.3680116,
+   "orte": [
+    "plan:bern_brunnen_westside"
+   ],
+   "gleise": [
+    28056913,
+    176851202
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Riedbach",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1873340863,
+   "lat": 46.9410501,
+   "lon": 7.3327053,
+   "orte": [
+    "plan:riedbach"
+   ],
+   "gleise": [
+    176851505,
+    586391657
+   ],
+   "hauptgleis": true,
+   "strecke": "Riedbach–Rosshäusern",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1873375812,
+   "lat": 46.9430712,
+   "lon": 7.3712594,
+   "orte": [
+    "plan:bern_brunnen_westside"
+   ],
+   "gleise": [
+    47070260,
+    176854505,
+    689627376
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Riedbach",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1873375841,
+   "lat": 46.9434154,
+   "lon": 7.3727818,
+   "orte": [
+    "plan:bern_brunnen_westside"
+   ],
+   "gleise": [
+    108469837,
+    176854505,
+    689627377
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Riedbach",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1873393558,
+   "lat": 46.940397,
+   "lon": 7.3278258,
+   "orte": [
+    "plan:riedbach"
+   ],
+   "gleise": [
+    176855586,
+    496755693,
+    586391657
+   ],
+   "hauptgleis": true,
+   "strecke": "Riedbach–Rosshäusern",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1873393560,
+   "lat": 46.9406316,
+   "lon": 7.3293201,
+   "orte": [
+    "plan:riedbach"
+   ],
+   "gleise": [
+    176855586,
+    496755692,
+    586391656
+   ],
+   "hauptgleis": true,
+   "strecke": "Riedbach–Rosshäusern",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1944281787,
+   "lat": 46.8036851,
+   "lon": 7.1513565,
+   "orte": [],
+   "gleise": [
+    1291275103,
+    1456358783
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1944281898,
+   "lat": 46.8043146,
+   "lon": 7.1516459,
+   "orte": [],
+   "gleise": [
+    183990388,
+    507935156,
+    507935161
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1944281946,
+   "lat": 46.80173,
+   "lon": 7.149836,
+   "orte": [],
+   "gleise": [
+    183990397,
+    193714315,
+    426190619
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1946460596,
+   "lat": 47.1150705,
+   "lon": 7.1973806,
+   "orte": [
+    "plan:tuscherz"
+   ],
+   "gleise": [
+    184190241,
+    255557409
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1946460601,
+   "lat": 47.1153897,
+   "lon": 7.1979139,
+   "orte": [
+    "plan:tuscherz"
+   ],
+   "gleise": [
+    184190244,
+    255557403
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1946460604,
+   "lat": 47.1157081,
+   "lon": 7.1983792,
+   "orte": [
+    "plan:tuscherz"
+   ],
+   "gleise": [
+    184190241,
+    255557403
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1946460608,
+   "lat": 47.1158817,
+   "lon": 7.1986362,
+   "orte": [
+    "plan:tuscherz"
+   ],
+   "gleise": [
+    184190242,
+    255557403
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1946460636,
+   "lat": 47.116597,
+   "lon": 7.1996142,
+   "orte": [
+    "plan:tuscherz"
+   ],
+   "gleise": [
+    184190242,
+    255557409
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 1946532698,
+   "lat": 47.0960975,
+   "lon": 7.1643226,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    184195601,
+    255557409,
+    577789310
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Twann",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1946616035,
+   "lat": 47.0567941,
+   "lon": 7.0606552,
+   "orte": [
+    "plan:le_landeron"
+   ],
+   "gleise": [
+    184205540,
+    528742569,
+    1052385716
+   ],
+   "hauptgleis": true,
+   "strecke": "Le Landeron–Cressier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1946616036,
+   "lat": 47.0568187,
+   "lon": 7.060399,
+   "orte": [
+    "plan:le_landeron"
+   ],
+   "gleise": [
+    886128194,
+    886128196,
+    1052385716
+   ],
+   "hauptgleis": true,
+   "strecke": "Le Landeron–Cressier",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1947953719,
+   "lat": 46.9958911,
+   "lon": 6.9326673,
+   "orte": [],
+   "gleise": [
+    35567918,
+    184331535
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 7,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 1949893280,
+   "lat": 46.9796461,
+   "lon": 6.8828132,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    37136448,
+    184492627,
+    429157841
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1949893302,
+   "lat": 46.9797386,
+   "lon": 6.8809211,
+   "orte": [
+    "plan:auvernier"
+   ],
+   "gleise": [
+    32030607,
+    184492627,
+    1071335532
+   ],
+   "hauptgleis": true,
+   "strecke": "Serrières–Auvernier",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1951472704,
+   "lat": 46.9308221,
+   "lon": 6.8123354,
+   "orte": [
+    "plan:bevaix"
+   ],
+   "gleise": [
+    184648377,
+    684421186,
+    684421187
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Bevaix",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1951472706,
+   "lat": 46.9316108,
+   "lon": 6.8127726,
+   "orte": [
+    "plan:bevaix"
+   ],
+   "gleise": [
+    37277979,
+    184648377
+   ],
+   "hauptgleis": true,
+   "strecke": "Boudry–Bevaix",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1951569814,
+   "lat": 46.8956001,
+   "lon": 6.774956,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    37884920,
+    184653995,
+    684645116
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1951569819,
+   "lat": 46.8962026,
+   "lon": 6.7760762,
+   "orte": [
+    "plan:gorgier_saint_aubin"
+   ],
+   "gleise": [
+    35784734,
+    184653995,
+    1271683846
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1952400139,
+   "lat": 46.8485185,
+   "lon": 7.1872919,
+   "orte": [],
+   "gleise": [
+    184727544,
+    1126122897,
+    1126122898
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1952902840,
+   "lat": 46.8587651,
+   "lon": 6.7398692,
+   "orte": [
+    "strecke:Gorgier-Saint-Aubin–Concise"
+   ],
+   "gleise": [
+    184772122,
+    184772153
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1952902841,
+   "lat": 46.8594509,
+   "lon": 6.7411902,
+   "orte": [
+    "strecke:Gorgier-Saint-Aubin–Concise"
+   ],
+   "gleise": [
+    37884921,
+    184772122
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1952902843,
+   "lat": 46.8603439,
+   "lon": 6.7427208,
+   "orte": [
+    "strecke:Gorgier-Saint-Aubin–Concise"
+   ],
+   "gleise": [
+    184669836,
+    1106301364,
+    1271683845
+   ],
+   "hauptgleis": true,
+   "strecke": "Gorgier-Saint-Aubin–Concise",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1952965095,
+   "lat": 46.830824,
+   "lon": 6.6861957,
+   "orte": [
+    "plan:onnens_bonvillars"
+   ],
+   "gleise": [
+    184779526,
+    184785912
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Onnens-Bonvillars",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1952965108,
+   "lat": 46.8314803,
+   "lon": 6.6876083,
+   "orte": [
+    "plan:onnens_bonvillars"
+   ],
+   "gleise": [
+    184779526,
+    313250554
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Onnens-Bonvillars",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1953027609,
+   "lat": 46.8316074,
+   "lon": 6.6878931,
+   "orte": [
+    "plan:onnens_bonvillars"
+   ],
+   "gleise": [
+    184785910,
+    313250554
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Onnens-Bonvillars",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1953027893,
+   "lat": 46.8362406,
+   "lon": 6.6980811,
+   "orte": [
+    "plan:onnens_bonvillars"
+   ],
+   "gleise": [
+    184785910,
+    184785916
+   ],
+   "hauptgleis": true,
+   "strecke": "Concise–Onnens-Bonvillars",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1953027898,
+   "lat": 46.8363025,
+   "lon": 6.6982158,
+   "orte": [
+    "plan:onnens_bonvillars"
+   ],
+   "gleise": [
+    184785916,
+    184785922
+   ],
+   "hauptgleis": true,
+   "strecke": "Concise–Onnens-Bonvillars",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1953197863,
+   "lat": 46.7878009,
+   "lon": 6.6325963,
+   "orte": [],
+   "gleise": [
+    184796219,
+    322912800
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1181
+  },
+  {
+   "id": 1953322798,
+   "lat": 46.7802645,
+   "lon": 6.6464701,
+   "orte": [],
+   "gleise": [
+    23365466,
+    184802869
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 2381
+  },
+  {
+   "id": 1975565235,
+   "lat": 46.8837402,
+   "lon": 7.0394954,
+   "orte": [
+    "plan:avenches"
+   ],
+   "gleise": [
+    186807429,
+    1346424017
+   ],
+   "hauptgleis": true,
+   "strecke": "Avenches–Domdidier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1975565269,
+   "lat": 46.8852168,
+   "lon": 7.0417351,
+   "orte": [
+    "plan:avenches"
+   ],
+   "gleise": [
+    186807423,
+    332271273
+   ],
+   "hauptgleis": true,
+   "strecke": "Avenches–Faoug",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1975565339,
+   "lat": 46.8879584,
+   "lon": 7.0457858,
+   "orte": [
+    "plan:avenches"
+   ],
+   "gleise": [
+    186807414,
+    332271273
+   ],
+   "hauptgleis": true,
+   "strecke": "Avenches–Faoug",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1975565340,
+   "lat": 46.8882332,
+   "lon": 7.046158,
+   "orte": [
+    "plan:avenches"
+   ],
+   "gleise": [
+    186807429,
+    332271273
+   ],
+   "hauptgleis": true,
+   "strecke": "Avenches–Faoug",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1975565358,
+   "lat": 46.8904384,
+   "lon": 7.0491096,
+   "orte": [
+    "plan:avenches"
+   ],
+   "gleise": [
+    186807419,
+    332271273
+   ],
+   "hauptgleis": true,
+   "strecke": "Avenches–Faoug",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1975584333,
+   "lat": 46.8669417,
+   "lon": 7.0081287,
+   "orte": [
+    "plan:domdidier"
+   ],
+   "gleise": [
+    186809279,
+    186888750
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Domdidier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1975603032,
+   "lat": 46.8341587,
+   "lon": 6.9585071,
+   "orte": [],
+   "gleise": [
+    186811498,
+    186888753
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 1532
+  },
+  {
+   "id": 1975660514,
+   "lat": 46.8227742,
+   "lon": 6.9437734,
+   "orte": [],
+   "gleise": [
+    186816599,
+    186864800,
+    380552770
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1975660534,
+   "lat": 46.8233571,
+   "lon": 6.9442752,
+   "orte": [],
+   "gleise": [
+    131405673,
+    186816616,
+    380552770
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1975660538,
+   "lat": 46.8235594,
+   "lon": 6.9444492,
+   "orte": [],
+   "gleise": [
+    131405673,
+    186816620
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1975660543,
+   "lat": 46.8237908,
+   "lon": 6.944646,
+   "orte": [],
+   "gleise": [
+    131405673,
+    470629290
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1976353738,
+   "lat": 46.8699792,
+   "lon": 7.0137343,
+   "orte": [
+    "plan:domdidier"
+   ],
+   "gleise": [
+    186888750,
+    186888754
+   ],
+   "hauptgleis": true,
+   "strecke": "Avenches–Domdidier",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1976379436,
+   "lat": 46.9414262,
+   "lon": 7.1384613,
+   "orte": [
+    "plan:muntelier_lowenberg"
+   ],
+   "gleise": [
+    128969338,
+    186890666
+   ],
+   "hauptgleis": true,
+   "strecke": "Galmiz–Muntelier-Löwenberg",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1976391970,
+   "lat": 46.9529614,
+   "lon": 7.1558484,
+   "orte": [
+    "plan:galmiz"
+   ],
+   "gleise": [
+    128969343,
+    186891759
+   ],
+   "hauptgleis": true,
+   "strecke": "Galmiz–Kerzers",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1977051372,
+   "lat": 46.8189357,
+   "lon": 7.3419779,
+   "orte": [],
+   "gleise": [
+    191731966,
+    535629438,
+    627697923
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1977051396,
+   "lat": 46.8198891,
+   "lon": 7.3451609,
+   "orte": [],
+   "gleise": [
+    186956625,
+    380134345,
+    955316715
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1980772165,
+   "lat": 46.8162107,
+   "lon": 6.8914079,
+   "orte": [],
+   "gleise": [
+    139081933,
+    187372664
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1980772173,
+   "lat": 46.8162493,
+   "lon": 6.892372,
+   "orte": [],
+   "gleise": [
+    139081933,
+    187372658
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1980830051,
+   "lat": 46.8449594,
+   "lon": 6.8447017,
+   "orte": [],
+   "gleise": [
+    127103634,
+    470224369,
+    470224370
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1980869043,
+   "lat": 46.7997073,
+   "lon": 6.7529006,
+   "orte": [],
+   "gleise": [
+    187380071,
+    187380075
+   ],
+   "hauptgleis": true,
+   "strecke": "Concise–Onnens-Bonvillars",
+   "abstand_strecke_m": 5741
+  },
+  {
+   "id": 1980869078,
+   "lat": 46.800079,
+   "lon": 6.7515414,
+   "orte": [],
+   "gleise": [
+    156140524,
+    187380077,
+    581171036
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1980869138,
+   "lat": 46.801224,
+   "lon": 6.7452514,
+   "orte": [],
+   "gleise": [
+    581171036,
+    581171045
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1980869144,
+   "lat": 46.8013886,
+   "lon": 6.7443498,
+   "orte": [],
+   "gleise": [
+    187380077,
+    581171045
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1982596570,
+   "lat": 47.0608015,
+   "lon": 7.3379431,
+   "orte": [],
+   "gleise": [
+    187629342,
+    584335788,
+    1092444395
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1982596575,
+   "lat": 47.0614249,
+   "lon": 7.3374779,
+   "orte": [],
+   "gleise": [
+    187629342,
+    584335786,
+    584335787
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1982604145,
+   "lat": 47.0427168,
+   "lon": 7.3806423,
+   "orte": [],
+   "gleise": [
+    187630346,
+    1065951355
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023062806,
+   "lat": 46.8861518,
+   "lon": 7.3875888,
+   "orte": [],
+   "gleise": [
+    45253520,
+    191724819
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023106474,
+   "lat": 46.8757743,
+   "lon": 7.3664763,
+   "orte": [],
+   "gleise": [
+    191729732,
+    191729733,
+    987801721
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023126397,
+   "lat": 46.8195908,
+   "lon": 7.3441645,
+   "orte": [],
+   "gleise": [
+    191731970,
+    380134345,
+    627697923
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023667124,
+   "lat": 46.9013549,
+   "lon": 7.3550949,
+   "orte": [],
+   "gleise": [
+    56651961,
+    191796979
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023667209,
+   "lat": 46.9079673,
+   "lon": 7.3586674,
+   "orte": [],
+   "gleise": [
+    191796969,
+    590020577
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023711457,
+   "lat": 46.8878854,
+   "lon": 7.3247503,
+   "orte": [],
+   "gleise": [
+    380264425,
+    590094634,
+    590094635
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023711499,
+   "lat": 46.8880089,
+   "lon": 7.3235583,
+   "orte": [],
+   "gleise": [
+    191800880,
+    590094635,
+    994908481
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023711523,
+   "lat": 46.8881084,
+   "lon": 7.3215441,
+   "orte": [],
+   "gleise": [
+    193302935,
+    590094634,
+    590094642
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023711641,
+   "lat": 46.8885149,
+   "lon": 7.3182433,
+   "orte": [],
+   "gleise": [
+    191800876,
+    191804974,
+    193302935
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023733667,
+   "lat": 46.8877423,
+   "lon": 7.3262026,
+   "orte": [],
+   "gleise": [
+    47068804,
+    191801480,
+    191801481
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023733670,
+   "lat": 46.8878696,
+   "lon": 7.3249665,
+   "orte": [],
+   "gleise": [
+    191801480,
+    191801482,
+    380264425
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2023741662,
+   "lat": 46.888586,
+   "lon": 7.3169375,
+   "orte": [],
+   "gleise": [
+    47068804,
+    47257109,
+    191804974
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2024470151,
+   "lat": 46.8948419,
+   "lon": 7.2957693,
+   "orte": [],
+   "gleise": [
+    191886829,
+    380264423,
+    1126540892
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2038162476,
+   "lat": 46.8621525,
+   "lon": 7.2554806,
+   "orte": [],
+   "gleise": [
+    193308761,
+    1126384450
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2038162478,
+   "lat": 46.8622149,
+   "lon": 7.255334,
+   "orte": [],
+   "gleise": [
+    1126384446,
+    1126384450
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2038162498,
+   "lat": 46.8626863,
+   "lon": 7.2543563,
+   "orte": [],
+   "gleise": [
+    193308762,
+    1126384442
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2038162539,
+   "lat": 46.8654381,
+   "lon": 7.2478195,
+   "orte": [],
+   "gleise": [
+    1126384449,
+    1495932133,
+    1495935664
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2038162541,
+   "lat": 46.8654812,
+   "lon": 7.2477218,
+   "orte": [],
+   "gleise": [
+    193308753,
+    193308759,
+    1495935664
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2038162550,
+   "lat": 46.8659562,
+   "lon": 7.2466749,
+   "orte": [],
+   "gleise": [
+    193308756,
+    193308759,
+    1495935532
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2040512432,
+   "lat": 46.8528239,
+   "lon": 7.1922107,
+   "orte": [],
+   "gleise": [
+    535601334,
+    1126122896
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2040579808,
+   "lat": 46.8491977,
+   "lon": 7.1878684,
+   "orte": [],
+   "gleise": [
+    193544921,
+    535601316,
+    535601320
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2040579809,
+   "lat": 46.8494698,
+   "lon": 7.1880768,
+   "orte": [],
+   "gleise": [
+    535601316,
+    535601323,
+    535601327
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2040579818,
+   "lat": 46.8508389,
+   "lon": 7.1894197,
+   "orte": [],
+   "gleise": [
+    193546146,
+    535601323,
+    1136720394
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2040579824,
+   "lat": 46.8517804,
+   "lon": 7.1905561,
+   "orte": [],
+   "gleise": [
+    193544923,
+    535601334,
+    1136720395
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2040579841,
+   "lat": 46.852923,
+   "lon": 7.192479,
+   "orte": [],
+   "gleise": [
+    193544919,
+    535601341,
+    535601351
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750111,
+   "lat": 46.8037546,
+   "lon": 7.1514111,
+   "orte": [],
+   "gleise": [
+    193652544,
+    507926377,
+    1291275103
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750124,
+   "lat": 46.8039758,
+   "lon": 7.1512624,
+   "orte": [],
+   "gleise": [
+    183990381,
+    193705368
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750138,
+   "lat": 46.8045532,
+   "lon": 7.1519897,
+   "orte": [],
+   "gleise": [
+    380255203,
+    380255205,
+    380845481
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750144,
+   "lat": 46.8049232,
+   "lon": 7.1521601,
+   "orte": [],
+   "gleise": [
+    193652547,
+    193652549
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750146,
+   "lat": 46.8049885,
+   "lon": 7.1522779,
+   "orte": [],
+   "gleise": [
+    17984889,
+    193652548,
+    380255204,
+    1291329095
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750157,
+   "lat": 46.8052794,
+   "lon": 7.152512,
+   "orte": [],
+   "gleise": [
+    17984889,
+    193652549
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750159,
+   "lat": 46.8053866,
+   "lon": 7.1525318,
+   "orte": [],
+   "gleise": [
+    193652547,
+    193652548,
+    380255202
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041750163,
+   "lat": 46.8056508,
+   "lon": 7.1528703,
+   "orte": [],
+   "gleise": [
+    193644581,
+    193654441,
+    998404401
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041950128,
+   "lat": 46.8166275,
+   "lon": 7.1231795,
+   "orte": [],
+   "gleise": [
+    193676400,
+    753696420
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041950139,
+   "lat": 46.816696,
+   "lon": 7.1246488,
+   "orte": [],
+   "gleise": [
+    128492266,
+    726831328,
+    753696421
+   ],
+   "hauptgleis": true,
+   "strecke": "Pensier–Abgang 255",
+   "abstand_strecke_m": 2069
+  },
+  {
+   "id": 2041950146,
+   "lat": 46.8167336,
+   "lon": 7.126661,
+   "orte": [],
+   "gleise": [
+    726831328,
+    726831329,
+    726831331
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2041993961,
+   "lat": 46.8214389,
+   "lon": 7.1084839,
+   "orte": [],
+   "gleise": [
+    193680572,
+    380542606,
+    1415852857
+   ],
+   "hauptgleis": true,
+   "strecke": "Pensier–Abgang 255",
+   "abstand_strecke_m": 2087
+  },
+  {
+   "id": 2041993997,
+   "lat": 46.8241378,
+   "lon": 7.1122619,
+   "orte": [],
+   "gleise": [
+    193680572,
+    362102324,
+    380542606
+   ],
+   "hauptgleis": true,
+   "strecke": "Pensier–Abgang 255",
+   "abstand_strecke_m": 1673
+  },
+  {
+   "id": 2042048771,
+   "lat": 46.8305651,
+   "lon": 7.0600569,
+   "orte": [],
+   "gleise": [
+    193696760,
+    380552768
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042048791,
+   "lat": 46.8319488,
+   "lon": 7.0685805,
+   "orte": [],
+   "gleise": [
+    193686248,
+    193688795,
+    380552771
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042138560,
+   "lat": 46.8303251,
+   "lon": 7.0590426,
+   "orte": [],
+   "gleise": [
+    193696758,
+    380552768
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322737,
+   "lat": 46.7973502,
+   "lon": 7.1489824,
+   "orte": [],
+   "gleise": [
+    193714324,
+    1125696118
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322739,
+   "lat": 46.7974575,
+   "lon": 7.1490071,
+   "orte": [],
+   "gleise": [
+    193719748,
+    380849781,
+    380849782,
+    1125696117
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322744,
+   "lat": 46.7977624,
+   "lon": 7.14884,
+   "orte": [],
+   "gleise": [
+    193720257,
+    380847400,
+    380849782,
+    1125696118
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322746,
+   "lat": 46.7977673,
+   "lon": 7.1488976,
+   "orte": [],
+   "gleise": [
+    193714324,
+    380849781
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322761,
+   "lat": 46.7981617,
+   "lon": 7.1486403,
+   "orte": [],
+   "gleise": [
+    193714322,
+    193720257
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322763,
+   "lat": 46.7981884,
+   "lon": 7.1488159,
+   "orte": [],
+   "gleise": [
+    193714324,
+    193819581,
+    426190619
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322768,
+   "lat": 46.7984534,
+   "lon": 7.1485622,
+   "orte": [],
+   "gleise": [
+    183990396,
+    193720257
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322783,
+   "lat": 46.7987206,
+   "lon": 7.1485297,
+   "orte": [],
+   "gleise": [
+    193720257,
+    1233781594,
+    1271582523
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042322861,
+   "lat": 46.8014766,
+   "lon": 7.1495801,
+   "orte": [],
+   "gleise": [
+    193714326
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2042381928,
+   "lat": 46.7916308,
+   "lon": 7.1452361,
+   "orte": [],
+   "gleise": [
+    193819580,
+    230505212,
+    277855596
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2043345168,
+   "lat": 46.8306982,
+   "lon": 7.0401434,
+   "orte": [],
+   "gleise": [
+    193824437,
+    998671964
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2082130789,
+   "lat": 47.0007258,
+   "lon": 7.0926357,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    282850257,
+    282850259,
+    1042749144
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Gampelen",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2082130851,
+   "lat": 47.0005682,
+   "lon": 7.0942444,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    176540345,
+    282850257,
+    282850258
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Gampelen",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2390025904,
+   "lat": 46.7829152,
+   "lon": 7.0671795,
+   "orte": [],
+   "gleise": [
+    230505132,
+    277846526
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2390025906,
+   "lat": 46.7829602,
+   "lon": 7.0688262,
+   "orte": [],
+   "gleise": [
+    277846509,
+    277846531,
+    1011559763
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2390026091,
+   "lat": 46.7902043,
+   "lon": 7.1414207,
+   "orte": [],
+   "gleise": [
+    230505195,
+    277855604,
+    426190623
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2390026099,
+   "lat": 46.7908078,
+   "lon": 7.1426811,
+   "orte": [],
+   "gleise": [
+    55412287,
+    277855596,
+    277855604
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2574726801,
+   "lat": 47.1545979,
+   "lon": 7.2882682,
+   "orte": [],
+   "gleise": [
+    251220397,
+    1319270875,
+    1319270878
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2574726804,
+   "lat": 47.1551414,
+   "lon": 7.2891142,
+   "orte": [],
+   "gleise": [
+    251220397,
+    1319270876,
+    1319270877
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 2867982306,
+   "lat": 47.0003181,
+   "lon": 7.0961705,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    108247243,
+    282850258,
+    282850261
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Gampelen",
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 2867982314,
+   "lat": 47.0008831,
+   "lon": 7.0910735,
+   "orte": [
+    "plan:ins"
+   ],
+   "gleise": [
+    282850259,
+    282850261,
+    1042749145
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Gampelen",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 3389548350,
+   "lat": 47.0963663,
+   "lon": 6.8224135,
+   "orte": [],
+   "gleise": [
+    331860383,
+    331865020,
+    331865029
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Hauts-Geneveys–Abgang 224",
+   "abstand_strecke_m": 5820
+  },
+  {
+   "id": 3664792780,
+   "lat": 46.8651692,
+   "lon": 7.1236971,
+   "orte": [
+    "plan:courtepin"
+   ],
+   "gleise": [
+    128492269,
+    362102337,
+    380542608
+   ],
+   "hauptgleis": true,
+   "strecke": "Courtepin–Pensier",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 3664792817,
+   "lat": 46.8989328,
+   "lon": 7.1478447,
+   "orte": [
+    "plan:cressier_fr"
+   ],
+   "gleise": [
+    30672940,
+    362102336,
+    705122874
+   ],
+   "hauptgleis": true,
+   "strecke": "Courtepin–Cressier FR",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 3664795660,
+   "lat": 46.9137066,
+   "lon": 7.113966,
+   "orte": [
+    "plan:munchenwiler_courgevaux"
+   ],
+   "gleise": [
+    129123293,
+    362102333,
+    705122876
+   ],
+   "hauptgleis": true,
+   "strecke": "Murten–Münchenwiler-Courgevaux",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 3836116278,
+   "lat": 46.9943025,
+   "lon": 7.1366208,
+   "orte": [
+    "plan:muntschemier"
+   ],
+   "gleise": [
+    380268815,
+    413135391,
+    413135398
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Müntschemier",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 3980944255,
+   "lat": 47.0745589,
+   "lon": 7.3073341,
+   "orte": [],
+   "gleise": [
+    584219403,
+    1289723589,
+    1529709060
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 3993637773,
+   "lat": 47.1263856,
+   "lon": 7.2603176,
+   "orte": [],
+   "gleise": [
+    155817176,
+    396551255
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 3993638249,
+   "lat": 47.134352,
+   "lon": 7.2374767,
+   "orte": [],
+   "gleise": [
+    142193217,
+    155814206,
+    183856093
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Abgang 210",
+   "abstand_strecke_m": 1777
+  },
+  {
+   "id": 4282748612,
+   "lat": 47.1364708,
+   "lon": 7.2590766,
+   "orte": [],
+   "gleise": [
+    147156794,
+    380870063,
+    1202922346
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 4648036149,
+   "lat": 46.8172179,
+   "lon": 6.9369438,
+   "orte": [],
+   "gleise": [
+    138315528,
+    138569066,
+    380552772
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 4648036153,
+   "lat": 46.8229199,
+   "lon": 6.9438284,
+   "orte": [],
+   "gleise": [
+    186816616,
+    186899527,
+    470629285,
+    470629291
+   ],
+   "hauptgleis": true,
+   "strecke": "Dompierre–Abgang 251",
+   "abstand_strecke_m": 3199
+  },
+  {
+   "id": 4973267695,
+   "lat": 46.9014848,
+   "lon": 7.3551651,
+   "orte": [],
+   "gleise": [
+    56651961,
+    507908698
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 5015862658,
+   "lat": 46.9926117,
+   "lon": 7.1450943,
+   "orte": [
+    "plan:muntschemier"
+   ],
+   "gleise": [
+    380268815,
+    380268817,
+    972574081
+   ],
+   "hauptgleis": true,
+   "strecke": "Kerzers–Müntschemier",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 5198964014,
+   "lat": 46.9446464,
+   "lon": 7.3787267,
+   "orte": [
+    "plan:bern_brunnen_westside"
+   ],
+   "gleise": [
+    108469837,
+    536759224,
+    689627375
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 5198964015,
+   "lat": 46.9448679,
+   "lon": 7.3802405,
+   "orte": [
+    "plan:bern_brunnen_westside"
+   ],
+   "gleise": [
+    536759224,
+    689627374,
+    689627379
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 5198964016,
+   "lat": 46.9450414,
+   "lon": 7.3819316,
+   "orte": [
+    "plan:bern_brunnen_westside"
+   ],
+   "gleise": [
+    536759225,
+    689627372,
+    689627375
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 5198964017,
+   "lat": 46.9448874,
+   "lon": 7.3804028,
+   "orte": [
+    "plan:bern_brunnen_westside"
+   ],
+   "gleise": [
+    536759225,
+    689627374,
+    1207248082
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 5219539439,
+   "lat": 46.9463474,
+   "lon": 7.3925716,
+   "orte": [],
+   "gleise": [
+    539403160,
+    1349872709,
+    1349872710
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 697
+  },
+  {
+   "id": 5602754263,
+   "lat": 46.9417817,
+   "lon": 7.3382541,
+   "orte": [
+    "plan:riedbach"
+   ],
+   "gleise": [
+    586391654,
+    586391655,
+    586391657
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Riedbach",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 5602754264,
+   "lat": 46.942006,
+   "lon": 7.3397433,
+   "orte": [
+    "plan:riedbach"
+   ],
+   "gleise": [
+    586391655,
+    586391656
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Riedbach",
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 5634141771,
+   "lat": 46.9083106,
+   "lon": 7.3588536,
+   "orte": [],
+   "gleise": [
+    191800860,
+    590020577,
+    590020578
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 5634141772,
+   "lat": 46.9090577,
+   "lon": 7.3593213,
+   "orte": [],
+   "gleise": [
+    191800866,
+    590020576,
+    590020578
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 5634567948,
+   "lat": 46.8880991,
+   "lon": 7.322279,
+   "orte": [],
+   "gleise": [
+    590094642,
+    828600642,
+    994908481,
+    1126540898
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 6421810686,
+   "lat": 46.9047673,
+   "lon": 6.5805868,
+   "orte": [],
+   "gleise": [
+    61694334,
+    696949996,
+    1474283843
+   ],
+   "hauptgleis": true,
+   "strecke": "Môtiers–Abgang 221",
+   "abstand_strecke_m": 1137
+  },
+  {
+   "id": 6622628532,
+   "lat": 46.8167579,
+   "lon": 7.1196787,
+   "orte": [],
+   "gleise": [
+    705117544,
+    726831327,
+    753696421
+   ],
+   "hauptgleis": true,
+   "strecke": "Pensier–Abgang 255",
+   "abstand_strecke_m": 2129
+  },
+  {
+   "id": 6622628533,
+   "lat": 46.8166547,
+   "lon": 7.1209543,
+   "orte": [],
+   "gleise": [
+    128492268,
+    705117544,
+    753696420
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 6811968191,
+   "lat": 46.8174792,
+   "lon": 7.1364909,
+   "orte": [],
+   "gleise": [
+    128492265,
+    726831329,
+    753696433
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 7288249558,
+   "lat": 46.8158487,
+   "lon": 6.784469,
+   "orte": [],
+   "gleise": [
+    156140524,
+    780504206,
+    780504207
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 7288249571,
+   "lat": 46.8185951,
+   "lon": 6.7889541,
+   "orte": [],
+   "gleise": [
+    780504205,
+    780504206,
+    780504207
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 7365097834,
+   "lat": 46.9611096,
+   "lon": 7.1225,
+   "orte": [
+    "plan:sugiez"
+   ],
+   "gleise": [
+    193514016,
+    787764948
+   ],
+   "hauptgleis": true,
+   "strecke": "Sugiez–Muntelier-Löwenberg",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 7365097839,
+   "lat": 46.9644682,
+   "lon": 7.1193337,
+   "orte": [
+    "plan:sugiez"
+   ],
+   "gleise": [
+    193514016,
+    787764948
+   ],
+   "hauptgleis": true,
+   "strecke": "Ins–Sugiez",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 7732546435,
+   "lat": 46.9029859,
+   "lon": 7.3560339,
+   "orte": [],
+   "gleise": [
+    23501281,
+    828289831
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 8640529412,
+   "lat": 46.8932125,
+   "lon": 7.3020694,
+   "orte": [],
+   "gleise": [
+    191886829,
+    746728138,
+    1126540873
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9127038753,
+   "lat": 46.8870838,
+   "lon": 7.3891598,
+   "orte": [],
+   "gleise": [
+    191724817,
+    627514701
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9218548945,
+   "lat": 46.8085997,
+   "lon": 7.1537268,
+   "orte": [],
+   "gleise": [
+    193644571,
+    998404403,
+    998404406
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9218548948,
+   "lat": 46.8095774,
+   "lon": 7.1536018,
+   "orte": [],
+   "gleise": [
+    998404404,
+    998404405,
+    998404406
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9218548949,
+   "lat": 46.8097756,
+   "lon": 7.1535868,
+   "orte": [],
+   "gleise": [
+    193644570,
+    998404404,
+    998404407
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9218548952,
+   "lat": 46.8104806,
+   "lon": 7.1534843,
+   "orte": [],
+   "gleise": [
+    25861010,
+    998404402,
+    998404407
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9246942404,
+   "lat": 47.141462,
+   "lon": 7.264221,
+   "orte": [],
+   "gleise": [
+    496958750,
+    1445957798
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9306563248,
+   "lat": 46.7862921,
+   "lon": 6.633556,
+   "orte": [],
+   "gleise": [
+    322912797,
+    1271684952,
+    1271684953
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1361
+  },
+  {
+   "id": 9349873630,
+   "lat": 46.9491029,
+   "lon": 7.4135239,
+   "orte": [],
+   "gleise": [
+    1013418500,
+    1052453112,
+    1052453113
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9349873643,
+   "lat": 46.9491863,
+   "lon": 7.4135791,
+   "orte": [],
+   "gleise": [
+    1013418501,
+    1052453114,
+    1052497424
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2324
+  },
+  {
+   "id": 9349873647,
+   "lat": 46.9497714,
+   "lon": 7.4146595,
+   "orte": [],
+   "gleise": [
+    47068809,
+    1013418500,
+    1052453111
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9349873755,
+   "lat": 46.938901,
+   "lon": 7.3977001,
+   "orte": [],
+   "gleise": [
+    94102455,
+    1013418504
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9349873758,
+   "lat": 46.938141,
+   "lon": 7.3964021,
+   "orte": [],
+   "gleise": [
+    191789523,
+    1013418504
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9349873818,
+   "lat": 46.9366112,
+   "lon": 7.3939657,
+   "orte": [],
+   "gleise": [
+    191789523,
+    1013418509
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9506286729,
+   "lat": 46.9354018,
+   "lon": 7.3921225,
+   "orte": [],
+   "gleise": [
+    94102455,
+    1031455064
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9560732155,
+   "lat": 46.9613786,
+   "lon": 7.1222084,
+   "orte": [
+    "plan:sugiez"
+   ],
+   "gleise": [
+    40456231,
+    193514016
+   ],
+   "hauptgleis": true,
+   "strecke": "Sugiez–Muntelier-Löwenberg",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 9589854371,
+   "lat": 46.94826,
+   "lon": 7.4122239,
+   "orte": [],
+   "gleise": [
+    380130841,
+    1041675843,
+    1052453114
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2205
+  },
+  {
+   "id": 9589854374,
+   "lat": 46.9489582,
+   "lon": 7.4132911,
+   "orte": [],
+   "gleise": [
+    380130842,
+    1041675843,
+    1052453113
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 9677679459,
+   "lat": 47.0926206,
+   "lon": 7.1545418,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    577789320,
+    1388240846
+   ],
+   "hauptgleis": true,
+   "strecke": "Tüscherz–Twann",
+   "abstand_strecke_m": 204
+  },
+  {
+   "id": 10297572077,
+   "lat": 46.8522292,
+   "lon": 7.1912838,
+   "orte": [],
+   "gleise": [
+    193544919,
+    1126122896
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 10297572092,
+   "lat": 46.847574,
+   "lon": 7.1865773,
+   "orte": [],
+   "gleise": [
+    25800437,
+    1126122899
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 10297572097,
+   "lat": 46.8468887,
+   "lon": 7.1861075,
+   "orte": [],
+   "gleise": [
+    193644576,
+    1126122899
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 10301102555,
+   "lat": 46.9009069,
+   "lon": 7.243734,
+   "orte": [],
+   "gleise": [
+    191892554,
+    1126540895
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 11017004449,
+   "lat": 47.0560385,
+   "lon": 6.7410437,
+   "orte": [],
+   "gleise": [
+    35578594,
+    1420705779
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
+   "abstand_strecke_m": 9396
+  },
+  {
+   "id": 11025377598,
+   "lat": 46.935497,
+   "lon": 7.3922712,
+   "orte": [],
+   "gleise": [
+    94102455,
+    1187268410
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 11025377599,
+   "lat": 46.9360698,
+   "lon": 7.3931066,
+   "orte": [],
+   "gleise": [
+    191789523,
+    1187268410
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 11296350715,
+   "lat": 46.9974813,
+   "lon": 6.9375286,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    380141987,
+    1219093724,
+    1222936431
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 160
+  },
+  {
+   "id": 11296350717,
+   "lat": 46.9974,
+   "lon": 6.9373199,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    1219093724,
+    1219093727,
+    1222936432
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 142
+  },
+  {
+   "id": 11296350764,
+   "lat": 46.9956184,
+   "lon": 6.931743,
+   "orte": [],
+   "gleise": [
+    1219093737,
+    1271585758
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 3,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 11296350767,
+   "lat": 46.9955428,
+   "lon": 6.93152,
+   "orte": [
+    "plan:neuchatel"
+   ],
+   "gleise": [
+    1071302089,
+    1219093738,
+    1271585758
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 11343288453,
+   "lat": 47.0006194,
+   "lon": 6.9461362,
+   "orte": [],
+   "gleise": [
+    35567625,
+    1222936423
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Saint Blaise-Lac",
+   "abstand_strecke_m": 333
+  },
+  {
+   "id": 11343288465,
+   "lat": 46.9992348,
+   "lon": 6.9414689,
+   "orte": [],
+   "gleise": [
+    1222936426,
+    1222936428
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 514
+  },
+  {
+   "id": 11343288468,
+   "lat": 46.9991569,
+   "lon": 6.9412482,
+   "orte": [],
+   "gleise": [
+    579953621,
+    1222936427
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 495
+  },
+  {
+   "id": 11343328180,
+   "lat": 46.9984397,
+   "lon": 6.9394466,
+   "orte": [],
+   "gleise": [
+    579953621,
+    1222936430
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 337
+  },
+  {
+   "id": 11343328181,
+   "lat": 46.9983455,
+   "lon": 6.9392355,
+   "orte": [],
+   "gleise": [
+    230328438,
+    1222936429
+   ],
+   "hauptgleis": true,
+   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
+   "abstand_strecke_m": 318
+  },
+  {
+   "id": 11449104805,
+   "lat": 46.8000302,
+   "lon": 7.1485587,
+   "orte": [],
+   "gleise": [
+    1233781594,
+    1233781597
+   ],
+   "hauptgleis": true,
+   "strecke": "Pensier–Abgang 255",
+   "abstand_strecke_m": 4234
+  },
+  {
+   "id": 11809207600,
+   "lat": 46.785434,
+   "lon": 6.6341935,
+   "orte": [],
+   "gleise": [
+    19825797,
+    1271684950,
+    1271684951
+   ],
+   "hauptgleis": true,
+   "strecke": "Grandson–Abgang 210",
+   "abstand_strecke_m": 1465
+  },
+  {
+   "id": 11958983135,
+   "lat": 47.0786286,
+   "lon": 7.3051761,
+   "orte": [],
+   "gleise": [
+    156194398,
+    1289723586,
+    1289723587,
+    1289723588
+   ],
+   "hauptgleis": true,
+   "strecke": "Kallnach–Abgang 251",
+   "abstand_strecke_m": 6035
+  },
+  {
+   "id": 12487282376,
+   "lat": 46.9469509,
+   "lon": 7.4104495,
+   "orte": [],
+   "gleise": [
+    56651937,
+    1349866717
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 12850929179,
+   "lat": 47.0922327,
+   "lon": 7.1535863,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    577789315,
+    1388240846
+   ],
+   "hauptgleis": true,
+   "strecke": "Twann–Ligerz",
+   "abstand_strecke_m": 240
+  },
+  {
+   "id": 13630941125,
+   "lat": 47.0921677,
+   "lon": 7.1533851,
+   "orte": [
+    "plan:twann"
+   ],
+   "gleise": [
+    1070746051,
+    1486990309
+   ],
+   "hauptgleis": true,
+   "strecke": "Twann–Ligerz",
+   "abstand_strecke_m": 224
+  },
+  {
+   "id": 14028202859,
+   "lat": 46.9495269,
+   "lon": 7.4144599,
+   "orte": [],
+   "gleise": [
+    59355660,
+    1540933824
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2397
+  },
+  {
+   "id": 14028202860,
+   "lat": 46.9497826,
+   "lon": 7.4147954,
+   "orte": [],
+   "gleise": [
+    1540933824,
+    1540933825
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2427
+  },
+  {
+   "id": 14028202862,
+   "lat": 46.9494754,
+   "lon": 7.4143142,
+   "orte": [],
+   "gleise": [
+    1540933825
+   ],
+   "hauptgleis": true,
+   "strecke": "Bern Brünnen Westside–Abgang 220",
+   "abstand_strecke_m": 2385
+  }
+ ]
+}

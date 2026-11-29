@@ -1,4 +1,4 @@
-# Hinweis-Abdeckung 28/57
+# Hinweis-Abdeckung 27/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
@@ -6,7 +6,7 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | G6, MX, VB1, VB2, W1, W2 | 19.2 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | MX, VA1, W2 | 18.8 | sauberes Gleis ins Nichts |
-| ✓ | 0k4j | region | G5 | 27.3 | Eppenbergtunnel Weichen/Stummel |
+| · | 0k4j | region |  | 202.2 | Eppenbergtunnel Weichen/Stummel |
 | ✓ | 2vxh | mob__chamby | VD1 | 23.2 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MQ | 15.6 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 260.5 | Knubbel, keine Gegen-S-Kurve |

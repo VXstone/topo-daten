@@ -1,6 +1,6 @@
 # Grundprüfung G0 (REGELN «Grundprüfung als Sperre») – nur gezeichnete Geometrie
 
-148 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
+147 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
@@ -108,7 +108,7 @@
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | onnens_bonvillars | · | 1 | · | · | · | 1 | · | 24.0 |
 | pensier | · | · | · | · | · | · | · | 24.0 |
-| region | 8 | 22 | 2 | 3 | 3 | 6 | 27 | 10.08 |
+| region | 6 ↓8 | 21 ↓22 | 2 | 3 | 3 | 6 | 27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 22 ↓24 | 10.08 |
 | region_ne | 1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 10 ↓12 | 10.08 |
@@ -149,7 +149,6 @@
 | vereina__vereina_nord | · | · | · | · | · | · | · | 24.0 |
 | vereina__vereina_sud | · | · | · | · | · | · | · | 24.0 |
 | wangen_bei_olten | · | · | · | · | · | · | · | 24.0 |
-| wirkung | · | · | · | · | · | · | · | 24.0 |
 | zihlbruecke | · | · | · | · | · | · | · | 24.0 |
 | zofingen | · | 1 | · | · | · | · | · | 24.0 |
 

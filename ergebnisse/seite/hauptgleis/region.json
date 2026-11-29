@@ -6,7 +6,7 @@
   "HT4": 0,
   "HT5": 0,
   "HT6": 5,
-  "HT7": 10
+  "HT7": 8
  },
  "befunde": [
   {
@@ -42,22 +42,6 @@
    "x": -120.3,
    "y": 735.7,
    "text": "Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)"
-  },
-  {
-   "regel": "HT7",
-   "x": 2278.1,
-   "y": -467.2,
-   "linie_ways": [],
-   "osm_ort": true,
-   "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung"
-  },
-  {
-   "regel": "HT7",
-   "x": 2075.8,
-   "y": -464.8,
-   "linie_ways": [],
-   "osm_ort": true,
-   "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung"
   },
   {
    "regel": "HT7",
@@ -145,5 +129,5 @@
   }
  ],
  "n_ports": 78,
- "n_linien": 105
+ "n_linien": 89
 }
