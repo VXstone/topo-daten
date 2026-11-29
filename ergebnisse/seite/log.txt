@@ -1,6 +1,6 @@
 44 Felder
 18 Einträge
-index.html 2147 KB, 150 Pläne
+index.html 2142 KB, 150 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 26/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    G6,MX,VB1,VB2,W1,W2       19.2  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -33,7 +33,7 @@ Hinweis-Abdeckung: 26/57 (Befund < 40 px, ohne G2)
 · i06s mob__glion                   -                         87.6  Symbol Schiebebühne
 · j57v region                       -                        161.9  Knubbel vom geraden Strang
 ✓ jbs1 region                       MQ                        20.3  fehlen Weichen
-· jxpf region_vereina               -                         67.5  S-Kurve Klosters
+· jxpf region_vereina               -                         87.1  S-Kurve Klosters
 · jy8r mob__zweisimmen              -                         49.6  Zwischengerade?
 · k4qi mob__rossiniere              -                            -  Stumpen?
 · ldor aarau                        -                        122.6  was ist das für ein Gleis
@@ -60,13 +60,13 @@ Hinweis-Abdeckung: 26/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 2162 KB, 151 Pläne
+index.html 2149 KB, 151 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:231: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                     12 Stellen  Fehler? Topologie  G2 24→28, G6 7→5, G7 5→3, GE 27→26, GS 8→13, GW 3→0, W53 15→11 (Wunsch-Summe -24)
 region_ne                    veröffentlicht                      8 Stellen  schlechter?  G2 32→33
 region_mob                   veröffentlicht                      4 Stellen  vermutlich besser  G6 3→1, GE 23→21, W55 7→6 (Wunsch-Summe -3)
-region_vereina               veröffentlicht                     15 Stellen  vermutlich besser  GE 2→1
+region_vereina               veröffentlicht                     12 Stellen  Fehler? Topologie  GE 2→1, GS 1→2
 region_szu                   veröffentlicht                      1 Stellen  vermutlich besser  G2 4→3, GQ 5→4
 wirkung                      veröffentlicht                     10 Stellen  gleichwertig  
 olten                        bestätigt 2026-11-08                0 Stellen  vermutlich besser  VB1 13→10, VB2 25→21
@@ -128,6 +128,6 @@ corcelles_peseux             Archivbeginn (Abnahme 2026-10-15)    0 Stellen  gle
 chambrelien                  Archivbeginn (Abnahme 2026-10-20)    5 Stellen  schlechter?  G2 1→0, T7 0→1 (Wunsch-Summe +8) · OSM VA1 1 (kein Alt-Stand)
 les_geneveys_sur_coffrane    Archivbeginn (Abnahme 2026-10-19)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
 les_hauts_geneveys           Archivbeginn (Abnahme 2026-10-20)    2 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-Regression: 149 Pläne, 50 geändert {'Fehler? Topologie': 1, 'schlechter?': 9, 'vermutlich besser': 10, 'gleichwertig': 30}
+Regression: 149 Pläne, 50 geändert {'Fehler? Topologie': 2, 'schlechter?': 9, 'vermutlich besser': 9, 'gleichwertig': 30}
 Ausnahmen: 920 Einträge, 125 Orte: {'Schalter': 358, 'Ortswissen': 245, 'Geometrie': 192, 'Typvorlage': 125} | ohne Grund: 0
-Vorschau: 1 Pläne – region (G0 GS 8→13, HT HT7 10→16)
+Vorschau: 2 Pläne – region (G0 GS 8→13, HT HT7 10→16); region_vereina (G0 GS 1→2)

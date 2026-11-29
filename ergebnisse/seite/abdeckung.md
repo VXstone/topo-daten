@@ -34,7 +34,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | i06s | mob__glion |  | 87.6 | Symbol Schiebebühne |
 | · | j57v | region |  | 161.9 | Knubbel vom geraden Strang |
 | ✓ | jbs1 | region | MQ | 20.3 | fehlen Weichen |
-| · | jxpf | region_vereina |  | 67.5 | S-Kurve Klosters |
+| · | jxpf | region_vereina |  | 87.1 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 49.6 | Zwischengerade? |
 | · | k4qi | mob__rossiniere |  |  | Stumpen? |
 | · | ldor | aarau |  | 122.6 | was ist das für ein Gleis |
