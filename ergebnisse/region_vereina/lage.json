@@ -20,65 +20,64 @@
   "merge_junction_m": 200
  },
  "Susch": [
-  606,
-  765
+  633,
+  656
  ],
  "Klosters Platz": [
-  -611,
-  -497
+  -652,
+  -536
  ],
  "Sagliains": [
-  1053,
-  283
+  1089,
+  377
  ],
  "Klosters Selfranga": [
-  -308,
-  -348
+  -349,
+  -388
  ],
  "Sagliains Sasslatsch": [
-  762,
-  281
+  721,
+  242
  ],
  "Sasslatsch": [
-  665,
-  540
+  691,
+  431
  ],
  "Selfranga Süd": [
-  -78,
-  -194
+  -119,
+  -234
  ],
  "Vereina Nord": [
-  124,
-  -78
+  83,
+  -118
  ],
  "Vereina Süd": [
-  305,
-  26
+  264,
+  -13
  ],
  "Sagliains Nord": [
-  531,
-  146
+  490,
+  106
  ],
  "Abgang 915 #12": [
-  -403,
-  -251
+  -444,
+  -291
  ],
  "Abgang 960 #13": [
-  1388,
-  113
+  1464,
+  397
  ],
  "Abgang 960 #14": [
-  533,
-  1016
+  560,
+  907
  ],
  "Abgang 910 #15": [
-  -898,
-  -658
+  -940,
+  -698
  ],
  "drehung_auto": {
   "Susch": -75.0,
   "Klosters Platz": 30.0,
-  "Sagliains": -30.0,
   "Klosters Selfranga": 30.0,
   "Sagliains Sasslatsch": 30.0,
   "Sasslatsch": 105.0,
@@ -119,12 +118,10 @@
     "Sagliains",
     "Abgang 960"
    ],
-   "richtung": -30.0,
+   "richtung": 0,
    "geo": -26.7,
-   "fest": null,
-   "eigen": [
-    "Sagliains"
-   ]
+   "fest": "Sagliains",
+   "eigen": []
   },
   {
    "knoten": [
@@ -144,8 +141,15 @@
    "achswechsel": true,
    "richtung": null,
    "fest": null,
-   "eigen": [],
-   "region_drehung": 0.0
+   "eigen": []
   }
- ]
+ ],
+ "drehung": {
+  "Sagliains": 0
+ },
+ "suche": {
+  "drehung": {
+   "Sagliains": 0
+  }
+ }
 }

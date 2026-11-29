@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-11-29 20:48 UTC",
- "code_commit": "b5d08a1fe0ae1985dbb01ae9408e8de65d275c02",
+ "erzeugt": "2026-11-29 21:06 UTC",
+ "code_commit": "0f371726e5d1125c23df724a0b8bf49c1356eb29",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -33,14 +33,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "selfranga_sud": {
-   "name": "Selfranga Süd",
+  "sagliains_sasslatsch": {
+   "name": "Sagliains Sasslatsch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_sasslatsch": {
-   "name": "Sagliains Sasslatsch",
+  "selfranga_sud": {
+   "name": "Selfranga Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -51,14 +51,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_sud": {
-   "name": "Vereina Süd",
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "vereina_sud": {
+   "name": "Vereina Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -73,10 +73,12 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 137,
-  "ergebnis": 137,
-  "drehung": {},
-  "varianten": 19
+  "ausgang": 63,
+  "ergebnis": 51,
+  "drehung": {
+   "Sagliains": 0
+  },
+  "varianten": 37
  },
  "netz_lage": 0,
  "topologie_region": {},
