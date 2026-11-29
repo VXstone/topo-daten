@@ -162,6 +162,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [ ] **F3 Abzweige und Fahrwege wie OSM (HT1–HT6)** – Eichung + Behebung; dazu R4 Rothrist-Regionalvariante, Klosters Einspurwechsel (4.2)
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
 - [x] **W0 Stand-Zeile und Wirkungs-Karte** – 28./29.11., Commits cf91138/9b249f3, Seite v190 (Nachtrag W0)
+- [ ] **T0 Topologie-Inventur – einziger offener Schritt (CLAUDE.md Punkt 6, Daniel 29.11. 22:04).** Einstieg: «Weiter mit UEBERGABE.md –
+  Schritt T0: Topologie-Inventur, mit Artefakt und Repo schreibend». (1) Mass bauen, das je Plan **Weiche für Weiche und Spurwechsel für
+  Spurwechsel** gegen OSM vergleicht (zu viel / fehlt) und jede Kreuzung ohne Grund findet – nicht Zahlen gegen eine Basis. (2) Liste aller
+  Stellen über alle Pläne mit Bild, als Karte auf der Seite; Daniel tippt «Fehler/Ausnahme». Alte Topologie-Pins (z. B. NE 0uzf/u8yd, Olten
+  Eppenberg 0k4j, Rothrist 3za5/jbs1/4xdm, Zweisimmen wvrp/q31m, Klosters wt3y) werden Zeilen dieser Liste. (3) Sperre absolut: Ziel 0, keine
+  Basis. (4) Abbau nach Fehlerart. **Fertig nur, wenn die Liste leer oder jede Stelle bestätigte Ausnahme ist.** M1, F0–F3, L1b gehen darin auf.
+- **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
 - [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
   ist bleibt parallel – schaffen wir es, Rabbit Holes zu durchbrechen?») – **vor L1b**. Einstieg: «Weiter mit UEBERGABE.md – Schritt M1:
   Rangfolge im Mass, mit Artefakt und Repo schreibend». Lagesuche/Unruhe als Rangfolge statt Summe: (1) Topologie (T*, HT, G0 GS/GG/GW,

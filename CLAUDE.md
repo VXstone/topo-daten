@@ -10,3 +10,8 @@
 4. Vor jedem Push: `python3 spurplan/code/regeln_lint.py` muss ohne Fehler laufen (Workflow `regeln` prüft es auch).
 5. Arbeitsweise und Fahrplan: `spurplan/UEBERGABE.md` Abschnitt 0 und der eigene Schritt in Abschnitt 5 – nur diese lesen.
    Zuerst die Zugriffe holen (Repo mit Schreibrecht, Feedback-Seite/Datenbank), solange Daniel da ist. Nie abnehmen.
+6. **Topologie-Vorrang (Daniel 29.11. 22:04, nach wiederholten Umwegen):** Solange die Topologie-Inventur (Schritt T0 in
+   UEBERGABE Abschnitt 5) nicht leer oder jede Stelle von Daniel als Ausnahme bestätigt ist, wird **kein anderer Schritt**
+   begonnen – auch nicht auf Wunsch eines Hinweises oder weil er klein ist. Neue Ideen kommen nach IDEEN_REVIEW.md.
+   Ein Hinweis zu Topologie (Weiche/Spurwechsel zu viel oder fehlend, Kreuzung ohne Grund) wird nie mit «eingeplant» beantwortet,
+   sondern kommt als Zeile in die Inventur-Liste. Keine Code-Änderung darf eine Variante wählen, die Topologie verschlechtert.
