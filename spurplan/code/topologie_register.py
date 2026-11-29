@@ -184,6 +184,7 @@ for g in grp:
 out = dict(region=REG, plan=os.path.basename(SVG), weichen=len([e for e in reg if e.get("id")]),
            orte=collections.Counter(o.split(":")[0] for e in reg for o in e.get("orte", [])),
            offen=sum(1 for s in stellen if s["status"] == "offen"), stellen=stellen, register=reg)
+os.makedirs(os.path.dirname(os.path.abspath(AUS)), exist_ok=True)
 json.dump(out, open(AUS, "w"), ensure_ascii=False, indent=1)
 print(f"Topologie-Register {REG}: {out['weichen']} Weichen, Orte {dict(out['orte'])}, Stellen offen {out['offen']} "
       f"({collections.Counter(s['regel'] for s in stellen if s['status'] == 'offen')})")
