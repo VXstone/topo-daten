@@ -79,6 +79,15 @@
   1150,
   1000.0
  ],
+ "drehung": {
+  "Olten": -90,
+  "Aarburg-Oftringen": 90,
+  "Zofingen": 90,
+  "Tecknau": 90,
+  "Läufelfingen": 90,
+  "Olten Hammer": 0,
+  "Olten Ost": -60
+ },
  "als_halt": [
   "Hägendorf"
  ],
@@ -146,6 +155,12 @@
  "spaet_anteil_strecke": {
   "Rothrist|#43": 0.78
  },
+ "kreuzung_tausch": [
+  [
+   -141,
+   742
+  ]
+ ],
  "Olten Ost": [
   205.5,
   -302.6
@@ -190,6 +205,39 @@
    ]
   ]
  },
+ "strecke_hand": {
+  "Olten|Olten Ost": {
+   "_zweck": "26.10.2026 Skizzen D. Eckenstein (jm9p/3pn3/h3xx/8sot/tgjh, m1am/k9zb): beide 531-Gleise ab Olten waagrecht, kein V; das obere (Linie 0) geht unter 60° als fünftes Gleis zu Olten Ost, das untere (Linie 1) mündet mit Ausrundung ins linke 540-Gleis (Regionalvariante Olten Ost: 531 unten auf der Ebene des 540-Gleises, 531 oben auf 110, Aarau Gleis 1 gerade auf 134). Linien-Nummern nach LINDBG.",
+   "0": [
+    [
+     64.7,
+     -178.5
+    ],
+    [
+     115.4,
+     -178.5
+    ],
+    [
+     162.2,
+     -259.6
+    ]
+   ],
+   "1": [
+    [
+     64.7,
+     -166.7
+    ],
+    [
+     120.25,
+     -166.7
+    ],
+    [
+     171.0,
+     -254.6
+    ]
+   ]
+  }
+ },
  "_tecknau_26_10": "Hinweis am5t (D. Eckenstein 19.10./26.10.): Hauptlinie gerade aus Olten nach Tecknau, kein Knick im Tunnel → Tecknau und Abgang 500 um 110.3 px nach links, genau über die Olten-Ausfahrt",
  "_kompakt_26_10": "D. Eckenstein 26.10.: «einigermassen gedrängt, aber stimmig» – Schönenwerd 1830→1770, Abgang 540 2200→2110 (1680 gab Haarnadel), Abgang 650 1500→1480",
  "osm": "olten_region_osm.json",
@@ -231,13 +279,5 @@
    "pts": [],
    "_anlass": "24.11. D. Eckenstein (Ortskenntnis, Hinweis lld9): keine solchen Gleise zwischen Knick und Bornlinie. OSM taggt hier Hauptgleis-/Verbindungsstücke als siding/yard (137216805 siding 4 m neben Gl. 486, Linie 500 Seite Rothrist) – im Regionalplan schon als Hauptgleise gezeichnet, darum weglassen (REGELN 4.7)"
   }
- ],
- "auto": {
-  "c0": 30,
-  "c1": 32,
-  "p": 0.6,
-  "gap": 58,
-  "wg": 0.01,
-  "_l1b": "29.11.2026 (Schritt L1b, REGELN 4.15/4.16): Olten auf dem Achsen-Gerüst wie NE/MOB/SZU/Vereina – Lage und Drehung aus dem Code statt Handlage. Gestrichen: «drehung» (Olten −90, Aarburg/Zofingen/Tecknau/Läufelfingen 90, Olten Ost −60), «strecke_hand» Olten|Olten Ost (Pixel der Handlage, lag nach der Umstellung als loses Stück im Plan), «kreuzung_tausch» Rothrist Ost (Pixel). Handpositionen werden bei jedem Lauf überschrieben."
- }
+ ]
 }

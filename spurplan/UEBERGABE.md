@@ -162,6 +162,14 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [ ] **F3 Abzweige und Fahrwege wie OSM (HT1–HT6)** – Eichung + Behebung; dazu R4 Rothrist-Regionalvariante, Klosters Einspurwechsel (4.2)
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
 - [x] **W0 Stand-Zeile und Wirkungs-Karte** – 28./29.11., Commits cf91138/9b249f3, Seite v190 (Nachtrag W0)
+- [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
+  ist bleibt parallel – schaffen wir es, Rabbit Holes zu durchbrechen?») – **vor L1b**. Einstieg: «Weiter mit UEBERGABE.md – Schritt M1:
+  Rangfolge im Mass, mit Artefakt und Repo schreibend». Lagesuche/Unruhe als Rangfolge statt Summe: (1) Topologie (T*, HT, G0 GS/GG/GW,
+  **erfundene Spurwechsel** – Daniels Pins 29.11. NE: Neuchâtel–Vauseyon 3 statt 2, Colombier–Boudry 2 statt 1, live v190) verbietet jede
+  Variante, die sie verschlechtert; (2) Parallel über die ganze Länge (Mass aus F4 vorziehen; GQ misst nur am Knick, Gewicht heute 0)
+  ebenso; (3) erst dann Ruhe. Zuerst prüfen, woher die Spurwechsel-Zusätze NE kommen (seit L1? Regression «schlechter? 6 Stellen»).
+  Fertig, wenn Vereina/MOB/SZU/NE mit der Rangfolge nicht schlechter sind als v190 (Bilder) und die NE-Pins behoben.
+- [ ] **L1b Versuch 29.11. zurückgenommen** (Branch `l1b-versuch`, Nachtrag L1b) – erst nach M1 wieder aufnehmen.
 - [ ] **L1 Teil 1 (Schritte 3–4) erledigt 27.11. früh** – Commits a57d5c3/b9e1607, nicht veröffentlicht (Nachtrag L1 Teil 1). Offen in L1:
   **L1b Olten auf das Achsen-Gerüst** (Lage `auto` statt Handlage; `strecke_hand`/`tunnel_hand`/Regionalvariante Olten Ost an Pixeln prüfen,
   Probelauf 27.11.: Aarau schräg, Kreuzungen Aarau, Rothrist schräg) **und G0 in der Lagesuche** (Schritt 7: GT/GS als Mass, MOB Chamby
@@ -1201,3 +1209,12 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   L1-Stand als «Vorschau: …». SZU/NE mit Achsen-Gerüst auf der Hauptkarte. Sperre bleibt rot, Seite trotzdem veröffentlicht (Okay Daniel 29.11.).
 - Prüfstand-G0-Basis `osm_buendel_versatz_a60/region` GT 0→2 nachgezogen (Okay Daniel 29.11., gleicher Paarversatz wie Basis 27.11.).
 
+### 29.11.2026 ~22:10 – Schritt L1b versucht und zurückgenommen (Branch `l1b-versuch`, Commits 71d4da8/4e09f1c/b5d08a1, Revert; Seite bleibt v190)
+- Olten auf `auto` geht technisch (Handlage, `strecke_hand`, `kreuzung_tausch` weg), liegt aber ohne Regionsdrehung schräg (wie Probelauf 27.11.).
+  Neu versucht: Region als Ganzes drehen (bis 25°, Achsen waagrecht/senkrecht), Achse quer hart (`achs_quer`), Spreizung längere Achse gerade +
+  nach Port-Reihenfolge, G0 (GS/GW/GT/GG/GP) in der Lagesuche. Olten mit Drehung sah der Handlage ähnlich (GS 8→15: Däniken Ost, Rothrist Ost lose
+  Enden, Hammer×Rothrist), NE ruhiger; MOB/Vereina/SZU unruhiger, Sagliains unparallel (Daniel 21:08). «Messen statt raten» (Okay Daniel): Mass
+  entschied gegen das Auge (Olten ohne Drehung «ruhiger» 670/869, Vereina mit Drehung «ruhiger» 117/137). G0 in der Suche behob Chamby GT und
+  (nur mit Drehung) Klosters GS, änderte aber MOB/Vereina sichtbar. Prüfstand: unterwerfung d30/dm60 G2 0→2, d60/region GE 0→1.
+- Lehre (Daniel 21:37/21:56): Summen-Mass lässt Ruhe gegen Topologie/Parallel tauschen → neuer Schritt M1 vor L1b. Daniels NE-Pins 0uzf/u8yd
+  (erfundene Spurwechsel, live v190) gehören in M1. REGELN unverändert (alles zurückgenommen).
