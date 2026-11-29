@@ -98,7 +98,7 @@ olten_hammer                           HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 onnens_bonvillars                      HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 pensier                                HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 region                                 HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 4 HT7 20
-region_mob                             HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
+region_mob                             HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 1
 region_ne                              HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 1
 region_szu                             HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 region_vereina                         HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
@@ -139,5 +139,6 @@ vereina__vereina_sud                   HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 wangen_bei_olten                       HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 zihlbruecke                            HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 zofingen                               HT1 1 HT2 0 HT3 0 HT4 0 HT5 2 HT6 0 HT7 0
-Hauptgleis HT: {'HT1': 31, 'HT2': 45, 'HT3': 5, 'HT4': 6, 'HT5': 214, 'HT6': 4, 'HT7': 21} – 141 Pläne, 25 mit HT > 0
+Hauptgleis HT: {'HT1': 31, 'HT2': 45, 'HT3': 5, 'HT4': 6, 'HT5': 214, 'HT6': 4, 'HT7': 22} – 141 Pläne, 26 mit HT > 0
 NEU region HT7: 10 -> 20
+NEU region_mob HT7: 0 -> 1

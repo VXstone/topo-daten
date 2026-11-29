@@ -3,137 +3,137 @@
  "zaehl": {
   "GS": 3,
   "GG": 3,
-  "GQ": 5,
+  "GQ": 4,
   "GP": 0,
-  "GW": 0,
+  "GW": 1,
   "GT": 0,
   "GE": 10
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": 525.8,
-   "y": 76.0,
+   "x": 468.2,
+   "y": 193.2,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 552.4,
-   "y": 64.9,
+   "x": 494.8,
+   "y": 182.1,
    "text": "Gleise kreuzen sich (58°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 549.8,
-   "y": 60.4,
+   "x": 492.2,
+   "y": 177.6,
    "text": "Gleise kreuzen sich (23°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GG",
-   "x": 569.0,
-   "y": 76.0,
+   "x": 511.4,
+   "y": 193.2,
    "text": "zwei Gleise 18 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 562.5,
-   "y": 53.8,
+   "x": 504.9,
+   "y": 171.0,
    "text": "zwei Gleise 31 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 546.2,
-   "y": 86.1,
+   "x": 488.6,
+   "y": 203.3,
    "text": "zwei Gleise 28 px aufeinander"
   },
   {
    "regel": "GQ",
-   "x": 546.0,
-   "y": 62.1,
+   "x": 488.4,
+   "y": 179.3,
    "text": "Querabstand nach dem Knick 19.9 px statt 5.5 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 550.9,
-   "y": 76.0,
+   "x": 493.3,
+   "y": 193.2,
    "text": "Querabstand nach dem Knick 0.0 px statt 14.5 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 537.1,
-   "y": 81.0,
+   "x": 479.5,
+   "y": 198.2,
    "text": "Querabstand nach dem Knick 10.1 px statt 14.5 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 536.1,
-   "y": 64.9,
+   "x": 478.5,
+   "y": 182.1,
    "text": "Querabstand nach dem Knick 29.0 px statt 11.1 px wie davor"
   },
   {
-   "regel": "GQ",
-   "x": 470.1,
-   "y": 107.7,
-   "text": "Querabstand nach dem Knick 10.1 px statt 5.1 px wie davor"
+   "regel": "GW",
+   "x": 415.6,
+   "y": 224.5,
+   "text": "Knick 96° im Gleis"
   },
   {
    "regel": "GE",
-   "x": 519.7,
-   "y": 76.0,
+   "x": 462.1,
+   "y": 193.2,
    "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 58 px"
   },
   {
    "regel": "GE",
-   "x": 546.3,
-   "y": 64.9,
+   "x": 488.7,
+   "y": 182.1,
    "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 25 px"
   },
   {
    "regel": "GE",
-   "x": 554.7,
-   "y": 28.8,
+   "x": 497.1,
+   "y": 145.9,
    "text": "loses Gleisende, Stück 13 px"
   },
   {
    "regel": "GE",
-   "x": 502.7,
-   "y": 76.0,
+   "x": 445.1,
+   "y": 193.2,
    "text": "loses Gleisende, Stück 18 px"
   },
   {
    "regel": "GE",
-   "x": 533.5,
-   "y": 67.6,
+   "x": 475.9,
+   "y": 184.8,
    "text": "Gleisende 2.7 px neben einem Gleis (Stoss), Stück 15 px"
   },
   {
    "regel": "GE",
-   "x": 533.5,
-   "y": 70.5,
+   "x": 475.9,
+   "y": 187.7,
    "text": "Gleisende 2.8 px neben einem Gleis (Stoss), Stück 8 px"
   },
   {
    "regel": "GE",
-   "x": -934.0,
-   "y": 44.3,
+   "x": -991.7,
+   "y": 161.5,
+   "text": "loses Gleisende, Stück 28 px"
+  },
+  {
+   "regel": "GE",
+   "x": -963.7,
+   "y": 161.5,
+   "text": "loses Gleisende, Stück 28 px"
+  },
+  {
+   "regel": "GE",
+   "x": -633.6,
+   "y": 149.5,
    "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px"
   },
   {
    "regel": "GE",
-   "x": -906.0,
-   "y": 44.3,
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px"
-  },
-  {
-   "regel": "GE",
-   "x": -575.9,
-   "y": 32.3,
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px"
-  },
-  {
-   "regel": "GE",
-   "x": -603.9,
-   "y": 32.3,
+   "x": -661.6,
+   "y": 149.5,
    "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px"
   }
  ]

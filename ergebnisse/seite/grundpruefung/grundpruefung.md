@@ -109,10 +109,10 @@
 | onnens_bonvillars | · | 1 | · | · | · | 1 | · | 24.0 |
 | pensier | · | · | · | · | · | · | · | 24.0 |
 | region | **16** (Basis 8) | 22 | **3** (Basis 2) | 3 | 2 ↓3 | 6 | **30** (Basis 27) | 10.08 |
-| region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 22 ↓24 | 10.08 |
+| region_mob | 3 | 3 | 1 | 2 ↓3 | · | · | 22 ↓24 | 10.08 |
 | region_ne | 1 | 2 | 1 | · | · | · | 2 ↓3 | 10.08 |
-| region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 10 ↓12 | 10.08 |
-| region_vereina | **2** (Basis 1) | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
+| region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | **1** (Basis 0) | · | 10 ↓12 | 10.08 |
+| region_vereina | 1 | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
 | riedbach | · | · | · | · | · | · | · | 24.0 |
 | rosshausern | · | · | · | · | · | · | · | 24.0 |
 | rothrist | 2 | 1 | 1 | · | · | 2 | · | 24.0 |
@@ -209,8 +209,5 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -625.4/-1090.9: Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px
   - -643.3/-1124.8: loses Gleisende, Stück 28 px
   - -656.4/-1149.5: loses Gleisende, Stück 28 px
-- **region_mob** GT: 0 → 1
-  - -3462.1/836.0: Treppe, Versatz 97.3 px
-- **region_vereina** GS: 1 → 2
-  - -706.9/-574.7: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
-  - -572.5/-485.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+- **region_szu** GW: 0 → 1
+  - 415.6/224.5: Knick 96° im Gleis
