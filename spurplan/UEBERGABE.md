@@ -163,8 +163,11 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
 - [x] **W0 Stand-Zeile und Wirkungs-Karte** – 28./29.11., Commits cf91138/9b249f3, Seite v190 (Nachtrag W0)
 - [ ] **T0 Topologie-Inventur – einziger offener Schritt (CLAUDE.md Punkt 6, Daniel 29.11. 22:04).** Einstieg: «Weiter mit UEBERGABE.md –
-  Schritt T0: Topologie-Inventur, mit Artefakt und Repo schreibend». (1) Mass bauen, das je Plan **Weiche für Weiche und Spurwechsel für
-  Spurwechsel** gegen OSM vergleicht (zu viel / fehlt) und jede Kreuzung ohne Grund findet – nicht Zahlen gegen eine Basis. (2) Liste aller
+  Schritt T0: Topologie-Inventur, mit Artefakt und Repo schreibend». (1) **Lücke schliessen, nicht neu erfinden:** Weiche-für-Weiche gegen OSM
+  gibt es für Bahnhofpläne schon (osm_abgleich VB1/VB2, V1 12.11.; HT1–HT5, 18.11.). Für Regionalpläne misst HT-R (25.11.) nur HT6/HT7 – die
+  **Spurwechsel und Nebengleise, die netz_lage auf der freien Strecke selbst zeichnet, prüft nichts gegen OSM** (Daniels Pins NE 29.11. liegen
+  genau dort). Neue Regel HT8 in hauptgleis_region.py: je Strecke Spurwechsel/Weichen im Plan gegen OSM (zu viel / fehlt). Dazu: alle Sperren
+  (G0, HT) absolut statt gegen Basis. (2) Liste aller
   Stellen über alle Pläne mit Bild, als Karte auf der Seite; Daniel tippt «Fehler/Ausnahme». Alte Topologie-Pins (z. B. NE 0uzf/u8yd, Olten
   Eppenberg 0k4j, Rothrist 3za5/jbs1/4xdm, Zweisimmen wvrp/q31m, Klosters wt3y) werden Zeilen dieser Liste. (3) Sperre absolut: Ziel 0, keine
   Basis. (4) Abbau nach Fehlerart. **Fertig nur, wenn die Liste leer oder jede Stelle bestätigte Ausnahme ist.** M1, F0–F3, L1b gehen darin auf.
