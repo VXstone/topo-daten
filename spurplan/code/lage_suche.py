@@ -1,7 +1,7 @@
 """Suche für die Regionallage (Stufe C, 5.11.2026, D. Eckenstein: «möglichst weit automatisiert ruhige Pläne»).
 
 Statt für jeden Haken eine neue Lageregel zu bauen, probiert der Code Varianten aus und behält die ruhigste. Massstab ist
-der Unruhe-Wert (qualitaet.unruhe) der Regionalprüfungen, die von der Lage abhängen: Topologie im Regionalplan (T1–T8,
+der Unruhe-Wert (qualitaet.unruhe) der Regionalprüfungen, die von der Lage abhängen: Grundprüfung G0 (GS/GW/GG/GT/GP, seit L1b 29.11.2026), Topologie im Regionalplan (T1–T8,
 netz_lage --pruefen), Lage gegen die Karte (L2/L3, Grundsatz 2), Zeichenregeln (regel_pruefung G2–G8) und Ruhe im
 Regionalplan (ruhe.py --region).
 Die Bahnhofspläne selbst ändern sich nicht.
@@ -63,6 +63,13 @@ def bewerten(drehung):
     if os.path.exists(ru):
         for x in json.load(open(ru)):
             if x.get("plan") == "Regionalplan": k["ruhe_treppen" if x["art"] == "Treppe" else "ruhe_ecken"] += 1
+    # G0 (L1b 29.11.2026): dieselbe Grundprüfung wie die Sperre im Workflow seite, nur gezeichnete Geometrie (ohne Netzmodell)
+    if AUTO.get("suche_g0", True):
+        subprocess.run(["python3", os.path.join(HERE, "grundpruefung.py"), "suche.svg", "--json", "suche_g0.json"],
+                       cwd=TMP, capture_output=True, text=True, timeout=600)
+        g0 = os.path.join(TMP, "suche_g0.json")
+        if os.path.exists(g0):
+            for x in json.load(open(g0)).get("befunde", []): k[f"g0_{x['regel']}"] += 1
     u, teile = Q.unruhe(dict(k))
     return u, dict(k)
 

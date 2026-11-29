@@ -78,6 +78,9 @@ GEWICHTE = {
     "lage_L2": 10, "lage_L3": 20, "lage_L4": 30,
     # L3a Achse > 60° neben der Karte: nur Hinweis (D. Eckenstein 5.11.: Geografie leitet die Reihenfolge, nicht die Lage)
     "lage_L3a": 0,
+    # Grundprüfung G0 im Regionalplan (L1b 29.11.2026, REGELN 4.15 Schritt 7: Lagesuche bewertet mit denselben Massen wie die
+    # Sperre): Kreuzung ohne Grund, 90°, Gleis auf Gleis, Treppe, Pfeil nach innen; GE/GQ nur gezählt
+    "g0_GS": 20, "g0_GW": 10, "g0_GG": 6, "g0_GT": 8, "g0_GP": 4, "g0_GE": 0, "g0_GQ": 0,
     # reine Zählgrössen, kein Mangel
     "boegen_pax": 0, "boegen_alle": 0,
 }

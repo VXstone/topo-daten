@@ -205,6 +205,19 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
     for nl, cl in segs:
         d = geo[nl[-1]] - geo[nl[0]]
         S_.append(dict(nl=nl, cl=cl, phi=rund(math.degrees(math.atan2(d[1], d[0]))), roh=round(math.degrees(math.atan2(d[1], d[0])), 1), km=sum(chains[ci]["km"] for ci, _ in cl), fest=None))
+    # Drehung der ganzen Region (REGELN 4.16, L1b 29.11.2026): Geografie gibt nur Reihenfolge und Seite, nicht den Winkel
+    # (Daniel 27.11.). Die Karte als Ganzes wird so gedreht, dass die Achsen – gewichtet mit ihrer Länge – möglichst waagrecht
+    # oder senkrecht liegen (Olten: Olten – Aarau liegt geografisch 22° schräg, von Hand waagrecht gezeichnet). Höchstens
+    # achs_drehung_max (25°), damit «klar nördlich» nördlich bleibt; nur bei spürbarem Gewinn (achs_drehung_gewinn 0.2).
+    TH = 0.0
+    if P.get("achs_drehung", True) and S_:
+        def _abw90(a): return abs(((a + 45) % 90) - 45)
+        def _kost(t): return sum(max(sg["km"], 0.5) * _abw90(sg["roh"] + t) for sg in S_)
+        DM = int(P.get("achs_drehung_max", 25))
+        k0 = _kost(0.0); tb = min(range(-DM, DM + 1), key=lambda t: (_kost(t), abs(t)))
+        if _kost(tb) < (1 - float(P.get("achs_drehung_gewinn", 0.2))) * k0: TH = float(tb)
+        for sg in S_:
+            sg["roh"] = round(sg["roh"] + TH, 1); sg["phi"] = rund(sg["roh"])
     # Knoten -> Abschnitte, an denen er liegt (Kette, die den Knoten verlässt, und ob in Achsrichtung)
     am = collections.defaultdict(list)          # n -> [(si, ci, j, plus)]
     for si, sg in enumerate(S_):
@@ -244,14 +257,14 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
     for n, (si, ci, j, plus) in eigen.items():
         r_ = hubrot(n, S_[si]["phi"], ci, j, plus)
         if r_ is not None: rot[n] = r_
-    dirv = {}
+    dirv, achs_km = {}, {}
     for si, sg in enumerate(S_):
         # einzelne Kette zu einem Abgang ohne eigenen Knotenbahnhof: keine Achse, es gilt «Abgang gerade aus dem Plan»
         # (abgang_knick, 4.11. Klosters Platz – Abgang 915 Davos; in L1 erst als Haken aufgefallen)
         if len(sg["cl"]) == 1 and len(chains[sg["cl"][0][0]]["seq"]) == 2 and sg["fest"] is None and not any(x[0] == si for x in eigen.values()) \
                 and any(nodes[m]["kind"] == "exit" for m in (sg["nl"][0], sg["nl"][-1])): continue
         u = np.array([math.cos(math.radians(sg["phi"])), math.sin(math.radians(sg["phi"]))])
-        for ci, fw in sg["cl"]: dirv[id(chains[ci])] = u if fw else -u
+        for ci, fw in sg["cl"]: dirv[id(chains[ci])] = u if fw else -u; achs_km[id(chains[ci])] = sg["km"]
     LETZTE_ACHSEN = [dict(knoten=[nodes[n]["name"] for n in sg["nl"]], richtung=sg["phi"], geo=sg["roh"], fest=nodes[sg["fest"]]["name"] if sg["fest"] is not None else None,
                           eigen=[nodes[n]["name"] for n, x in eigen.items() if x[0] == si]) for si, sg in enumerate(S_)]
     LETZTE_ACHSEN.append(dict(knoten=[nodes[n]["name"] for n in wechsel], achswechsel=True, richtung=None, fest=None,
@@ -259,7 +272,9 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
     if os.environ.get("ACHSDBG"):
         for a_ in LETZTE_ACHSEN: print("ACHSE", a_)
     print(f"  Achsen: {len(axes)} Achsen, {len(S_)} Abschnitte, {len(rot)} Knotenbahnhöfe aus der Achse gedreht")
-    return dict(rot=rot, dir=dirv, segs=S_)
+    if LETZTE_ACHSEN: LETZTE_ACHSEN[-1]["region_drehung"] = TH
+    print(f"  Regionsdrehung: {TH:+.0f}°")
+    return dict(rot=rot, dir=dirv, segs=S_, th=TH, km=achs_km)
 
 
 # ---------------------------------------------------------------- Ketten-Verfahren (16.10. abends)
@@ -309,6 +324,10 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
     if ACH:
         for n, r_ in ACH["rot"].items():
             if n not in rot: rot[n] = r_
+    TH = ACH.get("th", 0.0) if ACH else 0.0          # REGELN 4.16: ganze Region gedreht – Geografie und Peilungen mitdrehen
+    if TH:
+        _c, _s = math.cos(math.radians(TH)), math.sin(math.radians(TH))
+        for n in geo: geo[n] = np.array([geo[n][0] * _c - geo[n][1] * _s, geo[n][0] * _s + geo[n][1] * _c])
     _slug = {nodes[m]["inset"]: m for m in MAJOR if nodes[m].get("inset")}
     def _peil(n, p):
         """Peilung eines Anschlusses für die Drehung: Richtung zum Zielbahnhof, wenn bekannt (3.11.2026, Montbovon: die
@@ -316,13 +335,13 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         machte eine Schlaufe). Lage auto.peilung_ziel (Standard aus: verschlechterte Zweisimmen und Rochers de Naye)."""
         _ab = P.get("peilung_ziel_ab", 60 if P.get("linien_region") else None)
         z_ = _slug.get(p.get("ziel")) if (P.get("peilung_ziel", False) or _ab is not None) else None
-        if z_ is None or z_ == n: return p["bearing"]
-        zb_ = math.degrees(math.atan2(nodes[z_]["y"] - nodes[n]["y"], nodes[z_]["x"] - nodes[n]["x"])) % 360
+        if z_ is None or z_ == n: return (p["bearing"] - TH) % 360
+        zb_ = (math.degrees(math.atan2(nodes[z_]["y"] - nodes[n]["y"], nodes[z_]["x"] - nodes[n]["x"])) - TH) % 360
         # Kurvenbahnhof (4.11. spät, Klosters Platz: Gleis zeigt am Südende nach Westen, Selfranga liegt im Süden, Haken):
         # Peilung zum Zielplan nur, wenn sie mehr als «peilung_ziel_ab» (Linien-Regionen 60°) von der Gleisrichtung abweicht
         if not P.get("peilung_ziel", False) and _ab is not None:
-            dd_ = abs((zb_ - p["bearing"] + 180) % 360 - 180)
-            if dd_ <= _ab: return p["bearing"]
+            dd_ = abs((zb_ - p["bearing"] + TH + 180) % 360 - 180)
+            if dd_ <= _ab: return (p["bearing"] - TH) % 360
         return zb_
     for n in hubs:
         if not nodes[n]["inset"] or n in rot: continue
@@ -364,7 +383,7 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         ex = nodes[a]["kind"] == "exit" or nodes[b]["kind"] == "exit"
         L = max(need(ch), (P["abgang"] if ex and len(ch["seq"]) == 2 else P["c0"] + P["c1"] * ch["km"] ** P["p"]) + (need(ch) if ex else 0))
         d = geo[b] - geo[a]; ch["T"] = d / (np.linalg.norm(d) or 1) * L
-        if ACH and id(ch) in ACH["dir"]: ch["T"] = ACH["dir"][id(ch)] * L; ch["achse"] = True
+        if ACH and id(ch) in ACH["dir"]: ch["T"] = ACH["dir"][id(ch)] * L; ch["achse"] = ACH["km"].get(id(ch), 1.0) or 1.0
         # Kettenrichtung von Hand (Lage auto.kette_winkel {Bahnhof: Grad, 0 = rechts, 90 = oben}), Murten–Fribourg 18.10.
         for nm_, wk_ in P.get("kette_winkel", {}).items():
             ix_ = [i_ for i_, n_ in enumerate(ch["seq"]) if nodes[n_]["name"] == nm_]
@@ -415,9 +434,26 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             for (a1, c1, s1), (a2, c2, s2) in zip(ang, ang[1:]):
                 if a2 - a1 < 28:
                     dl = (28 - (a2 - a1)) / 2; done = False
+                    # Reihenfolge nach den Anschlüssen am Knoten (L1b 29.11.2026, Däniken: Schönenwerd- und Eppenberglinie
+                    # beide Richtung Aarau, gleicher Winkel – die Spreizung legte die Eppenberglinie über die Schönenwerdlinie,
+                    # 3 Kreuzungen GS): die Kette, deren Anschluss quer weiter links liegt, bekommt den grösseren Winkel
+                    if P.get("spreiz_nach_port", True):
+                        def _q(c_, s_):
+                            u_ = s_ * np.asarray(c_["T"], float); u_ = u_ / (np.linalg.norm(u_) or 1)
+                            o_ = port(h, c_["ks"][0] if s_ > 0 else c_["ks"][-1])
+                            return float(u_[0] * o_[1] - u_[1] * o_[0])
+                        q1_, q2_ = _q(c1, s1), _q(c2, s2)
+                        if os.environ.get("SPRDBG"): print("SPREIZ", nodes[h]["name"], [nodes[x]["name"] for x in c1["seq"]], round(a1), round(q1_, 1), [nodes[x]["name"] for x in c2["seq"]], round(a2), round(q2_, 1))
+                        if abs(q1_ - q2_) > 1.0 and (q1_ > q2_) == bool(P.get("spreiz_sinn", True)):
+                            c1, s1, c2, s2 = c2, s2, c1, s1
                     _f = [(c1, s1, -dl), (c2, s2, dl)]
                     if bool(c1.get("achse")) != bool(c2.get("achse")):        # Achskette bleibt gerade, die andere spreizt ganz
                         _f = [(c_, s_, 2 * d_) for c_, s_, d_ in _f if not c_.get("achse")]
+                    elif c1.get("achse") and P.get("achse_vorrang", True) and abs(float(c1["achse"]) - float(c2["achse"])) > 1e-6:
+                        # beide auf Achsen (L1b 29.11.2026, Olten Nord: Tecknau und Läufelfingen spreizten je 14° und lagen
+                        # beide schräg): die längere Achse bleibt gerade, nur die kürzere spreizt ganz (REGELN 4.15)
+                        _kurz = c1 if float(c1["achse"]) < float(c2["achse"]) else c2
+                        _f = [(c_, s_, 2 * d_) for c_, s_, d_ in _f if c_ is _kurz]
                     for c_, s_, d_ in _f:
                         L_ = np.linalg.norm(c_["T"]); a_ = math.atan2(s_ * c_["T"][1], s_ * c_["T"][0]) + math.radians(d_)
                         c_["T"] = s_ * L_ * np.array([math.cos(a_), math.sin(a_)])
@@ -430,6 +466,16 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             a, b = ch["seq"][0], ch["seq"][-1]
             oa, ob = port(a, ch["ks"][0]), port(b, ch["ks"][-1])
             w_ = ch.get("w", 1.0)
+            # Achskette (L1b 29.11.2026, REGELN 4.15): Richtung hart, Länge weich – quer zur Achse Gewicht achs_quer (8),
+            # längs normal; sonst verteilt die Ausgleichsrechnung Widersprüche aus Schleifen (Olten – Aarau über Däniken
+            # und über Schönenwerd) als kleine Schrägen und Stufen auf die Achse
+            if ch.get("achse") and P.get("achs_quer", 8.0) != 1.0:
+                T_ = np.asarray(ch["T"], float); u_ = T_ / (np.linalg.norm(T_) or 1); n_ = np.array([-u_[1], u_[0]])
+                for v_, g_ in ((u_, w_), (n_, w_ * float(P.get("achs_quer", 8.0)))):
+                    r = np.zeros(2 * len(hubs))
+                    for c in range(2): r[2 * hidx[b] + c] += g_ * v_[c]; r[2 * hidx[a] + c] -= g_ * v_[c]
+                    rows.append(r); rhs.append(g_ * float(v_ @ (T_ + oa - ob)))
+                continue
             for c in range(2):
                 r = np.zeros(2 * len(hubs)); r[2 * hidx[b] + c] += w_; r[2 * hidx[a] + c] -= w_
                 rows.append(r); rhs.append(w_ * (ch["T"][c] + oa[c] - ob[c]))
