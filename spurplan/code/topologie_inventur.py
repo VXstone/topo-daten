@@ -19,18 +19,21 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 GR, HT, OUT = arg("--grund"), arg("--ht"), arg("--out")
 TOPO = [f for f in (arg("--topo", "") or "").split(",") if f and os.path.exists(f)]
 AUSF = arg("--ausnahmen")
+HWF = arg("--hinweise")              # Daniels Topologie-Pins als Zeilen (spurplan/topologie_hinweise.json)
 os.makedirs(OUT, exist_ok=True)
 ART = collections.OrderedDict([("Kreuzungen", ("GS", "HT7")), ("Gleis auf Gleis", ("GG",)),
                                ("Weichen-Orte", ("HT8a", "HT8b", "HT8c", "HT8d")),
                                ("Fahrwege wie OSM", ("HT1", "HT2", "HT3", "HT4", "HT5", "HT6")), ("lose Enden", ("GE",))])
 ART_VON = {r: a for a, rs in ART.items() for r in rs}
+ART_VON["Pin"] = None                # Zeile aus einem Hinweis Daniels: Fehlerart steht im Hinweis
 AUSN = {}
 if AUSF and os.path.exists(AUSF): AUSN = {a["schluessel"]: a for a in json.load(open(AUSF)).get("ausnahmen", [])}
 zeilen = []
+WERKZEUG = {"blaupause", "blaupause2", "pruefstand", "fragen", "osm_verdacht", "wirkung", "topologie_inventur"}
 def add(plan, regel, text, x=None, y=None, schluessel=None, **kw):
-    if regel not in ART_VON: return
+    if regel not in ART_VON or plan in WERKZEUG or plan.endswith("__vorschau"): return
     k = schluessel or f"{plan}:{regel}:{round(x or 0)}:{round(y or 0)}"
-    z = dict(schluessel=k, plan=plan, regel=regel, art=ART_VON[regel], text=text, x=x, y=y, **kw)
+    z = dict(schluessel=k, plan=plan, regel=regel, art=kw.pop("art", None) or ART_VON[regel], text=text, x=x, y=y, **kw)
     a_ = AUSN.get(k); z["status"] = "ausnahme" if a_ else "offen"
     if a_: z["ausnahme"] = a_.get("grund")
     zeilen.append(z)
@@ -47,6 +50,9 @@ for f in TOPO:
         add(plan, s["regel"], f'{s["text"]}: {s.get("strecke") or ""} {", ".join(s.get("orte") or [])} '
             f'{"; ".join(s.get("grund") or [])} (OSM {", ".join(str(w) for w in s.get("weichen", [])[:3])})'.strip(),
             l[0], l[1], schluessel=s["schluessel"], weichen=s.get("weichen"), lagen=s.get("lagen"))
+if HWF and os.path.exists(HWF):
+    for h in json.load(open(HWF)).get("hinweise", []):
+        add(h["plan"], "Pin", f'Hinweis Daniel {h["pin"][:4]}: {h["text"]}', h.get("x"), h.get("y"), schluessel=f'pin:{h["pin"]}', art=h["art"], pin=h["pin"])
 offen = [z for z in zeilen if z["status"] == "offen"]
 zaehl = collections.Counter(z["art"] for z in offen)
 je_plan = collections.Counter(z["plan"] for z in offen)
@@ -55,7 +61,7 @@ json.dump(dict(offen=len(offen), ausnahmen=len(zeilen) - len(offen), je_art=zaeh
 md = [f"# Topologie-Inventur – offen {len(offen)} (Ziel 0), Ausnahmen {len(zeilen) - len(offen)}", "",
       "| Fehlerart | offen | Regeln |", "|---|---|---|"]
 for a, rs in ART.items():
-    md.append(f"| {a} | {zaehl.get(a, 0)} | " + ", ".join(f"{r} {sum(1 for z in offen if z['regel'] == r)}" for r in rs) + " |")
+    md.append(f"| {a} | {zaehl.get(a, 0)} | " + ", ".join(f"{r} {sum(1 for z in offen if z['regel'] == r and z['art'] == a)}" for r in rs + ("Pin",)) + " |")
 md += ["", "| Plan | offen |", "|---|---|"] + [f"| {p} | {n} |" for p, n in je_plan.most_common()]
 open(os.path.join(OUT, "inventur.md"), "w").write("\n".join(md) + "\n")
 # Karte: Übersicht oben, dann je Fehlerart die Zeilen (Nr · Plan · Regel · Text · Lage); Antwort per Pin auf die Zeile:
@@ -68,16 +74,16 @@ o.append(f'<text x="20" y="{y}" font-size="13" fill="#444">Alle Pläne der Seite
          f'Reihenfolge des Abbaus: Kreuzungen → Gleis auf Gleis → Weichen-Orte → Fahrwege wie OSM → lose Enden.</text>'); y += 26
 for a, rs in ART.items():
     o.append(f'<text x="20" y="{y}" font-size="14" font-weight="700">{escape(a)}: {zaehl.get(a, 0)}</text>')
-    o.append(f'<text x="260" y="{y}" font-size="13" fill="#444">' + escape(" · ".join(f"{r} {sum(1 for z in offen if z['regel'] == r)}" for r in rs)) + '</text>'); y += 18
+    o.append(f'<text x="260" y="{y}" font-size="13" fill="#444">' + escape(" · ".join(f"{r} {sum(1 for z in offen if z['regel'] == r and z['art'] == a)}" for r in rs + ("Pin",))) + '</text>'); y += 18
 y += 6
-o.append(f'<text x="20" y="{y}" font-size="13" fill="#444">Pläne: ' + escape(", ".join(f"{p} {n}" for p, n in je_plan.most_common(25))) + (" …" if len(je_plan) > 25 else "") + '</text>'); y += 24
+o.append(f'<text x="20" y="{y}" font-size="13" fill="#444">Pläne: ' + escape(", ".join(f"{p} {n}" for p, n in je_plan.most_common(14))) + (" …" if len(je_plan) > 14 else "") + '</text>'); y += 24
 nr = 0
 for a, rs in ART.items():
     zs = [z for z in zeilen if z["art"] == a]
     if not zs: continue
     y += 10; o.append(f'<rect x="10" y="{y - 16}" width="{W - 20}" height="24" fill="#eef5ef"/>')
     o.append(f'<text x="20" y="{y}" font-size="16" font-weight="700" fill="#00862f">{escape(a)} – {sum(1 for z in zs if z["status"] == "offen")} offen</text>'); y += 22
-    for z in sorted(zs, key=lambda z: (z["status"] != "offen", z["plan"], z["regel"], z["x"] or 0)):
+    for z in sorted(zs, key=lambda z: (z["status"] != "offen", z["regel"] != "Pin", z["plan"], z["regel"], z["x"] or 0)):
         nr += 1; z["nr"] = nr
         lg = f'({z["x"]:.0f}, {z["y"]:.0f})' if z.get("x") is not None else ""
         col = "#111" if z["status"] == "offen" else "#999"

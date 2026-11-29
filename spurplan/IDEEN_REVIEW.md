@@ -45,6 +45,12 @@ als Schritt in die UEBERGABE und entschieden nach REGELN.md.
   einem Hauptgleis liegt, ist ein Stück Haupt-/Verbindungsgleis und kein Nebengleis → auf freier Strecke nicht als Stumpen zeichnen, als OSM-Verdacht
   melden. Heute: Ausnahme südlich Olten (REGELN 4.7, `nebengleis_hand`). Wirkt auf alle Regionen → eigener Schritt mit Regression.
 
+## T0 (29.11.2026): Weiche in zwei Bahnhofplänen – Fenster des Nicht-Besitzers kürzen
+- Versuch 29.11.: Besitzer = Plan mit näherem Bahnhof (REGELN 3.6), der andere wird mit `SPUR_FREMDE_WEICHEN` neu gebaut
+  (Fenster endet vor der Weiche). Colombier/Boudry: Spurwechsel weg, aber die Hand-Linien von Colombier (`zeichnen`, x in px)
+  passen nach dem kürzeren Fenster nicht mehr (Gl. 1 Seite Neuchâtel mit Haken) – zurückgenommen. Erst mit Hand-Linien in
+  Metern statt Pixeln oder mit Colombier aus dem Code; bis dahin Zeile HT8a in der Inventur.
+
 ## Ideen D. Eckenstein 25.11.2026 (Backlog)
 - **SVG-Export Regionalplan:** je Regionalplan auf der Feedback-Seite ein Knopf «SVG herunterladen» (Plan zum Weiterbearbeiten/Plotten).
   → eingeplant als Schritt D1 (UEBERGABE Fahrplan), Seitenfunktion, ändert keine Pläne.
