@@ -163,7 +163,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
 - [x] **W0 Stand-Zeile und Wirkungs-Karte** – 28./29.11., Commits cf91138/9b249f3, Seite v190 (Nachtrag W0)
 - [ ] **T0 Topologie-Inventur – einziger offener Schritt (CLAUDE.md Punkt 6, Daniel 29.11. 22:04).** Einstieg: «Weiter mit UEBERGABE.md –
-  Schritt T0: Topologie-Inventur, mit Artefakt und Repo schreibend». (1) **Lücke schliessen, nicht neu erfinden:** Weiche-für-Weiche gegen OSM
+  Schritt T0: Topologie-Inventur, mit Artefakt und Repo schreibend». (0) **Eine Topologie für alles (Daniel 29.11. 22:08):** heute liest
+  jeder Bahnhofplan OSM selbst (Netzmodell) und netz_lage liest OSM nochmals für die freie Strecke; ob ein Spurwechsel schon in einem
+  Bahnhofplan steckt, entscheidet nur die Way-Liste `PORTS[...]["ways"]` (netz_lage ~Z. 1086, `_drawn`) – fehlt dort ein Way, wird die
+  Weiche doppelt gezeichnet (Verdacht für NE-Pins, nicht geprüft). Ziel: ein Topologie-Register je Region (alle Gleise, Weichen, Strecken aus
+  OSM + Daniels Ausnahmen), jede Weiche hat **genau einen Ort** (Bahnhofplan X oder Strecke A–B); Bahnhofpläne und Regionalplan zeichnen
+  daraus, die Prüfung zählt jede Weiche des Registers im gezeichneten Regionalplan genau einmal. Bahnhofpläne nur für Knoten/Bahnhöfe,
+  dazwischen alles direkt im Regionalplan. (1) **Lücke schliessen, nicht neu erfinden:** Weiche-für-Weiche gegen OSM
   gibt es für Bahnhofpläne schon (osm_abgleich VB1/VB2, V1 12.11.; HT1–HT5, 18.11.). Für Regionalpläne misst HT-R (25.11.) nur HT6/HT7 – die
   **Spurwechsel und Nebengleise, die netz_lage auf der freien Strecke selbst zeichnet, prüft nichts gegen OSM** (Daniels Pins NE 29.11. liegen
   genau dort). Neue Regel HT8 in hauptgleis_region.py: je Strecke Spurwechsel/Weichen im Plan gegen OSM (zu viel / fehlt). Dazu: alle Sperren
