@@ -18,53 +18,53 @@
  },
  "_drehung": "Zürich Giesshübel 0 von Hand (T-SZU1 24.11.2026, Zielbild Daniel: 712 unten gerade). Uetliberg 120 (K0d) gestrichen in L1 (27.11.2026): Uetliberg liegt auf der Achse Selnau – Giesshübel – Uetliberg und wird aus ihr gedreht (REGELN 4.15).",
  "Zürich Selnau": [
-  1389,
-  87
+  1332,
+  204
  ],
  "Ringlikon": [
-  -1099,
-  37
+  -1156,
+  155
  ],
  "Uetliberg": [
-  -1357,
-  37
+  -1415,
+  155
  ],
  "Zürich Giesshübel": [
-  665,
-  63
+  608,
+  180
  ],
  "Zürich Saalsporthalle": [
-  499,
-  264
+  369,
+  376
  ],
  "Zürich Binz": [
-  326,
-  34
+  268,
+  151
  ],
  "Zürich Friesenberg": [
-  -218,
-  34
+  -276,
+  151
  ],
  "Zürich Schweighof": [
-  -447,
-  34
+  -504,
+  151
  ],
  "Berghof": [
-  -745,
-  34
+  -803,
+  151
  ],
  "Borrweg": [
-  54,
-  34
+  -4,
+  151
  ],
  "Abgang 712 #12": [
-  534,
-  536
+  286,
+  637
  ],
  "drehung_auto": {
   "Ringlikon": 180.0,
   "Uetliberg": -180,
-  "Zürich Saalsporthalle": -97.6,
+  "Zürich Saalsporthalle": -72.6,
   "Zürich Binz": -0.0,
   "Zürich Friesenberg": -0.0,
   "Zürich Schweighof": -0.0,
@@ -79,7 +79,7 @@
     "Uetliberg"
    ],
    "richtung": -180,
-   "geo": 145.8,
+   "geo": 170.8,
    "fest": "Zürich Giesshübel",
    "eigen": [
     "Zürich Selnau",
@@ -91,8 +91,8 @@
     "Zürich Giesshübel",
     "Abgang 712"
    ],
-   "richtung": 82.4,
-   "geo": 82.4,
+   "richtung": 107.4,
+   "geo": 107.4,
    "fest": null,
    "eigen": []
   },
@@ -101,7 +101,8 @@
    "achswechsel": true,
    "richtung": null,
    "fest": null,
-   "eigen": []
+   "eigen": [],
+   "region_drehung": 25.0
   }
  ]
 }

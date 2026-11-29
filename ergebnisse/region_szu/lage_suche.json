@@ -1,20 +1,30 @@
 {
  "ausgang": {
-  "unruhe": 158,
+  "unruhe": 246,
   "kennzahlen": {
    "topo_T3": 2,
    "topo_T6": 1,
    "lage_L3a": 1,
-   "regel_G2": 4
+   "regel_G2": 4,
+   "g0_GS": 3,
+   "g0_GG": 3,
+   "g0_GQ": 4,
+   "g0_GW": 1,
+   "g0_GE": 10
   }
  },
  "ergebnis": {
-  "unruhe": 158,
+  "unruhe": 246,
   "kennzahlen": {
    "topo_T3": 2,
    "topo_T6": 1,
    "lage_L3a": 1,
-   "regel_G2": 4
+   "regel_G2": 4,
+   "g0_GS": 3,
+   "g0_GG": 3,
+   "g0_GQ": 4,
+   "g0_GW": 1,
+   "g0_GE": 10
   }
  },
  "drehung": {},
@@ -22,12 +32,17 @@
   {
    "schritt": "Ausgang",
    "drehung": {},
-   "unruhe": 158,
+   "unruhe": 246,
    "kennzahlen": {
     "topo_T3": 2,
     "topo_T6": 1,
     "lage_L3a": 1,
-    "regel_G2": 4
+    "regel_G2": 4,
+    "g0_GS": 3,
+    "g0_GG": 3,
+    "g0_GQ": 4,
+    "g0_GW": 1,
+    "g0_GE": 10
    }
   }
  ]
