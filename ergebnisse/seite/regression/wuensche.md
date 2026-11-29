@@ -3,7 +3,7 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | Plan | Gruppe | W53 | W55 | W56 | Summe |
 |---|---|---|---|---|---|
 | bern | Grosse Knoten | 15 |  | 7 | 111 |
-| region | Region | 15 | 5 |  | 105 |
+| region | Region | 14 | 6 |  | 102 |
 | aarau | Olten 3 · Olten – Aarau | 0 |  | 20 | 60 |
 | region_mob | Region | 6 | 7 |  | 57 |
 | region_ne | Region | 6 | 5 |  | 51 |

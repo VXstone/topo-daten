@@ -5,9 +5,9 @@
 | Plan | HT1 | HT2 | HT3 | HT4 | HT5 | HT6 | HT7 | Summe |
 |---|---|---|---|---|---|---|---|---|
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
+| region | · | · | · | · | · | 4 ↓5 | **20** (Basis 10) | 24 |
 | aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
-| region | · | · | · | · | · | 5 | 10 | 15 |
 | rothrist | 2 | 4 | · | · | 5 | · | · | 11 |
 | konolfingen | · | 2 | · | · | 6 | · | · | 8 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
@@ -151,3 +151,27 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 ## Ausnahmen (REGELN 6, `spurplan/hauptgleis_ausnahmen.json`, nicht gezählt)
 
 - **courtepin** HT2 500.0/110.0: Industriegleis nördlich, rechts Richtung Courtepin abzweigend: in Betrieb (Satellitenbild, Daniel 22.11.2026); in OSM endet es 1 m neben dem Streckengleis ohne gemeinsamen Knoten
+
+## NEUE Befunde
+
+- **region** HT7: 10 → 20
+  - 1464.1/-304.9: Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - 1356.9/-303.5: Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - 1387.2/-299.9: Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -620.4/334.7: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -303.5/152.1: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -325.3/164.7: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -612.0/329.9: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -604.4/337.2: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -596.0/332.3: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -629.1/351.4: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -1379.4/787.3: Linie der Region (450) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -1394.6/795.8: Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - -613.3/353.8: Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - 1170.6/-404.5: Linie der Region (540/650) kreuzt Gleis schonenwerd Way 545520139 ohne OSM-Kreuzung
+  - 1193.3/-391.3: Linie der Region (540/650) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
+  - 1158.1/-399.9: Linie der Region (650) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
+  - 1143.8/-404.0: Linie der Region (650) kreuzt Gleis schonenwerd Way 545520139 ohne OSM-Kreuzung
+  - 1167.2/-394.7: Linie der Region (650) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
+  - 1769.0/-315.2: Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
+  - 1780.6/-295.0: Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung

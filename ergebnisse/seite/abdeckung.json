@@ -1,5 +1,5 @@
 {
- "abgedeckt": 28,
+ "abgedeckt": 24,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -47,12 +47,10 @@
    "x": 2140,
    "y": -436.5,
    "text": "Eppenbergtunnel Weichen/Stummel",
-   "abgedeckt": true,
-   "regeln": [
-    "G5"
-   ],
-   "naechster": 27.3,
-   "naechste_regel": "G5",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 131.9,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -118,13 +116,10 @@
    "x": -54,
    "y": 763.7,
    "text": "90 Grad, statt 2 Weichen nur eine",
-   "abgedeckt": true,
-   "regeln": [
-    "G6",
-    "MZ"
-   ],
-   "naechster": 4.9,
-   "naechste_regel": "G6",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 163.5,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -133,12 +128,10 @@
    "x": 34.7,
    "y": 924.7,
    "text": "Gleisanschluss dazwischen, Verbindungen prüfen",
-   "abgedeckt": true,
-   "regeln": [
-    "G7"
-   ],
-   "naechster": 0.5,
-   "naechste_regel": "G7",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 271.4,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -296,7 +289,7 @@
    "text": "Weichen sehen wie DKW aus",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 45.3,
+   "naechster": 141.1,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -401,7 +394,7 @@
    "text": "Knubbel vom geraden Strang",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 52.7,
+   "naechster": 135.3,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -411,14 +404,10 @@
    "x": -77.4,
    "y": 762,
    "text": "fehlen Weichen",
-   "abgedeckt": true,
-   "regeln": [
-    "G6",
-    "ME",
-    "MZ"
-   ],
-   "naechster": 25.7,
-   "naechste_regel": "G6",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 140.7,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
