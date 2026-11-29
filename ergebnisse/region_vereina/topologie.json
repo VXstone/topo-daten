@@ -1,0 +1,567 @@
+{
+ "region": "region_vereina",
+ "plan": "region.svg",
+ "weichen": 35,
+ "orte": {
+  "plan": 35
+ },
+ "offen": 0,
+ "stellen": [],
+ "register": [
+  {
+   "id": 265654447,
+   "lat": 46.871618,
+   "lon": 9.8792046,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    107134436,
+    556419548,
+    759370227
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Abgang 910",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 265654451,
+   "lat": 46.8678756,
+   "lon": 9.880929,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    560269363,
+    958584455,
+    958584456
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "abstand_strecke_m": 29
+  },
+  {
+   "id": 265654452,
+   "lat": 46.8677968,
+   "lon": 9.8807891,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336708,
+    556806232,
+    1417601743
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Abgang 915",
+   "abstand_strecke_m": 23
+  },
+  {
+   "id": 266207905,
+   "lat": 46.753638,
+   "lon": 10.080702,
+   "orte": [
+    "plan:susch"
+   ],
+   "gleise": [
+    72848203,
+    225804273
+   ],
+   "hauptgleis": true,
+   "strecke": "Susch–Sasslatsch",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 378498221,
+   "lat": 46.7619812,
+   "lon": 10.086504,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    89884064,
+    267701864,
+    560269362
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sasslatsch",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 864151688,
+   "lat": 46.7657024,
+   "lon": 10.1062964,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    72821439,
+    957932437,
+    957932439
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Abgang 960",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1162146577,
+   "lat": 46.8554165,
+   "lon": 9.8848883,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    24484840,
+    100532827
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1231713206,
+   "lat": 46.8711277,
+   "lon": 9.8796114,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    759370226,
+    759370227,
+    827844318
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Abgang 910",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2215377067,
+   "lat": 46.7588733,
+   "lon": 10.086969,
+   "orte": [
+    "plan:sasslatsch"
+   ],
+   "gleise": [
+    24484305,
+    211549226,
+    557925892
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sasslatsch",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215377086,
+   "lat": 46.7614068,
+   "lon": 10.0912367,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    24484839,
+    267701864,
+    1046491021
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215377126,
+   "lat": 46.7631563,
+   "lon": 10.0962647,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549222,
+    957559140,
+    1417611897
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sasslatsch",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215377129,
+   "lat": 46.7632312,
+   "lon": 10.0964449,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549225,
+    1417611896,
+    1417611897
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sasslatsch",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2215377136,
+   "lat": 46.7636948,
+   "lon": 10.0974476,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549225,
+    1417611899,
+    1417611900
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "abstand_strecke_m": 54
+  },
+  {
+   "id": 2345851668,
+   "lat": 46.7513352,
+   "lon": 10.0790765,
+   "orte": [
+    "plan:susch"
+   ],
+   "gleise": [
+    72848203,
+    841070451,
+    841070452
+   ],
+   "hauptgleis": true,
+   "strecke": "Susch–Abgang 960",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731239301,
+   "lat": 46.8021596,
+   "lon": 9.9993137,
+   "orte": [
+    "plan:vereina_sud"
+   ],
+   "gleise": [
+    267701867,
+    267701869,
+    267706830
+   ],
+   "hauptgleis": true,
+   "strecke": "Vereina Nord–Vereina Süd",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731239306,
+   "lat": 46.8133486,
+   "lon": 9.9749855,
+   "orte": [
+    "plan:vereina_nord"
+   ],
+   "gleise": [
+    267701861,
+    267701869,
+    1046491022
+   ],
+   "hauptgleis": true,
+   "strecke": "Selfranga Süd–Vereina Nord",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731301812,
+   "lat": 46.7620811,
+   "lon": 10.0863729,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    267701865,
+    1046491025,
+    1046491027
+   ],
+   "hauptgleis": false,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2731301821,
+   "lat": 46.7697268,
+   "lon": 10.0697371,
+   "orte": [
+    "plan:sagliains_nord"
+   ],
+   "gleise": [
+    267706830,
+    1046491026,
+    1046491028
+   ],
+   "hauptgleis": true,
+   "strecke": "Vereina Süd–Sagliains Nord",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731301823,
+   "lat": 46.8442064,
+   "lon": 9.907726,
+   "orte": [
+    "plan:selfranga_sud"
+   ],
+   "gleise": [
+    100532811,
+    201994930,
+    267701861
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Selfranga–Selfranga Süd",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731398811,
+   "lat": 46.8702363,
+   "lon": 9.8802858,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    267720879,
+    759370228,
+    827844319
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Abgang 910",
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 5365767248,
+   "lat": 46.8534147,
+   "lon": 9.8889083,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    100532811,
+    556241675,
+    556756583
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Selfranga–Selfranga Süd",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 5370336807,
+   "lat": 46.8527948,
+   "lon": 9.8899973,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    201994930,
+    556756583
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Selfranga–Selfranga Süd",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 5370336808,
+   "lat": 46.85334,
+   "lon": 9.8889667,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    201994930,
+    556756584,
+    1046491029
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Selfranga–Selfranga Süd",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 5370737688,
+   "lat": 46.8716733,
+   "lon": 9.879208,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    556806236,
+    759370228,
+    760020474
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Abgang 910",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8859518609,
+   "lat": 46.7626043,
+   "lon": 10.0948328,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549222,
+    211549231,
+    1417611898
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "abstand_strecke_m": 22
+  },
+  {
+   "id": 8863709857,
+   "lat": 46.7632952,
+   "lon": 10.0964886,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549231,
+    957932435,
+    1417611899
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "abstand_strecke_m": 43
+  },
+  {
+   "id": 8869515801,
+   "lat": 46.8674132,
+   "lon": 9.8804048,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336709,
+    556806232,
+    1417601744
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8869515804,
+   "lat": 46.8677718,
+   "lon": 9.8808438,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336709,
+    556417799,
+    560269363
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "abstand_strecke_m": 25
+  },
+  {
+   "id": 8869515805,
+   "lat": 46.8674445,
+   "lon": 9.8803649,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336708,
+    556417799,
+    560269364
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Abgang 915",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8869533720,
+   "lat": 46.8689416,
+   "lon": 9.8808355,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    107134443,
+    1350666077
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Abgang 915",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 9623661034,
+   "lat": 46.8126626,
+   "lon": 9.9764116,
+   "orte": [
+    "plan:vereina_nord"
+   ],
+   "gleise": [
+    267701867,
+    1046491022,
+    1046491023
+   ],
+   "hauptgleis": true,
+   "strecke": "Vereina Nord–Vereina Süd",
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 9623661039,
+   "lat": 46.7634773,
+   "lon": 10.0833347,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    1046491024,
+    1046491025,
+    1046491028
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 9623661040,
+   "lat": 46.7628059,
+   "lon": 10.0846966,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    1046491024,
+    1046491026,
+    1524989973
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9623661046,
+   "lat": 46.7626755,
+   "lon": 10.0849746,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    560269362,
+    1046491027,
+    1524989973
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 14057057691,
+   "lat": 46.7645191,
+   "lon": 10.1012316,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549218,
+    1545501209
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "abstand_strecke_m": 24
+  }
+ ]
+}

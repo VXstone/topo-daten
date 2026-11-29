@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2026-11-29 21:05 UTC",
- "code_commit": "0f371726e5d1125c23df724a0b8bf49c1356eb29",
+ "erzeugt": "2026-11-29 21:43 UTC",
+ "code_commit": "b033248e35849c8d0f201a0239751d5a0b647e52",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -83,6 +83,7 @@
   "T3": 2,
   "T6": 1
  },
+ "topologie_register": "Topologie-Register region_szu: 35 Weichen, Orte {'plan': 31}, Stellen offen 2 (Counter({'HT8b': 2}))",
  "ruhe": {
   "treppen": 3,
   "ecken": 0

@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-11-29 21:06 UTC",
- "code_commit": "0f371726e5d1125c23df724a0b8bf49c1356eb29",
+ "erzeugt": "2026-11-29 21:44 UTC",
+ "code_commit": "b033248e35849c8d0f201a0239751d5a0b647e52",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -33,14 +33,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_sasslatsch": {
-   "name": "Sagliains Sasslatsch",
+  "selfranga_sud": {
+   "name": "Selfranga Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "selfranga_sud": {
-   "name": "Selfranga Süd",
+  "sagliains_sasslatsch": {
+   "name": "Sagliains Sasslatsch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -51,14 +51,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "vereina_sud": {
+   "name": "Vereina Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_sud": {
-   "name": "Vereina Süd",
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -82,6 +82,7 @@
  },
  "netz_lage": 0,
  "topologie_region": {},
+ "topologie_register": "Topologie-Register region_vereina: 35 Weichen, Orte {'plan': 35}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 4,
   "ecken": 2

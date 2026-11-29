@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-11-29 20:59 UTC",
- "code_commit": "0f371726e5d1125c23df724a0b8bf49c1356eb29",
+ "erzeugt": "2026-11-29 21:38 UTC",
+ "code_commit": "b033248e35849c8d0f201a0239751d5a0b647e52",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -298,6 +298,7 @@
  },
  "netz_lage": 0,
  "topologie_region": {},
+ "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 123}, Stellen offen 3 (Counter({'HT8b': 3}))",
  "ruhe": {
   "treppen": 5,
   "ecken": 0
