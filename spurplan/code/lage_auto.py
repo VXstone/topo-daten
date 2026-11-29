@@ -210,7 +210,7 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
     # oder senkrecht liegen (Olten: Olten – Aarau liegt geografisch 22° schräg, von Hand waagrecht gezeichnet). Höchstens
     # achs_drehung_max (25°), damit «klar nördlich» nördlich bleibt; nur bei spürbarem Gewinn (achs_drehung_gewinn 0.2).
     TH = 0.0
-    if P.get("achs_drehung", True) and S_:
+    if P.get("achs_drehung", False) and S_:      # Standard aus (29.11. abends, Mass ≠ Auge: Olten, Vereina Sagliains)
         def _abw90(a): return abs(((a + 45) % 90) - 45)
         def _kost(t): return sum(max(sg["km"], 0.5) * _abw90(sg["roh"] + t) for sg in S_)
         DM = int(P.get("achs_drehung_max", 25))

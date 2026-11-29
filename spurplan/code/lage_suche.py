@@ -81,7 +81,7 @@ t0 = time.time()
 # wenn der Plan damit ruhiger rechnet als ohne (Unruhe inkl. G0). Erste Stellschraube, vor den Abschnitten; Ergebnis in
 # Lage auto.achs_drehung. Fest, wenn die Lagedatei auto.achs_drehung schon setzt.
 REG_D = None
-if "achs_drehung" not in AUTO and AUTO.get("suche_region", True):
+if "achs_drehung" not in AUTO and AUTO.get("suche_region", False):      # Standard aus bis das Mass geeicht ist (REGELN 4.16)
     u_mit, k_mit = bewerten({}, True); u_ohne, k_ohne = bewerten({}, False)
     REG_D = bool(u_mit is not None and (u_ohne is None or u_mit <= u_ohne - MINGEWINN))
     print(f"Regionsdrehung: mit {u_mit}, ohne {u_ohne} -> {'drehen' if REG_D else 'nicht drehen'}")
