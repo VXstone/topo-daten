@@ -279,7 +279,7 @@
 | osm_unterwerfung_d0/region | 0 ↓2 | · | · | · | · | · | · | 10.08 |
 | osm_unterwerfung_d30/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_unterwerfung_d30/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_unterwerfung_d30/region | 2 | · | · | · | · | · | 1 | 10.08 |
+| osm_unterwerfung_d30/region | 0 ↓2 | · | · | · | · | · | 1 | 10.08 |
 | osm_unterwerfung_d60/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_unterwerfung_d60/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_unterwerfung_d60/region | 0 ↓2 | · | · | · | · | · | **1** (Basis 0) | 10.08 |
@@ -291,7 +291,7 @@
 | osm_unterwerfung_dm30/region | 0 ↓2 | · | · | · | · | · | 1 | 10.08 |
 | osm_unterwerfung_dm60/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_unterwerfung_dm60/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_unterwerfung_dm60/region | 2 | · | · | · | · | · | 1 | 10.08 |
+| osm_unterwerfung_dm60/region | 0 ↓2 | · | · | · | · | · | 1 | 10.08 |
 | osm_zwischengerade_a30/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_zwischengerade_a30/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_zwischengerade_a30/region | · | · | · | · | · | 0 ↓2 | · | 10.08 |
@@ -466,4 +466,4 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 ## NEUE Befunde
 
 - **osm_unterwerfung_d60/region** GE: 0 → 1
-  - -39.4/-130.4: loses Gleisende, Stück 206 px
+  - -18.5/-129.9: loses Gleisende, Stück 203 px
