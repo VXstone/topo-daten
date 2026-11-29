@@ -108,10 +108,10 @@
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | onnens_bonvillars | · | 1 | · | · | · | 1 | · | 24.0 |
 | pensier | · | · | · | · | · | · | · | 24.0 |
-| region | **13** (Basis 8) | 22 | 2 | 3 | 0 ↓3 | 6 | 26 ↓27 | 10.08 |
-| region_mob | 3 | 3 | 1 | 2 ↓3 | · | · | 21 ↓24 | 10.08 |
+| region | 8 | 22 | 2 | 3 | 3 | 6 | 27 | 10.08 |
+| region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 22 ↓24 | 10.08 |
 | region_ne | 1 | 2 | 1 | · | · | · | 3 | 10.08 |
-| region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 10 ↓12 | 10.08 |
+| region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 10 ↓12 | 10.08 |
 | region_vereina | **2** (Basis 1) | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
 | riedbach | · | · | · | · | · | · | · | 24.0 |
 | rosshausern | · | · | · | · | · | · | · | 24.0 |
@@ -157,20 +157,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **region** GS: 8 → 13
-  - -434.8/-411.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 2490.5/-1482.0: Gleise kreuzen sich (46°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1629.8/-1031.6: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1649.9/-1020.0: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1367.3/-872.4: Gleise kreuzen sich (61°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1255.2/-818.9: Gleise kreuzen sich (72°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1288.1/-831.3: Gleise kreuzen sich (56°) ohne DKW, Kreuzung oder Niveautrennung
-  - 3145.5/-1862.5: Gleise kreuzen sich (17°) ohne DKW, Kreuzung oder Niveautrennung
-  - -268.0/260.8: Gleise kreuzen sich (15°) ohne DKW, Kreuzung oder Niveautrennung
-  - -273.8/270.9: Gleise kreuzen sich (17°) ohne DKW, Kreuzung oder Niveautrennung
-  - -878.9/1354.5: Gleise kreuzen sich (28°) ohne DKW, Kreuzung oder Niveautrennung
-  - -889.7/1373.1: Gleise kreuzen sich (28°) ohne DKW, Kreuzung oder Niveautrennung
-  - -414.6/554.7: Gleise kreuzen sich (53°) ohne DKW, Kreuzung oder Niveautrennung
+- **region_mob** GT: 0 → 1
+  - -3462.1/836.0: Treppe, Versatz 97.3 px
 - **region_vereina** GS: 1 → 2
-  - -665.5/-534.9: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
-  - -531.1/-445.7: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -706.9/-574.7: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+  - -572.5/-485.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung

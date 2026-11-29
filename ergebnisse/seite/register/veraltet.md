@@ -1,4 +1,4 @@
-# Veraltet gegen Code-Stand b5d08a1
+# Veraltet gegen Code-Stand 0f37172
 
 - basel: fest (zusatz_plaene.json), Commit -
 - bern: fest (zusatz_plaene.json), Commit -

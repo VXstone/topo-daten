@@ -1,4 +1,4 @@
-# Hinweis-Abdeckung 26/57
+# Hinweis-Abdeckung 28/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
@@ -6,13 +6,13 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | G6, MX, VB1, VB2, W1, W2 | 19.2 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | MX, VA1, W2 | 18.8 | sauberes Gleis ins Nichts |
-| · | 0k4j | region |  | 746.2 | Eppenbergtunnel Weichen/Stummel |
+| ✓ | 0k4j | region | G5 | 27.3 | Eppenbergtunnel Weichen/Stummel |
 | ✓ | 2vxh | mob__chamby | VD1 | 23.2 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MQ | 15.6 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 260.5 | Knubbel, keine Gegen-S-Kurve |
 | ✓ | 3d6h | konolfingen | G7, MX, VB2, VC1 | 18.1 | Abstellgleise über Streckengleise |
-| ✓ | 3za5 | region | MQ | 9.8 | 90 Grad, statt 2 Weichen nur eine |
-| · | 4xdm | region |  | 45.6 | Gleisanschluss dazwischen, Verbindungen prüfen |
+| ✓ | 3za5 | region | G6, MZ | 4.9 | 90 Grad, statt 2 Weichen nur eine |
+| ✓ | 4xdm | region | G7 | 0.5 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MQ | 27.1 | Perron zwischen 4 und 3 |
 | · | 6gk4 | mob__zweisimmen |  | 95.4 | noch ein Gleis links raus |
 | · | 6rwy | mob__montreux |  | 87.9 | keine Mittelperrons Normalspur |
@@ -24,7 +24,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | bhlv | aarau |  | 66.9 | 4/5 Hauptachsen gerade |
 | ✓ | ce8r | solothurn | G6, MP, MX, VB2, W2 | 5.0 | 90 Grad |
 | · | cw2j | aarau |  | 195.6 | Tunnel nur ein Gleis unter den anderen durch |
-| · | dmr7 | region |  | 165.9 | Weichen sehen wie DKW aus |
+| · | dmr7 | region |  | 45.3 | Weichen sehen wie DKW aus |
 | ✓ | es9y | mob__montreux | MQK, MX, VA2, VB2 | 12.7 | Perronnummern braun Meterspur |
 | ✓ | ezxj | konolfingen | Z1 | 15.8 | grünes Perron? |
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
@@ -32,9 +32,9 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | foiy | solothurn |  | 125.7 | Gleis nicht mehr lang (Pfeil) |
 | · | fuyq | vereina__sagliains_sasslatsch |  |  | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | mob__glion |  | 87.6 | Symbol Schiebebühne |
-| · | j57v | region |  | 161.9 | Knubbel vom geraden Strang |
-| ✓ | jbs1 | region | MQ | 20.3 | fehlen Weichen |
-| · | jxpf | region_vereina |  | 87.1 | S-Kurve Klosters |
+| · | j57v | region |  | 52.7 | Knubbel vom geraden Strang |
+| ✓ | jbs1 | region | G6, ME, MZ | 25.7 | fehlen Weichen |
+| · | jxpf | region_vereina |  | 101.9 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 49.6 | Zwischengerade? |
 | · | k4qi | mob__rossiniere |  |  | Stumpen? |
 | · | ldor | aarau |  | 122.6 | was ist das für ein Gleis |

@@ -15,18 +15,15 @@ daniken {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bar
 olten {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"Z2": 4}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_Z2": 4, "boegen_pax": 93, "boegen_alle": 114, "randabstand": 0}}
 olten_hammer {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"D11": 8}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_D11": 8, "boegen_pax": 0, "boegen_alle": 13, "randabstand": 0}}
 aarau {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"D11": 3, "W2": 3, "A1": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_D11": 3, "netz_W2": 3, "netz_A1": 1, "boegen_pax": 6, "boegen_alle": 83, "randabstand": 2}}
+Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg: Achse 10.05 px, 83 Streckenpfade; {'A1': 1, 'F11': 3, 'W8': 2}
+  A1  x=85.6 y=-178.5  zwei Streckengleise 11.8 px auseinander (1.17 Achsen) über 42 px
+  F11 x=-118.6 y=770.5  Versatz 4.2 px ohne Grund zwischen zwei parallelen Stücken
+  W8  x=48.1 y=1442.0  kurzes Zwischenstück 7.5 px zwischen zwei Knicken (120°/90°)
+  W8  x=-28.7 y=484.5  kurzes Zwischenstück 10.8 px zwischen zwei Knicken (30°/60°)
+  F11 x=2340.8 y=-475.1  Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken
+  F11 x=2340.8 y=-460.0  Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken
 
-Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg: Achse 10.17 px, 80 Streckenpfade; {'A1': 3, 'F11': 4, 'W8': 1}
-  A1  x=-221.9 y=516.3  zwei Streckengleise 7.6 px auseinander (0.75 Achsen) über 50 px
-  A1  x=-196.7 y=480.5  zwei Streckengleise 1.0 px auseinander (0.10 Achsen) über 30 px
-  A1  x=-901.4 y=1393.4  zwei Streckengleise 26.2 px auseinander (2.57 Achsen) über 102 px
-  F11 x=-857.0 y=1318.5  Versatz 2.0 px ohne Grund zwischen zwei parallelen Stücken
-  F11 x=-888.2 y=1316.2  Versatz 2.0 px ohne Grund zwischen zwei parallelen Stücken
-  W8  x=-278.9 y=260.9  kurzes Zwischenstück 9.1 px zwischen zwei Knicken (45°/58°)
-  F11 x=1393.6 y=-893.1  Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken
-  F11 x=1401.6 y=-880.2  Versatz 5.1 px ohne Grund zwischen zwei parallelen Stücken
-
-Region Olten: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg", "achse": 10.168796097397271, "befunde": [{"regel": "A1", "x": -221.9, "y": 516.3, "text": "zwei Streckengleise 7.6 px auseinander (0.75 Achsen) über 50 px"}, {"regel": "A1", "x": -196.7, "y": 480.5, "text": "zwei Streckengleise 1.0 px auseinander (0.10 Achsen) über 30 px"}, {"regel": "A1", "x": -901.4, "y": 1393.4, "text": "zwei Streckengleise 26.2 px auseinander (2.57 Achsen) über 102 px"}, {"regel": "F11", "x": -857.0, "y": 1318.5, "text": "Versatz 2.0 px ohne Grund zwischen zwei parallelen Stücken"}, {"regel": "F11", "x": -888.2, "y": 1316.2, "text": "Versatz 2.0 px ohne Grund zwischen zwei parallelen Stücken"}, {"regel": "W8", "x": -278.9, "y": 260.9, "text": "kurzes Zwischenstück 9.1 px zwischen zwei Knicken (45°/58°)"}, {"regel": "F11", "x": 1393.6, "y": -893.1, "text": "Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken"}, {"regel": "F11", "x": 1401.6, "y": -880.2, "text": "Versatz 5.1 px ohne Grund zwischen zwei parallelen Stücken"}]}}
+Region Olten: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg", "achse": 10.051576365111016, "befunde": [{"regel": "A1", "x": 85.6, "y": -178.5, "text": "zwei Streckengleise 11.8 px auseinander (1.17 Achsen) über 42 px"}, {"regel": "F11", "x": -118.6, "y": 770.5, "text": "Versatz 4.2 px ohne Grund zwischen zwei parallelen Stücken"}, {"regel": "W8", "x": 48.1, "y": 1442.0, "text": "kurzes Zwischenstück 7.5 px zwischen zwei Knicken (120°/90°)"}, {"regel": "W8", "x": -28.7, "y": 484.5, "text": "kurzes Zwischenstück 10.8 px zwischen zwei Knicken (30°/60°)"}, {"regel": "F11", "x": 2340.8, "y": -475.1, "text": "Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken"}, {"regel": "F11", "x": 2340.8, "y": -460.0, "text": "Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken"}]}}
 Kennzahlen gegen die Basis:
   aarau                  neu   
   aarburg_oftringen      gleich   
