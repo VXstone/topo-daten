@@ -105,7 +105,7 @@
 | osm_buendel_versatz_a30/region | · | · | · | · | · | 2 ↓4 | · | 10.08 |
 | osm_buendel_versatz_a60/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_buendel_versatz_a60/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_buendel_versatz_a60/region | · | · | · | · | · | **2** (Basis 0) | · | 10.08 |
+| osm_buendel_versatz_a60/region | · | · | · | · | · | 2 | · | 10.08 |
 | osm_buendel_versatz_d0/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_buendel_versatz_d0/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_buendel_versatz_d0/region | · | · | · | · | · | 2 | · | 10.08 |
@@ -462,9 +462,3 @@
 | vorlage_Z8_dm60/region | · | · | · | · | · | 3 | · | 10.08 |
 
 Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ = Querabstand nach Knick ≠ davor; GP = Pfeil nach innen / auf Nachbargleis; GW = Knick oder Abgang 90°; GT = Treppe; GE = loses Gleisende (kein Prellbock, Pfeil, Abgang oder Gleis)
-
-## NEUE Befunde
-
-- **osm_buendel_versatz_a60/region** GT: 0 → 2
-  - 14.5/7.1: Treppe, Versatz 20.1 px
-  - 14.5/17.2: Treppe, Versatz 20.1 px
