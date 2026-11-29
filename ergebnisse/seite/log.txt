@@ -63,10 +63,9 @@ Hinweis-Abdeckung: 28/57 (Befund < 40 px, ohne G2)
 index.html 2149 KB, 151 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:231: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region_ne                    veröffentlicht                      6 Stellen  schlechter?  G2 31→32
 region_mob                   veröffentlicht                      4 Stellen  schlechter?  G2 18→17, GE 23→22, W53 5→6 (Wunsch-Summe +6)
 region_vereina               veröffentlicht                     12 Stellen  Fehler? Topologie  GE 2→1, GS 1→2, W53 5→4 (Wunsch-Summe -6)
-region_szu                   veröffentlicht                     13 Stellen  schlechter?  GQ 4→5
+wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
 olten                        bestätigt 2026-11-08                0 Stellen  vermutlich besser  VB1 13→10, VB2 25→21
 olten_hammer                 bestätigt 2026-11-07               12 Stellen  vermutlich besser  W56 4→2, W59 4→1 (Wunsch-Summe -6)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   17 Stellen  vermutlich besser  G2 0→1, G6 1→0, VB2 6→5, W56 4→1, W59 10→3 (Wunsch-Summe -9)
@@ -126,6 +125,6 @@ corcelles_peseux             Archivbeginn (Abnahme 2026-10-15)    0 Stellen  gle
 chambrelien                  Archivbeginn (Abnahme 2026-10-20)    5 Stellen  schlechter?  G2 1→0, T7 0→1 (Wunsch-Summe +8) · OSM VA1 1 (kein Alt-Stand)
 les_geneveys_sur_coffrane    Archivbeginn (Abnahme 2026-10-19)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
 les_hauts_geneveys           Archivbeginn (Abnahme 2026-10-20)    2 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-Regression: 149 Pläne, 48 geändert {'schlechter?': 11, 'Fehler? Topologie': 1, 'vermutlich besser': 7, 'gleichwertig': 29}
+Regression: 149 Pläne, 47 geändert {'schlechter?': 9, 'Fehler? Topologie': 1, 'gleichwertig': 30, 'vermutlich besser': 7}
 Ausnahmen: 920 Einträge, 125 Orte: {'Schalter': 358, 'Ortswissen': 245, 'Geometrie': 192, 'Typvorlage': 125} | ohne Grund: 0
 Vorschau: 2 Pläne – region_mob (G0 GT 0→1); region_vereina (G0 GS 1→2)
