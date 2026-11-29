@@ -49,8 +49,8 @@
 | colombier | NE 6 · Neuchâtel – Yverdon | Archivbeginn (Abnahme 2026-10-16) | 7 | vermutlich besser | W56 6→5, W59 1→0 (Wunsch-Summe -3) · OSM ok (kein Alt-Stand) | 0 | 0 | 2026-11-23T21:35 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 3 | vermutlich besser | VA2 2→0, VB1 3→1 | GG 1 | HT1 1 · HT5 2 | 2026-11-24T13:04 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-08 | 2 | vermutlich besser | GG 3→1, VA2 4→0, VC1 2→0, VD1 3→1 | GG 1 · GT 1 | 0 | 2026-11-25T06:53 |
-| region | Region | veröffentlicht | 4 | vermutlich besser | G2 24→16, G5 3→0, G8 1→0, GG 22→21, GS 8→6 | GS 6 · GG 21 · GQ 2 · GP 3 · GW 3 · GT 6 · GE 27 | HT6 5 · HT7 8 | 2026-11-25T06:53 |
-| region_ne | Region | veröffentlicht | 3 | vermutlich besser | G2 32→30 | GS 1 · GG 2 · GQ 1 · GE 3 | HT7 1 | 2026-11-29T21:26 |
+| region | Region | veröffentlicht | 4 | vermutlich besser | G2 24→16, G5 3→0, G8 1→0, GG 22→21, GS 8→6 | GS 6 · GG 21 · GQ 2 · GP 3 · GW 3 · GT 6 · GE 27 | HT6 5 · HT7 8 | 2026-11-29T21:51 |
+| region_ne | Region | veröffentlicht | 3 | vermutlich besser | G2 32→30 | GS 1 · GG 2 · GQ 1 · GE 3 | HT7 1 | 2026-11-29T21:51 |
 
 Grundprüfung G0 aller Pläne: `ergebnisse/seite/grundpruefung/grundpruefung.md`
 Hauptgleis-Topologie HT aller Pläne mit Netzmodell: `ergebnisse/seite/hauptgleis/hauptgleis.md`

@@ -1,6 +1,6 @@
 44 Felder
 18 Einträge
-index.html 2141 KB, 150 Pläne
+index.html 2144 KB, 150 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    G6,MX,VB1,VB2,W1,W2       19.2  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -60,9 +60,9 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 2156 KB, 151 Pläne
-Topologie-Inventur: offen 708 (Kreuzungen 138, Gleis auf Gleis 139, Weichen-Orte 11, Fahrwege wie OSM 306, lose Enden 114), Ausnahmen 0
-index.html 2311 KB, 152 Pläne
+index.html 2160 KB, 151 Pläne
+Topologie-Inventur: offen 743 (Kreuzungen 141, Gleis auf Gleis 143, Weichen-Orte 23, Fahrwege wie OSM 317, lose Enden 119), Ausnahmen 0
+index.html 2322 KB, 152 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:231: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      4 Stellen  vermutlich besser  G2 24→16, G5 3→0, G8 1→0, GG 22→21, GS 8→6

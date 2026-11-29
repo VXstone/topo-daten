@@ -1,37 +1,36 @@
-# Topologie-Inventur – offen 708 (Ziel 0), Ausnahmen 0
+# Topologie-Inventur – offen 743 (Ziel 0), Ausnahmen 0
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
-| Kreuzungen | 138 | GS 129, HT7 9 |
-| Gleis auf Gleis | 139 | GG 139 |
-| Weichen-Orte | 11 | HT8a 1, HT8b 7, HT8c 1, HT8d 2 |
-| Fahrwege wie OSM | 306 | HT1 31, HT2 45, HT3 5, HT4 6, HT5 214, HT6 5 |
-| lose Enden | 114 | GE 114 |
+| Kreuzungen | 141 | GS 125, HT7 9, Pin 7 |
+| Gleis auf Gleis | 143 | GG 138, Pin 5 |
+| Weichen-Orte | 23 | HT8a 1, HT8b 12, HT8c 1, HT8d 2, Pin 7 |
+| Fahrwege wie OSM | 317 | HT1 31, HT2 45, HT3 5, HT4 6, HT5 214, HT6 5, Pin 11 |
+| lose Enden | 119 | GE 114, Pin 5 |
 
 | Plan | offen |
 |---|---|
 | olten | 219 |
 | basel | 100 |
-| region | 75 |
+| region | 87 |
 | bern | 49 |
-| solothurn | 44 |
+| solothurn | 49 |
+| region_mob | 39 |
 | aarau | 31 |
-| region_mob | 28 |
-| region_szu | 16 |
-| szu__zurich_giesshubel | 15 |
-| konolfingen | 14 |
+| region_szu | 20 |
+| szu__zurich_giesshubel | 17 |
+| konolfingen | 15 |
 | rothrist | 14 |
-| region_ne | 10 |
-| region_vereina | 8 |
+| region_ne | 12 |
+| region_vereina | 9 |
 | vereina__klosters_platz | 8 |
 | cornaux | 6 |
+| mob__montreux | 6 |
 | mob__zweisimmen | 6 |
 | vereina__sagliains | 6 |
-| blaupause | 5 |
 | mob__chamby | 5 |
 | daniken | 4 |
 | mob__montbovon | 4 |
-| mob__montreux | 4 |
 | thun | 4 |
 | vereina__klosters_selfranga | 4 |
 | zofingen | 4 |
