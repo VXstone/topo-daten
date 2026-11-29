@@ -24,7 +24,7 @@ OSM = sys.argv[sys.argv.index("--osm") + 1] if "--osm" in sys.argv else None    
 shutil.rmtree(TMP, ignore_errors=True); shutil.copytree(WS, TMP)
 # Code nur aus code/ (26.10.2026: eine Fassung für alle Regionen, die Werkstatt-Kopien sind gelöscht)
 for f in ("spurplan_schema.py", "spurplan_warp.py", "spurplan_check.py", "netz_pruefung.py", "netz_lage.py", "lage_auto.py",
-          "vorlage.py", "viewbox_text.py", "qualitaet.py", "osm_abgleich.py"):   # osm_abgleich: vorlage.py legt das Netzmodell auf den Plan (V4c)
+          "vorlage.py", "viewbox_text.py", "qualitaet.py", "osm_abgleich.py", "topologie_orte.py"):   # osm_abgleich: vorlage.py legt das Netzmodell auf den Plan (V4c)
     shutil.copy(os.path.join(HERE, f), TMP)
 py = sys.executable
 def sh(args, timeout=900, cwd=None):
@@ -155,6 +155,11 @@ if rc == 0:
                         capture_output=True, text=True)        # A1 Achsabstand, W6 Einmündung (26.10.)
     print(r_.stdout[-1500:]); bericht["region"]["geometrie"] = (json.load(open("/tmp/region_geometrie.json"))
                                                                 if r_.returncode == 0 else r_.stderr[-500:])
+    # T0 Topologie-Register (29.11.2026): jede OSM-Weiche genau an einem Ort (Bahnhofplan oder Strecke), HT8
+    _key = os.path.splitext(os.path.basename(ZIEL))[0]          # Kartenschlüssel auf der Seite: region, region_ne
+    _tr = os.path.join(os.path.dirname(BER) if BER else TMP, f"topologie_{_key}.json")
+    rc_t, o_t = sh([os.path.join(HERE, "topologie_register.py"), TMP, R["name"], ZIEL, _tr, "--region", _key])
+    print(o_t.strip()[-400:]); bericht["region"]["topologie_register"] = o_t.strip()[-400:]
 print(R["titel"] + ":", json.dumps({k: v for k, v in bericht["region"].items() if k != "pruefung" and k != "log"}, ensure_ascii=False))
 # Kennzahlen gegen die Basis (27.10.)
 sys.path.insert(0, HERE); import qualitaet as _Q

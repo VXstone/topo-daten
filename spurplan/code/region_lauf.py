@@ -159,6 +159,9 @@ if os.path.exists(os.path.join(WORK, "topologie_region.json")):
     shutil.copy(os.path.join(WORK, "topologie_region.json"), OUT)
 if os.path.exists(os.path.join(WORK, "region.svg")):
     shutil.copy(os.path.join(WORK, "region.svg"), OUT); shutil.copy(LF, os.path.join(OUT, "lage.json"))
+    # T0 Topologie-Register (29.11.2026): jede OSM-Weiche genau an einem Ort (Bahnhofplan oder Strecke), HT8
+    _rt = sh(["python3", py("topologie_register.py"), WORK, NAME, os.path.join(WORK, "region.svg"), os.path.join(OUT, "topologie.json"), "--region", f"region_{REG}"])
+    bericht["topologie_register"] = (_rt.stdout or _rt.stderr).strip()[-400:]
     rp = sh(["python3", py("regel_pruefung.py"), "region.svg", "--json", "regeln.json"])
     # Ruhe (T7, 4.11.2026): unmotivierte Ecken und Treppen in den Bahnhofsplänen und im Regionalplan
     sh(["python3", py("ruhe.py"), ".", "--json", "ruhe_plaene.json"]); sh(["python3", py("ruhe.py"), ".", "--region", "region.svg", "--json", "ruhe_region.json"])

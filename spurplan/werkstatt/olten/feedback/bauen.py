@@ -68,6 +68,14 @@ if os.path.exists(_fq):
     plans.append(dict(key="fragen", name="Fragen an Dani", gruppe="Werkzeugkasten",
                       label="Offene Entscheide · Antwort per Pin «A»/«B» · danach in REGELN.md",
                       svg=strip(open(_fq).read()), counts=None, status=None))
+# Topologie-Inventur (T0, 29.11.2026, Daniel: «Topologie als oberstes Gebot, alles an einem Ort der Wahrheit»): alle Stellen
+# aller Pläne mit Kreuzung, Gleis auf Gleis, Weiche an zwei/keinem Ort, Fahrweg ≠ OSM, losem Ende (code/topologie_inventur.py)
+if os.path.exists(os.path.join(HERE, "topologie_inventur.svg")):
+    _ti = open(os.path.join(HERE, "topologie_inventur.svg")).read()
+    _tn = re.search(r"offen (\d+)", _ti)
+    plans.append(dict(key="topologie_inventur", name="Topologie-Inventur", gruppe="Werkzeugkasten",
+                      label=f"T0 · offen {_tn.group(1) if _tn else '?'} · Ziel 0 · Pin «F» = Fehler, «A» = Ausnahme (mit Grund)",
+                      svg=strip(_ti), counts=None, status=None))
 # OSM-Verdacht und Herkunft (V3, 20.11.2026): Befundliste aus code/bahnhofregister.py (Workflow seite, zweiter Durchgang)
 if os.path.exists(os.path.join(HERE, "osm_verdacht.svg")):
     plans.append(dict(key="osm_verdacht", name="OSM-Verdacht und Herkunft", gruppe="Werkzeugkasten",

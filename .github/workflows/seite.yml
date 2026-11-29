@@ -143,6 +143,19 @@ jobs:
           rc=${PIPESTATUS[0]}
           echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "st=$st" >> "$GITHUB_OUTPUT"
           rm -rf /tmp/htnetz
+      - name: Topologie-Inventur (T0, 29.11.2026, REGELN Kopf «HT8») – alle Stellen absolut, Karte «Topologie-Inventur»
+        run: |
+          set +e
+          # Register der Linien-Regionen (Workflow regionen) holen; Olten/NE schrieb region_olten_lauf.py nach /tmp/seite
+          for r in $(git ls-tree --name-only origin/ergebnisse ergebnisse/ 2>/dev/null | grep '/region_' || true); do rr=$(basename $r)
+            git show origin/ergebnisse:$r/topologie.json > /tmp/seite/topologie_$rr.json 2>/dev/null || rm -f /tmp/seite/topologie_$rr.json; done
+          T=$(ls /tmp/seite/topologie_region*.json 2>/dev/null | paste -sd, -)
+          python3 spurplan/code/topologie_inventur.py --grund /tmp/seite/grundpruefung --ht /tmp/seite/hauptgleis --topo "$T" \
+            --ausnahmen spurplan/topologie_ausnahmen.json --out /tmp/seite/topologie_inventur 2>&1 | tee -a /tmp/seite/log.txt
+          cp /tmp/seite/topologie_inventur/inventur.svg spurplan/werkstatt/olten/feedback/topologie_inventur.svg
+          cd spurplan/werkstatt/olten && PLAENE_DIR=/tmp/seite/plaene python3 feedback/bauen.py "${{ github.event.inputs.label || 'Region Olten' }}" feedback/region.svg 2>&1 | tail -1 | tee -a /tmp/seite/log.txt
+          cp feedback/index.html /tmp/seite/
+          exit 0
       - name: Zwischengeraden zählen (19.11.2026, K0, REGELN 1.9) – nur Bericht, keine Sperre
         run: |
           python3 spurplan/code/zwischengeraden.py /tmp/seite/plaene --json /tmp/seite/zwischengeraden.json --md /tmp/seite/zwischengeraden.md || true

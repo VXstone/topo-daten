@@ -37,7 +37,7 @@ TEXT = {"HT1": "OSM-Weiche am Hauptgleis ohne Abzweig im Plan", "HT2": "Abzweig 
         "HT3": "Gleis an der falschen Weiche (Hauptgleis)", "HT4": "Abzweig zur falschen Seite",
         "HT5": "Fahrweg im Plan ≠ OSM", "HT6": "Regionalplan: Linie kommt nicht an (Abgang ohne Fortsetzung/Pfeil, loses Linienende)",
         "HT7": "Regionalplan: Kreuzung ohne OSM-Grund"}
-NICHT_PLAENE = {"fragen", "pruefstand", "osm_verdacht"}
+NICHT_PLAENE = {"fragen", "pruefstand", "osm_verdacht", "topologie_inventur", "wirkung"}
 
 # ---------------------------------------------------------------- OSM
 _OSM = {}

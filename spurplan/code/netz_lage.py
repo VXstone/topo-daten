@@ -1086,6 +1086,12 @@ for n in [n for n in MAJOR if nodes[n]["kind"] == "junction"]:
 # Spurwechsel auf freier Strecke (D. Eckenstein 13.10.: "reine Spurwechsel auf der Strecke zeichnen, sind wichtig"):
 # OSM-Verbindungen zwischen zwei Streckengleisen, die in keinem Spurplan liegen, als Diagonale im Streckenbündel
 XO = collections.defaultdict(list)
+# T0 Topologie-Register (29.11.2026, Daniel: «alles nur an einem Ort der Wahrheit»): was netz_lage selbst auf der freien
+# Strecke zeichnet (oder weglässt), mit OSM-Ways -> <NAME>_freie_strecke.json; topologie_register.py zählt jede Weiche genau einmal
+ZFS = []
+def _zfs(art, ways, r_=None, **kw):
+    ZFS.append(dict(art=art, ways=sorted(int(w_) for w_ in ways), a=nodes[r_["a"]]["name"] if r_ else None,
+                    b=nodes[r_["b"]]["name"] if r_ else None, **kw))
 _OSM_F = L0.get("osm", "region.json")          # OSM-Daten der Region (NE: ne_region.json, 17.10.)
 if os.path.exists(_OSM_F):
     _D = json.load(open(_OSM_F))["elements"]
@@ -1103,6 +1109,12 @@ if os.path.exists(_OSM_F):
     _drawn = set()
     for n_ in nodes:
         if nodes[n_].get("inset"): _drawn |= set(PORTS[n_].get("ways", []))
+    # T0 (29.11.2026): eine Wahrheit je Weiche – was ein Bahnhofplan zeichnet (Netzmodell bzw. Ways des Plans), zeichnet die
+    # freie Strecke nicht nochmals (Neuchâtel–Vauseyon: Spurwechsel im Plan Vauseyon und auf der Strecke, Hinweis u8yd)
+    import topologie_orte as _TO
+    _SWN = {e["id"] for e in _D if e["type"] == "node" and e.get("tags", {}).get("railway") == "switch"}
+    _OWN = set(_TO.alle_plan_weichen(".", sorted({nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")}),
+                                     _TO.inzidenz([w_ for w_ in _D if w_["type"] == "way"]), _SWN))
     _mainpts = np.array([_P[n_] for w_ in _main for n_ in w_["nodes"]])
     def _route_poly(r):
         pts = []
@@ -1120,6 +1132,7 @@ if os.path.exists(_OSM_F):
         t_ = w_["tags"]
         if w_["id"] in _drawn or (t_.get("usage") == "main" and not t_.get("service")): continue
         a_, b_ = w_["nodes"][0], w_["nodes"][-1]
+        if a_ in _OWN or b_ in _OWN: continue          # T0: Weiche liegt in einem Bahnhofplan und wird dort gezeichnet
         if not (_thru.get(a_) and _thru.get(b_)) or not (_thru[a_] ^ _thru[b_] or len(_thru[a_] | _thru[b_]) >= 2): continue
         if _thru[a_] == _thru[b_]: continue
         L_ = sum(math.dist(_P[u], _P[v]) for u, v in zip(w_["nodes"], w_["nodes"][1:]))
@@ -1418,9 +1431,9 @@ for r in routes:
             a_, b_, _ok2 = a2, b2, True; _XOPTS.append((pa_ + pb_) / 2); _SGJ = _sgj; _XO_ORD.append((id(r), ci, a2)); xo["mid"] = (pa_ + pb_) / 2; break
         if not _ok2:
             # kein gerader Platz abseits Abzweig: weglassen statt als 90°-Strich (Nebengleise zeichnet ihn sonst senkrecht)
-            xo["gez"] = True; print(f"  Spurwechsel ohne Platz weggelassen: {nodes[na]['name']}–{nodes[nb]['name']}"); continue
+            xo["gez"] = True; print(f"  Spurwechsel ohne Platz weggelassen: {nodes[na]['name']}–{nodes[nb]['name']}"); _zfs("weggelassen", [xo["way"]], r); continue
         path([np.array(q_.coords[0]) for q_ in (gi.interpolate(a_ - _sg * 7), gi.interpolate(a_), gj.interpolate(b_), gj.interpolate(b_ + _SGJ * 7))], BK, 1.3)
-        XO_N[0] += 1; xo["gez"] = True
+        XO_N[0] += 1; xo["gez"] = True; _zfs("spurwechsel", [xo["way"]], r, weg="XO", xy=[round(float(v_), 1) for v_ in (pa_ + pb_) / 2])
     # Tunnelportale (Blaupause E7): Klammer quer über alle Gleise, öffnet nach aussen
     _tun_ = TUN.get(id(r), []) if "TUN" in globals() else []
     # Lage "tunnel_hand" {"A|B": [[ta, tb], ...]}: Tunnel als Anteile der gezeichneten Linie von A nach B (Ortskenntnis; der
@@ -1495,7 +1508,7 @@ for r in routes:
         Lpx = np.sum(np.hypot(*np.diff(np.asarray(La_, float), axis=0).T))
         dt = (TG / TAN60) / (Lpx or 1)
         _e = 7 / (Lpx or 1)
-        path([_at(La_, tt - dt / 2 - _e)[0], _at(La_, tt - dt / 2)[0], _at(Lb_, tt + dt / 2)[0], _at(Lb_, tt + dt / 2 + _e)[0]], *((G, 2.4) if xm.get("pax") else (BK, 1.3))); XO_N[0] += 1
+        path([_at(La_, tt - dt / 2 - _e)[0], _at(La_, tt - dt / 2)[0], _at(Lb_, tt + dt / 2)[0], _at(Lb_, tt + dt / 2 + _e)[0]], *((G, 2.4) if xm.get("pax") else (BK, 1.3))); XO_N[0] += 1; _zfs("hand_spurwechsel", [], r, t=xm["t"])
     rr_ = set(f for e in r["edges"] for f in e["refs"])
     for l, rf in zip(g_["lines"], g_["ref_of"]):
         for n_, p_ in ((na, l[0]), (nb, l[-1])):
@@ -1816,12 +1829,13 @@ def _nebengleise():
                     if h_.get("_gez") or not h_.get("pts"): continue        # leere pts: Nebengleis bewusst weglassen
                     h_["_gez"] = True; path([np.array(p_, float) for p_ in h_["pts"]], BK, 1.3)
                     if h_.get("punkt", True): out.append(f'<circle cx="{h_["pts"][-1][0]:.1f}" cy="{h_["pts"][-1][1]:.1f}" r="2.4" fill="{BK}"/>')
-                    NEBEN_N[0] += 1
+                    NEBEN_N[0] += 1; _zfs("hand_nebengleis", comp, r)
                 continue
             att = [n_ for x_ in comp for n_ in wby[x_]["nodes"] if n_ in main_n]
             if not att: continue
             pts_all = [_P[n_] for x_ in comp for n_ in wby[x_]["nodes"]]
             if any(in_plan(_P5(_P[n_])) for n_ in att): continue           # Anschluss liegt im Spurplan: dort gezeichnet
+            if any(n_ in _OWN for x_ in comp for n_ in wby[x_]["nodes"]): continue   # T0: eine Weiche davon zeichnet ein Bahnhofplan
             s_att = sorted({round(G.project(_P5(_P[n_])), 1) for n_ in att})
             s_all = [min(max(G.project(_P5(q_)), sA), sB) for q_ in pts_all if not in_plan(_P5(q_))] or [G.project(_P5(_P[att[0]]))]
             NEBEN_DONE.update(comp)
@@ -1839,7 +1853,7 @@ def _nebengleise():
                                for w_ in mains if wl[w_["id"]].distance(pm_) < 8 + 5 * len(lines)}.items(), key=lambda t_: t_[1])
                 rk = [w for w, _ in here]
                 if w_r not in rk or w_l not in rk or len(rk) != len(lines):
-                    if len(lines) != 2: NEBEN_DONE.difference_update(comp); continue      # Zuordnung unsicher: bleibt Befund in Prüfung 4
+                    if len(lines) != 2: NEBEN_DONE.difference_update(comp); _zfs("unsicher", comp, r); continue      # Zuordnung unsicher: bleibt Befund in Prüfung 4
                     i_r, i_l = 0, 1
                 else: i_r, i_l = rk.index(w_r), rk.index(w_l)
                 # Linien quer sortieren (Plan-Normale), links in der Karte = Plan-Normale gespiegelt (y nach unten)
@@ -1857,7 +1871,7 @@ def _nebengleise():
                 pts_ = [g1.interpolate(a1 - 7), g1.interpolate(a1), g2.interpolate(g2.project(g1.interpolate(a1 + run))),
                         g2.interpolate(g2.project(g1.interpolate(a1 + run + 7)))]
                 path([np.array(q_.coords[0]) for q_ in pts_], BK, 1.3)
-                NEBEN_N[0] += 1; continue
+                NEBEN_N[0] += 1; _zfs("spurwechsel", comp, r, weg="NB", xy=[round(float(v_), 1) for v_ in np.mean([q_.coords[0] for q_ in pts_], axis=0)]); continue
             # Nebengleis / Anschluss: parallel neben dem äussersten Gleis auf seiner Seite
             sd = np.sign(np.mean([geo_side(q_, G.project(_P5(q_))) for q_ in pts_all])) or 1.0
             sa_, sb_ = min(s_all), max(s_all)
@@ -1934,14 +1948,14 @@ def _nebengleise():
                         if ok_: break
                 if not ok_:
                     if os.environ.get("NBDBG3"): print("NB3 weg", nodes[r["a"]]["name"], nodes[r["b"]]["name"])
-                    continue
+                    _zfs("weggelassen", comp, r); continue
             if os.environ.get("NBDBG"): print("NBSEQ", np.round(seq[0],1), np.round(seq[-1],1), [round(_L5(l_).distance(_sq), 1) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and _L5(l_).distance(_sq) < 10])
             if os.environ.get("NBDBG2"): print("NB2", nodes[r["a"]]["name"], nodes[r["b"]]["name"], sorted(comp), sorted(tracks_att), [list(np.round(q_, 1)) for q_ in seq], "j_out", j_out, len(lines), "sd", sd, a_att, b_att, round(ta, 3), round(tb, 3))
             path(seq, BK, 1.3)
             if not (a_att and b_att):          # Stumpengleis: Endpunkt
                 q_ = seq[-1] if a_att else seq[0]
                 out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="2.4" fill="{BK}"/>')
-            NEBEN_N[0] += 1
+            NEBEN_N[0] += 1; _zfs("nebengleis", comp, r, xy=[round(float(v_), 1) for v_ in seq[len(seq) // 2]])
     print(f"  Nebengleise/Spurwechsel freie Strecke gezeichnet: {NEBEN_N[0]}")
 if not L0.get("ohne_nebengleise"): _nebengleise()
 def _portale_zeichnen():
@@ -2076,6 +2090,14 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{minx:.0f} {miny:.0f} 
        + "".join(out) + f'<text x="{minx + 40:.0f}" y="{miny + 56:.0f}" font-size="32" font-weight="700" fill="{G}">{TITLE}</text>'
        f'<text x="{maxx - 40:.0f}" y="{maxy - 20:.0f}" font-size="12" text-anchor="end" fill="#888">Gleisdaten © OpenStreetMap-Mitwirkende (ODbL) · schematisch, nicht massstäblich</text></svg>')
 open(OUTF, "w").write(svg)
+if "_R" in globals() and "--pruefen" not in sys.argv:       # T0: Register-Eingang (Strecken in lat/lon, Zeichnung freie Strecke, Pläne)
+    _ll = lambda q_: [round((q_[1] + _OV[1]) / 110540 + _LAT0, 7), round((q_[0] + _OV[0]) / _KX + _LON0, 7)]
+    json.dump(dict(osm=_OSM_F, plaene=sorted({nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")}),
+                   plan_von_knoten={nodes[n_]["name"]: nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")},
+                   strecken=[dict(a=nodes[r_["a"]]["name"], b=nodes[r_["b"]]["name"], gleise=r_["tracks"],
+                                  refs=sorted({str(f_) for e_ in r_["edges"] for f_ in e_.get("refs", []) if f_}), ll=[_ll(q_) for q_ in _RPT[id(r_)][::max(1, len(_RPT[id(r_)]) // 400)]])
+                             for r_ in routes if id(r_) in _RPT and len(_RPT[id(r_)]) > 1],
+                   zeichnung=ZFS), open(f"{NAME}_freie_strecke.json", "w"), ensure_ascii=False)
 print("ok", round(W), round(H))
 if "--info" in sys.argv:
     for r in routes:

@@ -82,6 +82,21 @@ Stummel nach 4.12 (Strecke beginnt an der Weiche) zählt als Anschluss. Code `co
 Netzmodell die Weiche an den gezeichneten Abzweig, wenn dazwischen keine andere Weiche am Hauptgleis liegt (Giesshübel 1263316902;
 `spurplan_schema` cfg `netz_abzweig_gezeichnet`, Plan unverändert).
 
+**Ein Ort je Weiche und Topologie-Inventur (HT8, seit 29.11., Entscheid D. Eckenstein «alles nur an einem Ort der Wahrheit,
+Topologie als oberstes Gebot», Schritt T0).** Jede OSM-Weiche (railway=switch) an einem Hauptgleis oder Spurwechsel der Region
+hat **genau einen Ort**: Bahnhofplan X (Netzmodell `weichen_osm.im_plan`, ohne Netzmodell: zwei ihrer Ways in `ports.ways`)
+**oder** Strecke A–B (was `netz_lage.py` auf der freien Strecke zeichnet). Eine Funktion für beides: `code/topologie_orte.py`;
+`netz_lage.py` zeichnet auf der Strecke keinen Spurwechsel und kein Nebengleis, von dem eine Weiche schon in einem Bahnhofplan
+liegt (vorher entschied darüber das Planfenster `<plan>_fenster.json`, das Hand-/Repo-Pläne nicht haben – Neuchâtel–Vauseyon
+doppelt, Hinweis u8yd; Aarau–Däniken/Abgang 650 je 5–10 doppelt). Register und Befunde je Regionalplan: `code/topologie_register.py`
+(Eingang `<NAME>_freie_strecke.json` aus `netz_lage.py`): **HT8a** Weiche an zwei Orten (zwei Bahnhofpläne, oder Plan und
+Strecke) · **HT8b** Weiche an der gezeichneten Strecke (≤ 40 m, gleiche Liniennummer) an keinem Ort, auch «weggelassen»/«unsicher»
+· **HT8c** Spurwechsel von Hand (Lage `xo_manuell`) ohne OSM-Weiche · **HT8d** Spurwechsel geteilt: seine zwei Weichen an
+verschiedenen Orten (Planrand schneidet ihn). **Topologie-Inventur** (`code/topologie_inventur.py`, Workflow `seite`, Karte
+«Topologie-Inventur»): alle Stellen aller Pläne mit GS, HT7 (Kreuzungen), GG, HT8, HT1–HT6, GE – **absolut, ohne Basis**; offen,
+bis behoben oder von Daniel als Ausnahme bestätigt (`spurplan/topologie_ausnahmen.json`, Schlüssel der Zeile, Grund, Datum).
+Solange sie nicht leer ist, kein anderer Schritt (CLAUDE.md Punkt 6).
+
 **Bahnhofregister und Sperre «veraltet» (VR, seit 20.11., Entscheid D. Eckenstein «Regionen harmonisieren, OSM-Fehler
 erkennen»).** Jeder Bahnhof steht **einmal** im Register `spurplan/netz/bahnhoefe.json` (Schlüssel **SBB-Abkürzung**, dazu
 BPUIC, atlas-Koordinaten, OSM-Station, Linien, Regionen, Pläne mit Quelle/Workflow); Code-Commit und Fingerabdruck je Plan
@@ -211,7 +226,7 @@ welche Muster erkannt wurden (V0).
 | Nr | Regel | Auslöser | alt | Code | Prüfung | heute aktiv in |
 |---|---|---|---|---|---|---|
 | 3.1 | Grosser Knoten: nur Hauptgleise + jede Weiche in die Anlage einzeln als Abgang | grosse Nebengleisanlage (Olten, Bern, Basel, Däniken RB, RB Limmattal, Buchs SG, Weyermannshaus; nicht Olten Hammer) – **Schwelle aus OSM fehlt** | B17, D1 | `--hauptgleise` (von Hand) | Sicht | O, Basel/Bern fest |
-| 3.2 | Planfenster: jede Weiche, an der ein Strang des Betriebspunkts beginnt, liegt im Plan; Fenster bis zum Abzweig, wenn Gleise sich ≤ 1 km hinter dem Rand trennen; endet, wo das Fenster des Nachbarn beginnt | | T11, T13, 3.11. | straenge `anker_m`, `fenster_streckenende` | V1–V3, S1–S3 | LR (vollständig), sonst `s_min_fix`/`s_max_fix` von Hand |
+| 3.2 | Planfenster: jede Weiche, an der ein Strang des Betriebspunkts beginnt, liegt im Plan; Fenster bis zum Abzweig, wenn Gleise sich ≤ 1 km hinter dem Rand trennen; endet, wo das Fenster des Nachbarn beginnt. **Seit 29.11. (T0):** jede Weiche hat genau einen Ort (Kopf «HT8») – liegt sie in zwei Bahnhofplänen (Colombier/Boudry, Spurwechsel 37226946) oder schneidet der Planrand einen Spurwechsel (Olten/Hauenstein 137711933), ist das ein Topologie-Befund; T13 wirkt heute nur im Workflow `plaene` (`lauf.py`), nicht in den Werkstatt-Regionen | | T11, T13, 3.11., 29.11. | straenge `anker_m`, `fenster_streckenende` | V1–V3, S1–S3 | LR (vollständig), sonst `s_min_fix`/`s_max_fix` von Hand |
 | 3.3 | Knotenpläne: Pläne nur an ruhigen Stellen schneiden (≥ 500 m ohne Weiche); nahe Betriebspunkte teilen einen Plan (≤ 2500 m); Halte ohne Weiche schneiden nie | | 3.11., T9 | straenge `--knoten` | – | **LR** |
 | 3.4 | Jeder SBB-Betriebspunkt ist in einem Plan enthalten (eigener oder gemeinsamer Knotenplan, 13.11.: «eigener Plan je Betriebspunkt» aufgehoben); ein Abzweig mit Weichen ist nie nur ein Knick | | R8, R14, T8 | | O2 | alle |
 | 3.5 | Kreuzungsgleis (beide Enden auf demselben Streckengleis, ≤ 600 m) gehört samt Weichen zum näheren Betriebspunkt. Kreuzungsstelle aus zwei Streckengleisen (zwei getrennte Wege zwischen denselben zwei Verzweigungen, je ≤ 600 m) gehört samt beiden Weichen zum Betriebspunkt, der ihrer Mitte am nächsten liegt (seit 18.11., T-SZU Borrweg: Weichen gingen an Binz und Friesenberg) | | 5.11. | `kreuzungsgleis_m`; region_vorbereiten/straenge «Kreuzungsstelle» | V1/V2, S1, GG | **LR** |
