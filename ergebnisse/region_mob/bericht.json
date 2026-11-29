@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-11-29 18:18 UTC",
- "code_commit": "71d4da83da8baf2002658f229642a09ebd0dab2f",
+ "erzeugt": "2026-11-29 20:12 UTC",
+ "code_commit": "4e09f1c8ba27b033c1aa902c49f47ce0764ddb4a",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -77,14 +77,14 @@
     "--hauptgleise"
    ]
   },
-  "glion": {
-   "name": "Glion",
+  "caux": {
+   "name": "Caux",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "caux": {
-   "name": "Caux",
+  "glion": {
+   "name": "Glion",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,31 +287,29 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 475,
-  "ergebnis": 161,
+  "ausgang": 367,
+  "ergebnis": 159,
   "drehung": {
-   "Lenk im Simmental": 45,
-   "Zweisimmen": -60,
-   "Montreux": 30,
-   "Chamby": -75,
-   "Montbovon": 0
+   "Lenk im Simmental": 90,
+   "Montreux": 105,
+   "Montbovon": 60
   },
-  "varianten": 145
+  "varianten": 73
  },
  "netz_lage": 0,
  "topologie_region": {},
  "ruhe": {
   "treppen": 4,
-  "ecken": 0
+  "ecken": 1
  },
  "regeln": {
-  "G2": 16,
+  "G2": 18,
   "G6": 1
  },
  "planrand": 0,
  "lage": {
-  "L2": 4,
-  "L3a": 12
+  "L2": 3,
+  "L3a": 16
  },
  "kennzahlen": {
   "verk_V1": 0,
@@ -320,38 +318,39 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 16,
+  "regel_G2": 18,
   "regel_G6": 1,
   "ruhe_treppen": 4,
-  "ruhe_ecken": 0,
+  "ruhe_ecken": 1,
   "planrand": 0,
-  "lage_L2": 4,
-  "lage_L3a": 12
+  "lage_L2": 3,
+  "lage_L3a": 16
  },
- "unruhe": 107,
+ "unruhe": 105,
  "unruhe_teile": {
-  "regel_G2": 32,
+  "regel_G2": 36,
   "regel_G6": 3,
   "ruhe_treppen": 32,
-  "lage_L2": 40
+  "ruhe_ecken": 4,
+  "lage_L2": 30
  },
  "vergleich": {
   "status": "besser",
   "schlechter": {},
   "besser": {
-   "lage_L2": -30,
+   "lage_L2": -31,
    "lage_L3": -7,
-   "regel_G2": -7,
+   "regel_G2": -5,
    "regel_G6": -2,
-   "ruhe_ecken": -3,
+   "ruhe_ecken": -2,
    "ruhe_treppen": -6,
    "topo_T6": -3
   },
   "topologie_offen": {},
   "neu": {
-   "lage_L3a": 12
+   "lage_L3a": 16
   },
-  "unruhe": 107,
+  "unruhe": 105,
   "unruhe_basis": 777
  }
 }

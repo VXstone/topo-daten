@@ -5,7 +5,8 @@
   "p": 0.6,
   "gap": 58,
   "wg": 0.01,
-  "linien_region": true
+  "linien_region": true,
+  "achs_drehung": false
  },
  "osm": "region.json",
  "linienfarbe": {
@@ -22,245 +23,245 @@
   "merge_junction_m": 200
  },
  "Schönried": [
-  -1292,
-  -3038
+  444,
+  -370
  ],
  "Les Avants": [
-  -3036,
-  288
+  -3128,
+  724
  ],
  "La Tine": [
-  -2446,
-  -1045
+  -1800,
+  227
  ],
  "Château-d'Oex": [
-  -2174,
-  -1522
+  -1265,
+  81
  ],
  "Flendruz": [
-  -1953,
-  -1898
+  -842,
+  -29
  ],
  "Rougemont": [
-  -1832,
-  -2092
+  -619,
+  -81
  ],
  "Les Sciernes": [
-  -2779,
-  -689
+  -2253,
+  213
  ],
  "Rochers de Naye": [
-  -866,
-  4021
+  -2216,
+  1892
  ],
  "Matten": [
-  -401,
-  -3079
+  1115,
+  227
  ],
  "St. Stephan": [
-  -567,
-  -3248
+  1117,
+  -9
  ],
  "Blankenburg": [
-  -784,
-  -3476
+  1125,
+  -324
  ],
  "Zweisimmen": [
-  -873,
-  -3773
+  1272,
+  -597
  ],
  "Montreux": [
-  -3682,
-  2463
+  -5102,
+  1771
  ],
  "Glion": [
-  -2988,
-  2864
+  -4392,
+  1859
  ],
  "Caux": [
-  -2255,
-  3243
+  -3646,
+  1853
  ],
  "Chernex": [
-  -3268,
-  1078
+  -3854,
+  1120
  ],
  "Chamby": [
-  -3164,
-  767
+  -3558,
+  972
  ],
  "Allières": [
-  -2843,
-  -401
+  -2504,
+  372
  ],
  "Jaman": [
-  -1296,
-  3782
+  -2651,
+  1883
  ],
  "Saanen": [
-  -1704,
-  -2320
+  -360,
+  -153
  ],
  "Saanenmöser": [
-  -1168,
-  -3242
+  677,
+  -427
  ],
  "Oeschseite": [
-  -1041,
-  -3473
+  937,
+  -502
  ],
  "Gstaad": [
-  -1535,
-  -2571
+  -64,
+  -211
  ],
  "Gruben": [
-  -1408,
-  -2836
+  216,
+  -309
  ],
  "Lenk im Simmental": [
-  -172,
-  -2871
+  1130,
+  536
  ],
  "Rossinière": [
-  -2319,
-  -1249
+  -1561,
+  171
  ],
  "Montbovon": [
-  -2623,
-  -908
+  -2003,
+  188
  ],
  "Belmont-sur-Montreux": [
-  -3489,
-  1997
+  -4660,
+  1614
  ],
  "Vuarennes": [
-  -3555,
-  2257
+  -4890,
+  1751
  ],
  "Châtelard": [
-  -3424,
-  1737
+  -4431,
+  1476
  ],
  "La Perche": [
-  -1090,
-  3899
+  -2422,
+  1891
  ],
  "Crêt-d'y-Bau": [
-  -1800,
-  3496
+  -3125,
+  1866
  ],
  "Les Echets": [
-  -2052,
-  3352
+  -3415,
+  1856
  ],
  "Paccot": [
-  -1592,
-  3614
+  -2896,
+  1874
  ],
  "Planchamp": [
-  -3365,
-  1516
+  -4233,
+  1362
  ],
  "Sendy-Sollard": [
-  -3105,
-  526
+  -3345,
+  843
  ],
  "Montreux-Les Planches": [
-  -3482,
-  2539
+  -4925,
+  1802
  ],
  "Toveyre": [
-  -3228,
-  2684
+  -4688,
+  1810
  ],
  "Le Tremblex": [
-  -2530,
-  3075
+  -3889,
+  1834
  ],
  "Fontanivent": [
-  -3312,
-  1290
+  -4036,
+  1239
  ],
  "Les Cases": [
-  -2920,
-  -174
+  -2719,
+  479
  ],
  "Jor": [
-  -2971,
-  58
+  -2920,
+  607
  ],
  "Glion-Collège": [
-  -2748,
-  2957
+  -4137,
+  1830
  ],
  "Vernex": [
-  -3885,
-  2396
+  -5089,
+  1558
  ],
  "Abgang 100 #53": [
-  -4076,
-  2284
+  -5031,
+  1344
  ],
  "Abgang 320 #54": [
-  -683,
-  -4094
+  1634,
+  -690
  ],
  "Abgang 114 #55": [
-  -3198,
-  507
+  -3399,
+  765
  ],
  "Abgang 247 #56": [
-  -2926,
-  -919
+  -1953,
+  -84
  ],
  "Abgang 100 #57": [
-  -3505,
-  2722
+  -5222,
+  2056
  ],
  "drehung_auto": {
-  "Schönried": -60.0,
-  "Les Avants": -75.0,
-  "La Tine": -60.0,
-  "Château-d'Oex": -54.6,
-  "Flendruz": -60.0,
-  "Rougemont": -60.0,
-  "Les Sciernes": -75.0,
-  "Rochers de Naye": 30.0,
-  "Matten": 45.0,
-  "St. Stephan": 45.0,
-  "Blankenburg": 45.0,
-  "Zweisimmen": -60,
-  "Montreux": 30,
-  "Glion": 23.1,
-  "Caux": 29.6,
-  "Chernex": -75.0,
-  "Chamby": -75,
-  "Allières": -75.0,
-  "Jaman": 33.2,
-  "Saanen": -60.0,
-  "Saanenmöser": -60.0,
-  "Oeschseite": -60.0,
-  "Gstaad": -60.0,
-  "Gruben": -60.0,
-  "Lenk im Simmental": 45,
-  "Rossinière": -60.0,
-  "Belmont-sur-Montreux": -75.0,
-  "Vuarennes": 105.0,
-  "Châtelard": -75.0,
-  "La Perche": 29.6,
-  "Crêt-d'y-Bau": 29.6,
-  "Les Echets": 29.6,
-  "Paccot": 29.6,
-  "Planchamp": -75.0,
-  "Sendy-Sollard": -75.0,
-  "Montreux-Les Planches": 29.6,
-  "Toveyre": 29.6,
-  "Le Tremblex": 29.6,
-  "Fontanivent": -75.0,
-  "Les Cases": -75.0,
-  "Jor": -75.0,
-  "Glion-Collège": 29.6,
-  "Vernex": 30.0
+  "Schönried": -15.0,
+  "Les Avants": -30.0,
+  "La Tine": -15.0,
+  "Château-d'Oex": -9.6,
+  "Flendruz": -15.0,
+  "Rougemont": -15.0,
+  "Les Sciernes": -30.0,
+  "Matten": 90.0,
+  "St. Stephan": 90.0,
+  "Blankenburg": 90.0,
+  "Zweisimmen": -15.0,
+  "Montreux": 105,
+  "Glion": -4.5,
+  "Caux": 2.1,
+  "Chernex": -30.0,
+  "Chamby": -30.0,
+  "Allières": -30.0,
+  "Jaman": 5.6,
+  "Saanen": -15.0,
+  "Saanenmöser": -15.0,
+  "Oeschseite": -15.0,
+  "Gstaad": -15.0,
+  "Gruben": -15.0,
+  "Lenk im Simmental": 90,
+  "Rossinière": -15.0,
+  "Montbovon": 60,
+  "Belmont-sur-Montreux": -30.0,
+  "Vuarennes": 150.0,
+  "Châtelard": -30.0,
+  "La Perche": 2.1,
+  "Crêt-d'y-Bau": 2.1,
+  "Les Echets": 2.1,
+  "Paccot": 2.1,
+  "Planchamp": -30.0,
+  "Sendy-Sollard": -30.0,
+  "Montreux-Les Planches": 2.1,
+  "Toveyre": 2.1,
+  "Le Tremblex": 2.1,
+  "Fontanivent": -30.0,
+  "Les Cases": -30.0,
+  "Jor": -30.0,
+  "Glion-Collège": 2.1,
+  "Vernex": 105.0
  },
  "achsen_auto": [
   {
@@ -268,8 +269,8 @@
     "Rochers de Naye",
     "Montreux"
    ],
-   "richtung": -150.0,
-   "geo": -157.2,
+   "richtung": -180.0,
+   "geo": -175.2,
    "fest": null,
    "eigen": [
     "Rochers de Naye"
@@ -280,8 +281,8 @@
     "Zweisimmen",
     "Lenk im Simmental"
    ],
-   "richtung": 45,
-   "geo": 81.4,
+   "richtung": 90,
+   "geo": 63.4,
    "fest": "Lenk im Simmental",
    "eigen": []
   },
@@ -291,18 +292,20 @@
     "Zweisimmen",
     "Montbovon"
    ],
-   "richtung": 120,
-   "geo": 179.9,
-   "fest": "Zweisimmen",
-   "eigen": []
+   "richtung": 165.0,
+   "geo": 161.9,
+   "fest": null,
+   "eigen": [
+    "Zweisimmen"
+   ]
   },
   {
    "knoten": [
     "Montbovon",
     "Abgang 247"
    ],
-   "richtung": -44.3,
-   "geo": -44.3,
+   "richtung": -62.3,
+   "geo": -62.3,
    "fest": null,
    "eigen": []
   },
@@ -312,8 +315,8 @@
     "Montreux",
     "Abgang 100"
    ],
-   "richtung": 30,
-   "geo": 63.3,
+   "richtung": 105,
+   "geo": 45.3,
    "fest": "Montreux",
    "eigen": []
   },
@@ -323,18 +326,20 @@
     "Chamby",
     "Montbovon"
    ],
-   "richtung": -75,
-   "geo": -10.6,
-   "fest": "Chamby",
-   "eigen": []
+   "richtung": -30.0,
+   "geo": -28.6,
+   "fest": null,
+   "eigen": [
+    "Chamby"
+   ]
   },
   {
    "knoten": [
     "Chamby",
     "Abgang 114"
    ],
-   "richtung": -82.1,
-   "geo": -82.1,
+   "richtung": -100.1,
+   "geo": -100.1,
    "fest": null,
    "eigen": []
   },
@@ -348,23 +353,58 @@
    "eigen": [
     "Montbovon"
    ],
-   "region_drehung": 18.0
+   "region_drehung": 0.0
   }
  ],
- "drehung": {
-  "Lenk im Simmental": 45,
-  "Zweisimmen": -60,
-  "Montreux": 30,
-  "Chamby": -75,
-  "Montbovon": 0
- },
  "suche": {
+  "region_drehung": {
+   "mit": {
+    "unruhe": 475,
+    "kennzahlen": {
+     "topo_T6": 3,
+     "lage_L2": 7,
+     "lage_L3a": 12,
+     "lage_L3": 1,
+     "regel_G2": 18,
+     "regel_G6": 3,
+     "ruhe_ecken": 6,
+     "g0_GS": 4,
+     "g0_GG": 3,
+     "g0_GQ": 1,
+     "g0_GP": 2,
+     "g0_GW": 6,
+     "g0_GE": 20
+    }
+   },
+   "ohne": {
+    "unruhe": 367,
+    "kennzahlen": {
+     "topo_T6": 3,
+     "lage_L2": 3,
+     "lage_L3a": 13,
+     "regel_G2": 17,
+     "regel_G6": 1,
+     "ruhe_ecken": 4,
+     "ruhe_treppen": 1,
+     "g0_GS": 3,
+     "g0_GG": 3,
+     "g0_GQ": 1,
+     "g0_GP": 2,
+     "g0_GW": 4,
+     "g0_GE": 21
+    }
+   },
+   "gewaehlt": false
+  },
   "drehung": {
-   "Lenk im Simmental": 45,
-   "Zweisimmen": -60,
-   "Montreux": 30,
-   "Chamby": -75,
-   "Montbovon": 0
+   "Lenk im Simmental": 90,
+   "Montreux": 105,
+   "Montbovon": 60
   }
+ },
+ "drehung": {
+  "Lenk im Simmental": 90,
+  "Montreux": 105,
+  "Montbovon": 60
  }
 }

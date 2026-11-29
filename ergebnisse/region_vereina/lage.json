@@ -5,7 +5,8 @@
   "p": 0.6,
   "gap": 58,
   "wg": 0.01,
-  "linien_region": true
+  "linien_region": true,
+  "achs_drehung": true
  },
  "osm": "region.json",
  "linienfarbe": {
@@ -147,5 +148,41 @@
    "eigen": [],
    "region_drehung": -25.0
   }
- ]
+ ],
+ "suche": {
+  "region_drehung": {
+   "mit": {
+    "unruhe": 117,
+    "kennzahlen": {
+     "lage_L3a": 1,
+     "lage_L3": 1,
+     "regel_G2": 2,
+     "regel_G8": 1,
+     "ruhe_ecken": 2,
+     "ruhe_treppen": 2,
+     "g0_GS": 1,
+     "g0_GG": 5,
+     "g0_GQ": 1,
+     "g0_GT": 2,
+     "g0_GE": 1
+    }
+   },
+   "ohne": {
+    "unruhe": 137,
+    "kennzahlen": {
+     "lage_L3": 1,
+     "regel_G2": 2,
+     "regel_G8": 1,
+     "ruhe_ecken": 2,
+     "ruhe_treppen": 2,
+     "g0_GS": 2,
+     "g0_GG": 5,
+     "g0_GQ": 1,
+     "g0_GT": 2,
+     "g0_GE": 1
+    }
+   },
+   "gewaehlt": true
+  }
+ }
 }
