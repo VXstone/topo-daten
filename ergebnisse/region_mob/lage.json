@@ -5,8 +5,7 @@
   "p": 0.6,
   "gap": 58,
   "wg": 0.01,
-  "linien_region": true,
-  "achs_drehung": false
+  "linien_region": true
  },
  "osm": "region.json",
  "linienfarbe": {
@@ -356,55 +355,16 @@
    "region_drehung": 0.0
   }
  ],
+ "drehung": {
+  "Lenk im Simmental": 90,
+  "Montreux": 105,
+  "Montbovon": 60
+ },
  "suche": {
-  "region_drehung": {
-   "mit": {
-    "unruhe": 475,
-    "kennzahlen": {
-     "topo_T6": 3,
-     "lage_L2": 7,
-     "lage_L3a": 12,
-     "lage_L3": 1,
-     "regel_G2": 18,
-     "regel_G6": 3,
-     "ruhe_ecken": 6,
-     "g0_GS": 4,
-     "g0_GG": 3,
-     "g0_GQ": 1,
-     "g0_GP": 2,
-     "g0_GW": 6,
-     "g0_GE": 20
-    }
-   },
-   "ohne": {
-    "unruhe": 367,
-    "kennzahlen": {
-     "topo_T6": 3,
-     "lage_L2": 3,
-     "lage_L3a": 13,
-     "regel_G2": 17,
-     "regel_G6": 1,
-     "ruhe_ecken": 4,
-     "ruhe_treppen": 1,
-     "g0_GS": 3,
-     "g0_GG": 3,
-     "g0_GQ": 1,
-     "g0_GP": 2,
-     "g0_GW": 4,
-     "g0_GE": 21
-    }
-   },
-   "gewaehlt": false
-  },
   "drehung": {
    "Lenk im Simmental": 90,
    "Montreux": 105,
    "Montbovon": 60
   }
- },
- "drehung": {
-  "Lenk im Simmental": 90,
-  "Montreux": 105,
-  "Montbovon": 60
  }
 }

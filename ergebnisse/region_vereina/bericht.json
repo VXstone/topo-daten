@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-11-29 20:28 UTC",
- "code_commit": "4e09f1c8ba27b033c1aa902c49f47ce0764ddb4a",
+ "erzeugt": "2026-11-29 20:48 UTC",
+ "code_commit": "b5d08a1fe0ae1985dbb01ae9408e8de65d275c02",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -73,8 +73,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 117,
-  "ergebnis": 117,
+  "ausgang": 137,
+  "ergebnis": 137,
   "drehung": {},
   "varianten": 19
  },
@@ -90,7 +90,6 @@
  },
  "planrand": 0,
  "lage": {
-  "L3a": 1,
   "L3": 1
  },
  "kennzahlen": {
@@ -105,7 +104,6 @@
   "ruhe_treppen": 4,
   "ruhe_ecken": 2,
   "planrand": 0,
-  "lage_L3a": 1,
   "lage_L3": 1
  },
  "unruhe": 67,
@@ -126,9 +124,7 @@
    "ruhe_treppen": -2
   },
   "topologie_offen": {},
-  "neu": {
-   "lage_L3a": 1
-  },
+  "neu": {},
   "unruhe": 67,
   "unruhe_basis": 79
  }

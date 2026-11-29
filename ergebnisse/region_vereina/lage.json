@@ -5,8 +5,7 @@
   "p": 0.6,
   "gap": 58,
   "wg": 0.01,
-  "linien_region": true,
-  "achs_drehung": true
+  "linien_region": true
  },
  "osm": "region.json",
  "linienfarbe": {
@@ -21,72 +20,72 @@
   "merge_junction_m": 200
  },
  "Susch": [
-  867,
-  503
+  606,
+  765
  ],
  "Klosters Platz": [
-  -761,
-  -375
+  -611,
+  -497
  ],
  "Sagliains": [
-  1083,
-  -43
+  1053,
+  283
  ],
  "Klosters Selfranga": [
-  -430,
-  -310
+  -308,
+  -348
  ],
  "Sagliains Sasslatsch": [
-  766,
-  21
+  762,
+  281
  ],
  "Sasslatsch": [
-  805,
-  279
+  665,
+  540
  ],
  "Selfranga Süd": [
-  -168,
-  -221
+  -78,
+  -194
  ],
  "Vereina Nord": [
-  57,
-  -161
+  124,
+  -78
  ],
  "Vereina Süd": [
-  259,
-  -107
+  305,
+  26
  ],
  "Sagliains Nord": [
-  508,
-  -50
+  531,
+  146
  ],
  "Abgang 915 #12": [
-  -497,
-  -192
+  -403,
+  -251
  ],
  "Abgang 960 #13": [
-  1362,
-  -294
+  1388,
+  113
  ],
  "Abgang 960 #14": [
-  929,
-  757
+  533,
+  1016
  ],
  "Abgang 910 #15": [
-  -1081,
-  -456
+  -898,
+  -658
  ],
  "drehung_auto": {
-  "Susch": -105.0,
-  "Klosters Platz": 15.0,
-  "Sagliains": -45.0,
-  "Klosters Selfranga": 15.0,
-  "Sagliains Sasslatsch": 15.0,
-  "Sasslatsch": 75.0,
-  "Selfranga Süd": 15.0,
-  "Vereina Nord": 15.0,
-  "Vereina Süd": 15.0,
-  "Sagliains Nord": 15.0
+  "Susch": -75.0,
+  "Klosters Platz": 30.0,
+  "Sagliains": -30.0,
+  "Klosters Selfranga": 30.0,
+  "Sagliains Sasslatsch": 30.0,
+  "Sasslatsch": 105.0,
+  "Selfranga Süd": 30.0,
+  "Vereina Nord": 30.0,
+  "Vereina Süd": 30.0,
+  "Sagliains Nord": 30.0
  },
  "achsen_auto": [
   {
@@ -94,8 +93,8 @@
     "Klosters Platz",
     "Abgang 915"
    ],
-   "richtung": -170.8,
-   "geo": -170.8,
+   "richtung": -145.8,
+   "geo": -145.8,
    "fest": null,
    "eigen": []
   },
@@ -106,8 +105,8 @@
     "Sagliains Sasslatsch",
     "Sagliains"
    ],
-   "richtung": 15.0,
-   "geo": 11.4,
+   "richtung": 30.0,
+   "geo": 36.4,
    "fest": null,
    "eigen": [
     "Klosters Platz",
@@ -120,8 +119,8 @@
     "Sagliains",
     "Abgang 960"
    ],
-   "richtung": -45.0,
-   "geo": -51.7,
+   "richtung": -30.0,
+   "geo": -26.7,
    "fest": null,
    "eigen": [
     "Sagliains"
@@ -133,8 +132,8 @@
     "Sasslatsch",
     "Abgang 960"
    ],
-   "richtung": 75.0,
-   "geo": 77.1,
+   "richtung": 105.0,
+   "geo": 102.1,
    "fest": null,
    "eigen": [
     "Sasslatsch"
@@ -146,43 +145,7 @@
    "richtung": null,
    "fest": null,
    "eigen": [],
-   "region_drehung": -25.0
+   "region_drehung": 0.0
   }
- ],
- "suche": {
-  "region_drehung": {
-   "mit": {
-    "unruhe": 117,
-    "kennzahlen": {
-     "lage_L3a": 1,
-     "lage_L3": 1,
-     "regel_G2": 2,
-     "regel_G8": 1,
-     "ruhe_ecken": 2,
-     "ruhe_treppen": 2,
-     "g0_GS": 1,
-     "g0_GG": 5,
-     "g0_GQ": 1,
-     "g0_GT": 2,
-     "g0_GE": 1
-    }
-   },
-   "ohne": {
-    "unruhe": 137,
-    "kennzahlen": {
-     "lage_L3": 1,
-     "regel_G2": 2,
-     "regel_G8": 1,
-     "ruhe_ecken": 2,
-     "ruhe_treppen": 2,
-     "g0_GS": 2,
-     "g0_GG": 5,
-     "g0_GQ": 1,
-     "g0_GT": 2,
-     "g0_GE": 1
-    }
-   },
-   "gewaehlt": true
-  }
- }
+ ]
 }
