@@ -161,7 +161,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [ ] **F2 Gleis auf Gleis (GG)** – Eichung + Behebung wie F0/F1
 - [ ] **F3 Abzweige und Fahrwege wie OSM (HT1–HT6)** – Eichung + Behebung; dazu R4 Rothrist-Regionalvariante, Klosters Einspurwechsel (4.2)
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
-- [ ] **W0 Stand-Zeile und Wirkungs-Karte** (Vorschlag 27.11., L1-Chat) – 28.11. abends, siehe Nachtrag W0
+- [x] **W0 Stand-Zeile und Wirkungs-Karte** – 28./29.11., Commits cf91138/9b249f3, Seite v190 (Nachtrag W0)
 - [ ] **L1 Teil 1 (Schritte 3–4) erledigt 27.11. früh** – Commits a57d5c3/b9e1607, nicht veröffentlicht (Nachtrag L1 Teil 1). Offen in L1:
   **L1b Olten auf das Achsen-Gerüst** (Lage `auto` statt Handlage; `strecke_hand`/`tunnel_hand`/Regionalvariante Olten Ost an Pixeln prüfen,
   Probelauf 27.11.: Aarau schräg, Kreuzungen Aarau, Rothrist schräg) **und G0 in der Lagesuche** (Schritt 7: GT/GS als Mass, MOB Chamby
@@ -1190,4 +1190,14 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Unterschied Lage Saalsporthalle 499/264 vs 489/266 (Runner/lokal, wie F4a). In L1b mit ansehen (Kette ab seitlichem Abgang).
 - Prüfstand: `buendel_versatz` d30/a30/a60 E/Z 0→2 (jetzt in allen 8 Drehungen gleich wie d0, nötiger Paarversatz); besser: unterwerfung
   a30/a60 X 2→0, dm30/dm60 Z 1→0, zwischengerade d90 K 4/X 3→0. **27.11. 07:38 Okay Daniel → Basis neu aus Prüfstand-Lauf b9e1607.**
+
+### 29.11.2026 ~09:10 – Schritt W0: Stand-Zeile, Karte «Wirkung», Vorschau-Karten, Seite v190 (Commits cf91138, 9b249f3; ergebnisse 177724e)
+- Anlass Daniel 27.11. (L1-Chat): «Wie soll ich wissen, was wo wirkt und was wo der aktuelle Stand des Code ist?» – Arbeitsregel in Abschnitt 0.
+- Stand-Zeile je Karte (bauen.py/seite.html): Seite vN, Code-Stand aus `code_commit` des Laufberichts (vorher letzter Datei-Commit auf
+  «ergebnisse» → falsches «alt», wenn ein Lauf dasselbe Bild ergab), neuerer Code, der dort nicht wirkt (gelb); Regionalpläne: Regeln fehlen/teils.
+- Karte «Wirkung» (`code/wirkung.py`, REGELN Kopf «Felder je Regel», Lint R5): 66 Regeln, 40 überall «gilt»; Olten fehlt u. a. 1.14, 1.17, 1.24,
+  1.25, 4.15. Spalte «heute aktiv in» war Quelle – wo sie nicht stimmt, stimmt die Karte nicht (angenommen, nicht gegen den Code geprüft).
+- Vorschau (`code/vorschau.py`, Schritt im Workflow `seite`): region_mob (G0 GT Chamby) und region_vereina (GS Klosters) Hauptkarte v189,
+  L1-Stand als «Vorschau: …». SZU/NE mit Achsen-Gerüst auf der Hauptkarte. Sperre bleibt rot, Seite trotzdem veröffentlicht (Okay Daniel 29.11.).
+- Prüfstand-G0-Basis `osm_buendel_versatz_a60/region` GT 0→2 nachgezogen (Okay Daniel 29.11., gleicher Paarversatz wie Basis 27.11.).
 
