@@ -37,9 +37,11 @@ for f in os.listdir("."):
     if os.path.isfile(f) and not f.endswith((".png", ".gz")): shutil.copy(f, TMP)
 
 
-def bewerten(drehung):
-    """Unruhe des Regionalplans mit fester Drehung {Bahnhof: Grad} (übrige Pläne automatisch)."""
+def bewerten(drehung, region_drehung=None):
+    """Unruhe des Regionalplans mit fester Drehung {Bahnhof: Grad} (übrige Pläne automatisch); region_drehung True/False
+    setzt Lage auto.achs_drehung (REGELN 4.16) für diese Bewertung."""
     L = json.loads(json.dumps(L0))
+    if region_drehung is not None: L.setdefault("auto", {})["achs_drehung"] = bool(region_drehung)
     L["drehung"] = {**L0.get("drehung", {}), **drehung}
     json.dump(L, open(os.path.join(TMP, LF), "w"), ensure_ascii=False, indent=1)
     r = subprocess.run(["python3", os.path.join(HERE, "netz_lage.py"), NAME, "Suche", "suche.svg", "--pruefen"],
@@ -75,6 +77,23 @@ def bewerten(drehung):
 
 
 t0 = time.time()
+# Regionsdrehung (REGELN 4.16, L1b 29.11.2026, Entscheid Daniel «messen statt raten»): die ganze Region wird nur gedreht,
+# wenn der Plan damit ruhiger rechnet als ohne (Unruhe inkl. G0). Erste Stellschraube, vor den Abschnitten; Ergebnis in
+# Lage auto.achs_drehung. Fest, wenn die Lagedatei auto.achs_drehung schon setzt.
+REG_D = None
+if "achs_drehung" not in AUTO and AUTO.get("suche_region", True):
+    u_mit, k_mit = bewerten({}, True); u_ohne, k_ohne = bewerten({}, False)
+    REG_D = bool(u_mit is not None and (u_ohne is None or u_mit <= u_ohne - MINGEWINN))
+    print(f"Regionsdrehung: mit {u_mit}, ohne {u_ohne} -> {'drehen' if REG_D else 'nicht drehen'}")
+    L0.setdefault("auto", {})["achs_drehung"] = REG_D; AUTO = L0["auto"]
+    REG_PROTO = dict(mit=dict(unruhe=u_mit, kennzahlen=k_mit), ohne=dict(unruhe=u_ohne, kennzahlen=k_ohne), gewaehlt=REG_D)
+if "--nur-region" in sys.argv:          # Werkstatt-Regionen (Olten, NE): nur diese Stellschraube (volle Suche fehlt dort)
+    if REG_D is not None:
+        L = json.load(open(LF)); L.setdefault("auto", {})["achs_drehung"] = REG_D
+        L.setdefault("suche", {})["region_drehung"] = REG_PROTO
+        json.dump(L, open(LF, "w"), ensure_ascii=False, indent=1)
+        json.dump(dict(region_drehung=REG_PROTO), open(OUTJ, "w"), ensure_ascii=False, indent=1)
+    shutil.rmtree(TMP, ignore_errors=True); sys.exit(0)
 # Ausgangslage: Drehungen, die netz_lage automatisch gewählt hat (Knotenbahnhöfe sind auf 30° gerundet)
 u0, k0 = bewerten({})
 L_aus = json.load(open(os.path.join(TMP, LF)))
@@ -116,6 +135,10 @@ print(f"Lagesuche {NAME}: Unruhe {u0} -> {best_u} in {time.time() - t0:.0f} s, {
 erg = dict(ausgang=dict(unruhe=u0, kennzahlen=k0), ergebnis=dict(unruhe=best_u, kennzahlen=best_k),
            drehung={n: w for n, w in best.items() if w != int(round(auto_.get(n, 0)))}, varianten=proto)
 json.dump(erg, open(OUTJ, "w"), ensure_ascii=False, indent=1)
+if REG_D is not None:            # Regionsdrehung gilt auch, wenn die Abschnitte nichts gewinnen
+    L = json.load(open(LF)); L.setdefault("auto", {})["achs_drehung"] = REG_D
+    L.setdefault("suche", {})["region_drehung"] = REG_PROTO; json.dump(L, open(LF, "w"), ensure_ascii=False, indent=1)
+    erg["region_drehung"] = REG_PROTO; json.dump(erg, open(OUTJ, "w"), ensure_ascii=False, indent=1)
 if best_u < u0:
     L = json.load(open(LF)); L["drehung"] = {**L.get("drehung", {}), **erg["drehung"]}
     L.setdefault("suche", {})["drehung"] = erg["drehung"]

@@ -144,6 +144,12 @@ for b, opt in K["bahnhoefe"].items():
 R = K["region"]
 ZIEL = os.path.normpath(os.path.join(WS, R["ausgabe"]))
 alt_r = lesen(ZIEL)
+# Regionsdrehung messen (REGELN 4.16, L1b 29.11.2026): mit und ohne Drehung der ganzen Region rechnen, die ruhigere behalten
+# (lage_suche --nur-region; die volle Lagesuche je Abschnitt läuft hier nicht)
+_lf_ = os.path.join(TMP, f"{R['name']}_lage.json")
+if os.path.exists(_lf_) and "auto" in json.load(open(_lf_)):
+    rc_, o_ = sh([os.path.join(HERE, "lage_suche.py"), R["name"], "--nur-region", "--json", "lage_suche.json"], timeout=1800)
+    bericht["lage_suche"] = o_[-600:]; print(o_[-300:])
 rc, o = sh(["netz_lage.py", R["name"], R["titel"], "_region_neu.svg"])
 bericht["region"] = dict(ok=rc == 0, log=o[-1500:])
 if rc == 0:
