@@ -27,7 +27,6 @@
 | mob__jor | 1 | · | · | · | · | · | · | 1 |
 | mob__montreux | · | 1 | · | · | · | · | · | 1 |
 | mob__rossiniere | · | · | · | · | 1 | · | · | 1 |
-| region_mob | · | · | · | · | · | · | **1** (Basis 0) | 1 |
 | region_ne | · | · | · | · | · | · | 1 | 1 |
 | szu__uetliberg | · | 1 | · | · | · | · | · | 1 |
 | aarburg_oftringen | · | · | · | · | · | · | · | 0 |
@@ -116,6 +115,7 @@
 | olten_hammer | · | · | · | · | · | · | · | 0 |
 | onnens_bonvillars | · | · | · | · | · | · | · | 0 |
 | pensier | · | · | · | · | · | · | · | 0 |
+| region_mob | · | · | · | · | · | · | · | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |
 | riedbach | · | · | · | · | · | · | · | 0 |
@@ -171,5 +171,3 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - -414.5/554.7: Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
   - 1629.8/-1031.6: Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
   - 1649.9/-1020.0: Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
-- **region_mob** HT7: 0 → 1
-  - -3601.4/2470.3: Linie der Region (121) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung

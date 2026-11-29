@@ -15,7 +15,6 @@ daniken {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bar
 olten {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"Z2": 4}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_Z2": 4, "boegen_pax": 93, "boegen_alle": 114, "randabstand": 0}}
 olten_hammer {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"D11": 8}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_D11": 8, "boegen_pax": 0, "boegen_alle": 13, "randabstand": 0}}
 aarau {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"D11": 3, "W2": 3, "A1": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_D11": 3, "netz_W2": 3, "netz_A1": 1, "boegen_pax": 6, "boegen_alle": 83, "randabstand": 2}}
-Regionsdrehung: mit 881, ohne 679 -> nicht drehen
 
 Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg: Achse 10.17 px, 80 Streckenpfade; {'A1': 3, 'F11': 4, 'W8': 1}
   A1  x=-221.9 y=516.3  zwei Streckengleise 7.6 px auseinander (0.75 Achsen) über 50 px
