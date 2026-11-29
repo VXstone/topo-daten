@@ -108,9 +108,9 @@
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | onnens_bonvillars | · | 1 | · | · | · | 1 | · | 24.0 |
 | pensier | · | · | · | · | · | · | · | 24.0 |
-| region | **16** (Basis 8) | 22 | **3** (Basis 2) | 3 | 2 ↓3 | 6 | **30** (Basis 27) | 10.08 |
+| region | **13** (Basis 8) | 22 | 2 | 3 | 0 ↓3 | 6 | 26 ↓27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | · | 22 ↓24 | 10.08 |
-| region_ne | 1 | 2 | 1 | · | · | · | 2 ↓3 | 10.08 |
+| region_ne | 1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | **1** (Basis 0) | · | 10 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
 | riedbach | · | · | · | · | · | · | · | 24.0 |
@@ -157,57 +157,19 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **region** GS: 8 → 16
-  - -293.5/-529.0: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1158.1/-400.0: Gleise kreuzen sich (79°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1143.8/-404.0: Gleise kreuzen sich (62°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1193.3/-391.3: Gleise kreuzen sich (23°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1167.2/-394.7: Gleise kreuzen sich (23°) ohne DKW, Kreuzung oder Niveautrennung
-  - 2739.5/-274.9: Gleise kreuzen sich (46°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1769.0/-315.2: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1780.6/-295.0: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1464.1/-304.9: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1356.9/-303.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1387.2/-299.9: Gleise kreuzen sich (61°) ohne DKW, Kreuzung oder Niveautrennung
-  - -303.5/152.1: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -325.3/164.7: Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung
-  - -1379.4/787.3: Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung
-  - -1394.6/795.8: Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung
-  - -613.3/353.8: Gleise kreuzen sich (39°) ohne DKW, Kreuzung oder Niveautrennung
-- **region** GQ: 2 → 3
-  - -238.0/-477.3: Querabstand nach dem Knick 15.2 px statt 10.1 px wie davor
-  - -1379.5/778.8: Querabstand nach dem Knick 8.6 px statt 5.0 px wie davor
-  - 1332.5/-305.1: Querabstand nach dem Knick 20.2 px statt 10.1 px wie davor
-- **region** GE: 27 → 30
-  - -860.0/437.0: Gleisende 5.5 px neben einem Gleis (Stoss), Stück 10 px
-  - -263.1/385.0: loses Gleisende, Stück 25 px
-  - 2676.9/-354.0: Gleisende 2.6 px neben einem Gleis (Stoss), Stück 74 px
-  - 2556.9/-345.4: Gleisende 2.5 px neben einem Gleis (Stoss), Stück 11 px
-  - 1753.8/-284.9: loses Gleisende, Stück 19 px
-  - 1773.1/-284.9: loses Gleisende, Stück 19 px
-  - -1510.9/993.1: loses Gleisende, Stück 475 px
-  - -298.5/-1450.9: loses Gleisende, Stück 177 px
-  - -288.4/-1450.9: loses Gleisende, Stück 177 px
-  - -1604.6/902.9: loses Gleisende, Stück 244 px
-  - -635.5/322.3: loses Gleisende, Stück 53 px
-  - -586.2/329.8: Gleisende 2.7 px neben einem Gleis (Stoss), Stück 53 px
-  - -640.3/353.7: Gleisende 3.6 px neben einem Gleis (Stoss), Stück 53 px
-  - -591.0/361.2: loses Gleisende, Stück 53 px
-  - -91.8/645.3: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
-  - -119.1/651.4: Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px
-  - -154.5/647.1: loses Gleisende, Stück 28 px
-  - -181.8/653.3: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
-  - -1361.5/162.0: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
-  - -1389.5/162.0: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
-  - -1361.5/139.9: Gleisende 2.1 px neben einem Gleis (Stoss), Stück 28 px
-  - -1389.5/139.9: Gleisende 2.1 px neben einem Gleis (Stoss), Stück 28 px
-  - -324.6/-524.2: loses Gleisende, Stück 28 px
-  - -337.8/-548.9: loses Gleisende, Stück 28 px
-  - -581.2/-1007.6: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
-  - -594.3/-1032.3: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
-  - -612.3/-1066.2: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
-  - -625.4/-1090.9: Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px
-  - -643.3/-1124.8: loses Gleisende, Stück 28 px
-  - -656.4/-1149.5: loses Gleisende, Stück 28 px
+- **region** GS: 8 → 13
+  - -434.8/-411.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 2490.5/-1482.0: Gleise kreuzen sich (46°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1629.8/-1031.6: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1649.9/-1020.0: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1367.3/-872.4: Gleise kreuzen sich (61°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1255.2/-818.9: Gleise kreuzen sich (72°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1288.1/-831.3: Gleise kreuzen sich (56°) ohne DKW, Kreuzung oder Niveautrennung
+  - 3145.5/-1862.5: Gleise kreuzen sich (17°) ohne DKW, Kreuzung oder Niveautrennung
+  - -268.0/260.8: Gleise kreuzen sich (15°) ohne DKW, Kreuzung oder Niveautrennung
+  - -273.8/270.9: Gleise kreuzen sich (17°) ohne DKW, Kreuzung oder Niveautrennung
+  - -878.9/1354.5: Gleise kreuzen sich (28°) ohne DKW, Kreuzung oder Niveautrennung
+  - -889.7/1373.1: Gleise kreuzen sich (28°) ohne DKW, Kreuzung oder Niveautrennung
+  - -414.6/554.7: Gleise kreuzen sich (53°) ohne DKW, Kreuzung oder Niveautrennung
 - **region_szu** GW: 0 → 1
   - 415.6/224.5: Knick 96° im Gleis

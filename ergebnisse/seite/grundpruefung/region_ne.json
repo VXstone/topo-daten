@@ -7,44 +7,50 @@
   "GP": 0,
   "GW": 0,
   "GT": 0,
-  "GE": 2
+  "GE": 3
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": -3321.9,
-   "y": 78.3,
-   "text": "Gleise kreuzen sich (90°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": -2694.8,
+   "y": 1656.5,
+   "text": "Gleise kreuzen sich (65°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GG",
-   "x": -1520.4,
-   "y": -452.8,
+   "x": -1382.9,
+   "y": 241.4,
    "text": "zwei Gleise 12 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 989.1,
-   "y": -1083.4,
+   "x": 468.1,
+   "y": -1566.8,
    "text": "zwei Gleise 15 px aufeinander"
   },
   {
    "regel": "GQ",
-   "x": 1630.9,
-   "y": -192.8,
+   "x": 1469.4,
+   "y": -1116.2,
    "text": "Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor"
   },
   {
    "regel": "GE",
-   "x": 1015.0,
-   "y": -1034.0,
+   "x": 515.1,
+   "y": -1536.9,
    "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px"
   },
   {
    "regel": "GE",
-   "x": 3051.7,
-   "y": 2086.0,
+   "x": 2944.7,
+   "y": 1044.7,
    "text": "loses Gleisende, Stück 175 px"
+  },
+  {
+   "regel": "GE",
+   "x": -3540.0,
+   "y": 2545.2,
+   "text": "loses Gleisende, Stück 154 px"
   }
  ]
 }

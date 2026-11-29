@@ -329,36 +329,60 @@
  },
  "region": {
   "ok": true,
-  "log": "  loses Ende #33 an Strecke ['451'] angeschlossen (Abzweig #43, 100 m)\nKnoten: Counter({'spurplan': 14, 'exit': 8, 'halt': 7, 'junction': 3}) Kanten: 34\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 6 Knotenbahnhöfe aus der Achse gedreht\n  Regionsdrehung: +25°\n  Überlappungen: [('Schönenwerd', 'Aarau')]\n  Lage Ketten: 19 Ketten, 17 Knoten, 8 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'Olten': -0.7, 'Tecknau': -0.7}\n  Spurfolge Abzweig #31: 450 | 400 | 400 | 450\n  Spurwechsel auf freier Strecke: 11\n  Tunnel auf freier Strecke: 7\n  Spurwechsel ohne Platz weggelassen: Olten–Tecknau\n  Spurwechsel gezeichnet: 11\n  Stösse an Abzweigen zusammengeführt: 4\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 17\nok 6850 2947\n",
+  "log": "  loses Ende #33 an Strecke ['451'] angeschlossen (Abzweig #43, 100 m)\nKnoten: Counter({'spurplan': 14, 'exit': 8, 'halt': 7, 'junction': 3}) Kanten: 34\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 6 Knotenbahnhöfe aus der Achse gedreht\n  Regionsdrehung: +0°\n  Überlappungen: [('Schönenwerd', 'Aarau')]\n  Lage Ketten: 19 Ketten, 17 Knoten, 8 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'Olten': 0.7, 'Tecknau': 0.7}\n  Spurfolge Abzweig #31: 450 | 400 | 400 | 450\n  Spurwechsel auf freier Strecke: 11\n  Tunnel auf freier Strecke: 7\n  Spurwechsel ohne Platz weggelassen: Olten–Tecknau\n  Spurwechsel ohne Platz weggelassen: Olten–Tecknau\n  Spurwechsel gezeichnet: 10\n  Stösse an Abzweigen zusammengeführt: 4\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 18\nok 6514 3843\n",
   "geaendert": true,
-  "pruefung": "ngen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 17\nok 6850 2947\n\n== Topologie Region (T1–T6) ==\n  T6 Olten – Olten Hammer: 2 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Hinweis Abzweig #43: Gleis der Linie 453 (von Rothrist) wechselt auf Aarburg-Oftringen (451)\n  → 0 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Aarau liegt 3.9 km nördlich von Däniken, im Plan darunter\n  Läufelfingen liegt 3.1 km westlich von Olten Hammer, im Plan rechts davon\n  Dulliken liegt 2.8 km westlich von Safenwil, im Plan rechts davon\n  → 3 Befunde\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Dulliken: Abgang 540 (Aarau) liegt auf der Karte links von 540 (Aarau), im Plan rechts (Blick in Achsrichtung)\n  Schönenwerd: Achse zeigt im Plan nach O, auf der Karte nach NO (64°)\n  Aarau: seitlicher Abgang 540 (Schönenwerd) liegt auf der Karte links der Achse, im Plan auf der anderen Seite\n  → 2 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 13 von 14 Spurplänen\n  Rothrist – Olten: 55–130 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Rothrist – Abzweig: 55–130 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Rothrist – Abzweig: 1755–1880 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Aarburg-Oftringen – Abzweig: 855–955 m ab Aarburg-Oftringen: OSM 3 Gleise, Plan 2\n  Olten – Olten Ost: 280–380 m ab Olten: OSM 4 Gleise, Plan 6\n  Dulliken – Däniken: 655–755 m ab Dulliken: OSM 5 Gleise, Plan 4\n  Däniken – Aarau: 3405–3630 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 3680–3805 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 3855–3980 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 4130–4430 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 4580–4655 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 5630–5780 m ab Däniken: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 2080–2230 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 2255–2655 m ab Schönenwerd: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 2780–2855 m ab Schönenwerd: OSM 5 Gleise, Plan 2\n  Schönenwerd – Aarau: 2880–3180 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 3330–3405 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 4380–4530 m ab Schönenwerd: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 1210 m ab Schönenwerd: Spurwechsel (Way 369861204, crossover) nicht im Plan\n  Aarau – Abgang 650: 855–930 m ab Aarau: OSM 5 Gleise, Plan 4\n  Aarau – Abgang 650: 2280–2355 m ab Aarau: OSM 8 Gleise, Plan 4\n  Aarau – Abgang 650: 222 m ab Aarau: Spurwechsel (Way 34013597, crossover) nicht im Plan\n  Aarau – Abgang 650: 1932 m ab Aarau: Spurwechsel (Way 168744385, crossover) nicht im Plan\n  Aarau – Abgang 650: 716 m ab Aarau: Spurwechsel (Way 168744387, crossover) nicht im Plan\n  Aarau – Abgang 650: 90 m ab Aarau: Spurwechsel (Way 197751777, crossover) nicht im Plan\n  Aarau – Abgang 650: 1443 m ab Aarau: Spurwechsel (Way 197753128, crossover) nicht im Plan\n  → 26 Befunde\n",
+  "pruefung": "  Spurwechsel gezeichnet: 10\n  Stösse an Abzweigen zusammengeführt: 4\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 18\nok 6514 3843\n\n== Topologie Region (T1–T6) ==\n  keine Befunde\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Hinweis Abzweig #43: Gleis der Linie 453 (von Rothrist) wechselt auf Aarburg-Oftringen (451)\n  → 0 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Wangen bei Olten liegt 2.3 km nördlich von Aarburg-Oftringen, im Plan darunter\n  → 1 Befunde\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Dulliken: Abgang 540 (Aarau) liegt auf der Karte links von 540 (Aarau), im Plan rechts (Blick in Achsrichtung)\n  Aarau: seitlicher Abgang 540 (Schönenwerd) liegt auf der Karte links der Achse, im Plan auf der anderen Seite\n  Olten: Strecken-Reihenfolge an einer Seite im Plan ['Aarburg-Oftringen', 'Rothrist', 'Olten Hammer'], auf der Karte ['Aarburg-Oftringen', 'Olten Hammer', 'Rothrist']\n  → 3 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 13 von 14 Spurplänen\n  Rothrist – Olten: 55–130 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Rothrist – Abzweig: 55–130 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Rothrist – Abzweig: 1755–1880 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Aarburg-Oftringen – Abzweig: 855–955 m ab Aarburg-Oftringen: OSM 3 Gleise, Plan 2\n  Olten – Olten Ost: 280–380 m ab Olten: OSM 4 Gleise, Plan 6\n  Dulliken – Däniken: 655–755 m ab Dulliken: OSM 5 Gleise, Plan 4\n  Däniken – Aarau: 3405–3630 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 3680–3805 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 3855–3980 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 4130–4430 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 4580–4655 m ab Däniken: OSM 4 Gleise, Plan 2\n  Däniken – Aarau: 5630–5780 m ab Däniken: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 2080–2230 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 2255–2655 m ab Schönenwerd: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 2780–2855 m ab Schönenwerd: OSM 5 Gleise, Plan 2\n  Schönenwerd – Aarau: 2880–3180 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 3330–3405 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 4380–4530 m ab Schönenwerd: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 1210 m ab Schönenwerd: Spurwechsel (Way 369861204, crossover) nicht im Plan\n  Aarau – Abgang 650: 855–930 m ab Aarau: OSM 5 Gleise, Plan 4\n  Aarau – Abgang 650: 2280–2355 m ab Aarau: OSM 8 Gleise, Plan 4\n  Aarau – Abgang 650: 222 m ab Aarau: Spurwechsel (Way 34013597, crossover) nicht im Plan\n  Aarau – Abgang 650: 1932 m ab Aarau: Spurwechsel (Way 168744385, crossover) nicht im Plan\n  Aarau – Abgang 650: 716 m ab Aarau: Spurwechsel (Way 168744387, crossover) nicht im Plan\n  Aarau – Abgang 650: 90 m ab Aarau: Spurwechsel (Way 197751777, crossover) nicht im Plan\n  Aarau – Abgang 650: 1443 m ab Aarau: Spurwechsel (Way 197753128, crossover) nicht im Plan\n  → 26 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg",
-   "achse": 10.06994443992997,
+   "achse": 10.168796097397271,
    "befunde": [
     {
      "regel": "A1",
-     "x": -1493.4,
-     "y": 851.8,
-     "text": "zwei Streckengleise 12.5 px auseinander (1.24 Achsen) über 244 px"
+     "x": -221.9,
+     "y": 516.3,
+     "text": "zwei Streckengleise 7.6 px auseinander (0.75 Achsen) über 50 px"
     },
     {
-     "regel": "W6",
-     "x": -337.8,
-     "y": -548.9,
-     "text": "Gleis endet stumpf neben einem durchlaufenden Gleis (9.3 px daneben) – mit Ausrundung einmünden"
+     "regel": "A1",
+     "x": -196.7,
+     "y": 480.5,
+     "text": "zwei Streckengleise 1.0 px auseinander (0.10 Achsen) über 30 px"
+    },
+    {
+     "regel": "A1",
+     "x": -901.4,
+     "y": 1393.4,
+     "text": "zwei Streckengleise 26.2 px auseinander (2.57 Achsen) über 102 px"
     },
     {
      "regel": "F11",
-     "x": -1355.7,
-     "y": 769.4,
-     "text": "Versatz 2.5 px ohne Grund zwischen zwei parallelen Stücken"
+     "x": -857.0,
+     "y": 1318.5,
+     "text": "Versatz 2.0 px ohne Grund zwischen zwei parallelen Stücken"
     },
     {
      "regel": "F11",
-     "x": -1366.2,
-     "y": 766.8,
-     "text": "Versatz 2.5 px ohne Grund zwischen zwei parallelen Stücken"
+     "x": -888.2,
+     "y": 1316.2,
+     "text": "Versatz 2.0 px ohne Grund zwischen zwei parallelen Stücken"
+    },
+    {
+     "regel": "W8",
+     "x": -278.9,
+     "y": 260.9,
+     "text": "kurzes Zwischenstück 9.1 px zwischen zwei Knicken (45°/58°)"
+    },
+    {
+     "regel": "F11",
+     "x": 1393.6,
+     "y": -893.1,
+     "text": "Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken"
+    },
+    {
+     "regel": "F11",
+     "x": 1401.6,
+     "y": -880.2,
+     "text": "Versatz 5.1 px ohne Grund zwischen zwei parallelen Stücken"
     }
    ]
   }
@@ -409,6 +433,7 @@
    "geaendert": false
   }
  },
+ "lage_suche": "Regionsdrehung: mit 881, ohne 679 -> nicht drehen\n",
  "qualitaet_messung": {
   "aarburg_oftringen": {
    "topo_A": 0,
