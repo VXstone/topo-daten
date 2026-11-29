@@ -1,4 +1,4 @@
-# Prüfstand – Bausteine × Drehungen (2026-11-29 20:44 UTC)
+# Prüfstand – Bausteine × Drehungen (2026-11-29 21:09 UTC)
 
 Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF, X, E, K, Q, P, QK, F, Z, D, G2, G3, G4, G5, G6, G7, G8
 
@@ -10,7 +10,7 @@ Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF
 | osm | ab30 | T 2 | T 2 | T 2 | T 2 | T 2 | T 2 | T 2 | T 2 |
 | osm | ab60 | T 1 Q 1 | T 1 Q 1 | T 1 | T 1 | T 1 Q 1 | T 1 Q 1 | T 1 Q 1 | T 1 |
 | osm | sagliains |  |  |  |  |  |  |  |  |
-| osm | unterwerfung |  | G2 2 |  |  | G2 2 |  |  |  |
+| osm | unterwerfung | X 2 | X 2 | X 2 | X 2 | X 2 | X 2 |  |  |
 | osm | zwischengerade |  |  |  |  |  | D 1 |  |  |
 | osm | gleissprung |  |  |  |  |  |  |  |  |
 | osm | perronformen | PF 2 | PF 2 | PF 2 | PF 2 | PF 2 | PF 2 | PF 2 | PF 2 |
@@ -38,18 +38,11 @@ Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF
 
 ## Befunde je Regel (Summe über alle Fälle)
 
-T 24 · PF 16 · E 126 · Q 85 · Z 113 · D 1 · G2 4
+T 24 · PF 16 · X 12 · E 126 · Q 85 · Z 113 · D 1
 
 ## Gegen die Basis
 
-- SCHLECHTER osm/unterwerfung/d30: G2 0 → 2
-- SCHLECHTER osm/unterwerfung/dm60: G2 0 → 2
-- osm/unterwerfung/d0: X 2 → 0 (besser)
-- osm/unterwerfung/d30: X 2 → 0 (besser)
-- osm/unterwerfung/dm30: X 2 → 0 (besser)
-- osm/unterwerfung/d60: X 2 → 0 (besser)
-- osm/unterwerfung/dm60: X 2 → 0 (besser)
-- osm/unterwerfung/d90: X 2 → 0 (besser)
+- keine Verschlechterung
 
 ## Befundliste
 
@@ -74,6 +67,18 @@ T 24 · PF 16 · E 126 · Q 85 · Z 113 · D 1 · G2 4
 - osm ab60 a30: **Q** Querabstand 5.8 px statt 10.1
 - osm ab60 a30: **T** 7 statt 6 freie Gleisenden am Planrand (lose Gleisstücke)
 - osm ab60 a60: **T** 5 statt 6 freie Gleisenden am Planrand (Strecke oder Gleis fehlt)
+- osm unterwerfung d0: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (60°)
+- osm unterwerfung d0: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (60°)
+- osm unterwerfung d30: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (35°)
+- osm unterwerfung d30: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (35°)
+- osm unterwerfung dm30: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (30°)
+- osm unterwerfung dm30: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (30°)
+- osm unterwerfung d60: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (60°)
+- osm unterwerfung d60: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (60°)
+- osm unterwerfung dm60: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (30°)
+- osm unterwerfung dm60: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (30°)
+- osm unterwerfung d90: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (35°)
+- osm unterwerfung d90: **X** Gleise kreuzen sich ohne Knoten und ohne Lücke (35°)
 - osm zwischengerade d90: **D** Bahnhofplan anders als ungedreht (Linien 7→9, Befunde {}→{}) (Bahnhof alpha)
 - osm perronformen d0: **PF** 0 statt 2 Perronformen (U/L/T als eine Fläche) (Bahnhof alpha)
 - osm perronformen d30: **PF** 0 statt 2 Perronformen (U/L/T als eine Fläche) (Bahnhof alpha)
