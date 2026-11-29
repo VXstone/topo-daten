@@ -12,7 +12,7 @@
 | le_landeron | NE 5 · Neuchâtel – Biel | Archivbeginn (Abnahme 2026-10-20) | 2 | schlechter? | G2 0→1, T7 2→3 (Wunsch-Summe +8) · OSM VD1 1 (kein Alt-Stand) | 0 | 0 | 2026-11-21T15:24 |
 | saint_blaise_lac | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-15) | 1 | schlechter? | G2 0→1, T7 4→3 (Wunsch-Summe -8) · OSM VD1 1 (kein Alt-Stand) | 0 | 0 | 2026-11-21T15:24 |
 | region_szu | Region | veröffentlicht | 14 | schlechter? | GQ 5→4, GW 0→1, T7 1→0 (Wunsch-Summe -8) | GS 3 · GG 3 · GQ 4 · **GW 1 (Basis 0)** · GE 10 | 0 | 2026-11-27T06:41 |
-| region_ne | Region | veröffentlicht | 8 | schlechter? | G2 32→33 | GS 1 · GG 2 · GQ 1 · GE 3 | HT7 1 | 2026-11-29T18:28 |
+| region_ne | Region | veröffentlicht | 8 | schlechter? | G2 32→33 | GS 1 · GG 2 · GQ 1 · GE 3 | HT7 1 | 2026-11-29T20:25 |
 | auvernier | NE 6 · Neuchâtel – Yverdon | Archivbeginn (Abnahme 2026-10-20) | 14 | gleichwertig | OSM VB1 1, VD1 1 (kein Alt-Stand) | GG 1 · GT 1 | 0 | 2026-11-20T21:23 |
 | gampelen | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-15) | 11 | gleichwertig | OSM ok (kein Alt-Stand) | 0 | 0 | 2026-11-21T15:24 |
 | saint_blaise_cff | NE 5 · Neuchâtel – Biel | Archivbeginn (Abnahme 2026-10-15) | 9 | gleichwertig | OSM ok (kein Alt-Stand) | 0 | 0 | 2026-11-22T05:27 |
