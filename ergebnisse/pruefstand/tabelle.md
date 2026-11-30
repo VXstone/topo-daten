@@ -1,4 +1,4 @@
-# Prüfstand – Bausteine × Drehungen (2026-11-30 16:28 UTC)
+# Prüfstand – Bausteine × Drehungen (2026-11-30 20:26 UTC)
 
 Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF, X, E, K, Q, P, QK, F, Z, D, G2, G3, G4, G5, G6, G7, G8
 
