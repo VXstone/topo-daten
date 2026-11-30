@@ -1510,7 +1510,21 @@ for r in routes:
         Lpx = np.sum(np.hypot(*np.diff(np.asarray(La_, float), axis=0).T))
         dt = (TG / TAN60) / (Lpx or 1)
         _e = 7 / (Lpx or 1)
-        path([_at(La_, tt - dt / 2 - _e)[0], _at(La_, tt - dt / 2)[0], _at(Lb_, tt + dt / 2)[0], _at(Lb_, tt + dt / 2 + _e)[0]], *((G, 2.4) if xm.get("pax") else (BK, 1.3))); XO_N[0] += 1; _zfs("hand_spurwechsel", [], r, t=xm["t"])
+        path([_at(La_, tt - dt / 2 - _e)[0], _at(La_, tt - dt / 2)[0], _at(Lb_, tt + dt / 2)[0], _at(Lb_, tt + dt / 2 + _e)[0]], *((G, 2.4) if xm.get("pax") else (BK, 1.3))); XO_N[0] += 1
+        # T0b (30.11.2026, REGELN Kopf HT8): der Hand-Spurwechsel steht für den nächsten OSM-Spurwechsel dieser Strecke
+        # (Gleis < 300 m zwischen zwei Weichen, Mitte ≤ 200 m, keine Weiche in einem Bahnhofplan) – das Register zählt dessen Weichen dann hier (sonst HT8b + HT8c)
+        _xw = []
+        if "_RPT" in globals() and id(r) in _RPT and len(_RPT[id(r)]) > 1:
+            _pl = _RPT[id(r)]; _cum = np.concatenate([[0.0], np.cumsum(np.hypot(*np.diff(_pl, axis=0).T))])
+            _t0 = xm["t"] if nodes[r["a"]]["name"] == xm["a"] else 1 - xm["t"]
+            _q = _pl[min(int(np.searchsorted(_cum, _t0 * _cum[-1])), len(_pl) - 1)]
+            _kand = [(math.dist(((_P[w_["nodes"][0]][0] + _P[w_["nodes"][-1]][0]) / 2, (_P[w_["nodes"][0]][1] + _P[w_["nodes"][-1]][1]) / 2), _q), w_["id"])
+                     for w_ in _R if w_["nodes"][0] in _SWN and w_["nodes"][-1] in _SWN and w_["nodes"][0] in _P and w_["nodes"][-1] in _P
+                     and not (w_["nodes"][0] in _OWN or w_["nodes"][-1] in _OWN) and w_["tags"].get("service") in (None, "crossover")
+                     and sum(math.dist(_P[u], _P[v]) for u, v in zip(w_["nodes"], w_["nodes"][1:]) if u in _P and v in _P) < 300]
+            _kand = sorted(k_ for k_ in _kand if k_[0] <= 200)
+            if _kand: _xw = [_kand[0][1]]
+        _zfs("hand_spurwechsel", _xw, r, t=xm["t"])
     rr_ = set(f for e in r["edges"] for f in e["refs"])
     for l, rf in zip(g_["lines"], g_["ref_of"]):
         for n_, p_ in ((na, l[0]), (nb, l[-1])):

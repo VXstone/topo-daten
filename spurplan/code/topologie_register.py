@@ -60,7 +60,7 @@ ORT = collections.defaultdict(list)
 for n, pl in TO.alle_plan_weichen(W_, FS["plaene"], INC, set(SW), ways=list(WAYS.values())).items():
     for p in pl: ORT[n].append(("plan", p))
 for z in FS["zeichnung"]:
-    if z["art"] not in ("spurwechsel", "nebengleis", "hand_nebengleis"): continue
+    if z["art"] not in ("spurwechsel", "nebengleis", "hand_nebengleis", "hand_spurwechsel"): continue   # Hand-Spurwechsel mit OSM-Way (T0b)
     zw = set(z["ways"])
     for n in SW:
         if INC[n] & zw: ORT[n].append(("strecke", f'{z["a"]}–{z["b"]}'))
@@ -106,7 +106,7 @@ for w in WAYS.values():
                 _ids[n]["befund"] = "HT8d"; _ids[n]["grund"] = [f"Spurwechsel {w['id']}: Weiche {a} {oa or ['nirgends']}, Weiche {b} {ob or ['nirgends']}"]
                 _ids[n]["orte"] = sorted(set(oa) | set(ob))
 for z in FS["zeichnung"]:
-    if z["art"] == "hand_spurwechsel":
+    if z["art"] == "hand_spurwechsel" and not z["ways"]:
         reg.append(dict(id=None, befund="HT8c", strecke=f'{z["a"]}–{z["b"]}', t=z.get("t"), orte=[f'strecke:{z["a"]}–{z["b"]}']))
 # Ausnahmen (Daniel bestätigt)
 AUSN = {}
