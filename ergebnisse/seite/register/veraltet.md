@@ -1,28 +1,8 @@
 # Veraltet gegen Code-Stand c990937
 
-- NEU region: Werkstatt Olten, Commit 69b1f68
-- NEU region_ne: Werkstatt NE, Commit 69b1f68
-- region_mob: Linien-Region mob, Commit 69b1f68 (Lauf läuft noch)
-- region_vereina: Linien-Region vereina, Commit 69b1f68 (Lauf läuft noch)
-- region_szu: Linien-Region szu, Commit 69b1f68 (Lauf läuft noch)
 - basel: fest (zusatz_plaene.json), Commit -
 - bern: fest (zusatz_plaene.json), Commit -
 - thun: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
-- konolfingen: Repo-Bahnhof, Commit 69b1f68 (Lauf läuft noch)
-- solothurn: Repo-Bahnhof, Commit 69b1f68 (Lauf läuft noch)
-- NEU olten: Werkstatt Olten, Commit 69b1f68
-- NEU olten_hammer: Werkstatt Olten, Commit 69b1f68
-- NEU rothrist: Werkstatt Olten, Commit 69b1f68
-- NEU zofingen: Werkstatt Olten, Commit 69b1f68
-- NEU aarau: Werkstatt Olten, Commit 69b1f68
 - ins: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
 - kerzers: Referenz (Werkstatt-Datei olten/reg), Commit ed545b6
-- neuchatel: Repo-Bahnhof, Commit 69b1f68 (Lauf läuft noch)
 - murten: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
-- mob__chamby: Linien-Region mob, Commit 69b1f68 (Lauf läuft noch)
-- mob__montbovon: Linien-Region mob, Commit 69b1f68 (Lauf läuft noch)
-- mob__montreux: Linien-Region mob, Commit 69b1f68 (Lauf läuft noch)
-- mob__zweisimmen: Linien-Region mob, Commit 69b1f68 (Lauf läuft noch)
-- vereina__klosters_platz: Linien-Region vereina, Commit 69b1f68 (Lauf läuft noch)
-- vereina__sagliains: Linien-Region vereina, Commit 69b1f68 (Lauf läuft noch)
-- szu__zurich_giesshubel: Linien-Region szu, Commit 69b1f68 (Lauf läuft noch)
