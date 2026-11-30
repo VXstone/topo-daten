@@ -160,6 +160,12 @@ for p_ in plans:
     if p_.get("_zusatz") and p_.get("region") == "ne" and p_["key"] in _ne_bau and os.path.exists(_f):
         _rest = re.sub(r"^(fest seit \S+ · )?Stand [^·]*(· )?", "", p_.get("label") or "").strip()
         p_.update(svg=strip(open(_f).read()), label="aus Code · NE-Bauweg" + (f" · {_rest}" if _rest else ""), _zusatz=False)
+# E1 (30.11.2026, REGELN 4.11 «eine Fassung je Bahnhof»): Ins, Murten, Kerzers zeigten als Karte die feste Referenz
+# (werkstatt/olten/reg, Oktober), der Regionalplan Neuchâtel aber den NE-Bau – jetzt zeigt die Karte genau den NE-Bau.
+for p_ in plans:
+    _f = os.path.join(_NE, f"{p_['key']}_spurplan.svg")
+    if p_["key"] in ("ins", "murten", "kerzers") and p_.get("gruppe") == "Referenz" and p_["key"] in (_ne_bau | {"kerzers"}) and os.path.exists(_f):
+        p_.update(svg=strip(open(_f).read()), label="aus Code · NE-Bauweg (wie im Regionalplan Neuchâtel)", gruppe="")
 # Bahnhofspläne der Linien-Regionen (9.11.2026, D. Eckenstein «je Region die Bahnhöfe»): vom Workflow «seite» aus
 # ergebnisse/region_<r>/<b>_spurplan.svg nach feedback/regionen/<r>/ gelegt; Schlüssel <r>__<b>
 _rg = os.path.join(HERE, "regionen")
@@ -173,6 +179,15 @@ for _r in (sorted(os.listdir(_rg)) if os.path.isdir(_rg) else []):
         _tt = re.findall(r'font-weight="700"[^>]*>([^<]+)</text>', _svg)
         plans.append(dict(key=f"{_r}__{_b}", name=_tt[-1] if _tt else _b, gruppe=f"{_r.upper() if len(_r) <= 3 else _r.capitalize()} · Bahnhöfe",
                           label=f"Workflow regionen {_ber.get('erzeugt', '')}", svg=strip(_svg), counts={"befunde": 0}, status="offen"))
+# E1 (30.11.2026, REGELN 4.11, Daniel 10:55): eigene Karte nur für die Knoten in feedback/karten.json; alle übrigen
+# Bahnhofpläne sind Bausteine des Regionalplans (keine Karte, auch nicht im Plan-Verzeichnis für Prüfungen/Galerien)
+_KJ = os.path.join(HERE, "karten.json")
+if os.path.exists(_KJ):
+    _KARTEN = json.load(open(_KJ))["bahnhofplaene"]
+    _weg = [p_["key"] for p_ in plans if p_.get("gruppe") not in ("Region", "Werkzeugkasten") and p_["key"] not in _KARTEN]
+    plans = [p_ for p_ in plans if p_["key"] not in _weg]
+    _fehlt = sorted(set(_KARTEN) - {p_["key"] for p_ in plans})
+    print(f"Karten: {len(_KARTEN) - len(_fehlt)} Bahnhofpläne, {len(_weg)} nur im Regionalplan" + (f" · FEHLT: {', '.join(_fehlt)}" if _fehlt else ""))
 # Gruppen der Seitenleiste (9.11.2026, D. Eckenstein): Regionalpläne · Werkzeugkasten · Grosse Knoten · Bahnhöfe ohne
 # Regionalplan · je Region die Bahnhöfe nach Linien. Label beginnt mit der Herkunft: «aus Code» (rechnet jeder Lauf neu,
 # profitiert von Code-Verbesserungen) oder «fest seit …» (eingefrorene Fassung).

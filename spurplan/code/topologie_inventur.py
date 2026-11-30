@@ -31,7 +31,7 @@ if AUSF and os.path.exists(AUSF): AUSN = {a["schluessel"]: a for a in json.load(
 zeilen = []
 WERKZEUG = {"blaupause", "blaupause2", "pruefstand", "fragen", "osm_verdacht", "wirkung", "topologie_inventur"}
 def add(plan, regel, text, x=None, y=None, schluessel=None, **kw):
-    if regel not in ART_VON or plan in WERKZEUG or plan.endswith("__vorschau"): return
+    if regel not in ART_VON or plan in WERKZEUG: return
     k = schluessel or f"{plan}:{regel}:{round(x or 0)}:{round(y or 0)}"
     z = dict(schluessel=k, plan=plan, regel=regel, art=kw.pop("art", None) or ART_VON[regel], text=text, x=x, y=y, **kw)
     a_ = AUSN.get(k); z["status"] = "ausnahme" if a_ else "offen"
