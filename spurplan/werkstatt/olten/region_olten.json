@@ -1,5 +1,5 @@
 {
- "_zweck": "Region Olten im Workflow (26.10.2026, Wunsch D. Eckenstein «Olten zügeln»): code/region_olten_lauf.py baut die Bahnhofspläne (ganze Kette wie run.sh) und den Regionalplan netz_lage.py olten_region. Nachbau vorher geprüft: alle Bahnhöfe byte-gleich. Seit 26.10. auch die Varianten in Unterordnern (olten_ost, regional_olten_ost, regional_rothrist) im Lauf.",
+ "_zweck": "Region Olten im Workflow (26.10.2026, Wunsch D. Eckenstein «Olten zügeln»): code/region_olten_lauf.py baut die Bahnhofspläne (ganze Kette wie run.sh) und den Regionalplan netz_lage.py olten_region. Nachbau vorher geprüft: alle Bahnhöfe byte-gleich. Variante olten_ost im Unterordner; Regionalvarianten (regional_olten_ost, regional_rothrist) seit E1 30.11.2026 entfernt – eine Fassung je Bahnhof (REGELN 4.11).",
  "bahnhoefe": {
   "aarburg_oftringen": [],
   "dulliken": [],
@@ -42,30 +42,11 @@
     "olten_ost_bare.svg": "olten_ost_bare.svg",
     "olten_ost_ports.json": "olten_ost_ports.json",
     "olten_ost_spurplan.svg": "olten_ost_spurplan.svg"
-   }
-  },
-  {
-   "ordner": "regional_olten_ost",
-   "bahnhof": "olten_ost",
-   "optionen": [
-    "--hauptgleise"
-   ],
-   "nach_oben": {
-    "olten_ost_bare.svg": "olten_ost_regional_bare.svg",
-    "olten_ost_ports.json": "olten_ost_regional_ports.json"
    },
    "override_oben": {
-    "olten_ost_override.json": "olten_ost_regional_override.json"
-   }
-  },
-  {
-   "ordner": "regional_rothrist",
-   "bahnhof": "rothrist",
-   "optionen": [],
-   "nach_oben": {
-    "rothrist_bare.svg": "rothrist_regional_bare.svg",
-    "rothrist_ports.json": "rothrist_regional_ports.json"
-   }
+    "olten_ost_override.json": "olten_ost_override.json"
+   },
+   "_zweck": "Olten Ost hat keine eigene Karte (REGELN 4.11, Bahnhofplan-Liste 30.11.) – eine Fassung, die der Regionalplan zeigt: ehemalige Regionalvariante (531 als Gleise am Rand, 60° eingefädelt), E1 30.11.2026"
   }
  ],
  "osm_bbox": {

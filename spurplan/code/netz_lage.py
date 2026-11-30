@@ -72,8 +72,8 @@ for i, n in nodes.items():
     _sl = next((c for c in (slug_de(n["name"]), slug(n["name"])) if os.path.exists(c + "_ports.json")), None)
     if n["kind"] == "station" and _sl:
         n["inset"] = _sl
-        # eigene Fassung für den Regionalplan (Detailplan mit grösserem Ausschnitt, z. B. Rothrist 14.10.)
-        if os.path.exists(n["inset"] + "_regional_ports.json"): n["inset"] += "_regional"
+        # keine eigene Fassung für den Regionalplan mehr (E1 30.11.2026, REGELN 4.11 «eine Fassung je Bahnhof»):
+        # der Regionalplan nimmt immer den Bahnhofplan <b>_ports.json / <b>_bare.svg
         PORTS[i] = json.load(open(n["inset"] + "_ports.json")); PORTS[i]["_inset"] = n["inset"]
 for a in [i for i in nodes if nodes[i]["inset"]]:
     for b in [i for i in nodes if nodes[i]["inset"]]:
@@ -1237,7 +1237,7 @@ def ST_WAYS(n):
 def _hat_portale(n):
     k_ = nodes[n].get("inset")
     if not k_: return False
-    for f_ in (f"{k_}_override.json", f"{k_.replace('_regional', '')}_override.json", f"regional_rothrist/{k_.replace('_regional', '')}_override.json"):
+    for f_ in (f"{k_}_override.json", f"{k_.replace('_regional', '')}_override.json"):
         try: return bool(json.load(open(f_)).get("portale"))
         except Exception: pass
     return False
