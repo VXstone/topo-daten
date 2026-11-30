@@ -3,12 +3,12 @@
  "abdeckung": {
   "schicht": true,
   "gruppen": 11,
-  "laenge_mit_id": 13114,
-  "laenge_nur_strecke": 1613,
+  "laenge_mit_id": 14726,
+  "laenge_nur_strecke": 0,
   "laenge_ohne_id": 0,
-  "anteil_mit_id": 0.89,
-  "anteil_nur_strecke": 0.11,
-  "ways": 199,
+  "anteil_mit_id": 1.0,
+  "anteil_nur_strecke": 0.0,
+  "ways": 232,
   "knoten": {
    "buffer_stop": 7,
    "switch": 48
@@ -35,6 +35,16 @@
     110676807
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene (zurich_giesshubel / zurich_giesshubel)"
+  },
+  {
+   "regel": "GS",
+   "x": 550.0,
+   "y": 61.0,
+   "ways": [
+    110676804,
+    110676807
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676804 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene (zurich_giesshubel / zurich_giesshubel)"
   }
  ]
 }

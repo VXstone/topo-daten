@@ -3,12 +3,12 @@
  "abdeckung": {
   "schicht": true,
   "gruppen": 11,
-  "laenge_mit_id": 12416,
-  "laenge_nur_strecke": 2425,
+  "laenge_mit_id": 14841,
+  "laenge_nur_strecke": 0,
   "laenge_ohne_id": 0,
-  "anteil_mit_id": 0.837,
-  "anteil_nur_strecke": 0.163,
-  "ways": 97,
+  "anteil_mit_id": 1.0,
+  "anteil_nur_strecke": 0.0,
+  "ways": 128,
   "knoten": {
    "switch": 47,
    "buffer_stop": 5,
@@ -16,5 +16,16 @@
   },
   "knoten_mehrfach": []
  },
- "befunde": []
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": -272.5,
+   "y": -338.4,
+   "ways": [
+    100532811,
+    556756583
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 556756583 × 100532811 – Verbindung in OSM an Knoten 5365767248, nicht hier (klosters_selfranga / klosters_selfranga)"
+  }
+ ]
 }

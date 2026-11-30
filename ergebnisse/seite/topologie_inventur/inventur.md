@@ -1,8 +1,8 @@
-# Topologie-Inventur – offen 691 (Ziel 0), Ausnahmen 0
+# Topologie-Inventur – offen 694 (Ziel 0), Ausnahmen 0
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
-| Kreuzungen | 136 | GS 118, HT7 6, Pin 12 |
+| Kreuzungen | 139 | GS 121, HT7 6, Pin 12 |
 | Gleis auf Gleis | 127 | GG 121, Pin 6 |
 | Weichen-Orte | 19 | HT8a 0, HT8b 10, HT8c 0, HT8d 0, Pin 9 |
 | Fahrwege wie OSM | 298 | HT1 25, HT2 40, HT3 5, HT4 6, HT5 208, HT6 0, Pin 14 |
@@ -17,14 +17,14 @@
 | bern | 49 |
 | region_mob | 39 |
 | aarau | 33 |
-| region_szu | 19 |
-| szu__zurich_giesshubel | 18 |
+| region_szu | 20 |
+| szu__zurich_giesshubel | 17 |
+| konolfingen | 15 |
 | rothrist | 14 |
-| konolfingen | 13 |
 | region_ne | 12 |
+| region_vereina | 8 |
 | vereina__klosters_platz | 8 |
 | mob__montreux | 7 |
-| region_vereina | 7 |
 | mob__zweisimmen | 6 |
 | vereina__sagliains | 6 |
 | mob__chamby | 5 |
