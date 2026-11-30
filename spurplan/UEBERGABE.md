@@ -188,7 +188,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   abgebrochen): Kreuzungen GS 18/20 Fehler (ok nur Durchschneidung/Mittelstück) → Zahl zählt; lose Enden GE 7/10 → zählt; Gleis auf Gleis GG 3/20
   → zählt nicht (REGELN Kopf G0: nur Knubbel); Fahrwege HT1–HT6 6/20 (Olten-HT5 «sauber durch») → zählt nicht; Weichen-Orte im Einzelfall
   nicht prüfbar; nicht gemeldete Stellen 22/22 ok. **Vor allem anderen kommt E1** (Daniel 30.11.).
-- [ ] **E1 Eine Fassung je Bahnhof (Daniel 30.11. 10:47, nach Eichung: «zwei unterschiedliche Rothrist … ich will eine saubere Version
+- [x] **E1 Eine Fassung je Bahnhof – 30.11. Mittag, Commits 0ac572b/5e11c4a, Seite v194 (Nachtrag E1).** War: (Daniel 30.11. 10:47, nach Eichung: «zwei unterschiedliche Rothrist … ich will eine saubere Version
   für jeden gezeichneten Bahnhof»; REGELN 4.11).** Einstieg: «Weiter mit UEBERGABE.md – Schritt E1: eine Fassung je Bahnhof, mit Artefakt
   und Repo schreibend». (1) Regionalvarianten weg: `regional_rothrist`, `regional_olten_ost` (werkstatt/olten/region_olten.json «varianten»)
   – der Regionalplan Olten nimmt den Bahnhofplan wie überall (4.11); Folgen für Lage Olten–Rothrist (Born, Kriegsschlaufe) ansehen.
@@ -1276,3 +1276,15 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   verschiedene Rothrist (Bahnhofplan vs. Regionalvariante) – neuer Schritt E1, REGELN 4.11 «eine Fassung je Bahnhof».
 - Lokal: `region_olten_lauf.py` schreibt in die Werkstatt – vor Commit `git checkout spurplan/werkstatt`. Basel/Bern-SVG haben «</text<» (bekannt).
 
+### 30.11.2026 ~11:35 – Schritt E1: eine Fassung je Bahnhof, Seite v194 (Commits 0ac572b, 5e11c4a; ergebnisse 430867b)
+- REGELN 4.11: Regionalvarianten `regional_rothrist`/`regional_olten_ost` und der Code-Weg `<b>_regional_ports.json` (netz_lage) weg; Olten Ost
+  (ohne Karte) behält die frühere Regionalfassung als einzige; Auvernier `nur_plan`/`nur_regional` aufgelöst (einzige = Regionalfassung).
+- Sichtbar Region Olten: Rothrist = Bahnhofplan – Ostkopf mit Unterwerfung Richtung Born als Kreuzung (G0 region GS 8→9, GQ 2→3) und zwei
+  Pfeile «Linie 400 ← Bern» (Texte überlagern sich); beides wie im Bahnhofplan, Inventur e013/e020. Sonst nur Aarburg 1 kleine Stelle.
+- Karten nur noch für die 21 Knoten (`werkstatt/olten/feedback/karten.json`, bauen.py); 119 Pläne nur im Regionalplan, auch nicht mehr in
+  `plaene/` → Inventur/G0/HT messen je Bahnhof die Fassung der Karte (Inventur 738 → 699). Keine offenen Pins auf wegfallenden Karten.
+- Ins/Murten/Kerzers-Karte zeigt den NE-Bau (vorher Oktober-Referenz): ins HT5 0→2 (wie im Regionalplan NE). Vorschau-Karten und
+  `vorschau.py` weg: region_mob GT 1 (Chamby 114), region_vereina GS 2 (Klosters) jetzt auf der Hauptkarte. Sperre G0/HT rot = Meldung (30.11.).
+- Eichungs-Notizen e003…e080 als Zeilen in `topologie_hinweise.json`. Aarau-Fenster «inkl. GB»: angenommen schon erfüllt (Fenster bis Wald vor
+  Rupperswil, 8.11.), nicht geprüft. Claude-Pins: Region Olten Rothrist, Region MOB Chamby.
+- Nächster Schritt: T0-Rest (GG/HT-Messung nach Eichung, Abbau Kreuzungen) – Einstieg wie in Abschnitt 5 (T0).
