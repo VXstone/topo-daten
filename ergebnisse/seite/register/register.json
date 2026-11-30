@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "5e11c4ae578ce695eba2ebd551b8572dbaa7bea2",
- "seite_commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+ "code_stand": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
+ "seite_commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1922,10 +1922,10 @@
    "name": "Region Olten",
    "gruppe": "Region",
    "region": "olten",
-   "fingerabdruck": "fb5e87924f57",
+   "fingerabdruck": "22ffae58ee98",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+   "commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1935,10 +1935,10 @@
    "name": "Region Neuchâtel",
    "gruppe": "Region",
    "region": "ne",
-   "fingerabdruck": "d787c23a6c69",
+   "fingerabdruck": "9d8d712a1a4e",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+   "commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1954,7 +1954,7 @@
    "commit": "5e11c4ae578ce695eba2ebd551b8572dbaa7bea2",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -1967,7 +1967,7 @@
    "commit": "5e11c4ae578ce695eba2ebd551b8572dbaa7bea2",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_szu": {
    "key": "region_szu",
@@ -1980,7 +1980,7 @@
    "commit": "5e11c4ae578ce695eba2ebd551b8572dbaa7bea2",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "basel": {
    "key": "basel",
@@ -2059,7 +2059,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "solothurn": {
    "key": "solothurn",
@@ -2082,17 +2082,17 @@
     47.204473,
     7.546117
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "olten": {
    "key": "olten",
    "name": "Olten",
    "gruppe": "Olten 1 · Knoten Olten",
    "region": "olten",
-   "fingerabdruck": "a7d7b3785fb4",
+   "fingerabdruck": "87ccb77e8264",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+   "commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
    "art": "code",
    "abk": [
     "OL",
@@ -2109,10 +2109,10 @@
    "name": "Olten Hammer",
    "gruppe": "Olten 1 · Knoten Olten",
    "region": "olten",
-   "fingerabdruck": "b0035eb2cefb",
+   "fingerabdruck": "559eea9edf6d",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+   "commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
    "art": "code",
    "abk": [
     "OLH"
@@ -2128,10 +2128,10 @@
    "name": "Rothrist",
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "region": "olten",
-   "fingerabdruck": "09d484af467e",
+   "fingerabdruck": "df5776b60f81",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+   "commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
    "art": "code",
    "abk": [
     "RTR"
@@ -2147,10 +2147,10 @@
    "name": "Zofingen",
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "region": "olten",
-   "fingerabdruck": "3135c2cf0dee",
+   "fingerabdruck": "92d97c75dc0a",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+   "commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
    "art": "code",
    "abk": [
     "ZF",
@@ -2167,10 +2167,10 @@
    "name": "Aarau",
    "gruppe": "Olten 3 · Olten – Aarau",
    "region": "olten",
-   "fingerabdruck": "3030bad3934a",
+   "fingerabdruck": "4ce00427484f",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "b046cc126a4ca5d2d341f2bdc5408572f3281698",
+   "commit": "f0881635de1cca21a1b0fe732cf7dbd3cae7f182",
    "art": "code",
    "abk": [
     "AA",
@@ -2187,7 +2187,7 @@
    "name": "Ins",
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "region": "ne",
-   "fingerabdruck": "4c69b14bc055",
+   "fingerabdruck": "da978fa20792",
    "quelle": "Referenz (Werkstatt-Datei olten/reg)",
    "workflow": "seite (Datei)",
    "commit": "c401dc75882ffd6b36514f7046aba79d99322e3d",
@@ -2245,14 +2245,14 @@
     46.997957,
     6.93831
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "murten": {
    "key": "murten",
    "name": "Murten",
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "region": "ne",
-   "fingerabdruck": "d6cba618d2a2",
+   "fingerabdruck": "68e9544c46b6",
    "quelle": "Referenz (Werkstatt-Datei olten/reg)",
    "workflow": "seite (Datei)",
    "commit": "c401dc75882ffd6b36514f7046aba79d99322e3d",
@@ -2285,7 +2285,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -2304,7 +2304,7 @@
     46.485351,
     7.042027
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montreux": {
    "key": "mob__montreux",
@@ -2326,7 +2326,7 @@
     46.435555,
     6.911483
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
@@ -2345,7 +2345,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2364,7 +2364,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2384,7 +2384,7 @@
     46.764204,
     10.099995
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
@@ -2403,7 +2403,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": false
+   "veraltet": true
   }
  },
  "ohne_dienststelle": [],
