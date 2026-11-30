@@ -205,12 +205,14 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   langsam nicht mehr dran vorbei, dass du weisst welches gezeichnete Element welches OSM-ID-Element ist»; Teil von T0, weil die Eichung
   GG 3/20 und HT1–6 6/20 zum grossen Teil Zuordnungsfehler der Prüfung waren). Unsichtbare ID-Schicht je Plan, Seite zeigt ID beim Klick,
   neue Pins hängen am Gleis. Zeichnung unverändert.
-- [ ] **ID1b IDs überall und Prüfungen auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1b: IDs überall und
-  Prüfungen auf IDs, mit Artefakt und Repo schreibend». (1) Lücken der Schicht schliessen (REGELN Kopf «ID» «fehlt noch»): `vorlage.py`
-  (NE-Typvorlagen, 43 Pläne), `kreuzungsbahnhof.py` (Schicht mitdrehen), Streckengleise je Gleis (Seite der OSM-Gleise quer zur Strecke).
-  (2) Prüfungen lesen IDs: HT8a = Node mehrfach in der Schicht (`osm_ids.messen`), GS «Kreuzung ohne OSM-Grund» = zwei Ways kreuzen sich
-  ohne gemeinsamen Knoten und ohne Niveautrennung; Inventur damit neu. (3) Alte Pins einmal umhängen (Way/Node der Fassung, auf der Daniel sie
-  setzte; Pins mit `anker` = Node schon bekannt). (4) Eichung GG und HT1–HT6 wiederholen (0a.2), erst dann Abbau der Inventur.
+- [x] **ID1b IDs überall und Prüfungen auf IDs – 30.11. spät, Commits 69b1f68/c990937, Seite v196 (Nachtrag ID1b).** (1) und (2) erledigt;
+  (3)/(4) abgespalten → ID1c.
+- [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c: Pins an IDs und
+  Eichung, mit Artefakt und Repo schreibend». (1) Offene Pins ohne `osm` einmal umhängen: Punkt (Regionalplan: `bahnhof`+`lx/ly` lokal im
+  Bahnhof, sonst x/y) → nächste Ellipse ≤ 8 px (`osm.n`) sonst nächste Polylinie ≤ 12 px (`osm.w`, `st`, `r`, `lx/ly`) der heutigen Fassung
+  (`osm_ids.lesen`); Versionen per `db_query status==offen` holen, je ≤ 50 ops. (2) GG und HT1–HT6 auf IDs (gleiche Ways übereinander =
+  Knubbel? HT: Fahrweg je Way-Folge statt Geometrie) und Eichung wiederholen (0a.2, Stichprobe inkl. 3–4 neuer ID-GS wie Olten 1697/1727,
+  Region Aarau 2615/2626 «Strecke × Bahnhof», Rothrist «Niveautrennung ohne Lücke»). Erst dann Abbau der Inventur.
 - **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
 - [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
   ist bleibt parallel – schaffen wir es, Rabbit Holes zu durchbrechen?») – **vor L1b**. Einstieg: «Weiter mit UEBERGABE.md – Schritt M1:
@@ -1311,3 +1313,15 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Seite: Klick nennt Gleis/Weiche mit OSM-Link, Punkt speichert `osm` {w|n, st, r, lx, ly}, `posOf` legt Pin auf das Element. Seite 2,1 → 3,3 MB.
   Claude-Pin `clid1osmanker01` (Region Olten, Rothrist-Weiche 1524688615) als erster Pin an einer OSM-ID. Sperre G0 rot wie v194 (Meldung).
 - Nächster Schritt: ID1b – Einstieg in Abschnitt 5.
+
+### 30.11.2026 ~22:05 – Schritt ID1b: IDs überall, Prüfungen auf IDs, Seite v196 (Commits 69b1f68, c990937; ergebnisse 22bc66c)
+- REGELN Kopf «ID» (Absatz «Seit 30.11. abends»): Typvorlagen `vorlage.py` → `osm_ids.aus_netz` (Netzmodell auf dem Plan als Referenz),
+  Kerzers `kreuzungsbahnhof.ids_umlegen`, Streckengleise je Gleis in `netz_lage` (`data-ebene="streckengleis"`). Abdeckung jetzt: region
+  99 %, region_ne 98 %, region_mob 98 %, region_szu/vereina 100 %, Kerzers 100 %; «nur Strecke» überall 0. Fehlen: Basel/Bern/Thun (feste Pläne).
+- Zeichnung unverändert: alle 32 Plan-SVG ohne Schicht gleich wie v195 (3b1790c), nur Karte «Topologie-Inventur» anders.
+- Prüfungen auf IDs: `osm_ids.py --alle` (Workflow `seite`, Ordner `osm_ids/`), Inventur `--ids`: GS je Plan aus IDs (≥ 90 % Abdeckung),
+  sonst G0 (Basel 66, Bern 15). Inventur 699 → 688, Kreuzungen 144 → 133 (GS aus IDs 34 statt G0 ~45). Weisse Lücke und Einmündung
+  zählen nicht; neu gemeldet: «Niveautrennung in OSM, im Plan ohne Lücke» (Rothrist 45838707, Region Olten Born). HT8a über IDs: 0.
+- Fallstrick: Prüfstand trägt die Schicht auch (GS 490/HT8a 49 sind Bausteine in 8 Drehungen, nicht in der Inventur).
+- Claude-Pin `clid1b30nov01` (Region NE, Bevaix) zum Ausprobieren. Nächster Schritt: ID1c – Einstieg in Abschnitt 5.
+
