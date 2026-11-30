@@ -15,10 +15,10 @@
  },
  {
   "regel": "G2",
-  "x": -933.9,
-  "y": 782.6,
+  "x": -480.5,
+  "y": 732.0,
   "bahnhof": "Rothrist",
-  "text": "Weiche ohne Ausrundung (13°)"
+  "text": "Weiche ohne Ausrundung (60°)"
  },
  {
   "regel": "G2",
@@ -127,20 +127,6 @@
  },
  {
   "regel": "G6",
-  "x": -834.8,
-  "y": 732.2,
-  "bahnhof": "Rothrist",
-  "text": "Linien stossen mit Knick 152° zusammen (Knubbel)"
- },
- {
-  "regel": "G6",
-  "x": -834.8,
-  "y": 726.6,
-  "bahnhof": "Rothrist",
-  "text": "Linien stossen mit Knick 28° zusammen (Knubbel)"
- },
- {
-  "regel": "G6",
   "x": 64.7,
   "y": -166.7,
   "bahnhof": "Olten",
@@ -208,5 +194,12 @@
   "y": 920.5,
   "bahnhof": null,
   "text": "Gleisende nicht angebunden, nächstes Gleis 2.4 px"
+ },
+ {
+  "regel": "G7",
+  "x": -906.7,
+  "y": 790.3,
+  "bahnhof": null,
+  "text": "Gleisende nicht angebunden, nächstes Gleis 17.8 px"
  }
 ]

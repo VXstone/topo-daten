@@ -369,26 +369,26 @@
   },
   {
    "id": "fuyqocrigqz00qtkcehx",
-   "plan": "vereina__sagliains_sasslatsch",
-   "x": 291.7,
-   "y": 131.2,
+   "plan": "region_vereina",
+   "x": 587,
+   "y": 417.7,
    "text": "fettes Gleis endet an Perron/Autoverlad",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": null,
-   "naechste_regel": null,
+   "naechster": 222.7,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
    "id": "i06se1f40mrchsbf0g8p",
-   "plan": "mob__glion",
-   "x": 698.6,
-   "y": 264.3,
+   "plan": "region_mob",
+   "x": -3528.4,
+   "y": 2609.7,
    "text": "Symbol Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 87.6,
-   "naechste_regel": "MQ",
+   "naechster": 109.6,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -411,9 +411,7 @@
    "text": "fehlen Weichen",
    "abgedeckt": true,
    "regeln": [
-    "G6",
-    "ME",
-    "MZ"
+    "G6"
    ],
    "naechster": 25.7,
    "naechste_regel": "G6",
@@ -445,14 +443,14 @@
   },
   {
    "id": "k4qi1w5enz2zcmznepym",
-   "plan": "mob__rossiniere",
-   "x": 354.3,
-   "y": 121.4,
+   "plan": "region_mob",
+   "x": -1946.2,
+   "y": -8.5,
    "text": "Stumpen?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": null,
-   "naechste_regel": null,
+   "naechster": 463.8,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -605,14 +603,14 @@
   },
   {
    "id": "rap4p8fy16nt5unujzwl",
-   "plan": "mob__le_tremblex",
-   "x": 415.2,
-   "y": 117.7,
+   "plan": "region_mob",
+   "x": -3103.4,
+   "y": 2260.9,
    "text": "Nebengleis nicht fett",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": null,
-   "naechste_regel": null,
+   "naechster": 392.6,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -693,13 +691,13 @@
   },
   {
    "id": "v2w8ngtlrv27cgm80m85",
-   "plan": "mob__glion",
-   "x": 441.3,
-   "y": 231,
+   "plan": "region_mob",
+   "x": -3635,
+   "y": 2587.4,
    "text": "Riesenabstand Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 109.8,
+   "naechster": 54.4,
    "naechste_regel": "MZ",
    "plan_da": true
   },
@@ -729,14 +727,14 @@
   },
   {
    "id": "wyu2ste46nymc9u2xskt",
-   "plan": "mob__glion",
-   "x": 484,
-   "y": 306.5,
+   "plan": "region_mob",
+   "x": -3619.6,
+   "y": 2620.4,
    "text": "dieser Perron?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 154.0,
-   "naechste_regel": "MQ",
+   "naechster": 90.3,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {

@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 920 Einträge an 125 Orten: 358 Schalter, 245 Ortswissen, 192 Geometrie, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 908 Einträge an 124 Orten: 351 Schalter, 245 Ortswissen, 187 Geometrie, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -11,8 +11,8 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | olten | 8 | 23 |  | 13 |
 | Werkstatt Olten | thun | 2 | 3 |  | 10 |
 | Werkstatt Olten | zofingen | 2 | 3 |  | 9 |
-| Werkstatt Olten | olten_ost |  | 6 |  | 8 |
-| Werkstatt Olten | rothrist |  | 10 |  | 8 |
+| Werkstatt Olten | olten_ost |  | 4 |  | 8 |
+| Werkstatt Olten | rothrist |  | 7 |  | 7 |
 | Repo | neuchatel | 8 | 9 |  | 6 |
 | Werkstatt NE | galmiz | 6 | 4 | 2 | 6 |
 | Werkstatt NE | neuchatel | 8 | 7 |  | 5 |
@@ -21,7 +21,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt NE | muntschemier | 10 | 4 | 2 | 4 |
 | Werkstatt NE | saint_blaise_cff | 2 | 4 | 2 | 4 |
 | Werkstatt Olten | ins | 5 |  |  | 4 |
-| Werkstatt Olten | olten_ost_regional |  | 2 |  | 4 |
 | Repo | neuchatel_vauseyon | 1 | 3 |  | 3 |
 | Werkstatt NE | avenches | 2 | 6 | 1 | 3 |
 | Werkstatt NE | chambrelien | 4 | 3 |  | 3 |
@@ -936,26 +935,18 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | olten_hammer | cfg.leer_max | Schalter | 1 | Hinweise D. Eckenstein 13.10.2026: Ausschnitt endet vor der Südeinfahrt Olten; Mittelperron zwischen den Hauptgleisen 2 (Nord) und 3 (Süd).  | werkstatt/olten/olten_hammer_override.json |
 | Werkstatt Olten | olten_hammer | cfg.rules | Schalter | 1 | Hinweise D. Eckenstein 13.10.2026: Ausschnitt endet vor der Südeinfahrt Olten; Mittelperron zwischen den Hauptgleisen 2 (Nord) und 3 (Süd).  | werkstatt/olten/olten_hammer_override.json |
 | Werkstatt Olten | olten_hammer | cfg.s_max_fix | Schalter | 1 | Hinweise D. Eckenstein 13.10.2026: Ausschnitt endet vor der Südeinfahrt Olten; Mittelperron zwischen den Hauptgleisen 2 (Nord) und 3 (Süd).  | werkstatt/olten/olten_hammer_override.json |
-| Werkstatt Olten | olten_ost | abgang | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | abgang | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | abgang | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/regional_olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | als_rand | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/regional_olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | knoten_lane | Geometrie | 3 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/regional_olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | zeichnen | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | zeichnen | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | zeichnen | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/regional_olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | cfg.rules | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | cfg.rules | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | cfg.rules | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/regional_olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | cfg.sw_search_m | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | cfg.sw_search_m | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise | werkstatt/olten/olten_ost_override.json |
-| Werkstatt Olten | olten_ost | cfg.sw_search_m | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/regional_olten_ost/olten_ost_override.json |
-| Werkstatt Olten | olten_ost_regional | abgang | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_regional_override.json |
-| Werkstatt Olten | olten_ost_regional | als_rand | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_regional_override.json |
-| Werkstatt Olten | olten_ost_regional | knoten_lane | Geometrie | 3 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_regional_override.json |
-| Werkstatt Olten | olten_ost_regional | zeichnen | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_regional_override.json |
-| Werkstatt Olten | olten_ost_regional | cfg.rules | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_regional_override.json |
-| Werkstatt Olten | olten_ost_regional | cfg.sw_search_m | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_regional_override.json |
+| Werkstatt Olten | olten_ost | abgang | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | abgang | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | als_rand | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | als_rand | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | knoten_lane | Geometrie | 3 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | knoten_lane | Geometrie | 3 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | zeichnen | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | zeichnen | Geometrie | 2 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | cfg.rules | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | cfg.rules | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | cfg.sw_search_m | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost/olten_ost_override.json |
+| Werkstatt Olten | olten_ost | cfg.sw_search_m | Schalter | 1 | Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalv | werkstatt/olten/olten_ost_override.json |
 | Werkstatt Olten | onnens_bonvillars | _gleisnummern | Ortswissen | 1 | Entwurf 19.10.2026 (Claude), Onnens-Bonvillars, OSM-Stand 12.10.; Stationsknoten synthetisch (OSM ohne) | werkstatt/olten/onnens_bonvillars_override.json |
 | Werkstatt Olten | onnens_bonvillars | cfg.lt_dist_w | Schalter | 1 | Entwurf 19.10.2026 (Claude), Onnens-Bonvillars, OSM-Stand 12.10.; Stationsknoten synthetisch (OSM ohne) | werkstatt/olten/onnens_bonvillars_override.json |
 | Werkstatt Olten | onnens_bonvillars | cfg.margin_x | Schalter | 1 | Entwurf 19.10.2026 (Claude), Onnens-Bonvillars, OSM-Stand 12.10.; Stationsknoten synthetisch (OSM ohne) | werkstatt/olten/onnens_bonvillars_override.json |
@@ -968,7 +959,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | riedbach | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Riedbach, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | rosshausern | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Rosshäusern, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | rosshausern | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Rosshäusern, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
-| Werkstatt Olten | rothrist | als_dkw | Geometrie | 1 | Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.) | werkstatt/olten/regional_rothrist/rothrist_override.json |
 | Werkstatt Olten | rothrist | als_dkw | Geometrie | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | direkt | Geometrie | 2 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | ebene_wie | Geometrie | 4 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
@@ -979,13 +969,10 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | rothrist | cfg.axis_snap | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.d_lim | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.leer_max | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
-| Werkstatt Olten | rothrist | cfg.rules | Schalter | 1 | Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.) | werkstatt/olten/regional_rothrist/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.rules | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.s_max_fix | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.s_min_fix | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
-| Werkstatt Olten | rothrist | cfg.sw_search_m | Schalter | 1 | Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.) | werkstatt/olten/regional_rothrist/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.sw_search_m | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
-| Werkstatt Olten | rothrist | cfg.warp_min | Schalter | 1 | Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.) | werkstatt/olten/regional_rothrist/rothrist_override.json |
 | Werkstatt Olten | saint_blaise_cff | weglassen | Geometrie | 4 | Entwurf 14.10.2026 (Claude), Saint-Blaise CFF, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | saint_blaise_cff | zeichnen | Geometrie | 3 | Entwurf 14.10.2026 (Claude), Saint-Blaise CFF, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | saint_blaise_cff | _gleisnummern | Ortswissen | 1 | Entwurf 14.10.2026 (Claude), Saint-Blaise CFF, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |

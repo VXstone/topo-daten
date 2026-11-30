@@ -6800,7 +6800,7 @@
   "ort": "olten_ost",
   "schluessel": "cfg.sw_search_m",
   "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
   "umfang": 1
  },
  {
@@ -6809,7 +6809,7 @@
   "ort": "olten_ost",
   "schluessel": "cfg.rules",
   "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
   "umfang": 1
  },
  {
@@ -6818,103 +6818,85 @@
   "ort": "olten_ost",
   "schluessel": "abgang",
   "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
   "umfang": 2
  },
  {
   "datei": "werkstatt/olten/olten_ost/olten_ost_override.json",
   "weg": "Werkstatt Olten",
   "ort": "olten_ost",
-  "schluessel": "zeichnen",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "cfg.sw_search_m",
-  "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "cfg.rules",
-  "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "abgang",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "zeichnen",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/olten_ost_regional_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost_regional",
-  "schluessel": "cfg.sw_search_m",
-  "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/olten_ost_regional_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost_regional",
-  "schluessel": "cfg.rules",
-  "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/olten_ost_regional_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost_regional",
-  "schluessel": "abgang",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/olten_ost_regional_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost_regional",
   "schluessel": "als_rand",
   "art": "Geometrie",
   "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
   "umfang": 2
  },
  {
-  "datei": "werkstatt/olten/olten_ost_regional_override.json",
+  "datei": "werkstatt/olten/olten_ost/olten_ost_override.json",
   "weg": "Werkstatt Olten",
-  "ort": "olten_ost_regional",
+  "ort": "olten_ost",
   "schluessel": "zeichnen",
   "art": "Geometrie",
   "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
   "umfang": 2
  },
  {
-  "datei": "werkstatt/olten/olten_ost_regional_override.json",
+  "datei": "werkstatt/olten/olten_ost/olten_ost_override.json",
   "weg": "Werkstatt Olten",
-  "ort": "olten_ost_regional",
+  "ort": "olten_ost",
+  "schluessel": "knoten_lane",
+  "art": "Geometrie",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
+  "umfang": 3
+ },
+ {
+  "datei": "werkstatt/olten/olten_ost_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "olten_ost",
+  "schluessel": "cfg.sw_search_m",
+  "art": "Schalter",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
+  "umfang": 1
+ },
+ {
+  "datei": "werkstatt/olten/olten_ost_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "olten_ost",
+  "schluessel": "cfg.rules",
+  "art": "Schalter",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
+  "umfang": 1
+ },
+ {
+  "datei": "werkstatt/olten/olten_ost_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "olten_ost",
+  "schluessel": "abgang",
+  "art": "Geometrie",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
+  "umfang": 2
+ },
+ {
+  "datei": "werkstatt/olten/olten_ost_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "olten_ost",
+  "schluessel": "als_rand",
+  "art": "Geometrie",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
+  "umfang": 2
+ },
+ {
+  "datei": "werkstatt/olten/olten_ost_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "olten_ost",
+  "schluessel": "zeichnen",
+  "art": "Geometrie",
+  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
+  "umfang": 2
+ },
+ {
+  "datei": "werkstatt/olten/olten_ost_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "olten_ost",
   "schluessel": "knoten_lane",
   "art": "Geometrie",
   "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
@@ -7765,96 +7747,6 @@
   "art": "Geometrie",
   "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
   "umfang": 7
- },
- {
-  "datei": "werkstatt/olten/regional_olten_ost/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "cfg.sw_search_m",
-  "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/regional_olten_ost/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "cfg.rules",
-  "art": "Schalter",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/regional_olten_ost/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "abgang",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/regional_olten_ost/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "als_rand",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/regional_olten_ost/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "zeichnen",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/regional_olten_ost/olten_ost_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "olten_ost",
-  "schluessel": "knoten_lane",
-  "art": "Geometrie",
-  "grund": "Betriebspunkt Olten Ost (Name D. Eckenstein 20.10.), Daten region.json, synthetischer Stationsknoten, Kreis 650 m, --hauptgleise · Regionalvariante (20.10. abends): 531 als Gleise am linken Rand über den 540-Gleisen, fädeln mit 60° ein (Drehung 60° im Regionalplan)",
-  "umfang": 3
- },
- {
-  "datei": "werkstatt/olten/regional_rothrist/rothrist_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "rothrist",
-  "schluessel": "cfg.sw_search_m",
-  "art": "Schalter",
-  "grund": "Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.)",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/regional_rothrist/rothrist_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "rothrist",
-  "schluessel": "cfg.rules",
-  "art": "Schalter",
-  "grund": "Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.)",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/regional_rothrist/rothrist_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "rothrist",
-  "schluessel": "cfg.warp_min",
-  "art": "Schalter",
-  "grund": "Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.)",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/regional_rothrist/rothrist_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "rothrist",
-  "schluessel": "als_dkw",
-  "art": "Geometrie",
-  "grund": "Regionalplan-Variante Rothrist (Daten aus region.json): Grundeinstellungen ohne Ausschnitt/Handzeichnung des Detailplans (15.10.)",
-  "umfang": 1
  },
  {
   "datei": "werkstatt/olten/rothrist_override.json",

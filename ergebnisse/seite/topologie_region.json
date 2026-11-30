@@ -3,10 +3,10 @@
  "plan": "region.svg",
  "weichen": 286,
  "orte": {
-  "plan": 232,
-  "strecke": 23
+  "plan": 239,
+  "strecke": 19
  },
- "offen": 4,
+ "offen": 3,
  "stellen": [
   {
    "schluessel": "region:HT8b:331918720",
@@ -14,8 +14,7 @@
    "regel": "HT8b",
    "text": "Weiche fehlt im Plan",
    "weichen": [
-    331918720,
-    2055108115
+    331918720
    ],
    "orte": [],
    "strecke": "Rothrist–Abzweig",
@@ -23,22 +22,17 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    -100.6,
+    -94.3,
     758.3
    ],
    "lagen": [
     [
-     -100.6,
-     758.3
-    ],
-    [
-     -109.8,
+     -94.3,
      758.3
     ]
    ],
    "osm": [
-    "https://www.openstreetmap.org/node/331918720",
-    "https://www.openstreetmap.org/node/2055108115"
+    "https://www.openstreetmap.org/node/331918720"
    ],
    "status": "offen"
   },
@@ -95,34 +89,6 @@
    ],
    "osm": [
     "https://www.openstreetmap.org/node/635800748"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT8b:2055108111",
-   "region": "region",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    2055108111
-   ],
-   "orte": [],
-   "strecke": "Rothrist–Abzweig",
-   "grund": [
-    "weggelassen auf Rothrist–Abzweig"
-   ],
-   "lage": [
-    -119.4,
-    743.0
-   ],
-   "lagen": [
-    [
-     -119.4,
-     743.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/2055108111"
    ],
    "status": "offen"
   }
@@ -198,7 +164,7 @@
    "lat": 47.2899857,
    "lon": 7.8527182,
    "orte": [
-    "strecke:Abzweig–Abgang 450"
+    "plan:rothrist"
    ],
    "gleise": [
     87369578,
@@ -2331,7 +2297,9 @@
    "id": 1524688615,
    "lat": 47.2949664,
    "lon": 7.8559913,
-   "orte": [],
+   "orte": [
+    "plan:rothrist"
+   ],
    "gleise": [
     87369574,
     139107106,
@@ -2498,7 +2466,7 @@
    "lat": 47.2908317,
    "lon": 7.8533156,
    "orte": [
-    "strecke:Abzweig–Abgang 450"
+    "plan:rothrist"
    ],
    "gleise": [
     773830214,
@@ -2515,7 +2483,7 @@
    "lat": 47.2884921,
    "lon": 7.851508,
    "orte": [
-    "strecke:Abzweig–Abgang 450"
+    "plan:rothrist"
    ],
    "gleise": [
     157733586,
@@ -3064,7 +3032,9 @@
    "id": 2055108111,
    "lat": 47.3131146,
    "lon": 7.9046267,
-   "orte": [],
+   "orte": [
+    "strecke:Rothrist–Abzweig"
+   ],
    "gleise": [
     40661718,
     195005892,
@@ -3073,11 +3043,7 @@
    "hauptgleis": true,
    "strecke": "Rothrist–Abzweig",
    "_si": 2,
-   "abstand_strecke_m": 4,
-   "befund": "HT8b",
-   "grund": [
-    "weggelassen auf Rothrist–Abzweig"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 2055108113,
@@ -3099,7 +3065,9 @@
    "id": 2055108115,
    "lat": 47.3134573,
    "lon": 7.9061268,
-   "orte": [],
+   "orte": [
+    "strecke:Rothrist–Abzweig"
+   ],
    "gleise": [
     137215788,
     195005892,
@@ -3108,11 +3076,7 @@
    "hauptgleis": true,
    "strecke": "Rothrist–Abzweig",
    "_si": 2,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "weggelassen auf Rothrist–Abzweig"
-   ]
+   "abstand_strecke_m": 0
   },
   {
    "id": 2055108140,
@@ -4600,7 +4564,7 @@
    "lat": 47.3108671,
    "lon": 7.8958452,
    "orte": [
-    "strecke:Rothrist–Abzweig"
+    "plan:rothrist"
    ],
    "gleise": [
     45838712,
@@ -4617,7 +4581,7 @@
    "lat": 47.3104549,
    "lon": 7.8943812,
    "orte": [
-    "strecke:Rothrist–Abzweig"
+    "plan:rothrist"
    ],
    "gleise": [
     137215791,
@@ -4633,7 +4597,7 @@
    "lat": 47.2894367,
    "lon": 7.8522977,
    "orte": [
-    "strecke:Abzweig–Abgang 450"
+    "plan:rothrist"
    ],
    "gleise": [
     62062321,
