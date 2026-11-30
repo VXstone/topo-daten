@@ -46,7 +46,9 @@ def parse(d):
     return out
 
 # ---- Kreuzungsbereich: Diagonalen im grünen Plan, die von der oberen zur unteren Linie laufen
-bare0 = open(f"{b}_bare.svg").read()
+# ID1 (30.11.2026): die ID-Schicht (osm_ids.py) wird hier nicht mitgedreht -> weglassen statt an falscher Stelle (Folgeschritt ID1b)
+_ohne_ids = lambda t_: re.sub(r'\n?<g class="osm-ids".*?</g>', "", t_, flags=re.S)
+bare0 = _ohne_ids(open(f"{b}_bare.svg").read())
 gruen = [m.group(1) for m in re.finditer(r'<path d="([^"]*)" stroke="#00862f"', bare0)]
 diag = []
 for d in gruen:
@@ -76,7 +78,7 @@ def alle_punkte(svgs):
         for m in re.finditer(r'<rect x="(%s)" y="(%s)" width="(%s)" height="(%s)"' % (NUM, NUM, NUM, NUM), s_):
             x, y, w, h = map(float, m.groups()); yield (x, y); yield (x + w, y + h)
 E = {}
-plan0 = open(f"{b}_spurplan.svg").read()
+plan0 = _ohne_ids(open(f"{b}_spurplan.svg").read())
 for seite in "lr":
     halb = abs(WINKEL[ACHSE[seite + "o"][0]] - WINKEL[ACHSE[seite + "u"][0]]) % 360; halb = min(halb, 360 - halb) / 2
     need = 0.0

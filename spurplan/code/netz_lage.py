@@ -498,6 +498,8 @@ POLYS = []
 _LIN_REC = []       # alle gezeichneten Linien ausserhalb der Spurpläne (6.11.2026, Hinweis gx6s: «Portal auch auf den Nebengleisen»)
 _PORTAL_Q = []      # vorgemerkte Portale: (Mitte, Richtung, Normale, Gleisoffsets, Öffnungsseite, Gleise am OSM-Portal)
 _PORTAL_K = {}      # (Strecke, Anteil) -> Anzahl Gleise, die am OSM-Portal den Tunnel verlassen (inkl. Nebengleise)
+_ID_LIN = []       # ID1 (30.11.2026, REGELN Kopf «ID»): gezeichnete Linien der freien Strecke mit Strecke/OSM-Ways (osm_ids.py)
+_ID_ZFS = [0]      # Stand von _ID_LIN beim letzten _zfs-Aufruf (Spurwechsel/Nebengleis: die Linie davor bekommt die Ways)
 _CUR = [None]      # Strecke, die gerade gezeichnet wird (Farbe je Linie, Lage "linienfarbe")
 def _spur_col(r):
     if r is None: return None
@@ -534,6 +536,8 @@ def path(pts, color=G, w=2.4):
                         pts = pts[:k] + [X] + pts[k + 2:]; continue
             k += 1
     POLYS.append([tuple(p) for p in pts])
+    if color != PORTAL and 1.0 <= w <= 3.0 and len(pts) > 1:      # ohne Perron-Balken der Halte (4.2) und Portale
+        _ID_LIN.append(dict(pts=[(float(p[0]), float(p[1])) for p in pts], r=_CUR[0], w=None))
     d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
     for k in range(1, len(pts) - 1):
         p0, p1, p2 = pts[k - 1], pts[k], pts[k + 1]; l1, l2 = np.linalg.norm(p1 - p0), np.linalg.norm(p2 - p1)
@@ -1090,6 +1094,9 @@ XO = collections.defaultdict(list)
 # Strecke zeichnet (oder weglässt), mit OSM-Ways -> <NAME>_freie_strecke.json; topologie_register.py zählt jede Weiche genau einmal
 ZFS = []
 def _zfs(art, ways, r_=None, **kw):
+    if art in ("spurwechsel", "hand_spurwechsel", "hand_nebengleis", "nebengleis") and len(_ID_LIN) > _ID_ZFS[0] and _ID_LIN[-1].get("w") is None:
+        _ID_LIN[-1]["w"] = sorted(int(w_) for w_ in ways); _ID_LIN[-1]["art"] = art
+    _ID_ZFS[0] = len(_ID_LIN)
     ZFS.append(dict(art=art, ways=sorted(int(w_) for w_ in ways), a=nodes[r_["a"]]["name"] if r_ else None,
                     b=nodes[r_["b"]]["name"] if r_ else None, **kw))
 _OSM_F = L0.get("osm", "region.json")          # OSM-Daten der Region (NE: ne_region.json, 17.10.)
@@ -2095,6 +2102,33 @@ if _gi is not None and not L0.get("schwarz_oben"):
 # Tunnelportale ganz nach vorn (über Grün)
 _pt = [o_ for o_ in out if o_.startswith("<path") and f'stroke="{PORTAL}"' in o_]
 if _pt: _pts_ = set(map(id, _pt)); out = [o_ for o_ in out if id(o_) not in _pts_] + _pt
+# ID1: ID-Schicht der freien Strecke. Spurwechsel/Nebengleise mit ihren Ways (wie im Topologie-Register); Streckengleise
+# vorerst mit der Strecke A–B und allen OSM-Streckengleisen dazwischen (data-ebene="strecke": noch nicht je Gleis, Schritt ID1b).
+try:
+    import osm_ids as _OI
+    _RW = {}
+    if "_R" in globals():
+        from shapely.geometry import Point as _Pid
+        for r_ in routes:
+            _pl_ = _RPT.get(id(r_))
+            if _pl_ is None or len(_pl_) < 2: continue
+            _ls_ = _LSg(_pl_); _ws_ = []
+            for w_ in _R:
+                if w_["tags"].get("service"): continue          # lange Ways reichen aus dem Bahnhofplan auf die Strecke: nicht ausschliessen
+                q_ = [_P[n_] for n_ in w_["nodes"] if n_ in _P]
+                if q_ and _ls_.distance(_Pid(q_[len(q_) // 2])) <= 40 and _ls_.distance(_Pid(q_[0])) <= 60 and _ls_.distance(_Pid(q_[-1])) <= 60:
+                    _ws_.append(w_["id"])
+            _RW[id(r_)] = sorted(_ws_)
+    _ab_ = []
+    for e_ in _ID_LIN:
+        r_ = e_.get("r"); at_ = {}
+        if r_ is not None: at_["data-r"] = nodes[r_["a"]]["name"] + "|" + nodes[r_["b"]]["name"]
+        if e_.get("w"): at_["data-w"] = " ".join(map(str, e_["w"])); at_["data-ebene"] = e_.get("art")
+        elif r_ is not None and _RW.get(id(r_)): at_["data-w"] = "S"; at_["data-ebene"] = "strecke"   # Ways je Strecke: freie_strecke.json «ways»
+        _ab_.append((at_ or None, e_["pts"]))
+    if L0.get("osm_ids", True): out.append(_OI.schicht(_ab_, []))
+except Exception as e_:
+    print("OSM-IDs (freie Strecke):", e_)
 xs = [float(v) for v in re.findall(r'[MLQ ](-?[\d.]+),', "".join(out))] + [p[0] for p in pos.values()]
 ys = [float(v) for v in re.findall(r'[MLQ ]-?[\d.]+,(-?[\d.]+)', "".join(out))] + [p[1] for p in pos.values()]
 bx = boxes()
@@ -2113,7 +2147,7 @@ if "_R" in globals() and "--pruefen" not in sys.argv:       # T0: Register-Einga
     _ll = lambda q_: [round((q_[1] + _OV[1]) / 110540 + _LAT0, 7), round((q_[0] + _OV[0]) / _KX + _LON0, 7)]
     json.dump(dict(osm=_OSM_F, plaene=sorted({nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")}),
                    plan_von_knoten={nodes[n_]["name"]: nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")},
-                   strecken=[dict(a=nodes[r_["a"]]["name"], b=nodes[r_["b"]]["name"], gleise=r_["tracks"],
+                   strecken=[dict(a=nodes[r_["a"]]["name"], b=nodes[r_["b"]]["name"], gleise=r_["tracks"], ways=_RW.get(id(r_), []) if "_RW" in globals() else [],
                                   refs=sorted({str(f_) for e_ in r_["edges"] for f_ in e_.get("refs", []) if f_}),
                                   px=next(([[round(float(q_[0]), 1), round(float(q_[1]), 1)] for q_ in (L_[0] if math.dist(L_[0][0], pos[r_["a"]]) <= math.dist(L_[0][-1], pos[r_["a"]]) else L_[0][::-1])]
                                            for r2_, L_, _c, _w in RLINES if r2_ is r_ and L_ and len(L_[0]) > 1), None), ll=[_ll(q_) for q_ in _a_zuerst(r_, _RPT[id(r_)])[::max(1, len(_RPT[id(r_)]) // 400)]])

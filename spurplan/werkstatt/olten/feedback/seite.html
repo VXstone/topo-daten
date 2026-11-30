@@ -219,7 +219,37 @@ let ANK=null;
 function ankerMap(p){if(!p||!p.anker)return null;const m={};p.anker.forEach(a=>m[a[0]]=[a[1],a[2]]);return m}
 function nearestAnker(x,y){if(!ANK)return null;let b=null;for(const k in ANK){const d=Math.hypot(ANK[k][0]-x,ANK[k][1]-y);if(d<=80&&(!b||d<b.d))b={id:+k,d}}
   return b?{id:b.id,dx:+(x-ANK[b.id][0]).toFixed(1),dy:+(y-ANK[b.id][1]).toFixed(1)}:null}
+/* ID1 (30.11.2026, REGELN Kopf «ID»): jeder Plan trägt eine unsichtbare Schicht <g class="osm-ids"> mit den OSM-IDs
+   (polyline data-w = Way, ellipse data-n = Weiche/Prellbock). Klick → nächstes Element, Pin hängt an Way/Node und wird
+   bei jedem Öffnen auf dieses Gleis gelegt (Punkt im Element-System auf die aktuelle Linie projiziert). */
+function _ptsOf(el){const v=(el.getAttribute("points")||"").trim().split(/[\s,]+/).map(Number);const P=[];for(let i=0;i+1<v.length;i+=2)P.push([v[i],v[i+1]]);return P}
+function _proj(P,x,y){let b=null;for(let i=0;i+1<P.length;i++){const [ax,ay]=P[i],[bx,by]=P[i+1],dx=bx-ax,dy=by-ay,L=dx*dx+dy*dy;
+  const t=L?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/L)):0;const px=ax+t*dx,py=ay+t*dy,d=Math.hypot(x-px,y-py);if(!b||d<b.d)b={d,x:px,y:py}}return b}
+function _sc(el){try{const m=el.getScreenCTM();return Math.hypot(m.a,m.b)||1}catch(_){return 1}}
+function _stOf(el){const g=el.closest("g[data-st]");return g?g.dataset.st:null}
+function osmAt(cx,cy){
+  if(!svgEl)return null;let best=null;
+  svgEl.querySelectorAll(".osm-ids ellipse").forEach(el=>{const p=toSvg(cx,cy,el),d=Math.hypot(p.x-+el.getAttribute("cx"),p.y-+el.getAttribute("cy"))*_sc(el);
+    if(d<=6&&(!best||d<best.d-4))best={d,el,n:true,lx:+el.getAttribute("cx"),ly:+el.getAttribute("cy")}});
+  svgEl.querySelectorAll(".osm-ids polyline").forEach(el=>{const p=toSvg(cx,cy,el),q=_proj(_ptsOf(el),p.x,p.y);if(!q)return;const d=q.d*_sc(el);
+    if(d<=12&&(!best||(!best.n&&d<best.d)))best={d,el,n:false,lx:q.x,ly:q.y}});
+  if(!best)return null;const e=best.el,o={st:_stOf(e),lx:+best.lx.toFixed(1),ly:+best.ly.toFixed(1)};
+  if(best.n){o.n=+e.dataset.n;o.t=e.dataset.t}else{o.w=e.dataset.w||null;if(e.dataset.gl)o.gl=e.dataset.gl;if(e.dataset.r)o.r=e.dataset.r;if(e.dataset.ebene)o.ebene=e.dataset.ebene;if(e.dataset.hand)o.hand=1}
+  return o}
+function osmPos(o){
+  if(!svgEl||!o)return null;const inSt=el=>(_stOf(el)||null)===(isReg(cur)?(o.st||null):_stOf(el));
+  const toRoot=(el,x,y)=>{try{const m=svgEl.getScreenCTM().inverse().multiply(el.getScreenCTM());const p=new DOMPoint(x,y).matrixTransform(m);return isFinite(p.x)?{x:p.x,y:p.y}:null}catch(_){return null}};
+  if(o.n!=null){const el=[...svgEl.querySelectorAll('.osm-ids ellipse[data-n="'+o.n+'"]')].find(inSt);return el?toRoot(el,+el.getAttribute("cx"),+el.getAttribute("cy")):null}
+  if(!o.w||o.w==="?")return null;let b=null;
+  svgEl.querySelectorAll(".osm-ids polyline").forEach(el=>{if(el.dataset.w!==o.w||(o.r&&el.dataset.r!==o.r)||!inSt(el))return;const q=_proj(_ptsOf(el),o.lx,o.ly);if(q&&(!b||q.d<b.q.d))b={el,q}});
+  return b?toRoot(b.el,b.q.x,b.q.y):null}
+function osmText(o){if(!o)return "";const L=(k,id)=>`<a href="https://www.openstreetmap.org/${k}/${id}" target="_blank" rel="noopener">${id}</a>`;
+  if(o.n!=null)return `${o.t==="switch"?"Weiche":o.t==="buffer_stop"?"Prellbock":"Kreuzung"} ${L("node",o.n)}`;
+  if(o.ebene==="strecke")return `Streckengleis ${esc((o.r||"").replace("|"," – "))} (OSM-Gleis noch nicht einzeln zugeordnet)`;
+  const ws=(o.w||"").split(" ").filter(Boolean);if(!ws.length)return "Gleis ohne OSM-ID";
+  return `${o.hand?"Handlinie · ":""}Gleis ${ws.slice(0,3).map(w=>L("way",w)).join(", ")}${ws.length>3?` +${ws.length-3}`:""}${o.gl?` · Gl. ${esc(o.gl)}`:""}${o.ebene&&o.ebene!=="strecke"?` · ${esc(o.ebene)}`:""}`}
 function posOf(q){
+  if(q.osm){const p=osmPos(q.osm);if(p)return p}
   if(q.anker&&ANK&&ANK[q.anker.id])return{x:ANK[q.anker.id][0]+q.anker.dx,y:ANK[q.anker.id][1]+q.anker.dy};
   if(isReg(cur)&&q.bahnhof&&q.lx!=null&&svgEl){const g=svgEl.querySelector('g[data-st="'+String(q.bahnhof).replace(/"/g,"")+'"]');
     if(g){try{const m=svgEl.getScreenCTM().inverse().multiply(g.getScreenCTM());const p=new DOMPoint(q.lx,q.ly).matrixTransform(m);
@@ -347,7 +377,7 @@ function startNote(cx,cy){
   if(!canWrite){toast("Du kannst diese Seite nur ansehen");return}
   const p=toSvg(cx,cy);let st=null;
   if(isReg(cur))st=stationAt(cx,cy);else st={key:cur.key,name:cur.name,lx:p.x,ly:p.y};
-  const pt={x:+p.x.toFixed(1),y:+p.y.toFixed(1),st};
+  const pt={x:+p.x.toFixed(1),y:+p.y.toFixed(1),st,osm:osmAt(cx,cy)};
   if(pending&&!$("#comp").hidden){pending.punkte.push(pt)}          // weitere Stelle zum selben Hinweis
   else{pending={punkte:[pt]};$("#compTxt").value=""}
   renderWhere();$("#comp").hidden=false;drawPins();if(!$("#legPanel").hidden)renderLegend();$("#compTxt").focus({preventScroll:true});
@@ -374,7 +404,7 @@ function skParse(e){return (e.skizze||[]).map(s_=>String(s_).trim().split(/\s+/)
 function renderWhere(){
   const P=pending.punkte,L="abcdefghijklmnopqrstuvwxyz";
   const nm=pt=>pt.st?esc(pt.st.name):(isReg(cur)?"Strecke":"");
-  $("#compWhere").innerHTML=P.length===1?`<b>${nm(P[0])}</b> · x ${P[0].x.toFixed(0)} · y ${P[0].y.toFixed(0)}`
+  $("#compWhere").innerHTML=P.length===1?`<b>${nm(P[0])}</b> · ${P[0].osm?osmText(P[0].osm):`x ${P[0].x.toFixed(0)} · y ${P[0].y.toFixed(0)}`}`
     :`<b>${P.length} Stellen</b> · `+P.map((pt,i)=>`${L[i]} ${nm(pt)}`).join(" · ")+` <button type="button" class="btn quiet" id="ptUndo" style="padding:0 4px;font-size:12px">letzte entfernen</button>`;
   $("#compTip").innerHTML=`Weitere Stelle zum selben Hinweis: nochmals in den Plan klicken${sketchOn?"":" · Linien zeichnen: ✎"}. Begriffe: <button type="button" id="tipLeg">Legende</button>`;
   const nS=(pending.skizze||[]).length;$("#skOpts").hidden=!(sketchOn||nS);$("#skN").textContent=nS?`Skizze: ${nS} Strich${nS>1?"e":""}`:"Skizze: Ziehen = Strich";
@@ -390,7 +420,7 @@ $("#comp").addEventListener("submit",async e=>{
   e.preventDefault();const txt=$("#compTxt").value.trim();if(!txt){$("#compTxt").focus();toast("Bitte kurz beschreiben, was hier nicht stimmt");return}
   const btn=$("#compSave");btn.disabled=true;
   const P=pending.punkte.map(pt=>({x:pt.x,y:pt.y,bahnhof:pt.st?pt.st.key:null,bahnhof_name:pt.st?pt.st.name:null,
-    lx:pt.st?+pt.st.lx.toFixed(1):null,ly:pt.st?+pt.st.ly.toFixed(1):null,...(!isReg(cur)&&nearestAnker(pt.x,pt.y)?{anker:nearestAnker(pt.x,pt.y)}:{})}));
+    lx:pt.st?+pt.st.lx.toFixed(1):null,ly:pt.st?+pt.st.ly.toFixed(1):null,...(!isReg(cur)&&nearestAnker(pt.x,pt.y)?{anker:nearestAnker(pt.x,pt.y)}:{}),...(pt.osm?{osm:pt.osm}:{})}));
   const doc={plan:cur.key,plan_name:cur.name,plan_stand:cur.label,...P[0],punkte:P,
     text:txt,status:"offen",antwort:null,erstellt:new Date().toISOString()};
   if(pending.skizze&&pending.skizze.length)doc.skizze=pending.skizze.map(Q=>Q.map(p=>p[0]+","+p[1]).join(" "));   // Strings: verschachtelte Listen speichert die Datenbank nicht

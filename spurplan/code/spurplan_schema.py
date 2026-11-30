@@ -3052,6 +3052,7 @@ if RU.get("r44", False) and RU.get("r44v", True):
             if 0 < abs(xt - xo) < 25 and not (o in EDGE_NODES if "EDGE_NODES" in globals() else False):
                 xs_over[o] = _Xinv(xt)
 svg_paths = {True: [], False: []}
+D_ID = []           # ID1: spät gezeichnete Gleisstücke (Abgänge, Stummel) mit OSM-Way für die ID-Schicht, (attrs, d)
 D_ERST = []         # erste Zeichnung je Gleisstück (für REGELN 1.21: Güterverkehr schwarz, auch wenn DBG später zusammenfasst)
 # Schiebebühne (4.11. spät, Glion: Depot der Rochers-de-Naye-Bahn, OSM-Way mit note «shifting – lateral movement from track
 # to track»; sieben je ~25 m lange Depotgleise ohne Gleisverbindung erschienen als Punktreihe). Depotgleise hinter der Bühne
@@ -3264,7 +3265,7 @@ for sg in segs:
             up = -1 if out_d > SD[n_out][1] else 1
             if ARGS.dbg: print("R37", sg["way"], len(far) if RU.get("r37", True) and _nb37 else None, _d_sign_check, round(out_d - SD[n_out][1], 2))
             L = 26; ex, ey = xe + dr * L * 0.5, ye + up * L * 0.866
-            svg_paths[False].append(f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}")
+            svg_paths[False].append(f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}"); D_ID.append(({"data-w": int(sg["way"])}, f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}"))
             ang = math.atan2(ey - ye, ex - xe)
             STUBS.append((ex, ey, ang)); STUB_SRC.append((sg["way"], f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}", (ex, ey, ang)))
             PFEIL_ZIEL.append((ex, ey, ang, _z_))
@@ -3359,11 +3360,11 @@ if ARGS.hauptgleise and RU.get("r38", True):
                     _l1 = math.hypot(_bx - _ax, _by - _ay) or 1; _l2 = math.hypot(_cx - _bx, _cy - _by) or 1; _r = min(6.0, _l1 / 2, _l2 / 2)
                     _d += (f"L{_bx + (_ax - _bx) * _r / _l1:.1f},{_by + (_ay - _by) * _r / _l1:.1f}"
                            f"Q{_bx:.1f},{_by:.1f} {_bx + (_cx - _bx) * _r / _l2:.1f},{_by + (_cy - _by) * _r / _l2:.1f}")
-                svg_paths[False].append(_d + f"L{_p2[0]:.1f},{_p2[1]:.1f}")
+                svg_paths[False].append(_d + f"L{_p2[0]:.1f},{_p2[1]:.1f}"); D_ID.append(({"data-w": int(e["id"])}, _d + f"L{_p2[0]:.1f},{_p2[1]:.1f}"))
                 R38_DOTS.append((_p2[0], _p2[1], False, str(e["tags"].get("spur", e["tags"].get("gauge", ""))) in ("1000", "800")))
                 continue
             L_ = 22; ex_, ey_ = xe_ + dr_ * L_ * 0.5, ye_ + up_ * L_ * 0.866
-            svg_paths[False].append(f"M{xe_:.1f},{ye_:.1f}L{ex_:.1f},{ey_:.1f}")
+            svg_paths[False].append(f"M{xe_:.1f},{ye_:.1f}L{ex_:.1f},{ey_:.1f}"); D_ID.append(({"data-w": int(e["id"])}, f"M{xe_:.1f},{ye_:.1f}L{ex_:.1f},{ey_:.1f}"))
             STUBS.append((ex_, ey_, math.atan2(ey_ - ye_, ex_ - xe_)))
             PFEIL_ZIEL.append((ex_, ey_, STUBS[-1][2], dict(way=int(e["id"]), knoten=n_, ll=list(LL[n_]) if n_ in LL else None,
                                                            aus_ll=[e["geometry"][k_ + 1 if k_ < len(nn_) - 1 else k_ - 1][q] for q in ("lat", "lon")])))
@@ -4121,6 +4122,17 @@ if _zn:
             elif isinstance(a_, str) and a_[:1] in "+-" and pts: pts.append((pts[-1][0] + float(a_), y_))   # relativ in px
             else: pts.append((X(float(a_)), y_))
         svg_paths[bool(li.get("pax", True))].append(_rund(pts, li.get("rund", 7.0)))
+        # ID1: Handlinie trägt die OSM-Ways, deren Knoten auf ihr liegen (≤ 8 px), sonst die Ways der Knoten «n:…» der Linie
+        try:
+            from shapely.geometry import LineString as _LSh, Point as _Pth
+            _lh = _LSh(pts) if len(pts) > 1 else None
+            _hw = sorted({int(sg_["way"]) for sg_ in segs for n_ in sg_["nodes"] if _lh is not None and n_ in SD and n_ in home
+                          and _lh.distance(_Pth(xpos(n_, SD[n_][0]), ypos(n_))) <= 8})
+            if not _hw:
+                _nn = {int(m_) for t_ in li["pts"] for v_ in t_ if isinstance(v_, str) for m_ in re.findall(r"n:(\d+)", v_)}
+                _hw = sorted({int(sg_["way"]) for sg_ in segs if _nn & set(sg_["nodes"])})
+            D_ID.append(({"data-w": " ".join(map(str, li.get("ways") or _hw)) or None, "data-hand": 1}, _rund(pts, li.get("rund", 7.0))))
+        except Exception: pass
         ZEICHNEN_LINIEN.append(pts)
         if li.get("ueber"): ZEICHNEN_UEBER.append((pts, bool(li.get("pax", True)), li.get("rund", 7.0)))
         if li.get("punkt_anfang"): dots.append((pts[0][0], pts[0][1], bool(li.get("pax", True))))
@@ -5520,6 +5532,7 @@ for sg in segs:
                     _hl = float(re.findall(r"H(-?[\d.]+)", _m[1])[-1])
                     if _d[_m.end():_m.end() + 1] in ("Q", "L", "M", " ") and (_xs - _hl) * (_xs - x) > 0 and abs(_hl - x) < abs(_xs - x):
                         _xs = _hl
+            D_ID.append(({"data-w": int(sg["way"])}, f"M{_xs:.1f},{y:.1f}H{x:.1f}"))
             out.append(f'<path d="M{_xs:.1f},{y:.1f}H{x:.1f}" stroke="{_c}" stroke-width="{_w}" fill="none"/>')   # Abgang bis an den Rand
             PORTS.append(dict(kind="edge", x=x, y=y, dx=1 if end else -1, dy=0, ref=exit_ref(sg), town=exit_town(sg, n),
                               bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"], **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
@@ -5576,6 +5589,7 @@ def _u_abgang(x, y, end, dy, sg, n):
     pts_.append((pts_[-1][0] + vx_ * lb, pts_[-1][1] + vy_ * lb))
     d_ = _rund(pts_, r_)
     _c = MS_BRAUN if sg.get("schmal") else black if sg["id"] in GUETER else green
+    D_ID.append(({"data-w": int(sg["way"])}, d_))
     out.append(f'<path d="{d_}" stroke="{_c}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" stroke-linecap="round" fill="none" data-u="1"/>')
     xen, yen = pts_[-1]
     PORTS.append(dict(kind="side", x=xen, y=yen, dx=-arr, dy=(dy if th_g < 179.0 else 0), vx=round(vx_, 4), vy=round(vy_, 4), u=True, ref=exit_ref(sg), town=exit_town(sg, n),
@@ -5624,6 +5638,7 @@ for x, y, end, dy, sg, n in SIDE:
         if k_:
             out[_GREEN_IDX] = new_
             xf_, yf_ = x + dx_ * 0.5 * r_, y + dy * 0.866 * r_
+            D_ID.append(({"data-w": int(sg["way"])}, f"M{x - dx_ * r_:.1f},{y:.1f}Q{x:.1f},{y:.1f} {xf_:.1f},{yf_:.1f}"))
             out.append(f'<path d="M{x - dx_ * r_:.1f},{y:.1f}Q{x:.1f},{y:.1f} {xf_:.1f},{yf_:.1f}" stroke="{black if sg["id"] in GUETER else green}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" fill="none"/>')
             # Verbindung, die genau im Eckpunkt beginnt (Murten Gl. 4 -> 3): Anfang auf die Ausrundung legen, sonst hängt sie
             # 2 px neben dem Abgang (Regel D. Eckenstein 20.10.: Stoss > 1 px ist ein Befund)
@@ -5636,6 +5651,7 @@ for x, y, end, dy, sg, n in SIDE:
                       bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"], **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
     if not ARGS.bare:
         x0_ = x if _fil else xpos(n, sg["s1"] if end else sg["s0"])
+        D_ID.append(({"data-w": int(sg["way"])}, f"M{x0_:.1f},{y:.1f}L{x:.1f},{y:.1f}L{x2:.1f},{y2:.1f}"))
         out.append(f'<path d="M{x0_:.1f},{y:.1f}L{x:.1f},{y:.1f}L{x2:.1f},{y2:.1f}" stroke="{black if sg["id"] in GUETER else green}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" stroke-linecap="round" fill="none"/>')
         if sg["id"] in GUETER: out.append(_gueter_pfeil(x2, y2, math.atan2(y2 - y, x2 - x)))
     EXITS.append((x2, y2 + (-40 if dy < 0 else 44), exit_ref(sg), "middle", exit_town(sg, n)))
@@ -5781,6 +5797,7 @@ def _abgang_weichen():
             u_ = ((b_[0] - a_[0]) / L_, (b_[1] - a_[1]) / L_)
             if u_[0] * dx_ < 0: u_ = (-u_[0], -u_[1])
             c_ = (q_[0] + u_[0] * 7, q_[1] + u_[1] * 7); h_ = (c_[0] + dx_ * 7, c_[1]); e_ = (c_[0] + dx_ * 24, c_[1])
+            D_ID.append(({"data-w": int(ww["id"])}, f"M{q_[0]:.1f},{q_[1]:.1f}Q{c_[0]:.1f},{c_[1]:.1f} {h_[0]:.1f},{h_[1]:.1f}L{e_[0]:.1f},{e_[1]:.1f}"))
             out.append(f'<path d="M{q_[0]:.1f},{q_[1]:.1f}Q{c_[0]:.1f},{c_[1]:.1f} {h_[0]:.1f},{h_[1]:.1f}L{e_[0]:.1f},{e_[1]:.1f}" stroke="{black}" stroke-width="1.6" fill="none"/>')
             if tot: out.append(f'<circle cx="{e_[0]:.1f}" cy="{e_[1]:.1f}" r="3.2" fill="{black}"/>')
             else: out.append(f'<path d="M{e_[0]:.1f},{e_[1] - 4:.1f}L{e_[0] + 9 * dx_:.1f},{e_[1]:.1f}L{e_[0]:.1f},{e_[1] + 4:.1f}Z" fill="{black}"/>')
@@ -5844,6 +5861,7 @@ def _t4_auto():
           (xa_, ya_, (so_, lo_), _), (xb_, yb_, _, _) = g_[0], g_[-1]
           uo_ = _rtg(lo_, (xa_, ya_)); wo_ = 3.6 if so_["pax"] else 1.6
           if (xb_ - xa_) * uo_[0] + (yb_ - ya_) * uo_[1] < 0: uo_ = (-uo_[0], -uo_[1])
+          D_ID.append(({"data-w": int(so_["way"])}, f"M{xa_ - uo_[0] * 12:.1f},{ya_ - uo_[1] * 12:.1f}L{xb_ + uo_[0] * 12:.1f},{yb_ + uo_[1] * 12:.1f}"))
           out.append(f'<path d="M{xa_ - uo_[0] * 12:.1f},{ya_ - uo_[1] * 12:.1f}L{xb_ + uo_[0] * 12:.1f},{yb_ + uo_[1] * 12:.1f}" stroke="{green if so_["pax"] else black}" stroke-width="{wo_}" fill="none"/>')
           no_ = (-uo_[1], uo_[0])
           for sg_ in (-1, 1):
@@ -5993,6 +6011,29 @@ if os.environ.get("SPUR_IDS"):        # Fehlersuche: Way-Nummern an die Gleisst�
         if len(_n) < 4 or i_ not in _sgw: continue
         _xy = list(zip(_n[0::2], _n[1::2])); mx_, my_ = _xy[len(_xy) // 2]
         out.append(f'<text x="{mx_:.1f}" y="{my_ - 2:.1f}" font-size="7" fill="#c00">{_sgw[i_]["way"]}{"/" + str(_sgw[i_]["ref"]) if _sgw[i_].get("ref") else ""}</text>')
+# ID1 (30.11.2026, REGELN Kopf «ID»): unsichtbare Schicht mit den OSM-IDs der gezeichneten Gleise und Knoten (osm_ids.py).
+# Fertige Gleislinien werden abschnittsweise dem Gleisstück zugeordnet, aus dem sie gezeichnet wurden (DBG/D_ERST wie
+# REGELN 1.21); Knoten mit derselben Lage wie das Netzmodell (<b>_netz.json). Zeichnung unverändert. cfg «osm_ids».
+if RU.get("osm_ids", True):
+    try:
+        import osm_ids as _OI
+        _sgw = {x["id"]: x for x in segs}
+        _ref = []
+        for i_, d_ in DBG + D_ERST:
+            sg_ = _sgw.get(i_)
+            if sg_ is None or not d_: continue
+            _ref.append(({"data-w": int(sg_["way"]), "data-gl": sg_["tags"].get("railway:track_ref")}, d_))
+        _ref += [(a_, d_, 1.0) for a_, d_ in D_ID if d_]
+        _farb = {c_.lower() for c_ in (green, black, MS_BRAUN, MS_COL)}
+        if os.environ.get("OSM_IDS_DUMP"): json.dump([[a_, d_] for a_, d_, *_ in _ref] + [[None, d_] for d_ in _OI.gleislinien(out, _farb)], open(os.environ["OSM_IDS_DUMP"], "w"))
+        _ab = _OI.zuordnen(_OI.gleislinien(out, _farb), _ref)
+        _knid = []; _segn = {n_ for sg_ in segs for n_ in sg_["nodes"]}
+        for n_, t_ in ntag.items():
+            if t_.get("railway") in ("switch", "buffer_stop", "railway_crossing") and n_ in home and n_ in SD and n_ in _segn:
+                _knid.append((n_, t_["railway"], NETZ_X.get(n_, STUMPF_X.get(n_, xpos(n_, SD[n_][0]))), ypos(n_)))
+        out.append(_OI.schicht(_ab, _knid))
+    except Exception as e_:
+        print("OSM-IDs:", e_)
 out.append("</svg>")
 open(CFG["out"], "w").write("\n".join(out))
 

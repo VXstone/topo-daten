@@ -103,6 +103,21 @@ auf der Karte steht dann der Link «Es gibt eine Alternative – hier klicken» 
 Sammlung `feedback` mit `von: "claude"` (violett, Marke «Claude»); Daniel setzt sie auf erledigt wie seine eigenen. Lage einer
 Weiche auf der Strecke im Register: Anteil längs der OSM-Strecke auf die gezeichnete Linie übertragen (`freie_strecke.json` `px`).
 
+**OSM-IDs im gezeichneten Plan (ID, seit 30.11., Entscheid D. Eckenstein «wir kommen doch langsam nicht mehr dran vorbei, dass du
+weisst, welches gezeichnete Element welches OSM-ID-Element ist», Schritt ID1).** Jeder Plan trägt am Ende eine **unsichtbare
+Schicht** `<g class="osm-ids">` (`code/osm_ids.py`, cfg `osm_ids`, Standard an): je gezeichneter Gleisabschnitt eine `polyline`
+mit `data-w` (OSM-Way; Handlinie `data-hand`: Ways ihrer Knoten), `data-gl` (Gleisnummer), im Regionalplan `data-r` (Strecke A|B)
+und `data-ebene` (Spurwechsel/Nebengleis der freien Strecke; `strecke` = Streckengleis mit `data-w="S"`, noch nicht je Gleis –
+die Ways der Strecke stehen in `<NAME>_freie_strecke.json` `strecken[].ways`); je Weiche/Prellbock/Kreuzung eine `ellipse` mit `data-n`, `data-t`. **Die Zeichnung ändert sich nicht**
+(Schicht ohne Farbe; Punkte nur mit Komma getrennt, damit Ausdehnungs-Muster sie nicht zählen; geprüft: alle Pläne Olten/NE
+ohne Schicht byte-gleich). Ein Codeweg: Bahnhofplan `spurplan_schema.py` (fertige Linien abschnittsweise dem Gleisstück
+zugeordnet, aus dem sie gezeichnet wurden, ≤ 7 px, auch Abgänge/Stummel/Handlinien), Regionalplan = Schichten der Bahnhofpläne
+(in `g[data-st]`) + freie Strecke `netz_lage.py` (Ways wie im Register HT8). Feedback-Seite: Klick nennt Gleis/Weiche mit OSM-Link,
+der Hinweis speichert sie (`punkte[].osm`), der Pin wird bei jedem Öffnen auf dieses Gleis gelegt. Messung `osm_ids.py <plan.svg>`:
+Länge mit ID / nur Strecke / ohne ID, Knoten mehrfach (= HT8a über IDs). **Fehlt noch (ID1b):** Typvorlagen `vorlage.py`
+(NE, 43 Pläne), `kreuzungsbahnhof.py` (Kerzers, Schicht weggelassen statt mitgedreht), feste Pläne (Basel/Bern, Vauseyon,
+Referenzen), Streckengleise je Gleis; Prüfungen lesen die IDs noch nicht; alte Pins hängen noch an Pixeln.
+
 **Bahnhofregister und Sperre «veraltet» (VR, seit 20.11., Entscheid D. Eckenstein «Regionen harmonisieren, OSM-Fehler
 erkennen»).** Jeder Bahnhof steht **einmal** im Register `spurplan/netz/bahnhoefe.json` (Schlüssel **SBB-Abkürzung**, dazu
 BPUIC, atlas-Koordinaten, OSM-Station, Linien, Regionen, Pläne mit Quelle/Workflow); Code-Commit und Fingerabdruck je Plan

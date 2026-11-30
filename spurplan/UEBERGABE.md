@@ -201,6 +201,16 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Sagliains, Klosters Platz, Basel, Bern, Thun, Solothurn, Konolfingen. Alle übrigen nur im Regionalplan (Baustein intern, keine Karte,
   Hinweise nur im Regionalplan; offene Pins auf wegfallenden Karten in den Regionalplan übertragen, nicht löschen).
   Erst danach T0-Rest (GG/HT-Messung nach Eichung, Abbau Kreuzungen).
+- [x] **ID1 OSM-IDs im gezeichneten Plan – 30.11. abends (REGELN Kopf «ID», Nachtrag ID1).** War: (Daniel 30.11. nach E1: «wir kommen doch
+  langsam nicht mehr dran vorbei, dass du weisst welches gezeichnete Element welches OSM-ID-Element ist»; Teil von T0, weil die Eichung
+  GG 3/20 und HT1–6 6/20 zum grossen Teil Zuordnungsfehler der Prüfung waren). Unsichtbare ID-Schicht je Plan, Seite zeigt ID beim Klick,
+  neue Pins hängen am Gleis. Zeichnung unverändert.
+- [ ] **ID1b IDs überall und Prüfungen auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1b: IDs überall und
+  Prüfungen auf IDs, mit Artefakt und Repo schreibend». (1) Lücken der Schicht schliessen (REGELN Kopf «ID» «fehlt noch»): `vorlage.py`
+  (NE-Typvorlagen, 43 Pläne), `kreuzungsbahnhof.py` (Schicht mitdrehen), Streckengleise je Gleis (Seite der OSM-Gleise quer zur Strecke).
+  (2) Prüfungen lesen IDs: HT8a = Node mehrfach in der Schicht (`osm_ids.messen`), GS «Kreuzung ohne OSM-Grund» = zwei Ways kreuzen sich
+  ohne gemeinsamen Knoten und ohne Niveautrennung; Inventur damit neu. (3) Alte Pins einmal umhängen (Way/Node der Fassung, auf der Daniel sie
+  setzte; Pins mit `anker` = Node schon bekannt). (4) Eichung GG und HT1–HT6 wiederholen (0a.2), erst dann Abbau der Inventur.
 - **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
 - [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
   ist bleibt parallel – schaffen wir es, Rabbit Holes zu durchbrechen?») – **vor L1b**. Einstieg: «Weiter mit UEBERGABE.md – Schritt M1:
