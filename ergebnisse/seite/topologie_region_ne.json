@@ -3,10 +3,10 @@
  "plan": "region_ne.svg",
  "weichen": 562,
  "orte": {
-  "plan": 217,
+  "plan": 215,
   "strecke": 5
  },
- "offen": 3,
+ "offen": 2,
  "stellen": [
   {
    "schluessel": "region_ne:HT8b:569100757",
@@ -22,52 +22,17 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    2140.2,
-    -401.3
+    2139.6,
+    -400.5
    ],
    "lagen": [
     [
-     2140.2,
-     -401.3
+     2139.6,
+     -400.5
     ]
    ],
    "osm": [
     "https://www.openstreetmap.org/node/569100757"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region_ne:HT8a:628087095",
-   "region": "region_ne",
-   "regel": "HT8a",
-   "text": "Weiche an zwei Orten gezeichnet",
-   "weichen": [
-    628087095,
-    628087097
-   ],
-   "orte": [
-    "plan:boudry",
-    "plan:colombier"
-   ],
-   "strecke": "Boudry–Colombier",
-   "grund": null,
-   "lage": [
-    -1966.7,
-    950.1
-   ],
-   "lagen": [
-    [
-     -1966.7,
-     950.1
-    ],
-    [
-     -1949.9,
-     945.3
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/628087095",
-    "https://www.openstreetmap.org/node/628087097"
    ],
    "status": "offen"
   },
@@ -86,17 +51,17 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    -437.0,
-    -695.1
+    -437.6,
+    -694.2
    ],
    "lagen": [
     [
-     -437.0,
-     -695.1
+     -437.6,
+     -694.2
     ],
     [
-     -444.9,
-     -687.2
+     -445.5,
+     -686.3
     ]
    ],
    "osm": [
@@ -2494,7 +2459,6 @@
    "lat": 46.9627761,
    "lon": 6.8411392,
    "orte": [
-    "plan:boudry",
     "plan:colombier"
    ],
    "gleise": [
@@ -2505,15 +2469,13 @@
    "hauptgleis": true,
    "strecke": "Boudry–Colombier",
    "_si": 27,
-   "abstand_strecke_m": 0,
-   "befund": "HT8a"
+   "abstand_strecke_m": 0
   },
   {
    "id": 628087097,
    "lat": 46.9630306,
    "lon": 6.8422196,
    "orte": [
-    "plan:boudry",
     "plan:colombier"
    ],
    "gleise": [
@@ -2524,8 +2486,7 @@
    "hauptgleis": true,
    "strecke": "Boudry–Colombier",
    "_si": 27,
-   "abstand_strecke_m": 5,
-   "befund": "HT8a"
+   "abstand_strecke_m": 5
   },
   {
    "id": 628087128,

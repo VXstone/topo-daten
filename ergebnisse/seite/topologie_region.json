@@ -6,7 +6,7 @@
   "plan": 232,
   "strecke": 22
  },
- "offen": 8,
+ "offen": 6,
  "stellen": [
   {
    "schluessel": "region:HT8b:331918720",
@@ -105,42 +105,6 @@
    "status": "offen"
   },
   {
-   "schluessel": "region:HT8d:1510193403",
-   "region": "region",
-   "regel": "HT8d",
-   "text": "Spurwechsel geteilt (Planrand schneidet ihn)",
-   "weichen": [
-    1510193403,
-    1510193404
-   ],
-   "orte": [
-    "plan:olten"
-   ],
-   "strecke": "Olten–Tecknau",
-   "grund": [
-    "Spurwechsel 137711933: Weiche 1510193403 ['plan:olten'], Weiche 1510193404 ['nirgends']"
-   ],
-   "lage": [
-    -16.0,
-    -408.7
-   ],
-   "lagen": [
-    [
-     -16.0,
-     -408.7
-    ],
-    [
-     -16.0,
-     -483.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1510193403",
-    "https://www.openstreetmap.org/node/1510193404"
-   ],
-   "status": "offen"
-  },
-  {
    "schluessel": "region:HT8b:2055108102",
    "region": "region",
    "regel": "HT8b",
@@ -193,42 +157,6 @@
    ],
    "osm": [
     "https://www.openstreetmap.org/node/2055108111"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT8d:3736070797",
-   "region": "region",
-   "regel": "HT8d",
-   "text": "Spurwechsel geteilt (Planrand schneidet ihn)",
-   "weichen": [
-    3736070797,
-    3736070800
-   ],
-   "orte": [
-    "plan:schonenwerd"
-   ],
-   "strecke": "Schönenwerd–Aarau",
-   "grund": [
-    "Spurwechsel 369861204: Weiche 3736070800 ['nirgends'], Weiche 3736070797 ['plan:schonenwerd']"
-   ],
-   "lage": [
-    2034.8,
-    -551.6
-   ],
-   "lagen": [
-    [
-     2034.8,
-     -551.6
-    ],
-    [
-     2202.4,
-     -551.6
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/3736070797",
-    "https://www.openstreetmap.org/node/3736070800"
    ],
    "status": "offen"
   },
@@ -2254,11 +2182,7 @@
    "hauptgleis": true,
    "strecke": "Olten–Tecknau",
    "_si": 14,
-   "abstand_strecke_m": 3,
-   "befund": "HT8d",
-   "grund": [
-    "Spurwechsel 137711933: Weiche 1510193403 ['plan:olten'], Weiche 1510193404 ['nirgends']"
-   ]
+   "abstand_strecke_m": 3
   },
   {
    "id": 1510193404,
@@ -2275,11 +2199,7 @@
    "hauptgleis": true,
    "strecke": "Olten–Tecknau",
    "_si": 14,
-   "abstand_strecke_m": 1,
-   "befund": "HT8d",
-   "grund": [
-    "Spurwechsel 137711933: Weiche 1510193403 ['plan:olten'], Weiche 1510193404 ['nirgends']"
-   ]
+   "abstand_strecke_m": 1
   },
   {
    "id": 1510193406,
@@ -4045,11 +3965,7 @@
    "hauptgleis": true,
    "strecke": "Schönenwerd–Aarau",
    "_si": 20,
-   "abstand_strecke_m": 0,
-   "befund": "HT8d",
-   "grund": [
-    "Spurwechsel 369861204: Weiche 3736070800 ['nirgends'], Weiche 3736070797 ['plan:schonenwerd']"
-   ]
+   "abstand_strecke_m": 0
   },
   {
    "id": 3736070800,
@@ -4066,11 +3982,7 @@
    "hauptgleis": true,
    "strecke": "Schönenwerd–Aarau",
    "_si": 20,
-   "abstand_strecke_m": 4,
-   "befund": "HT8d",
-   "grund": [
-    "Spurwechsel 369861204: Weiche 3736070800 ['nirgends'], Weiche 3736070797 ['plan:schonenwerd']"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 3736070802,
