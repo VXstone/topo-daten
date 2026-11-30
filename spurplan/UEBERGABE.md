@@ -180,8 +180,8 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   **Stand 29.11. spät (Teil 1, v191):** (0)/(1) erledigt – Register `topologie_register.py` + `topologie_orte.py` (eine Funktion), HT8a–d,
   netz_lage zeichnet nichts doppelt; (2) Karte «Topologie-Inventur» (offen 743: Kreuzungen 141, Gleis auf Gleis 143, Weichen-Orte 23,
   Fahrwege 317, lose Enden 119) + Artefakt «Topologie-Inventur – Bilder» (Galerie, lokal aus `inventur.json` + Plänen gebaut);
-  Daniels Topologie-Pins = Zeilen (`topologie_hinweise.json`). Offen: (3) Sperre absolut (Daniel fragen: blockiert sonst jede
-  Veröffentlichung) und (4) Abbau nach Fehlerart, zuerst Kreuzungen. **Nächster Teil T0b:** Messung an Daniels Auge eichen
+  Daniels Topologie-Pins = Zeilen (`topologie_hinweise.json`). (3) entschieden 30.11.: **keine** Sperre durch die Inventur
+  (REGELN Kopf «HT8»), dafür Link «Alternative» und Claude-Pins. Offen: (4) Abbau nach Fehlerart, zuerst Kreuzungen. **Nächster Teil T0b:** Messung an Daniels Auge eichen
   (Stichprobe je Fehlerart, 0a.2), dann Abbau Weichen-Orte (HT8: Colombier/Boudry, Rothrist Ost, Olten/Hauenstein geteilt) und Kreuzungen.
 - **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
 - [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel

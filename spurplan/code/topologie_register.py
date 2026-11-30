@@ -74,20 +74,20 @@ REFS = {(s["a"], s["b"]): set(s.get("refs", [])) for s in FS["strecken"]}
 def strecke_von(p, n=None):
     """nächste gezeichnete Strecke; eine Weiche an einer anderen Linie (eigene Liniennummer, z. B. 717 als Abgang neben
     der SZU, REGELN 2.15) gehört nicht zu dieser Strecke"""
-    best = (1e9, None, None)
-    for a, b, pl in STR:
+    best = (1e9, None, None, None)
+    for i_, (a, b, pl) in enumerate(STR):
         if n is not None and REFS.get((a, b)):
             rf = {WAYS[w]["tags"].get("ref") for w in INC[n] if hauptgleis(w) and WAYS[w]["tags"].get("ref")}
             if rf and not rf & REFS[(a, b)]: continue
         d = dist_poly(p, pl)
-        if d < best[0]: best = (d, a, b)
+        if d < best[0]: best = (d, a, b, i_)
     return best
 reg = []
 for n in sorted(SW):
     p = GEO[n]; orte = sorted(set(ORT.get(n, [])))
-    d, a, b = strecke_von(p, n)
+    d, a, b, si = strecke_von(p, n)
     e = dict(id=n, lat=p[0], lon=p[1], orte=[f"{k}:{v}" for k, v in orte], gleise=sorted(INC[n]),
-             hauptgleis=any(hauptgleis(w) for w in INC[n]), strecke=f"{a}–{b}" if a else None, abstand_strecke_m=round(d))
+             hauptgleis=any(hauptgleis(w) for w in INC[n]), strecke=f"{a}–{b}" if a else None, _si=si, abstand_strecke_m=round(d))
     if len(orte) >= 2: e["befund"] = "HT8a"
     elif not orte and (FEHLEN.get(n) or d < 40): e["befund"] = "HT8b"; e["grund"] = FEHLEN.get(n) or ["an keinem Ort gezeichnet"]
     reg.append(e)
@@ -156,6 +156,22 @@ def lage(e):
     pl = [o.split(":", 1)[1] for o in e.get("orte", []) if o.startswith("plan:")]
     exakt = [PLANXY[(p, e["id"])] for p in pl if (p, e.get("id")) in PLANXY] + [ZXY[w] for w in e.get("gleise", []) if w in ZXY]
     if exakt: return exakt[0]
+    # Strecke: Anteil längs der OSM-Strecke auf die gezeichnete Linie übertragen (erste Linie der Strecke, von a nach b)
+    if e.get("strecke") and e.get("lat") is not None:
+        a, b = e["strecke"].split("–", 1)
+        st = FS["strecken"][e["_si"]] if e.get("_si") is not None else None
+        st = st if st and st.get("px") else None
+        if st:
+            pl_ = st["ll"]; cum = [0.0]
+            for u, v in zip(pl_, pl_[1:]): cum.append(cum[-1] + dist_m(u, v))
+            i = min(range(len(pl_)), key=lambda j: dist_m(pl_[j], (e["lat"], e["lon"]))); t = cum[i] / (cum[-1] or 1)
+            px = st["px"]; cp = [0.0]
+            for u, v in zip(px, px[1:]): cp.append(cp[-1] + math.dist(u, v))
+            z = t * cp[-1]
+            for j in range(1, len(px)):
+                if cp[j] >= z:
+                    f = (z - cp[j - 1]) / ((cp[j] - cp[j - 1]) or 1)
+                    return (round(px[j - 1][0] + f * (px[j][0] - px[j - 1][0]), 1), round(px[j - 1][1] + f * (px[j][1] - px[j - 1][1]), 1))
     pts = [MITTE[p] for p in pl if p in MITTE]
     if not pts and e.get("strecke"):
         a, b = e["strecke"].split("–", 1)

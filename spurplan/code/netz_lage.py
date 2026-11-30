@@ -2091,11 +2091,16 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{minx:.0f} {miny:.0f} 
        f'<text x="{maxx - 40:.0f}" y="{maxy - 20:.0f}" font-size="12" text-anchor="end" fill="#888">Gleisdaten © OpenStreetMap-Mitwirkende (ODbL) · schematisch, nicht massstäblich</text></svg>')
 open(OUTF, "w").write(svg)
 if "_R" in globals() and "--pruefen" not in sys.argv:       # T0: Register-Eingang (Strecken in lat/lon, Zeichnung freie Strecke, Pläne)
+    def _a_zuerst(r_, P_):          # Streckenpolygon von a nach b (wie die gezeichnete Linie «px»)
+        A_ = (nodes[r_["a"]]["x"], nodes[r_["a"]]["y"])
+        return P_ if math.dist(P_[0], A_) <= math.dist(P_[-1], A_) else P_[::-1]
     _ll = lambda q_: [round((q_[1] + _OV[1]) / 110540 + _LAT0, 7), round((q_[0] + _OV[0]) / _KX + _LON0, 7)]
     json.dump(dict(osm=_OSM_F, plaene=sorted({nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")}),
                    plan_von_knoten={nodes[n_]["name"]: nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")},
                    strecken=[dict(a=nodes[r_["a"]]["name"], b=nodes[r_["b"]]["name"], gleise=r_["tracks"],
-                                  refs=sorted({str(f_) for e_ in r_["edges"] for f_ in e_.get("refs", []) if f_}), ll=[_ll(q_) for q_ in _RPT[id(r_)][::max(1, len(_RPT[id(r_)]) // 400)]])
+                                  refs=sorted({str(f_) for e_ in r_["edges"] for f_ in e_.get("refs", []) if f_}),
+                                  px=next(([[round(float(q_[0]), 1), round(float(q_[1]), 1)] for q_ in (L_[0] if math.dist(L_[0][0], pos[r_["a"]]) <= math.dist(L_[0][-1], pos[r_["a"]]) else L_[0][::-1])]
+                                           for r2_, L_, _c, _w in RLINES if r2_ is r_ and L_ and len(L_[0]) > 1), None), ll=[_ll(q_) for q_ in _a_zuerst(r_, _RPT[id(r_)])[::max(1, len(_RPT[id(r_)]) // 400)]])
                              for r_ in routes if id(r_) in _RPT and len(_RPT[id(r_)]) > 1],
                    zeichnung=ZFS), open(f"{NAME}_freie_strecke.json", "w"), ensure_ascii=False)
 print("ok", round(W), round(H))

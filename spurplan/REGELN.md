@@ -95,7 +95,12 @@ Strecke) · **HT8b** Weiche an der gezeichneten Strecke (≤ 40 m, gleiche Linie
 verschiedenen Orten (Planrand schneidet ihn). **Topologie-Inventur** (`code/topologie_inventur.py`, Workflow `seite`, Karte
 «Topologie-Inventur»): alle Stellen aller Pläne mit GS, HT7 (Kreuzungen), GG, HT8, HT1–HT6, GE – **absolut, ohne Basis**; offen,
 bis behoben oder von Daniel als Ausnahme bestätigt (`spurplan/topologie_ausnahmen.json`, Schlüssel der Zeile, Grund, Datum).
-Solange sie nicht leer ist, kein anderer Schritt (CLAUDE.md Punkt 6).
+Solange sie nicht leer ist, kein anderer Schritt (CLAUDE.md Punkt 6). **Die Inventur sperrt die Veröffentlichung nicht** (Entscheid
+D. Eckenstein 30.11.: «sonst seh ich ja nicht, was der Code macht»): G0/HT bleiben «kein neuer Befund» mit Vorschau-Karte (W0);
+auf der Karte steht dann der Link «Es gibt eine Alternative – hier klicken» zur Vorschau und zurück (`seite.html`). **Claude-Pins**
+(30.11.): Stellen, die Claude Daniel zeigen will (behoben – bitte ansehen, offene Inventur-Zeile, Frage), setzt Claude als Pin in die
+Sammlung `feedback` mit `von: "claude"` (violett, Marke «Claude»); Daniel setzt sie auf erledigt wie seine eigenen. Lage einer
+Weiche auf der Strecke im Register: Anteil längs der OSM-Strecke auf die gezeichnete Linie übertragen (`freie_strecke.json` `px`).
 
 **Bahnhofregister und Sperre «veraltet» (VR, seit 20.11., Entscheid D. Eckenstein «Regionen harmonisieren, OSM-Fehler
 erkennen»).** Jeder Bahnhof steht **einmal** im Register `spurplan/netz/bahnhoefe.json` (Schlüssel **SBB-Abkürzung**, dazu
