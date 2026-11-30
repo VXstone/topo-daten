@@ -65,10 +65,9 @@ Topologie-Inventur: offen 738 (Kreuzungen 141, Gleis auf Gleis 143, Weichen-Orte
 index.html 2305 KB, 152 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:231: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region_ne                    veröffentlicht                      6 Stellen  vermutlich besser  G2 30→29
 region_mob                   veröffentlicht                      4 Stellen  schlechter?  G2 18→17, GE 23→22, W53 5→6 (Wunsch-Summe +6)
 region_vereina               veröffentlicht                     12 Stellen  Fehler? Topologie  GE 2→1, GS 1→2, W53 5→4 (Wunsch-Summe -6)
-wirkung                      veröffentlicht                      3 Stellen  gleichwertig  
+wirkung                      veröffentlicht                      2 Stellen  gleichwertig  
 olten_hammer                 bestätigt 2026-11-07               12 Stellen  vermutlich besser  W56 4→2, W59 4→1 (Wunsch-Summe -6)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   17 Stellen  vermutlich besser  G2 0→1, G6 1→0, VB2 6→5, W56 4→1, W59 10→3 (Wunsch-Summe -9)
 zofingen                     bestätigt 2026-11-08                3 Stellen  vermutlich besser  VA2 2→0, VB1 3→1
@@ -94,6 +93,6 @@ onnens_bonvillars            Archivbeginn (Abnahme 2026-10-26)    9 Stellen  ver
 grandson                     Archivbeginn (Abnahme 2026-10-20)    6 Stellen  vermutlich besser  G2 0→1, VB1 5→0, VB2 2→0
 travers                      Archivbeginn (Abnahme 2026-10-15)    9 Stellen  vermutlich besser  VB2 3→0, W59 1→0
 chambrelien                  Archivbeginn (Abnahme 2026-10-20)    4 Stellen  vermutlich besser  G2 1→0, T7 0→1, VB1 1→0 (Wunsch-Summe +8)
-Regression: 149 Pläne, 29 geändert {'vermutlich besser': 26, 'schlechter?': 1, 'Fehler? Topologie': 1, 'gleichwertig': 1}
+Regression: 149 Pläne, 28 geändert {'schlechter?': 1, 'Fehler? Topologie': 1, 'gleichwertig': 1, 'vermutlich besser': 25}
 Ausnahmen: 920 Einträge, 125 Orte: {'Schalter': 358, 'Ortswissen': 245, 'Geometrie': 192, 'Typvorlage': 125} | ohne Grund: 0
 Vorschau: 2 Pläne – region_mob (G0 GT 0→1); region_vereina (G0 GS 1→2)

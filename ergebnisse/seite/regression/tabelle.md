@@ -1,10 +1,10 @@
-149 Pläne, 29 geändert: 26 vermutlich besser, 1 schlechter?, 1 Fehler? Topologie, 1 gleichwertig
+149 Pläne, 28 geändert: 1 schlechter?, 1 Fehler? Topologie, 1 gleichwertig, 25 vermutlich besser
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
 | region_vereina | Region | veröffentlicht | 12 | Fehler? Topologie | GE 2→1, GS 1→2, W53 5→4 (Wunsch-Summe -6) | **GS 2 (Basis 1)** · GG 5 · GQ 1 · GT 2 · GE 1 | 0 | 2026-11-29T21:16 |
 | region_mob | Region | veröffentlicht | 4 | schlechter? | G2 18→17, GE 23→22, W53 5→6 (Wunsch-Summe +6) | GS 3 · GG 3 · GQ 1 · GP 2 · **GT 1 (Basis 0)** · GE 22 | 0 | 2026-11-29T21:26 |
-| wirkung | Werkzeugkasten | veröffentlicht | 3 | gleichwertig |  |  | – | 2026-11-30T09:19 |
+| wirkung | Werkzeugkasten | veröffentlicht | 2 | gleichwertig |  |  | – | 2026-11-30T09:19 |
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 17 | vermutlich besser | G2 0→1, G6 1→0, VB2 6→5, W56 4→1, W59 10→3 (Wunsch-Summe -9) | GS 2 · GG 1 · GQ 1 · GT 2 | HT1 2 · HT2 4 · HT5 5 | 2026-11-23T22:28 |
 | tecknau | Olten 4 · Hauenstein | bestätigt 2026-11-07 | 14 | vermutlich besser | W56 1→0, W59 3→2 (Wunsch-Summe -3) | 0 | HT2 1 · HT5 2 | 2026-11-23T22:28 |
 | olten_hammer | Olten 1 · Knoten Olten | bestätigt 2026-11-07 | 12 | vermutlich besser | W56 4→2, W59 4→1 (Wunsch-Summe -6) | 0 | 0 | 2026-11-24T05:54 |
@@ -30,7 +30,6 @@
 | saint_blaise_lac | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-15) | 1 | vermutlich besser | G2 0→1, T7 4→3, VB1 3→0, VB2 2→0 (Wunsch-Summe -8) | 0 | 0 | 2026-11-21T15:24 |
 | le_landeron | NE 5 · Neuchâtel – Biel | Archivbeginn (Abnahme 2026-10-20) | 1 | vermutlich besser | G2 0→1, T7 2→3, VB1 2→0, VB2 6→0 (Wunsch-Summe +8) | 0 | 0 | 2026-11-21T15:24 |
 | colombier | NE 6 · Neuchâtel – Yverdon | Archivbeginn (Abnahme 2026-10-16) | 1 | vermutlich besser | VC1 3→0, W56 6→5, W59 1→0 (Wunsch-Summe -3) | 0 | 0 | 2026-11-23T21:35 |
-| region_ne | Region | veröffentlicht | 6 | vermutlich besser | G2 30→29 | GS 1 · GG 2 · GQ 1 · GE 3 | HT7 1 | 2026-11-30T09:19 |
 
 Grundprüfung G0 aller Pläne: `ergebnisse/seite/grundpruefung/grundpruefung.md`
 Hauptgleis-Topologie HT aller Pläne mit Netzmodell: `ergebnisse/seite/hauptgleis/hauptgleis.md`
