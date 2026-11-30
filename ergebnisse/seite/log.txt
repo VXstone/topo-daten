@@ -1,6 +1,6 @@
 44 Felder
 18 Einträge
-index.html 2141 KB, 150 Pläne
+index.html 2142 KB, 150 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    G6,MX,VB1,VB2,W1,W2       19.2  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -61,73 +61,39 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
 index.html 2157 KB, 151 Pläne
-Topologie-Inventur: offen 740 (Kreuzungen 141, Gleis auf Gleis 143, Weichen-Orte 20, Fahrwege wie OSM 317, lose Enden 119), Ausnahmen 0
-index.html 2319 KB, 152 Pläne
+Topologie-Inventur: offen 738 (Kreuzungen 141, Gleis auf Gleis 143, Weichen-Orte 18, Fahrwege wie OSM 317, lose Enden 119), Ausnahmen 0
+index.html 2318 KB, 152 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:231: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region_ne                    veröffentlicht                      6 Stellen  vermutlich besser  G2 30→29
 region_mob                   veröffentlicht                      4 Stellen  schlechter?  G2 18→17, GE 23→22, W53 5→6 (Wunsch-Summe +6)
 region_vereina               veröffentlicht                     12 Stellen  Fehler? Topologie  GE 2→1, GS 1→2, W53 5→4 (Wunsch-Summe -6)
 wirkung                      veröffentlicht                      3 Stellen  gleichwertig  
-olten                        bestätigt 2026-11-08                0 Stellen  vermutlich besser  VB1 13→10, VB2 25→21
 olten_hammer                 bestätigt 2026-11-07               12 Stellen  vermutlich besser  W56 4→2, W59 4→1 (Wunsch-Summe -6)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   17 Stellen  vermutlich besser  G2 0→1, G6 1→0, VB2 6→5, W56 4→1, W59 10→3 (Wunsch-Summe -9)
 zofingen                     bestätigt 2026-11-08                3 Stellen  vermutlich besser  VA2 2→0, VB1 3→1
 tecknau                      bestätigt 2026-11-07               14 Stellen  vermutlich besser  W56 1→0, W59 3→2 (Wunsch-Summe -3)
-laufelfingen                 bestätigt 2026-11-07                0 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  vermutlich besser  GG 3→1, VA2 4→0, VC1 2→0, VD1 3→1
-saint_blaise_lac             Archivbeginn (Abnahme 2026-10-15)    1 Stellen  schlechter?  G2 0→1, T7 4→3 (Wunsch-Summe -8) · OSM VD1 1 (kein Alt-Stand)
-marin_epagnier               Archivbeginn (Abnahme 2026-10-15)    1 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-zihlbruecke                  Archivbeginn (Abnahme 2026-10-15)    4 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-gampelen                     Archivbeginn (Abnahme 2026-10-15)   11 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-muntschemier                 Archivbeginn (Abnahme 2026-10-16)    1 Stellen  gleichwertig  OSM VB1 2, VD1 1 (kein Alt-Stand)
-gummenen                     Archivbeginn (Abnahme 2026-10-17)    1 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-rosshausern                  Archivbeginn (Abnahme 2026-10-20)    6 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-riedbach                     Archivbeginn (Abnahme 2026-10-20)    5 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-bern_brunnen_westside        Archivbeginn (Abnahme 2026-10-20)    3 Stellen  gleichwertig  OSM VB1 3 (kein Alt-Stand)
-sugiez                       Archivbeginn (Abnahme 2026-10-16)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-muntelier_lowenberg          Archivbeginn (Abnahme 2026-10-16)    2 Stellen  gleichwertig  OSM VA1 1, VB1 4 (kein Alt-Stand)
-kallnach                     Archivbeginn (Abnahme 2026-10-20)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-fraschels                    Archivbeginn (Abnahme 2026-10-19)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-kerzers_papiliorama          Archivbeginn (Abnahme 2026-10-19)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-galmiz                       Archivbeginn (Abnahme 2026-10-16)    0 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-faoug                        Archivbeginn (Abnahme 2026-10-16)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-avenches                     Archivbeginn (Abnahme 2026-10-19)    4 Stellen  schlechter?  W56 0→2 (Wunsch-Summe +6) · OSM VB1 1 (kein Alt-Stand)
-domdidier                    Archivbeginn (Abnahme 2026-10-19)    1 Stellen  gleichwertig  OSM VB1 2 (kein Alt-Stand)
-dompierre                    Archivbeginn (Abnahme 2026-10-19)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-munchenwiler_courgevaux      Archivbeginn (Abnahme 2026-10-20)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-cressier_fr                  Archivbeginn (Abnahme 2026-10-20)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-courtepin                    Archivbeginn (Abnahme 2026-10-20)    1 Stellen  gleichwertig  OSM VB2 1, VD1 1 (kein Alt-Stand)
-pensier                      Archivbeginn (Abnahme 2026-10-20)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-saint_blaise_cff             Archivbeginn (Abnahme 2026-10-15)    9 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-cornaux                      Archivbeginn (Abnahme 2026-10-15)    4 Stellen  gleichwertig  OSM VD1 4 (kein Alt-Stand)
-cressier                     Archivbeginn (Abnahme 2026-10-15)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-le_landeron                  Archivbeginn (Abnahme 2026-10-20)    2 Stellen  schlechter?  G2 0→1, T7 2→3 (Wunsch-Summe +8) · OSM VD1 1 (kein Alt-Stand)
-la_neuveville                Archivbeginn (Abnahme 2026-10-15)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-ligerz                       Archivbeginn (Abnahme 2026-10-17)    5 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-twann                        Archivbeginn (Abnahme 2026-10-15)    5 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-tuscherz                     Archivbeginn (Abnahme 2026-10-26)    2 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-serrieres                    Archivbeginn (Abnahme 2026-10-15)    3 Stellen  gleichwertig  OSM VA1 3, VB1 3 (kein Alt-Stand)
-auvernier                    Archivbeginn (Abnahme 2026-10-20)   14 Stellen  gleichwertig  OSM VB1 1, VD1 1 (kein Alt-Stand)
-colombier                    Archivbeginn (Abnahme 2026-10-16)    7 Stellen  vermutlich besser  W56 6→5, W59 1→0 (Wunsch-Summe -3) · OSM ok (kein Alt-Stand)
-boudry                       Archivbeginn (Abnahme 2026-10-15)    5 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-bevaix                       Archivbeginn (Abnahme 2026-10-20)    2 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-gorgier_saint_aubin          Archivbeginn (Abnahme 2026-10-20)    4 Stellen  schlechter?  G2 1→3, T7 0→2 (Wunsch-Summe +16) · OSM VD1 2 (kein Alt-Stand)
-onnens_bonvillars            Archivbeginn (Abnahme 2026-10-26)    9 Stellen  schlechter?  G2 1→2, W56 5→1, W59 6→1 (Wunsch-Summe -12) · OSM VA1 1, VA2 1, VB1 1, VD1 1 (kein Alt-Stand)
-concise                      Archivbeginn (Abnahme 2026-10-20)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-grandson                     Archivbeginn (Abnahme 2026-10-20)    6 Stellen  schlechter?  G2 0→1 · OSM ok (kein Alt-Stand)
-bole                         Archivbeginn (Abnahme 2026-10-20)    3 Stellen  schlechter?  W56 6→7 (Wunsch-Summe +3) · OSM VB1 2 (kein Alt-Stand)
-champ_du_moulin              Archivbeginn (Abnahme 2026-10-15)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-noiraigue                    Archivbeginn (Abnahme 2026-10-15)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-travers                      Archivbeginn (Abnahme 2026-10-15)    9 Stellen  vermutlich besser  W59 1→0 · OSM ok (kein Alt-Stand)
-la_presta_mines_d_asphalte   Archivbeginn (Abnahme 2026-10-19)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-couvet                       Archivbeginn (Abnahme 2026-10-20)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-motiers                      Archivbeginn (Abnahme 2026-10-20)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-les_deurres                  Archivbeginn (Abnahme 2026-10-20)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-corcelles_peseux             Archivbeginn (Abnahme 2026-10-15)    0 Stellen  gleichwertig  OSM ok (kein Alt-Stand)
-chambrelien                  Archivbeginn (Abnahme 2026-10-20)    5 Stellen  schlechter?  G2 1→0, T7 0→1 (Wunsch-Summe +8) · OSM VA1 1 (kein Alt-Stand)
-les_geneveys_sur_coffrane    Archivbeginn (Abnahme 2026-10-19)    1 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-les_hauts_geneveys           Archivbeginn (Abnahme 2026-10-20)    2 Stellen  gleichwertig  OSM VD1 1 (kein Alt-Stand)
-Regression: 149 Pläne, 49 geändert {'vermutlich besser': 8, 'schlechter?': 9, 'Fehler? Topologie': 1, 'gleichwertig': 31}
+saint_blaise_lac             Archivbeginn (Abnahme 2026-10-15)    1 Stellen  vermutlich besser  G2 0→1, T7 4→3, VB1 3→0, VB2 2→0 (Wunsch-Summe -8)
+zihlbruecke                  Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  VB1 1→0, VB2 1→0
+gampelen                     Archivbeginn (Abnahme 2026-10-15)   11 Stellen  vermutlich besser  VB2 2→0
+rosshausern                  Archivbeginn (Abnahme 2026-10-20)    6 Stellen  vermutlich besser  VB1 4→0, VB2 2→0
+riedbach                     Archivbeginn (Abnahme 2026-10-20)    5 Stellen  vermutlich besser  VB1 4→0, VB2 7→0
+bern_brunnen_westside        Archivbeginn (Abnahme 2026-10-20)    3 Stellen  vermutlich besser  VB1 10→3, VB2 4→0
+avenches                     Archivbeginn (Abnahme 2026-10-19)    4 Stellen  vermutlich besser  VB1 6→1, VB2 2→0, VD1 1→0, W56 0→2 (Wunsch-Summe +6)
+saint_blaise_cff             Archivbeginn (Abnahme 2026-10-15)    9 Stellen  vermutlich besser  VB2 4→0
+le_landeron                  Archivbeginn (Abnahme 2026-10-20)    1 Stellen  vermutlich besser  G2 0→1, T7 2→3, VB1 2→0, VB2 6→0 (Wunsch-Summe +8)
+ligerz                       Archivbeginn (Abnahme 2026-10-17)    5 Stellen  vermutlich besser  VB1 2→0, VB2 1→0
+tuscherz                     Archivbeginn (Abnahme 2026-10-26)    2 Stellen  vermutlich besser  VB1 4→0, VB2 4→0
+serrieres                    Archivbeginn (Abnahme 2026-10-15)    3 Stellen  vermutlich besser  VB1 6→3, VB2 4→0
+colombier                    Archivbeginn (Abnahme 2026-10-16)    1 Stellen  vermutlich besser  VC1 3→0, W56 6→5, W59 1→0 (Wunsch-Summe -3)
+boudry                       Archivbeginn (Abnahme 2026-10-15)    5 Stellen  vermutlich besser  VB1 2→0, VB2 1→0
+bevaix                       Archivbeginn (Abnahme 2026-10-20)    2 Stellen  vermutlich besser  VB1 4→0, VB2 4→0
+gorgier_saint_aubin          Archivbeginn (Abnahme 2026-10-20)    2 Stellen  vermutlich besser  G2 1→3, T7 0→2, VB1 5→0, VB2 4→0 (Wunsch-Summe +16)
+onnens_bonvillars            Archivbeginn (Abnahme 2026-10-26)    9 Stellen  vermutlich besser  VB1 2→1, W56 5→1, W59 6→1 (Wunsch-Summe -12)
+grandson                     Archivbeginn (Abnahme 2026-10-20)    6 Stellen  vermutlich besser  G2 0→1, VB1 5→0, VB2 2→0
+travers                      Archivbeginn (Abnahme 2026-10-15)    9 Stellen  vermutlich besser  VB2 3→0, W59 1→0
+chambrelien                  Archivbeginn (Abnahme 2026-10-20)    4 Stellen  vermutlich besser  G2 1→0, T7 0→1, VB1 1→0 (Wunsch-Summe +8)
+Regression: 149 Pläne, 29 geändert {'vermutlich besser': 26, 'schlechter?': 1, 'Fehler? Topologie': 1, 'gleichwertig': 1}
 Ausnahmen: 920 Einträge, 125 Orte: {'Schalter': 358, 'Ortswissen': 245, 'Geometrie': 192, 'Typvorlage': 125} | ohne Grund: 0
 Vorschau: 2 Pläne – region_mob (G0 GT 0→1); region_vereina (G0 GS 1→2)

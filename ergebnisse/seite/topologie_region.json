@@ -4,9 +4,9 @@
  "weichen": 286,
  "orte": {
   "plan": 232,
-  "strecke": 22
+  "strecke": 23
  },
- "offen": 6,
+ "offen": 4,
  "stellen": [
   {
    "schluessel": "region:HT8b:331918720",
@@ -48,8 +48,7 @@
    "regel": "HT8b",
    "text": "Weiche fehlt im Plan",
    "weichen": [
-    331919008,
-    2055108106
+    331919008
    ],
    "orte": [],
    "strecke": "Aarburg-Oftringen–Abzweig",
@@ -64,15 +63,10 @@
     [
      44.5,
      920.5
-    ],
-    [
-     34.5,
-     929.9
     ]
    ],
    "osm": [
-    "https://www.openstreetmap.org/node/331919008",
-    "https://www.openstreetmap.org/node/2055108106"
+    "https://www.openstreetmap.org/node/331919008"
    ],
    "status": "offen"
   },
@@ -105,34 +99,6 @@
    "status": "offen"
   },
   {
-   "schluessel": "region:HT8b:2055108102",
-   "region": "region",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    2055108102
-   ],
-   "orte": [],
-   "strecke": "Zofingen–Abzweig",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    34.5,
-    934.6
-   ],
-   "lagen": [
-    [
-     34.5,
-     934.6
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/2055108102"
-   ],
-   "status": "offen"
-  },
-  {
    "schluessel": "region:HT8b:2055108111",
    "region": "region",
    "regel": "HT8b",
@@ -158,30 +124,6 @@
    "osm": [
     "https://www.openstreetmap.org/node/2055108111"
    ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT8c:Zofingen–Abzweig",
-   "region": "region",
-   "regel": "HT8c",
-   "text": "Spurwechsel von Hand ohne OSM-Weiche",
-   "weichen": [],
-   "orte": [
-    "strecke:Zofingen–Abzweig"
-   ],
-   "strecke": "Zofingen–Abzweig",
-   "grund": null,
-   "lage": [
-    37.5,
-    1223.0
-   ],
-   "lagen": [
-    [
-     37.5,
-     1223.0
-    ]
-   ],
-   "osm": [],
    "status": "offen"
   }
  ],
@@ -3088,7 +3030,9 @@
    "id": 2055108102,
    "lat": 47.3114223,
    "lon": 7.9196201,
-   "orte": [],
+   "orte": [
+    "strecke:Zofingen–Abzweig"
+   ],
    "gleise": [
     195005894,
     195005904,
@@ -3097,17 +3041,15 @@
    "hauptgleis": true,
    "strecke": "Zofingen–Abzweig",
    "_si": 9,
-   "abstand_strecke_m": 1,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 1
   },
   {
    "id": 2055108106,
    "lat": 47.3121052,
    "lon": 7.9186889,
-   "orte": [],
+   "orte": [
+    "strecke:Zofingen–Abzweig"
+   ],
    "gleise": [
     195005894,
     195005903,
@@ -3116,11 +3058,7 @@
    "hauptgleis": true,
    "strecke": "Zofingen–Abzweig",
    "_si": 9,
-   "abstand_strecke_m": 3,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 3
   },
   {
    "id": 2055108111,
@@ -4957,15 +4895,6 @@
    "strecke": "Aarau–Abgang 650",
    "_si": 26,
    "abstand_strecke_m": 8
-  },
-  {
-   "id": null,
-   "befund": "HT8c",
-   "strecke": "Zofingen–Abzweig",
-   "t": 0.1,
-   "orte": [
-    "strecke:Zofingen–Abzweig"
-   ]
   }
  ]
 }

@@ -1,12 +1,12 @@
 {
- "erzeugt": "2026-11-30 09:18 UTC",
+ "erzeugt": "2026-11-30 09:28 UTC",
  "plaene": 149,
- "geaendert": 49,
+ "geaendert": 29,
  "einordnung": {
-  "vermutlich besser": 8,
-  "schlechter?": 9,
+  "vermutlich besser": 26,
+  "schlechter?": 1,
   "Fehler? Topologie": 1,
-  "gleichwertig": 31
+  "gleichwertig": 1
  },
  "zeilen": [
   {
@@ -26,7 +26,7 @@
    "basis": "veröffentlicht",
    "basis_commit": "0d9042e",
    "stellen": 6,
-   "letzte_aenderung": "2026-11-29T21:51",
+   "letzte_aenderung": "2026-11-30T09:19",
    "einordnung": "vermutlich besser",
    "delta": "G2 30→29",
    "alt": {
@@ -141,7 +141,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -170,7 +170,7 @@
    "basis": "veröffentlicht",
    "basis_commit": "b958565",
    "stellen": 3,
-   "letzte_aenderung": "2026-11-30T08:29",
+   "letzte_aenderung": "2026-11-30T09:19",
    "einordnung": "gleichwertig",
    "delta": "",
    "alt": {
@@ -190,7 +190,7 @@
    "gruppe": "Grosse Knoten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -199,7 +199,7 @@
    "gruppe": "Grosse Knoten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -208,7 +208,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -217,7 +217,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -235,45 +235,8 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": false,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-25T06:53",
-   "einordnung": "vermutlich besser",
-   "delta": "VB1 13→10, VB2 25→21",
-   "alt": {
-    "G3": 6,
-    "G2": 3,
-    "G7": 2,
-    "T7": 24,
-    "W53": 3,
-    "W56": 3,
-    "W59": 0,
-    "GS": 1,
-    "GG": 13,
-    "GQ": 1,
-    "GP": 1,
-    "VB1": 13,
-    "VB2": 25,
-    "VC1": 7,
-    "VD1": 10
-   },
-   "neu": {
-    "G3": 6,
-    "G2": 3,
-    "G7": 2,
-    "T7": 24,
-    "W53": 3,
-    "W56": 3,
-    "W59": 0,
-    "GS": 1,
-    "GG": 13,
-    "GQ": 1,
-    "GP": 1,
-    "VB1": 10,
-    "VB2": 21,
-    "VC1": 7,
-    "VD1": 10
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "olten_hammer",
@@ -281,7 +244,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 12,
    "letzte_aenderung": "2026-11-24T05:54",
    "einordnung": "vermutlich besser",
@@ -307,7 +270,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -316,7 +279,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 17,
    "letzte_aenderung": "2026-11-23T22:28",
    "einordnung": "vermutlich besser",
@@ -356,7 +319,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 3,
    "letzte_aenderung": "2026-11-24T13:04",
    "einordnung": "vermutlich besser",
@@ -387,7 +350,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -396,7 +359,7 @@
    "gruppe": "Olten 3 · Olten – Aarau",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -405,7 +368,7 @@
    "gruppe": "Olten 3 · Olten – Aarau",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -414,7 +377,7 @@
    "gruppe": "Olten 3 · Olten – Aarau",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -432,7 +395,7 @@
    "gruppe": "Olten 4 · Hauenstein",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 14,
    "letzte_aenderung": "2026-11-23T22:28",
    "einordnung": "vermutlich besser",
@@ -460,23 +423,8 @@
    "gruppe": "Olten 4 · Hauenstein",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 3,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 3,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "wangen_bei_olten",
@@ -484,7 +432,7 @@
    "gruppe": "Olten 5 · Olten – Solothurn",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -493,7 +441,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -502,7 +450,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -511,7 +459,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 2,
    "letzte_aenderung": "2026-11-25T06:53",
    "einordnung": "vermutlich besser",
@@ -545,23 +493,27 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 1,
    "letzte_aenderung": "2026-11-21T15:24",
-   "einordnung": "schlechter?",
-   "delta": "G2 0→1, T7 4→3 (Wunsch-Summe -8) · OSM VD1 1 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "G2 0→1, T7 4→3, VB1 3→0, VB2 2→0 (Wunsch-Summe -8)",
    "alt": {
     "T7": 4,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 3,
+    "VB2": 2,
+    "VD1": 1
    },
    "neu": {
     "G2": 1,
     "T7": 3,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VD1": 1
    }
   },
   {
@@ -570,25 +522,8 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "G2": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0
-   },
-   "neu": {
-    "G2": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "zihlbruecke",
@@ -596,16 +531,18 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 4,
    "letzte_aenderung": "2026-11-22T08:19",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 1→0, VB2 1→0",
    "alt": {
     "T7": 1,
     "W53": 0,
     "W56": 1,
-    "W59": 0
+    "W59": 0,
+    "VB1": 1,
+    "VB2": 1
    },
    "neu": {
     "T7": 1,
@@ -620,16 +557,17 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 11,
    "letzte_aenderung": "2026-11-21T15:24",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB2 2→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB2": 2
    },
    "neu": {
     "T7": 0,
@@ -644,23 +582,8 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-16)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VB1 2, VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "gummenen",
@@ -668,23 +591,8 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-17)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 2,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 2,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "rosshausern",
@@ -692,16 +600,18 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 6,
    "letzte_aenderung": "2026-11-21T15:24",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 4→0, VB2 2→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 4,
+    "VB2": 2
    },
    "neu": {
     "T7": 0,
@@ -716,16 +626,18 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 5,
    "letzte_aenderung": "2026-11-22T11:48",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 4→0, VB2 7→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 4,
+    "VB2": 7
    },
    "neu": {
     "T7": 0,
@@ -740,22 +652,25 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 3,
    "letzte_aenderung": "2026-11-22T05:27",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VB1 3 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 10→3, VB2 4→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 10,
+    "VB2": 4
    },
    "neu": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 3
    }
   },
   {
@@ -764,23 +679,8 @@
    "gruppe": "NE 2 · Ins – Sugiez – Murten",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-16)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "muntelier_lowenberg",
@@ -788,23 +688,8 @@
    "gruppe": "NE 2 · Ins – Sugiez – Murten",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-16)",
-   "basis_commit": "c1392eb",
-   "stellen": 2,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VA1 1, VB1 4 (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "murten",
@@ -812,7 +697,7 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -821,23 +706,8 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "fraschels",
@@ -845,23 +715,8 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-19)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "kerzers_papiliorama",
@@ -869,23 +724,8 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-19)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "galmiz",
@@ -893,23 +733,8 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-16)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "faoug",
@@ -917,23 +742,8 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-16)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "avenches",
@@ -941,22 +751,26 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-19)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 4,
    "letzte_aenderung": "2026-11-21T21:10",
-   "einordnung": "schlechter?",
-   "delta": "W56 0→2 (Wunsch-Summe +6) · OSM VB1 1 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 6→1, VB2 2→0, VD1 1→0, W56 0→2 (Wunsch-Summe +6)",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 6,
+    "VB2": 2,
+    "VD1": 1
    },
    "neu": {
     "T7": 0,
     "W53": 0,
     "W56": 2,
-    "W59": 0
+    "W59": 0,
+    "VB1": 1
    }
   },
   {
@@ -965,23 +779,8 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-19)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VB1 2 (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "dompierre",
@@ -989,23 +788,8 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-19)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "munchenwiler_courgevaux",
@@ -1013,23 +797,8 @@
    "gruppe": "NE 4 · Murten – Fribourg",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "cressier_fr",
@@ -1037,23 +806,8 @@
    "gruppe": "NE 4 · Murten – Fribourg",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "courtepin",
@@ -1061,23 +815,8 @@
    "gruppe": "NE 4 · Murten – Fribourg",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VB2 1, VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "pensier",
@@ -1085,23 +824,8 @@
    "gruppe": "NE 4 · Murten – Fribourg",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "saint_blaise_cff",
@@ -1109,16 +833,17 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 9,
    "letzte_aenderung": "2026-11-22T05:27",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB2 4→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB2": 4
    },
    "neu": {
     "T7": 0,
@@ -1133,31 +858,8 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 4,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 4 (kein Alt-Stand)",
-   "alt": {
-    "G2": 4,
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GS": 1,
-    "GG": 4,
-    "GE": 1
-   },
-   "neu": {
-    "G2": 4,
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GS": 1,
-    "GG": 4,
-    "GE": 1
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "cressier",
@@ -1165,23 +867,8 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "le_landeron",
@@ -1189,23 +876,27 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 2,
+   "basis_commit": "d208e3d",
+   "stellen": 1,
    "letzte_aenderung": "2026-11-21T15:24",
-   "einordnung": "schlechter?",
-   "delta": "G2 0→1, T7 2→3 (Wunsch-Summe +8) · OSM VD1 1 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "G2 0→1, T7 2→3, VB1 2→0, VB2 6→0 (Wunsch-Summe +8)",
    "alt": {
     "T7": 2,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 2,
+    "VB2": 6,
+    "VD1": 1
    },
    "neu": {
     "G2": 1,
     "T7": 3,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VD1": 1
    }
   },
   {
@@ -1214,23 +905,8 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "ligerz",
@@ -1238,16 +914,18 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-17)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 5,
    "letzte_aenderung": "2026-11-22T05:27",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 2→0, VB2 1→0",
    "alt": {
     "T7": 1,
     "W53": 0,
     "W56": 3,
-    "W59": 0
+    "W59": 0,
+    "VB1": 2,
+    "VB2": 1
    },
    "neu": {
     "T7": 1,
@@ -1262,23 +940,8 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 5,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 1,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 1,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "tuscherz",
@@ -1286,16 +949,18 @@
    "gruppe": "NE 5 · Neuchâtel – Biel",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 2,
    "letzte_aenderung": "2026-11-22T05:27",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 4→0, VB2 4→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 4,
+    "VB2": 4
    },
    "neu": {
     "T7": 0,
@@ -1310,22 +975,27 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 3,
    "letzte_aenderung": "2026-11-21T12:04",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VA1 3, VB1 3 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 6→3, VB2 4→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VA1": 3,
+    "VB1": 6,
+    "VB2": 4
    },
    "neu": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VA1": 3,
+    "VB1": 3
    }
   },
   {
@@ -1334,27 +1004,8 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 14,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VB1 1, VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "G2": 1,
-    "T7": 0,
-    "W53": 1,
-    "W56": 3,
-    "W59": 0,
-    "GG": 1
-   },
-   "neu": {
-    "G2": 1,
-    "T7": 0,
-    "W53": 1,
-    "W56": 3,
-    "W59": 0,
-    "GG": 1
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "colombier",
@@ -1362,16 +1013,17 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-16)",
-   "basis_commit": "c1392eb",
-   "stellen": 7,
+   "basis_commit": "d208e3d",
+   "stellen": 1,
    "letzte_aenderung": "2026-11-23T21:35",
    "einordnung": "vermutlich besser",
-   "delta": "W56 6→5, W59 1→0 (Wunsch-Summe -3) · OSM ok (kein Alt-Stand)",
+   "delta": "VC1 3→0, W56 6→5, W59 1→0 (Wunsch-Summe -3)",
    "alt": {
     "T7": 2,
     "W53": 0,
     "W56": 6,
-    "W59": 1
+    "W59": 1,
+    "VC1": 3
    },
    "neu": {
     "T7": 2,
@@ -1386,16 +1038,18 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 5,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "letzte_aenderung": "2026-11-30T09:19",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 2→0, VB2 1→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 2,
+    "VB2": 1
    },
    "neu": {
     "T7": 0,
@@ -1410,16 +1064,18 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 2,
    "letzte_aenderung": "2026-11-22T05:27",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 4→0, VB2 4→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 4,
+    "VB2": 4
    },
    "neu": {
     "T7": 0,
@@ -1434,24 +1090,28 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 4,
+   "basis_commit": "d208e3d",
+   "stellen": 2,
    "letzte_aenderung": "2026-11-21T15:24",
-   "einordnung": "schlechter?",
-   "delta": "G2 1→3, T7 0→2 (Wunsch-Summe +16) · OSM VD1 2 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "G2 1→3, T7 0→2, VB1 5→0, VB2 4→0 (Wunsch-Summe +16)",
    "alt": {
     "G2": 1,
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 5,
+    "VB2": 4,
+    "VD1": 2
    },
    "neu": {
     "G2": 3,
     "T7": 2,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VD1": 2
    }
   },
   {
@@ -1460,18 +1120,22 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 9,
    "letzte_aenderung": "2026-11-23T22:28",
-   "einordnung": "schlechter?",
-   "delta": "G2 1→2, W56 5→1, W59 6→1 (Wunsch-Summe -12) · OSM VA1 1, VA2 1, VB1 1, VD1 1 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "VB1 2→1, W56 5→1, W59 6→1 (Wunsch-Summe -12)",
    "alt": {
-    "G2": 1,
+    "G2": 2,
     "T7": 0,
     "W53": 0,
     "W56": 5,
     "W59": 6,
-    "GG": 1
+    "GG": 1,
+    "VA1": 1,
+    "VA2": 1,
+    "VB1": 2,
+    "VD1": 1
    },
    "neu": {
     "G2": 2,
@@ -1479,7 +1143,11 @@
     "W53": 0,
     "W56": 1,
     "W59": 1,
-    "GG": 1
+    "GG": 1,
+    "VA1": 1,
+    "VA2": 1,
+    "VB1": 1,
+    "VD1": 1
    }
   },
   {
@@ -1488,23 +1156,8 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "grandson",
@@ -1512,16 +1165,18 @@
    "gruppe": "NE 6 · Neuchâtel – Yverdon",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 6,
    "letzte_aenderung": "2026-11-21T15:24",
-   "einordnung": "schlechter?",
-   "delta": "G2 0→1 · OSM ok (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "G2 0→1, VB1 5→0, VB2 2→0",
    "alt": {
     "T7": 0,
     "W53": 0,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VB1": 5,
+    "VB2": 2
    },
    "neu": {
     "G2": 1,
@@ -1537,25 +1192,8 @@
    "gruppe": "NE 7 · Neuchâtel – Travers – Fleurier / Pontarlier",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 3,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "schlechter?",
-   "delta": "W56 6→7 (Wunsch-Summe +3) · OSM VB1 2 (kein Alt-Stand)",
-   "alt": {
-    "G2": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 6,
-    "W59": 0
-   },
-   "neu": {
-    "G2": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 7,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "champ_du_moulin",
@@ -1563,23 +1201,8 @@
    "gruppe": "NE 7 · Neuchâtel – Travers – Fleurier / Pontarlier",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "noiraigue",
@@ -1587,23 +1210,8 @@
    "gruppe": "NE 7 · Neuchâtel – Travers – Fleurier / Pontarlier",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "travers",
@@ -1611,17 +1219,18 @@
    "gruppe": "NE 7 · Neuchâtel – Travers – Fleurier / Pontarlier",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 9,
    "letzte_aenderung": "2026-11-24T07:36",
    "einordnung": "vermutlich besser",
-   "delta": "W59 1→0 · OSM ok (kein Alt-Stand)",
+   "delta": "VB2 3→0, W59 1→0",
    "alt": {
     "G7": 1,
     "T7": 0,
     "W53": 1,
     "W56": 1,
-    "W59": 1
+    "W59": 1,
+    "VB2": 3
    },
    "neu": {
     "G7": 1,
@@ -1637,23 +1246,8 @@
    "gruppe": "NE 7 · Neuchâtel – Travers – Fleurier / Pontarlier",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-19)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "couvet",
@@ -1661,23 +1255,8 @@
    "gruppe": "NE 7 · Neuchâtel – Travers – Fleurier / Pontarlier",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "motiers",
@@ -1685,23 +1264,8 @@
    "gruppe": "NE 7 · Neuchâtel – Travers – Fleurier / Pontarlier",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "neuchatel_vauseyon",
@@ -1709,7 +1273,7 @@
    "gruppe": "NE 8 · Neuchâtel – La Chaux-de-Fonds",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1718,23 +1282,8 @@
    "gruppe": "NE 8 · Neuchâtel – La Chaux-de-Fonds",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "corcelles_peseux",
@@ -1742,23 +1291,8 @@
    "gruppe": "NE 8 · Neuchâtel – La Chaux-de-Fonds",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "c1392eb",
-   "stellen": 0,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM ok (kein Alt-Stand)",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 2,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W56": 2,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "chambrelien",
@@ -1766,23 +1300,26 @@
    "gruppe": "NE 8 · Neuchâtel – La Chaux-de-Fonds",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 5,
+   "basis_commit": "d208e3d",
+   "stellen": 4,
    "letzte_aenderung": "2026-11-22T15:43",
-   "einordnung": "schlechter?",
-   "delta": "G2 1→0, T7 0→1 (Wunsch-Summe +8) · OSM VA1 1 (kein Alt-Stand)",
+   "einordnung": "vermutlich besser",
+   "delta": "G2 1→0, T7 0→1, VB1 1→0 (Wunsch-Summe +8)",
    "alt": {
     "G2": 1,
     "T7": 0,
     "W53": 1,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VA1": 1,
+    "VB1": 1
    },
    "neu": {
     "T7": 1,
     "W53": 1,
     "W56": 0,
-    "W59": 0
+    "W59": 0,
+    "VA1": 1
    }
   },
   {
@@ -1791,23 +1328,8 @@
    "gruppe": "NE 8 · Neuchâtel – La Chaux-de-Fonds",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-19)",
-   "basis_commit": "c1392eb",
-   "stellen": 1,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "les_hauts_geneveys",
@@ -1815,23 +1337,8 @@
    "gruppe": "NE 8 · Neuchâtel – La Chaux-de-Fonds",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-20)",
-   "basis_commit": "c1392eb",
-   "stellen": 2,
-   "letzte_aenderung": "2026-11-20T21:23",
-   "einordnung": "gleichwertig",
-   "delta": "OSM VD1 1 (kein Alt-Stand)",
-   "alt": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 4,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0
-   }
+   "basis_commit": "d208e3d",
+   "stellen": 0
   },
   {
    "key": "mob__allieres",
@@ -1839,7 +1346,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1848,7 +1355,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1857,7 +1364,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1875,7 +1382,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1884,7 +1391,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1893,7 +1400,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1902,7 +1409,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1911,7 +1418,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1920,7 +1427,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1929,7 +1436,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1938,7 +1445,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1956,7 +1463,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1983,7 +1490,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -1992,7 +1499,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2001,7 +1508,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2019,7 +1526,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2028,7 +1535,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2037,7 +1544,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2046,7 +1553,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2055,7 +1562,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2064,7 +1571,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2073,7 +1580,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2082,7 +1589,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2100,7 +1607,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2118,7 +1625,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2127,7 +1634,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2136,7 +1643,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2145,7 +1652,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2154,7 +1661,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2163,7 +1670,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2172,7 +1679,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2181,7 +1688,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2190,7 +1697,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2199,7 +1706,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2208,7 +1715,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2217,7 +1724,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2226,7 +1733,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2244,7 +1751,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2253,7 +1760,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2262,7 +1769,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2271,7 +1778,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2280,7 +1787,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2289,7 +1796,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2298,7 +1805,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2307,7 +1814,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2316,7 +1823,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2325,7 +1832,7 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2334,7 +1841,7 @@
    "gruppe": "SZU · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2343,7 +1850,7 @@
    "gruppe": "SZU · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2361,7 +1868,7 @@
    "gruppe": "SZU · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2370,7 +1877,7 @@
    "gruppe": "SZU · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2379,7 +1886,7 @@
    "gruppe": "SZU · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
@@ -2406,7 +1913,7 @@
    "gruppe": "SZU · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "c1392eb",
+   "basis_commit": "d208e3d",
    "stellen": 0
   },
   {
