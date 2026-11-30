@@ -196,6 +196,10 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Eichung messen dieselbe Fassung, die die Karte zeigt (heute: MOB/Vereina-Inventur auf der Vorschau). (4) Daniels Eichungs-Notizen als
   Zeilen: e003/e006 Knubbel, e011 zwei einzelne Spurwechsel, e013/e066 Unterwerfung, e020 Rothrist Unterführung, e045 Aarburg-Linie Lücke,
   e049 Meterspur, e058 Achsen zu weit, e065 Pfeil auf Nebengleis, e068 Durchschneidung, e070 Stummel, e080 Prellbock/Pfeil Langenthal falsch.
+  (5) **Bahnhofplan-Liste (Daniel 30.11. 10:55, REGELN 4.11):** eigene Karte nur für Neuchâtel, Olten, Olten Hammer, Aarau inkl. GB
+  (Fenster nach Osten über den Güterbahnhof), Rothrist, Zofingen, Montreux, Montbovon, Zweisimmen, Chamby, Giesshübel, Kerzers, Murten, Ins,
+  Sagliains, Klosters Platz, Basel, Bern, Thun, Solothurn, Konolfingen. Alle übrigen nur im Regionalplan (Baustein intern, keine Karte,
+  Hinweise nur im Regionalplan; offene Pins auf wegfallenden Karten in den Regionalplan übertragen, nicht löschen).
   Erst danach T0-Rest (GG/HT-Messung nach Eichung, Abbau Kreuzungen).
 - **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
 - [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
