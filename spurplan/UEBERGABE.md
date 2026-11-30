@@ -183,6 +183,20 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Daniels Topologie-Pins = Zeilen (`topologie_hinweise.json`). (3) entschieden 30.11.: **keine** Sperre durch die Inventur
   (REGELN Kopf «HT8»), dafür Link «Alternative» und Claude-Pins. Offen: (4) Abbau nach Fehlerart, zuerst Kreuzungen. **Nächster Teil T0b:** Messung an Daniels Auge eichen
   (Stichprobe je Fehlerart, 0a.2), dann Abbau Weichen-Orte (HT8: Colombier/Boudry, Rothrist Ost, Olten/Hauenstein geteilt) und Kreuzungen.
+  **Stand 30.11. (T0b, v193):** Weichen-Orte HT8a/HT8c/HT8d 0 (REGELN 3.2), offen HT8b 4 (Kriegsschlaufe Rothrist/Aarburg 3, Olten–Hammer
+  635800748 = Frage Ausnahme an Daniel, REGELN 4.7). Eichung (Artefakt «Topologie-Eichung T0b», DB `urteile`, 99 von 121 beurteilt, von Daniel
+  abgebrochen): Kreuzungen GS 18/20 Fehler (ok nur Durchschneidung/Mittelstück) → Zahl zählt; lose Enden GE 7/10 → zählt; Gleis auf Gleis GG 3/20
+  → zählt nicht (REGELN Kopf G0: nur Knubbel); Fahrwege HT1–HT6 6/20 (Olten-HT5 «sauber durch») → zählt nicht; Weichen-Orte im Einzelfall
+  nicht prüfbar; nicht gemeldete Stellen 22/22 ok. **Vor allem anderen kommt E1** (Daniel 30.11.).
+- [ ] **E1 Eine Fassung je Bahnhof (Daniel 30.11. 10:47, nach Eichung: «zwei unterschiedliche Rothrist … ich will eine saubere Version
+  für jeden gezeichneten Bahnhof»; REGELN 4.11).** Einstieg: «Weiter mit UEBERGABE.md – Schritt E1: eine Fassung je Bahnhof, mit Artefakt
+  und Repo schreibend». (1) Regionalvarianten weg: `regional_rothrist`, `regional_olten_ost` (werkstatt/olten/region_olten.json «varianten»)
+  – der Regionalplan Olten nimmt den Bahnhofplan wie überall (4.11); Folgen für Lage Olten–Rothrist (Born, Kriegsschlaufe) ansehen.
+  (2) Vorschau-Doppelkarten (W0, region_mob/region_vereina) auflösen: eine Karte je Plan mit aktuellem Code-Stand. (3) Inventur, Galerie,
+  Eichung messen dieselbe Fassung, die die Karte zeigt (heute: MOB/Vereina-Inventur auf der Vorschau). (4) Daniels Eichungs-Notizen als
+  Zeilen: e003/e006 Knubbel, e011 zwei einzelne Spurwechsel, e013/e066 Unterwerfung, e020 Rothrist Unterführung, e045 Aarburg-Linie Lücke,
+  e049 Meterspur, e058 Achsen zu weit, e065 Pfeil auf Nebengleis, e068 Durchschneidung, e070 Stummel, e080 Prellbock/Pfeil Langenthal falsch.
+  Erst danach T0-Rest (GG/HT-Messung nach Eichung, Abbau Kreuzungen).
 - **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
 - [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
   ist bleibt parallel – schaffen wir es, Rabbit Holes zu durchbrechen?») – **vor L1b**. Einstieg: «Weiter mit UEBERGABE.md – Schritt M1:
@@ -1248,3 +1262,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   (nur mit Drehung) Klosters GS, änderte aber MOB/Vereina sichtbar. Prüfstand: unterwerfung d30/dm60 G2 0→2, d60/region GE 0→1.
 - Lehre (Daniel 21:37/21:56): Summen-Mass lässt Ruhe gegen Topologie/Parallel tauschen → neuer Schritt M1 vor L1b. Daniels NE-Pins 0uzf/u8yd
   (erfundene Spurwechsel, live v190) gehören in M1. REGELN unverändert (alles zurückgenommen).
+
+### 30.11.2026 ~11:00 – Schritt T0b: Eichung und Weichen-Orte, Seite v193 (Commits 64ca8d9, 9894444; ergebnisse c6ecf7a)
+- Weichen-Orte (REGELN 3.2): Weiche in zwei Bahnhofplänen → ein Besitzer (Hand-Linien vor näherem Bahnhof), der andere endet davor
+  (`SPUR_FREMDE_WEICHEN`, `<b>_fremd.json`, vorlage.py lässt Spurwechsel-Zusatz weg): Boudry gibt 37226946 an Colombier ab. Vom Planrand
+  geschnittener Spurwechsel gehört dem Plan (Olten/Hauenstein, Schönenwerd: angesehen, je einmal gezeichnet; Versuch «auf der Strecke» ergab ihn doppelt).
+  Hand-Spurwechsel Zofingen Nord = OSM 195005894. Inventur 743 → 738. Geändert nur boudry, region_ne (Yverdon-Linie als Block).
+- Eichung: Artefakt «Topologie-Eichung T0b» (fa94747f-…, DB `urteile`), Ergebnis in Abschnitt 5 (T0). Daniel brach ab: in der Galerie zwei
+  verschiedene Rothrist (Bahnhofplan vs. Regionalvariante) – neuer Schritt E1, REGELN 4.11 «eine Fassung je Bahnhof».
+- Lokal: `region_olten_lauf.py` schreibt in die Werkstatt – vor Commit `git checkout spurplan/werkstatt`. Basel/Bern-SVG haben «</text<» (bekannt).
+
