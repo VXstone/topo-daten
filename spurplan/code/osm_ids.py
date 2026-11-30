@@ -298,6 +298,11 @@ def befunde(svg, W, WT, end_tol=4.0):
                 pts = [X] if X.geom_type == "Point" else [g for g in getattr(X, "geoms", []) if g.geom_type == "Point"]
                 ends = [Point(la["pts"][0]), Point(la["pts"][-1]), Point(lb["pts"][0]), Point(lb["pts"][-1])]
                 pts = [p for p in pts if min(p.distance(e) for e in ends) > end_tol]
+                # Einmündung statt Kreuzung: eine Linie läuft nach dem Schnitt auf der anderen weiter (≤ 2.5 px über 8 px)
+                def _laeuft_mit(g1, g2, p):
+                    t = g1.project(p)
+                    return any(g2.distance(g1.interpolate(t + dt)) <= 2.5 for dt in (-8.0, 8.0) if 0 <= t + dt <= g1.length)
+                pts = [p for p in pts if not (_laeuft_mit(ga, gb, p) or _laeuft_mit(gb, ga, p))]
                 # gezeichnete Niveautrennung (weisse Lücke im unteren Gleis) an der Kreuzung: kein Befund
                 if WB is not None: pts = [p for p in pts if not any(WS[int(k)].distance(p) <= 3.0 for k in WB.query(p.buffer(3.0)))]
                 if not pts: continue
