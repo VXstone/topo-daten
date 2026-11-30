@@ -1298,3 +1298,16 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Eichungs-Notizen e003…e080 als Zeilen in `topologie_hinweise.json`. Aarau-Fenster «inkl. GB»: angenommen schon erfüllt (Fenster bis Wald vor
   Rupperswil, 8.11.), nicht geprüft. Claude-Pins: Region Olten Rothrist, Region MOB Chamby.
 - Nächster Schritt: T0-Rest (GG/HT-Messung nach Eichung, Abbau Kreuzungen) – Einstieg wie in Abschnitt 5 (T0).
+
+### 30.11.2026 ~18:10 – Schritt ID1: OSM-IDs im gezeichneten Plan, Seite v195 (Commit f088163; ergebnisse 3b1790c)
+- REGELN Kopf «ID»: unsichtbare Schicht `<g class="osm-ids">` (`code/osm_ids.py`, cfg `osm_ids`) – polyline `data-w` je Gleisabschnitt,
+  ellipse `data-n` je Weiche/Prellbock. Bahnhofplan: `spurplan_schema` ordnet die fertigen Linien dem Gleisstück zu (DBG/D_ERST + neu `D_ID`
+  für Abgänge, Stummel, Handlinien; ≤ 7 px, Lücken ≤ 30 px gefüllt). Regionalplan: Schichten der Bahnhofpläne + freie Strecke `netz_lage`
+  (Spurwechsel/Nebengleise mit Ways über `_zfs`, Streckengleise `data-w="S"`, Ways je Strecke in `freie_strecke.json` `strecken[].ways`).
+- Zeichnung unverändert: lokal Olten/NE alle Pläne ohne Schicht byte-gleich; auf «ergebnisse» alle 126 SVG gleich wie 1b3cbeb (nur Code-Stand
+  in «OSM-Verdacht»). Fallstrick: Punkte nur mit Komma (netz_lage/kreuzungsbahnhof zählen sonst «x,y»-Paare für Ausdehnung/Rahmen).
+- Abdeckung (Länge mit ID je Gleis): Bahnhofpläne Olten-Werkstatt 93–100 % (Olten 99 % inkl. Handlinien), Region Olten 84 % + 16 % nur Strecke.
+  Fehlt (→ ID1b): NE-Typvorlagen `vorlage.py` (43 Pläne), Kerzers (`kreuzungsbahnhof.py` lässt Schicht weg), feste Pläne, Streckengleise je Gleis.
+- Seite: Klick nennt Gleis/Weiche mit OSM-Link, Punkt speichert `osm` {w|n, st, r, lx, ly}, `posOf` legt Pin auf das Element. Seite 2,1 → 3,3 MB.
+  Claude-Pin `clid1osmanker01` (Region Olten, Rothrist-Weiche 1524688615) als erster Pin an einer OSM-ID. Sperre G0 rot wie v194 (Meldung).
+- Nächster Schritt: ID1b – Einstieg in Abschnitt 5.

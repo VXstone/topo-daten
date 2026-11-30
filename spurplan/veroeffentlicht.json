@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "430867b",
- "version": 194,
+ "ergebnisse": "3b1790c",
+ "version": 195,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -37,5 +37,6 @@
  "notiz_191": "29.11.2026 spät: T0 – eine Wahrheit je Weiche (netz_lage zeichnet auf der Strecke nichts, was ein Bahnhofplan zeigt: Neuchâtel–Vauseyon u8yd, Aarau–Däniken/Abgang 650, Olten–Tecknau), Karte «Topologie-Inventur» (offen 743), REGELN Kopf «HT8»; ergebnisse e9e4988 (Commit dc48272). Geändert nur region und region_ne; region_mob/region_vereina als Vorschau (G0 GT/GS aus Lagesuche-Zeitbudget, nicht T0)",
  "notiz_192": "30.11.2026 früh: v191 + nur Vorlage (seite.html per edit_version): Link «Alternative» zur Vorschau-Karte, Claude-Pins violett (Entscheid Daniel 30.11., REGELN Kopf «HT8»); 9 Claude-Pins T0 in region/region_ne. ergebnisse bleibt e9e4988; der nächste Build (Commit 6c78ddc) enthält dieselbe Vorlage",
  "notiz_193": "30.11.2026: T0b Weichen-Orte – Weiche in zwei Bahnhofplänen hat einen Besitzer (Boudry gibt Spurwechsel 37226946 an Colombier ab), vom Planrand geschnittener Spurwechsel gehört dem Plan (Olten/Hauenstein, Schönenwerd: Messfehler, Pläne gleich), Hand-Spurwechsel Zofingen Nord = OSM 195005894 (REGELN 3.2); Inventur 743→738; ergebnisse c6ecf7a (Commits 64ca8d9, 9894444). Geändert nur boudry und region_ne (Yverdon-Linie als Block um wenige px)",
- "notiz_194": "30.11.2026: E1 – eine Fassung je Bahnhof (REGELN 4.11): Regionalvarianten Olten weg (Rothrist im Regionalplan = Bahnhofplan, Olten Ost und Auvernier je eine Fassung), Karten nur für 21 Knoten (feedback/karten.json), Ins/Murten/Kerzers-Karte = NE-Bau, keine Vorschau-Karten (region_mob/region_vereina zeigen den aktuellen Code); Eichungs-Notizen als Inventur-Zeilen; Inventur 699; ergebnisse 430867b (Commits 0ac572b, 5e11c4a)"
+ "notiz_194": "30.11.2026: E1 – eine Fassung je Bahnhof (REGELN 4.11): Regionalvarianten Olten weg (Rothrist im Regionalplan = Bahnhofplan, Olten Ost und Auvernier je eine Fassung), Karten nur für 21 Knoten (feedback/karten.json), Ins/Murten/Kerzers-Karte = NE-Bau, keine Vorschau-Karten (region_mob/region_vereina zeigen den aktuellen Code); Eichungs-Notizen als Inventur-Zeilen; Inventur 699; ergebnisse 430867b (Commits 0ac572b, 5e11c4a)",
+ "notiz_195": "30.11.2026 abends: ID1 – unsichtbare OSM-ID-Schicht in allen Plänen aus Code (REGELN Kopf «ID»), Klick zeigt Gleis/Weiche, neue Pins hängen am Element; Zeichnung unverändert (alle 126 SVG auf ergebnisse ohne Schicht gleich wie 1b3cbeb); Seite 2,1 → 3,3 MB; ergebnisse 3b1790c (Commit f088163)"
 }
