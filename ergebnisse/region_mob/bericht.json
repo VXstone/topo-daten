@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-11-30 08:15 UTC",
- "code_commit": "6c78ddcb1e49e9b3d09a8ea2b53c57698703e8d3",
+ "erzeugt": "2026-11-30 09:08 UTC",
+ "code_commit": "64ca8d9bc97219fa37e86adbf65873b8e2126939",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -83,12 +83,6 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion": {
-   "name": "Glion",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "montreux": {
    "name": "Montreux",
    "ok": true,
@@ -96,6 +90,12 @@
    "optionen": [
     "--hauptgleise"
    ]
+  },
+  "glion": {
+   "name": "Glion",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
   },
   "chernex": {
    "name": "Chernex",
