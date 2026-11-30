@@ -1,0 +1,32 @@
+{
+ "plan": "rothrist",
+ "abdeckung": {
+  "schicht": true,
+  "gruppen": 1,
+  "laenge_mit_id": 10205,
+  "laenge_nur_strecke": 0,
+  "laenge_ohne_id": 4,
+  "anteil_mit_id": 1.0,
+  "anteil_nur_strecke": 0.0,
+  "ways": 87,
+  "knoten": {
+   "switch": 44,
+   "buffer_stop": 5
+  },
+  "knoten_mehrfach": []
+ },
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": 1668.0,
+   "y": 160.0,
+   "ways": [
+    45838707,
+    139103033,
+    207931222,
+    545534776
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 45838707 × 139103033/207931222/545534776 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke"
+  }
+ ]
+}

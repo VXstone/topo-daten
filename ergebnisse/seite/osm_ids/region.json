@@ -1,0 +1,82 @@
+{
+ "plan": "region",
+ "abdeckung": {
+  "schicht": true,
+  "gruppen": 15,
+  "laenge_mit_id": 97540,
+  "laenge_nur_strecke": 0,
+  "laenge_ohne_id": 697,
+  "anteil_mit_id": 0.993,
+  "anteil_nur_strecke": 0.0,
+  "ways": 860,
+  "knoten": {
+   "switch": 343,
+   "buffer_stop": 23,
+   "railway_crossing": 2
+  },
+  "knoten_mehrfach": []
+ },
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": -896.6,
+   "y": 772.3,
+   "ways": [
+    87369578,
+    139101732,
+    139101733,
+    139101736
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 139101732/139101733/139101736 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke (rothrist / Strecke)"
+  },
+  {
+   "regel": "GS",
+   "x": -884.7,
+   "y": 772.3,
+   "ways": [
+    23938603,
+    23938604,
+    52581265,
+    87369578,
+    139101734,
+    139101735,
+    139101737,
+    139101738,
+    485226793,
+    485437968,
+    485437969
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 23938603/23938604/52581265/139101734/139101735/139101737/139101738/485226793/485437968/485437969 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke (rothrist / Strecke)"
+  },
+  {
+   "regel": "GS",
+   "x": 2614.8,
+   "y": -477.6,
+   "ways": [
+    198741455,
+    302923821
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Strecke)"
+  },
+  {
+   "regel": "GS",
+   "x": 2626.3,
+   "y": -457.4,
+   "ways": [
+    198741455,
+    538685736
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Strecke)"
+  },
+  {
+   "regel": "GS",
+   "x": 44.9,
+   "y": 936.9,
+   "ways": [
+    195005894,
+    702942388
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 195005894 × 702942388 – kein gemeinsamer Knoten, gleiche Ebene"
+  }
+ ]
+}
