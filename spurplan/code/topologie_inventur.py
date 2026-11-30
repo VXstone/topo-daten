@@ -5,7 +5,8 @@
 
 Eine Liste aller Stellen, an denen ein Plan topologisch nicht stimmt – absolut, ohne Basis (Abschnitt 0a.4): offen ist
 eine Stelle, bis sie behoben oder von Daniel als Ausnahme bestätigt ist. Quellen (je Plan der Seite):
-  Kreuzungen       GS (G0: Gleise kreuzen sich ohne DKW/Kreuzung/Niveautrennung), HT7 (Linie kreuzt ohne OSM-Kreuzung)
+  Kreuzungen       GS (G0: Gleise kreuzen sich ohne DKW/Kreuzung/Niveautrennung; ID1b: wo der Plan die ID-Schicht zu ≥ 90 %
+                   trägt, GS aus osm_ids.py --ids: Ways ohne gemeinsamen Knoten bzw. Verbindung anderswo, ohne Lücke), HT7
   Gleis auf Gleis  GG (G0)
   Weichen-Orte     HT8a–d (topologie_register.py: Weiche doppelt, fehlt, von Hand, Spurwechsel geteilt)
   Fahrwege wie OSM HT1–HT6 (hauptgleis.py)
@@ -19,7 +20,14 @@ arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
 GR, HT, OUT = arg("--grund"), arg("--ht"), arg("--out")
 TOPO = [f for f in (arg("--topo", "") or "").split(",") if f and os.path.exists(f)]
 AUSF = arg("--ausnahmen")
-HWF = arg("--hinweise")              # Daniels Topologie-Pins als Zeilen (spurplan/topologie_hinweise.json)
+HWF = arg("--hinweise")
+IDS = arg("--ids")                   # ID1b: Prüfungen auf der OSM-ID-Schicht (osm_ids.py --alle), ersetzen GS/HT8a je Plan
+ID_PLAENE, ID_BEF = set(), {}
+if IDS and os.path.isdir(IDS):
+    for f in sorted(glob.glob(os.path.join(IDS, "*.json"))):
+        J = json.load(open(f)); a_ = J.get("abdeckung") or {}
+        if (a_.get("anteil_mit_id") or 0) + (a_.get("anteil_nur_strecke") or 0) >= 0.9:
+            ID_PLAENE.add(J["plan"]); ID_BEF[J["plan"]] = J.get("befunde", [])              # Daniels Topologie-Pins als Zeilen (spurplan/topologie_hinweise.json)
 os.makedirs(OUT, exist_ok=True)
 ART = collections.OrderedDict([("Kreuzungen", ("GS", "HT7")), ("Gleis auf Gleis", ("GG",)),
                                ("Weichen-Orte", ("HT8a", "HT8b", "HT8c", "HT8d")),
@@ -42,7 +50,14 @@ for d in (GR, HT):
         plan = os.path.basename(f)[:-5]
         try: J = json.load(open(f))
         except Exception: continue
-        for b in J.get("befunde", []): add(plan, b["regel"], b.get("text", ""), b.get("x"), b.get("y"))
+        for b in J.get("befunde", []):
+            if d == GR and b["regel"] == "GS" and plan in ID_PLAENE: continue      # GS aus den IDs (unten)
+            add(plan, b["regel"], b.get("text", ""), b.get("x"), b.get("y"))
+for plan, bs in ID_BEF.items():
+    for b in bs:
+        k = f'{plan}:HT8a:{b["weichen"][0]}' if b["regel"] == "HT8a" else None
+        if k and any(z["regel"] == "HT8a" and b["weichen"][0] in (z.get("weichen") or []) for z in zeilen): continue
+        add(plan, b["regel"], b.get("text", ""), b.get("x"), b.get("y"), schluessel=k, weichen=b.get("weichen"), quelle="IDs")
 for f in TOPO:
     J = json.load(open(f)); plan = J["region"]
     for s in J.get("stellen", []):

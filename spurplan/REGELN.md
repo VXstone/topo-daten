@@ -114,9 +114,17 @@ ohne Schicht byte-gleich). Ein Codeweg: Bahnhofplan `spurplan_schema.py` (fertig
 zugeordnet, aus dem sie gezeichnet wurden, ≤ 7 px, auch Abgänge/Stummel/Handlinien), Regionalplan = Schichten der Bahnhofpläne
 (in `g[data-st]`) + freie Strecke `netz_lage.py` (Ways wie im Register HT8). Feedback-Seite: Klick nennt Gleis/Weiche mit OSM-Link,
 der Hinweis speichert sie (`punkte[].osm`), der Pin wird bei jedem Öffnen auf dieses Gleis gelegt. Messung `osm_ids.py <plan.svg>`:
-Länge mit ID / nur Strecke / ohne ID, Knoten mehrfach (= HT8a über IDs). **Fehlt noch (ID1b):** Typvorlagen `vorlage.py`
-(NE, 43 Pläne), `kreuzungsbahnhof.py` (Kerzers, Schicht weggelassen statt mitgedreht), feste Pläne (Basel/Bern, Vauseyon,
-Referenzen), Streckengleise je Gleis; Prüfungen lesen die IDs noch nicht; alte Pins hängen noch an Pixeln.
+Länge mit ID / nur Strecke / ohne ID, Knoten mehrfach (= HT8a über IDs). **Seit 30.11. abends (ID1b):** Typvorlagen
+`vorlage.py` tragen die Schicht aus dem auf den Plan gelegten Netzmodell (`osm_ids.aus_netz`; Endstück ohne OSM-Knoten bis
+Planrand/Prellbock gehört zum Gleis davor, eine gezeichnete Linie ohne Weiche ist ein Gleis); `kreuzungsbahnhof.py` legt die
+Schicht mit den Ästen um (Mitte ohne ID); Streckengleise im Regionalplan je Gleis (`data-ebene="streckengleis"`: gezeichnete
+Gleise und OSM-Ways quer zur Strecke geordnet, Ways längs überlappend); kurze Einschübe ≤ 12 px an Kreuzungen gehören zum
+Gleis davor/danach. **Prüfungen auf IDs** (`osm_ids.py --alle`, Workflow `seite`, Ordner `osm_ids/`): **GS** = zwei
+gezeichnete Gleise kreuzen sich (nicht am Linienende, nicht an einer weissen Lücke) und ihre Ways haben keinen gemeinsamen
+OSM-Knoten – oder der gemeinsame Knoten liegt > 15 px von der Kreuzung (Verbindung anderswo) – oder OSM trennt sie im Niveau,
+der Plan zeichnet aber keine Lücke; **HT8a** = derselbe Weichenknoten mehrfach in der Schicht. Die Inventur nimmt GS je Plan
+aus den IDs, wo die Schicht ≥ 90 % der Gleislänge trägt (sonst G0). **Fehlt noch:** feste Pläne (Basel/Bern/Thun,
+Referenzen); alte Pins hängen noch an Pixeln (Schritt ID1c); Eichung GG/HT1–6 auf IDs.
 
 **Bahnhofregister und Sperre «veraltet» (VR, seit 20.11., Entscheid D. Eckenstein «Regionen harmonisieren, OSM-Fehler
 erkennen»).** Jeder Bahnhof steht **einmal** im Register `spurplan/netz/bahnhoefe.json` (Schlüssel **SBB-Abkürzung**, dazu

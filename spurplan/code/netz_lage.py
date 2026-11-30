@@ -2119,11 +2119,61 @@ try:
                 if q_ and _ls_.distance(_Pid(q_[len(q_) // 2])) <= 40 and _ls_.distance(_Pid(q_[0])) <= 60 and _ls_.distance(_Pid(q_[-1])) <= 60:
                     _ws_.append(w_["id"])
             _RW[id(r_)] = sorted(_ws_)
+    # ID1b (30.11.2026): Streckengleise je Gleis. Die gezeichneten Gleise einer Strecke und ihre OSM-Ways werden quer zur
+    # Strecke geordnet – gezeichnet relativ zur Linie a→b im Plan, OSM relativ zum Streckenpolygon a→b (lokal, je Punkt der
+    # nächste Abschnitt; Drehung im Plan ändert die Seite nicht). Gleis i (von links) bekommt die Ways der i-ten OSM-Gruppe,
+    # die längs mit ihm überlappen. Einspur: alle Ways der Strecke.
+    _GLW = {}
+    if "_R" in globals():
+        from shapely.geometry import Point as _Pid
+        _wq = {w_["id"]: [_P[n_] for n_ in w_["nodes"] if n_ in _P] for w_ in _R}
+        def _quer(pl_, pts_, ys_):
+            L_ = _LSg(pl_); o_, t_ = [], []
+            for p_ in pts_:
+                P_ = _Pid(p_); tt = L_.project(P_)
+                a_ = L_.interpolate(max(0.0, tt - 2.0)); c_ = L_.interpolate(min(L_.length, tt + 2.0))
+                tx, ty = c_.x - a_.x, c_.y - a_.y; cr = tx * (p_[1] - a_.y) - ty * (p_[0] - a_.x)
+                o_.append(math.copysign(L_.distance(P_), cr * ys_)); t_.append(tt / (L_.length or 1))
+            return sum(o_) / len(o_), min(t_), max(t_)
+        def _gruppen(werte, k, spalt):
+            ix = sorted(range(len(werte)), key=lambda i: werte[i])
+            if k <= 1 or len(ix) <= 1: return [ix]
+            lu = sorted(range(1, len(ix)), key=lambda j: werte[ix[j]] - werte[ix[j - 1]], reverse=True)
+            cut = sorted(j for j in lu[:k - 1] if werte[ix[j]] - werte[ix[j - 1]] > spalt)
+            gr, a_ = [], 0
+            for j in cut + [len(ix)]: gr.append(ix[a_:j]); a_ = j
+            return gr
+        for r_ in routes:
+            ws_ = [w_ for w_ in _RW.get(id(r_), []) if len(_wq.get(w_, [])) >= 1]
+            es_ = [i_ for i_, e_ in enumerate(_ID_LIN) if e_.get("r") is r_ and not e_.get("w")]
+            if not ws_ or not es_: continue
+            pd_ = next((L_[0] for r2_, L_, _c, _w in RLINES if r2_ is r_ and L_ and len(L_[0]) > 1), None)
+            pg_ = _RPT.get(id(r_))
+            if pd_ is None or pg_ is None or len(pg_) < 2:
+                for i_ in es_: _GLW[i_] = ws_
+                continue
+            pd_ = [tuple(map(float, q_)) for q_ in pd_]
+            if math.dist(pd_[0], pos[r_["a"]]) > math.dist(pd_[-1], pos[r_["a"]]): pd_ = pd_[::-1]
+            pg_ = [tuple(map(float, q_)) for q_ in pg_]
+            _A = (nodes[r_["a"]]["x"], nodes[r_["a"]]["y"])
+            if math.dist(pg_[0], _A) > math.dist(pg_[-1], _A): pg_ = pg_[::-1]
+            dq = {i_: _quer(pd_, _ID_LIN[i_]["pts"], -1.0) for i_ in es_}
+            gq = {w_: _quer(pg_, _wq[w_], 1.0) for w_ in ws_}
+            dgr = _gruppen([dq[i_][0] for i_ in es_], 99, TG * 0.4)
+            k_ = len(dgr)
+            ggr = _gruppen([gq[w_][0] for w_ in ws_], k_, 1.2)
+            for rang, g_ in enumerate(dgr):
+                wg = [ws_[j] for j in ggr[min(rang, len(ggr) - 1)]] if len(ggr) == k_ else ws_
+                for j in g_:
+                    i_ = es_[j]; _, t0, t1 = dq[i_]
+                    uw = [w_ for w_ in wg if gq[w_][1] <= t1 + 0.05 and gq[w_][2] >= t0 - 0.05]
+                    _GLW[i_] = sorted(uw or wg)
     _ab_ = []
-    for e_ in _ID_LIN:
+    for i_, e_ in enumerate(_ID_LIN):
         r_ = e_.get("r"); at_ = {}
         if r_ is not None: at_["data-r"] = nodes[r_["a"]]["name"] + "|" + nodes[r_["b"]]["name"]
         if e_.get("w"): at_["data-w"] = " ".join(map(str, e_["w"])); at_["data-ebene"] = e_.get("art")
+        elif _GLW.get(i_): at_["data-w"] = " ".join(map(str, _GLW[i_])); at_["data-ebene"] = "streckengleis"
         elif r_ is not None and _RW.get(id(r_)): at_["data-w"] = "S"; at_["data-ebene"] = "strecke"   # Ways je Strecke: freie_strecke.json «ways»
         _ab_.append((at_ or None, e_["pts"]))
     if L0.get("osm_ids", True): out.append(_OI.schicht(_ab_, []))

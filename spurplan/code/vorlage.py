@@ -665,6 +665,18 @@ def run(key):
         if nb: bef.append(nb)
     except Exception as ex:
         bef.append(f"Netzmodell nicht mitgeschrieben: {ex}")
+    # ID1b (30.11.2026, REGELN Kopf «ID»): unsichtbare OSM-ID-Schicht auch in den Typvorlagen – Referenz ist das eben auf den
+    # gezeichneten Plan gelegte Netzmodell (osm_ids.aus_netz); Zeichnung unverändert. cfg «osm_ids» (Override), Standard an.
+    if ov.get("osm_ids", True) and os.path.exists(f"{key}_netz.json"):
+        try:
+            try:
+                import osm_ids as OI
+            except ImportError:
+                sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import osm_ids as OI
+            sch = OI.aus_netz(full, json.load(open(f"{key}_netz.json")))
+            full, bare = OI.anhaengen(full, sch), OI.anhaengen(bare, sch)
+        except Exception as ex:
+            bef.append(f"OSM-ID-Schicht nicht geschrieben: {ex}")
     open(f"{key}_spurplan.svg", "w").write(full); open(f"{key}_spurplan_check.svg", "w").write(full)
     open(f"{key}_bare.svg", "w").write(bare); json.dump(P, open(f"{key}_ports.json", "w"), ensure_ascii=False)
     json.dump(bef, open(f"{key}_vorlage_befund.json", "w"), ensure_ascii=False)

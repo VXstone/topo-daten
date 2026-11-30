@@ -46,7 +46,7 @@ def parse(d):
     return out
 
 # ---- Kreuzungsbereich: Diagonalen im grünen Plan, die von der oberen zur unteren Linie laufen
-# ID1 (30.11.2026): die ID-Schicht (osm_ids.py) wird hier nicht mitgedreht -> weglassen statt an falscher Stelle (Folgeschritt ID1b)
+# ID1/ID1b: die ID-Schicht wird für die Geometrie hier ausgeblendet und unten mit den Ästen umgelegt (ids_umlegen)
 _ohne_ids = lambda t_: re.sub(r'\n?<g class="osm-ids".*?</g>', "", t_, flags=re.S)
 bare0 = _ohne_ids(open(f"{b}_bare.svg").read())
 gruen = [m.group(1) for m in re.finditer(r'<path d="([^"]*)" stroke="#00862f"', bare0)]
@@ -167,6 +167,33 @@ def umlegen(s_, plan):
 
 bare = umlegen(bare0, False)
 plan = umlegen(plan0, True)
+# ID1b (30.11.2026, REGELN Kopf «ID»): die ID-Schicht wird mit denselben Ästen umgelegt (Polylinien wie Gleise: Teile im
+# Kreuzungsbereich fallen weg, die Mitte ist neu gezeichnet und bleibt ohne ID; Knoten mit ihrem Ast gedreht)
+def ids_umlegen(t_):
+    m_ = re.search(r'<g class="osm-ids"[^>]*>.*?</g>', t_, re.S)
+    if not m_: return ""
+    g_ = m_.group(0); kopf = g_[:g_.index(">") + 1]; teile = [kopf]
+    for pm in re.finditer(r'<polyline points="([^"]+)"([^>]*)/>', g_):
+        v_ = [float(z) for z in re.split(r"[\s,]+", pm.group(1).strip())]; q_ = list(zip(v_[0::2], v_[1::2]))
+        stuecke, cur = [], []
+        for a_, c_ in zip(q_, q_[1:]):
+            for art_, qq in seg_teilen("L", [a_, c_]):
+                xm = (qq[0][0] + qq[1][0]) / 2; ym = (qq[0][1] + qq[1][1]) / 2; qd = quad(xm, ym, XC)
+                p0, p1 = abb(*qq[0], qd), abb(*qq[1], qd)
+                if cur and math.dist(cur[-1], p0) > 0.5: stuecke.append(cur); cur = []
+                if not cur: cur = [p0]
+                cur.append(p1)
+        if cur: stuecke.append(cur)
+        for st_ in stuecke:
+            if len(st_) > 1: teile.append(f'<polyline points="{",".join(f"{x:.0f},{y:.0f}" for x, y in st_)}"{pm.group(2)}/>')
+    for em in re.finditer(r'<ellipse cx="([-\d.]+)" cy="([-\d.]+)"([^>]*)/>', g_):
+        x_, y_ = abb(float(em.group(1)), float(em.group(2)))
+        teile.append(f'<ellipse cx="{x_:.0f}" cy="{y_:.0f}"{em.group(3)}/>')
+    return "".join(teile) + "</g>"
+try:
+    _ids_neu = ids_umlegen(open(f"{b}_spurplan.svg").read())
+except Exception as e_:
+    print("OSM-IDs Kreuzungsbahnhof:", e_); _ids_neu = ""
 # Abgänge
 ports = []
 for q, (ort, y0, dg) in ACHSE.items():
@@ -195,6 +222,8 @@ titel = re.search(r'font-weight="700"[^>]*>([^<]*)<', plan0)
 lab.append(f'<text x="{(X0 + X1) / 2:.1f}" y="{Y1 + 120:.1f}" font-size="38" font-weight="700" text-anchor="middle" fill="#00862f">{titel.group(1) if titel else b}</text>')
 plan = rahmen(plan.replace("</svg>", "\n".join(lab) + "\n</svg>"), extra=120, unten=40)
 for f in ("bare.svg", "spurplan.svg", "ports.json"): shutil.copy(f"{b}_{f}", f"{b}_parallel_{f}")
+if _ids_neu:      # nach dem Rahmen anhängen (Punkte der Schicht zählen nicht zur Ausdehnung)
+    bare = bare.replace("</svg>", _ids_neu + "\n</svg>"); plan = plan.replace("</svg>", _ids_neu + "\n</svg>")
 open(f"{b}_bare.svg", "w").write(bare); open(f"{b}_spurplan.svg", "w").write(plan)
 json.dump(dict(P0, ports=ports + [p for p in P0["ports"] if p not in EP and False], W=X1 - X0, H=Y1 - Y0, x_lo=X0 + 40, x_hi=X1 - 40,
                y_lo=Y0 + 40, y_hi=Y1 - 40), open(f"{b}_ports.json", "w"), ensure_ascii=False)

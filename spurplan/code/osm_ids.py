@@ -14,8 +14,9 @@ Kein Prüfskript liest <polyline>/<ellipse> als Gleis (grundpruefung, wuensche, 
 Messen:  python3 osm_ids.py <plan.svg> [...]   → je Plan: Gleislänge mit ID (je Gleis), nur Strecke (Regionalplan, Streckengleise
          noch ohne Zuordnung je Gleis), ohne ID; Knoten je Typ; Knoten mehrfach gezeichnet (= Weiche an zwei Orten, HT8a)
 """
-import re, math, sys, json
+import re, math, sys, json, collections
 
+GLEISFARBEN = ("#00862f", "#111", "#9a5b1e")      # Grün, Schwarz, Meterspur braun (wie spurplan_schema)
 GRUPPE = '<g class="osm-ids" fill="none" stroke="#000" stroke-opacity="0" stroke-width="6" pointer-events="stroke">'
 
 
@@ -46,7 +47,7 @@ def _vereinfachen(q, eps=0.8):
     return _vereinfachen(q[:i + 1], eps)[:-1] + _vereinfachen(q[i:], eps) if dd[i - 1] > eps else [a, b]
 
 
-def zuordnen(gezeichnet, referenz, toleranz=7.0):
+def zuordnen(gezeichnet, referenz, toleranz=7.0, ende_fortsetzen=False, ende_max=400.0, luecke_max=30.0):
     """gezeichnet: Liste SVG-d-Strings der fertigen Gleislinien.
     referenz: Liste (attrs, d[, malus]) – attrs = {"data-w": …, …}, d = Zeichnung des Gleisstücks beim Entstehen.
     Jeder Abtastpunkt der fertigen Linie bekommt das nächste Referenzstück (≤ toleranz px; Gleisabstand im Plan ~19 px, spätere
@@ -64,6 +65,7 @@ def zuordnen(gezeichnet, referenz, toleranz=7.0):
     erg = []
     for d in gezeichnet:
         for q in _punkte(d):
+            erg0 = len(erg)
             lauf, akt = [], "∅"
             for p in q:
                 bes = None
@@ -78,13 +80,35 @@ def zuordnen(gezeichnet, referenz, toleranz=7.0):
                     erg.append((json.loads(akt) if akt != "-" else None, lauf + [p])); lauf = []
                 akt = k; lauf.append(p)
             if len(lauf) > 1: erg.append((json.loads(akt) if akt != "-" else None, lauf))
+            # ID1b: Endstück ohne Referenz (Gleis läuft über den letzten OSM-Knoten des Netzmodells hinaus bis Planrand,
+            # Prellbock oder Pfeil) gehört zum Gleis davor – eine gezeichnete Linie ohne Weiche ist ein Gleis
+            if ende_fortsetzen and len(erg) - erg0 >= 2:
+                for i_, j_ in ((erg0, erg0 + 1), (len(erg) - 1, len(erg) - 2)):
+                    a_, q_ = erg[i_]; b_, r_ = erg[j_]
+                    if a_ is not None or b_ is None or len(r_) < 2: continue
+                    u_ = (r_[1][0] - r_[0][0], r_[1][1] - r_[0][1]) if i_ == erg0 else (r_[-1][0] - r_[-2][0], r_[-1][1] - r_[-2][1])
+                    v_ = (q_[-1][0] - q_[0][0], q_[-1][1] - q_[0][1])
+                    nu, nv = math.hypot(*u_), math.hypot(*v_)
+                    if nu and nv and sum(math.dist(u, v) for u, v in zip(q_, q_[1:])) <= ende_max:
+                        erg[i_] = (b_, q_)
+    # ID1b: kurze Einschübe an Kreuzungen (≤ 12 px, ein anderes Gleis liegt dort näher) gehören zum Gleis davor und danach
+    for i in range(1, len(erg) - 1):
+        a, q = erg[i]
+        if a is not None and erg[i - 1][0] and erg[i - 1][0] == erg[i + 1][0] and a != erg[i - 1][0] \
+                and sum(math.dist(u, v) for u, v in zip(q, q[1:])) <= 12 \
+                and erg[i - 1][1][-1] == q[0] and q[-1] == erg[i + 1][1][0]:
+            erg[i] = (erg[i - 1][0], q)
     for i in range(1, len(erg) - 1):          # Lücke füllen: gleicher Way davor und danach, Lücke kurz, Punkte stossen an
         a, q = erg[i]
         if a is None and erg[i - 1][0] and erg[i - 1][0] == erg[i + 1][0] \
-                and sum(math.dist(u, v) for u, v in zip(q, q[1:])) <= 30 \
+                and sum(math.dist(u, v) for u, v in zip(q, q[1:])) <= luecke_max \
                 and erg[i - 1][1][-1] == q[0] and q[-1] == erg[i + 1][1][0]:
             erg[i] = (erg[i - 1][0], q)
-    return [(a, _vereinfachen(q)) for a, q in erg if len(q) > 1]
+    zus = []
+    for a, q in erg:
+        if zus and zus[-1][0] == a and zus[-1][1][-1] == q[0]: zus[-1] = (a, zus[-1][1] + q[1:])
+        else: zus.append((a, q))
+    return [(a, _vereinfachen(q)) for a, q in zus if len(q) > 1]
 
 
 def _attr(at):
@@ -118,6 +142,39 @@ def gleislinien(out, farben):
     return d_
 
 
+def aus_netz(svg, N, toleranz=9.0):
+    """ID1b (Typvorlagen vorlage.py und andere Pläne, deren Gleise nicht aus spurplan_schema stammen): Referenz = Netzmodell
+    des GEZEICHNETEN Plans (<b>_netz.json, vorlage.netz_mitschreiben legt die OSM-Knoten auf den Plan). Je Gleisstück eine
+    Linie durch seine Knoten (x; y vom Knoten oder, wo der Knoten nur längs abgebildet ist, die Höhe des Gleises). Die fertigen
+    Gleislinien (Farben Grün/Schwarz/Braun) werden abschnittsweise dem nächsten Stück zugeordnet (wie zuordnen()).
+    Knoten: Weichen/Prellböcke/Kreuzungen mit Planlage. Rückgabe: Schicht (String)."""
+    KN = N.get("knoten", {})
+    ref = []
+    for g in N.get("gleise", []):
+        q = []
+        for n in g.get("knoten", []):
+            v = KN.get(str(n)) or {}
+            x, y = v.get("x"), v.get("y") if v.get("y") is not None else g.get("y")
+            if x is None or y is None: continue
+            if not q or math.dist(q[-1], (x, y)) > 0.3: q.append((float(x), float(y)))
+        if len(q) < 2: continue
+        d = "M" + "L".join(f"{x:.1f},{y:.1f}" for x, y in q)
+        ref.append(({"data-w": int(g["way"]), "data-gl": g.get("gleis")}, d))
+    farben = {f.lower() for f in GLEISFARBEN}
+    out = re.findall(r"<path [^>]*/?>", svg)
+    ab = zuordnen(gleislinien(out, farben), ref, toleranz, ende_fortsetzen=True, luecke_max=800.0)
+    kn = [(int(n), v["typ"], v["x"], v["y"]) for n, v in KN.items()
+          if v.get("typ") in ("switch", "buffer_stop", "railway_crossing") and v.get("x") is not None and v.get("y") is not None]
+    return schicht(ab, kn)
+
+
+def anhaengen(svg, sch):
+    """Schicht vor </svg> einfügen (alte Schicht ersetzen)."""
+    svg = re.sub(r'\n?<g class="osm-ids".*?</g>', "", svg, flags=re.S)
+    i = svg.rfind("</svg>")
+    return svg[:i] + sch + "\n" + svg[i:] if i >= 0 else svg + sch
+
+
 # ---------------------------------------------------------------- Messung
 def messen(svg):
     """Abdeckung der ID-Schicht eines Plans (Bahnhofplan oder Regionalplan)."""
@@ -142,6 +199,156 @@ def messen(svg):
                 knoten=typ, knoten_mehrfach=sorted(int(n) for n, ts in kn.items() if len(ts) > 1))
 
 
+# ---------------------------------------------------------------- Prüfungen auf IDs (ID1b)
+def _matrix(tr):
+    """SVG-transform (translate/rotate/scale/matrix, Folge) -> 2x3-Matrix (a b c d e f)."""
+    M = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+    def mul(A, B):
+        a, b, c, d, e, f = A; a2, b2, c2, d2, e2, f2 = B
+        return (a * a2 + c * b2, b * a2 + d * b2, a * c2 + c * d2, b * c2 + d * d2, a * e2 + c * f2 + e, b * e2 + d * f2 + f)
+    for op, args in re.findall(r"(translate|rotate|scale|matrix)\(([^)]*)\)", tr or ""):
+        v = [float(t) for t in re.split(r"[\s,]+", args.strip()) if t]
+        if op == "translate": B = (1, 0, 0, 1, v[0], v[1] if len(v) > 1 else 0)
+        elif op == "scale": B = (v[0], 0, 0, v[1] if len(v) > 1 else v[0], 0, 0)
+        elif op == "matrix": B = tuple(v)
+        else:
+            w = math.radians(v[0]); co, si = math.cos(w), math.sin(w); B = (co, si, -si, co, 0, 0)
+            if len(v) == 3: B = mul(mul((1, 0, 0, 1, v[1], v[2]), B), (1, 0, 0, 1, -v[1], -v[2]))
+        M = mul(M, B)
+    return M
+
+
+def lesen(svg):
+    """Alle Elemente der ID-Schichten eines Plans in Plankoordinaten (Gruppen-Transform der eingebetteten Bahnhofpläne
+    angewandt). Rückgabe: (linien, knoten) – linien [dict(ways=set, st, attrs, pts)], knoten [dict(n, t, st, x, y)]."""
+    linien, knoten = [], []
+    for m in re.finditer(r'<g class="osm-ids"[^>]*>(.*?)</g>', svg, re.S):
+        i = m.start(); j = svg.rfind('<g data-st="', 0, i); M = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0); st = None
+        if j >= 0 and svg.count("<g", j, i) - svg.count("</g>", j, i) > 0:
+            kopf = svg[j:svg.index(">", j)]
+            st = re.search(r'data-st="([^"]*)"', kopf).group(1)
+            t = re.search(r'transform="([^"]*)"', kopf); M = _matrix(t.group(1) if t else "")
+        a, b, c, d, e, f = M
+        T = lambda x, y: (a * x + c * y + e, b * x + d * y + f)
+        for pm in re.finditer(r'<polyline points="([^"]+)"([^>]*)/>', m.group(1)):
+            v = [float(z) for z in re.split(r"[\s,]+", pm.group(1).strip())]
+            at = dict(re.findall(r'(data-[\w-]+)="([^"]*)"', pm.group(2)))
+            ws = {int(z) for z in at.get("data-w", "").split() if z.isdigit()}
+            linien.append(dict(ways=ws, st=st, attrs=at, pts=[T(x, y) for x, y in zip(v[0::2], v[1::2])]))
+        for em in re.finditer(r'<ellipse cx="([-\d.]+)" cy="([-\d.]+)"[^>]*data-n="(\d+)" data-t="([^"]+)"', m.group(1)):
+            x, y = T(float(em.group(1)), float(em.group(2)))
+            knoten.append(dict(n=int(em.group(3)), t=em.group(4), st=st, x=x, y=y))
+    return linien, knoten
+
+
+def weiss(svg):
+    """Weisse Abdeckungen (Lücke im unteren Gleis = gezeichnete Niveautrennung, REGELN 2.5) in Plankoordinaten."""
+    erg = []
+    for m in re.finditer(r'<path d="([^"]*)"([^>]*)>', svg):
+        a_ = m.group(2)
+        if not re.search(r'stroke="#fff(fff)?"', a_, re.I): continue
+        w = re.search(r'stroke-width="([\d.]+)"', a_)
+        if not w or float(w.group(1)) < 2.5: continue
+        i = m.start(); j = svg.rfind('<g data-st="', 0, i); M = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
+        if j >= 0 and svg.count("<g", j, i) - svg.count("</g>", j, i) > 0:
+            t = re.search(r'transform="([^"]*)"', svg[j:svg.index(">", j)]); M = _matrix(t.group(1) if t else "")
+        a, b, c, d, e, f = M
+        for q in _punkte(m.group(1), 2.0):
+            erg.append([(a * x + c * y + e, b * x + d * y + f) for x, y in q])
+    return erg
+
+
+def _ebene(t):
+    try: return int(float(t.get("layer", "0")))
+    except ValueError: return 0
+
+
+def befunde(svg, W, WT, end_tol=4.0):
+    """ID1b: Prüfungen lesen die ID-Schicht statt die Geometrie zu deuten (REGELN Kopf «ID»).
+    GS  Kreuzung ohne OSM-Grund: zwei gezeichnete Gleise kreuzen sich (nicht an einem Linienende), ihre OSM-Ways haben keinen
+        gemeinsamen Knoten (keine Weiche/DKW/Kreuzung in OSM) und keine Niveautrennung (bridge/tunnel/layer gleich).
+    HT8a Weiche an zwei Orten: derselbe OSM-Knoten ist in der Schicht mehrfach gezeichnet (zwei Bahnhofpläne, Plan und Strecke).
+    W, WT: OSM-Way -> Knotenliste / Tags."""
+    from shapely.geometry import LineString, Point
+    from shapely.strtree import STRtree
+    L, K = lesen(svg)
+    WS = [LineString(q) for q in weiss(svg) if len(q) > 1]
+    WB = STRtree(WS) if WS else None
+    bef = []
+    geo = [(i, LineString(l["pts"])) for i, l in enumerate(L) if l["ways"] and len(l["pts"]) > 1]
+    if geo:
+        baum = STRtree([g for _, g in geo])
+        nset = {}
+        def knoten_von(ws):
+            k = frozenset(ws)
+            if k not in nset: nset[k] = set().union(*[set(W.get(w, [])) for w in ws])
+            return nset[k]
+        def niveau(ws):
+            return {(_ebene(WT.get(w, {})), bool(WT.get(w, {}).get("bridge")), bool(WT.get(w, {}).get("tunnel"))) for w in ws}
+        gesehen = set()
+        for a_, (i, ga) in enumerate(geo):
+            for jj in baum.query(ga):
+                b_ = int(jj)
+                if b_ <= a_: continue
+                j, gb = geo[b_]
+                la, lb = L[i], L[j]
+                hand = "data-hand" in la["attrs"] or "data-hand" in lb["attrs"]
+                if (la["ways"] & lb["ways"] and not hand) or not ga.crosses(gb): continue
+                X = ga.intersection(gb)
+                pts = [X] if X.geom_type == "Point" else [g for g in getattr(X, "geoms", []) if g.geom_type == "Point"]
+                ends = [Point(la["pts"][0]), Point(la["pts"][-1]), Point(lb["pts"][0]), Point(lb["pts"][-1])]
+                pts = [p for p in pts if min(p.distance(e) for e in ends) > end_tol]
+                # gezeichnete Niveautrennung (weisse Lücke im unteren Gleis) an der Kreuzung: kein Befund
+                if WB is not None: pts = [p for p in pts if not any(WS[int(k)].distance(p) <= 3.0 for k in WB.query(p.buffer(3.0)))]
+                if not pts: continue
+                gem = knoten_von(la["ways"]) & knoten_von(lb["ways"])
+                if gem:
+                    # gemeinsamer OSM-Knoten (Weiche, DKW, Kreuzung): die gezeichnete Kreuzung ist richtig, wenn sie an diesem
+                    # Knoten liegt (≤ 15 px) oder der Knoten im Plan nicht als Element steht; sonst kreuzen sich die Gleise
+                    # an falscher Stelle (die Verbindung liegt anderswo)
+                    lage = [k for k in K if k["n"] in gem]
+                    if not lage or any(math.hypot(k["x"] - pts[0].x, k["y"] - pts[0].y) <= 15 for k in lage): continue
+                na, nb = niveau(la["ways"]), niveau(lb["ways"])
+                nt = any(x[0] != y[0] or x[1] != y[1] or x[2] != y[2] for x in na for y in nb)
+                p = pts[0]; key = (round(p.x / 6), round(p.y / 6))
+                if key in gesehen: continue
+                gesehen.add(key)
+                bef.append(dict(regel="GS", x=round(p.x, 1), y=round(p.y, 1), ways=sorted(la["ways"] | lb["ways"]),
+                                text=f"Kreuzung ohne OSM-Grund (IDs): Way {'/'.join(map(str, sorted(la['ways'])))} × "
+                                     f"{'/'.join(map(str, sorted(lb['ways'])))} – "
+                                     + (f"Verbindung in OSM an Knoten {', '.join(str(k['n']) for k in lage[:2])}, nicht hier" if gem
+                                        else "OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke" if nt
+                                        else "kein gemeinsamer Knoten, gleiche Ebene")
+                                     + (f" ({la['st'] or 'Strecke'} / {lb['st'] or 'Strecke'})" if (la['st'] or lb['st']) else "")))
+    je = collections.defaultdict(list)
+    for k in K:
+        if k["t"] == "switch": je[k["n"]].append(k)
+    for n, ks in je.items():
+        orte = sorted({k["st"] or "Strecke" for k in ks})
+        if len(ks) > 1:
+            bef.append(dict(regel="HT8a", x=round(ks[0]["x"], 1), y=round(ks[0]["y"], 1), weichen=[n],
+                            text=f"Weiche {n} {len(ks)}× gezeichnet (IDs): {', '.join(orte)}"))
+    return bef
+
+
 if __name__ == "__main__":
-    for f in sys.argv[1:]:
-        print(f, json.dumps(messen(open(f).read()), ensure_ascii=False))
+    if "--alle" in sys.argv:
+        # python3 osm_ids.py --alle <plaene-dir> --osm <schweiz_bahn.json.gz> --out <dir>
+        import glob, gzip, os
+        arg = lambda k: sys.argv[sys.argv.index(k) + 1]
+        D = json.load(gzip.open(arg("--osm")) if arg("--osm").endswith(".gz") else open(arg("--osm")))
+        W, WT = {}, {}
+        for e in (D["elements"] if isinstance(D, dict) else D):
+            if e["type"] == "way": W[e["id"]] = e.get("nodes", []); WT[e["id"]] = e.get("tags", {})
+        os.makedirs(arg("--out"), exist_ok=True); summe = collections.Counter()
+        for f in sorted(glob.glob(os.path.join(arg("--alle"), "*.svg"))):
+            svg = open(f).read()
+            if 'class="osm-ids"' not in svg: continue
+            plan = os.path.basename(f)[:-4]; m = messen(svg); b = befunde(svg, W, WT)
+            summe.update(x["regel"] for x in b)
+            json.dump(dict(plan=plan, abdeckung=m, befunde=b), open(os.path.join(arg("--out"), plan + ".json"), "w"), ensure_ascii=False, indent=1)
+            print(f"{plan:28s} IDs {m.get('anteil_mit_id')} (Strecke {m.get('anteil_nur_strecke')})  GS {sum(1 for x in b if x['regel'] == 'GS')}  HT8a {sum(1 for x in b if x['regel'] == 'HT8a')}")
+        print("ID-Prüfung gesamt:", dict(summe))
+    else:
+        for f in sys.argv[1:]:
+            print(f, json.dumps(messen(open(f).read()), ensure_ascii=False))
