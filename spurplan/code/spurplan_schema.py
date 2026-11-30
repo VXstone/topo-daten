@@ -659,6 +659,23 @@ if os.environ.get("SPUR_NACHBARN") and os.path.exists(os.environ["SPUR_NACHBARN"
             print(f"T13: Planfenster links bis {_nm} gekürzt ({CFG['s_min']:.0f} -> {_hi:.0f})"); CFG["s_min"] = _hi
         elif _lo > _s_st + 100 and _lo < CFG["s_max"]:
             print(f"T13: Planfenster rechts bis {_nm} gekürzt ({CFG['s_max']:.0f} -> {_lo:.0f})"); CFG["s_max"] = _lo
+# HT8 «eine Weiche, ein Ort» (T0b, 30.11.2026, REGELN 3.2): Weichen, die ein Nachbarplan zeichnet (SPUR_FREMDE_WEICHEN =
+# JSON-Datei [[lat, lon], …], von region_olten_lauf.py für den Nicht-Besitzer gesetzt), liegen nicht in diesem Fenster:
+# das Fenster endet vor der ersten fremden Weiche. <key>_fremd.json nennt die gekürzten Enden (vorlage.py lässt dort
+# Spurwechsel-Zusätze weg).
+_fremd_enden = set()
+if os.environ.get("SPUR_FREMDE_WEICHEN") and os.path.exists(os.environ["SPUR_FREMDE_WEICHEN"]):
+    for _la, _lo in json.load(open(os.environ["SPUR_FREMDE_WEICHEN"])):
+        _s, _d = project(xy(dict(lat=_la, lon=_lo)))
+        if abs(_d) > 60 or not (CFG["s_min"] < _s < CFG["s_max"]): continue
+        if _s > _s_st + 50:
+            CFG["s_max"] = min(CFG["s_max"], _s - 30); _fremd_enden.add("rechts")
+        elif _s < _s_st - 50:
+            CFG["s_min"] = max(CFG["s_min"], _s + 30); _fremd_enden.add("links")
+    if _fremd_enden: print(f"HT8: Planfenster vor fremden Weichen gekürzt ({', '.join(sorted(_fremd_enden))}) -> s={CFG['s_min']:.0f}…{CFG['s_max']:.0f}")
+if not os.environ.get("SPUR_FENSTER"):
+    if _fremd_enden: json.dump(dict(enden=sorted(_fremd_enden)), open(f"{key}_fremd.json", "w"))
+    elif os.path.exists(f"{key}_fremd.json"): os.remove(f"{key}_fremd.json")
 if CFG.get("s_min_fix") is not None: CFG["s_min"] = CFG["s_min_fix"]
 if CFG.get("s_max_fix") is not None: CFG["s_max"] = CFG["s_max_fix"]
 # Regel 20: Seitenausschnitt so breit, dass alle Personengleise (Override) im Bahnhof hineinpassen

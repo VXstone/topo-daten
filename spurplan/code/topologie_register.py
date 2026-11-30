@@ -57,7 +57,7 @@ def dist_poly(p, pl):
 sys.path.insert(0, HERE)
 import topologie_orte as TO
 ORT = collections.defaultdict(list)
-for n, pl in TO.alle_plan_weichen(W_, FS["plaene"], INC, set(SW)).items():
+for n, pl in TO.alle_plan_weichen(W_, FS["plaene"], INC, set(SW), ways=list(WAYS.values())).items():
     for p in pl: ORT[n].append(("plan", p))
 for z in FS["zeichnung"]:
     if z["art"] not in ("spurwechsel", "nebengleis", "hand_nebengleis"): continue

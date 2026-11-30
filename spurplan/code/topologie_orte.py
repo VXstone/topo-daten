@@ -26,9 +26,32 @@ def plan_weichen(ordner, plan, inc, weichen):
     pw = set(json.load(open(f)).get("ways", []))
     return {n for n in weichen if len(inc.get(n, set()) & pw) >= 2}
 
-def alle_plan_weichen(ordner, plaene, inc, weichen):
-    """{Weiche: [Pläne]} für alle Pläne"""
+def spurwechsel(ways, weichen):
+    """[(Weiche a, Weiche b)] je Spurwechsel: Way mit service=crossover oder kurzes (< 300 m) Gleis ohne usage/service
+    zwischen zwei Weichen (wie HT8d in topologie_register.py)"""
+    import math
+    def lang(w):
+        g = w.get("geometry") or []
+        return sum(math.hypot((b["lon"] - a["lon"]) * 111320 * math.cos(math.radians(a["lat"])), (b["lat"] - a["lat"]) * 110540)
+                   for a, b in zip(g, g[1:]) if a and b) if g else 1e9
+    out = []
+    for w in ways:
+        t = w.get("tags", {}); a, b = w["nodes"][0], w["nodes"][-1]
+        if a in weichen and b in weichen and (t.get("service") == "crossover" or (not t.get("usage") and not t.get("service") and lang(w) < 300)):
+            out.append((a, b))
+    return out
+
+def alle_plan_weichen(ordner, plaene, inc, weichen, ways=None):
+    """{Weiche: [Pläne]} für alle Pläne. Mit `ways`: ein Spurwechsel, dessen zweite Weiche nicht im selben Plan liegt
+    (Planrand schneidet ihn), gehört ganz diesem Plan (T0b 30.11.2026, REGELN 3.2): der Plan zeichnet ihn bis an den Rand
+    (Olten/Hauenstein 137711933, Schönenwerd 369861204 – angesehen), die Strecke zeichnet ihn nicht nochmals.
+    Ein Versuch, ihn stattdessen auf der Strecke zu zeichnen, ergab ihn doppelt."""
     own = collections.defaultdict(list)
     for p in plaene:
         for n in plan_weichen(ordner, p, inc, weichen): own[n].append(p)
+    if ways is not None:
+        for a, b in spurwechsel(ways, set(weichen)):
+            for x, y in ((a, b), (b, a)):
+                for p in [p for p in own.get(x, []) if p not in own.get(y, [])]: own[y].append(p)
+        own = collections.defaultdict(list, {k: v for k, v in own.items() if v})
     return own

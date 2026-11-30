@@ -640,7 +640,16 @@ def run(key):
     pp = json.load(open(f"{key}_ports.json"))
     if not pp.get("vorlage"): shutil.copy(f"{key}_ports.json", f"{key}_osm_ports.json")
     osm = json.load(open(f"{key}_osm_ports.json"))
+    # HT8 (T0b, 30.11.2026, REGELN 3.2): ein Spurwechsel an einem Ende, dessen Weichen ein Nachbarplan zeichnet, kommt
+    # nicht nochmals in diesen Plan (spurplan_schema.py hat das Fenster dort gekürzt, <key>_fremd.json)
+    _fremd = json.load(open(f"{key}_fremd.json")).get("enden", []) if os.path.exists(f"{key}_fremd.json") else []
+    _weg = []
+    if _fremd:
+        V = normalisiere(V); _zs = V.get("zusaetze", [])
+        _weg = [z for z in _zs if z["art"] == "spurwechsel" and z.get("ende", "rechts") in _fremd]
+        V = dict(V, zusaetze=[z for z in _zs if z not in _weg])
     full, bare, P, bef, _, _ = zeichne(V, osm, osm.get("title") or key)
+    if _weg: bef.append(f"HT8: Spurwechsel {', '.join(z.get('ende', 'rechts') for z in _weg)} gehört zum Nachbarplan – nicht gezeichnet")
     # Abgleich mit OSM: Streckengleise je Seite (Abgänge des allgemeinen Laufs + Gleiszahl der Nachbarstrecke)
     try:
         from typ_vorschlag import vorschlag

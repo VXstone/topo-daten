@@ -141,6 +141,50 @@ for b, opt in K["bahnhoefe"].items():
     bericht["bahnhoefe"][b] = e
     print(b, json.dumps(e, ensure_ascii=False))
 
+# HT8 «eine Weiche, ein Ort» (T0b, 30.11.2026, REGELN 3.2): zeichnen zwei Bahnhofpläne dieselbe OSM-Weiche (Netzmodell
+# weichen_osm.im_plan), gehört sie einem Plan: dem mit Hand-Linien (Override zeichnen.linien, px – ein kürzeres Fenster
+# zerlegt sie), sonst dem mit dem näheren Bahnhof (wie 3.6). Der andere Plan wird mit SPUR_FREMDE_WEICHEN neu gebaut:
+# sein Fenster endet vor der Weiche, seine Typvorlage lässt den Spurwechsel an diesem Ende weg (vorlage.py).
+import math as _m
+def _station(b):
+    try: el = json.load(open(os.path.join(TMP, f"{b}.json")))["elements"]
+    except Exception: return None
+    st = [e for e in el if e["type"] == "node" and e.get("tags", {}).get("railway") == "station"
+          and e["tags"].get("public_transport") in (None, "station")] or \
+         [e for e in el if e["type"] == "node" and e.get("tags", {}).get("railway") in ("station", "halt")]
+    return (st[0]["lat"], st[0]["lon"]) if st else None
+def _hand(b):
+    try: return bool(((json.load(open(os.path.join(TMP, f"{b}_override.json"))).get("zeichnen") or {}).get("linien")))
+    except Exception: return False
+_wo = collections.defaultdict(list)
+for b in K["bahnhoefe"]:
+    try: _n = json.load(open(os.path.join(TMP, f"{b}_netz.json")))
+    except Exception: continue
+    for w in _n.get("weichen_osm", []):
+        if w.get("im_plan"): _wo[w["id"]].append((b, w["lat"], w["lon"]))
+_fremd = collections.defaultdict(list)
+for wid, v in sorted(_wo.items()):
+    if len(v) < 2: continue
+    def _rang(x):
+        st = _station(x[0]); d = _m.hypot((x[1] - st[0]) * 110540, (x[2] - st[1]) * 111320 * _m.cos(_m.radians(x[1]))) if st else 1e9
+        return (not _hand(x[0]), d)
+    eig = min(v, key=_rang)
+    for x in v:
+        if x[0] != eig[0]: _fremd[x[0]].append([x[1], x[2]])
+    bericht.setdefault("weichen_besitz", {})[str(wid)] = dict(besitzer=eig[0], ohne=[x[0] for x in v if x[0] != eig[0]])
+for b, ll in _fremd.items():
+    fd = os.path.join(TMP, f"{b}_fremde_weichen.json"); json.dump(ll, open(fd, "w"))
+    os.environ["SPUR_FREMDE_WEICHEN"] = fd
+    rc, o = kette(b, K["bahnhoefe"][b])
+    del os.environ["SPUR_FREMDE_WEICHEN"]
+    print(f"HT8: {b} ohne {len(ll)} fremde Weiche(n) neu gebaut", "ok" if rc == 0 else o[-300:])
+    bericht["bahnhoefe"][b]["ht8_neu"] = dict(fremde_weichen=len(ll), ok=rc == 0)
+    if rc == 0:
+        bericht["bahnhoefe"][b]["plan_geaendert"] = True
+        for k in ("spurplan.svg", "bare.svg", "ports.json", "warp.json", "netz.json"):
+            src = os.path.join(TMP, f"{b}_{k}")
+            if os.path.exists(src): shutil.copy(src, os.path.join(WS, f"{b}_{k}"))
+
 R = K["region"]
 ZIEL = os.path.normpath(os.path.join(WS, R["ausgabe"]))
 alt_r = lesen(ZIEL)

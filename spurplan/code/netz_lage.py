@@ -1114,7 +1114,9 @@ if os.path.exists(_OSM_F):
     import topologie_orte as _TO
     _SWN = {e["id"] for e in _D if e["type"] == "node" and e.get("tags", {}).get("railway") == "switch"}
     _OWN = set(_TO.alle_plan_weichen(".", sorted({nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")}),
-                                     _TO.inzidenz([w_ for w_ in _D if w_["type"] == "way"]), _SWN))
+                                     _TO.inzidenz([w_ for w_ in _D if w_["type"] == "way"]), _SWN,
+                                     ways=[w_ for w_ in _D if w_["type"] == "way"]))
+
     _mainpts = np.array([_P[n_] for w_ in _main for n_ in w_["nodes"]])
     def _route_poly(r):
         pts = []
@@ -1132,7 +1134,7 @@ if os.path.exists(_OSM_F):
         t_ = w_["tags"]
         if w_["id"] in _drawn or (t_.get("usage") == "main" and not t_.get("service")): continue
         a_, b_ = w_["nodes"][0], w_["nodes"][-1]
-        if a_ in _OWN or b_ in _OWN: continue          # T0: Weiche liegt in einem Bahnhofplan und wird dort gezeichnet
+        if a_ in _OWN or b_ in _OWN: continue          # T0: Weiche liegt in einem Bahnhofplan und wird dort gezeichnet (geteilte Spurwechsel nicht, T0b)
         if not (_thru.get(a_) and _thru.get(b_)) or not (_thru[a_] ^ _thru[b_] or len(_thru[a_] | _thru[b_]) >= 2): continue
         if _thru[a_] == _thru[b_]: continue
         L_ = sum(math.dist(_P[u], _P[v]) for u, v in zip(w_["nodes"], w_["nodes"][1:]))
