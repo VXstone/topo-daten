@@ -30,28 +30,28 @@
 | osm_ab30_dm60/region | · | · | · | · | · | · | · | 10.08 |
 | osm_ab60_a30/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_a30/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_ab60_a30/region | · | · | · | · | · | 0 ↓2 | 2 | 10.08 |
+| osm_ab60_a30/region | · | · | · | · | · | 0 ↓2 | 0 ↓2 | 10.08 |
 | osm_ab60_a60/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_a60/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_a60/region | · | · | · | · | · | · | 1 | 10.08 |
 | osm_ab60_d0/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_d0/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_ab60_d0/region | · | · | · | · | · | · | 2 | 10.08 |
+| osm_ab60_d0/region | · | · | · | · | · | · | 0 ↓2 | 10.08 |
 | osm_ab60_d30/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_d30/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_ab60_d30/region | · | · | · | · | · | · | 3 | 10.08 |
+| osm_ab60_d30/region | · | · | · | · | · | · | 1 ↓3 | 10.08 |
 | osm_ab60_d60/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_d60/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_d60/region | · | · | · | · | · | · | 1 | 10.08 |
 | osm_ab60_d90/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_d90/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_ab60_d90/region | · | · | · | · | · | · | 4 | 10.08 |
+| osm_ab60_d90/region | · | · | · | · | · | · | 2 ↓4 | 10.08 |
 | osm_ab60_dm30/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_dm30/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_dm30/region | · | · | · | · | · | · | 2 | 10.08 |
 | osm_ab60_dm60/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_ab60_dm60/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
-| osm_ab60_dm60/region | · | · | · | · | · | · | 2 | 10.08 |
+| osm_ab60_dm60/region | · | · | · | · | · | · | 0 ↓2 | 10.08 |
 | osm_buendel_knick_a30/alpha_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_buendel_knick_a30/beta_spurplan | · | · | · | · | · | · | · | 24.0 |
 | osm_buendel_knick_a30/region | · | · | · | · | · | 0 ↓2 | · | 10.08 |
