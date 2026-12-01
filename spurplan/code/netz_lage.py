@@ -1975,6 +1975,12 @@ def _nebengleise():
             def _stoert(q):
                 if not _ordnung_ok(q): return True
                 sq_ = _L5([tuple(q_) for q_ in q]).buffer(5.5)
+                # 1.12.2026 (Hägendorf): nicht über die Perronbalken eines Halts (werden nach den Nebengleisen gezeichnet)
+                for hp_, hd_, hk_ in HALT_AT.values():
+                    hn_ = np.array([-hd_[1], hd_[0]]); hh_ = (hk_ - 1) / 2 * TG
+                    for o_ in (-(hh_ + 6), hh_ + 6, -6, TG + 6):
+                        if _L5([tuple(hp_ - hd_ * 15 + hn_ * o_), tuple(hp_ + hd_ * 15 + hn_ * o_)]).distance(_L5([tuple(q_) for q_ in q])) < 3.5:
+                            return True
                 # nicht im Spurwechsel abzweigen (Ligerz 20.10.: "nach dem Spurwechsel raus", wirkte wie Kreuzung)
                 if any(np.linalg.norm(np.asarray(q_, float) - x_) < 4 + TG for x_ in _XOPTS for q_ in (q[0], q[-1])): return True
                 return any(_L5(l_).intersects(sq_) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and l_ is not Lo
@@ -2072,10 +2078,14 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
     if k == 1 and nt >= 2:
         L_ = 30; run = TG / TAN60 + 3
         path([p - d * L_, p - d * (L_ - run) + nv * TG, p + d * (L_ - run) + nv * TG, p + d * L_], _hc, 2.4)
-        for o in (-6, TG + 6): path([p - d * 15 + nv * o, p + d * 15 + nv * o], _hc, 4.2)
+        for o in (-6, TG + 6):
+            path([p - d * 15 + nv * o, p + d * 15 + nv * o], _hc, 4.2)
+            if out and out[-1].startswith("<path "): out[-1] = out[-1].replace("<path ", '<path data-perron="1" ', 1)   # G0: Perron, kein Gleis (1.12.)
         lab = p + nv * (TG + 20)
     else:
-        for o in ((-(half + 6), half + 6) if k >= 2 else (half + 6,)): path([p - d * 14 + nv * o, p + d * 14 + nv * o], _hc, 4.2)
+        for o in ((-(half + 6), half + 6) if k >= 2 else (half + 6,)):
+            path([p - d * 14 + nv * o, p + d * 14 + nv * o], _hc, 4.2)
+            if out and out[-1].startswith("<path "): out[-1] = out[-1].replace("<path ", '<path data-perron="1" ', 1)   # G0: Perron, kein Gleis (1.12.)
         lab = p + nv * (half + 20)
     anc = "middle" if abs(nv[0]) < 0.4 else ("start" if nv[0] > 0 else "end")
     text(lab[0], lab[1] + 4, nodes[n]["name"], 12, anc)

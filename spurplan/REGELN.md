@@ -24,7 +24,7 @@ funktionieren»).** `code/grundpruefung.py` prüft jeden Plan der Seite und den 
 (ohne OSM-Zuordnung): **GS** Schnitt ohne DKW-Symbol, OSM-Kreuzungsknoten oder Niveautrennung (2.4/2.5) · **GG** Gleis auf
 Gleis, das ein Gleis verdeckt (0.1; **Eichung 30.11., Daniel: deckend übereinander ist kein Fehler, solange kein Knubbel
 entsteht** – 17 von 20 gemeldeten GG-Stellen waren fürs Auge ok; GG soll nur noch Knubbel zählen, Umsetzung offen) · **GQ** Querabstand nach gemeinsamem Knick ≠ davor (1.15/2.7) · **GP** Pfeil nach innen
-oder auf ein Nachbargleis (1.14) · **GW** Knick oder Abgang ≥ 80°/75° (0.4/1.2) · **GT** Treppe (5.1) · **GE** loses Gleisende (1.30, seit 24.11.). Stand der Pläne in
+oder auf ein Nachbargleis (1.14) · **GW** Knick oder Abgang ≥ 80°/75° (0.4/1.2) · **GT** Treppe (5.1) · **GE** loses Gleisende (1.30, seit 24.11.; Perronbalken der Halte im Regionalplan `data-perron` sind kein Gleis, seit 1.12.). Stand der Pläne in
 `grundpruefung_basis.json`; bekommt ein Plan einen **neuen** Befund (Zahl je Regel steigt), wird der Workflow `seite` rot.
 «Sauber / kreuzt nichts» wird nur mit dieser Prüfung gemeldet, nie nach Augenschein.
 
@@ -122,7 +122,7 @@ Gleise und OSM-Ways quer zur Strecke geordnet, Ways längs überlappend); kurze 
 Gleis davor/danach. **Prüfungen auf IDs** (`osm_ids.py --alle`, Workflow `seite`, Ordner `osm_ids/`): **GS** = zwei
 gezeichnete Gleise kreuzen sich (nicht am Linienende, nicht an einer weissen Lücke) und ihre Ways haben keinen gemeinsamen
 OSM-Knoten – oder der gemeinsame Knoten liegt > 15 px von der Kreuzung (Verbindung anderswo) – oder OSM trennt sie im Niveau,
-der Plan zeichnet aber keine Lücke; **HT8a** = derselbe Weichenknoten mehrfach in der Schicht. Die Inventur nimmt GS je Plan
+der Plan zeichnet aber keine Lücke (Einmündung: die Linie läuft ≥ 3 px bis zu ihrem Ende auf der anderen – die Schicht rundet auf ganze px, seit 1.12.); **HT8a** = derselbe Weichenknoten mehrfach in der Schicht. Die Inventur nimmt GS je Plan
 aus den IDs, wo die Schicht ≥ 90 % der Gleislänge trägt (sonst G0). **Fehlt noch:** feste Pläne (Basel/Bern/Thun,
 Referenzen); alte Pins hängen noch an Pixeln (Schritt ID1c); Eichung GG/HT1–6 auf IDs.
 

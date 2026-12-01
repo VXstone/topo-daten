@@ -93,7 +93,7 @@ def lesen(svg_text):
             schilder.append(Polygon([tp(complex(a, b)) for a, b in ((x, y), (x + w_, y), (x + w_, y + h_), (x, y + h_))]))
         if tag == "circle":
             punkte.append(tp(complex(float(el.get("cx", 0)), float(el.get("cy", 0)))))
-        if tag == "path" and el.get("d"):
+        if tag == "path" and el.get("d") and el.get("data-perron") is None:     # Perronbalken der Halte (netz_lage, 1.12.) sind kein Gleis
             try: P = parse_path(el.get("d"))
             except Exception: P = None
             col = (st.get("stroke") or "").lower(); fill = (st.get("fill") or "none").lower()
