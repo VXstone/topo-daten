@@ -5806,7 +5806,7 @@ def _abgang_weichen():
 _abgang_weichen()
 UEBER_AUTO = []
 def _t4_auto():
-  if CFG.get("ueber_auto", not ZEICHNEN_UEBER) and RU.get("t4_auto", True):
+  if CFG.get("ueber_auto", not ZEICHNEN_UEBER) and RU.get("t4_auto", False):
       from shapely.geometry import LineString as _LSu, Point as _PTu
       from svgpathtools import parse_path as _ppu
       _sgid = {x_["id"]: x_ for x_ in segs}
