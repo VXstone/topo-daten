@@ -82,6 +82,57 @@ def strecke_von(p, n=None):
         d = dist_poly(p, pl)
         if d < best[0]: best = (d, a, b, i_)
     return best
+# Knoten-Weichen (1.12.2026, Daniel «Weichen fehlen» Rothrist Ost/Aarburg Süd): eine Weiche, an der sich zwei gezeichnete
+# Strecken an einem Abzweig-Knoten trennen, ist dort gezeichnet (der Knoten ist die Weiche) – Ort «knoten:<Strecken>».
+# Zuordnung Way -> Strecke: Ways der Strecke (freie_strecke «ways»), weitergereicht über Knoten, die keine Weiche sind
+# (ein Gleis bleibt ein Gleis bis zur nächsten Weiche). Knoten-Weiche = ≥ 3 Hauptgleis-Ways, ≥ 2 verschiedene Strecken
+# desselben Knotens, ≤ 600 m vom Knoten.
+_SWSET = set(n for n, e in NODE.items() if e.get("tags", {}).get("railway") == "switch")
+_LAB = collections.defaultdict(set)
+for i_, s in enumerate(FS["strecken"]):
+    for w in s.get("ways", []):
+        if w in WAYS: _LAB[w].add(i_)
+_todo = list(_LAB)
+while _todo:
+    w = _todo.pop()
+    for n in (WAYS[w]["nodes"][0], WAYS[w]["nodes"][-1]):
+        if n in _SWSET: continue
+        for w2 in INC[n]:
+            if w2 != w and hauptgleis(w2) and not _LAB[w2] >= _LAB[w]:
+                _LAB[w2] |= _LAB[w]; _todo.append(w2)
+_JP = []                                     # Enden «Abzweig…» der Strecken; Enden ≤ 60 m auseinander = derselbe Knoten
+for i_, s in enumerate(FS["strecken"]):
+    if not s.get("ll"): continue
+    for nm, p in ((s["a"], s["ll"][0]), (s["b"], s["ll"][-1])):
+        if nm.startswith("Abzweig"): _JP.append((i_, tuple(p)))
+JUNC = []
+for i_, p in _JP:
+    for g in JUNC:
+        if any(dist_m(p, q) <= 60 for _, q in g): g.append((i_, p)); break
+    else: JUNC.append([(i_, p)])
+def _sw_verbindung(w):
+    """kurze Verbindung zwischen zwei Weichen ohne Liniennummer (Spurwechsel) – deren Weichen sind keine Knoten-Weichen"""
+    t = WAYS[w]["tags"]
+    if t.get("service") == "crossover": return True
+    nd = WAYS[w]["nodes"]
+    return not t.get("ref") and nd[0] in _SWSET and nd[-1] in _SWSET and \
+        sum(dist_m(GEO[u], GEO[v]) for u, v in zip(nd, nd[1:]) if u in GEO and v in GEO) < 300
+KNOTEN_W = {}
+for g in JUNC:
+    si_ = {i_ for i_, _ in g}
+    if len(si_) < 2: continue
+    la, lo = g[0][1]
+    for n in SW:
+        if n not in GEO or dist_m(GEO[n], (la, lo)) > 600: continue
+        hw = [w for w in INC[n] if hauptgleis(w)]
+        if len(hw) < 3 or any(_sw_verbindung(w) for w in INC[n]): continue
+        labs = set().union(*[_LAB[w] for w in hw]) & si_
+        if len(labs) >= 2:
+            d_ = dist_m(GEO[n], (la, lo))
+            if n not in KNOTEN_W or d_ < KNOTEN_W[n][0]:
+                KNOTEN_W[n] = (d_, "/".join(sorted(f'{FS["strecken"][i]["a"]}–{FS["strecken"][i]["b"]}' for i in labs)), (la, lo), si_)
+for n, (d_, nm, _, _) in KNOTEN_W.items():
+    if not ORT.get(n): ORT[n].append(("knoten", nm))
 reg = []
 for n in sorted(SW):
     p = GEO[n]; orte = sorted(set(ORT.get(n, [])))
@@ -194,6 +245,91 @@ for g in grp:
               strecke=f.get("strecke"), grund=f.get("grund"), lage=lage(f), lagen=[lage(e) for e in g],
               osm=[f"https://www.openstreetmap.org/node/{i}" for i in ids[:4]])
     a_ = AUSN.get(key) or next((AUSN[str(i)] for i in ids if str(i) in AUSN), None)
+    st["status"] = "ausnahme" if a_ else "offen"
+    if a_: st["ausnahme"] = a_.get("grund")
+    stellen.append(st)
+# HT9 Reihenfolge längs der Strecke (1.12.2026, Daniel 4xdm: «die Kriegsschlaufe kommt nördlich schon in die Strecke, erst
+# südlich ist dieses Anschlussgleis – so eine Weichen-Ketten-Prüfung»): je gezeichnete Strecke die Weichen der freien Strecke
+# (Spurwechsel, Nebengleise, Hand-Spurwechsel – Lage aus der OSM-ID-Schicht) und die Knoten-Weichen an ihren Enden; ihre Folge
+# im Plan (Projektion auf die gezeichnete Linie a->b) muss der Folge in OSM (Projektion auf die OSM-Linie a->b, über die Enden
+# hinaus verlängert) gleichen. Befund je Strecke: vertauschte Paare (≥ 10 m in OSM, ≥ 1,5 px im Plan) und Weichen, die in OSM
+# > 15 m ausserhalb der Strecke liegen (an der falschen Strecke gezeichnet).
+def _proj_ll(p, pl):
+    """signierte Länge (m) längs pl von pl[0], über die Enden hinaus verlängert; Abstand (m)"""
+    cum = [0.0]
+    for u, v in zip(pl, pl[1:]): cum.append(cum[-1] + dist_m(u, v))
+    best = None
+    for j, ((a0, o0), (a1, o1)) in enumerate(zip(pl, pl[1:])):
+        k = KX(p[0]); ax, ay = (o0 - p[1]) * k, (a0 - p[0]) * 110540; bx, by = (o1 - p[1]) * k, (a1 - p[0]) * 110540
+        dx, dy = bx - ax, by - ay; L2 = dx * dx + dy * dy
+        t = 0 if L2 == 0 else -(ax * dx + ay * dy) / L2
+        tc = t if (j == 0 and t < 0) or (j == len(pl) - 2 and t > 1) else max(0, min(1, t))
+        d = math.hypot(ax + tc * dx, ay + tc * dy)
+        if best is None or d < best[1]: best = (cum[j] + tc * math.sqrt(L2), d)
+    return best[0], best[1], cum[-1]
+def _proj_px(p, px):
+    cp = [0.0]
+    for u, v in zip(px, px[1:]): cp.append(cp[-1] + math.dist(u, v))
+    best = None
+    for j, (a, b) in enumerate(zip(px, px[1:])):
+        dx, dy = b[0] - a[0], b[1] - a[1]; L2 = dx * dx + dy * dy
+        t = 0 if L2 == 0 else max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2))
+        d = math.hypot(a[0] + t * dx - p[0], a[1] + t * dy - p[1])
+        if best is None or d < best[1]: best = (cp[j] + t * math.sqrt(L2), d)
+    return best[0], best[1]
+try:
+    sys.path.insert(0, HERE); import osm_ids
+    _IDL = [l for l in osm_ids.lesen(svg)[0] if not l["st"] and l["attrs"].get("data-ebene") in ("spurwechsel", "nebengleis", "hand_spurwechsel", "hand_nebengleis")]
+except Exception as ex_:
+    print("HT9: ID-Schicht nicht lesbar", ex_); _IDL = []
+HT9_ITEMS = collections.defaultdict(list)          # Strecken-Index -> [dict(n, s, p, art, xy, item)]
+for k_, z in enumerate(FS["zeichnung"]):
+    if z["art"] not in ("spurwechsel", "nebengleis", "hand_spurwechsel", "hand_nebengleis") or not z.get("ways"): continue
+    zw = set(z["ways"]); sws = [n for n in SW if INC[n] & zw and n in GEO and not any(o[0] == "plan" for o in ORT.get(n, []))]
+    if not sws: continue
+    kand = [i_ for i_, s in enumerate(FS["strecken"]) if {s["a"], s["b"]} == {z["a"], z["b"]} and s.get("px") and s.get("ll")]
+    if not kand: continue
+    si_ = min(kand, key=lambda i_: min(dist_poly(GEO[n], FS["strecken"][i_]["ll"]) for n in sws))
+    st_ = FS["strecken"][si_]
+    ends = [q for l in _IDL if set(int(w) for w in l["ways"]) & zw for q in (l["pts"][0], l["pts"][-1])]
+    if not ends: continue
+    sws.sort(key=lambda n: _proj_ll(GEO[n], st_["ll"])[0])
+    if len(sws) == 1: att = [min(ends, key=lambda q: _proj_px(q, st_["px"])[1])]
+    else:
+        ends = sorted({(round(q[0], 1), round(q[1], 1)) for q in ends}, key=lambda q: _proj_px(q, st_["px"])[0])
+        att = [ends[0]] + [ends[-1]] * (len(sws) - 1)
+    for n, q in zip(sws, att):
+        s_, d_, L_ = _proj_ll(GEO[n], st_["ll"])
+        HT9_ITEMS[si_].append(dict(n=n, s=s_, L=L_, p=_proj_px(q, st_["px"])[0], art=z["art"], xy=q, item=k_))
+for n, (d_, nm, (la, lo), si_set) in KNOTEN_W.items():
+    for si_ in si_set:
+        st_ = FS["strecken"][si_]
+        if not st_.get("px") or not st_.get("ll"): continue
+        am_a = dist_m(st_["ll"][0], (la, lo)) < dist_m(st_["ll"][-1], (la, lo))
+        if min(dist_m(st_["ll"][0], (la, lo)), dist_m(st_["ll"][-1], (la, lo))) > 60: continue
+        s_, _, L_ = _proj_ll(GEO[n], st_["ll"])
+        cp = sum(math.dist(u, v) for u, v in zip(st_["px"], st_["px"][1:]))
+        HT9_ITEMS[si_].append(dict(n=n, s=s_, L=L_, p=0.0 if am_a else cp, art="knoten", xy=tuple(st_["px"][0 if am_a else -1]), item=("k", n)))
+for si_, its in HT9_ITEMS.items():
+    st_ = FS["strecken"][si_]; nm = f'{st_["a"]}–{st_["b"]}'
+    falsch, gruende = set(), []
+    for e in its:
+        if e["art"] != "knoten" and (e["s"] < -15 or e["s"] > e["L"] + 15):
+            falsch.add(e["n"]); gruende.append(f'Weiche {e["n"]} ({e["art"]}) liegt in OSM {round(-e["s"] if e["s"] < 0 else e["s"] - e["L"])} m '
+                                               f'ausserhalb der Strecke {nm} (hinter {st_["a"] if e["s"] < 0 else st_["b"]})')
+    for i_, e in enumerate(its):
+        for f in its[i_ + 1:]:
+            if e["item"] == f["item"] or abs(e["s"] - f["s"]) < 10 or abs(e["p"] - f["p"]) < 1.5: continue
+            if (e["s"] - f["s"]) * (e["p"] - f["p"]) < 0:
+                falsch |= {e["n"], f["n"]}
+                gruende.append(f'{e["n"]} ({e["art"]}) und {f["n"]} ({f["art"]}) vertauscht: OSM {round(abs(e["s"] - f["s"]))} m Abstand, Plan umgekehrt')
+    if not falsch: continue
+    ids = sorted(falsch); key = f'{REG}:HT9:{ids[0]}'
+    xy = next((e["xy"] for e in its if e["n"] in falsch and e["art"] != "knoten"), None) or next(e["xy"] for e in its if e["n"] in falsch)
+    st = dict(schluessel=key, region=REG, regel="HT9", text="Weichen in falscher Reihenfolge längs der Strecke", weichen=ids, orte=[f"strecke:{nm}"],
+              strecke=nm, grund=gruende[:6], lage=[round(xy[0], 1), round(xy[1], 1)], lagen=[[round(e["xy"][0], 1), round(e["xy"][1], 1)] for e in its if e["n"] in falsch],
+              osm=[f"https://www.openstreetmap.org/node/{i}" for i in ids[:4]])
+    a_ = AUSN.get(key) or next((AUSN[str(i)] for i in ids if str(i) in AUSN and AUSN[str(i)].get("regel") in (None, "HT9")), None)
     st["status"] = "ausnahme" if a_ else "offen"
     if a_: st["ausnahme"] = a_.get("grund")
     stellen.append(st)

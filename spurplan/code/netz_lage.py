@@ -1531,6 +1531,7 @@ for r in routes:
                      and sum(math.dist(_P[u], _P[v]) for u, v in zip(w_["nodes"], w_["nodes"][1:]) if u in _P and v in _P) < 300]
             _kand = sorted(k_ for k_ in _kand if k_[0] <= 200)
             if _kand: _xw = [_kand[0][1]]
+        if xm.get("way"): _xw = [int(xm["way"])]          # OSM-Way von Hand (1.12.2026: Lage t verschoben, Zuordnung bleibt)
         _zfs("hand_spurwechsel", _xw, r, t=xm["t"])
     rr_ = set(f for e in r["edges"] for f in e["refs"])
     for l, rf in zip(g_["lines"], g_["ref_of"]):
@@ -1859,6 +1860,10 @@ def _nebengleise():
             pts_all = [_P[n_] for x_ in comp for n_ in wby[x_]["nodes"]]
             if any(in_plan(_P5(_P[n_])) for n_ in att): continue           # Anschluss liegt im Spurplan: dort gezeichnet
             if any(n_ in _OWN for x_ in comp for n_ in wby[x_]["nodes"]): continue   # T0: eine Weiche davon zeichnet ein Bahnhofplan
+            # HT9 (1.12.2026, Aarburg P21 4xdm): ein Anschluss, dessen Weichen alle hinter einem Ende dieser Strecke liegen,
+            # gehört zur Nachbarstrecke (dort zeichnen, nicht hier an den Rand schieben)
+            if all((G.project(_P5(_P[n_])) <= 1.0 or G.project(_P5(_P[n_])) >= L - 1.0) and G.distance(_P5(_P[n_])) > 8 for n_ in att):
+                continue
             s_att = sorted({round(G.project(_P5(_P[n_])), 1) for n_ in att})
             s_all = [min(max(G.project(_P5(q_)), sA), sB) for q_ in pts_all if not in_plan(_P5(q_))] or [G.project(_P5(_P[att[0]]))]
             NEBEN_DONE.update(comp)
@@ -1893,6 +1898,21 @@ def _nebengleise():
                 # Gegenstück über Projektion (gegenläufige Linien, Ligerz 20.10.: steiler Z-Spurwechsel)
                 pts_ = [g1.interpolate(a1 - 7), g1.interpolate(a1), g2.interpolate(g2.project(g1.interpolate(a1 + run))),
                         g2.interpolate(g2.project(g1.interpolate(a1 + run + 7)))]
+                # HT9 (1.12.2026, Gorgier–Concise): nicht über einen schon gesetzten Spurwechsel (sonst Schere/Kreuzung) –
+                # längs verschieben, auf die Seite, auf der er in OSM liegt (Reihenfolge wie OSM)
+                _mid = lambda P_: np.mean([q_.coords[0] for q_ in P_[1:3]], axis=0)
+                _xo_hier = [(xo_["t"], np.asarray(xo_["mid"], float)) for xo_ in XO.get(id(r), []) if "mid" in xo_]
+                for tg_, xm_ in _xo_hier:
+                    if np.linalg.norm(_mid(pts_) - xm_) >= run + TG + 7: continue
+                    sg_ = 1.0 if tm * 1.0 >= (tg_ * L - sA) / ((sB - sA) or 1) else -1.0
+                    for k_ in range(1, 40):
+                        a2_ = a1 + sg_ * 2.0 * k_
+                        q2_ = [g1.interpolate(a2_ - 7), g1.interpolate(a2_), g2.interpolate(g2.project(g1.interpolate(a2_ + run))),
+                               g2.interpolate(g2.project(g1.interpolate(a2_ + run + 7)))]
+                        # Seite: in Linienrichtung a->b liegt der neue Spurwechsel vor/nach dem alten wie in OSM
+                        rel_ = g1.project(_P5(tuple(_mid(q2_)))) - g1.project(_P5(tuple(xm_)))
+                        if np.linalg.norm(_mid(q2_) - xm_) >= run + TG + 7 and rel_ * sg_ > 0:
+                            pts_, a1 = q2_, a2_; break
                 path([np.array(q_.coords[0]) for q_ in pts_], BK, 1.3)
                 NEBEN_N[0] += 1; _zfs("spurwechsel", comp, r, weg="NB", xy=[round(float(v_), 1) for v_ in np.mean([q_.coords[0] for q_ in pts_], axis=0)]); continue
             # Nebengleis / Anschluss: parallel neben dem äussersten Gleis auf seiner Seite
@@ -1915,7 +1935,12 @@ def _nebengleise():
                 return p_ + n_ * off
             ends_att = [(G.project(_P5(_P[n_])) - sA) / ((sB - sA) or 1) for n_ in att]
             a_att = any(abs(t_ - ta) < 0.03 for t_ in ends_att); b_att = any(abs(t_ - tb) < 0.03 for t_ in ends_att)
-            if not b_att and not a_att: a_att = True
+            if not b_att and not a_att:
+                # HT9 (1.12.2026, Hägendorf): Weiche mitten im Nebengleis – Stumpen ab der Weiche zum ferneren Ende zeichnen,
+                # nicht an einem beliebigen Ende anhängen (sonst liegt die Weiche im Plan auf der falschen Seite eines Spurwechsels)
+                t_w = float(np.mean([min(max(t_, ta), tb) for t_ in ends_att]))
+                if t_w - ta >= tb - t_w: tb, b_att = t_w, True
+                else: ta, a_att = t_w, True
             _mn = 2 * run + 10 / Lpx                       # kurzer Stumpen: nicht zurückknicken (Aarburg 19.10.: Haken 90°)
             if tb - ta < _mn:
                 if a_att and not b_att: tb = min(ta + _mn, 0.97); ta = min(ta, tb - _mn)
@@ -1933,12 +1958,19 @@ def _nebengleise():
             _LoL = _L5([tuple(q_) for q_ in Lo])
             _xo_t = [((xo_["t"] * L - sA) / ((sB - sA) or 1), _LoL.project(_P5(tuple(xo_["mid"]))) / Lpx) for xo_ in XO.get(id(r), []) if "mid" in xo_]
             if os.environ.get("ORDDBG") and _xo_t: print("ORD", nodes[r["a"]]["name"], nodes[r["b"]]["name"], round(_ta0,3), round(_tb0,3), [(round(a,3), round(b,3)) for a, b in _xo_t], a_att, b_att)
+            _tw_osm = [min(max(t_, 0.0), 1.0) for t_ in ends_att]          # OSM-Lage der Anschlussweichen (Anteil)
             def _ordnung_ok(q):
                 t0_ = _LoL.project(_P5(tuple(q[0]))) / Lpx; t1_ = _LoL.project(_P5(tuple(q[-1]))) / Lpx
                 lo_, hi_ = min(t0_, t1_), max(t0_, t1_); m_ = (4 + TG) / Lpx
                 for tg_, tx_ in _xo_t:
                     if _tb0 < tg_ and hi_ > tx_ - m_: return False
                     if _ta0 > tg_ and lo_ < tx_ + m_: return False
+                    # HT9 (1.12.2026, Hägendorf): auch die Anschlussweiche selbst liegt auf derselben Seite des Spurwechsels wie in OSM
+                    for tw_, qa_ in ((tw_, q_) for tw_ in _tw_osm for q_, at_ in ((q[0], a_att), (q[-1], b_att)) if at_):
+                        ta_p = _LoL.project(_P5(tuple(qa_))) / Lpx
+                        if abs(tw_ - tg_) * L < 10: continue
+                        if tw_ < tg_ and ta_p > tx_ - m_: return False
+                        if tw_ > tg_ and ta_p < tx_ + m_: return False
                 return True
             def _stoert(q):
                 if not _ordnung_ok(q): return True

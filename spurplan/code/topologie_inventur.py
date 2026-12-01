@@ -30,7 +30,7 @@ if IDS and os.path.isdir(IDS):
             ID_PLAENE.add(J["plan"]); ID_BEF[J["plan"]] = J.get("befunde", [])              # Daniels Topologie-Pins als Zeilen (spurplan/topologie_hinweise.json)
 os.makedirs(OUT, exist_ok=True)
 ART = collections.OrderedDict([("Kreuzungen", ("GS", "HT7")), ("Gleis auf Gleis", ("GG",)),
-                               ("Weichen-Orte", ("HT8a", "HT8b", "HT8c", "HT8d")),
+                               ("Weichen-Orte", ("HT8a", "HT8b", "HT8c", "HT8d", "HT9")),
                                ("Fahrwege wie OSM", ("HT1", "HT2", "HT3", "HT4", "HT5", "HT6")), ("lose Enden", ("GE",))])
 ART_VON = {r: a for a, rs in ART.items() for r in rs}
 ART_VON["Pin"] = None                # Zeile aus einem Hinweis Daniels: Fehlerart steht im Hinweis
