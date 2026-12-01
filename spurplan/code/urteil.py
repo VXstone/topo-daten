@@ -1,0 +1,225 @@
+"""Gefundene Fehler zählen im Urteil (Schritt AS, Entscheid D. Eckenstein 1.12.2026: «ich will, dass Prüfungen auch das
+machen, was du schreibst»; Anlass Rothrist–Born: die Prüfungen fanden den Fehler, die Regression sagte «vermutlich besser»).
+
+  python3 urteil.py --inventur <inventur.json> --plaene <dir> --seit <commit auf ergebnisse> --abnahmen spurplan/abnahmen.json
+                    --out <dir> [--ref origin/ergebnisse]
+  python3 urteil.py --freigabe <commit auf ergebnisse>     # vor dem Veröffentlichen: 0 = veröffentlichbar, 1 = nicht
+
+REGELN Kopf «AS». Drei Teile:
+(1) Urteil je Plan aus der Topologie-Inventur, absolut: ein Plan mit offener Zeile heisst nie «besser/gleichwertig», sondern
+    «Topologie offen: n». Gezählt werden die an Daniels Auge geeichten Fehlerarten (Eichung T0b 30.11.: Kreuzungen GS/HT7,
+    lose Enden GE, Weichen-Orte HT8a–d) und Daniels eigene Pins; GG und HT1–HT6 stehen als «ungeeicht» daneben, bis ID1c sie
+    neu eicht (GG 3/20, HT1–6 6/20 – sie würden sonst fast jeden Plan rot machen, ohne dass das Auge es bestätigt).
+(2) Neue Zeilen gegen die veröffentlichte Inventur (`--seit`, Commit aus spurplan/veroeffentlicht.json): eine geeichte Zeile,
+    die neu dazukommt, in einem Plan, dessen Zeichnung sich geändert hat, ist **falsch** – der Stand wird nicht veröffentlicht
+    (Workflow `seite` rot «Sperre AS», `urteil.json` veroeffentlichbar=false), die Code-Änderung wird zurückgenommen oder
+    behoben. Neue Zeile bei unveränderter Zeichnung = «neu gemessen» (Prüfung geändert, kein Code-Fehler); Pins = Hinweise.
+    Zuordnung alt↔neu: gleiche OSM-Ways/Weichen/Pin, sonst gleicher Plan + Regel ≤ 30 px.
+(3) Abgenommene Bahnhöfe: jede offene Zeile wird ihrem Bahnhof zugeordnet – im Bahnhofplan der Plan selbst, im Regionalplan
+    der Bahnhof der nächsten Linie der ID-Schicht (`g[data-st]`, ≤ 15 px). So ist ein abgenommener Bahnhof auch dort sichtbar
+    «Topologie offen», wo er nur im Regionalplan steckt; eine neue falsche Zeile in einem abgenommenen Bahnhof heisst
+    «abgenommen wird falsch». (Ein ID-Vergleich mit der Fassung der Abnahme selbst ist erst für Abnahmen nach dem 30.11. möglich:
+    ältere Fassungen tragen keine ID-Schicht.)
+Ausgabe: urteil.json, urteil.md. Exit 1, wenn falsch (nach dem Schreiben).
+"""
+import collections, json, math, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+GEEICHT = {"GS", "HT7", "GE", "HT8a", "HT8b", "HT8c", "HT8d", "Pin"}
+UNGEEICHT = {"GG", "HT1", "HT2", "HT3", "HT4", "HT5", "HT6"}
+TOL = 30.0
+
+
+def git(*a):
+    return subprocess.run(["git"] + list(a), capture_output=True).stdout
+
+
+def geeicht(z):
+    return z["regel"] in GEEICHT
+
+
+def ways_aus(z):
+    if z.get("ways"): return frozenset(int(w) for w in z["ways"])
+    m = re.search(r"Way ([\d/]+) × ([\d/]+)", z.get("text", ""))
+    return frozenset(int(w) for w in (m.group(1) + "/" + m.group(2)).split("/")) if m else None
+
+
+def identitaet(z):
+    """stabile Kennung einer Zeile über Läufe hinweg, None = nur über die Lage zuzuordnen"""
+    if z["regel"] == "Pin": return ("pin", z["schluessel"])
+    w = ways_aus(z)
+    if w: return (z["plan"], z["regel"], "w", w)
+    if z.get("weichen"): return (z["plan"], z["regel"], "n", frozenset(int(x) for x in z["weichen"]))
+    ids = tuple(sorted(set(re.findall(r"\b\d{6,}\b", z.get("text", "")))))
+    if ids: return (z["plan"], z["regel"], "t", ids)
+    return None
+
+
+def zuordnen(neu, alt):
+    """-> (neu ohne Gegenstück, alt ohne Gegenstück); beide Listen nur offene Zeilen"""
+    pool = collections.defaultdict(list)
+    for a in alt: pool[identitaet(a)].append(a)
+    rest_n = []
+    for z in neu:
+        k = identitaet(z)
+        if k is not None and pool.get(k): pool[k].pop(); continue
+        rest_n.append(z)
+    rest_a = [a for k, v in pool.items() for a in v]
+    frei = collections.defaultdict(list)
+    for a in rest_a: frei[(a["plan"], a["regel"])].append(a)
+    ohne = []
+    for z in rest_n:
+        kand = [a for a in frei[(z["plan"], z["regel"])] if a.get("x") is not None and z.get("x") is not None]
+        if kand:
+            a = min(kand, key=lambda a: math.hypot(a["x"] - z["x"], a["y"] - z["y"]))
+            if math.hypot(a["x"] - z["x"], a["y"] - z["y"]) <= TOL:
+                frei[(z["plan"], z["regel"])].remove(a); continue
+        ohne.append(z)
+    return ohne, [a for v in frei.values() for a in v]
+
+
+def ohne_ids(svg):
+    """Zeichnung ohne die unsichtbare ID-Schicht und ohne Stand-Texte (für «hat sich die Zeichnung geändert?»)"""
+    s = re.sub(r'<g class="osm-ids".*?</g>', "", svg, flags=re.S)
+    return re.sub(r"<!--.*?-->", "", s, flags=re.S)
+
+
+def bahnhof_von_plan(plan):
+    return plan.split("__", 1)[1] if "__" in plan else plan
+
+
+def bahnhoefe_zuordnen(zeilen, plaene_dir):
+    """setzt z['bahnhof'] je Zeile (Bahnhofplan: der Plan; Regionalplan: data-st der nächsten ID-Linie ≤ 15 px)"""
+    import osm_ids
+    from shapely.geometry import LineString, Point
+    from shapely.strtree import STRtree
+    cache = {}
+    for z in zeilen:
+        p = z["plan"]
+        if not p.startswith("region"):
+            z["bahnhof"] = bahnhof_von_plan(p); continue
+        z["bahnhof"] = None
+        if z.get("x") is None: continue
+        if p not in cache:
+            f = os.path.join(plaene_dir, p + ".svg")
+            L = []
+            if os.path.exists(f):
+                L, _ = osm_ids.lesen(open(f).read())
+            G = [(l["st"], LineString(l["pts"])) for l in L if l["st"] and len(l["pts"]) > 1]
+            cache[p] = (G, STRtree([g for _, g in G]) if G else None)
+        G, T = cache[p]
+        if T is None: continue
+        P = Point(z["x"], z["y"])
+        best = None
+        for i in T.query(P.buffer(15.0)):
+            d = G[int(i)][1].distance(P)
+            if d <= 15.0 and (best is None or d < best[0]): best = (d, G[int(i)][0])
+        if best: z["bahnhof"] = best[1]
+
+
+def klassieren(zeilen, alt, hat_geaendert):
+    """-> (falsch, neu gemessen, neu ungeeicht, neue Pins, behoben)"""
+    neu_f, neu_g, neu_u, neu_pin = [], [], [], []
+    n_ohne, a_ohne = zuordnen(zeilen, alt)
+    for z in n_ohne:
+        if z["regel"] == "Pin": neu_pin.append(z)
+        elif not geeicht(z): neu_u.append(z)
+        elif hat_geaendert(z["plan"]): neu_f.append(z)
+        else: neu_g.append(z)
+    return neu_f, neu_g, neu_u, neu_pin, a_ohne
+
+
+def selbsttest():
+    """Probe ohne Workflow: eine neue Kreuzung in einem geänderten Plan muss «falsch» sein, eine verschobene (≤ 30 px) oder
+    dieselbe über IDs nicht; bei unveränderter Zeichnung «neu gemessen»; GG neu = ungeeicht."""
+    Z = lambda plan, regel, x, y, text="", **kw: dict(schluessel=f"{plan}:{regel}:{x}:{y}", plan=plan, regel=regel, x=x, y=y, text=text, status="offen", **kw)
+    alt = [Z("a", "GS", 100, 100), Z("a", "GE", 10, 10), Z("b", "GS", 0, 0, "Kreuzung ohne OSM-Grund (IDs): Way 1/2 × 3"),
+           Z("a", "GG", 50, 50)]
+    neu = [Z("a", "GS", 120, 95), Z("a", "GE", 10, 10), Z("b", "GS", 400, 0, "Kreuzung ohne OSM-Grund (IDs): Way 1/2 × 3"),
+           Z("a", "GS", 300, 300), Z("c", "GE", 5, 5), Z("a", "GG", 500, 50)]
+    f, g, u, p, b = klassieren(neu, alt, lambda pl: pl == "a")
+    ok = ([(z["plan"], z["x"]) for z in f] == [("a", 300)] and [(z["plan"], z["x"]) for z in g] == [("c", 5)]
+          and [z["regel"] for z in u] == ["GG"] and [z["regel"] for z in b] == ["GG"])
+    print("Selbsttest AS:", "bestanden" if ok else "NICHT bestanden", [(z["plan"], z["x"]) for z in f], [(z["plan"], z["x"]) for z in g])
+    sys.exit(0 if ok else 1)
+
+
+def kurz(z):
+    return dict(schluessel=z["schluessel"], plan=z["plan"], regel=z["regel"], art=z.get("art"), text=z.get("text", "")[:200],
+                x=z.get("x"), y=z.get("y"), bahnhof=z.get("bahnhof"))
+
+
+def main():
+    arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
+    if "--selbsttest" in sys.argv: selbsttest()
+    if "--freigabe" in sys.argv:
+        c = arg("--freigabe")
+        raw = git("show", f"{c}:ergebnisse/seite/urteil/urteil.json")
+        if not raw:
+            print(f"AS: {c} hat kein urteil.json – nicht veröffentlichen, Workflow seite abwarten"); sys.exit(1)
+        U = json.loads(raw)
+        if U.get("veroeffentlichbar"):
+            print(f"AS: veröffentlichbar ({U['zusammenfassung']})"); sys.exit(0)
+        print(f"AS: NICHT veröffentlichen – {U['zusammenfassung']}")
+        for z in U["neu_falsch"]: print("  falsch:", z["plan"], z["regel"], z.get("bahnhof") or "", z["text"][:120])
+        sys.exit(1)
+    INV, PL, SEIT, ABN, OUT = arg("--inventur"), arg("--plaene"), arg("--seit"), arg("--abnahmen"), arg("--out")
+    os.makedirs(OUT, exist_ok=True)
+    J = json.load(open(INV))
+    zeilen = [z for z in J["zeilen"] if z["status"] == "offen"]
+    bahnhoefe_zuordnen(zeilen, PL)
+    A = {}
+    if ABN and os.path.exists(ABN): A = {k: v for k, v in json.load(open(ABN)).items() if not k.startswith("_")}
+    alt = None
+    if SEIT:
+        raw = git("show", f"{SEIT}:ergebnisse/seite/topologie_inventur/inventur.json")
+        if raw: alt = [z for z in json.loads(raw)["zeilen"] if z["status"] == "offen"]
+    geaendert = {}
+    def hat_geaendert(p):
+        if p not in geaendert:
+            f = os.path.join(PL, p + ".svg")
+            a_svg = git("show", f"{SEIT}:ergebnisse/seite/plaene/{p}.svg").decode("utf-8", "replace")
+            n_svg = open(f).read() if os.path.exists(f) else ""
+            geaendert[p] = ohne_ids(a_svg) != ohne_ids(n_svg)
+        return geaendert[p]
+    neu_f, neu_g, neu_u, neu_pin, behoben = klassieren(zeilen, alt, hat_geaendert) if alt is not None else ([], [], [], [], [])
+    je_plan = collections.defaultdict(lambda: dict(offen=0, ungeeicht=0, falsch=0))
+    for z in zeilen:
+        je_plan[z["plan"]]["offen" if geeicht(z) else "ungeeicht"] += 1
+    for z in neu_f: je_plan[z["plan"]]["falsch"] += 1
+    je_bf = collections.defaultdict(lambda: collections.Counter())
+    for z in zeilen:
+        if z.get("bahnhof") and geeicht(z): je_bf[z["bahnhof"]][z["plan"]] += 1
+    abgenommen = {}
+    for b, am in sorted(A.items()):
+        c = je_bf.get(b)
+        f_ = [kurz(z) for z in neu_f if z.get("bahnhof") == b]
+        if c or f_:
+            abgenommen[b] = dict(am=am, offen=sum(c.values()) if c else 0, je_plan=dict(c or {}), falsch=f_)
+    ok = not neu_f
+    zus = (f"Topologie offen {sum(v['offen'] for v in je_plan.values())} (geeicht) + {sum(v['ungeeicht'] for v in je_plan.values())} ungeeicht; "
+           + (f"neu gegen veröffentlicht: {len(neu_f)} falsch, {len(neu_g)} neu gemessen, {len(neu_u)} ungeeicht, {len(neu_pin)} Pins; "
+              f"behoben {len(behoben)}" if alt is not None else "kein Vergleich (keine veröffentlichte Inventur)"))
+    U = dict(veroeffentlichbar=ok, zusammenfassung=zus, seit=SEIT, geeicht=sorted(GEEICHT), ungeeicht=sorted(UNGEEICHT),
+             je_plan=je_plan, abgenommen=abgenommen, plan_geaendert=geaendert,
+             neu_falsch=[kurz(z) for z in neu_f], neu_gemessen=[kurz(z) for z in neu_g], neu_ungeeicht=[kurz(z) for z in neu_u],
+             neu_pins=[kurz(z) for z in neu_pin], behoben=[kurz(z) for z in behoben])
+    json.dump(U, open(os.path.join(OUT, "urteil.json"), "w"), ensure_ascii=False, indent=1)
+    md = [f"# Urteil AS – {'veröffentlichbar' if ok else 'NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)'}", "", zus, ""]
+    if neu_f:
+        md += ["## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)", "", "| Plan | Bahnhof | Regel | Lage | Text |", "|---|---|---|---|---|"]
+        md += [f"| {z['plan']} | {z.get('bahnhof') or ''} | {z['regel']} | {z.get('x')}, {z.get('y')} | {z['text'][:120]} |" for z in neu_f]
+    for t, L in (("Neu gemessen (Zeichnung unverändert)", neu_g), ("Neu, ungeeicht (GG/HT1–6, zum Ansehen)", neu_u), ("Behoben gegen veröffentlicht", behoben)):
+        if L: md += ["", f"## {t}: {len(L)}", ""] + [f"- {z['plan']} {z['regel']} ({z.get('x')}, {z.get('y')}) {z.get('text', '')[:110]}" for z in L[:60]]
+    md += ["", "## Abgenommene Bahnhöfe mit offener Topologie", "", "| Bahnhof | Abnahme | offen | in Plänen | falsch neu |", "|---|---|---|---|---|"]
+    md += [f"| {b} | {v['am'][:10]} | {v['offen']} | {', '.join(f'{p} {n}' for p, n in v['je_plan'].items())} | {len(v['falsch'])} |" for b, v in abgenommen.items()]
+    md += ["", "## Pläne", "", "| Plan | offen (geeicht) | ungeeicht | falsch neu |", "|---|---|---|---|"]
+    md += [f"| {p} | {v['offen']} | {v['ungeeicht']} | {v['falsch']} |" for p, v in sorted(je_plan.items(), key=lambda x: -x[1]['offen'])]
+    open(os.path.join(OUT, "urteil.md"), "w").write("\n".join(md) + "\n")
+    print("Urteil AS:", "veröffentlichbar" if ok else "NICHT veröffentlichbar", "–", zus)
+    for z in neu_f: print("FALSCH", z["plan"], z["regel"], z.get("bahnhof") or "", z.get("x"), z.get("y"), z.get("text", "")[:100])
+    sys.exit(0 if ok else 1)
+
+
+if __name__ == "__main__":
+    main()

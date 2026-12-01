@@ -45,6 +45,9 @@ SEIT, NEU, SEITE = opt("--seit"), opt("--neu"), opt("--seite")
 OSA = opt("--osm-abgleich")
 GRUND, GRUND_BASIS = opt("--grund"), opt("--grund-basis")
 HTD, HT_BASIS = opt("--ht"), opt("--ht-basis")
+URT = opt("--urteil")          # AS (1.12.2026): urteil.json aus urteil.py – offene Topologie und neue falsche Zeilen gehen vor die Zahlen
+UR = json.load(open(URT)) if URT and os.path.exists(URT) else None
+UR_PLAN = (UR or {}).get("je_plan", {})
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 WUNSCH = tuple(wuensche.GEWICHT)        # T7, W53, W55, W56 (REGELN 5)
@@ -148,6 +151,25 @@ def einordnen(alt, neu):
     return e, txt
 
 
+def as_urteil(k, e, delta):
+    """AS (REGELN Kopf «AS»): eine neue geeichte Inventur-Zeile in diesem Plan = «falsch»; eine offene = «Topologie offen: n»
+    statt «besser/gleichwertig/schlechter?». Das Zahlen-Urteil bleibt als Text dabei."""
+    u = UR_PLAN.get(k)
+    if not u: return e, delta
+    if u.get("falsch"):
+        return f"falsch: {u['falsch']} neue Topologie-Zeile(n)", f"Zahlen: {e}" + (f"; {delta}" if delta else "")
+    if e == "Fehler? Topologie": return e, delta
+    if u.get("offen"):
+        return f"Topologie offen: {u['offen']}", f"Zahlen: {e}" + (f"; {delta}" if delta else "")
+    return e, delta
+
+
+def rang(e):
+    if e.startswith("falsch"): return -1
+    if e.startswith("Topologie offen"): return 0.5
+    return RANG.get(e, 9)
+
+
 if SEITE or not NEU:
     html = open(SEITE).read() if SEITE else git("show", f"{REF}:ergebnisse/seite/index.html").decode()
 else:
@@ -195,6 +217,7 @@ for p in PLANS:
     v_alt = osa_zahlen(git("show", f"{base[0]}:ergebnisse/seite/osm_abgleich/{k}.json") or b"") if v_neu is not None else None
     if v_neu is not None and v_alt is not None: ma.update(v_alt); mn.update(v_neu)
     e, delta = einordnen(ma, mn)
+    e, delta = as_urteil(k, e, delta)
     if v_neu is not None and v_alt is None: delta += (" · " if delta else "") + "OSM " + (", ".join(f"{r} {c}" for r, c in sorted(v_neu.items())) or "ok") + " (kein Alt-Stand)"
     zeilen.append(dict(z, stellen=int(m.group(1)) if m else -1, letzte_aenderung=log[0][1][:16],
                        einordnung=e, delta=delta, alt=ma, neu=mn))
@@ -227,13 +250,13 @@ with open(os.path.join(OUT, "wuensche.md"), "w") as f:
 
 RANG = {"Fehler? Topologie": 0, "schlechter?": 1, "gleichwertig": 2, "vermutlich besser": 3}
 gz = [z for z in zeilen if z.get("stellen")]
-zus = collections.Counter(z["einordnung"] for z in gz)
+zus = collections.Counter(re.sub(r":.*", "", z["einordnung"]) for z in gz)
 json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
                einordnung=dict(zus), zeilen=zeilen), open(os.path.join(OUT, "tabelle.json"), "w"), ensure_ascii=False, indent=1)
 with open(os.path.join(OUT, "tabelle.md"), "w") as f:
     f.write(f"{len(zeilen)} Pläne, {len(gz)} geändert: " + ", ".join(f"{v} {k}" for k, v in zus.items()) + "\n\n")
     f.write("| Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |\n|---|---|---|---|---|---|---|---|---|\n")
-    for z in sorted(gz, key=lambda z: (RANG.get(z["einordnung"], 9), not z["abgenommen"], -z["stellen"])):
+    for z in sorted(gz, key=lambda z: (rang(z["einordnung"]), not z["abgenommen"], -z["stellen"])):
         f.write(f"| {z['key']} | {z['gruppe']} | {z['basis']} | {z['stellen']} | {z['einordnung']} | {z['delta']} | "
                 f"{g0_spalte(z['key'])} | {ht_spalte(z['key'])} | {z.get('letzte_aenderung', '')} |\n")
     if GRUND and os.path.exists(os.path.join(GRUND, "grundpruefung.md")):
@@ -247,7 +270,14 @@ if SEITE:   # Kartenlabel und Untertitel ergänzen
     for p in PLANS:
         z = by.get(p["key"])
         if z: p["label"] = (p.get("label") or "") + f" · Regression: {z['einordnung']} ({z['stellen']} Stellen gegen {z['basis']})"
+        u = UR_PLAN.get(p["key"])
+        if u and not (z and (z["einordnung"].startswith("Topologie offen") or z["einordnung"].startswith("falsch"))) and (u.get("offen") or u.get("ungeeicht")):
+            p["label"] = (p.get("label") or "") + (f" · Topologie offen: {u['offen']}" if u.get("offen") else "")
+        if u and u.get("ungeeicht"): p["label"] = (p.get("label") or "") + f" (+{u['ungeeicht']} ungeeicht)"
+        ab = [f"{b} {v['je_plan'][p['key']]}" for b, v in (UR or {}).get("abgenommen", {}).items() if p["key"] in v.get("je_plan", {}) and p["key"].startswith("region")]
+        if ab: p["label"] = (p.get("label") or "") + " · abgenommen mit offener Topologie: " + ", ".join(ab)
     html = html[:m_pl.start(1)] + json.dumps(PLANS, ensure_ascii=False) + html[m_pl.end(1):]
-    txt = f"Regression {len(gz)}/{len(zeilen)} geändert" + (" (" + ", ".join(f"{v} {k}" for k, v in zus.items()) + ")" if zus else "")
+    txt = ("AS: veröffentlichbar · " if UR.get("veroeffentlichbar") else f"AS: NICHT veröffentlichen ({len(UR.get('neu_falsch', []))} neue Topologie-Zeilen) · ") if UR else ""
+    txt += f"Regression {len(gz)}/{len(zeilen)} geändert" + (" (" + ", ".join(f"{v} {k}" for k, v in zus.items()) + ")" if zus else "")
     html = re.sub(r'(<span class="sub">)(.*?)(</span>)', lambda m: m.group(1) + m.group(2) + " · " + txt + m.group(3), html, 1, re.S)
     open(SEITE, "w").write(html)

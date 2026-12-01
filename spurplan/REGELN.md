@@ -126,6 +126,24 @@ der Plan zeichnet aber keine Lücke; **HT8a** = derselbe Weichenknoten mehrfach 
 aus den IDs, wo die Schicht ≥ 90 % der Gleislänge trägt (sonst G0). **Fehlt noch:** feste Pläne (Basel/Bern/Thun,
 Referenzen); alte Pins hängen noch an Pixeln (Schritt ID1c); Eichung GG/HT1–6 auf IDs.
 
+**Gefundene Fehler zählen im Urteil (AS, seit 1.12., Entscheid D. Eckenstein «ich will, dass Prüfungen auch das machen, was du
+schreibst»; Anlass Rothrist–Born: HT2/ID-GS fanden die fehlende Unterführung, die Regression sagte «vermutlich besser»).**
+`code/urteil.py` (Workflow `seite`, nach der Inventur, Ordner `urteil/`): (1) **Urteil je Plan absolut aus der Inventur:** hat ein Plan
+eine offene Zeile einer geeichten Fehlerart (Kreuzungen GS/HT7, lose Enden GE, Weichen-Orte HT8a–d; Eichung T0b) oder einen Pin
+Daniels, heisst er in Regression und Karte «Topologie offen: n» – nie «vermutlich besser/gleichwertig/schlechter?»; das Zahlen-Urteil
+steht nur noch als Text dahinter. GG und HT1–HT6 stehen als «ungeeicht» daneben (+n), bis ID1c sie neu eicht. (2) **Neue Zeile =
+falsch:** eine geeichte Zeile, die gegen die veröffentlichte Inventur (`veroeffentlicht.json`) neu ist, in einem Plan, dessen
+Zeichnung (ohne ID-Schicht) sich geändert hat, macht den Stand **nicht veröffentlichbar** (`urteil.json` veroeffentlichbar=false,
+Schritt «Sperre AS» rot, Karte «falsch: n neue Topologie-Zeile(n)», Untertitel «AS: NICHT veröffentlichen»). Die Code-Änderung wird
+zurückgenommen oder behoben, nicht nur gemeldet. Vor jedem Veröffentlichen: `python3 spurplan/code/urteil.py --freigabe <commit auf
+ergebnisse>` muss «veröffentlichbar» sagen. Neue Zeile bei unveränderter Zeichnung = «neu gemessen» (Prüfung geändert); Zuordnung
+alt↔neu über OSM-Ways/Weichen/Pin, sonst Plan + Regel ≤ 30 px. Dies ergänzt den Entscheid 30.11. («Inventur sperrt nicht»): der
+bekannte Bestand sperrt nicht, eine **Verschlechterung** durch Code schon. (3) **Abgenommene Bahnhöfe:** jede offene Zeile wird ihrem
+Bahnhof zugeordnet (Bahnhofplan: der Plan; Regionalplan: `data-st` der nächsten Linie der ID-Schicht ≤ 15 px); die Karte des
+Regionalplans nennt «abgenommen mit offener Topologie: Bahnhof n», eine neue falsche Zeile dort heisst «abgenommen wird falsch».
+Vergleich mit der Fassung der Abnahme selbst auf IDs erst für Abnahmen nach dem 30.11. (ältere Fassungen ohne ID-Schicht).
+Selbsttest `urteil.py --selbsttest` im Workflow.
+
 **Bahnhofregister und Sperre «veraltet» (VR, seit 20.11., Entscheid D. Eckenstein «Regionen harmonisieren, OSM-Fehler
 erkennen»).** Jeder Bahnhof steht **einmal** im Register `spurplan/netz/bahnhoefe.json` (Schlüssel **SBB-Abkürzung**, dazu
 BPUIC, atlas-Koordinaten, OSM-Station, Linien, Regionen, Pläne mit Quelle/Workflow); Code-Commit und Fingerabdruck je Plan

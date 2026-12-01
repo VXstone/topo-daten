@@ -27,7 +27,8 @@ Wird Abschnitt 6 länger als ~60 Zeilen, die ältesten Nachträge ins Archiv ver
 - **Feste Runde:** offene Hinweise des Schritts holen → zuerst ein Prüfstand-Fall, der den Fehler zeigt → Code, bis der Fall
   besteht → push (Workflows `pruefstand`, `plaene`, `seite`; `regionen` nach Code-Änderung **von Hand** starten:
   `gh workflow run regionen.yml --ref main`) → Prüfstand «nicht schlechter als Basis» → Tabelle `ergebnisse/seite/regression/`
-  lesen, **jede geänderte Zeile erklären** (Regel nach E9 oder Fehler), **Sperre G0 grün** (Spalte G0) → Differenzbilder an Daniel → Seite veröffentlichen
+  lesen, **jede geänderte Zeile erklären** (Regel nach E9 oder Fehler), **Sperre G0 grün** (Spalte G0) → **`urteil.py --freigabe <ergebnisse-Commit>`
+  sagt «veröffentlichbar»** (REGELN Kopf «AS»; sonst Code zurücknehmen oder beheben) → Differenzbilder an Daniel → Seite veröffentlichen
   (Live-Fassung vorher mit letztem Build vergleichen, `veroeffentlicht.json` nachführen) → Hinweise beantworten → Nachtrag.
 - **Sichtbar zuerst (12.11. spät, Daniel: «das Sichtbare hat sich wenig verändert»):** jeder Schritt hat einen **Zielplan** mit
   benannter Stelle. Zu Beginn Vorher-Ausschnitt + «so soll es aussehen» an Daniel; am Ende Differenzbild, Seite veröffentlichen,
