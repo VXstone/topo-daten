@@ -1,16 +1,16 @@
 {
- "offen": 670,
+ "offen": 648,
  "ausnahmen": 0,
  "je_art": {
   "Gleis auf Gleis": 127,
-  "lose Enden": 97,
+  "lose Enden": 75,
   "Kreuzungen": 130,
   "Fahrwege wie OSM": 299,
   "Weichen-Orte": 17
  },
  "je_regel": {
   "GG": 121,
-  "GE": 90,
+  "GE": 68,
   "GS": 112,
   "HT1": 25,
   "HT2": 40,
@@ -34,9 +34,9 @@
   "neuchatel": 1,
   "olten": 220,
   "region": 49,
-  "region_mob": 39,
+  "region_mob": 21,
   "region_ne": 10,
-  "region_szu": 19,
+  "region_szu": 15,
   "region_vereina": 7,
   "rothrist": 14,
   "solothurn": 49,
@@ -2367,7 +2367,7 @@
    "x": -3237.5,
    "y": 582.1,
    "status": "offen",
-   "nr": 624
+   "nr": 620
   },
   {
    "schluessel": "region_mob:GE:-2546:-516",
@@ -2378,7 +2378,7 @@
    "x": -2545.5,
    "y": -515.5,
    "status": "offen",
-   "nr": 625
+   "nr": 621
   },
   {
    "schluessel": "region_mob:GE:-4236:2766",
@@ -2400,205 +2400,7 @@
    "x": -3487.2,
    "y": 765.8,
    "status": "offen",
-   "nr": 623
-  },
-  {
-   "schluessel": "region_mob:GE:-1919:-499",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -1919.2,
-   "y": -499.2,
-   "status": "offen",
-   "nr": 629
-  },
-  {
-   "schluessel": "region_mob:GE:-1946:-492",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -1946.3,
-   "y": -491.9,
-   "status": "offen",
-   "nr": 628
-  },
-  {
-   "schluessel": "region_mob:GE:-1597:-586",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -1597.1,
-   "y": -585.5,
-   "status": "offen",
-   "nr": 630
-  },
-  {
-   "schluessel": "region_mob:GE:-1570:-593",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -1570.0,
-   "y": -592.7,
-   "status": "offen",
-   "nr": 631
-  },
-  {
-   "schluessel": "region_mob:GE:-1540:-613",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -1540.0,
-   "y": -613.2,
-   "status": "offen",
-   "nr": 632
-  },
-  {
-   "schluessel": "region_mob:GE:-1513:-620",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -1513.0,
-   "y": -620.4,
-   "status": "offen",
-   "nr": 633
-  },
-  {
-   "schluessel": "region_mob:GE:-1477:-618",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -1476.8,
-   "y": -617.7,
-   "status": "offen",
-   "nr": 634
-  },
-  {
-   "schluessel": "region_mob:GE:-1450:-625",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -1449.8,
-   "y": -624.9,
-   "status": "offen",
-   "nr": 635
-  },
-  {
-   "schluessel": "region_mob:GE:600:-253",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": 600.3,
-   "y": -252.9,
-   "status": "offen",
-   "nr": 636
-  },
-  {
-   "schluessel": "region_mob:GE:600:-225",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": 600.3,
-   "y": -224.9,
-   "status": "offen",
-   "nr": 637
-  },
-  {
-   "schluessel": "region_mob:GE:612:-787",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": 612.0,
-   "y": -787.1,
-   "status": "offen",
-   "nr": 639
-  },
-  {
-   "schluessel": "region_mob:GE:612:-815",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": 611.9,
-   "y": -815.1,
-   "status": "offen",
-   "nr": 638
-  },
-  {
-   "schluessel": "region_mob:GE:-3766:2516",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -3765.9,
-   "y": 2516.5,
-   "status": "offen",
-   "nr": 620
-  },
-  {
-   "schluessel": "region_mob:GE:-3794:2517",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 28 px",
-   "x": -3793.9,
-   "y": 2516.6,
-   "status": "offen",
    "nr": 619
-  },
-  {
-   "schluessel": "region_mob:GE:-3570:1199",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -3569.8,
-   "y": 1198.9,
-   "status": "offen",
-   "nr": 621
-  },
-  {
-   "schluessel": "region_mob:GE:-3556:1175",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -3555.7,
-   "y": 1174.6,
-   "status": "offen",
-   "nr": 622
-  },
-  {
-   "schluessel": "region_mob:GE:-2438:2512",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -2438.5,
-   "y": 2512.4,
-   "status": "offen",
-   "nr": 627
-  },
-  {
-   "schluessel": "region_mob:GE:-2466:2512",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -2466.5,
-   "y": 2512.5,
-   "status": "offen",
-   "nr": 626
   },
   {
    "schluessel": "region_ne:GG:-1414:263",
@@ -2631,7 +2433,7 @@
    "x": 479.2,
    "y": -1519.8,
    "status": "offen",
-   "nr": 641
+   "nr": 623
   },
   {
    "schluessel": "region_ne:GE:2970:1028",
@@ -2642,7 +2444,7 @@
    "x": 2969.9,
    "y": 1027.5,
    "status": "offen",
-   "nr": 642
+   "nr": 624
   },
   {
    "schluessel": "region_ne:GE:-3331:2674",
@@ -2653,7 +2455,7 @@
    "x": -3330.9,
    "y": 2673.8,
    "status": "offen",
-   "nr": 640
+   "nr": 622
   },
   {
    "schluessel": "region_szu:GG:569:76",
@@ -2697,7 +2499,7 @@
    "x": 519.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 648
+   "nr": 626
   },
   {
    "schluessel": "region_szu:GE:546:65",
@@ -2708,7 +2510,7 @@
    "x": 546.3,
    "y": 64.9,
    "status": "offen",
-   "nr": 651
+   "nr": 629
   },
   {
    "schluessel": "region_szu:GE:555:29",
@@ -2719,7 +2521,7 @@
    "x": 554.7,
    "y": 28.8,
    "status": "offen",
-   "nr": 652
+   "nr": 630
   },
   {
    "schluessel": "region_szu:GE:503:76",
@@ -2730,7 +2532,7 @@
    "x": 502.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 647
+   "nr": 625
   },
   {
    "schluessel": "region_szu:GE:534:68",
@@ -2741,7 +2543,7 @@
    "x": 533.5,
    "y": 67.6,
    "status": "offen",
-   "nr": 649
+   "nr": 627
   },
   {
    "schluessel": "region_szu:GE:534:70",
@@ -2752,51 +2554,7 @@
    "x": 533.5,
    "y": 70.5,
    "status": "offen",
-   "nr": 650
-  },
-  {
-   "schluessel": "region_szu:GE:-934:44",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -934.0,
-   "y": 44.3,
-   "status": "offen",
-   "nr": 643
-  },
-  {
-   "schluessel": "region_szu:GE:-906:44",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -906.0,
-   "y": 44.3,
-   "status": "offen",
-   "nr": 644
-  },
-  {
-   "schluessel": "region_szu:GE:-576:32",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -575.9,
-   "y": 32.3,
-   "status": "offen",
-   "nr": 646
-  },
-  {
-   "schluessel": "region_szu:GE:-604:32",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -603.9,
-   "y": 32.3,
-   "status": "offen",
-   "nr": 645
+   "nr": 628
   },
   {
    "schluessel": "region_vereina:GG:-699:-570",
@@ -2862,7 +2620,7 @@
    "x": -429.8,
    "y": -444.4,
    "status": "offen",
-   "nr": 653
+   "nr": 631
   },
   {
    "schluessel": "rothrist:GG:1418:136",
@@ -2928,7 +2686,7 @@
    "x": 1384.1,
    "y": 458.0,
    "status": "offen",
-   "nr": 664
+   "nr": 642
   },
   {
    "schluessel": "solothurn:GE:1363:458",
@@ -2939,7 +2697,7 @@
    "x": 1363.2,
    "y": 458.0,
    "status": "offen",
-   "nr": 663
+   "nr": 641
   },
   {
    "schluessel": "solothurn:GE:1121:392",
@@ -2950,7 +2708,7 @@
    "x": 1120.6,
    "y": 392.0,
    "status": "offen",
-   "nr": 660
+   "nr": 638
   },
   {
    "schluessel": "solothurn:GE:841:270",
@@ -2961,7 +2719,7 @@
    "x": 840.7,
    "y": 269.6,
    "status": "offen",
-   "nr": 655
+   "nr": 633
   },
   {
    "schluessel": "solothurn:GE:941:506",
@@ -2972,7 +2730,7 @@
    "x": 941.2,
    "y": 506.0,
    "status": "offen",
-   "nr": 657
+   "nr": 635
   },
   {
    "schluessel": "solothurn:GE:1031:482",
@@ -2983,7 +2741,7 @@
    "x": 1031.4,
    "y": 482.0,
    "status": "offen",
-   "nr": 658
+   "nr": 636
   },
   {
    "schluessel": "solothurn:GE:1154:482",
@@ -2994,7 +2752,7 @@
    "x": 1154.5,
    "y": 482.0,
    "status": "offen",
-   "nr": 661
+   "nr": 639
   },
   {
    "schluessel": "solothurn:GE:1160:86",
@@ -3005,7 +2763,7 @@
    "x": 1159.8,
    "y": 86.0,
    "status": "offen",
-   "nr": 662
+   "nr": 640
   },
   {
    "schluessel": "solothurn:GE:1112:86",
@@ -3016,7 +2774,7 @@
    "x": 1111.6,
    "y": 86.0,
    "status": "offen",
-   "nr": 659
+   "nr": 637
   },
   {
    "schluessel": "solothurn:GE:825:243",
@@ -3027,7 +2785,7 @@
    "x": 824.6,
    "y": 243.4,
    "status": "offen",
-   "nr": 654
+   "nr": 632
   },
   {
    "schluessel": "solothurn:GE:905:243",
@@ -3038,7 +2796,7 @@
    "x": 905.0,
    "y": 243.4,
    "status": "offen",
-   "nr": 656
+   "nr": 634
   },
   {
    "schluessel": "szu__zurich_giesshubel:GG:414:200",
@@ -3093,7 +2851,7 @@
    "x": 295.7,
    "y": 200.0,
    "status": "offen",
-   "nr": 666
+   "nr": 644
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:255:200",
@@ -3104,7 +2862,7 @@
    "x": 255.3,
    "y": 200.0,
    "status": "offen",
-   "nr": 665
+   "nr": 643
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:180",
@@ -3115,7 +2873,7 @@
    "x": 328.5,
    "y": 180.1,
    "status": "offen",
-   "nr": 667
+   "nr": 645
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:187",
@@ -3126,7 +2884,7 @@
    "x": 328.5,
    "y": 186.8,
    "status": "offen",
-   "nr": 668
+   "nr": 646
   },
   {
    "schluessel": "thun:GG:571:206",
@@ -3159,7 +2917,7 @@
    "x": 824.9,
    "y": 434.0,
    "status": "offen",
-   "nr": 670
+   "nr": 648
   },
   {
    "schluessel": "thun:GE:778:408",
@@ -3170,7 +2928,7 @@
    "x": 777.6,
    "y": 407.6,
    "status": "offen",
-   "nr": 669
+   "nr": 647
   },
   {
    "schluessel": "vereina__klosters_platz:GG:388:134",
