@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 285 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 0",
- "seit": "22bc66c",
+ "zusammenfassung": "Topologie offen 285 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "seit": "e92944a",
  "geeicht": [
   "GE",
   "GS",
@@ -198,27 +198,6 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [
-  {
-   "schluessel": "pin:chat01dez-a",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel chat: Rothrist Richtung Born: Linie 450 über 453 (OSM tunnel 45838707) ohne Brückensymbol – im Regionalplan seit E1 (v194) verloren, im Bahnhofplan schon bei der Abnahme 29.10. ohne (T4",
-   "x": -600.0,
-   "y": 745.0,
-   "bahnhof": "rothrist"
-  },
-  {
-   "schluessel": "pin:chat01dez-b",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel chat: Rothrist Richtung Born: die beiden Gleise der 450 laufen im Regionalplan nicht mehr parallel aus dem Bahnhof (Abgang aus dem Bahnhofplan seit E1) (Daniel 1.12., Chat)",
-   "x": -560.0,
-   "y": 730.0,
-   "bahnhof": "rothrist"
-  }
- ],
+ "neu_pins": [],
  "behoben": []
 }
