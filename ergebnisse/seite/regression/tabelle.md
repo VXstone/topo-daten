@@ -2,7 +2,7 @@
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
-| rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 18 | falsch: 2 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G2 0→1, G3 4→0, G6 1→0, GS 2→4, VB2 6→7, W56 4→1, W59 10→3 (Wunsch-Summe -9) | **GS 4 (Basis 2)** · GG 1 · GQ 1 · GT 2 | HT1 2 · **HT2 6 (Basis 4)** · HT5 5 | 2026-11-30T20:23 |
+| rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 18 | falsch: 2 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G2 0→1, G3 4→0, G6 1→0, GS 2→4, VB2 6→7, W56 4→1, W59 10→3 (Wunsch-Summe -9) | **GS 4 (Basis 2)** · GG 1 · GQ 1 · GT 2 | HT1 2 · **HT2 6 (Basis 4)** · HT5 5 | 2026-12-01T11:03 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 5 | gleichwertig |  | GQ 1 | **HT5 2 (Basis 0)** | 2026-11-30T20:23 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 5 | gleichwertig |  | GG 2 | – | 2026-11-30T20:23 |
 | wirkung | Werkzeugkasten | veröffentlicht | 1 | gleichwertig |  |  | – | 2026-12-01T05:58 |
