@@ -25,7 +25,7 @@
 | region_ne | 1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 10 ↓12 | 10.08 |
 | region_vereina | **2** (Basis 1) | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
-| rothrist | 2 | 1 | 1 | · | · | 2 | · | 24.0 |
+| rothrist | **4** (Basis 2) | 1 | 1 | · | · | 2 | · | 24.0 |
 | solothurn | 12 | 4 | · | · | · | 1 | 11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 4 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
@@ -56,3 +56,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **region_vereina** GS: 1 → 2
   - -706.9/-574.7: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
   - -572.5/-485.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+- **rothrist** GS: 2 → 4
+  - 1668.5/160.4: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 480.7/232.4: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 508.3/232.4: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1628.4/160.4: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
