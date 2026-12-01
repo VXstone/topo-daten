@@ -20,9 +20,9 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | **9** (Basis 8) | 14 ↓22 | **3** (Basis 2) | 3 | 3 | 5 ↓6 | 22 ↓27 | 10.08 |
+| region | **10** (Basis 8) | 14 ↓22 | **3** (Basis 2) | 3 | 3 | 5 ↓6 | 23 ↓27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 22 ↓24 | 10.08 |
-| region_ne | 1 | 2 | 1 | · | · | · | 3 | 10.08 |
+| region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 10 ↓12 | 10.08 |
 | region_vereina | **2** (Basis 1) | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
 | rothrist | 2 | 1 | 1 | · | · | 2 | · | 24.0 |
@@ -37,7 +37,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **region** GS: 8 → 9
+- **region** GS: 8 → 10
   - -397.6/742.3: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
   - -896.4/772.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
   - -884.8/772.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
@@ -46,6 +46,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 3584.9/-437.4: Gleise kreuzen sich (46°) ohne DKW, Kreuzung oder Niveautrennung
   - 2614.4/-477.7: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
   - 2626.1/-457.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -1264.7/482.8: Gleise kreuzen sich (42°) ohne DKW, Kreuzung oder Niveautrennung
   - -1243.0/1031.6: Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung
 - **region** GQ: 2 → 3
   - -421.1/757.4: Querabstand nach dem Knick 25.5 px statt 10.1 px wie davor

@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 285 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 283 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4",
  "seit": "e92944a",
  "geeicht": [
   "GE",
@@ -19,7 +19,8 @@
   "HT3",
   "HT4",
   "HT5",
-  "HT6"
+  "HT6",
+  "HT9"
  ],
  "je_plan": {
   "aarau": {
@@ -80,7 +81,7 @@
   "region": {
    "offen": 51,
    "ungeeicht": 14,
-   "falsch": 0
+   "falsch": 2
   },
   "region_mob": {
    "offen": 36,
@@ -88,7 +89,7 @@
    "falsch": 0
   },
   "region_ne": {
-   "offen": 10,
+   "offen": 8,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -194,10 +195,74 @@
    "falsch": []
   }
  },
- "plan_geaendert": {},
- "neu_falsch": [],
+ "plan_geaendert": {
+  "region": true
+ },
+ "neu_falsch": [
+  {
+   "schluessel": "region:GE:-1269:483",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -1269.3,
+   "y": 482.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GS:45:953",
+   "plan": "region",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 195005894 × 702942388 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 44.8,
+   "y": 952.7,
+   "bahnhof": null
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": []
+ "behoben": [
+  {
+   "schluessel": "region_ne:HT7:-2574:1724",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": -2574.1,
+   "y": 1723.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GS:-2574:1723",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 184772122 × 184772119/1106301364 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
+   "x": -2574.4,
+   "y": 1723.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8b:331918720",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Rothrist–Abzweig  an keinem Ort gezeichnet (OSM 331918720)",
+   "x": -94.3,
+   "y": 758.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8b:331919008",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Aarburg-Oftringen–Abzweig  an keinem Ort gezeichnet (OSM 331919008)",
+   "x": 44.5,
+   "y": 920.5,
+   "bahnhof": null
+  }
+ ]
 }

@@ -19,11 +19,11 @@
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | mob__montbovon | 2 | · | · | · | · | · | · | 2 |
 | mob__montreux | · | 1 | · | · | · | · | · | 1 |
-| region_ne | · | · | · | · | · | · | 1 | 1 |
 | murten | · | · | · | · | · | · | · | 0 |
 | neuchatel | · | · | · | · | · | · | · | 0 |
 | olten_hammer | · | · | · | · | · | · | · | 0 |
 | region_mob | · | · | · | · | · | · | · | 0 |
+| region_ne | · | · | · | · | · | · | 0 ↓1 | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |
 

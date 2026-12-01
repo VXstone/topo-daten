@@ -4,66 +4,11 @@
  "weichen": 286,
  "orte": {
   "plan": 239,
-  "strecke": 19
+  "strecke": 19,
+  "knoten": 2
  },
- "offen": 3,
+ "offen": 1,
  "stellen": [
-  {
-   "schluessel": "region:HT8b:331918720",
-   "region": "region",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    331918720
-   ],
-   "orte": [],
-   "strecke": "Rothrist–Abzweig",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    -94.3,
-    758.3
-   ],
-   "lagen": [
-    [
-     -94.3,
-     758.3
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/331918720"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT8b:331919008",
-   "region": "region",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    331919008
-   ],
-   "orte": [],
-   "strecke": "Aarburg-Oftringen–Abzweig",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    44.5,
-    920.5
-   ],
-   "lagen": [
-    [
-     44.5,
-     920.5
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/331919008"
-   ],
-   "status": "offen"
-  },
   {
    "schluessel": "region:HT8b:635800748",
    "region": "region",
@@ -297,7 +242,9 @@
    "id": 331918720,
    "lat": 47.3136519,
    "lon": 7.9068757,
-   "orte": [],
+   "orte": [
+    "knoten:Aarburg-Oftringen–Abzweig/Abzweig–Abzweig/Rothrist–Abzweig"
+   ],
    "gleise": [
     30120198,
     137215788,
@@ -306,17 +253,15 @@
    "hauptgleis": true,
    "strecke": "Rothrist–Abzweig",
    "_si": 2,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 0
   },
   {
    "id": 331919008,
    "lat": 47.3134861,
    "lon": 7.916964,
-   "orte": [],
+   "orte": [
+    "knoten:Aarburg-Oftringen–Abzweig/Abzweig–Abzweig/Zofingen–Abzweig"
+   ],
    "gleise": [
     248698888,
     545534773,
@@ -325,11 +270,7 @@
    "hauptgleis": true,
    "strecke": "Aarburg-Oftringen–Abzweig",
    "_si": 3,
-   "abstand_strecke_m": 3,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 3
   },
   {
    "id": 360472204,
@@ -3050,7 +2991,7 @@
    "lat": 47.3133312,
    "lon": 7.9171575,
    "orte": [
-    "strecke:Aarburg-Oftringen–Abzweig"
+    "strecke:Zofingen–Abzweig"
    ],
    "gleise": [
     195005880,
