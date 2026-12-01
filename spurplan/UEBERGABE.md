@@ -219,9 +219,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   v193) ein paralleles Bündel mit Unterwerfungs-Klammern. Fix im Abgang `netz_lage` (REGELN 1.4/2.7/4.12): Abgänge eines Bündels als
   Bündel mit gleichem Querabstand weiterführen. Vergleichsbild v193/v196: Region Olten x −900…0, y 560…890. Prüfen mit `osm_ids.py`
   (GS «Niveautrennung ohne Lücke» Rothrist muss weg). Danach Schritt AS.
-- [ ] **AS Schutz abgenommener Pläne** (nach R5): Regression vergleicht abgenommene Pläne auf IDs mit der Abnahme (Verbindungen, Kreuzungen
-  mit/ohne Lücke, parallele Paare) – im Bahnhofplan und dort, wo der Bahnhof im Regionalplan steckt; schlechter = «falsch», nicht «vermutlich
-  besser» (Rothrist meldete am 30.11. «vermutlich besser»); die Karte zeigt dann die abgenommene Fassung mit Link «Alternative» (wie W0).
+- [ ] **AS Gefundene Fehler zählen im Urteil** (nach R5). Klarstellung 1.12. (Daniel: «ich dachte, alle Prüfungen laufen überall»): sie
+  laufen überall und fanden Rothrist–Born längst (Bahnhofplan HT2 1628/1668 und ID-GS, Regionalplan G0 GS 8→9 bei E1, Eichung e013).
+  Versagt hat das Urteil: Regression sagt «vermutlich besser», weil sie nur Zahlen gegen die Basis vergleicht (Fehler schon in der Abnahme =
+  keine Änderung), und E1 hat die bekannte Verschlechterung veröffentlicht statt sie zu beheben. Ziel: (1) ein Plan mit offener
+  Topologie-Zeile in der Inventur heisst in Regression/Karte nie «besser/gleichwertig», sondern «Topologie offen: n»; (2) eine Code-Änderung,
+  die irgendwo eine Inventur-Zeile dazubringt, ist «falsch» und wird vor dem Veröffentlichen zurückgenommen oder behoben – nicht nur gemeldet;
+  (3) abgenommene Bahnhöfe: Vergleich auf IDs mit der Abnahme, auch dort, wo der Bahnhof im Regionalplan steckt.
 - [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c: Pins an IDs und
   Eichung, mit Artefakt und Repo schreibend». (1) Offene Pins ohne `osm` einmal umhängen: Punkt (Regionalplan: `bahnhof`+`lx/ly` lokal im
   Bahnhof, sonst x/y) → nächste Ellipse ≤ 8 px (`osm.n`) sonst nächste Polylinie ≤ 12 px (`osm.w`, `st`, `r`, `lx/ly`) der heutigen Fassung
