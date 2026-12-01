@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 283 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4",
+ "veroeffentlichbar": true,
+ "zusammenfassung": "Topologie offen 265 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 20",
  "seit": "e92944a",
  "geeicht": [
   "GE",
@@ -74,14 +74,14 @@
    "falsch": 0
   },
   "olten": {
-   "offen": 4,
+   "offen": 2,
    "ungeeicht": 218,
    "falsch": 0
   },
   "region": {
-   "offen": 51,
+   "offen": 35,
    "ungeeicht": 14,
-   "falsch": 2
+   "falsch": 0
   },
   "region_mob": {
    "offen": 36,
@@ -195,35 +195,152 @@
    "falsch": []
   }
  },
- "plan_geaendert": {
-  "region": true
- },
- "neu_falsch": [
-  {
-   "schluessel": "region:GE:-1269:483",
-   "plan": "region",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 28 px",
-   "x": -1269.3,
-   "y": 482.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GS:45:953",
-   "plan": "region",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 195005894 × 702942388 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 44.8,
-   "y": 952.7,
-   "bahnhof": null
-  }
- ],
+ "plan_geaendert": {},
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [
+  {
+   "schluessel": "region:GE:475:994",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": 474.8,
+   "y": 994.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:447:994",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": 446.8,
+   "y": 994.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:266:994",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": 265.6,
+   "y": 994.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:238:994",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": 237.6,
+   "y": 994.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-1241:505",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -1241.3,
+   "y": 504.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-1269:505",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -1269.3,
+   "y": 504.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-120:-264",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -120.1,
+   "y": -264.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-134:-289",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -134.1,
+   "y": -288.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-243:-963",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -243.2,
+   "y": -963.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-243:-991",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -243.2,
+   "y": -991.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-243:-1070",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.8 px neben einem Gleis (Stoss), Stück 28 px",
+   "x": -243.3,
+   "y": -1070.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-243:-1098",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 28 px",
+   "x": -242.9,
+   "y": -1098.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-243:-1177",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 28 px",
+   "x": -243.0,
+   "y": -1177.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-243:-1205",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 28 px",
+   "x": -243.0,
+   "y": -1205.2,
+   "bahnhof": null
+  },
   {
    "schluessel": "region_ne:HT7:-2574:1724",
    "plan": "region_ne",
@@ -232,6 +349,26 @@
    "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung",
    "x": -2574.1,
    "y": 1723.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GS:859:302",
+   "plan": "olten",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 50062939/378516511/902335242 × 50062884/50062938/50063026/173173290/230265754/378516511 – Verbindung in OSM an Knoten 635801215, 635801328, nicht hier",
+   "x": 859.4,
+   "y": 302.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GS:1728:207",
+   "plan": "olten",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 × 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 – Verbindung in OSM an Kn",
+   "x": 1727.7,
+   "y": 206.9,
    "bahnhof": null
   },
   {

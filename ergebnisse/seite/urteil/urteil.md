@@ -1,17 +1,27 @@
-# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
+# Urteil AS – veröffentlichbar
 
-Topologie offen 283 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4
+Topologie offen 265 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 20
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| region |  | GE | -1269.3, 482.8 | Gleisende 3.6 px neben einem Gleis (Stoss), Stück 28 px |
-| region |  | GS | 44.8, 952.7 | Kreuzung ohne OSM-Grund (IDs): Way 195005894 × 702942388 – kein gemeinsamer Knoten, gleiche Ebene |
+## Behoben gegen veröffentlicht: 20
 
-## Behoben gegen veröffentlicht: 4
-
+- region GE (474.8, 994.1) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (446.8, 994.1) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (265.6, 994.1) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (237.6, 994.1) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-1241.3, 504.9) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-1269.3, 504.9) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-120.1, -264.5) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-134.1, -288.8) Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-243.2, -963.3) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-243.2, -991.3) Gleisende 5.9 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-243.3, -1070.2) Gleisende 5.8 px neben einem Gleis (Stoss), Stück 28 px
+- region GE (-242.9, -1098.2) loses Gleisende, Stück 28 px
+- region GE (-243.0, -1177.2) loses Gleisende, Stück 28 px
+- region GE (-243.0, -1205.2) loses Gleisende, Stück 28 px
 - region_ne HT7 (-2574.1, 1723.5) Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
+- olten GS (859.4, 302.4) Kreuzung ohne OSM-Grund (IDs): Way 50062939/378516511/902335242 × 50062884/50062938/50063026/173173290/2302657
+- olten GS (1727.7, 206.9) Kreuzung ohne OSM-Grund (IDs): Way 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 × 1005
 - region_ne GS (-2574.4, 1723.4) Kreuzung ohne OSM-Grund (IDs): Way 184772122 × 184772119/1106301364 – OSM: Niveautrennung (bridge/tunnel/layer
 - region HT8b (-94.3, 758.3) Weiche fehlt im Plan: Rothrist–Abzweig  an keinem Ort gezeichnet (OSM 331918720)
 - region HT8b (44.5, 920.5) Weiche fehlt im Plan: Aarburg-Oftringen–Abzweig  an keinem Ort gezeichnet (OSM 331919008)
@@ -32,8 +42,8 @@ Topologie offen 283 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 2 fals
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 79 | 21 | 0 |
-| region | 51 | 14 | 2 |
 | region_mob | 36 | 3 | 0 |
+| region | 35 | 14 | 0 |
 | solothurn | 28 | 21 | 0 |
 | bern | 24 | 25 | 0 |
 | region_szu | 16 | 3 | 0 |
@@ -42,8 +52,8 @@ Topologie offen 283 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 2 fals
 | region_ne | 8 | 2 | 0 |
 | konolfingen | 5 | 10 | 0 |
 | mob__montreux | 4 | 3 | 0 |
-| olten | 4 | 218 | 0 |
 | mob__zweisimmen | 2 | 4 | 0 |
+| olten | 2 | 218 | 0 |
 | region_vereina | 2 | 5 | 0 |
 | rothrist | 2 | 12 | 0 |
 | thun | 2 | 2 | 0 |
