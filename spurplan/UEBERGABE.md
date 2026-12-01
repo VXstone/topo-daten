@@ -208,15 +208,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   neue Pins hängen am Gleis. Zeichnung unverändert.
 - [x] **ID1b IDs überall und Prüfungen auf IDs – 30.11. spät, Commits 69b1f68/c990937, Seite v196 (Nachtrag ID1b).** (1) und (2) erledigt;
   (3)/(4) abgespalten → ID1c.
-- [ ] **AS Gefundene Fehler zählen im Urteil** (vor R5, Entscheid 1.12. 11:26: «ich will, dass Prüfungen auch das machen, was du schreibst»). Klarstellung 1.12. (Daniel: «ich dachte, alle Prüfungen laufen überall»): sie
-  laufen überall und fanden Rothrist–Born längst (Bahnhofplan HT2 1628/1668 und ID-GS, Regionalplan G0 GS 8→9 bei E1, Eichung e013).
-  Versagt hat das Urteil: Regression sagt «vermutlich besser», weil sie nur Zahlen gegen die Basis vergleicht (Fehler schon in der Abnahme =
-  keine Änderung), und E1 hat die bekannte Verschlechterung veröffentlicht statt sie zu beheben. Ziel: (1) ein Plan mit offener
-  Topologie-Zeile in der Inventur heisst in Regression/Karte nie «besser/gleichwertig», sondern «Topologie offen: n»; (2) eine Code-Änderung,
-  die irgendwo eine Inventur-Zeile dazubringt, ist «falsch» und wird vor dem Veröffentlichen zurückgenommen oder behoben – nicht nur gemeldet;
-  Einstieg: «Weiter mit UEBERGABE.md – Schritt AS: gefundene Fehler zählen im Urteil, mit Artefakt und Repo schreibend».
-  Fertig, wenn Rothrist in Regression und Karte als «Topologie offen» erscheint und ein Probe-Commit mit neuer Inventur-Zeile nicht
-  veröffentlicht wird. (3) abgenommene Bahnhöfe: Vergleich auf IDs mit der Abnahme, auch dort, wo der Bahnhof im Regionalplan steckt.
+- [x] **AS Gefundene Fehler zählen im Urteil** – 1.12. Mittag, Commits 286d04b/50cff07, Seite v197 (Nachtrag AS, REGELN Kopf «AS»).
 - [ ] **R5 Rothrist–Born reparieren** (Daniel 1.12. 06:44: «abgenommene Bahnhöfe werden nicht nur schlechter, sondern falsch»; gewählt:
   zuerst reparieren, dann Schutz → Schritt AS). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5: Rothrist–Born reparieren, mit Artefakt und
   Repo schreibend». Inventur-Zeilen `chat01dez-a/b`. Befund 1.12.: (1) **Brücke fehlt**: 450 (Ways 139103033/207931222/545534776 und
@@ -229,6 +221,10 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   v193) ein paralleles Bündel mit Unterwerfungs-Klammern. Fix im Abgang `netz_lage` (REGELN 1.4/2.7/4.12): Abgänge eines Bündels als
   Bündel mit gleichem Querabstand weiterführen. Vergleichsbild v193/v196: Region Olten x −900…0, y 560…890. Prüfen mit `osm_ids.py`
   (GS «Niveautrennung ohne Lücke» Rothrist muss weg). Nach AS: R5 muss die Rothrist-Zeilen in der Inventur auf 0 bringen.
+  **Befund AS (1.12.):** der Regionalplan Olten zeichnet in der Rothrist-Gruppe **keine** weisse Lücke (0), der Bahnhofplan 2 – und
+  blieb bei der Probe (T4 aus, Bahnhofplan änderte sich) byte-gleich: der Regionalplan nimmt Rothrist offenbar nicht frisch aus dem
+  Bahnhofplan (REGELN 4.11) – zuerst klären (angenommen, nicht geprüft). Fertig erst, wenn `urteil.json` je_plan rothrist offen 0 und
+  abgenommen.rothrist fehlt.
 - [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c: Pins an IDs und
   Eichung, mit Artefakt und Repo schreibend». (1) Offene Pins ohne `osm` einmal umhängen: Punkt (Regionalplan: `bahnhof`+`lx/ly` lokal im
   Bahnhof, sonst x/y) → nächste Ellipse ≤ 8 px (`osm.n`) sonst nächste Polylinie ≤ 12 px (`osm.w`, `st`, `r`, `lx/ly`) der heutigen Fassung
@@ -1346,4 +1342,18 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   zählen nicht; neu gemeldet: «Niveautrennung in OSM, im Plan ohne Lücke» (Rothrist 45838707, Region Olten Born). HT8a über IDs: 0.
 - Fallstrick: Prüfstand trägt die Schicht auch (GS 490/HT8a 49 sind Bausteine in 8 Drehungen, nicht in der Inventur).
 - Claude-Pin `clid1b30nov01` (Region NE, Bevaix) zum Ausprobieren. Nächster Schritt: ID1c – Einstieg in Abschnitt 5.
+
+### 1.12.2026 ~12:40 – Schritt AS: gefundene Fehler zählen im Urteil, Seite v197 (Commits 286d04b, 50cff07; ergebnisse e92944a)
+- REGELN Kopf «AS», `code/urteil.py` (Workflow `seite` nach der Inventur, Ordner `urteil/`, Selbsttest): Plan mit offener geeichter Zeile
+  (GS/HT7/GE/HT8a–d, Pins) heisst in Regression und Karte «Topologie offen: n (+m ungeeicht)», Zahlen-Urteil nur noch als Text; GG/HT1–6
+  ungeeicht bis ID1c. Neue geeichte Zeile gegen `veroeffentlicht.json` in geänderter Zeichnung = «falsch», `veroeffentlichbar=false`,
+  Schritt «Sperre AS» rot (läuft `always()`, auch wenn G0 schon rot ist). Vor dem Veröffentlichen `urteil.py --freigabe <ergebnisse-Commit>`.
+- Sichtbar v197: Rothrist-Karte «Topologie offen: 2 (+12 ungeeicht)» (vorher «vermutlich besser»), Region Olten «abgenommen mit offener
+  Topologie: rothrist 7, aarburg_oftringen 1», Region NE «concise 1, cornaux 1, kerzers 1». Zeichnungen gleich wie v196.
+- Probe 7461b70 (T4 aus): Rothrist «falsch: 2 neue Topologie-Zeile(n)» (GS Linie 400 × 450 ohne Lücke), `--freigabe 0737b5d` = nicht
+  veröffentlichen → zurückgenommen (50cff07), Lauf danach veröffentlichbar.
+- (3) Vergleich mit der Abnahme-Fassung auf IDs geht nur für Abnahmen nach 30.11. (alte Fassungen ohne ID-Schicht); stattdessen Zuordnung
+  jeder offenen Zeile zum Bahnhof (Regionalplan über `data-st`). Befund für R5: Regionalplan zeigt Rothrist ohne Lücken, siehe R5.
+- G0 rot wie v196 (region GS 8→9, GQ 2→3, region_mob GT, region_vereina GS) – bekannt, Meldung. Claude-Pin `clas01dez01` (Rothrist).
+- Nächster Schritt: R5 – Einstieg in Abschnitt 5.
 
