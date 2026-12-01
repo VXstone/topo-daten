@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 287 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 2 ungeeicht, 2 Pins; behoben 0",
+ "veroeffentlichbar": true,
+ "zusammenfassung": "Topologie offen 285 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 0",
  "seit": "22bc66c",
  "geeicht": [
   "GE",
@@ -103,9 +103,9 @@
    "falsch": 0
   },
   "rothrist": {
-   "offen": 4,
-   "ungeeicht": 14,
-   "falsch": 2
+   "offen": 2,
+   "ungeeicht": 12,
+   "falsch": 0
   },
   "solothurn": {
    "offen": 28,
@@ -178,33 +178,12 @@
   },
   "rothrist": {
    "am": "2026-10-29T20:01:28.854Z",
-   "offen": 11,
+   "offen": 9,
    "je_plan": {
     "region": 7,
-    "rothrist": 4
+    "rothrist": 2
    },
-   "falsch": [
-    {
-     "schluessel": "rothrist:GS:481:232",
-     "plan": "rothrist",
-     "regel": "GS",
-     "art": "Kreuzungen",
-     "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 139097771 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
-     "x": 480.7,
-     "y": 232.0,
-     "bahnhof": "rothrist"
-    },
-    {
-     "schluessel": "rothrist:GS:509:232",
-     "plan": "rothrist",
-     "regel": "GS",
-     "art": "Kreuzungen",
-     "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 15244266 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
-     "x": 508.7,
-     "y": 232.0,
-     "bahnhof": "rothrist"
-    }
-   ]
+   "falsch": []
   },
   "thun": {
    "am": "2026-10-15T07:46:10.437Z",
@@ -215,54 +194,10 @@
    "falsch": []
   }
  },
- "plan_geaendert": {
-  "rothrist": true
- },
- "neu_falsch": [
-  {
-   "schluessel": "rothrist:GS:481:232",
-   "plan": "rothrist",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 139097771 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
-   "x": 480.7,
-   "y": 232.0,
-   "bahnhof": "rothrist"
-  },
-  {
-   "schluessel": "rothrist:GS:509:232",
-   "plan": "rothrist",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 15244266 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
-   "x": 508.7,
-   "y": 232.0,
-   "bahnhof": "rothrist"
-  }
- ],
+ "plan_geaendert": {},
+ "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [
-  {
-   "schluessel": "rothrist:HT2:481:232",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 480.7,
-   "y": 232.4,
-   "bahnhof": "rothrist"
-  },
-  {
-   "schluessel": "rothrist:HT2:508:232",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 508.3,
-   "y": 232.4,
-   "bahnhof": "rothrist"
-  }
- ],
+ "neu_ungeeicht": [],
  "neu_pins": [
   {
    "schluessel": "pin:chat01dez-a",

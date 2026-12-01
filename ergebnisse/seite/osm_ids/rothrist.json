@@ -3,12 +3,12 @@
  "abdeckung": {
   "schicht": true,
   "gruppen": 1,
-  "laenge_mit_id": 10051,
+  "laenge_mit_id": 10205,
   "laenge_nur_strecke": 0,
-  "laenge_ohne_id": 0,
+  "laenge_ohne_id": 4,
   "anteil_mit_id": 1.0,
   "anteil_nur_strecke": 0.0,
-  "ways": 88,
+  "ways": 87,
   "knoten": {
    "switch": 44,
    "buffer_stop": 5
@@ -27,26 +27,6 @@
     545534776
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 45838707 × 139103033/207931222/545534776 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke"
-  },
-  {
-   "regel": "GS",
-   "x": 480.7,
-   "y": 232.0,
-   "ways": [
-    87369578,
-    139097771
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 139097771 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke"
-  },
-  {
-   "regel": "GS",
-   "x": 508.7,
-   "y": 232.0,
-   "ways": [
-    15244266,
-    87369578
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 15244266 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke"
   }
  ]
 }
