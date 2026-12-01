@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "131686c",
- "version": 198,
+ "ergebnisse": "de8c590",
+ "version": 199,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -41,5 +41,6 @@
  "notiz_195": "30.11.2026 abends: ID1 – unsichtbare OSM-ID-Schicht in allen Plänen aus Code (REGELN Kopf «ID»), Klick zeigt Gleis/Weiche, neue Pins hängen am Element; Zeichnung unverändert (alle 126 SVG auf ergebnisse ohne Schicht gleich wie 1b3cbeb); Seite 2,1 → 3,3 MB; ergebnisse 3b1790c (Commit f088163)",
  "notiz_196": "30.11.2026 spät: ID1b – OSM-ID-Schicht auch in Typvorlagen (NE), Kerzers und je Streckengleis; Prüfungen GS/HT8a auf IDs in der Inventur (699→688); Zeichnung unverändert (32 Plan-SVG ohne Schicht gleich wie 3b1790c); ergebnisse 22bc66c (Commits 69b1f68, c990937)",
  "notiz_197": "1.12.2026: AS – Urteil aus der Topologie-Inventur (REGELN Kopf «AS»): Rothrist «Topologie offen: 2 (+12 ungeeicht)» statt «vermutlich besser», Region Olten «abgenommen mit offener Topologie: rothrist 7, aarburg_oftringen 1», Untertitel «AS: veröffentlichbar»; Probe-Commit 7461b70 (T4 aus) als «falsch: 2» erkannt und zurückgenommen (50cff07); Zeichnungen unverändert gegen v196; ergebnisse e92944a (Commits 286d04b, 50cff07)",
- "notiz_198": "1.12.2026 Nachmittag: T0/HT9 – Reihenfolge der Weichen längs der freien Strecke (REGELN 2.1, Kopf HT8): Aarburg Süd P21 nach der Kriegsschlaufe (4xdm), Hägendorf Abstellanlage westlich des Spurwechsels und nicht über dem Perron, Gorgier–Concise zwei Spurwechsel statt Schere; Knoten-Weichen Rothrist Ost/Aarburg Süd nicht mehr HT8b; G0 GE ohne Perronbalken der Halte (region GE 22→8), ID-GS Einmündung mit kurzem Endstück; Inventur 688→648; geändert nur region (2 Stellen) und region_ne (1 Stelle); ergebnisse 131686c (Commits 127b90e, 76f2013)"
+ "notiz_198": "1.12.2026 Nachmittag: T0/HT9 – Reihenfolge der Weichen längs der freien Strecke (REGELN 2.1, Kopf HT8): Aarburg Süd P21 nach der Kriegsschlaufe (4xdm), Hägendorf Abstellanlage westlich des Spurwechsels und nicht über dem Perron, Gorgier–Concise zwei Spurwechsel statt Schere; Knoten-Weichen Rothrist Ost/Aarburg Süd nicht mehr HT8b; G0 GE ohne Perronbalken der Halte (region GE 22→8), ID-GS Einmündung mit kurzem Endstück; Inventur 688→648; geändert nur region (2 Stellen) und region_ne (1 Stelle); ergebnisse 131686c (Commits 127b90e, 76f2013)",
+ "notiz_199": "1.12.2026 abends: Aarburg Süd nach Einwand Daniel – durchgehendes Gleis Aarburg–Zofingen (vorher endete Aarburg links als Stummel), Kriegsschlaufe mit Ausrundung an beiden Knoten, P21 und Spurwechsel ausserhalb der Ausrundung (netz_lage _durchgehend/_abzweig_ausrunden/_stoesse); Olten–Läufelfingen Anschluss aus der Ausrundung; Hägendorf als Inventur-Zeile chat01dez-c (braucht Bahnhofplan); ergebnisse de8c590 (Commit 7124914)"
 }

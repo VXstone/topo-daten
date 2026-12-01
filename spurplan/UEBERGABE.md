@@ -225,6 +225,11 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   blieb bei der Probe (T4 aus, Bahnhofplan änderte sich) byte-gleich: der Regionalplan nimmt Rothrist offenbar nicht frisch aus dem
   Bahnhofplan (REGELN 4.11) – zuerst klären (angenommen, nicht geprüft). Fertig erst, wenn `urteil.json` je_plan rothrist offen 0 und
   abgenommen.rothrist fehlt.
+- [ ] **H1g Hägendorf als Bahnhofplan** (Daniel 1.12. 17:16: «nur ein Bruchteil der Gleise, Hägendorf hat ein Mittelperron»; Inventur chat01dez-c).
+  Einstieg: «Weiter mit UEBERGABE.md – Schritt H1g: Hägendorf als Bahnhofplan, mit Artefakt und Repo schreibend». Heute `als_halt`
+  (olten_region_lage.json) mit Seitenperrons, Abstellanlage nur ein Stummel; OSM: railway=station, Mittelperron ref 3;4 (Way 4084446490),
+  Spurwechsel 263977261, Abstellanlage/Anschlüsse 145623761… Bahnhofplan aus dem gemeinsamen Bauweg (der Oktober-Plan hagendorf_spurplan.svg
+  ist unbrauchbar), dann `als_halt` weg. Zeigen mit ganzem Bahnhof und Namen im Ausschnitt.
 - [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c: Pins an IDs und
   Eichung, mit Artefakt und Repo schreibend». (1) Offene Pins ohne `osm` einmal umhängen: Punkt (Regionalplan: `bahnhof`+`lx/ly` lokal im
   Bahnhof, sonst x/y) → nächste Ellipse ≤ 8 px (`osm.n`) sonst nächste Polylinie ≤ 12 px (`osm.w`, `st`, `r`, `lx/ly`) der heutigen Fassung
@@ -1366,4 +1371,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   der OSM-Seite jedes Spurwechsels; nicht über Halt-Perrons; zweiter Spurwechsel nicht über den ersten. Lage: Hand-Spurwechsel Abzweig–Zofingen t 0.2 + `way`.
 - Messung: G0 GE zählt Perronbalken der Halte nicht mehr (`data-perron`, region GE 22→8); ID-GS Einmündung mit kurzem Endstück (Olten 2 GS weg, angesehen).
 - AS hat zweimal gegriffen (Hägendorf GE am Perron, Aarburg ID-GS) – beides behoben, nicht veröffentlicht, bis «veröffentlichbar». Inventur 688 → 648.
+
+### 1.12.2026 ~18:15 – Aarburg Süd richtig, Seite v199 (Commit 7124914; ergebnisse de8c590)
+- Daniel 17:16: «Aarburg ist Bastelei – Spurwechsel mitten in der Ausrundung, linkes Gleis Aarburg nicht angebunden; Hägendorf nur ein Bruchteil,
+  Mittelperron». Ursache Aarburg: an Abzweig-Knoten lief die Strecke Zofingen in die Kriegsschlaufe weiter, Aarburg links endete als Stummel.
+  netz_lage (REGELN 2.1): `_stoesse` paart nach bester Fortsetzung, `_durchgehend` (gerades Gleis zuerst), `_abzweig_ausrunden` (schräger Abzweig
+  beginnt mit Ausrundung auf dem durchgehenden Gleis), Anschlussweiche nicht in Ausrundung/an Abzweig-Knoten. Hand-Spurwechsel t 0.3.
+- Geändert: Region Olten Aarburg Süd + Olten–Läufelfingen (Anschluss aus der Ausrundung); NE, MOB, SZU, Vereina gleich. AS veröffentlichbar.
+- Lehre: Ausschnitte immer mit Bahnhof/Namen und ganzem Knoten zeigen; «behoben» erst nach Blick auf den ganzen Knoten, nicht nur auf die gemeldete Weiche.
+- Hägendorf nicht gelöst → Schritt H1g, Claude-Pin clht9hag01dez korrigiert.
 
