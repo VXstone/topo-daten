@@ -1577,19 +1577,23 @@ def _stoesse():
             p_ = np.asarray(l_[e_], float); q_ = np.asarray(l_[1 if e_ == 0 else -2], float)
             d_ = p_ - q_; n_ = np.linalg.norm(d_)
             if n_ > 1e-6: E_.append((k, e_, id(r_), p_, d_ / n_, c_))
-    used, paare = set(), []
+    # 1.12.2026 (Aarburg Süd, Daniel: «das linke Gleis von Aarburg ist nicht richtig angebunden»): Paare nach bester Fortsetzung,
+    # nicht nach Reihenfolge – das gerade durchgehende Gleis (Aarburg–Zofingen) geht vor dem Abzweig (Kriegsschlaufe 30°);
+    # ein schon gerade anschliessendes Paar belegt seine beiden Enden (sonst nahm der Abzweig das durchgehende Gleis weg)
+    kand = []
     for i, (ka, ea, ra, pa, da, ca) in enumerate(E_):
-        if i in used: continue
-        best = None
         for j, (kb, eb, rb, pb, db, cb) in enumerate(E_):
-            if j <= i or j in used or rb == ra or ca != cb: continue
-            dist = np.linalg.norm(pa - pb)
-            if dist > 0.7 * TG or float(da @ -db) < math.cos(math.radians(35)): continue
-            if best is None or dist < best[0]: best = (dist, j)
-        if best is None: continue
-        j = best[1]; kb, eb, rb, pb, db, cb = E_[j]
-        if best[0] < 0.05 and float(da @ -db) > 0.999: continue
-        used |= {i, j}; paare.append((ka, ea, kb, eb))
+            if j <= i or rb == ra or ca != cb: continue
+            dist = np.linalg.norm(pa - pb); c_ = float(da @ -db)
+            if dist > 0.7 * TG or c_ < math.cos(math.radians(35)): continue
+            kand.append(((1 - c_) * 100 + dist, i, j, dist, c_))
+    used, paare = set(), []
+    for _, i, j, dist, c_ in sorted(kand):
+        if i in used or j in used: continue
+        used |= {i, j}
+        if dist < 0.05 and c_ > 0.999: continue           # schon durchgehend: nichts zu tun, Enden bleiben belegt
+        ka, ea = E_[i][0], E_[i][1]; kb, eb = E_[j][0], E_[j][1]
+        paare.append((ka, ea, kb, eb))
     merged = set()
     for ka, ea, kb, eb in paare:
         if ka in merged or kb in merged: continue
@@ -1602,6 +1606,76 @@ def _stoesse():
         merged |= {ka, kb}
     if paare: print(f"  Stösse an Abzweigen zusammengeführt: {len(merged) // 2}")
 _stoesse()
+def _durchgehend():
+    """1.12.2026 (Aarburg Süd, Daniel: «das linke Gleis von Aarburg ist nicht richtig angebunden»): endet Linie A genau an einem
+    Knick von Linie B und setzt dort B's Stück davor gerade fort, ist A+B-davor das durchgehende Gleis und B-danach der Abzweig
+    (Weiche dort, mit Ausrundung). Vorher lief B durch (Zofingen -> Kriegsschlaufe) und A (Aarburg Gl. links) endete als Stummel."""
+    if L0.get("ohne_durchgehend"): return
+    n_ = 0
+    for ka in range(len(DEFER_L)):
+        ra_, la_, ca_, wa_ = DEFER_L[ka]
+        if len(la_) < 2: continue
+        for ea in (0, -1):
+            la_ = DEFER_L[ka][1]
+            if len(la_) < 2: break
+            pa = np.asarray(la_[ea], float); qa = np.asarray(la_[1 if ea == 0 else -2], float)
+            da = (pa - qa) / (np.linalg.norm(pa - qa) or 1)            # Richtung von A in den Endpunkt hinein
+            for kb in range(len(DEFER_L)):
+                rb_, lb_, cb_, wb_ = DEFER_L[kb]
+                if kb == ka or cb_ != ca_ or len(lb_) < 3: continue
+                L_ = [np.asarray(p_, float) for p_ in lb_]
+                for iv in range(1, len(L_) - 1):
+                    v = L_[iv]
+                    if np.linalg.norm(v - pa) > 1.0: continue
+                    u_in = (v - L_[iv - 1]) / (np.linalg.norm(v - L_[iv - 1]) or 1)
+                    u_out = (L_[iv + 1] - v) / (np.linalg.norm(L_[iv + 1] - v) or 1)
+                    if float(u_in @ u_out) > math.cos(math.radians(15)): continue        # kein Knick
+                    for vor, nach, u_ in ((L_[:iv + 1], L_[iv:], u_in), (L_[iv:][::-1], L_[:iv + 1][::-1], -u_out)):
+                        if float(da @ -u_) < 0.995: continue                     # A setzt dieses Stück nicht gerade fort
+                        A_ = [np.asarray(p_, float) for p_ in la_]
+                        if ea == 0: A_ = A_[::-1]                                # A endet am Knick
+                        durch = list(vor[:-1]) + [v] + A_[::-1][1:]
+                        r_ = 1.25 * TG
+                        abzw = [v - u_ * r_] + list(nach)
+                        DEFER_L[ka] = (ra_, durch, ca_, wa_); DEFER_L[kb] = (rb_, abzw, cb_, wb_)
+                        n_ += 1; break
+                    else: continue
+                    break
+                else: continue
+                break
+    if n_: print(f"  durchgehendes Gleis statt Abzweig an Knicken: {n_}")
+_durchgehend()
+def _abzweig_ausrunden():
+    """1.12.2026 (Aarburg Süd, Kriegsschlaufe): endet ein Gleis schräg (15–75°) an einem durchgehenden Gleis, beginnt es dort mit
+    einem kurzen Stück auf dem durchgehenden Gleis, damit die Weiche wie überall ausgerundet ist (REGELN 1.2) statt spitz anzustossen."""
+    if L0.get("ohne_abzweig_ausrunden"): return
+    def _u(a, b):
+        d_ = np.asarray(b, float) - np.asarray(a, float); n_ = np.linalg.norm(d_); return d_ / n_ if n_ > 1e-6 else None
+    n_ = 0
+    for kb in range(len(DEFER_L)):
+        rb_, lb_, cb_, wb_ = DEFER_L[kb]
+        if len(lb_) < 2: continue
+        for eb in (0, -1):
+            lb_ = DEFER_L[kb][1]
+            p = np.asarray(lb_[eb], float); w = _u(p, lb_[1 if eb == 0 else -2])
+            if w is None: continue
+            dirs = []
+            for ka, (ra_, la_, ca_, wa_) in enumerate(DEFER_L):
+                if ka == kb or ca_ != cb_ or len(la_) < 2: continue
+                for i_, q_ in enumerate(la_):
+                    if np.linalg.norm(np.asarray(q_, float) - p) > 1.0: continue
+                    if i_ > 0: dirs.append(_u(p, la_[i_ - 1]))
+                    if i_ < len(la_) - 1: dirs.append(_u(p, la_[i_ + 1]))
+            dirs = [d_ for d_ in dirs if d_ is not None]
+            durch = [d_ for d_ in dirs if any(float(d_ @ e_) < -0.995 for e_ in dirs)]
+            cand = [d_ for d_ in durch if math.cos(math.radians(75)) < float(d_ @ w) < math.cos(math.radians(15))]
+            if not cand: continue
+            d_ = max(cand, key=lambda d_: float(d_ @ w))
+            s_ = p - d_ * 1.25 * TG
+            neu = [s_] + [np.asarray(q_, float) for q_ in (lb_ if eb == 0 else lb_[::-1])]
+            DEFER_L[kb] = (rb_, neu if eb == 0 else neu[::-1], cb_, wb_); n_ += 1
+    if n_: print(f"  Abzweige an durchgehenden Gleisen ausgerundet: {n_}")
+_abzweig_ausrunden()
 def _dp(pts, eps=1.6):       # kleine Versätze in einer Linie weg (Vauseyon 20.10.: Knubbel an Stössen)
     if len(pts) < 3: return pts
     a_, b_ = np.asarray(pts[0], float), np.asarray(pts[-1], float); L_ = np.linalg.norm(b_ - a_) or 1e-9
@@ -1972,8 +2046,24 @@ def _nebengleise():
                         if tw_ < tg_ and ta_p > tx_ - m_: return False
                         if tw_ > tg_ and ta_p < tx_ + m_: return False
                 return True
+            _knicke = [np.asarray(Lo[i_], float) for i_ in range(1, len(Lo) - 1)
+                       if float(((np.asarray(Lo[i_], float) - Lo[i_ - 1]) / (np.linalg.norm(np.asarray(Lo[i_], float) - Lo[i_ - 1]) or 1))
+                                @ ((np.asarray(Lo[i_ + 1], float) - Lo[i_]) / (np.linalg.norm(np.asarray(Lo[i_ + 1], float) - Lo[i_]) or 1))) < math.cos(math.radians(15))]
+            # ... und nicht an einem Abzweig der freien Strecke: Enden anderer Linien, die auf Lo liegen (Weiche dort)
+            _LoS = _L5([tuple(q_) for q_ in Lo])
+            _knicke += [np.asarray(l_[e_], float) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and l_ is not Lo
+                        for e_ in (0, -1) if _LoS.distance(_P5(tuple(np.asarray(l_[e_], float)))) < 1.5
+                        and _LoS.project(_P5(tuple(np.asarray(l_[e_], float)))) > 1.0 and _LoS.project(_P5(tuple(np.asarray(l_[e_], float)))) < _LoS.length - 1.0]
+            if len(Lo) > 1:
+                for e_ in (0, -1):
+                    pe_ = np.asarray(Lo[e_], float)
+                    if any(np.linalg.norm(np.asarray(l_[f_], float) - pe_) < 1.5 for r2_, L2_, _c, _w in RLINES if r2_ is not r for l_ in L2_ if len(l_) > 1 for f_ in (0, -1)):
+                        _knicke.append(pe_)                       # Lo endet an einem Abzweig-Knoten (Aarburg Süd 9008)
             def _stoert(q):
                 if not _ordnung_ok(q): return True
+                # 1.12.2026 (Aarburg, Daniel: «mitten in der Ausrundung»): Anschlussweiche nicht in der Ausrundung einer Weiche/eines Knicks
+                for qa_, at_ in ((q[0], a_att), (q[-1], b_att)):
+                    if at_ and any(np.linalg.norm(np.asarray(qa_, float) - k_) < 1.6 * TG for k_ in _knicke): return True
                 sq_ = _L5([tuple(q_) for q_ in q]).buffer(5.5)
                 # 1.12.2026 (Hägendorf): nicht über die Perronbalken eines Halts (werden nach den Nebengleisen gezeichnet)
                 for hp_, hd_, hk_ in HALT_AT.values():
