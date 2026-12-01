@@ -207,6 +207,21 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   neue Pins hängen am Gleis. Zeichnung unverändert.
 - [x] **ID1b IDs überall und Prüfungen auf IDs – 30.11. spät, Commits 69b1f68/c990937, Seite v196 (Nachtrag ID1b).** (1) und (2) erledigt;
   (3)/(4) abgespalten → ID1c.
+- [ ] **R5 Rothrist–Born reparieren** (Daniel 1.12. 06:44: «abgenommene Bahnhöfe werden nicht nur schlechter, sondern falsch»; gewählt:
+  zuerst reparieren, dann Schutz → Schritt AS). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5: Rothrist–Born reparieren, mit Artefakt und
+  Repo schreibend». Inventur-Zeilen `chat01dez-a/b`. Befund 1.12.: (1) **Brücke fehlt**: 450 (Ways 139103033/207931222/545534776 und
+  139097762/545700258/773841116) kreuzt im Bahnhofplan Rothrist bei x≈1628/1668, y 160 das Gleis 4→Zofingen (453). OSM: nur Way 45838707
+  hat tunnel/layer −1, im Plan auf 17 px gestaucht; T4 (`spurplan_schema` `_t4_auto`, REGELN 2.5) verwirft die Kreuzung, weil sie < 10 px
+  vom Ende dieses Stücks liegt, und die zweite Kreuzung trifft das Nachbarstück 87373494 (layer 0). Schon in der Abnahme 29.10. ohne Brücke.
+  Fix allgemein: Ende nur, wo das gezeichnete Gleis endet (nicht an Way-Grenzen), Niveau eines Stücks gilt für das zusammenhängende
+  gezeichnete Gleis bis ~40 px um die Kreuzung. (2) **nicht parallel**: im Regionalplan (seit E1 = Bahnhofplan) verlassen die zwei 450er
+  Rothrist als seitliche Abgänge mit Versatz, Knubbel bei region ≈ (−600, 745) und Treppe (hoch–waagrecht–hoch); vorher (Regionalvariante
+  v193) ein paralleles Bündel mit Unterwerfungs-Klammern. Fix im Abgang `netz_lage` (REGELN 1.4/2.7/4.12): Abgänge eines Bündels als
+  Bündel mit gleichem Querabstand weiterführen. Vergleichsbild v193/v196: Region Olten x −900…0, y 560…890. Prüfen mit `osm_ids.py`
+  (GS «Niveautrennung ohne Lücke» Rothrist muss weg). Danach Schritt AS.
+- [ ] **AS Schutz abgenommener Pläne** (nach R5): Regression vergleicht abgenommene Pläne auf IDs mit der Abnahme (Verbindungen, Kreuzungen
+  mit/ohne Lücke, parallele Paare) – im Bahnhofplan und dort, wo der Bahnhof im Regionalplan steckt; schlechter = «falsch», nicht «vermutlich
+  besser» (Rothrist meldete am 30.11. «vermutlich besser»); die Karte zeigt dann die abgenommene Fassung mit Link «Alternative» (wie W0).
 - [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c: Pins an IDs und
   Eichung, mit Artefakt und Repo schreibend». (1) Offene Pins ohne `osm` einmal umhängen: Punkt (Regionalplan: `bahnhof`+`lx/ly` lokal im
   Bahnhof, sonst x/y) → nächste Ellipse ≤ 8 px (`osm.n`) sonst nächste Polylinie ≤ 12 px (`osm.w`, `st`, `r`, `lx/ly`) der heutigen Fassung
