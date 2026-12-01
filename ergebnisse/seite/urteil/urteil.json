@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 243 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "zusammenfassung": "Topologie offen 244 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 0",
  "seit": "131686c",
  "geeicht": [
   "GE",
@@ -79,7 +79,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 35,
+   "offen": 36,
    "ungeeicht": 14,
    "falsch": 0
   },
@@ -199,6 +199,17 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [],
+ "neu_pins": [
+  {
+   "schluessel": "pin:chat01dez-c",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel chat: Hägendorf: im Regionalplan als Halt mit zwei Seitenperrons gezeichnet, in OSM Mittelperron Gl. 3/4 (railway=station); die Abstellanlage/Anschlüsse nur als ein Stummel – braucht ei",
+   "x": -1250.0,
+   "y": 490.0,
+   "bahnhof": null
+  }
+ ],
  "behoben": []
 }

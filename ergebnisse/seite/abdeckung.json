@@ -1,5 +1,5 @@
 {
- "abgedeckt": 27,
+ "abgedeckt": 25,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -118,11 +118,10 @@
    "text": "90 Grad, statt 2 Weichen nur eine",
    "abgedeckt": true,
    "regeln": [
-    "G6",
     "MZ"
    ],
-   "naechster": 4.9,
-   "naechste_regel": "G6",
+   "naechster": 36.9,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -131,12 +130,10 @@
    "x": 34.7,
    "y": 924.7,
    "text": "Gleisanschluss dazwischen, Verbindungen prüfen",
-   "abgedeckt": true,
-   "regeln": [
-    "G7"
-   ],
-   "naechster": 4.2,
-   "naechste_regel": "G7",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 63.8,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -409,12 +406,10 @@
    "x": -77.4,
    "y": 762,
    "text": "fehlen Weichen",
-   "abgedeckt": true,
-   "regeln": [
-    "G6"
-   ],
-   "naechster": 25.7,
-   "naechste_regel": "G6",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 58.4,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
