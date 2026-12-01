@@ -66,7 +66,6 @@ Topologie-Inventur: offen 649 (Kreuzungen 130, Gleis auf Gleis 127, Weichen-Orte
 index.html 3204 KB, 33 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      2 Stellen  Topologie offen: 36  Zahlen: vermutlich besser; G6 5→4, G7 5→4, W53 15→17 (Wunsch-Summe +12)
 olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 2  Zahlen: vermutlich besser; VB1 13→10, VB2 25→21
 olten_hammer                 bestätigt 2026-11-07               12 Stellen  vermutlich besser  W56 4→2, W59 4→1 (Wunsch-Summe -6)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   17 Stellen  Topologie offen: 2  Zahlen: vermutlich besser; G2 0→1, G6 1→0, VB2 6→5, W56 4→1, W59 10→3 (Wunsch-Summe -9)
@@ -75,5 +74,5 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  vermutlich besser  GG 3→1, VA2 4→0, VC1 2→0, VD1 3→1
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-Regression: 30 Pläne, 8 geändert {'Topologie offen': 2, 'vermutlich besser': 4, 'gleichwertig': 2}
+Regression: 30 Pläne, 7 geändert {'vermutlich besser': 4, 'Topologie offen': 1, 'gleichwertig': 2}
 Ausnahmen: 908 Einträge, 124 Orte: {'Schalter': 351, 'Ortswissen': 245, 'Geometrie': 187, 'Typvorlage': 125} | ohne Grund: 0
