@@ -1357,3 +1357,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - G0 rot wie v196 (region GS 8→9, GQ 2→3, region_mob GT, region_vereina GS) – bekannt, Meldung. Claude-Pin `clas01dez01` (Rothrist).
 - Nächster Schritt: R5 – Einstieg in Abschnitt 5.
 
+### 1.12.2026 ~15:10 – T0: Reihenfolge der Weichen im Regionalplan (HT9), Seite v198 (Commits 127b90e, 76f2013; ergebnisse 131686c)
+- Auf Daniels Frage (Weichen fehlen Rothrist Ost, P21 Aarburg Süd): neue Prüfung **HT9** in `topologie_register.py` (REGELN 2.1, Kopf HT8) –
+  Weichen der freien Strecke (Lage aus der ID-Schicht) und Knoten-Weichen in derselben Folge wie OSM, Weiche > 15 m ausserhalb der Strecke.
+  Fand 3: Aarburg P21 (4xdm), Hägendorf Abstellanlage, Gorgier–Concise Schere. HT9 «ungeeicht» (urteil.py), bis Daniel die 3 bestätigt.
+- **Knoten-Weichen:** Weiche am Abzweig-Knoten (Strecken trennen sich) hat Ort «knoten:…» – HT8b Rothrist Ost 331918720 / Aarburg 331919008 waren Messfehler.
+- netz_lage `_nebengleise`: Anschluss nur an der Strecke seiner Weiche; Stumpen ab der Weiche, wenn sie mitten im Nebengleis liegt; Anschlussweiche auf
+  der OSM-Seite jedes Spurwechsels; nicht über Halt-Perrons; zweiter Spurwechsel nicht über den ersten. Lage: Hand-Spurwechsel Abzweig–Zofingen t 0.2 + `way`.
+- Messung: G0 GE zählt Perronbalken der Halte nicht mehr (`data-perron`, region GE 22→8); ID-GS Einmündung mit kurzem Endstück (Olten 2 GS weg, angesehen).
+- AS hat zweimal gegriffen (Hägendorf GE am Perron, Aarburg ID-GS) – beides behoben, nicht veröffentlicht, bis «veröffentlichbar». Inventur 688 → 648.
+
