@@ -67,22 +67,20 @@
    "bare_geaendert": true,
    "netz": {
     "T10": 1,
-    "D11": 2,
-    "F7": 1
+    "D11": 2
    },
-   "topologie": "{'F': 1}",
+   "topologie": "{}",
    "qualitaet": {
     "topo_A": 0,
     "topo_B": 0,
     "topo_C": 0,
     "topo_D": 0,
     "topo_E": 0,
-    "topo_F": 1,
+    "topo_F": 0,
     "netz_T10": 1,
     "netz_D11": 2,
-    "netz_F7": 1,
     "boegen_pax": 28,
-    "boegen_alle": 61,
+    "boegen_alle": 60,
     "randabstand": 0
    }
   },
@@ -333,12 +331,12 @@
  },
  "region": {
   "ok": true,
-  "log": "  loses Ende #33 an Strecke ['451'] angeschlossen (Abzweig #43, 100 m)\nKnoten: Counter({'spurplan': 15, 'exit': 8, 'halt': 6, 'junction': 3}) Kanten: 34\n  Rothrist: seitliche Abgänge ['400', '400'] laufen ins Bündel (4 Gleise)\nsenkrecht: ['Aarburg-Oftringen', 'Zofingen', 'Olten', 'Läufelfingen', 'Tecknau', 'Olten Ost']\nF11 quer ausgerichtet: {'Däniken': 3.0}\n  Spurfolge Abzweig #31: 450 | 450 | 400 | 400\n  Abgang Abgang 400 #40: Querlage vom Abzweig #31 übernommen (+10.1 px)\n  Spurwechsel auf freier Strecke: 6\n  Tunnel auf freier Strecke: 7\n  R5 Abgang gerade: Rothrist–Olten Gleis 0: Versatz 2.2 px weg\n  R5 Abgang gerade: Rothrist–Olten Gleis 1: Versatz 2.2 px weg\n  Spurwechsel gezeichnet: 7\n  Abzweige an durchgehenden Gleisen ausgerundet: 2\n  Kreuzungen mit Brücke: 0\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 15244266) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 139097771) × Way 87369578\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 2\nok 7245 3032\n",
+  "log": "  loses Ende #33 an Strecke ['451'] angeschlossen (Abzweig #43, 100 m)\nKnoten: Counter({'spurplan': 15, 'exit': 8, 'halt': 6, 'junction': 3}) Kanten: 34\n  Rothrist: seitliche Abgänge ['400', '400'] laufen ins Bündel (4 Gleise)\nsenkrecht: ['Aarburg-Oftringen', 'Zofingen', 'Olten', 'Läufelfingen', 'Tecknau', 'Olten Ost']\nF11 quer ausgerichtet: {'Däniken': 3.0}\n  Spurfolge Abzweig #31: 450 | 450 | 400 | 400\n  Abgang Abgang 400 #40: Querlage vom Abzweig #31 übernommen (+10.1 px)\n  Spurwechsel auf freier Strecke: 6\n  Tunnel auf freier Strecke: 7\n  Spurwechsel gezeichnet: 7\n  Abzweige an durchgehenden Gleisen ausgerundet: 2\n  Kreuzungen mit Brücke: 0\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 139097762) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 207931222) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 15244266) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 139097771) × Way 87369578\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 2\nok 7245 3032\n",
   "geaendert": true,
   "pruefung": "ab Schönenwerd: OSM 5 Gleise, Plan 2\n  Schönenwerd – Aarau: 2880–3180 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 3330–3405 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 4380–4530 m ab Schönenwerd: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 1210 m ab Schönenwerd: Spurwechsel (Way 369861204, crossover) nicht im Plan\n  Schönenwerd – Aarau: 4216 m ab Schönenwerd: Nebengleis/Anschluss (Way 33789966, siding) nicht im Plan\n  Schönenwerd – Aarau: 4218 m ab Schönenwerd: Nebengleis/Anschluss (Way 34012966, siding) nicht im Plan\n  Schönenwerd – Aarau: 4119 m ab Schönenwerd: Spurwechsel (Way 197751778, crossover) nicht im Plan\n  Schönenwerd – Aarau: 4208 m ab Schönenwerd: Spurwechsel (Way 197751779, crossover) nicht im Plan\n  Schönenwerd – Aarau: 2884 m ab Schönenwerd: Spurwechsel (Way 302923816, crossover) nicht im Plan\n  Schönenwerd – Aarau: 3203 m ab Schönenwerd: Spurwechsel (Way 393563366, crossover) nicht im Plan\n  Schönenwerd – Aarau: 3459 m ab Schönenwerd: Spurwechsel (Way 538685737, crossover) nicht im Plan\n  Schönenwerd – Aarau: 2864 m ab Schönenwerd: Spurwechsel (Way 1317878522, crossover) nicht im Plan\n  Abzweig – Abgang 450: 259 m ab Abzweig: Nebengleis/Anschluss (Way 773830215, siding) nicht im Plan\n  Abzweig – Abgang 450: 448 m ab Abzweig: Nebengleis/Anschluss (Way 780534820, siding) nicht im Plan\n  Aarau – Abgang 650: 855–930 m ab Aarau: OSM 5 Gleise, Plan 4\n  Aarau – Abgang 650: 2280–2355 m ab Aarau: OSM 8 Gleise, Plan 4\n  Aarau – Abgang 650: 284 m ab Aarau: Nebengleis/Anschluss (Way 34013596, siding) nicht im Plan\n  Aarau – Abgang 650: 222 m ab Aarau: Spurwechsel (Way 34013597, crossover) nicht im Plan\n  Aarau – Abgang 650: 984 m ab Aarau: Nebengleis/Anschluss (Way 34080222, siding) nicht im Plan\n  Aarau – Abgang 650: 575 m ab Aarau: Nebengleis/Anschluss (Way 34080231, siding) nicht im Plan\n  Aarau – Abgang 650: 907 m ab Aarau: Spurwechsel (Way 109101145, crossover) nicht im Plan\n  Aarau – Abgang 650: 637 m ab Aarau: Nebengleis/Anschluss (Way 109103533, siding) nicht im Plan\n  Aarau – Abgang 650: 3001 m ab Aarau: Spurwechsel (Way 109104546, crossover) nicht im Plan\n  Aarau – Abgang 650: 1932 m ab Aarau: Spurwechsel (Way 168744385, crossover) nicht im Plan\n  Aarau – Abgang 650: 1917 m ab Aarau: Nebengleis/Anschluss (Way 168744386, siding) nicht im Plan\n  Aarau – Abgang 650: 716 m ab Aarau: Spurwechsel (Way 168744387, crossover) nicht im Plan\n  Aarau – Abgang 650: 804 m ab Aarau: Spurwechsel (Way 168744389, crossover) nicht im Plan\n  Aarau – Abgang 650: 90 m ab Aarau: Spurwechsel (Way 197751777, crossover) nicht im Plan\n  Aarau – Abgang 650: 1443 m ab Aarau: Spurwechsel (Way 197753128, crossover) nicht im Plan\n  Aarau – Abgang 650: 2078 m ab Aarau: Nebengleis/Anschluss (Way 289118753, siding) nicht im Plan\n  Aarau – Abgang 650: 212 m ab Aarau: Spurwechsel (Way 1137808392, crossover) nicht im Plan\n  Aarau – Abgang 650: 209 m ab Aarau: Nebengleis/Anschluss (Way 1419400916, siding) nicht im Plan\n  → 56 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg",
-   "achse": 10.051740255645498,
+   "achse": 10.049007229223683,
    "befunde": [
     {
      "regel": "A1",
@@ -348,13 +346,13 @@
     },
     {
      "regel": "F11",
-     "x": -111.0,
+     "x": -119.6,
      "y": 760.4,
      "text": "Versatz 4.2 px ohne Grund zwischen zwei parallelen Stücken"
     },
     {
      "regel": "F11",
-     "x": -111.0,
+     "x": -119.6,
      "y": 770.5,
      "text": "Versatz 4.2 px ohne Grund zwischen zwei parallelen Stücken"
     },
@@ -477,12 +475,11 @@
    "topo_C": 0,
    "topo_D": 0,
    "topo_E": 0,
-   "topo_F": 1,
+   "topo_F": 0,
    "netz_T10": 1,
    "netz_D11": 2,
-   "netz_F7": 1,
    "boegen_pax": 28,
-   "boegen_alle": 61,
+   "boegen_alle": 60,
    "randabstand": 0
   },
   "safenwil": {
@@ -671,16 +668,15 @@
    "unruhe_basis": 16
   },
   "rothrist": {
-   "status": "schlechter",
-   "schlechter": {
-    "topo_F": 1
+   "status": "besser",
+   "schlechter": {},
+   "besser": {
+    "boegen_alle": -1,
+    "netz_F7": -1
    },
-   "besser": {},
-   "topologie_offen": {
-    "topo_F": 1
-   },
+   "topologie_offen": {},
    "neu": {},
-   "unruhe": 58,
+   "unruhe": 6,
    "unruhe_basis": 8
   },
   "safenwil": {

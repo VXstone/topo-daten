@@ -56,7 +56,7 @@
   "befunde": [
    {
     "regel": "OK1",
-    "x": -886.7,
+    "x": -833.1,
     "y": 763.9,
     "ways": [
      87369578,
@@ -67,25 +67,34 @@
    },
    {
     "regel": "OK1",
-    "x": 1368.0,
-    "y": -378.0,
+    "x": -827.2,
+    "y": 769.0,
+    "ways": [
+     15244266,
+     87369578
+    ],
+    "abstand": 6.7,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 15244266 (400 864, Ebene -2) × Way 87369578 (450 671, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 7 px)"
+   },
+   {
+    "regel": "OK2",
+    "x": 2614.8,
+    "y": -477.6,
     "ways": [
      302923821,
      313264477
     ],
-    "abstand": 0.0,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 302923821 (650, Ebene 0) × Way 313264477 (540, Ebene -2) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
+    "text": "OSM-Niveautrennung, im Plan ohne Lücke: Way 302923821 (650, Ebene 0) × Way 313264477 (540, Ebene -2)"
    },
    {
-    "regel": "OK1",
-    "x": 1368.0,
-    "y": -378.0,
+    "regel": "OK2",
+    "x": 2626.3,
+    "y": -457.4,
     "ways": [
      313264477,
      538685736
     ],
-    "abstand": 0.0,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 313264477 (540, Ebene -2) × Way 538685736 (650, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
+    "text": "OSM-Niveautrennung, im Plan ohne Lücke: Way 313264477 (540, Ebene -2) × Way 538685736 (650, Ebene 0)"
    }
   ]
  },
@@ -128,5 +137,35 @@
  "zofingen": {
   "osm_kreuzungen": 0,
   "befunde": []
- }
+ },
+ "_tests": [
+  {
+   "id": "rothrist_ohne_hand",
+   "art": "ohne_handlinien",
+   "plan": "rothrist",
+   "seit": "2.12.2026 R5b",
+   "ok": true,
+   "fehler": [],
+   "kreuzungen": null
+  },
+  {
+   "id": "rothrist_region_ohne_hand",
+   "art": "ohne_handlinien",
+   "plan": "region",
+   "bahnhof": "rothrist",
+   "seit": "2.12.2026 R5b",
+   "ok": true,
+   "fehler": [],
+   "kreuzungen": null
+  },
+  {
+   "id": "rothrist_luecke_wie_osm",
+   "art": "luecke_wie_osm",
+   "plan": "rothrist",
+   "seit": "2.12.2026 R5b",
+   "ok": true,
+   "fehler": [],
+   "kreuzungen": 9
+  }
+ ]
 }

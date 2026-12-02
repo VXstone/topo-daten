@@ -609,21 +609,6 @@
   "olten": [
    {
     "ebenen": [
-     2,
-     0
-    ],
-    "parallel_m": 96,
-    "ref": "500",
-    "regel": "HD",
-    "text": "Doppelspur 57016111/196581722 (500): 2 Ebenen auseinander statt 1, kein Perron dazwischen (96 m parallel)",
-    "ways": [
-     57016111,
-     196581722
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
      3,
      5
     ],
@@ -634,21 +619,6 @@
     "ways": [
      137216811,
      396181910
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     0,
-     2
-    ],
-    "parallel_m": 81,
-    "ref": "500",
-    "regel": "HD",
-    "text": "Doppelspur 196581722/545852535 (500): 2 Ebenen auseinander statt 1, kein Perron dazwischen (81 m parallel)",
-    "ways": [
-     196581722,
-     545852535
     ],
     "zwischen": []
    },
@@ -849,36 +819,6 @@
      3,
      6
     ],
-    "parallel_m": 355,
-    "ref": "450",
-    "regel": "HD",
-    "text": "Doppelspur 62062321/157733586 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (355 m parallel)",
-    "ways": [
-     62062321,
-     157733586
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     3,
-     6
-    ],
-    "parallel_m": 126,
-    "ref": "450",
-    "regel": "HD",
-    "text": "Doppelspur 62062321/780534821 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (126 m parallel)",
-    "ways": [
-     62062321,
-     780534821
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     3,
-     6
-    ],
     "parallel_m": 146,
     "ref": "450",
     "regel": "HDz",
@@ -891,36 +831,6 @@
      15416684,
      139097783
     ]
-   },
-   {
-    "ebenen": [
-     3,
-     6
-    ],
-    "parallel_m": 110,
-    "ref": "450",
-    "regel": "HD",
-    "text": "Doppelspur 87369578/780534821 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (110 m parallel)",
-    "ways": [
-     87369578,
-     780534821
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     3,
-     6
-    ],
-    "parallel_m": 71,
-    "ref": "450",
-    "regel": "HD",
-    "text": "Doppelspur 780534819/780534821 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (71 m parallel)",
-    "ways": [
-     780534819,
-     780534821
-    ],
-    "zwischen": []
    }
   ],
   "safenwil": [],
@@ -1395,7 +1305,7 @@
    "HDz": 0
   },
   "olten": {
-   "HD": 11,
+   "HD": 9,
    "HDz": 1
   },
   "olten_hammer": {
@@ -1419,7 +1329,7 @@
    "HDz": 1
   },
   "rothrist": {
-   "HD": 4,
+   "HD": 0,
    "HDz": 1
   },
   "safenwil": {

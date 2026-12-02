@@ -18,14 +18,14 @@
 | mob__zweisimmen | 2 | 1 | · | · | · | · | · | 24.0 |
 | murten | · | · | · | · | · | · | · | 24.0 |
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
-| olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
+| olten | 1 | 13 | 1 | 1 | · | **5** (Basis 4) | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 4 ↓8 | 14 ↓22 | **4** (Basis 2) | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
+| region | 4 ↓8 | 13 ↓22 | 2 | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | **2** (Basis 1) | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
-| rothrist | 0 ↓2 | 1 | 1 | · | · | 2 | · | 24.0 |
+| rothrist | 0 ↓2 | 1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
 | solothurn | 12 | 4 | · | · | · | 1 | 11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 4 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
@@ -37,11 +37,12 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **region** GQ: 2 → 4
-  - -421.1/757.4: Querabstand nach dem Knick 25.5 px statt 10.1 px wie davor
-  - 49.6/-155.8: Querabstand nach dem Knick 15.2 px statt 10.1 px wie davor
-  - -387.0/709.3: Querabstand nach dem Knick 10.1 px statt 14.6 px wie davor
-  - 117.8/-172.6: Querabstand nach dem Knick 10.1 px statt 11.8 px wie davor
+- **olten** GT: 4 → 5
+  - 916.0/314.0: Treppe, Versatz 27.7 px
+  - 809.2/146.0: Treppe, Versatz 83.2 px
+  - 813.0/194.0: Treppe, Versatz 27.7 px
+  - 1247.0/170.0: Treppe, Versatz 27.7 px
+  - 412.9/146.0: Treppe, Versatz 27.7 px
 - **region_mob** GT: 0 → 1
   - -3462.1/836.0: Treppe, Versatz 97.3 px
 - **region_vereina** GS: 1 → 2

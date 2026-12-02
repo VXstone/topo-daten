@@ -1,6 +1,6 @@
 # Mass «Doppelspur-Abstand» (REGELN 1.4) – HD
 
-56 Befunde in 10 von 137 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
+50 Befunde in 10 von 137 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
 
 - **aarau** (21)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
@@ -40,10 +40,8 @@
   - HD Doppelspur 579953619/580046575 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (42 m parallel)
   - HD Doppelspur 579953619/1222936425 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (94 m parallel)
   - HD Doppelspur 1199938588/1199938589 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (122 m parallel)
-- **olten** (12)
-  - HD Doppelspur 57016111/196581722 (500): 2 Ebenen auseinander statt 1, kein Perron dazwischen (96 m parallel)
+- **olten** (10)
   - HD Doppelspur 137216811/396181910 (450): 2 Ebenen auseinander statt 1, kein Perron dazwischen (43 m parallel)
-  - HD Doppelspur 196581722/545852535 (500): 2 Ebenen auseinander statt 1, kein Perron dazwischen (81 m parallel)
   - HD Doppelspur 207922001/545852534 (500): 2 Ebenen auseinander statt 1, kein Perron dazwischen (48 m parallel)
   - HD Doppelspur 207922002/396181910 (450): 2 Ebenen auseinander statt 1, kein Perron dazwischen (60 m parallel)
   - HD Doppelspur 207922002/783711750 (450): 2 Ebenen auseinander statt 1, kein Perron dazwischen (46 m parallel)
@@ -57,12 +55,8 @@
   - HD Doppelspur 28056934/586385836 (220): 2 Ebenen auseinander statt 1, kein Perron dazwischen (93 m parallel)
   - HDz Doppelspur 586385836/624407792 (220): 2 Ebenen auseinander statt 1, kein Perron dazwischen (133 m parallel), Gleis dazwischen [624407791]
   - HD Doppelspur 624407792/1199689777 (220): 2 Ebenen auseinander statt 1, kein Perron dazwischen (229 m parallel)
-- **rothrist** (5)
-  - HD Doppelspur 62062321/157733586 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (355 m parallel)
-  - HD Doppelspur 62062321/780534821 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (126 m parallel)
+- **rothrist** (1)
   - HDz Doppelspur 87369578/773830214 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (146 m parallel), Gleis dazwischen [15416684, 139097783]
-  - HD Doppelspur 87369578/780534821 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (110 m parallel)
-  - HD Doppelspur 780534819/780534821 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (71 m parallel)
 - **solothurn** (1)
   - HDz Doppelspur 28708038/750266421 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (69 m parallel), Gleis dazwischen [1534903296]
 - **tuscherz** (2)

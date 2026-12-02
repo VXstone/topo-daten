@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 912 Einträge an 125 Orten: 353 Schalter, 245 Ortswissen, 189 Geometrie, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 911 Einträge an 125 Orten: 353 Schalter, 245 Ortswissen, 188 Geometrie, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -12,9 +12,9 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | thun | 2 | 3 |  | 10 |
 | Werkstatt Olten | zofingen | 2 | 3 |  | 9 |
 | Werkstatt Olten | olten_ost |  | 4 |  | 8 |
-| Werkstatt Olten | rothrist |  | 7 |  | 7 |
 | Repo | neuchatel | 8 | 9 |  | 6 |
 | Werkstatt NE | galmiz | 6 | 4 | 2 | 6 |
+| Werkstatt Olten | rothrist |  | 7 |  | 6 |
 | Werkstatt NE | neuchatel | 8 | 7 |  | 5 |
 | Werkstatt NE | ins | 5 |  |  | 4 |
 | Werkstatt NE | le_landeron | 10 | 4 | 2 | 4 |
@@ -964,13 +964,12 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | riedbach | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Riedbach, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | rosshausern | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Rosshäusern, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | rosshausern | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Rosshäusern, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
+| Werkstatt Olten | rothrist | _r5b | Geometrie | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | als_dkw | Geometrie | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | direkt | Geometrie | 2 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
-| Werkstatt Olten | rothrist | ebene_wie | Geometrie | 4 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
-| Werkstatt Olten | rothrist | knoten_lane | Geometrie | 2 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
+| Werkstatt Olten | rothrist | ebene_wie | Geometrie | 2 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | r45_weiter | Geometrie | 0 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | schraeg | Geometrie | 3 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
-| Werkstatt Olten | rothrist | zeichnen | Geometrie | 3 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.axis_snap | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.d_lim | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |
 | Werkstatt Olten | rothrist | cfg.leer_max | Schalter | 1 | Achse aus Pfad West(450)->Ost(451/453), Fenster bis zum Zusammenlauf der 450er (West) und 451/453 (Ost), Hinweise 14.10. | werkstatt/olten/rothrist_override.json |

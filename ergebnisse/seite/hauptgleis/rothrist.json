@@ -1,31 +1,24 @@
 {
  "zaehl": {
-  "HT1": 2,
-  "HT2": 2,
+  "HT1": 1,
+  "HT2": 1,
   "HT3": 0,
   "HT4": 0,
-  "HT5": 5,
+  "HT5": 40,
   "HT6": 0,
   "HT7": 0
  },
  "befunde": [
   {
    "regel": "HT1",
-   "x": 1843.7,
+   "x": 1658.5,
    "y": 232.4,
    "text": "OSM-Weiche 7223639881 ohne Abzweig im Plan",
    "osm": 7223639881
   },
   {
-   "regel": "HT1",
-   "x": 463.9,
-   "y": 160.4,
-   "text": "OSM-Weiche 1699843135 ohne Abzweig im Plan",
-   "osm": 1699843135
-  },
-  {
    "regel": "HT2",
-   "x": 1786.7,
+   "x": 1601.5,
    "y": 232.4,
    "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
@@ -36,25 +29,62 @@
    ]
   },
   {
-   "regel": "HT2",
-   "x": 426.2,
-   "y": 208.4,
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    87369574,
-    87369578,
-    139107106,
-    157733586,
-    773830214,
-    773830215,
-    780534819,
-    780534820,
-    780534821
-   ]
+   "regel": "HT5",
+   "x": 548.5,
+   "y": 201.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 763 im Plan, nicht in OSM",
+   "von": "Abgang 400 Bern (10184046207)",
+   "nach": "Gl. 763",
+   "art": "zusaetzlich"
   },
   {
    "regel": "HT5",
-   "x": 1667.1,
+   "x": 639.9,
+   "y": 200.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 768 im Plan, nicht in OSM",
+   "von": "Abgang 400 Bern (10184046207)",
+   "nach": "Gl. 768",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 360.4,
+   "y": 212.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Bern (159801762) im Plan, nicht in OSM",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Abgang 450 Bern (159801762)",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 360.4,
+   "y": 200.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Bern (1699887364) im Plan, nicht in OSM",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Abgang 450 Bern (1699887364)",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 416.8,
+   "y": 212.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 350 im Plan, nicht in OSM",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 350",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 409.9,
+   "y": 200.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 450 im Plan, nicht in OSM",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 450",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1472.0,
    "y": 220.4,
    "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 1 im Plan, nicht in OSM",
    "von": "Abgang 453 Zofingen (7223639880)",
@@ -63,7 +93,7 @@
   },
   {
    "regel": "HT5",
-   "x": 1635.4,
+   "x": 1440.3,
    "y": 208.4,
    "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 2 im Plan, nicht in OSM",
    "von": "Abgang 453 Zofingen (7223639880)",
@@ -72,7 +102,7 @@
   },
   {
    "regel": "HT5",
-   "x": 1802.5,
+   "x": 1617.3,
    "y": 220.4,
    "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 454 im Plan, nicht in OSM",
    "von": "Abgang 453 Zofingen (7223639880)",
@@ -81,7 +111,7 @@
   },
   {
    "regel": "HT5",
-   "x": 1768.3,
+   "x": 1578.1,
    "y": 220.4,
    "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 511 im Plan, nicht in OSM",
    "von": "Abgang 453 Zofingen (7223639880)",
@@ -90,7 +120,16 @@
   },
   {
    "regel": "HT5",
-   "x": 1247.9,
+   "x": 1519.1,
+   "y": 196.4,
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 513 im Plan, nicht in OSM",
+   "von": "Abgang 453 Zofingen (7223639880)",
+   "nach": "Gl. 513",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1121.6,
    "y": 220.4,
    "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 671 im Plan, nicht in OSM",
    "von": "Abgang 453 Zofingen (7223639880)",
@@ -98,19 +137,270 @@
    "art": "zusaetzlich"
   },
   {
+   "regel": "HT5",
+   "x": 555.4,
+   "y": 213.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 864 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046207)",
+   "nach": "Gl. 864",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 639.9,
+   "y": 212.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 868 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046207)",
+   "nach": "Gl. 868",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 999.6,
+   "y": 196.4,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Olten (13332901791) in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Abgang 450 Olten (13332901791)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 992.7,
+   "y": 184.4,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Olten (13332901797) in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Abgang 450 Olten (13332901797)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1098.6,
+   "y": 212.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 451 Olten (7223639881) in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Abgang 451 Olten (7223639881)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1098.6,
+   "y": 200.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 453 Zofingen (7223639880) in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Abgang 453 Zofingen (7223639880)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 880.4,
+   "y": 200.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 2 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 2",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 880.4,
+   "y": 188.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 3 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 3",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 913.3,
+   "y": 176.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 4 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 4",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1074.2,
+   "y": 200.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 453 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 453",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1057.4,
+   "y": 212.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 454 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 454",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1018.2,
+   "y": 212.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 511 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 511",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 972.2,
+   "y": 200.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 512 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 512",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 959.2,
+   "y": 188.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 513 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 513",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 994.9,
+   "y": 176.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 514 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 514",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1081.8,
+   "y": 212.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 748 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 748",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 541.5,
+   "y": 189.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 763 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 763",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 633.0,
+   "y": 188.3,
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 768 in OSM, fehlt im Plan",
+   "von": "Abgang 400 Bern (10184046208)",
+   "nach": "Gl. 768",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 814.3,
+   "y": 204.5,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Abgang 450 Olten (13332901797) in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Abgang 450 Olten (13332901797)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 702.0,
+   "y": 208.4,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 3 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Gl. 3",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 734.9,
+   "y": 196.4,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 4 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Gl. 4",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 895.8,
+   "y": 220.4,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 453 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Gl. 453",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 780.8,
+   "y": 208.4,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 513 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Gl. 513",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 816.5,
+   "y": 196.4,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 514 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Gl. 514",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 460.5,
+   "y": 196.4,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 654 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Gl. 654",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 374.8,
+   "y": 196.4,
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 674 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Bern (159801762)",
+   "nach": "Gl. 674",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 870.8,
+   "y": 204.5,
+   "text": "Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 350 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Olten (13332901797)",
+   "nach": "Gl. 350",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1413.2,
+   "y": 180.5,
+   "text": "Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 513 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Olten (13332901797)",
+   "nach": "Gl. 513",
+   "art": "fehlt"
+  },
+  {
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 27/28 Ziele im Plan gefunden, OSM 108, Plan 113",
-   "ohne_lage": [
-    "Gl. 450"
-   ]
+   "text": "Fahrwege: 28/28 Ziele im Plan gefunden, OSM 113, Plan 97",
+   "ohne_lage": []
   }
  ],
- "auf_plan": 4,
+ "auf_plan": 5,
  "osm_abgleich": {
   "VA2": 1,
-  "VB1": 4,
-  "VB2": 3
+  "VB1": 2,
+  "VB2": 1,
+  "VD1": 1
  }
 }
