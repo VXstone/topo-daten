@@ -309,7 +309,7 @@
    "pin": "e013",
    "plan": "rothrist",
    "art": "Kreuzungen",
-   "text": "Rothrist: Unterwerfung (als Unterwerfung zeichnen) (Eichung T0b, GS)",
+   "text": "Rothrist: Unterwerfung (als Unterwerfung zeichnen) (Eichung T0b, GS) – R5 2.12. (v201): Gl. 4 → Zofingen jetzt mit Lücke unter beiden 450er-Gleisen (bitte bestätigen)",
    "x": 1668.0,
    "y": 160.0
   },
@@ -325,7 +325,7 @@
    "pin": "e020",
    "plan": "region",
    "art": "Kreuzungen",
-   "text": "Region Olten bei Rothrist: hier müsste eine Unterführung gezeigt werden (Eichung T0b, HT7)",
+   "text": "Region Olten bei Rothrist: hier müsste eine Unterführung gezeigt werden (Eichung T0b, HT7) – R5 2.12. (v201): Linie 400 im Regionalplan mit Lücke unter Gl. 671 (bitte bestätigen)",
    "x": -1233.0,
    "y": 1014.0
   },
@@ -389,7 +389,7 @@
    "pin": "chat01dez-a",
    "plan": "region",
    "art": "Kreuzungen",
-   "text": "Rothrist Richtung Born: Linie 450 über 453 (OSM tunnel 45838707) ohne Brückensymbol – im Regionalplan seit E1 (v194) verloren, im Bahnhofplan schon bei der Abnahme 29.10. ohne (T4 übersieht das gestauchte Tunnelstück) (Daniel 1.12., Chat)",
+   "text": "Rothrist Richtung Born: Linie 450 über 453 (OSM tunnel 45838707) ohne Brückensymbol – im Regionalplan seit E1 (v194) verloren, im Bahnhofplan schon bei der Abnahme 29.10. ohne (T4 übersieht das gestauchte Tunnelstück) (Daniel 1.12., Chat) – R5 2.12. (v201): Unterführung im Bahnhof- und Regionalplan gezeichnet (bitte bestätigen)",
    "x": -600.0,
    "y": 745.0
   },
@@ -397,7 +397,7 @@
    "pin": "chat01dez-b",
    "plan": "region",
    "art": "Fahrwege wie OSM",
-   "text": "Rothrist Richtung Born: die beiden Gleise der 450 laufen im Regionalplan nicht mehr parallel aus dem Bahnhof (Abgang aus dem Bahnhofplan seit E1) (Daniel 1.12., Chat)",
+   "text": "Rothrist Richtung Born: die beiden Gleise der 450 laufen im Regionalplan nicht mehr parallel aus dem Bahnhof (Abgang aus dem Bahnhofplan seit E1) (Daniel 1.12., Chat) – R5 2.12. (v201): Knubbel weg, beide Gleise gerade aus dem Stummel; offen: Querabstand 14,6 statt 10 px bis zum ersten Knick (Schritt R5b)",
    "x": -560.0,
    "y": 730.0
   },
@@ -408,6 +408,22 @@
    "text": "Hägendorf: im Regionalplan als Halt mit zwei Seitenperrons gezeichnet, in OSM Mittelperron Gl. 3/4 (railway=station); die Abstellanlage/Anschlüsse nur als ein Stummel – braucht einen Bahnhofplan aus dem gemeinsamen Bauweg (der Oktober-Plan hagendorf_spurplan.svg ist unbrauchbar, darum «als_halt») (Daniel 1.12., Chat)",
    "x": -1250.0,
    "y": 490.0
+  },
+  {
+   "pin": "64hbofpddqlnvoczomqn",
+   "plan": "region",
+   "art": "Kreuzungen",
+   "text": "Aarau West: Linie 540 (unteres Gleis Schönenwerd–Aarau) geht im Tunnel unter den Eppenberg-Gleisen durch – im Plan kreuzen sich die beiden nicht (bestätigt durch Prüfung OK1 osm_kreuzungen, 2.12.)",
+   "x": 2599.3,
+   "y": -519.7
+  },
+  {
+   "pin": "a6108dnnblv61k1zgg2n",
+   "plan": "region",
+   "art": "Weichen-Orte",
+   "text": "Olten–Tecknau: im Tunnel scheint eine Weiche zu viel (Daniel 1.12.)",
+   "x": -11.3,
+   "y": -490
   }
  ]
 }

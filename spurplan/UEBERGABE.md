@@ -209,7 +209,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [x] **ID1b IDs überall und Prüfungen auf IDs – 30.11. spät, Commits 69b1f68/c990937, Seite v196 (Nachtrag ID1b).** (1) und (2) erledigt;
   (3)/(4) abgespalten → ID1c.
 - [x] **AS Gefundene Fehler zählen im Urteil** – 1.12. Mittag, Commits 286d04b/50cff07, Seite v197 (Nachtrag AS, REGELN Kopf «AS»).
-- [ ] **R5 Rothrist–Born reparieren** (Daniel 1.12. 06:44: «abgenommene Bahnhöfe werden nicht nur schlechter, sondern falsch»; gewählt:
+- [x] **R5 Rothrist–Born reparieren** – 2.12. vormittags, Commits 2894b66/a4a2c06, Seite v201 (Nachtrag R5); offen → R5b. War: (Daniel 1.12. 06:44: «abgenommene Bahnhöfe werden nicht nur schlechter, sondern falsch»; gewählt:
   zuerst reparieren, dann Schutz → Schritt AS). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5: Rothrist–Born reparieren, mit Artefakt und
   Repo schreibend». Inventur-Zeilen `chat01dez-a/b`. Befund 1.12.: (1) **Brücke fehlt**: 450 (Ways 139103033/207931222/545534776 und
   139097762/545700258/773841116) kreuzt im Bahnhofplan Rothrist bei x≈1628/1668, y 160 das Gleis 4→Zofingen (453). OSM: nur Way 45838707
@@ -225,6 +225,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   blieb bei der Probe (T4 aus, Bahnhofplan änderte sich) byte-gleich: der Regionalplan nimmt Rothrist offenbar nicht frisch aus dem
   Bahnhofplan (REGELN 4.11) – zuerst klären (angenommen, nicht geprüft). Fertig erst, wenn `urteil.json` je_plan rothrist offen 0 und
   abgenommen.rothrist fehlt.
+- [ ] **R5b Rothrist: 450er-Schrägen im Ebenenabstand (REGELN 2.7)** (aus R5, 2.12.). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5b:
+  Rothrist-Schrägen im Ebenenabstand, mit Artefakt und Repo schreibend». Im Bahnhofplan Rothrist verlassen die Gleise 513/512 (Linie 450
+  Richtung Born) Gl. 3/2 als seitliche Abgänge mit 35 px Querabstand statt 24 px (1 Ebene wie die Gleise davor); im Regionalplan ergibt das
+  14,6 statt 10 px und am ersten Knick G0 «GQ 10.1 statt 14.6» (region −387/709). R1 Bündel-Stummel (`_stub_buendel`) kennt nur Stummel am
+  linken/rechten Planrand, nicht seitliche Abgänge; die Abgangslage kommt aus dem Warp (`xpos` der Randknoten), darum Wurzel und Port
+  gemeinsam verschieben. Fertig, wenn GQ an dieser Stelle weg ist, Rothrist-Bahnhofplan nur dort anders (Differenzbild), Topologie gleich.
+  Danach: Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, Prüfung OK1 osm_kreuzungen).
 - [x] **H1g Hägendorf als Bahnhofplan** – 2.12. früh, Seite v200 (Nachtrag H1g); offen: West zwei Gleise aufeinander (GG). War: (Daniel 1.12. 17:16: «nur ein Bruchteil der Gleise, Hägendorf hat ein Mittelperron»; Inventur chat01dez-c).
   Einstieg: «Weiter mit UEBERGABE.md – Schritt H1g: Hägendorf als Bahnhofplan, mit Artefakt und Repo schreibend». Heute `als_halt`
   (olten_region_lage.json) mit Seitenperrons, Abstellanlage nur ein Stummel; OSM: railway=station, Mittelperron ref 3;4 (Way 4084446490),
@@ -1390,3 +1397,14 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   weglassen 2 Stummel Richtung grosse Abstellanlage West. Allgemeiner Randknoten im Code verworfen (8 abgenommene Pläne geändert) → IDEEN_REVIEW.
 - AS griff beim ersten Lauf (2 GE + 1 GS Westende) → behoben, dann veröffentlichbar. Bekannt offen: West 2 Gleise aufeinander (GG, ungeeicht).
 
+
+### 2.12.2026 ~10:15 – Schritt R5 Rothrist–Born, Seite v201 (Commits 2894b66, a4a2c06; ergebnisse 4ffacc8)
+- Sichtbar: Bahnhofplan Rothrist Ost – Gl. 4 → Zofingen mit Lücke unter beiden 450er-Gleisen; Regionalplan – dasselbe, dazu Linie 400 West
+  mit Lücke unter Gl. 671, die 450 nach Born ohne Knubbel gerade aus den Stummeln. Sonst kein Plan geändert (NE, MOB, Vereina, SZU lokal und im Lauf gleich).
+- Code (REGELN 2.5/2.7): `_t4_auto` – Zuleitung seitlicher Abgänge gehört zum Abgang, Höhe vom Nachbarstück ±40 px nur bei echter OSM-Kreuzung,
+  «Ende» = Ende des gezeichneten Gleises; netz_lage `abgang_gerade`, `_abgang_kreuzungen`/`_ak_linie` (auch freie Pfeile), ID-Schicht: freier
+  Pfeil trägt den Way seines Abgangs (vorher Ways der ersten Strecke → falsche GS-Zeilen Rothrist West). Messfix `hauptgleis.plan_graph`.
+- Neue Prüfung `code/osm_kreuzungen.py` (Workflow seite, nur Bericht): OK1 OSM-Kreuzung fehlt im Plan, OK2 Niveautrennung ohne Lücke. v200: 10
+  Stellen; nach R5 nur noch Aarau West (540 unter Eppenberg = Pins 64hb/8tuh, Zeile in topologie_hinweise). Pins gegen Prüfungen: 14 von 82
+  offenen Pins sieht mindestens eine Prüfung (viele Pins betreffen Perrons/Nummern/Ruhe oder haben alte Koordinaten).
+- Urteil: veröffentlichbar, Rothrist offen 1 (Pin e013, Bestätigung Daniel) + 26 ungeeicht; behoben 5. Offen: GQ region −387/709 → **R5b**.
