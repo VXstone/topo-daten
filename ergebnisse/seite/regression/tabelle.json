@@ -1,12 +1,12 @@
 {
- "erzeugt": "2026-12-02 21:49 UTC",
+ "erzeugt": "2026-12-02 21:59 UTC",
  "plaene": 30,
- "geaendert": 13,
+ "geaendert": 11,
  "einordnung": {
   "falsch": 1,
-  "Topologie offen": 3,
-  "Fehler? Topologie": 3,
+  "Topologie offen": 2,
   "vermutlich besser": 4,
+  "Fehler? Topologie": 2,
   "gleichwertig": 2
  },
  "zeilen": [
@@ -17,7 +17,7 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "c3395d3",
-   "stellen": 2,
+   "stellen": 1,
    "letzte_aenderung": "2026-12-02T21:28",
    "einordnung": "falsch: 4 neue Topologie-Zeile(n)",
    "delta": "Zahlen: Fehler? Topologie; G2 15→14, G6 4→5, G7 3→4, GG 14→13, GQ 4→2, W53 18→17, W55 5→4 (Wunsch-Summe -9)",
@@ -59,32 +59,7 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "23b678e",
-   "stellen": 0,
-   "letzte_aenderung": "2026-12-02T21:28",
-   "einordnung": "Topologie offen: 8",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G3": 1,
-    "G2": 29,
-    "G6": 3,
-    "T7": 5,
-    "W53": 6,
-    "W55": 5,
-    "GG": 2,
-    "GQ": 1,
-    "GE": 3
-   },
-   "neu": {
-    "G3": 1,
-    "G2": 29,
-    "G6": 3,
-    "T7": 5,
-    "W53": 6,
-    "W55": 5,
-    "GG": 2,
-    "GQ": 1,
-    "GE": 3
-   }
+   "stellen": 0
   },
   {
    "key": "region_mob",
@@ -193,7 +168,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 0
   },
   {
@@ -202,7 +177,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 0
   },
   {
@@ -211,7 +186,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 0
   },
   {
@@ -229,7 +204,7 @@
    "gruppe": "Grosse Knoten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 0
   },
   {
@@ -238,7 +213,7 @@
    "gruppe": "Grosse Knoten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 0
   },
   {
@@ -247,7 +222,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 0
   },
   {
@@ -266,44 +241,7 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "88a0aa7",
-   "stellen": 2,
-   "letzte_aenderung": "2026-12-02T21:38",
-   "einordnung": "Topologie offen: 28",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 4,
-    "G6": 7,
-    "G7": 2,
-    "T7": 3,
-    "W53": 2,
-    "W56": 1,
-    "W59": 0,
-    "GS": 12,
-    "GG": 4,
-    "GE": 11,
-    "VA1": 2,
-    "VB1": 4,
-    "VB2": 13,
-    "VD1": 7,
-    "VD2": 1
-   },
-   "neu": {
-    "G2": 4,
-    "G6": 7,
-    "G7": 2,
-    "T7": 3,
-    "W53": 2,
-    "W56": 1,
-    "W59": 0,
-    "GS": 12,
-    "GG": 4,
-    "GE": 11,
-    "VA1": 2,
-    "VB1": 4,
-    "VB2": 13,
-    "VD1": 7,
-    "VD2": 1
-   }
+   "stellen": 0
   },
   {
    "key": "olten",
@@ -311,11 +249,11 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": false,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "2ca6d16",
-   "stellen": 5,
+   "basis_commit": "94681a8",
+   "stellen": 0,
    "letzte_aenderung": "2026-12-02T21:28",
    "einordnung": "Fehler? Topologie",
-   "delta": "T7 24→25, VA1 1→0, VB1 15→9, VB2 20→21, VC1 9→6 (Wunsch-Summe +8)",
+   "delta": "VA1 1→0, VB1 15→10, VB2 20→21, VC1 9→7",
    "alt": {
     "G3": 6,
     "G2": 3,
@@ -338,7 +276,7 @@
     "G3": 6,
     "G2": 3,
     "G7": 2,
-    "T7": 25,
+    "T7": 24,
     "W53": 3,
     "W56": 3,
     "W59": 0,
@@ -346,9 +284,9 @@
     "GG": 13,
     "GQ": 1,
     "GP": 1,
-    "VB1": 9,
+    "VB1": 10,
     "VB2": 21,
-    "VC1": 6,
+    "VC1": 7,
     "VD1": 10
    }
   },
@@ -358,7 +296,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 12,
    "letzte_aenderung": "2026-11-30T20:23",
    "einordnung": "vermutlich besser",
@@ -384,7 +322,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 18,
    "letzte_aenderung": "2026-12-02T21:28",
    "einordnung": "Fehler? Topologie",
@@ -425,7 +363,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 3,
    "letzte_aenderung": "2026-11-30T20:23",
    "einordnung": "vermutlich besser",
@@ -465,7 +403,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 5,
    "letzte_aenderung": "2026-11-30T20:23",
    "einordnung": "gleichwertig",
@@ -495,7 +433,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 5,
    "letzte_aenderung": "2026-11-30T20:23",
    "einordnung": "gleichwertig",
@@ -523,7 +461,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 2,
    "letzte_aenderung": "2026-11-30T20:34",
    "einordnung": "vermutlich besser",
@@ -557,7 +495,7 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "2ca6d16",
+   "basis_commit": "94681a8",
    "stellen": 3,
    "letzte_aenderung": "2026-11-30T20:23",
    "einordnung": "vermutlich besser",

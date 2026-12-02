@@ -1,17 +1,17 @@
 {
  "zaehl": {
-  "HT1": 9,
+  "HT1": 10,
   "HT2": 21,
-  "HT3": 4,
+  "HT3": 5,
   "HT4": 4,
-  "HT5": 168,
+  "HT5": 165,
   "HT6": 0,
   "HT7": 0
  },
  "befunde": [
   {
    "regel": "HT1",
-   "x": 430.0,
+   "x": 430.8,
    "y": 350.0,
    "text": "OSM-Weiche 635800896 ohne Abzweig im Plan",
    "osm": 635800896
@@ -36,6 +36,13 @@
    "y": 350.0,
    "text": "OSM-Weiche 635802164 ohne Abzweig im Plan",
    "osm": 635802164
+  },
+  {
+   "regel": "HT1",
+   "x": 382.1,
+   "y": 302.0,
+   "text": "OSM-Weiche 635800871 ohne Abzweig im Plan",
+   "osm": 635800871
   },
   {
    "regel": "HT1",
@@ -285,7 +292,7 @@
   },
   {
    "regel": "HT2",
-   "x": 965.7,
+   "x": 965.9,
    "y": 206.0,
    "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
@@ -316,8 +323,8 @@
   },
   {
    "regel": "HT2",
-   "x": 1204.0,
-   "y": 229.8,
+   "x": 1203.9,
+   "y": 230.0,
    "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
     197523818,
@@ -347,6 +354,18 @@
    ]
   },
   {
+   "regel": "HT3",
+   "x": 394.8,
+   "y": 326.0,
+   "text": "Gleis (Way 50062881) im Plan an Knoten 635800864 angebunden, in OSM nicht",
+   "osm": 635800864,
+   "ways": [
+    50062881,
+    50062914,
+    207922000
+   ]
+  },
+  {
    "regel": "HT2",
    "x": 354.3,
    "y": 326.0,
@@ -355,10 +374,8 @@
     50062881,
     50062914,
     137216807,
-    196581722,
     207922000,
     207922003,
-    545852534,
     545852535
    ]
   },
@@ -370,10 +387,7 @@
    "ways": [
     50062881,
     50062914,
-    137216807,
-    196581722,
-    207922000,
-    545852534
+    207922000
    ]
   },
   {
@@ -507,7 +521,7 @@
   },
   {
    "regel": "HT5",
-   "x": 324.4,
+   "x": 324.6,
    "y": 206.0,
    "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 27 im Plan, nicht in OSM",
    "von": "Abgang 410 Solothurn (251694964)",
@@ -516,7 +530,7 @@
   },
   {
    "regel": "HT5",
-   "x": 325.6,
+   "x": 325.9,
    "y": 218.0,
    "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 28 im Plan, nicht in OSM",
    "von": "Abgang 410 Solothurn (251694964)",
@@ -534,7 +548,7 @@
   },
   {
    "regel": "HT5",
-   "x": 325.7,
+   "x": 325.9,
    "y": 230.0,
    "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 29 im Plan, nicht in OSM",
    "von": "Abgang 410 Solothurn (251694964)",
@@ -624,7 +638,7 @@
   },
   {
    "regel": "HT5",
-   "x": 324.4,
+   "x": 324.6,
    "y": 242.0,
    "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 27 im Plan, nicht in OSM",
    "von": "Abgang 450 Bern (9233845856)",
@@ -795,7 +809,7 @@
   },
   {
    "regel": "HT5",
-   "x": 1379.8,
+   "x": 1380.0,
    "y": 218.0,
    "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 27 im Plan, nicht in OSM",
    "von": "Abgang 500 Basel (1510193399)",
@@ -804,7 +818,7 @@
   },
   {
    "regel": "HT5",
-   "x": 1381.0,
+   "x": 1381.2,
    "y": 230.0,
    "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 28 im Plan, nicht in OSM",
    "von": "Abgang 500 Basel (1510193399)",
@@ -957,7 +971,7 @@
   },
   {
    "regel": "HT5",
-   "x": 1316.8,
+   "x": 1320.0,
    "y": 182.0,
    "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 451 im Plan, nicht in OSM",
    "von": "Abgang 500 Basel (1510193399)",
@@ -1119,7 +1133,7 @@
   },
   {
    "regel": "HT5",
-   "x": 324.4,
+   "x": 324.6,
    "y": 278.0,
    "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 27 im Plan, nicht in OSM",
    "von": "Abgang 500 Luzern (9233862947)",
@@ -1128,7 +1142,7 @@
   },
   {
    "regel": "HT5",
-   "x": 325.6,
+   "x": 325.9,
    "y": 290.0,
    "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 28 im Plan, nicht in OSM",
    "von": "Abgang 500 Luzern (9233862947)",
@@ -1146,7 +1160,7 @@
   },
   {
    "regel": "HT5",
-   "x": 325.7,
+   "x": 325.9,
    "y": 302.0,
    "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 29 im Plan, nicht in OSM",
    "von": "Abgang 500 Luzern (9233862947)",
@@ -1425,7 +1439,7 @@
   },
   {
    "regel": "HT5",
-   "x": 324.4,
+   "x": 324.6,
    "y": 266.0,
    "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 27 im Plan, nicht in OSM",
    "von": "Abgang 500 Luzern (9233862950)",
@@ -1434,7 +1448,7 @@
   },
   {
    "regel": "HT5",
-   "x": 325.6,
+   "x": 325.9,
    "y": 278.0,
    "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 28 im Plan, nicht in OSM",
    "von": "Abgang 500 Luzern (9233862950)",
@@ -1614,7 +1628,7 @@
   },
   {
    "regel": "HT5",
-   "x": 924.2,
+   "x": 924.4,
    "y": 365.0,
    "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 32 im Plan, nicht in OSM",
    "von": "Abgang 540 Aarau (25522388)",
@@ -1664,15 +1678,6 @@
    "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 389 im Plan, nicht in OSM",
    "von": "Abgang 540 Aarau (25522388)",
    "nach": "Gl. 389",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 817.8,
-   "y": 353.0,
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 486 im Plan, nicht in OSM",
-   "von": "Abgang 540 Aarau (25522388)",
-   "nach": "Gl. 486",
    "art": "zusaetzlich"
   },
   {
@@ -1758,7 +1763,7 @@
   },
   {
    "regel": "HT5",
-   "x": 938.2,
+   "x": 938.4,
    "y": 365.0,
    "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 32 im Plan, nicht in OSM",
    "von": "Abgang 540 Aarau (635802999)",
@@ -1812,15 +1817,6 @@
   },
   {
    "regel": "HT5",
-   "x": 831.8,
-   "y": 353.0,
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 486 im Plan, nicht in OSM",
-   "von": "Abgang 540 Aarau (635802999)",
-   "nach": "Gl. 486",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 966.1,
    "y": 341.0,
    "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 10 im Plan, nicht in OSM",
@@ -1866,7 +1862,7 @@
   },
   {
    "regel": "HT5",
-   "x": 910.2,
+   "x": 910.4,
    "y": 365.0,
    "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 32 im Plan, nicht in OSM",
    "von": "Abgang 540 Aarau (635803003)",
@@ -1880,15 +1876,6 @@
    "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 389 im Plan, nicht in OSM",
    "von": "Abgang 540 Aarau (635803003)",
    "nach": "Gl. 389",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 803.8,
-   "y": 353.0,
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 486 im Plan, nicht in OSM",
-   "von": "Abgang 540 Aarau (635803003)",
-   "nach": "Gl. 486",
    "art": "zusaetzlich"
   },
   {
@@ -1994,7 +1981,7 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 69/78 Ziele im Plan gefunden, OSM 381, Plan 527",
+   "text": "Fahrwege: 68/78 Ziele im Plan gefunden, OSM 378, Plan 521",
    "ohne_lage": [
     "Gl. 115",
     "Gl. 125",
@@ -2003,6 +1990,7 @@
     "Gl. 315",
     "Gl. 361",
     "Gl. 381",
+    "Gl. 486",
     "Gl. 493",
     "Gl. 559"
    ]
@@ -2010,9 +1998,9 @@
  ],
  "auf_plan": 4,
  "osm_abgleich": {
-  "VB1": 9,
+  "VB1": 10,
   "VB2": 21,
-  "VC1": 4,
+  "VC1": 5,
   "VD1": 10
  }
 }

@@ -1,9 +1,9 @@
 OSM: 74200 Ways, 562069 Knoten
 olten                        OSM-Kreuzungen   4  OK1 0  OK2 0
-region                       OSM-Kreuzungen  10  OK1 2  OK2 2
+region                       OSM-Kreuzungen  10  OK1 3  OK2 0
 region_mob                   OSM-Kreuzungen   1  OK1 1  OK2 0
 rothrist                     OSM-Kreuzungen   4  OK1 0  OK2 0
-gesamt: {'OK1': 3, 'OK2': 2}
+gesamt: {'OK1': 4}
 Test rothrist_ohne_hand           rothrist     bestanden
 Test rothrist_region_ohne_hand    region       bestanden
 Test rothrist_luecke_wie_osm      rothrist     bestanden (9 Kreuzungen)

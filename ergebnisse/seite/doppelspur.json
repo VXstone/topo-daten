@@ -609,6 +609,21 @@
   "olten": [
    {
     "ebenen": [
+     2,
+     0
+    ],
+    "parallel_m": 96,
+    "ref": "500",
+    "regel": "HD",
+    "text": "Doppelspur 57016111/196581722 (500): 2 Ebenen auseinander statt 1, kein Perron dazwischen (96 m parallel)",
+    "ways": [
+     57016111,
+     196581722
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
      3,
      5
     ],
@@ -619,6 +634,21 @@
     "ways": [
      137216811,
      396181910
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     0,
+     2
+    ],
+    "parallel_m": 81,
+    "ref": "500",
+    "regel": "HD",
+    "text": "Doppelspur 196581722/545852535 (500): 2 Ebenen auseinander statt 1, kein Perron dazwischen (81 m parallel)",
+    "ways": [
+     196581722,
+     545852535
     ],
     "zwischen": []
    },
@@ -1305,7 +1335,7 @@
    "HDz": 0
   },
   "olten": {
-   "HD": 9,
+   "HD": 11,
    "HDz": 1
   },
   "olten_hammer": {

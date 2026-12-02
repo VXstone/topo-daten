@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 243 (geeicht) + 440 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 45 ungeeicht, 0 Pins; behoben 12",
+ "zusammenfassung": "Topologie offen 243 (geeicht) + 439 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 41 ungeeicht, 0 Pins; behoben 9",
  "seit": "635abfd",
  "geeicht": [
   "GE",
@@ -75,7 +75,7 @@
   },
   "olten": {
    "offen": 2,
-   "ungeeicht": 219,
+   "ungeeicht": 218,
    "falsch": 0
   },
   "region": {
@@ -284,16 +284,6 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [
   {
-   "schluessel": "region:GG:44:310",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 12 px aufeinander",
-   "x": 44.5,
-   "y": 309.6,
-   "bahnhof": "olten"
-  },
-  {
    "schluessel": "rothrist:GG:491:206",
    "plan": "rothrist",
    "regel": "GG",
@@ -302,36 +292,6 @@
    "x": 491.2,
    "y": 206.1,
    "bahnhof": "rothrist"
-  },
-  {
-   "schluessel": "olten:HT5:832:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 486 im Plan, nicht in OSM",
-   "x": 831.8,
-   "y": 353.0,
-   "bahnhof": "olten"
-  },
-  {
-   "schluessel": "olten:HT5:804:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 486 im Plan, nicht in OSM",
-   "x": 803.8,
-   "y": 353.0,
-   "bahnhof": "olten"
-  },
-  {
-   "schluessel": "olten:HT5:1111:293",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 363 in OSM, fehlt im Plan",
-   "x": 1110.9,
-   "y": 293.0,
-   "bahnhof": "olten"
   },
   {
    "schluessel": "rothrist:HT2:1602:232",
@@ -747,16 +707,6 @@
    "bahnhof": null
   },
   {
-   "schluessel": "region:GG:34:338",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 14 px aufeinander",
-   "x": 34.4,
-   "y": 337.9,
-   "bahnhof": null
-  },
-  {
    "schluessel": "region_szu:GE:534:68",
    "plan": "region_szu",
    "regel": "GE",
@@ -824,26 +774,6 @@
    "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
    "x": 426.2,
    "y": 208.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "olten:HT1:382:302",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635800871 ohne Abzweig im Plan",
-   "x": 382.1,
-   "y": 302.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "olten:HT3:395:326",
-   "plan": "olten",
-   "regel": "HT3",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleis (Way 50062881) im Plan an Knoten 635800864 angebunden, in OSM nicht",
-   "x": 394.8,
-   "y": 326.0,
    "bahnhof": null
   },
   {

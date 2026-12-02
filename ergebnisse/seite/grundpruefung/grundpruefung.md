@@ -18,7 +18,7 @@
 | mob__zweisimmen | 2 | 1 | · | · | · | · | · | 24.0 |
 | murten | · | · | · | · | · | · | · | 24.0 |
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
-| olten | 1 | 13 | 1 | 1 | · | **5** (Basis 4) | · | 24.0 |
+| olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | region | 4 ↓8 | 13 ↓22 | 2 | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
@@ -37,12 +37,6 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **olten** GT: 4 → 5
-  - 916.0/314.0: Treppe, Versatz 27.7 px
-  - 809.2/146.0: Treppe, Versatz 83.2 px
-  - 813.0/194.0: Treppe, Versatz 27.7 px
-  - 1247.0/170.0: Treppe, Versatz 27.7 px
-  - 412.9/146.0: Treppe, Versatz 27.7 px
 - **region_mob** GT: 0 → 1
   - -3462.1/836.0: Treppe, Versatz 97.3 px
 - **region_szu** GW: 0 → 2

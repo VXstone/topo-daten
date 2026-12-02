@@ -67,34 +67,25 @@
    },
    {
     "regel": "OK1",
-    "x": -827.2,
-    "y": 769.0,
-    "ways": [
-     15244266,
-     87369578
-    ],
-    "abstand": 6.7,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 15244266 (400 864, Ebene -2) × Way 87369578 (450 671, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 7 px)"
-   },
-   {
-    "regel": "OK2",
-    "x": 2614.8,
-    "y": -477.6,
+    "x": 1368.0,
+    "y": -378.0,
     "ways": [
      302923821,
      313264477
     ],
-    "text": "OSM-Niveautrennung, im Plan ohne Lücke: Way 302923821 (650, Ebene 0) × Way 313264477 (540, Ebene -2)"
+    "abstand": 0.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 302923821 (650, Ebene 0) × Way 313264477 (540, Ebene -2) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
    },
    {
-    "regel": "OK2",
-    "x": 2626.3,
-    "y": -457.4,
+    "regel": "OK1",
+    "x": 1368.0,
+    "y": -378.0,
     "ways": [
      313264477,
      538685736
     ],
-    "text": "OSM-Niveautrennung, im Plan ohne Lücke: Way 313264477 (540, Ebene -2) × Way 538685736 (650, Ebene 0)"
+    "abstand": 0.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 313264477 (540, Ebene -2) × Way 538685736 (650, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
    }
   ]
  },

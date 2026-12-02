@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 243 (geeicht) + 440 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 45 ungeeicht, 0 Pins; behoben 12
+Topologie offen 243 (geeicht) + 439 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 41 ungeeicht, 0 Pins; behoben 9
 
 ## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
@@ -11,13 +11,9 @@ Topologie offen 243 (geeicht) + 440 ungeeicht; neu gegen veröffentlicht: 4 fals
 | region | rothrist | HT7 | -831.3, 772.5 | Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
 | region | rothrist | HT7 | -843.0, 772.5 | Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
 
-## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 45
+## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 41
 
-- region GG (44.5, 309.6) zwei Gleise 12 px aufeinander
 - rothrist GG (491.2, 206.1) zwei Gleise 12 px aufeinander
-- olten HT5 (831.8, 353.0) Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 486 im Plan, nicht in OSM
-- olten HT5 (803.8, 353.0) Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 486 im Plan, nicht in OSM
-- olten HT5 (1110.9, 293.0) Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 363 in OSM, fehlt im Plan
 - rothrist HT2 (1601.5, 232.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - rothrist HT5 (548.5, 201.3) Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 763 im Plan, nicht in OSM
 - rothrist HT5 (639.9, 200.3) Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 768 im Plan, nicht in OSM
@@ -59,10 +55,9 @@ Topologie offen 243 (geeicht) + 440 ungeeicht; neu gegen veröffentlicht: 4 fals
 - szu__zurich_giesshubel HT5 (873.4, 220.1) Fahrweg Abgang 712 Zürich HB (12009857009) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM
 - szu__zurich_giesshubel HT5 (654.3, 232.1) Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 2 in OSM, fehlt im Plan
 
-## Behoben gegen veröffentlicht: 12
+## Behoben gegen veröffentlicht: 9
 
 - region GG (-502.8, 732.2) zwei Gleise 28 px aufeinander
-- region GG (34.4, 337.9) zwei Gleise 14 px aufeinander
 - region_szu GE (533.5, 67.6) Gleisende 2.7 px neben einem Gleis (Stoss), Stück 15 px
 - rothrist GG (1418.4, 136.4) zwei Gleise 66 px aufeinander
 - szu__zurich_giesshubel GE (328.5, 180.1) loses Gleisende, Stück 36 px
@@ -70,8 +65,6 @@ Topologie offen 243 (geeicht) + 440 ungeeicht; neu gegen veröffentlicht: 4 fals
 - region HT7 (-896.5, 772.5) Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
 - rothrist HT2 (1786.7, 232.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - rothrist HT2 (426.2, 208.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-- olten HT1 (382.1, 302.0) OSM-Weiche 635800871 ohne Abzweig im Plan
-- olten HT3 (394.8, 326.0) Gleis (Way 50062881) im Plan an Knoten 635800864 angebunden, in OSM nicht
 - rothrist HT1 (463.9, 160.4) OSM-Weiche 1699843135 ohne Abzweig im Plan
 
 ## Abgenommene Bahnhöfe mit offener Topologie
@@ -101,7 +94,7 @@ Topologie offen 243 (geeicht) + 440 ungeeicht; neu gegen veröffentlicht: 4 fals
 | konolfingen | 5 | 10 | 0 |
 | mob__montreux | 4 | 3 | 0 |
 | mob__zweisimmen | 2 | 4 | 0 |
-| olten | 2 | 219 | 0 |
+| olten | 2 | 218 | 0 |
 | region_vereina | 2 | 5 | 0 |
 | thun | 2 | 2 | 0 |
 | mob__montbovon | 1 | 3 | 0 |

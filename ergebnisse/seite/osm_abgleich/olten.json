@@ -3,7 +3,7 @@
 "befunde": [
 {
 "regel": "VB1",
-"x": 430.0,
+"x": 430.8,
 "y": 350.0,
 "text": "OSM-Weiche 635800896 ohne Abzweig im Plan",
 "osm": 635800896
@@ -28,6 +28,13 @@
 "y": 350.0,
 "text": "OSM-Weiche 635802164 ohne Abzweig im Plan",
 "osm": 635802164
+},
+{
+"regel": "VB1",
+"x": 382.1,
+"y": 302.0,
+"text": "OSM-Weiche 635800871 ohne Abzweig im Plan",
+"osm": 635800871
 },
 {
 "regel": "VB1",
@@ -325,7 +332,7 @@
 },
 {
 "regel": "VB2",
-"x": 965.7,
+"x": 965.9,
 "y": 206.0,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
@@ -362,8 +369,8 @@
 },
 {
 "regel": "VB2",
-"x": 1204.0,
-"y": 229.8,
+"x": 1203.9,
+"y": 230.0,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 197523818,
@@ -407,6 +414,18 @@
 ]
 },
 {
+"regel": "VC1",
+"x": 394.8,
+"y": 326.0,
+"text": "Gleis (Way 50062881) im Plan an Knoten 635800864 angebunden, in OSM nicht",
+"osm": 635800864,
+"ways": [
+50062881,
+50062914,
+207922000
+]
+},
+{
 "regel": "VB2",
 "x": 354.3,
 "y": 326.0,
@@ -415,10 +434,8 @@
 50062881,
 50062914,
 137216807,
-196581722,
 207922000,
 207922003,
-545852534,
 545852535
 ],
 "farben": [
@@ -433,10 +450,7 @@
 "ways": [
 50062881,
 50062914,
-137216807,
-196581722,
-207922000,
-545852534
+207922000
 ],
 "farben": [
 "gruen"
@@ -535,15 +549,15 @@
 },
 {
 "regel": "VD1",
-"x": 467.0,
+"x": 467.4,
 "y": 326.0,
-"text": "zwei Gleise 27 px aufeinander"
+"text": "zwei Gleise 26 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 774.9,
+"x": 775.0,
 "y": 278.0,
-"text": "zwei Gleise 15 px aufeinander"
+"text": "zwei Gleise 16 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -571,18 +585,18 @@
 },
 {
 "regel": "VD1",
-"x": 404.4,
+"x": 397.7,
 "y": 302.0,
-"text": "zwei Gleise 16 px aufeinander"
+"text": "zwei Gleise 31 px aufeinander"
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
 "gleise": 131,
-"knoten_plan": 84,
+"knoten_plan": 83,
 "dkw_plan": 2,
 "knoten_osm": 86,
 "versatz_y": 0.0,
-"netz_auf_plan": 0.83
+"netz_auf_plan": 0.82
 }
 }
