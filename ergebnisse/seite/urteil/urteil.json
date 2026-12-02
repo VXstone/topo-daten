@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 247 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 0",
+ "veroeffentlichbar": true,
+ "zusammenfassung": "Topologie offen 244 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 0",
  "seit": "de8c590",
  "geeicht": [
   "GE",
@@ -79,9 +79,9 @@
    "falsch": 0
   },
   "region": {
-   "offen": 39,
+   "offen": 36,
    "ungeeicht": 16,
-   "falsch": 3
+   "falsch": 0
   },
   "region_mob": {
    "offen": 18,
@@ -195,60 +195,27 @@
    "falsch": []
   }
  },
- "plan_geaendert": {
-  "region": true
- },
- "neu_falsch": [
-  {
-   "schluessel": "region:GE:-1622:473",
-   "plan": "region",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.8 px neben einem Gleis (Stoss), Stück 48 px",
-   "x": -1622.2,
-   "y": 473.0,
-   "bahnhof": "hagendorf"
-  },
-  {
-   "schluessel": "region:GE:-1579:471",
-   "plan": "region",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.3 px neben einem Gleis (Stoss), Stück 16 px",
-   "x": -1578.7,
-   "y": 470.7,
-   "bahnhof": "hagendorf"
-  },
-  {
-   "schluessel": "region:GS:-1541:488",
-   "plan": "region",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 145623761 × 607458371 – kein gemeinsamer Knoten, gleiche Ebene (hagendorf / hagendorf)",
-   "x": -1541.0,
-   "y": 488.5,
-   "bahnhof": "hagendorf"
-  }
- ],
+ "plan_geaendert": {},
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [
   {
-   "schluessel": "region:GG:-1597:479",
+   "schluessel": "region:GG:-1666:479",
    "plan": "region",
    "regel": "GG",
    "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 50 px aufeinander",
-   "x": -1597.3,
+   "text": "zwei Gleise 77 px aufeinander",
+   "x": -1665.9,
    "y": 478.6,
    "bahnhof": "hagendorf"
   },
   {
-   "schluessel": "region:GG:-1624:475",
+   "schluessel": "region:GG:-1706:475",
    "plan": "region",
    "regel": "GG",
    "art": "Gleis auf Gleis",
    "text": "zwei Gleise 13 px aufeinander",
-   "x": -1624.3,
+   "x": -1706.4,
    "y": 474.6,
    "bahnhof": "hagendorf"
   }

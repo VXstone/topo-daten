@@ -304,17 +304,17 @@
    "netz": {
     "W2": 1
    },
-   "topologie": "{'B': 1}",
+   "topologie": "{}",
    "qualitaet": {
     "topo_A": 0,
-    "topo_B": 1,
+    "topo_B": 0,
     "topo_C": 0,
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 0,
     "netz_W2": 1,
-    "boegen_pax": 4,
-    "boegen_alle": 25,
+    "boegen_pax": 0,
+    "boegen_alle": 17,
     "randabstand": 0
    }
   }
@@ -338,7 +338,7 @@
   "pruefung": "ab Schönenwerd: OSM 5 Gleise, Plan 2\n  Schönenwerd – Aarau: 2880–3180 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 3330–3405 m ab Schönenwerd: OSM 4 Gleise, Plan 2\n  Schönenwerd – Aarau: 4380–4530 m ab Schönenwerd: OSM 3 Gleise, Plan 2\n  Schönenwerd – Aarau: 1210 m ab Schönenwerd: Spurwechsel (Way 369861204, crossover) nicht im Plan\n  Schönenwerd – Aarau: 4216 m ab Schönenwerd: Nebengleis/Anschluss (Way 33789966, siding) nicht im Plan\n  Schönenwerd – Aarau: 4218 m ab Schönenwerd: Nebengleis/Anschluss (Way 34012966, siding) nicht im Plan\n  Schönenwerd – Aarau: 4119 m ab Schönenwerd: Spurwechsel (Way 197751778, crossover) nicht im Plan\n  Schönenwerd – Aarau: 4208 m ab Schönenwerd: Spurwechsel (Way 197751779, crossover) nicht im Plan\n  Schönenwerd – Aarau: 2884 m ab Schönenwerd: Spurwechsel (Way 302923816, crossover) nicht im Plan\n  Schönenwerd – Aarau: 3203 m ab Schönenwerd: Spurwechsel (Way 393563366, crossover) nicht im Plan\n  Schönenwerd – Aarau: 3459 m ab Schönenwerd: Spurwechsel (Way 538685737, crossover) nicht im Plan\n  Schönenwerd – Aarau: 2864 m ab Schönenwerd: Spurwechsel (Way 1317878522, crossover) nicht im Plan\n  Abzweig – Abgang 450: 259 m ab Abzweig: Nebengleis/Anschluss (Way 773830215, siding) nicht im Plan\n  Abzweig – Abgang 450: 448 m ab Abzweig: Nebengleis/Anschluss (Way 780534820, siding) nicht im Plan\n  Aarau – Abgang 650: 855–930 m ab Aarau: OSM 5 Gleise, Plan 4\n  Aarau – Abgang 650: 2280–2355 m ab Aarau: OSM 8 Gleise, Plan 4\n  Aarau – Abgang 650: 284 m ab Aarau: Nebengleis/Anschluss (Way 34013596, siding) nicht im Plan\n  Aarau – Abgang 650: 222 m ab Aarau: Spurwechsel (Way 34013597, crossover) nicht im Plan\n  Aarau – Abgang 650: 984 m ab Aarau: Nebengleis/Anschluss (Way 34080222, siding) nicht im Plan\n  Aarau – Abgang 650: 575 m ab Aarau: Nebengleis/Anschluss (Way 34080231, siding) nicht im Plan\n  Aarau – Abgang 650: 907 m ab Aarau: Spurwechsel (Way 109101145, crossover) nicht im Plan\n  Aarau – Abgang 650: 637 m ab Aarau: Nebengleis/Anschluss (Way 109103533, siding) nicht im Plan\n  Aarau – Abgang 650: 3001 m ab Aarau: Spurwechsel (Way 109104546, crossover) nicht im Plan\n  Aarau – Abgang 650: 1932 m ab Aarau: Spurwechsel (Way 168744385, crossover) nicht im Plan\n  Aarau – Abgang 650: 1917 m ab Aarau: Nebengleis/Anschluss (Way 168744386, siding) nicht im Plan\n  Aarau – Abgang 650: 716 m ab Aarau: Spurwechsel (Way 168744387, crossover) nicht im Plan\n  Aarau – Abgang 650: 804 m ab Aarau: Spurwechsel (Way 168744389, crossover) nicht im Plan\n  Aarau – Abgang 650: 90 m ab Aarau: Spurwechsel (Way 197751777, crossover) nicht im Plan\n  Aarau – Abgang 650: 1443 m ab Aarau: Spurwechsel (Way 197753128, crossover) nicht im Plan\n  Aarau – Abgang 650: 2078 m ab Aarau: Nebengleis/Anschluss (Way 289118753, siding) nicht im Plan\n  Aarau – Abgang 650: 212 m ab Aarau: Spurwechsel (Way 1137808392, crossover) nicht im Plan\n  Aarau – Abgang 650: 209 m ab Aarau: Nebengleis/Anschluss (Way 1419400916, siding) nicht im Plan\n  → 58 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg",
-   "achse": 10.045026463515631,
+   "achse": 10.043657249868536,
    "befunde": [
     {
      "regel": "A1",
@@ -604,14 +604,14 @@
   },
   "hagendorf": {
    "topo_A": 0,
-   "topo_B": 1,
+   "topo_B": 0,
    "topo_C": 0,
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 0,
    "netz_W2": 1,
-   "boegen_pax": 4,
-   "boegen_alle": 25,
+   "boegen_pax": 0,
+   "boegen_alle": 17,
    "randabstand": 0
   }
  },

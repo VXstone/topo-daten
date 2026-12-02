@@ -5144,8 +5144,35 @@
   "ort": "hagendorf",
   "schluessel": "cfg.s_max_fix",
   "art": "Schalter",
-  "grund": "2.12.2026 (H1g, Daniel «Hägendorf im Regionalplan richtig zeichnen»): Fenster Ost bis hinter den ersten OSM-Knoten von Gl. 14 (Way 1316475013, s 2625). Diese Way hat zwischen der Weiche 2696569326 und s 2625 keinen Knoten; mit dem Standardfenster (bis s 2409) fiel sie weg und Gl. 4 endete an der Weiche als Abgang (Ebene bis Wangen falsch). Allgemeine Lösung (Randknoten im Code) ist in IDEEN_REVIEW – sie änderte 8 abgenommene Pläne.",
+  "grund": "2.12.2026 (H1g, Daniel «Hägendorf im Regionalplan richtig zeichnen», Mittelperron, ganze Abstellanlage). cfg s_max_fix 2640: Fenster Ost bis hinter den ersten OSM-Knoten von Gl. 14 (Way 1316475013 hat zwischen Weiche 2696569326 und s 2625 keinen Knoten; mit dem Standardfenster fiel sie weg und Gl. 4 endete an der Weiche als Abgang) – allgemeine Lösung in IDEEN_REVIEW. cfg s_min_fix 1130: West bis hinter den Prellbock 1590041989 (Abstellgleis endet mit Prellbock statt lose). ebene_wie: Anschluss 8912 -> Abstellanlage auf der Ebene zwischen Gl. 3 und der Anlage (vorher Badewanne unter Gl. 3 und Kreuzung über Gl. 3). weglassen 607458339/145625644: zwei Gleise Richtung grosse Abstellanlage West (s 700–1100, nicht im Plan) – im Fenster nur Stummel ohne Ende.",
   "umfang": 1
+ },
+ {
+  "datei": "werkstatt/olten/hagendorf_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "hagendorf",
+  "schluessel": "cfg.s_min_fix",
+  "art": "Schalter",
+  "grund": "2.12.2026 (H1g, Daniel «Hägendorf im Regionalplan richtig zeichnen», Mittelperron, ganze Abstellanlage). cfg s_max_fix 2640: Fenster Ost bis hinter den ersten OSM-Knoten von Gl. 14 (Way 1316475013 hat zwischen Weiche 2696569326 und s 2625 keinen Knoten; mit dem Standardfenster fiel sie weg und Gl. 4 endete an der Weiche als Abgang) – allgemeine Lösung in IDEEN_REVIEW. cfg s_min_fix 1130: West bis hinter den Prellbock 1590041989 (Abstellgleis endet mit Prellbock statt lose). ebene_wie: Anschluss 8912 -> Abstellanlage auf der Ebene zwischen Gl. 3 und der Anlage (vorher Badewanne unter Gl. 3 und Kreuzung über Gl. 3). weglassen 607458339/145625644: zwei Gleise Richtung grosse Abstellanlage West (s 700–1100, nicht im Plan) – im Fenster nur Stummel ohne Ende.",
+  "umfang": 1
+ },
+ {
+  "datei": "werkstatt/olten/hagendorf_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "hagendorf",
+  "schluessel": "ebene_wie",
+  "art": "Geometrie",
+  "grund": "2.12.2026 (H1g, Daniel «Hägendorf im Regionalplan richtig zeichnen», Mittelperron, ganze Abstellanlage). cfg s_max_fix 2640: Fenster Ost bis hinter den ersten OSM-Knoten von Gl. 14 (Way 1316475013 hat zwischen Weiche 2696569326 und s 2625 keinen Knoten; mit dem Standardfenster fiel sie weg und Gl. 4 endete an der Weiche als Abgang) – allgemeine Lösung in IDEEN_REVIEW. cfg s_min_fix 1130: West bis hinter den Prellbock 1590041989 (Abstellgleis endet mit Prellbock statt lose). ebene_wie: Anschluss 8912 -> Abstellanlage auf der Ebene zwischen Gl. 3 und der Anlage (vorher Badewanne unter Gl. 3 und Kreuzung über Gl. 3). weglassen 607458339/145625644: zwei Gleise Richtung grosse Abstellanlage West (s 700–1100, nicht im Plan) – im Fenster nur Stummel ohne Ende.",
+  "umfang": 2
+ },
+ {
+  "datei": "werkstatt/olten/hagendorf_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "hagendorf",
+  "schluessel": "weglassen",
+  "art": "Geometrie",
+  "grund": "2.12.2026 (H1g, Daniel «Hägendorf im Regionalplan richtig zeichnen», Mittelperron, ganze Abstellanlage). cfg s_max_fix 2640: Fenster Ost bis hinter den ersten OSM-Knoten von Gl. 14 (Way 1316475013 hat zwischen Weiche 2696569326 und s 2625 keinen Knoten; mit dem Standardfenster fiel sie weg und Gl. 4 endete an der Weiche als Abgang) – allgemeine Lösung in IDEEN_REVIEW. cfg s_min_fix 1130: West bis hinter den Prellbock 1590041989 (Abstellgleis endet mit Prellbock statt lose). ebene_wie: Anschluss 8912 -> Abstellanlage auf der Ebene zwischen Gl. 3 und der Anlage (vorher Badewanne unter Gl. 3 und Kreuzung über Gl. 3). weglassen 607458339/145625644: zwei Gleise Richtung grosse Abstellanlage West (s 700–1100, nicht im Plan) – im Fenster nur Stummel ohne Ende.",
+  "umfang": 2
  },
  {
   "datei": "werkstatt/olten/kerzers_override_reg.json",
