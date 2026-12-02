@@ -2046,7 +2046,9 @@ def _abgang_kreuzungen():
                 if len(l) < 2: continue
                 if math.dist(l[-1], pos[n]) < math.dist(l[0], pos[n]): l = l[::-1]
                 po_ = min(sp_, key=lambda p_: float(np.linalg.norm(T_((p_["x"], p_["y"])) - np.asarray(l[0], float))))
-                if float(np.linalg.norm(T_((po_["x"], po_["y"])) - np.asarray(l[0], float))) > 1.5: continue
+                # R5b (2.12.2026): die Strecke darf am Abgang wenige px versetzt beginnen (Bündel im Ebenenabstand, Rothrist Ost
+                # 450: 5,8 px) – sonst fehlte die Lücke an der zweiten Kreuzung
+                if float(np.linalg.norm(T_((po_["x"], po_["y"])) - np.asarray(l[0], float))) > L0.get("abgang_kreuzung_tol_px", 8.0): continue
                 _ak_linie(n, po_, l, col, w)
 _abgang_kreuzungen()
 # Planfenster der Spurpläne und Nebengleise/Spurwechsel auf der freien Strecke (17.10., Hinweis "zwischen Stuhl und Bank":
@@ -2441,6 +2443,11 @@ if _pt: _pts_ = set(map(id, _pt)); out = [o_ for o_ in out if id(o_) not in _pts
 try:
     import osm_ids as _OI
     _RW = {}
+    _BHF_WAYS = set()          # R5b: Ways, die ein Bahnhofplan (bare) zeichnet
+    for n_ in ids:
+        try:
+            for m_ in re.finditer(r'data-w="([\d ]+)"', open(nodes[n_]["inset"] + "_bare.svg").read()): _BHF_WAYS.update(int(z) for z in m_.group(1).split())
+        except Exception: pass
     if "_R" in globals():
         from shapely.geometry import Point as _Pid
         for r_ in routes:
@@ -2451,6 +2458,9 @@ try:
                 if w_["tags"].get("service"): continue          # lange Ways reichen aus dem Bahnhofplan auf die Strecke: nicht ausschliessen
                 q_ = [_P[n_] for n_ in w_["nodes"] if n_ in _P]
                 if q_ and _ls_.distance(_Pid(q_[len(q_) // 2])) <= 40 and _ls_.distance(_Pid(q_[0])) <= 60 and _ls_.distance(_Pid(q_[-1])) <= 60:
+                    # R5b (2.12.2026): ein Way, den ein Bahnhofplan zeichnet, gehört dem Bahnhofplan, nicht der Strecke
+                    # (Rothrist: 453-Unterführung 45838707 stand in der ID der Strecke Rothrist–Olten)
+                    if L0.get("strecke_ohne_bahnhofways", True) and w_["id"] in _BHF_WAYS: continue
                     _ws_.append(w_["id"])
             _RW[id(r_)] = sorted(_ws_)
     # ID1b (30.11.2026): Streckengleise je Gleis. Die gezeichneten Gleise einer Strecke und ihre OSM-Ways werden quer zur

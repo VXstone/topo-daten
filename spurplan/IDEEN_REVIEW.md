@@ -63,3 +63,8 @@ als Schritt in die UEBERGABE und entschieden nach REGELN.md.
   Heute je Bahnhof über das Fenster gelöst (`hagendorf_override.json` cfg `s_max_fix`). Ein allgemeiner Randknoten im Code
   (Knoten am Fensterrand einfügen) änderte 8 abgenommene Pläne der Region Olten (Aarburg-Oftringen ganz) – nicht umgesetzt.
 
+
+- **Strecken-IDs im Regionalplan (2.12.2026, aus R5b):** Die ID-Schicht der Strecken (netz_lage `_GLW`) gruppiert alle
+  OSM-Hauptgleise nahe der Strecke quer – Rothrist–Olten trägt so auch 453-Ways (45838717 …), das Gleis Rothrist–Abzweig #31
+  der 400 trägt 450-Ways. Dadurch kann der Test «Lücke wie OSM-Ebene» im Regionalplan nicht laufen (nur im Bahnhofplan
+  verankert). Idee: Gleise einer Strecke nach Linie (ref der Abgänge an beiden Enden) filtern. Gehört zu ID1c.

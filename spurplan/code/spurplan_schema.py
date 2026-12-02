@@ -2151,6 +2151,84 @@ if CFG.get("buendel_kompakt", True) and C:
                     if _done: break
                 if _done: break
             if not _done: break
+    # Doppelspur am Planrand (R5b, 2.12.2026, REGELN 1.4, Daniel zu Rothrist West: «die zwei 450er auf Doppelspurabstand»,
+    # ohne Handlinien): zwei Hauptgleise derselben Linie, die denselben Planrand im Doppelspurabstand (OSM < kompakt_paar_m)
+    # erreichen, liegen dort auf benachbarten Ebenen, auch wenn weiter innen Gleise zwischen sie treten (Rothrist: die 400
+    # mündet zwischen die 450er). Das Randstück reicht vom Rand über die Spurwechsel der Doppelspur (Weichen, deren Schräge
+    # nur zum Partnergleis führt) bis zur ersten anderen Weiche; dort wechselt es die Ebene. Nur wenn die Zielebene im
+    # ganzen Randstück frei ist. cfg «doppelspur_rand» (Standard an).
+    if CFG.get("doppelspur_rand", True):
+        _diag_an = collections.defaultdict(list)
+        for sg in segs:
+            if not sg["flat"]:
+                _diag_an[sg["nodes"][0]].append(sg["nodes"][-1]); _diag_an[sg["nodes"][-1]].append(sg["nodes"][0])
+        for _it in range(4):
+            _H = [c for c in C if _hpk(c)]; _done = False
+            for a_ in _H:
+                for b_ in _H:
+                    if b_ is a_ or abs(a_["lane"] - b_["lane"]) < 2 or _fest(a_): continue
+                    _bn = {n_ for sg in b_["segs"] for n_ in sg["nodes"]}
+                    for rechts in (True, False):
+                        # Linie am Rand: ref des äussersten Stücks mit ref (eine Kette kann innen die Linie wechseln)
+                        _rr = lambda c: next((sg["tags"].get("ref") for sg in sorted(c["segs"], key=lambda x: x["s0"], reverse=rechts) if sg["tags"].get("ref")), None)
+                        if _rr(a_) is None or _rr(a_) != _rr(b_): continue
+                        # welches Gleis rückt: die Gleise, die weiter innen zwischen die beiden treten, kommen von einer Seite
+                        # her (Rothrist: 400 von unten, kreuzt das untere 450er-Gleis) – das Gleis auf dieser Seite bleibt
+                        # (Fixpunkt, die Strecke kreuzt es), das andere rückt; kommen sie nicht eindeutig von einer Seite, nichts
+                        lo_l, hi_l = sorted((a_["lane"], b_["lane"]))
+                        _zw = [c for c in _H if lo_l < c["lane"] < hi_l and c is not a_ and c is not b_]
+                        if not _zw: continue
+                        _ek = lambda c: (-c["s1"] if rechts else c["s0"])          # Abstand vom Rand: die vordersten zählen
+                        _zw = [c for c in _zw if _ek(c) <= min(_ek(o) for o in _zw) + 100]
+                        _seiten = set()
+                        for c in _zw:
+                            e_ = max(c["segs"], key=lambda x: x["s1"]) if rechts else min(c["segs"], key=lambda x: x["s0"])
+                            n_ = e_["nodes"][-1] if rechts else e_["nodes"][0]
+                            if n_ not in SD: _seiten.add(0); continue
+                            s_n = SD[n_][0]; da_, db_ = d_at(a_, s_n), d_at(b_, s_n)
+                            # Herkunft: der Knoten selbst oder das ferne Ende der Schräge(n), die dort ansetzen (seitlicher Zulauf)
+                            _ds = [SD[n_][1]] + [SD[m_][1] for m_ in _diag_an.get(n_, []) if m_ in SD]
+                            _sx = {1 if d_ > max(da_, db_) else -1 if d_ < min(da_, db_) else 0 for d_ in _ds} - {0}
+                            _seiten.add(_sx.pop() if len(_sx) == 1 else 0)
+                        if len(_seiten) != 1 or 0 in _seiten: continue
+                        if (a_["lane"] - b_["lane"]) * next(iter(_seiten)) > 0: continue   # a_ liegt auf der Herkunftsseite: bleibt
+                        # beide erreichen den Planrand: ihr äusserstes Stück ist dort abgeschnitten (Ausschnittsgrenze)
+                        if not all((max(c["segs"], key=lambda x: x["s1"])["cut1"] if rechts else min(c["segs"], key=lambda x: x["s0"])["cut0"])
+                                   for c in (a_, b_)): continue
+                        s_r = min(a_["s1"], b_["s1"]) - 5 if rechts else max(a_["s0"], b_["s0"]) + 5
+                        if abs(d_at(a_, s_r) - d_at(b_, s_r)) >= _pm: continue
+                        ss = sorted(a_["segs"], key=lambda x: x["s0"], reverse=rechts)
+                        teil = []
+                        for sg in ss:
+                            teil.append(sg)
+                            inn_ = sg["nodes"][0] if rechts else sg["nodes"][-1]
+                            dg_ = _diag_an.get(inn_, [])
+                            if not dg_: continue
+                            if all(m_ in _bn for m_ in dg_): continue      # Spurwechsel der Doppelspur: Randstück geht weiter
+                            break
+                        else:
+                            continue
+                        if len(teil) == len(ss): continue
+                        # Ende des Randstücks = Knoten mit fremder Schräge; das Stück bis dahin gehört dazu, nicht weiter
+                        letzte_ = teil[-1]; inn_ = letzte_["nodes"][0] if rechts else letzte_["nodes"][-1]
+                        if not all(m_ in _bn for m_ in _diag_an.get(inn_, [])):
+                            teil = teil[:-1]
+                            if not teil: continue
+                        rest = [sg for sg in a_["segs"] if sg not in teil]
+                        t0_, t1_ = min(x["s0"] for x in teil), max(x["s1"] for x in teil)
+                        ziel = b_["lane"] + (1 if a_["lane"] > b_["lane"] else -1)
+                        if not _weg_frei(a_, ziel, t0_, t1_): continue
+                        neu = dict(id=max(c["id"] for c in C) + 1, segs=teil, s0=t0_, s1=t1_, pts=np.vstack([x["p"] for x in teil]), lane=ziel)
+                        neu["pts"] = neu["pts"][neu["pts"][:, 0].argsort()]
+                        a_["segs"] = rest; a_["s0"] = min(x["s0"] for x in rest); a_["s1"] = max(x["s1"] for x in rest)
+                        a_["pts"] = np.vstack([x["p"] for x in rest]); a_["pts"] = a_["pts"][a_["pts"][:, 0].argsort()]
+                        C.append(neu)
+                        KOMPAKT_HOME[teil[-1]["nodes"][0] if rechts else teil[-1]["nodes"][-1]] = ziel     # Weiche auf der Ebene des Randstücks
+                        BUENDEL_KOMPAKT.append(("doppelspur_rand", a_["lane"], ziel, round(t0_), round(t1_)))
+                        _done = True; break
+                    if _done: break
+                if _done: break
+            if not _done: break
     # kurze Stücke (≤ 200 m, keine Hauptgleise), die über Schrägen oder direkt an einem verschobenen Gleis hängen und deren
     # Nachbarn alle auf einer Seite liegen, rücken auf die nächste Nachbarebene (sonst Badewanne, Aarau West Way 34012966)
     if BUENDEL_KOMPAKT:
@@ -2472,6 +2550,7 @@ for sg in segs:
 # inneren Endes bleiben, statt per Schätzung auf einem fremden Gleis zu landen
 LAT_CUT = {}
 LAT_CUR = {}
+NG_SEITLICH = set()     # R5b: Verzweigungen seitlich auslaufender Nebengleise, die eine Ebene nach aussen gerückt sind
 LAT_OWN = {}
 EDGE_LONG = set()   # Regel 28c
 PAX_SIDE = set()    # Regel 15b: Hauptgleis läuft seitlich aus -> Abgang am Gleisende        # Regel 28: nur das auslaufende Gleis wird an den Rand gezogen, nicht andere Gleise am selben Knoten
@@ -2545,6 +2624,23 @@ for sg in segs:
                 if len(nxt) != 1: break
                 chainnodes.append(cur); seg_ = nxt[0]
                 cur = seg_["nodes"][-1] if seg_["nodes"][0] == cur else seg_["nodes"][0]
+            # R5b (2.12.2026, Rothrist Industriegleis Nord, ohne Handlinien): endet der Weg nach innen an einer Verzweigung
+            # der Nebengleise (nicht auf einem Gleis) und läge sie dort auf der Ebene eines fremden durchgehenden Gleises,
+            # rückt sie eine Ebene nach aussen (Seite des Abgangs) – sonst liegt die Anlage unsichtbar auf dem Gleis
+            # (Gleis auf Gleis) und der Pfeil scheint aus diesem Gleis zu kommen. cfg «nebengleis_seitlich_aus».
+            if CFG.get("nebengleis_seitlich_aus", True) and cur not in cand and not sg["pax"] and cur in home and cur in SD:
+                _lc = int(round(home[cur]))
+                _bel = [c for c in C if c["lane"] == _lc and c["s0"] - 5 <= SD[cur][0] <= c["s1"] + 5
+                        and not any(cur in x["nodes"] for x in c["segs"])]
+                if _bel and abs(home[cur] - _lc) < 0.01:
+                    _sgn = 1 if SD[nc][1] > d_at(_bel[0], SD[cur][0]) else -1
+                    # erste freie Ebene nach aussen über die Länge der Weichenstrasse(n) an der Verzweigung
+                    _gs = [x for o in segs if not o["flat"] and cur in (o["nodes"][0], o["nodes"][-1]) for x in (o.get("group") or [o])]
+                    _r0 = min([x["s0"] for x in _gs] + [SD[cur][0]]); _r1 = max([x["s1"] for x in _gs] + [SD[cur][0]])
+                    _ziel = next((_lc + _sgn * k_ for k_ in (1, 2, 3) if not any(
+                        c["lane"] == _lc + _sgn * k_ and min(c["s1"], _r1) - max(c["s0"], _r0) > 0 for c in C)), _lc + _sgn)
+                    home[cur] = _ziel; NG_SEITLICH.add(cur)
+                    print(f"R5b Nebengleis seitlich: Verzweigung {cur} von Ebene {_lc} auf {_ziel} (Way {sg['way']})")
             for m in chainnodes:
                 LAT_CUT[m] = SD[cur][0]; home[m] = home[cur]; LAT_CUR[m] = cur
 
@@ -2645,6 +2741,44 @@ for g in groups:
         e0, e1 = Xm_inv(xa_p), Xm_inv(xb_p)
         ddx = Xm(e1) - Xm(e0); ddy = LY(lb) - LY(la)
         L_ = math.hypot(ddx, ddy); diag_dir[n] = (ddx / L_, ddy / L_)
+STUMPEN_DIAG = set()
+# R5b (2.12.2026): ein seitlicher Abgang beginnt «direkt am inneren Ende» (LAT_CUR) – liegt dieses Ende als Weiche auf
+# einer Diagonale (eigene Längslage oben gesetzt), rücken die abgeschnittenen Knoten mit (sonst loses Stück dahinter,
+# Rothrist Industriegleis Nord). cfg «nebengleis_seitlich_aus».
+if CFG.get("nebengleis_seitlich_aus", True):
+    for m_, c_ in LAT_CUR.items():
+        if c_ in NG_SEITLICH and c_ in xs_over and m_ in xs_over and abs(xs_over[m_] - xs_over[c_]) > 0.5 and xs_over[m_] == LAT_CUT.get(m_):
+            xs_over[m_] = xs_over[c_]
+    # Stumpen, der an einer Weiche auf einer Nebengleis-Diagonale hängt (Weiche dort neu in x gelegt), beginnt an der Weiche
+    # und läuft als kurzer Stumpen in seiner Richtung – sonst liegt er auf der falschen Seite seiner Weiche und überdeckt sich
+    # (Rothrist Stumpengleis 773837139/140). Nur tote Äste (Nebengleise, Knoten mit höchstens zwei Gleisen). cfg «stumpen_diag_px».
+    _deg = collections.Counter(n_ for sg in segs for n_ in (sg["nodes"][0], sg["nodes"][-1]))
+    for w_ in [n_ for n_ in diag_dir if n_ in xs_over and n_ in SD]:
+        dx_ = xs_over[w_] - SD[w_][0]
+        if abs(dx_) < 1.0: continue
+        for st_ in [o for o in segs if w_ in (o["nodes"][0], o["nodes"][-1])]:
+            g_ = st_.get("group") or [st_]
+            if st_["pax"] or not (g_[0]["nodes"][0] == w_ or g_[-1]["nodes"][-1] == w_): continue
+            ast_, rand_, ok_ = [], [w_], True
+            seen_ = {w_}; cur_segs = [st_]
+            while cur_segs and ok_:
+                o = cur_segs.pop()
+                for m_ in (o["nodes"][0], o["nodes"][-1]):
+                    if m_ in seen_: continue
+                    seen_.add(m_)
+                    if _deg[m_] > 2 or m_ in LAT_CUR: ok_ = False; break
+                    ast_.append(m_)
+                    cur_segs += [x for x in segs if x is not o and m_ in (x["nodes"][0], x["nodes"][-1])]
+                if any(x["pax"] for x in cur_segs): ok_ = False
+            if ok_ and ast_ and len(ast_) <= 6:
+                # als kurzer Stumpen in seiner Richtung ab der Weiche (kartographisch gekürzt, Daniel 20.11.)
+                o_ = {m_: SD[m_][0] - SD[w_][0] for m_ in ast_}
+                if not (all(v > 0 for v in o_.values()) or all(v < 0 for v in o_.values())): continue
+                om_ = max(abs(v) for v in o_.values()); sg_ = 1 if next(iter(o_.values())) > 0 else -1
+                Lp_ = CFG.get("stumpen_diag_px", 18.0)
+                s_e = Xm_inv(Xm(xs_over[w_]) + sg_ * Lp_)
+                for m_, v_ in o_.items(): xs_over[m_] = xs_over[w_] + abs(v_) / om_ * (s_e - xs_over[w_]); STUMPEN_DIAG.add(m_)
+                print(f"R5b Stumpen an Diagonal-Weiche {w_}: {len(ast_)} Knoten als {Lp_:.0f}-px-Stumpen")
 
 # ------------------------------------------------------ 5. Zeichnen
 s_lo = min(c["s0"] for c in C); s_hi = max(c["s1"] for c in C)
@@ -3132,6 +3266,37 @@ if CFG.get("schiebebuehne", False):
         _col = MS_BRAUN if tv.get("schmal") or tv["tags"].get("spur") not in (None, "1435") else "#008a37"
         SCHIEBE_SVG.append(f'<path d="M{_x:.1f},{min(_ys):.1f}L{_x:.1f},{max(_ys):.1f}" fill="none" stroke="{_col}" stroke-width="1.6" stroke-dasharray="4 3"/>')
         if ARGS.dbg: print("SCHIEBEBUEHNE", tv["way"], len(dep), "Depotgleise", round(s_a), round(s_b))
+# R5b (2.12.2026, Rothrist West, REGELN 1.9): Schräge durch die Weiche. Wechselt ein Gleis an einer Weiche die Ebene, an
+# der ein Spurwechsel (einzelne Schräge) von der Gegenseite her in dieselbe Richtung ankommt, ist das eine durchgehende
+# Schräge: Spurwechsel und Ebenenwechsel liegen auf einer Geraden, das dritte (waagrechte) Gleis mündet ausgerundet in die
+# Schräge. Vorher endete der Spurwechsel ausgerundet auf der Ebene und der Ebenenwechsel begann gleich wieder (Knick,
+# Knubbel). Nur wenn an der Weiche genau diese drei Gleise hängen. cfg «schraeg_durch_weiche» (Standard an).
+SCHRAEG_DURCH = {}
+if CFG.get("schraeg_durch_weiche", True):
+    _an = collections.defaultdict(list)
+    for sg in segs:
+        for e_ in (0, 1): _an[sg["nodes"][-1 if e_ else 0]].append((sg, e_))
+    for n_, L_ in _an.items():
+        if len(L_) != 3 or n_ in diag_dir or n_ not in home: continue
+        fl_ = [(sg, e_) for sg, e_ in L_ if sg["flat"] and sg["id"] in seglane]
+        dg_ = [(sg, e_) for sg, e_ in L_ if not sg["flat"] and len(sg.get("group") or [sg]) == 1]
+        if len(fl_) != 2 or len(dg_) != 1: continue
+        yn_ = Y(home[n_])
+        wechsel = [(sg, e_) for sg, e_ in fl_ if abs(Y(seglane[sg["id"]]) - yn_) > 0.5]
+        gerade = [(sg, e_) for sg, e_ in fl_ if abs(Y(seglane[sg["id"]]) - yn_) <= 0.5]
+        if len(wechsel) != 1 or len(gerade) != 1: continue
+        (sw_, ew_), (sd_, ed_), (sh_, eh_) = wechsel[0], dg_[0], gerade[0]
+        m_ = sd_["nodes"][0] if ed_ else sd_["nodes"][-1]          # anderes Ende des Spurwechsels
+        if m_ not in home: continue
+        yw_ = Y(seglane[sw_["id"]]); yd_ = Y(home[m_])
+        # Gegenseite (Spurwechsel kommt von unten, Ebenenwechsel geht nach oben oder umgekehrt) und Gegenrichtung in x:
+        # der Ebenenwechsel läuft vom Knoten weg (ew_ = 0: nach rechts), der Spurwechsel kommt von der anderen Seite
+        if (yw_ - yn_) * (yd_ - yn_) >= 0: continue
+        if ew_ == ed_ or ew_ == eh_: continue
+        if abs(abs(yd_ - yn_) - abs(yd_ - yn_)) > 0.5 or abs(yd_ - yn_) > 2.1 * CFG["lane_px"]: continue
+        SCHRAEG_DURCH[n_] = dict(flach=sw_["id"], diag=sd_["id"], gerade=sh_["id"], rechts=(ew_ == 0),
+                                 hoch=(-1 if yw_ < yn_ else 1))
+    if SCHRAEG_DURCH: print("R5b Schräge durch die Weiche:", sorted(SCHRAEG_DURCH))
 STUB_SRC = []
 NETZ_X = {}         # HT-R: Knotenlage im Netzmodell = gezeichneter Abzweig (siehe from_diag-Zweig)
 DBG = []
@@ -3168,19 +3333,57 @@ for sg in segs:
         y = Y(seglane[sg["id"]])
         d = ""
         xa, xb = x0, x1
+        # R5b (2.12.2026, Rothrist West): Ebenenwechsel an einer Weiche, an der ein Spurwechsel von der anderen Seite in
+        # dieselbe Richtung ankommt (SCHRAEG_DURCH): die Schräge läuft gerade durch die Weiche weiter (kein Knick/Knubbel)
+        _c0 = SCHRAEG_DURCH.get(n0) if (abs(y0 - y) > 0.5 and SCHRAEG_DURCH.get(n0, {}).get("flach") == sg["id"]) else None
+        _c1 = SCHRAEG_DURCH.get(n1) if (abs(y1 - y) > 0.5 and SCHRAEG_DURCH.get(n1, {}).get("flach") == sg["id"]) else None
+        _t60 = math.tan(math.radians(CFG['sw_angle'])); _r = CFG["sw_radius"]
         if abs(y0 - y) > 0.5:
-            _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y1 - y) <= 0.5) else (x1 - x0) - 2   # r49: ganze Länge nutzen, wenn das andere Ende gerade ist
-            run = min(max(abs(y0 - y) / math.tan(math.radians(CFG['sw_angle'])), 14) + 6, _cap)
-            d += scurve(x0, y0, x0 + run, y); xa = x0 + run
+            if _c0:
+                px_ = x0 - _r; xr_ = px_ + abs(y - y0) / _t60; Lr_ = math.hypot(xr_ - px_, y - y0); ux_, uy_ = (xr_ - px_) / Lr_, (y - y0) / Lr_
+                d += f"M{px_:.1f},{y0:.1f}L{xr_ - ux_ * _r:.1f},{y - uy_ * _r:.1f}Q{xr_:.1f},{y:.1f} {xr_ + _r:.1f},{y:.1f}"; xa = xr_ + _r
+            else:
+                _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y1 - y) <= 0.5) else (x1 - x0) - 2   # r49: ganze Länge nutzen, wenn das andere Ende gerade ist
+                run = min(max(abs(y0 - y) / _t60, 14) + 6, _cap)
+                d += scurve(x0, y0, x0 + run, y); xa = x0 + run
         if abs(y1 - y) > 0.5:
-            _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y0 - y) <= 0.5) else (x1 - x0) - 2
-            run = min(max(abs(y1 - y) / math.tan(math.radians(CFG['sw_angle'])), 14) + 6, _cap)
-            xb = x1 - run
-        d += f"M{xa:.1f},{y:.1f}H{xb:.1f}"
-        if xb < x1: d += scurve(xb, y, x1, y1)
+            if _c1:
+                px_ = x1 + _r; xr_ = px_ - abs(y - y1) / _t60
+                xb = xr_ - _r
+            else:
+                _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y0 - y) <= 0.5) else (x1 - x0) - 2
+                run = min(max(abs(y1 - y) / _t60, 14) + 6, _cap)
+                xb = x1 - run
+        # R5b: drittes Gleis der Weiche (waagrecht) mündet ausgerundet in die durchgehende Schräge
+        _g = next(((m_, v_) for m_, v_ in SCHRAEG_DURCH.items() if v_["gerade"] == sg["id"] and m_ in (n0, n1)), None)
+        _gz = ""
+        if _g and not _c0 and not _c1:
+            m_, v_ = _g; px_ = (x1 - _r) if v_["rechts"] else (x0 + _r); sx_ = 1 if v_["rechts"] else -1
+            ux_, uy_ = sx_ * math.cos(math.radians(CFG["sw_angle"])), v_["hoch"] * math.sin(math.radians(CFG["sw_angle"]))
+            if v_["rechts"] and m_ == n1 and xb - xa > 2 * _r:
+                xb = px_ - _r; _gz = f"Q{px_:.1f},{y:.1f} {px_ + ux_ * _r:.1f},{y + uy_ * _r:.1f}"
+            elif not v_["rechts"] and m_ == n0 and xb - xa > 2 * _r:
+                xa = px_ + _r; d += f"M{px_ + ux_ * _r:.1f},{y + uy_ * _r:.1f}Q{px_:.1f},{y:.1f} {xa:.1f},{y:.1f}"; d += f"H{xb:.1f}"
+                xa = None
+        if xa is not None: d += f"M{xa:.1f},{y:.1f}H{xb:.1f}" + _gz
+        if _c1:
+            Lr_ = math.hypot(px_ - xr_, y1 - y); ux_, uy_ = (px_ - xr_) / Lr_, (y1 - y) / Lr_
+            d += f"Q{xr_:.1f},{y:.1f} {xr_ + ux_ * _r:.1f},{y + uy_ * _r:.1f}L{px_:.1f},{y1:.1f}"
+        elif xb < x1 and not _gz: d += scurve(xb, y, x1, y1)
     else:
         g = sg["group"]
-        if len(g) == 1:
+        _sd = next(((m_, v_) for m_, v_ in SCHRAEG_DURCH.items() if v_["diag"] == sg["id"] and m_ in (n0, n1)), None) if len(g) == 1 else None
+        if _sd:
+            # R5b: Spurwechsel endet ohne Ausrundung genau dort, wo der Ebenenwechsel als Gerade weiterläuft
+            m_, v_ = _sd; _t60 = math.tan(math.radians(CFG["sw_angle"])); _r = CFG["sw_radius"]
+            xm_, ym_ = (x1, y1) if m_ == n1 else (x0, y0); xo_, yo_ = (x0, y0) if m_ == n1 else (x1, y1)
+            px_ = xm_ - _r if v_["rechts"] else xm_ + _r; run_ = abs(ym_ - yo_) / _t60
+            xs_ = px_ - run_ if v_["rechts"] else px_ + run_
+            L_ = math.hypot(px_ - xs_, ym_ - yo_); ux_, uy_ = (px_ - xs_) / L_, (ym_ - yo_) / L_
+            sx_ = 1 if v_["rechts"] else -1
+            d = (f"M{xo_:.1f},{yo_:.1f}H{xs_ - sx_ * _r:.1f}Q{xs_:.1f},{yo_:.1f} {xs_ + ux_ * _r:.1f},{yo_ + uy_ * _r:.1f}"
+                 f"L{px_:.1f},{ym_:.1f}")
+        elif len(g) == 1:
             p = sg["p"]; dm = (p[0, 1] + p[-1, 1]) / 2
             sm = p[np.argmin(np.abs(p[:, 1] - dm)), 0]   # dort wechselt das echte Gleis die Seite
             _need = abs(y1 - y0) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"] + 2
@@ -3206,7 +3409,16 @@ for sg in segs:
             # Override knoten_x gilt auch für Enden einer Weichenstrasse (Olten Ostknoten 14.10.)
             if str(ga) in OVR.get("knoten_x", {}): xa = xpos(ga, g[0]["s0"])
             if str(gb) in OVR.get("knoten_x", {}): xb = xpos(gb, g[-1]["s1"])
-            if "anchors" in sg:
+            # R5b: seitlich abgeschnittenes Ende einer Weichenstrasse beginnt am inneren Ende (LAT_CUR), wie sein Pfeil;
+            # ein gekürzter Stumpen an einer Diagonal-Weiche (STUMPEN_DIAG) beginnt an der Weiche (Rothrist 773837140)
+            if CFG.get("nebengleis_seitlich_aus", True):
+                _ngg = not any(x_["pax"] for x_ in g)
+                _stz = _ngg and (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG)       # Stumpen an einer Diagonal-Weiche
+                if LAT_CUR.get(ga) in NG_SEITLICH or (_stz and (ga in diag_dir or ga in STUMPEN_DIAG)): xa = xpos(ga, g[0]["s0"])
+                if LAT_CUR.get(gb) in NG_SEITLICH or (_stz and (gb in diag_dir or gb in STUMPEN_DIAG)): xb = xpos(gb, g[-1]["s1"])
+            if (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
+                d = f"M{xa:.1f},{ya:.1f}H{xb:.1f}"         # R5b: gekürzter Stumpen auf einer Ebene
+            elif "anchors" in sg:
                 P_ = [(X(s_), Y(l_)) for s_, l_ in sg["anchors"]]
                 r = CFG["sw_radius"]
                 (ax, ay), (bx, by) = P_[0], P_[1]
@@ -4200,6 +4412,8 @@ def _rund_stub(d_):
     if not m_: return d_
     x0_, y0_, x1_, y1_ = map(float, m_.groups())
     if (round(x1_, 1), round(y1_, 1)) not in _stub_end or abs(y1_ - y0_) < 2 or (round(x1_, 1), round(y1_, 1)) in _no_round: return d_
+    # R5b: Pfeil am Ende einer nach aussen gerückten Nebengleis-Strasse sitzt an deren Ecke – nicht ausrunden (sonst Doppelung)
+    if any(abs(x0_ - xpos(c_, SD[c_][0])) < 1.5 and abs(y0_ - ypos(c_)) < 1.5 for c_ in NG_SEITLICH if c_ in SD and c_ in home): return d_
     L_ = math.hypot(x1_ - x0_, y1_ - y0_); r_ = min(6.0, L_ * 0.45); sx_ = 1 if x1_ >= x0_ else -1
     return (f"M{x0_ - sx_ * r_:.1f},{y0_:.1f}Q{x0_:.1f},{y0_:.1f} {x0_ + (x1_ - x0_) * r_ / L_:.1f},{y0_ + (y1_ - y0_) * r_ / L_:.1f}"
             f"L{x1_:.1f},{y1_:.1f}")
@@ -5641,10 +5855,107 @@ def _u_abgang(x, y, end, dy, sg, n):
     EXITS.append((xen - arr * 10, yen + (-14 if dy < 0 else 30), exit_ref(sg), "end" if arr > 0 else "start", exit_town(sg, n)))
     if sg["id"] in GUETER: GUETER_LBL.add((exit_ref(sg), exit_town(sg, n))); out.append(_gueter_pfeil(xen, yen, math.atan2(vy_, vx_)))
     U_INFO.append(dict(x=x, y=y, yt=yt, arr=arr, dy=dy, n=n, winkel=th_g))
-for x, y, end, dy, sg, n in SIDE:
+# R5b (2.12.2026, REGELN 2.5 «Kreuzungsort nach OSM» / 2.7, Daniel zu Rothrist Ost: 450 nach Olten über die 453, «Lücke genau
+# dort, wo OSM-layer sich unterscheiden»): ein seitlicher Abgang, der in OSM ein gezeichnetes Gleis ohne gemeinsamen Knoten
+# kreuzt, kreuzt es im Plan auf dem gezeichneten Stück genau dieses Ways (nicht auf dem Nachbarstück mit anderer Ebene) –
+# der Abgang läuft dazu auf seiner Ebene weiter und steigt erst so spät, dass die Schräge dort durchgeht (nur später, nie
+# früher; nur wenn die Ebene bis dorthin frei ist). Abgänge derselben Strecke zur selben Seite (Bündel) steigen parallel im
+# Abstand ihrer Ebenen (Querabstand = Ebenenabstand davor). Der Warp gibt dem gekreuzten Stück Platz für alle Schrägen
+# (SIDE_KREUZ_REQ). cfg «abgang_kreuzort» (Standard an).
+SIDE_SHIFT = {}; SIDE_KREUZ = []; SIDE_KREUZ_REQ = []
+if CFG.get("abgang_kreuzort", True) and SIDE:
+    try:
+        from shapely.geometry import LineString as _LSk
+        _TANk = math.tan(math.radians(CFG.get("sw_angle", 60))); _mk = CFG.get("abgang_kreuz_rand_px", 5.0)
+        def _wgeo(w_):
+            q_ = [P[m_] for m_ in ways[w_]["nodes"] if m_ in P] if w_ in ways else []
+            return _LSk(q_) if len(q_) > 1 else None
+        def _lag(t_):
+            try: lay_ = float(t_.get("layer", 0) or 0)
+            except ValueError: lay_ = 0.0
+            return lay_ + (1 if t_.get("bridge") not in (None, "no") else 0) - (1 if t_.get("tunnel") not in (None, "no") else 0)
+        # gezeichnete waagrechte Stücke: (y, xa, xb, sg)
+        _hor = []
+        for s2 in segs:
+            if not s2["flat"] or s2["id"] not in seglane: continue
+            a_, b_ = s2["nodes"][0], s2["nodes"][-1]
+            if a_ not in SD or b_ not in SD: continue
+            xa_, xb_ = sorted((xpos(a_, s2["s0"]), xpos(b_, s2["s1"])))
+            _hor.append((Y(seglane[s2["id"]]), xa_, xb_, s2))
+        _soll = {}
+        for k_, (x, y, end, dy, sg, n) in enumerate(SIDE):
+            if n in U_ABGANG or sg["way"] in ZEICHNEN_PORT: continue
+            dx_ = -(1 - 2 * end); g_ = _wgeo(sg["way"])
+            if g_ is None: continue
+            x_req = x
+            for y2_, xa_, xb_, s2 in _hor:
+                if (y2_ - y) * dy < 1 or s2["way"] == sg["way"]: continue
+                if set(ways.get(s2["way"], {}).get("nodes", [])) & set(ways[sg["way"]]["nodes"]): continue
+                g2_ = _wgeo(s2["way"])
+                if g2_ is None or not g_.crosses(g2_): continue
+                xc_ = x_req + dx_ * abs(y2_ - y) / _TANk
+                lo_, hi_ = xa_ + _mk, xb_ - _mk
+                SIDE_KREUZ.append(dict(k=k_, way=sg["way"], ueber=s2["way"], y=y2_, xa=xa_, xb=xb_,
+                                       niveau=(_lag(sg["tags"]), _lag(s2["tags"]))))
+                if dx_ > 0 and xc_ < lo_: x_req = lo_ - abs(y2_ - y) / _TANk
+                if dx_ < 0 and xc_ > hi_: x_req = hi_ + abs(y2_ - y) / _TANk
+            _soll[k_] = x_req
+        # Bündel: Abgänge derselben Strecke (ref, Ziel) zur selben Seite, Starts höchstens 3 Ebenen und 120 px auseinander
+        _grp = collections.defaultdict(list)
+        for k_ in _soll:
+            x, y, end, dy, sg, n = SIDE[k_]
+            _grp[(end, dy, exit_ref(sg), exit_town(sg, n))].append(k_)
+        for (end, dy, _r, _t), ks_ in _grp.items():
+            if len(ks_) < 2: continue
+            dx_ = -(1 - 2 * end)
+            ks_ = sorted(ks_, key=lambda k_: -dy * SIDE[k_][1])          # zuerst das Gleis auf der Seite, zu der der Abgang geht
+            if max(SIDE[k_][1] for k_ in ks_) - min(SIDE[k_][1] for k_ in ks_) > 3.1 * CFG["lane_px"]: continue
+            if max(_soll[k_] for k_ in ks_) - min(_soll[k_] for k_ in ks_) > 120: continue
+            # vorne liegendes Gleis so spät, dass jedes folgende Gleis nicht früher als gefordert steigt
+            off_ = [0.0]
+            for a_, b_ in zip(ks_, ks_[1:]): off_.append(off_[-1] + abs(SIDE[b_][1] - SIDE[a_][1]) / _TANk)
+            x0_ = max((dx_ * (_soll[k_] - dx_ * o_) for k_, o_ in zip(ks_, off_))) * dx_
+            for k_, o_ in zip(ks_, off_): _soll[k_] = x0_ + dx_ * o_
+        # Ebene bis zum neuen Steigpunkt frei? sonst bleibt der Abgang, wo er war
+        for k_, xs_ in _soll.items():
+            x, y, end, dy, sg, n = SIDE[k_]
+            dx_ = -(1 - 2 * end)
+            if (xs_ - x) * dx_ < 0.5: continue
+            lo_, hi_ = sorted((x, xs_))
+            if any(abs(y2_ - y) < 0.5 and s2 is not sg and min(xb_, hi_ + 3) - max(xa_, lo_ - 3) > 1 and
+                   not ({s2["nodes"][0], s2["nodes"][-1]} & {sg["nodes"][0], sg["nodes"][-1]})
+                   for y2_, xa_, xb_, s2 in _hor):
+                print(f"R5b Abgang Way {sg['way']}: Ebene bis x {xs_:.0f} belegt, Kreuzungsort nicht verschoben"); continue
+            SIDE_SHIFT[k_] = xs_
+        for kz_ in SIDE_KREUZ:
+            xs_ = SIDE_SHIFT.get(kz_["k"], SIDE[kz_["k"]][0]); x, y, end, dy, sg, n = SIDE[kz_["k"]]
+            kz_["x"] = xs_ + (-(1 - 2 * end)) * abs(kz_["y"] - y) / _TANk
+        # Warp: das gekreuzte Stück braucht Platz für alle Schrägen, die es kreuzen (Bündel im Querabstand)
+        _jw = collections.defaultdict(list)
+        for kz_ in SIDE_KREUZ: _jw[kz_["ueber"]].append(kz_)
+        for w_, L_ in _jw.items():
+            s2 = next((s for s in segs if s["way"] == w_ and s["flat"]), None)
+            if s2 is None: continue
+            need_ = (len(L_) - 1) * CFG["lane_px"] / math.sin(math.radians(CFG.get("sw_angle", 60))) + 2 * _mk + 4
+            SIDE_KREUZ_REQ.append((s2["s0"], s2["s1"], need_, 2.0))
+        if SIDE_SHIFT or SIDE_KREUZ:
+            print("R5b Abgang-Kreuzort:", [(SIDE[k_][4]["way"], round(SIDE[k_][0]), round(v_)) for k_, v_ in SIDE_SHIFT.items()],
+                  [(k_["way"], k_["ueber"], round(k_["x"]), round(k_["xa"]), round(k_["xb"])) for k_ in SIDE_KREUZ])
+    except Exception as _e:
+        print("R5b Abgang-Kreuzort: Fehler", _e)
+for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
     if n in U_ABGANG:
         _u_abgang(x, y, end, dy, sg, n); continue
     _fil = False
+    if _k_side in SIDE_SHIFT:
+        # Abgang läuft auf seiner Ebene bis zum Steigpunkt weiter, ausgerundet in die Schräge (R5b)
+        _xs = SIDE_SHIFT[_k_side]; dx_ = -(1 - 2 * end); r_ = 9.0
+        x0_ = x
+        xf_, yf_ = _xs + dx_ * 0.5 * r_, y + dy * 0.866 * r_
+        _dz = f"M{x0_:.1f},{y:.1f}H{_xs - dx_ * r_:.1f}Q{_xs:.1f},{y:.1f} {xf_:.1f},{yf_:.1f}"
+        D_ID.append(({"data-w": int(sg["way"])}, _dz))
+        out.append(f'<path d="{_dz}" stroke="{black if sg["id"] in GUETER else green}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" fill="none"/>')
+        x, y = xf_, yf_; _fil = True
     if sg["way"] in ZEICHNEN_PORT:
         x, y = ZEICHNEN_PORT[sg["way"]]; _fil = True
     _n_in = sg["nodes"][0 if end else -1]; _r45f = False
@@ -6216,6 +6527,7 @@ for e in PLAT:
     ps_ = [project(xy(g))[0] for g in e["geometry"]]
     a_, b_ = max(min(ps_), CFG["s_min"]), min(max(ps_), CFG["s_max"])
     if b_ - a_ > 20: REQ.append((a_, b_, 0.6 * (b_ - a_) * CFG["px_per_m"], 0.0))
+REQ.extend(SIDE_KREUZ_REQ if "SIDE_KREUZ_REQ" in globals() else [])    # R5b: Platz für Abgang-Schrägen über ein gekreuztes Stück
 for _a, _b, _px in OVR.get("platz", []):      # Override "platz": Mindestbreite zwischen zwei Knoten (Kerzers: Kreuzung)
     if _a in SD and _b in SD: REQ.append((min(SD[_a][0], SD[_b][0]), max(SD[_a][0], SD[_b][0]), _px, 2.0))
 json.dump(dict(req=REQ, s_min=CFG["s_min"], s_max=CFG["s_max"], px_per_m=CFG["px_per_m"], warp_min=CFG.get("warp_min", 0.15), leer_max=CFG.get("leer_max"),

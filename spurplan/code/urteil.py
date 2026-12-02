@@ -2,7 +2,7 @@
 machen, was du schreibst»; Anlass Rothrist–Born: die Prüfungen fanden den Fehler, die Regression sagte «vermutlich besser»).
 
   python3 urteil.py --inventur <inventur.json> --plaene <dir> --seit <commit auf ergebnisse> --abnahmen spurplan/abnahmen.json
-                    --out <dir> [--ref origin/ergebnisse]
+                    --out <dir> [--ref origin/ergebnisse] [--tests <osm_kreuzungen.json mit _tests>]
   python3 urteil.py --freigabe <commit auf ergebnisse>     # vor dem Veröffentlichen: 0 = veröffentlichbar, 1 = nicht
 
 REGELN Kopf «AS». Drei Teile:
@@ -162,6 +162,7 @@ def main():
             print(f"AS: veröffentlichbar ({U['zusammenfassung']})"); sys.exit(0)
         print(f"AS: NICHT veröffentlichen – {U['zusammenfassung']}")
         for z in U["neu_falsch"]: print("  falsch:", z["plan"], z["regel"], z.get("bahnhof") or "", z["text"][:120])
+        for t in U.get("tests_nicht_bestanden", []): print("  Test nicht bestanden:", t["id"], t["plan"], "; ".join(f["text"][:80] for f in t["fehler"][:3]))
         sys.exit(1)
     INV, PL, SEIT, ABN, OUT = arg("--inventur"), arg("--plaene"), arg("--seit"), arg("--abnahmen"), arg("--out")
     os.makedirs(OUT, exist_ok=True)
@@ -196,14 +197,21 @@ def main():
         f_ = [kurz(z) for z in neu_f if z.get("bahnhof") == b]
         if c or f_:
             abgenommen[b] = dict(am=am, offen=sum(c.values()) if c else 0, je_plan=dict(c or {}), falsch=f_)
-    ok = not neu_f
+    # R5b (2.12.2026): verankerte Testfälle (osm_kreuzungen.py --tests, spurplan/tests_plaene.json) – ein gescheiterter Test
+    # heisst nicht veröffentlichbar, wie eine falsche Zeile
+    tests_f = []
+    if arg("--tests") and os.path.exists(arg("--tests")):
+        tests_f = [t for t in json.load(open(arg("--tests"))).get("_tests", []) if not t.get("ok")]
+    ok = not neu_f and not tests_f
     zus = (f"Topologie offen {sum(v['offen'] for v in je_plan.values())} (geeicht) + {sum(v['ungeeicht'] for v in je_plan.values())} ungeeicht; "
            + (f"neu gegen veröffentlicht: {len(neu_f)} falsch, {len(neu_g)} neu gemessen, {len(neu_u)} ungeeicht, {len(neu_pin)} Pins; "
               f"behoben {len(behoben)}" if alt is not None else "kein Vergleich (keine veröffentlichte Inventur)"))
+    if tests_f: zus += f"; Tests NICHT bestanden: {', '.join(t['id'] for t in tests_f)}"
     U = dict(veroeffentlichbar=ok, zusammenfassung=zus, seit=SEIT, geeicht=sorted(GEEICHT), ungeeicht=sorted(UNGEEICHT),
              je_plan=je_plan, abgenommen=abgenommen, plan_geaendert=geaendert,
              neu_falsch=[kurz(z) for z in neu_f], neu_gemessen=[kurz(z) for z in neu_g], neu_ungeeicht=[kurz(z) for z in neu_u],
-             neu_pins=[kurz(z) for z in neu_pin], behoben=[kurz(z) for z in behoben])
+             neu_pins=[kurz(z) for z in neu_pin], behoben=[kurz(z) for z in behoben],
+             tests_nicht_bestanden=[dict(id=t["id"], plan=t["plan"], fehler=t.get("fehler", [])[:10]) for t in tests_f])
     json.dump(U, open(os.path.join(OUT, "urteil.json"), "w"), ensure_ascii=False, indent=1)
     md = [f"# Urteil AS – {'veröffentlichbar' if ok else 'NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)'}", "", zus, ""]
     if neu_f:

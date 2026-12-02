@@ -9,7 +9,7 @@ on:
       label: { description: "Label des Regionalplans Olten", required: false, default: "Region Olten" }
   push:
     branches: [main]
-    paths: ["spurplan/code/bahnhofregister.py", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/code/urteil.py", "spurplan/code/topologie_inventur.py", "spurplan/topologie_hinweise.json", "spurplan/topologie_ausnahmen.json", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/wirkung.py", "spurplan/REGELN.md", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
+    paths: ["spurplan/code/bahnhofregister.py", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/code/urteil.py", "spurplan/code/osm_kreuzungen.py", "spurplan/tests_plaene.json", "spurplan/code/topologie_inventur.py", "spurplan/topologie_hinweise.json", "spurplan/topologie_ausnahmen.json", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/wirkung.py", "spurplan/REGELN.md", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
   workflow_run:
     workflows: ["regionen", "plaene", "pruefstand"]
     types: [completed]
@@ -151,7 +151,7 @@ jobs:
       - name: OSM-Kreuzungen gegen den Plan (R5, 2.12.2026, REGELN 2.5) – OK1 fehlt im Plan, OK2 Niveautrennung ohne Lücke
         run: |
           set +e
-          python3 spurplan/code/osm_kreuzungen.py --plaene /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --json /tmp/seite/osm_kreuzungen.json 2>&1 | tee /tmp/seite/osm_kreuzungen_log.txt | tail -20
+          python3 spurplan/code/osm_kreuzungen.py --plaene /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --json /tmp/seite/osm_kreuzungen.json --tests spurplan/tests_plaene.json 2>&1 | tee /tmp/seite/osm_kreuzungen_log.txt | tail -20
           exit 0
       - name: Topologie-Inventur (T0, 29.11.2026, REGELN Kopf «HT8») – alle Stellen absolut, Karte «Topologie-Inventur»
         run: |
@@ -175,7 +175,7 @@ jobs:
           python3 spurplan/code/urteil.py --selbsttest 2>&1 | tee /tmp/seite/urteil_selbsttest.txt
           st=${PIPESTATUS[0]}
           python3 spurplan/code/urteil.py --inventur /tmp/seite/topologie_inventur/inventur.json --plaene /tmp/seite/plaene \
-            ${SEIT:+--seit $SEIT} --abnahmen spurplan/abnahmen.json --out /tmp/seite/urteil 2>&1 | tee /tmp/seite/urteil_log.txt
+            ${SEIT:+--seit $SEIT} --abnahmen spurplan/abnahmen.json --tests /tmp/seite/osm_kreuzungen.json --out /tmp/seite/urteil 2>&1 | tee /tmp/seite/urteil_log.txt
           rc=${PIPESTATUS[0]}
           echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "st=$st" >> "$GITHUB_OUTPUT"
           exit 0

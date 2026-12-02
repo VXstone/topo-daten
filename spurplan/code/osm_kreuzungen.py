@@ -10,6 +10,11 @@ lag auf dem Nachbarstück, keine Prüfung meldete die fehlende Lücke als solche
   OK2  OSM-Niveautrennung, im Plan Kreuzung ohne Lücke
 
   python3 osm_kreuzungen.py --plaene <dir mit *.svg> --osm <datei|ordner>[,<datei|ordner>…] [--json out.json] [--nur region]
+                            [--tests spurplan/tests_plaene.json]
+
+Tests (R5b, 2.12.2026, Daniel: «data-hand = 0 als Test verankern, dazu ein Test Lücke genau dort, wo OSM-layer sich
+unterscheiden»): Testfälle aus der JSON-Datei, Ergebnis unter «_tests» im --json; urteil.py --tests macht einen
+gescheiterten Test zur Sperre (nicht veröffentlichbar).
 
 --osm: OSM-JSON(.gz) mit «elements» (Way mit nodes + geometry oder Knoten-Elemente); Ordner = alle *.json darin.
 Bahnhofpläne zählen nur Kreuzungen innerhalb der gezeichneten Weichen/Prellböcke (± 60 m), Regionalpläne alle.
@@ -128,6 +133,79 @@ def pruefen(svg, W, WT, N, regional):
     return bef, n_k
 
 
+def gezeichnete_kreuzungen(svg, W, WT, nur_st=None):
+    """Alle Kreuzungen zweier gezeichneter Gleise (ID-Schicht) ohne gemeinsamen OSM-Knoten: [(Punkt, ways_a, ways_b, Lücke?)].
+    nur_st: im Regionalplan nur Linien dieses Bahnhofs (data-st)."""
+    L, _K = osm_ids.lesen(svg)
+    L = [l for l in L if len(l["pts"]) > 1 and l["ways"]]
+    WS = [LineString(q) for q in osm_ids.weiss(svg) if len(q) > 1]
+    G = [LineString(l["pts"]) for l in L]
+    kn = [set(n for w in l["ways"] for n in W.get(w, [])) for l in L]
+    erg = []
+    baum = STRtree(G)
+    for i, a in enumerate(G):
+        for j in baum.query(a):
+            j = int(j)
+            if j <= i or L[i]["ways"] & L[j]["ways"] or kn[i] & kn[j] or not a.crosses(G[j]): continue
+            if nur_st is not None and nur_st not in (L[i]["st"], L[j]["st"]): continue     # Region: Kreuzungen mit Gleisen des Bahnhofs
+            X = a.intersection(G[j])
+            for p in ([X] if X.geom_type == "Point" else [g for g in getattr(X, "geoms", []) if g.geom_type == "Point"]):
+                if any(p.distance(Point(q)) < 0.5 for l in (L[i], L[j]) for q in (l["pts"][0], l["pts"][-1])): continue   # Einmündung
+                erg.append((p, L[i]["ways"], L[j]["ways"], any(g.distance(p) <= 4.0 for g in WS)))
+    return erg, WS
+
+
+def test_luecke_wie_osm(svg, W, WT, nur_st=None):
+    """R5b (Daniel 2.12.2026): Lücke genau dort, wo sich die OSM-Ebenen (layer/bridge/tunnel) unterscheiden.
+    Jede gezeichnete Kreuzung mit verschiedener OSM-Ebene hat eine Lücke, jede mit gleicher keine, und jede Lücke liegt an
+    einer Kreuzung mit verschiedener Ebene."""
+    erg, WS = gezeichnete_kreuzungen(svg, W, WT, nur_st)
+    fehler = []
+    for p, wa, wb, luecke in erg:
+        na, nb = {niveau(WT[w]) for w in wa if w in WT}, {niveau(WT[w]) for w in wb if w in WT}
+        if not na or not nb: continue
+        verschieden = not (na & nb)
+        if verschieden and not luecke:
+            fehler.append(dict(x=round(p.x, 1), y=round(p.y, 1), text=f"Niveautrennung ohne Lücke: {sorted(wa)} × {sorted(wb)}"))
+        if luecke and not verschieden:
+            fehler.append(dict(x=round(p.x, 1), y=round(p.y, 1), text=f"Lücke ohne Niveautrennung: {sorted(wa)} × {sorted(wb)}"))
+    kpts = [p for p, wa, wb, lu in erg if lu]
+    huelle = None
+    if nur_st is not None:
+        from shapely.ops import unary_union
+        Ls, _K = osm_ids.lesen(svg)
+        gs = [LineString(l["pts"]) for l in Ls if l["st"] == nur_st and len(l["pts"]) > 1]
+        huelle = unary_union(gs).buffer(6.0) if gs else None
+    for g in WS:
+        if nur_st is not None and (huelle is None or not huelle.intersects(g)): continue   # Region: nur Lücken an Gleisen des Bahnhofs
+        if not any(g.distance(p) <= 4.0 for p in kpts):
+            c = g.centroid; fehler.append(dict(x=round(c.x, 1), y=round(c.y, 1), text="Lücke ohne Kreuzung"))
+    return fehler, len(erg)
+
+
+def test_ohne_handlinien(svg, nur_st=None):
+    L, _K = osm_ids.lesen(svg)
+    h = [l for l in L if "data-hand" in l["attrs"] and (nur_st is None or l["st"] == nur_st)]
+    return [dict(x=round(l["pts"][0][0], 1), y=round(l["pts"][0][1], 1), text=f"Handlinie (data-hand), Ways {sorted(l['ways'])}") for l in h]
+
+
+def tests_laufen(datei, plaene_dir, W, WT):
+    """Testfälle aus spurplan/tests_plaene.json: [{id, art, plan, bahnhof?}] -> Liste mit ok/fehler"""
+    T = json.load(open(datei)); aus = []
+    for t in T.get("tests", []):
+        f = os.path.join(plaene_dir, t["plan"] + ".svg")
+        if not os.path.exists(f):
+            aus.append(dict(t, ok=False, fehler=[dict(text=f"Plan {t['plan']} fehlt")])); continue
+        svg = open(f).read(); st = t.get("bahnhof") if t["plan"].startswith("region") else None
+        if t["art"] == "ohne_handlinien": fe = test_ohne_handlinien(svg, st); n = None
+        elif t["art"] == "luecke_wie_osm": fe, n = test_luecke_wie_osm(svg, W, WT, st)
+        else: fe, n = [dict(text=f"unbekannte Testart {t['art']}")], None
+        aus.append(dict(t, ok=not fe, fehler=fe, kreuzungen=n))
+        print(f"Test {t['id']:28s} {t['plan']:12s} {'bestanden' if not fe else 'NICHT bestanden'}"
+              + (f" ({n} Kreuzungen)" if n is not None else "") + "".join(f"\n    {x['text']} @ {x.get('x')},{x.get('y')}" for x in fe[:8]))
+    return aus
+
+
 if __name__ == "__main__":
     arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
     W, WT, N = osm_laden(arg("--osm").split(","))
@@ -142,4 +220,7 @@ if __name__ == "__main__":
         alle[plan] = dict(osm_kreuzungen=n, befunde=b); summe.update(x["regel"] for x in b)
         if b or n: print(f"{plan:28s} OSM-Kreuzungen {n:3d}  OK1 {sum(1 for x in b if x['regel'] == 'OK1')}  OK2 {sum(1 for x in b if x['regel'] == 'OK2')}")
     print("gesamt:", dict(summe))
+    if arg("--tests"):
+        alle["_tests"] = tests_laufen(arg("--tests"), arg("--plaene"), W, WT)
+        print("Tests:", sum(1 for t in alle["_tests"] if t["ok"]), "von", len(alle["_tests"]), "bestanden")
     if arg("--json"): json.dump(alle, open(arg("--json"), "w"), ensure_ascii=False, indent=1)

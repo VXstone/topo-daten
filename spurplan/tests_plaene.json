@@ -1,0 +1,25 @@
+{
+ "_zweck": "Verankerte Testfälle (osm_kreuzungen.py --tests, Workflow seite; urteil.py --tests: ein gescheiterter Test = nicht veröffentlichbar). REGELN 2.5 / Kopf «AS».",
+ "tests": [
+  {
+   "id": "rothrist_ohne_hand",
+   "art": "ohne_handlinien",
+   "plan": "rothrist",
+   "seit": "2.12.2026 R5b"
+  },
+  {
+   "id": "rothrist_region_ohne_hand",
+   "art": "ohne_handlinien",
+   "plan": "region",
+   "bahnhof": "rothrist",
+   "seit": "2.12.2026 R5b"
+  },
+  {
+   "id": "rothrist_luecke_wie_osm",
+   "art": "luecke_wie_osm",
+   "plan": "rothrist",
+   "seit": "2.12.2026 R5b"
+  }
+ ],
+ "_region": "Lücken-Test im Regionalplan fehlt noch: die ID-Schicht der Strecken trägt dort teils fremde Ways (Rothrist–Olten: 453-Ways), IDEEN_REVIEW / ID1c."
+}
