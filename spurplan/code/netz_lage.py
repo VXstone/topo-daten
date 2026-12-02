@@ -218,14 +218,42 @@ for i in [i for i in ids if nodes[i]["inset"]]:
                 if g_z and set(grp) <= set(g_z) | set(k for k in grp if not P[k].get("ziel")) and len(g_z) > len(grp):
                     grp = g_z[:6]
             grp = sorted(grp, key=lambda k: P[k]["y"])
-            for k in grp: taken.add(k)
+            # REGELN 4.16 (R5c, 2.12.2026, Daniel: «die Linien sind ab der Verzweigung in Rothrist separat»): erreicht das Bündel aus
+            # einer Austrittsrichtung die Gleiszahl der Strecke nicht und fehlt eine Linie der Strecke, gehören seitliche Abgänge
+            # dieser Linie (andere Austrittsrichtung, aber nach vorn) mit ins Bündel. Sie laufen als eigene Gleise vom Abgang schräg
+            # auf eine eigene Spur neben dem Bündel («Zulauf»); vorher blieben sie freie Pfeile und die Strecke fächerte am Abzweig auf.
+            zu_ = []
+            if L0.get("zulauf_seitlich", CFG.get("zulauf_seitlich", True)) and grp and len(grp) < nt:
+                _rg = {P[k]["ref"] for k in grp}
+                # nur Linien, die am anderen Ende der Strecke weitergehen (Rothrist West: 400 ab Abzweig #31 zum Abgang 400); eine
+                # Linie, die dort endet, verlässt die Region am Bahnhof und behält ihren Pfeil (4.13, Giesshübel 717 nach Wiedikon)
+                _o = e["b"] if e["a"] == i else e["a"]
+                _fehlt = [r_ for r_ in e["refs"] if r_ not in _rg and any(r_ in f_["refs"] for f_ in inc[_o] if f_ is not e)]
+                _zk = [k for sc, k in cand if k not in grp and P[k]["ref"] in _fehlt and P[k]["kind"] == "side" and not P[k].get("u")
+                       and not np.allclose(port_vec(P[k]), v0) and float(port_vec(P[k]) @ v0) > 0]
+                if _zk and all(np.allclose(port_vec(P[k]), port_vec(P[_zk[0]])) for k in _zk):
+                    zu_ = _zk[:nt - len(grp)]
+            for k in grp + zu_: taken.add(k)
             pp = [port_xy(PORTS[i], P[k], cx, cy) for k in grp]
             if len(pp) > 1:            # Abgänge eines Bündels auf eine gemeinsame Front (quer zur Austrittsrichtung) verlängern
                 vn = v0 / np.linalg.norm(v0); fr = max(float(a @ vn) for a, b in pp)
                 pp = [(a + vn * (fr - float(a @ vn)), b) for a, b in pp]
             pts = [a for a, b in pp]
+            _zu = []
+            if zu_:
+                vn = v0 / np.linalg.norm(v0); nr_ = np.array([-vn[1], vn[0]]); fr = max(float(a @ vn) for a in pts)
+                vs_ = port_vec(P[zu_[0]]); vs_ = vs_ / np.linalg.norm(vs_)
+                sg_ = 1.0 if float(vs_ @ nr_) > 0 else -1.0             # Seite, zu der die seitlichen Abgänge laufen
+                c_ = [float(a @ nr_) for a in pts]; c0_ = max(c_) if sg_ > 0 else min(c_)
+                # der Abgang, der weiter vorn liegt, nimmt die nächste Spur (keine Kreuzung der Zuläufe)
+                for j_, k in enumerate(sorted(zu_, key=lambda k: -float(port_xy(PORTS[i], P[k], cx, cy)[1] @ vn))):
+                    sp_ = port_xy(PORTS[i], P[k], cx, cy)[1]
+                    vp_ = vn * fr + nr_ * (c0_ + sg_ * (j_ + 1) * TG)
+                    pts.append(vp_); pp.append((vp_, vp_))       # keine Verlängerungslinie: den Zulauf zeichnet route_geom
+                    grp = grp + [k]; _zu.append(dict(pt=vp_, sp=sp_, vs=vs_))
+                print(f"  {nodes[i]['name']}: seitliche Abgänge {[P[k]['ref'] for k in zu_]} laufen ins Bündel ({len(pts)} Gleise)")
             anchor[(id(e), i)] = dict(off=np.mean(pts, axis=0), v=v0, pts=pts, pax=all(P[k]["pax"] for k in grp), ext=pp, refs=[P[k]["ref"] for k in grp], side=all(P[k]["kind"] == "side" for k in grp),
-                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp])
+                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], zu=_zu)
         elif [k for k in range(len(P)) if k not in taken and P[k]["ref"] in e["refs"]]:
             # Fallback: freier Anschluss derselben Linie
             k0 = [k for k in range(len(P)) if k not in taken and P[k]["ref"] in e["refs"]][0]; v0 = port_vec(P[k0])
@@ -286,6 +314,7 @@ for (eid, i), a_ in anchor.items():
     if r_:
         a_["off"] = rotv(a_["off"], r_); a_["v"] = rotv(a_["v"], r_); a_["pts"] = [rotv(p, r_) for p in a_["pts"]]
         a_["ext"] = [(rotv(p, r_), rotv(q, r_)) for p, q in a_.get("ext", [])]
+        a_["zu"] = [dict(z_, pt=rotv(z_["pt"], r_), sp=rotv(z_["sp"], r_), vs=rotv(z_["vs"], r_)) for z_ in a_.get("zu", [])]
 print("senkrecht:", [nodes[i]["name"] for i in ROT if ROT[i]])
 
 # REGELN 4.12: Stummel seitlicher Abgänge im Spurplan finden (Lage ab der Weiche, Abgangswinkel im Regionalplan)
@@ -347,6 +376,7 @@ if AUTO:
         if r_:
             a_["off"] = rotv(a_["off"], -r_); a_["v"] = rotv(a_["v"], -r_); a_["pts"] = [rotv(p, -r_) for p in a_["pts"]]
             a_["ext"] = [(rotv(p, -r_), rotv(q, -r_)) for p, q in a_.get("ext", [])]
+            a_["zu"] = [dict(z_, pt=rotv(z_["pt"], -r_), sp=rotv(z_["sp"], -r_), vs=rotv(z_["vs"], -r_)) for z_ in a_.get("zu", [])]
     for (eid_, i_), a_ in anchor.items():       # Portrichtung von Hand (Lage port_richtung {"Bahnhof|Linie": Grad im Bahnhof}), Murten 255 (18.10.)
         for k_, wk_ in L0.get("port_richtung", {}).items():
             nm_, rf_ = k_.split("|")
@@ -370,6 +400,7 @@ if AUTO:
         if r_:
             a_["off"] = rotv(a_["off"], r_); a_["v"] = rotv(a_["v"], r_); a_["pts"] = [rotv(p, r_) for p in a_["pts"]]
             a_["ext"] = [(rotv(p, r_), rotv(q, r_)) for p, q in a_.get("ext", [])]
+            a_["zu"] = [dict(z_, pt=rotv(z_["pt"], r_), sp=rotv(z_["sp"], r_), vs=rotv(z_["vs"], r_)) for z_ in a_.get("zu", [])]
     _L = json.load(open(LAGE_F)) if os.path.exists(LAGE_F) else {}
     for n in MAJOR: _L[nodes[n]["name"] + ("" if nodes[n]["inset"] else f" #{n}")] = [round(float(pos[n][0])), round(float(pos[n][1]))]
     _L["drehung_auto"] = {nodes[i]["name"]: round(ROT[i], 1) for i in ROT if ROT[i]}
@@ -1052,10 +1083,31 @@ def route_geom(r):
         if True:
             ls = _lines(pa_, pb_); sc = (_cross(ls), sum(_LSx([tuple(p) for p in l]).length for l in ls))
             if best_ is None or sc < best_[0]: best_ = (sc, ls)
+    # REGELN 4.16 (R5c): Zulauf seitlicher Abgänge – das Gleis beginnt am seitlichen Abgang und läuft in dessen Richtung bis auf
+    # seine Spur neben dem Bündel, dann weiter wie die übrigen Gleise
+    for n_, e_, fe_ in ((na, ea, 0), (nb, eb, -1)):
+        a_ = anchor.get((id(e_), n_))
+        if not a_ or not a_.get("zu"): continue
+        for z_ in a_["zu"]:
+            F_ = pos[n_] + z_["pt"]; SP_ = pos[n_] + z_["sp"]; vs_ = z_["vs"]
+            for l in best_[1]:
+                if float(np.linalg.norm(np.asarray(l[fe_], float) - F_)) > 0.05: continue
+                l_ = list(l) if fe_ == 0 else list(l)[::-1]
+                d_ = np.asarray(l_[1], float) - F_; d_ = d_ / (np.linalg.norm(d_) or 1)      # Richtung der Spur ab der Front
+                M_ = np.array([vs_, -d_]).T
+                try: t_ = np.linalg.solve(M_, F_ - SP_)
+                except np.linalg.LinAlgError: continue
+                Q_ = SP_ + vs_ * t_[0]
+                neu_ = [SP_, Q_] + l_[1:] if t_[0] > 0 and t_[1] <= 0 else [SP_] + l_
+                neu_ = neu_ if fe_ == 0 else neu_[::-1]
+                l[:] = [np.asarray(p_, float) for p_ in neu_]
     def _refs(n, e):
         a_ = anchor.get((id(e), n))
         if not a_ or not a_.get("refs"): return {}
-        return {tuple(np.round(pos[n] + p, 3)): rf for p, rf in zip(a_["pts"], a_["refs"])}
+        d_ = {tuple(np.round(pos[n] + p, 3)): rf for p, rf in zip(a_["pts"], a_["refs"])}
+        for z_ in a_.get("zu", []):          # R5c: Zulauf beginnt am seitlichen Abgang
+            d_[tuple(np.round(pos[n] + z_["sp"], 3))] = d_.get(tuple(np.round(pos[n] + z_["pt"], 3)))
+        return d_
     ra, rb = _refs(na, ea), _refs(nb, eb)
     ref_of = [ra.get(tuple(np.round(l[0], 3))) or rb.get(tuple(np.round(l[-1], 3))) for l in best_[1]]
     if os.environ.get("CDBG") and os.environ["CDBG"] in (nodes[na]["name"], nodes[nb]["name"]):
@@ -1087,6 +1139,23 @@ for n in [n for n in MAJOR if nodes[n]["kind"] == "junction"]:
             JLANE.update({(n, rid): v for rid, v in assign.items()})
             JLANE[(n, id(tr))] = [i - (K - 1) / 2 for i in range(K)]
             print(f"  Spurfolge {nodes[n]['name']} #{n}: " + " | ".join(str(x) for x in lane_ref))
+# REGELN 4.16 (R5c, 2.12.2026): ein Abgang ohne Plan, der gerade hinter einem Abzweig liegt, übernimmt die Querlage seiner Gleise
+# am Abzweig (Rothrist West: die 400 nimmt am Abzweig #31 die Spuren 3/4 des Bündels – ohne das machte sie vor dem Planrand
+# einen Versatz zurück auf die Mitte). Nur bei gerader Strecke (Abgang quer zur Spurachse nicht verschoben), sonst geht der
+# Versatz im Knick auf. Lage-Option «abgang_querlage».
+if L0.get("abgang_querlage", True):
+    for n in [n for n in MAJOR if nodes[n]["kind"] == "exit"]:
+        rs_ = [r for r in routes if n in (r["a"], r["b"])]
+        if len(rs_) != 1: continue
+        r_ = rs_[0]; o_ = r_["b"] if r_["a"] == n else r_["a"]
+        if nodes[o_]["kind"] != "junction" or abs(float(np.mean(JLANE.get((n, id(r_)), [0])))) > 0.01: continue
+        ln_ = JLANE.get((o_, id(r_)))
+        if not ln_ or abs(float(np.mean(ln_))) < 0.01: continue
+        u_ = pos[n] - pos[o_]; u_ = u_ / (np.linalg.norm(u_) or 1)
+        nv_o = np.array([1.0, 0.0]) if VERT(o_) else np.array([0.0, 1.0])
+        if abs(float(u_ @ nv_o)) > 0.02: continue                   # Strecke nicht gerade quer zur Spurachse
+        pos[n] = pos[n] + nv_o * float(np.mean(ln_)) * TG
+        print(f"  Abgang {nodes[n]['name']} #{n}: Querlage vom Abzweig #{o_} übernommen ({float(np.mean(ln_)) * TG:+.1f} px)")
 # Spurwechsel auf freier Strecke (D. Eckenstein 13.10.: "reine Spurwechsel auf der Strecke zeichnen, sind wichtig"):
 # OSM-Verbindungen zwischen zwei Streckengleisen, die in keinem Spurplan liegen, als Diagonale im Streckenbündel
 XO = collections.defaultdict(list)
