@@ -93,6 +93,7 @@ def _ist_gleis(tag):
     col = (_attr(tag, "stroke") or "").lower(); w = float(_attr(tag, "stroke-width") or 0)
     if not col or col in NICHT_COL or col == "none": return False
     if _attr(tag, "stroke-opacity") or _attr(tag, "data-pfeil") is not None: return False
+    if _attr(tag, "data-fluegel") is not None: return False      # Brückensymbol (Flügel, Strich über der Lücke), kein Gleis
     if (_attr(tag, "fill") or "none") not in ("none", ""): return False
     return True, w
 

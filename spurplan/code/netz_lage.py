@@ -2031,8 +2031,18 @@ def _ak_linie(n, po_, l, col, w):
             # einem Tunnel zeichnet (Rothrist West 400, Ost 453) – sonst Bahnhofplan mit, Regionalplan ohne Flügel.
             # Lage «abgang_kreuzung_fluegel_wie_t4» (Standard an); aus: Tunnel nur Lücke
             if t_unten.get("tunnel") in (None, "no") or L0.get("abgang_kreuzung_fluegel_wie_t4", True):
-                ln_ = half * abs(float(uu @ uo)) + 6; _f = lambda q_: f"{q_[0]:.1f},{q_[1]:.1f}"
-                for sg_, o_ in ((-1, -wo / 2 - 3), (1, wo / 2 + 3)):
+                _f = lambda q_: f"{q_[0]:.1f},{q_[1]:.1f}"
+                if L0.get("abgang_kreuzung_fluegel_wie_t4", True):
+                    # Masse genau wie T4 im Bahnhofplan (±9 längs, Abstand Strich/2 + 3.5, Haken 3), auf den Regionalmassstab;
+                    # Strichstärke wie die Flügel im eingesetzten Bahnhofplan (1.2 · 0.72)
+                    for sg_ in (-1, 1):
+                        o_ = wo / 2 + 3.5 * S
+                        q0 = X_ - uo * 9 * S + no * sg_ * o_; q1 = X_ + uo * 9 * S + no * sg_ * o_
+                        q_ = [q0 - uo * 3 * S + no * sg_ * 3 * S, q0, q1, q1 + uo * 3 * S + no * sg_ * 3 * S]
+                        out.append(f'<path d="M{_f(q_[0])}L{_f(q_[1])}L{_f(q_[2])}L{_f(q_[3])}" stroke="{BK}" stroke-width="{1.2 * 0.72:.2f}" fill="none" data-fluegel="1"/>')
+                else:
+                  ln_ = half * abs(float(uu @ uo)) + 6
+                  for sg_, o_ in ((-1, -wo / 2 - 3), (1, wo / 2 + 3)):
                     b0 = X_ + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
                     q_ = [a0 + no * sg_ * 4 - uo * 3, a0, a1, a1 + no * sg_ * 4 + uo * 3]
                     out.append(f'<path d="M{_f(q_[0])}L{_f(q_[1])}L{_f(q_[2])}L{_f(q_[3])}" stroke="{BK}" stroke-width="1.2" fill="none" stroke-linecap="round" data-fluegel="1"/>')
