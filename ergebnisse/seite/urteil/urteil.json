@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 244 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 3 Pins; behoben 0",
+ "zusammenfassung": "Topologie offen 243 (geeicht) + 403 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 3 Pins; behoben 3",
  "seit": "4ffacc8",
  "geeicht": [
   "GE",
@@ -79,8 +79,8 @@
    "falsch": 0
   },
   "region": {
-   "offen": 37,
-   "ungeeicht": 16,
+   "offen": 36,
+   "ungeeicht": 14,
    "falsch": 0
   },
   "region_mob": {
@@ -231,5 +231,36 @@
    "bahnhof": null
   }
  ],
- "behoben": []
+ "behoben": [
+  {
+   "schluessel": "region:GG:-1233:998",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 26 px aufeinander",
+   "x": -1233.0,
+   "y": 998.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:-1243:997",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 23 px aufeinander",
+   "x": -1243.0,
+   "y": 996.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT7:-1243:1032",
+   "plan": "region",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": -1243.0,
+   "y": 1031.6,
+   "bahnhof": null
+  }
+ ]
 }

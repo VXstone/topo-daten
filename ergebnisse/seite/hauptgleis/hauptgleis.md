@@ -9,8 +9,8 @@
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | rothrist | 2 | 2 ↓4 | · | · | 5 | · | · | 9 |
 | konolfingen | · | 2 | · | · | 6 | · | · | 8 |
-| region | · | · | · | · | · | 0 ↓5 | 5 ↓10 | 5 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
+| region | · | · | · | · | · | 0 ↓5 | 4 ↓10 | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | mob__zweisimmen | · | 3 | · | · | · | · | · | 3 |

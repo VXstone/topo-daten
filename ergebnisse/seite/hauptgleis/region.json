@@ -6,16 +6,30 @@
   "HT4": 0,
   "HT5": 0,
   "HT6": 0,
-  "HT7": 5
+  "HT7": 4
  },
  "befunde": [
   {
    "regel": "HT7",
-   "x": -1243.0,
-   "y": 1031.6,
-   "linie_ways": [],
+   "x": -884.8,
+   "y": 772.5,
+   "linie_ways": [
+    15244266,
+    139097771
+   ],
    "osm_ort": false,
-   "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung"
+   "text": "Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung"
+  },
+  {
+   "regel": "HT7",
+   "x": -896.5,
+   "y": 772.5,
+   "linie_ways": [
+    15244266,
+    139097771
+   ],
+   "osm_ort": false,
+   "text": "Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung"
   },
   {
    "regel": "HT7",
@@ -40,28 +54,6 @@
    ],
    "osm_ort": true,
    "text": "Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung"
-  },
-  {
-   "regel": "HT7",
-   "x": -884.8,
-   "y": 772.5,
-   "linie_ways": [
-    15244266,
-    139097771
-   ],
-   "osm_ort": false,
-   "text": "Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung"
-  },
-  {
-   "regel": "HT7",
-   "x": -896.4,
-   "y": 772.5,
-   "linie_ways": [
-    15244266,
-    139097771
-   ],
-   "osm_ort": false,
-   "text": "Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung"
   }
  ],
  "n_ports": 82,
