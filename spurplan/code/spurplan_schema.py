@@ -3277,6 +3277,7 @@ if CFG.get("schiebebuehne", False):
 # Schräge. Vorher endete der Spurwechsel ausgerundet auf der Ebene und der Ebenenwechsel begann gleich wieder (Knick,
 # Knubbel). Nur wenn an der Weiche genau diese drei Gleise hängen. cfg «schraeg_durch_weiche» (Standard an).
 SCHRAEG_DURCH = {}
+SCHRAEG_DURCH_P = set()     # Punkte, an denen die Schräge gerade durch die Weiche läuft (dort keine Ausrundung, Regel 48)
 if CFG.get("schraeg_durch_weiche", True):
     _an = collections.defaultdict(list)
     for sg in segs:
@@ -3345,7 +3346,7 @@ for sg in segs:
         _t60 = math.tan(math.radians(CFG['sw_angle'])); _r = CFG["sw_radius"]
         if abs(y0 - y) > 0.5:
             if _c0:
-                px_ = x0 - _r; xr_ = px_ + abs(y - y0) / _t60; Lr_ = math.hypot(xr_ - px_, y - y0); ux_, uy_ = (xr_ - px_) / Lr_, (y - y0) / Lr_
+                px_ = x0 - _r; SCHRAEG_DURCH_P.add((round(px_, 1), round(y0, 1))); xr_ = px_ + abs(y - y0) / _t60; Lr_ = math.hypot(xr_ - px_, y - y0); ux_, uy_ = (xr_ - px_) / Lr_, (y - y0) / Lr_
                 d += f"M{px_:.1f},{y0:.1f}L{xr_ - ux_ * _r:.1f},{y - uy_ * _r:.1f}Q{xr_:.1f},{y:.1f} {xr_ + _r:.1f},{y:.1f}"; xa = xr_ + _r
             else:
                 _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y1 - y) <= 0.5) else (x1 - x0) - 2   # r49: ganze Länge nutzen, wenn das andere Ende gerade ist
@@ -3353,7 +3354,7 @@ for sg in segs:
                 d += scurve(x0, y0, x0 + run, y); xa = x0 + run
         if abs(y1 - y) > 0.5:
             if _c1:
-                px_ = x1 + _r; xr_ = px_ - abs(y - y1) / _t60
+                px_ = x1 + _r; SCHRAEG_DURCH_P.add((round(px_, 1), round(y1, 1))); xr_ = px_ - abs(y - y1) / _t60
                 xb = xr_ - _r
             else:
                 _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y0 - y) <= 0.5) else (x1 - x0) - 2
@@ -4612,6 +4613,7 @@ def _r48(m_):
     x0, y0, x1, y1 = map(float, m_.groups())
     L_ = math.hypot(x1 - x0, y1 - y0)
     if abs(y1 - y0) < 5 or L_ < 12: return m_[0]
+    if (round(x0, 1), round(y0, 1)) in SCHRAEG_DURCH_P: return m_[0]     # R5b: Schräge läuft gerade durch die Weiche
     ux, uy = (x1 - x0) / L_, (y1 - y0) / L_; r_ = 6.0; sx_ = 1 if ux > 0 else -1
     return f"M{x0 - sx_ * r_:.1f},{y0:.1f}Q{x0:.1f},{y0:.1f} {x0 + ux * r_:.1f},{y0 + uy * r_:.1f}L{x1:.1f},{y1:.1f}"
 if RU.get("r48", False):
@@ -5962,6 +5964,7 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
         D_ID.append(({"data-w": int(sg["way"])}, _dz))
         out.append(f'<path d="{_dz}" stroke="{black if sg["id"] in GUETER else green}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" fill="none"/>')
         x, y = xf_, yf_; _fil = True
+        NETZ_X[n] = _xs - dx_ * r_   # Netzmodell: Abgangsknoten am Beginn der gezeichneten Ausrundung (auf der Linie; HT wie gezeichnet)
     if sg["way"] in ZEICHNEN_PORT:
         x, y = ZEICHNEN_PORT[sg["way"]]; _fil = True
     _n_in = sg["nodes"][0 if end else -1]; _r45f = False
