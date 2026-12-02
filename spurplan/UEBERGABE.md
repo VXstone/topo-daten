@@ -225,7 +225,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   blieb bei der Probe (T4 aus, Bahnhofplan änderte sich) byte-gleich: der Regionalplan nimmt Rothrist offenbar nicht frisch aus dem
   Bahnhofplan (REGELN 4.11) – zuerst klären (angenommen, nicht geprüft). Fertig erst, wenn `urteil.json` je_plan rothrist offen 0 und
   abgenommen.rothrist fehlt.
-- [ ] **H1g Hägendorf als Bahnhofplan** (Daniel 1.12. 17:16: «nur ein Bruchteil der Gleise, Hägendorf hat ein Mittelperron»; Inventur chat01dez-c).
+- [x] **H1g Hägendorf als Bahnhofplan** – 2.12. früh, Seite v200 (Nachtrag H1g); offen: West zwei Gleise aufeinander (GG). War: (Daniel 1.12. 17:16: «nur ein Bruchteil der Gleise, Hägendorf hat ein Mittelperron»; Inventur chat01dez-c).
   Einstieg: «Weiter mit UEBERGABE.md – Schritt H1g: Hägendorf als Bahnhofplan, mit Artefakt und Repo schreibend». Heute `als_halt`
   (olten_region_lage.json) mit Seitenperrons, Abstellanlage nur ein Stummel; OSM: railway=station, Mittelperron ref 3;4 (Way 4084446490),
   Spurwechsel 263977261, Abstellanlage/Anschlüsse 145623761… Bahnhofplan aus dem gemeinsamen Bauweg (der Oktober-Plan hagendorf_spurplan.svg
@@ -1380,4 +1380,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Geändert: Region Olten Aarburg Süd + Olten–Läufelfingen (Anschluss aus der Ausrundung); NE, MOB, SZU, Vereina gleich. AS veröffentlichbar.
 - Lehre: Ausschnitte immer mit Bahnhof/Namen und ganzem Knoten zeigen; «behoben» erst nach Blick auf den ganzen Knoten, nicht nur auf die gemeldete Weiche.
 - Hägendorf nicht gelöst → Schritt H1g, Claude-Pin clht9hag01dez korrigiert.
+
+### 2.12.2026 ~07:30 – H1g Hägendorf als Bahnhofplan, Seite v200 (Commits 817fdd5, e6984ab; ergebnisse bd37cf5)
+- Daniel 06:30 «und Hägendorf im Regionalplan richtig zeichnen?». `region_olten.json`: hagendorf in `bahnhoefe` + `osm_bbox`, `als_halt` leer;
+  Lage Hägendorf [-1450, 484], Abgang 410 nach [-2000, 501] (Strecke beidseits gerade).
+- spurplan_schema cfg `randstueck_lokal` (REGELN 1.4 «danach wieder 1 Ebene»): Randstück hinter einem Mittelperron rückt neben das Nachbargleis, nur
+  wenn die Ebene dazwischen einem Mittelperron gehört (sonst Olten geändert); Stück ohne Gleisnummer. Alle anderen Olten-Pläne gleich.
+- `hagendorf_override.json`: s_max_fix 2640 (Gl. 14 ohne Knoten bis hinter den Rand), s_min_fix 1130 (Prellbock 1989), ebene_wie Anschluss 8912,
+  weglassen 2 Stummel Richtung grosse Abstellanlage West. Allgemeiner Randknoten im Code verworfen (8 abgenommene Pläne geändert) → IDEEN_REVIEW.
+- AS griff beim ersten Lauf (2 GE + 1 GS Westende) → behoben, dann veröffentlichbar. Bekannt offen: West 2 Gleise aufeinander (GG, ungeeicht).
 
