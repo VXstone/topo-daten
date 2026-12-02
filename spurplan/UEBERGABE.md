@@ -225,7 +225,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   blieb bei der Probe (T4 aus, Bahnhofplan änderte sich) byte-gleich: der Regionalplan nimmt Rothrist offenbar nicht frisch aus dem
   Bahnhofplan (REGELN 4.11) – zuerst klären (angenommen, nicht geprüft). Fertig erst, wenn `urteil.json` je_plan rothrist offen 0 und
   abgenommen.rothrist fehlt.
-- [ ] **R5c Rothrist West: Linie 400 doppelt** (Daniel 2.12. 11:38, Inventur chat02dez-a). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5c:
+- [x] **R5c Rothrist West: Linie 400 doppelt** – 2.12. Nachmittag, Commit 06695a9, Seite v202 (Nachtrag R5c, REGELN 4.16). War: (Daniel 2.12. 11:38, Inventur chat02dez-a). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5c:
   Rothrist West Linie 400, mit Artefakt und Repo schreibend». Netz-Kante Rothrist–Abzweig #31 hat 4 Gleise, netz_lage bildet Anker nur aus
   Abgängen derselben Richtung (`np.allclose(port_vec…)`, Abschnitt 2): 2 Randabgänge 450 kommen ins Bündel, die 2 seitlichen 400er-Abgänge
   bleiben frei (Pfeile), am Abzweig fächert die 450 in 450+400 auf. Lösung im Code: Anker aus zwei Austrittsrichtungen, wenn `tracks` sonst
@@ -1414,3 +1414,13 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Stellen; nach R5 nur noch Aarau West (540 unter Eppenberg = Pins 64hb/8tuh, Zeile in topologie_hinweise). Pins gegen Prüfungen: 14 von 82
   offenen Pins sieht mindestens eine Prüfung (viele Pins betreffen Perrons/Nummern/Ruhe oder haben alte Koordinaten).
 - Urteil: veröffentlichbar, Rothrist offen 1 (Pin e013, Bestätigung Daniel) + 26 ungeeicht; behoben 5. Offen: GQ region −387/709 → **R5b**.
+
+### 2.12.2026 ~15:00 – Schritt R5c Rothrist West Linie 400, Seite v202 (Commit 06695a9; ergebnisse 635abfd)
+- Sichtbar (Regionalplan): ab Rothrist West 4 Gleise bis Abzweig #31 – 450 aus dem Westkopf, 400 aus den seitlichen Abgängen (Lücke unter
+  der 450 wie R5) direkt darunter; am Abzweig 450 nach links, 400 gerade nach unten, ohne Weiche; die freien Pfeile «400 ← Bern» sind weg.
+- Code netz_lage (REGELN 4.16): Anker nimmt seitliche Abgänge einer fehlenden Linie mit (`zu`, Lage `zulauf_seitlich`), nur wenn die Linie
+  am anderen Streckenende weitergeht (sonst Giesshübel 717 – bleibt Pfeil, 4.13); Zulauf in `route_geom`; `abgang_querlage`: Abgang ohne
+  Plan gerade hinter dem Abzweig übernimmt dessen Querlage (400 ohne Versatz vor dem Planrand). Spurfolge #31: 450|450|400|400.
+- Nur region geändert (Pixelvergleich v201: ein Bereich Rothrist West); NE, MOB, Vereina, SZU lokal byte-/bildgleich. G7 4→3, W53 17→18.
+- Urteil veröffentlichbar (0 falsch, behoben 3). G0 rot wie schon vor R5c (region GQ 2→4, mob GT, vereina GS; Basis nicht neu gesetzt).
+- Nächster Schritt: R5b.
