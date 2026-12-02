@@ -58,3 +58,8 @@ als Schritt in die UEBERGABE und entschieden nach REGELN.md.
   den der Regionalplan wie einen Bahnhofplan einbindet (Abgänge/Ports wie aus dem Code, damit Verkettung und HT weiter greifen).
   Offen: Format der Handzeichnung, Prüfung gegen OSM (HT) auch für Handpläne. Erst nach F0–F4 (UEBERGABE Abschnitt 0a).
 
+- **Randknoten am Planfenster (2.12.2026, H1g Hägendorf)** – erst umsetzen, wenn nochmals Stolperer kommen: ein Streckengleis-Way ohne
+  OSM-Knoten bis hinter den Planrand fällt im Plan weg, das Gleis davor endet an der Weiche als Abgang (Hägendorf Gl. 4 → 14, Way 1316475013).
+  Heute je Bahnhof über das Fenster gelöst (`hagendorf_override.json` cfg `s_max_fix`). Ein allgemeiner Randknoten im Code
+  (Knoten am Fensterrand einfügen) änderte 8 abgenommene Pläne der Region Olten (Aarburg-Oftringen ganz) – nicht umgesetzt.
+

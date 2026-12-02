@@ -21,11 +21,10 @@
   ],
   "aarau": [
    "--hauptgleise"
-  ]
+  ],
+  "hagendorf": []
  },
- "fest": {
-  "hagendorf": "wird im Regionalplan als Halt gezeichnet (Perrons aus OSM); hagendorf_*.svg/ports werden nicht gelesen. Nachbau mit spurplan_schema geprüft 26.10. (Regionalplan unverändert)."
- },
+ "fest": {},
  "region": {
   "name": "olten_region",
   "titel": "Region Olten",
@@ -115,8 +114,15 @@
    8.012,
    47.4,
    8.1
+  ],
+  "hagendorf": [
+   47.327,
+   7.836,
+   47.336,
+   7.858
   ]
  },
  "_osm_bbox": "26.10.2026: Ausschnitte aus dem Release «daten» (Workflow seite, --osm). bbox so bestimmt, dass alle Gleise des bisherigen Werkstatt-Ausschnitts drin sind. Nicht umgestellt: olten (Handzeichnung Olten Nord hängt an den alten OSM-Knoten, neue Daten geben Lücken im Fächer) und rothrist (Werkstatt-Ausschnitt ist ein Regionsausschnitt; mit Rechteck wird Roggwil-Wynau als Bahnhof gewählt).",
- "_aarau": "8.11.2026 (Wunsch D. Eckenstein, Testfall Schritt P): Aarau bis in den Wald vor Rupperswil, angehängt an den Regionalplan (aarau_anhaengen.py: Abgänge #36/#42 → Aarau #36, Abgang 650 Lenzburg #42)."
+ "_aarau": "8.11.2026 (Wunsch D. Eckenstein, Testfall Schritt P): Aarau bis in den Wald vor Rupperswil, angehängt an den Regionalplan (aarau_anhaengen.py: Abgänge #36/#42 → Aarau #36, Abgang 650 Lenzburg #42).",
+ "_hagendorf": "2.12.2026 (Daniel: «Hägendorf im Regionalplan richtig zeichnen», Mittelperron, ganze Abstellanlage): Bahnhofplan aus dem gemeinsamen Bauweg statt Halt (als_halt weg)."
 }

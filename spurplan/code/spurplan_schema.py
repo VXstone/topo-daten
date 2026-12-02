@@ -2108,6 +2108,49 @@ if CFG.get("buendel_kompakt", True) and C:
                 if _done: break
             if _done: break
         if not _done: break
+    # Randstück zurück neben das Nachbargleis (2.12.2026, H1g Hägendorf: Mittelperron 3/4 braucht eine Ebene zwischen den
+    # Gleisen, hinter dem Perron liegen sie in OSM wieder 4 m nebeneinander – Gl. 4 blieb zwei Ebenen tiefer bis an den Rand,
+    # im Regionalplan eine Stufe bis Wangen): misst die OSM-Lücke über dem Randstück ab der äussersten Weiche < kompakt_paar_m,
+    # rückt das Stück neben das Nachbargleis (wie «randstueck» oben, aber mit dem Abstand dort statt in der Mitte der Überlappung).
+    # Nur wenn die Ebene dazwischen einem Mittelperron dieser beiden Gleise gehört.
+    # cfg «randstueck_lokal».
+    if CFG.get("randstueck_lokal", True):
+        for _it in range(4):
+            _H = [c for c in C if _hpk(c)]; _done = False
+            for a_ in _H:
+                for b_ in _H:
+                    if b_ is a_ or abs(a_["lane"] - b_["lane"]) != 2: continue
+                    for mv, ref_ in ((a_, b_), (b_, a_)):
+                        if _fest(mv): continue
+                        ziel = ref_["lane"] + (1 if mv["lane"] > ref_["lane"] else -1)
+                        for rechts in (True, False):
+                            if (rechts and mv["s1"] < _smax_h - 40) or (not rechts and mv["s0"] > _smin_h + 40): continue
+                            rs_ = _randstueck(mv, rechts)
+                            if not rs_ or not rs_[1]: continue
+                            teil, rest = rs_
+                            t0_, t1_ = min(x["s0"] for x in teil), max(x["s1"] for x in teil)
+                            if t1_ - t0_ < 100 or not (ref_["s0"] - 1 <= t0_ and t1_ <= ref_["s1"] + 1): continue
+                            _gl = [abs(d_at(mv, t_) - d_at(ref_, t_)) for t_ in np.linspace(t0_ + 5, t1_ - 5, 5)]
+                            if max(_gl) >= _pm: continue
+                            # nur wo die Ebene dazwischen einem Mittelperron der beiden Gleise gehört (sonst unverändert)
+                            _r0, _r1 = min(x["s0"] for x in rest), max(x["s1"] for x in rest)
+                            if not any(min(p_[1], _r1) - max(p_[0], _r0) > 0 and
+                                       min(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) < (p_[2] + p_[3]) / 2 <
+                                       max(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) for p_ in _plk): continue
+                            if not _weg_frei(mv, ziel, t0_, t1_) or _perron_nah(t0_, t1_, d_at(mv, (t0_ + t1_) / 2)): continue
+                            neu = dict(id=max(c["id"] for c in C) + 1, segs=teil, s0=t0_, s1=t1_, pts=np.vstack([x["p"] for x in teil]), lane=ziel,
+                                       ohne_nummer=True)          # Streckenstück hinter dem Perron: keine Gleisnummer (nur Perrongleise)
+                            neu["pts"] = neu["pts"][neu["pts"][:, 0].argsort()]
+                            mv["segs"] = rest; mv["s0"] = min(x["s0"] for x in rest); mv["s1"] = max(x["s1"] for x in rest)
+                            mv["pts"] = np.vstack([x["p"] for x in rest]); mv["pts"] = mv["pts"][mv["pts"][:, 0].argsort()]
+                            C.append(neu)
+                            KOMPAKT_HOME[teil[0]["nodes"][0] if rechts else teil[-1]["nodes"][-1]] = ziel
+                            BUENDEL_KOMPAKT.append(("randstueck_lokal", mv["lane"], ziel, round(t0_), round(t1_)))
+                            _done = True; break
+                        if _done: break
+                    if _done: break
+                if _done: break
+            if not _done: break
     # kurze Stücke (≤ 200 m, keine Hauptgleise), die über Schrägen oder direkt an einem verschobenen Gleis hängen und deren
     # Nachbarn alle auf einer Seite liegen, rücken auf die nächste Nachbarebene (sonst Badewanne, Aarau West Way 34012966)
     if BUENDEL_KOMPAKT:
@@ -3418,6 +3461,7 @@ S_PERRON = float(np.mean(_pl_s)) if _pl_s else (CFG["s_min"] + CFG["s_max"]) / 2
 labels = {}
 LABELS2 = []            # K0e: (Nummer, Ebene, s0, s1, s0/s1 der Hauptnummer der Kette)
 for c in C:
+    if c.get("ohne_nummer"): continue
     refs = [sg["ref"] for sg in c["segs"] if sg["ref"] and sg["ref"].isdigit() and int(sg["ref"]) < 30
             and (sg["pax"] or sg["ref"] in OVR.get("nummern", [])) and sg["ref"] not in OVR.get("nummern_weg", [])]      # "nummern": auch Nebengleise beschriften; "nummern_weg": Nummer weglassen (Kerzers 16, 15.10.)
     if not refs: continue
