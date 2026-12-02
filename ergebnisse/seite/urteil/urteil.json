@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 244 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "zusammenfassung": "Topologie offen 241 (geeicht) + 421 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 16 ungeeicht, 0 Pins; behoben 5",
  "seit": "bd37cf5",
  "geeicht": [
   "GE",
@@ -79,7 +79,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 36,
+   "offen": 34,
    "ungeeicht": 16,
    "falsch": 0
   },
@@ -104,8 +104,8 @@
    "falsch": 0
   },
   "rothrist": {
-   "offen": 2,
-   "ungeeicht": 12,
+   "offen": 1,
+   "ungeeicht": 26,
    "falsch": 0
   },
   "solothurn": {
@@ -179,10 +179,10 @@
   },
   "rothrist": {
    "am": "2026-10-29T20:01:28.854Z",
-   "offen": 9,
+   "offen": 6,
    "je_plan": {
-    "region": 7,
-    "rothrist": 2
+    "region": 5,
+    "rothrist": 1
    },
    "falsch": []
   },
@@ -198,7 +198,219 @@
  "plan_geaendert": {},
  "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "rothrist:HT5:1551:166",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 3 im Plan, nicht in OSM",
+   "x": 1551.2,
+   "y": 166.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1584:154",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 4 im Plan, nicht in OSM",
+   "x": 1584.2,
+   "y": 154.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1282:154",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 654 im Plan, nicht in OSM",
+   "x": 1282.5,
+   "y": 154.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1122:154",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 674 im Plan, nicht in OSM",
+   "x": 1121.5,
+   "y": 154.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1156:212",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 453 in OSM, fehlt im Plan",
+   "x": 1156.3,
+   "y": 212.3,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1149:200",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 453 in OSM, fehlt im Plan",
+   "x": 1149.4,
+   "y": 200.3,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:988:220",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 453 in OSM, fehlt im Plan",
+   "x": 988.4,
+   "y": 220.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:988:208",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Bern (1699887364) ↔ Gl. 453 in OSM, fehlt im Plan",
+   "x": 988.4,
+   "y": 208.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1551:178",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 2 in OSM, fehlt im Plan",
+   "x": 1551.2,
+   "y": 178.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1643:178",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 512 in OSM, fehlt im Plan",
+   "x": 1643.1,
+   "y": 178.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1164:190",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 671 in OSM, fehlt im Plan",
+   "x": 1163.7,
+   "y": 190.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1635:196",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 3 in OSM, fehlt im Plan",
+   "x": 1635.4,
+   "y": 196.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1668:184",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 4 in OSM, fehlt im Plan",
+   "x": 1668.4,
+   "y": 184.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1750:184",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 514 in OSM, fehlt im Plan",
+   "x": 1749.9,
+   "y": 184.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1367:184",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 654 in OSM, fehlt im Plan",
+   "x": 1366.6,
+   "y": 184.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:HT5:1206:184",
+   "plan": "rothrist",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 674 in OSM, fehlt im Plan",
+   "x": 1205.6,
+   "y": 184.4,
+   "bahnhof": "rothrist"
+  }
+ ],
  "neu_pins": [],
- "behoben": []
+ "behoben": [
+  {
+   "schluessel": "rothrist:HT2:1668:160",
+   "plan": "rothrist",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "x": 1668.5,
+   "y": 160.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "rothrist:HT2:1628:160",
+   "plan": "rothrist",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "x": 1628.4,
+   "y": 160.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GS:-897:772",
+   "plan": "region",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 139101732/139101733/139101736 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke (rothrist / Strecke)",
+   "x": -896.6,
+   "y": 772.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GS:-885:772",
+   "plan": "region",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 23938603/23938604/52581265/139101734/139101735/139101737/139101738/485226793/485437968/485437969 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne",
+   "x": -884.7,
+   "y": 772.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "rothrist:GS:1668:160",
+   "plan": "rothrist",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 45838707 × 139103033/207931222/545534776 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
+   "x": 1668.0,
+   "y": 160.0,
+   "bahnhof": null
+  }
+ ]
 }

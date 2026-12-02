@@ -20,12 +20,12 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | **9** (Basis 8) | 16 ↓22 | **3** (Basis 2) | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
+| region | 5 ↓8 | 16 ↓22 | **4** (Basis 2) | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | **2** (Basis 1) | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
-| rothrist | 2 | 1 | 1 | · | · | 2 | · | 24.0 |
+| rothrist | 0 ↓2 | 1 | 1 | · | · | 2 | · | 24.0 |
 | solothurn | 12 | 4 | · | · | · | 1 | 11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 4 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
@@ -37,19 +37,10 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **region** GS: 8 → 9
-  - -397.6/742.3: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -896.4/772.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -884.8/772.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -414.5/742.3: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -5.9/-207.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 3584.9/-437.4: Gleise kreuzen sich (46°) ohne DKW, Kreuzung oder Niveautrennung
-  - 2614.4/-477.7: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 2626.1/-457.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -1243.0/1031.6: Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung
-- **region** GQ: 2 → 3
+- **region** GQ: 2 → 4
   - -421.1/757.4: Querabstand nach dem Knick 25.5 px statt 10.1 px wie davor
   - 49.6/-155.8: Querabstand nach dem Knick 15.2 px statt 10.1 px wie davor
+  - -387.0/709.3: Querabstand nach dem Knick 10.1 px statt 14.6 px wie davor
   - 117.8/-172.6: Querabstand nach dem Knick 10.1 px statt 11.8 px wie davor
 - **region_mob** GT: 0 → 1
   - -3462.1/836.0: Treppe, Versatz 97.3 px

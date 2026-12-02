@@ -53,40 +53,6 @@
 },
 {
 "regel": "VB2",
-"x": 1668.5,
-"y": 160.4,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-45838705,
-45838707,
-87373494,
-139103033,
-207931222,
-545534776
-],
-"farben": [
-"gruen"
-]
-},
-{
-"regel": "VB2",
-"x": 1628.4,
-"y": 160.4,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-45838707,
-87373494,
-139097762,
-545700258,
-773841116,
-1371331840
-],
-"farben": [
-"gruen"
-]
-},
-{
-"regel": "VB2",
 "x": 1786.7,
 "y": 232.4,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -124,7 +90,7 @@
 "info": {
 "dkw_osm_unvollstaendig": [],
 "gleise": 83,
-"knoten_plan": 42,
+"knoten_plan": 40,
 "dkw_plan": 4,
 "knoten_osm": 44,
 "versatz_y": 0.0,
