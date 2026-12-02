@@ -1,26 +1,7 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 241 (geeicht) + 421 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 16 ungeeicht, 0 Pins; behoben 5
+Topologie offen 241 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 5
 
-
-## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 16
-
-- rothrist HT5 (1551.2, 166.4) Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 3 im Plan, nicht in OSM
-- rothrist HT5 (1584.2, 154.4) Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 4 im Plan, nicht in OSM
-- rothrist HT5 (1282.5, 154.4) Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 654 im Plan, nicht in OSM
-- rothrist HT5 (1121.5, 154.4) Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 674 im Plan, nicht in OSM
-- rothrist HT5 (1156.3, 212.3) Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 453 in OSM, fehlt im Plan
-- rothrist HT5 (1149.4, 200.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 453 in OSM, fehlt im Plan
-- rothrist HT5 (988.4, 220.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 453 in OSM, fehlt im Plan
-- rothrist HT5 (988.4, 208.4) Fahrweg Abgang 450 Bern (1699887364) ↔ Gl. 453 in OSM, fehlt im Plan
-- rothrist HT5 (1551.2, 178.4) Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 2 in OSM, fehlt im Plan
-- rothrist HT5 (1643.1, 178.4) Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 512 in OSM, fehlt im Plan
-- rothrist HT5 (1163.7, 190.4) Fahrweg Abgang 450 Olten (13332901791) ↔ Gl. 671 in OSM, fehlt im Plan
-- rothrist HT5 (1635.4, 196.4) Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 3 in OSM, fehlt im Plan
-- rothrist HT5 (1668.4, 184.4) Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 4 in OSM, fehlt im Plan
-- rothrist HT5 (1749.9, 184.4) Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 514 in OSM, fehlt im Plan
-- rothrist HT5 (1366.6, 184.4) Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 654 in OSM, fehlt im Plan
-- rothrist HT5 (1205.6, 184.4) Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 674 in OSM, fehlt im Plan
 
 ## Behoben gegen veröffentlicht: 5
 
@@ -61,7 +42,7 @@ Topologie offen 241 (geeicht) + 421 ungeeicht; neu gegen veröffentlicht: 0 fals
 | region_vereina | 2 | 5 | 0 |
 | thun | 2 | 2 | 0 |
 | mob__montbovon | 1 | 3 | 0 |
-| rothrist | 1 | 26 | 0 |
+| rothrist | 1 | 10 | 0 |
 | kerzers | 0 | 2 | 0 |
 | mob__chamby | 0 | 5 | 0 |
 | neuchatel | 0 | 1 | 0 |
