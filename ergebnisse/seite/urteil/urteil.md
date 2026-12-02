@@ -1,13 +1,7 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 243 (geeicht) + 403 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 3 Pins; behoben 3
+Topologie offen 243 (geeicht) + 403 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0
 
-
-## Behoben gegen veröffentlicht: 3
-
-- region GG (-1233.0, 998.1) zwei Gleise 26 px aufeinander
-- region GG (-1243.0, 996.7) zwei Gleise 23 px aufeinander
-- region HT7 (-1243.0, 1031.6) Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
 
 ## Abgenommene Bahnhöfe mit offener Topologie
 
