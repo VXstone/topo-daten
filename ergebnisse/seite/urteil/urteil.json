@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 244 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 0",
- "seit": "de8c590",
+ "zusammenfassung": "Topologie offen 244 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "seit": "bd37cf5",
  "geeicht": [
   "GE",
   "GS",
@@ -198,28 +198,7 @@
  "plan_geaendert": {},
  "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [
-  {
-   "schluessel": "region:GG:-1666:479",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 77 px aufeinander",
-   "x": -1665.9,
-   "y": 478.6,
-   "bahnhof": "hagendorf"
-  },
-  {
-   "schluessel": "region:GG:-1706:475",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": -1706.4,
-   "y": 474.6,
-   "bahnhof": "hagendorf"
-  }
- ],
+ "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": []
 }

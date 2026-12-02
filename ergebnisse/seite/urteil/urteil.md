@@ -1,12 +1,7 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 244 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 0
+Topologie offen 244 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0
 
-
-## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 2
-
-- region GG (-1665.9, 478.6) zwei Gleise 77 px aufeinander
-- region GG (-1706.4, 474.6) zwei Gleise 13 px aufeinander
 
 ## Abgenommene Bahnhöfe mit offener Topologie
 
