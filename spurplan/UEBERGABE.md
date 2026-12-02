@@ -225,6 +225,12 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   blieb bei der Probe (T4 aus, Bahnhofplan änderte sich) byte-gleich: der Regionalplan nimmt Rothrist offenbar nicht frisch aus dem
   Bahnhofplan (REGELN 4.11) – zuerst klären (angenommen, nicht geprüft). Fertig erst, wenn `urteil.json` je_plan rothrist offen 0 und
   abgenommen.rothrist fehlt.
+- [ ] **R5c Rothrist West: Linie 400 doppelt** (Daniel 2.12. 11:38, Inventur chat02dez-a). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5c:
+  Rothrist West Linie 400, mit Artefakt und Repo schreibend». Netz-Kante Rothrist–Abzweig #31 hat 4 Gleise, netz_lage bildet Anker nur aus
+  Abgängen derselben Richtung (`np.allclose(port_vec…)`, Abschnitt 2): 2 Randabgänge 450 kommen ins Bündel, die 2 seitlichen 400er-Abgänge
+  bleiben frei (Pfeile), am Abzweig fächert die 450 in 450+400 auf. Lösung im Code: Anker aus zwei Austrittsrichtungen, wenn `tracks` sonst
+  nicht erreicht wird (seitliche Abgänge laufen als eigene Linien zum Bündel); am Abzweig 400 und 450 getrennt, 400↔450-Weichen nach OSM.
+  Fertig, wenn keine freien 400-Pfeile mehr, 4 Gleise bis zum Abzweig, sonst nichts geändert. Kommt vor R5b.
 - [ ] **R5b Rothrist: 450er-Schrägen im Ebenenabstand (REGELN 2.7)** (aus R5, 2.12.). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5b:
   Rothrist-Schrägen im Ebenenabstand, mit Artefakt und Repo schreibend». Im Bahnhofplan Rothrist verlassen die Gleise 513/512 (Linie 450
   Richtung Born) Gl. 3/2 als seitliche Abgänge mit 35 px Querabstand statt 24 px (1 Ebene wie die Gleise davor); im Regionalplan ergibt das
