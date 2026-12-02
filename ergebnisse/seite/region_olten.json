@@ -79,8 +79,8 @@
     "topo_F": 0,
     "netz_T10": 1,
     "netz_D11": 2,
-    "boegen_pax": 28,
-    "boegen_alle": 60,
+    "boegen_pax": 27,
+    "boegen_alle": 59,
     "randabstand": 0
    }
   },
@@ -478,8 +478,8 @@
    "topo_F": 0,
    "netz_T10": 1,
    "netz_D11": 2,
-   "boegen_pax": 28,
-   "boegen_alle": 60,
+   "boegen_pax": 27,
+   "boegen_alle": 59,
    "randabstand": 0
   },
   "safenwil": {
@@ -671,7 +671,8 @@
    "status": "besser",
    "schlechter": {},
    "besser": {
-    "boegen_alle": -1,
+    "boegen_alle": -2,
+    "boegen_pax": -1,
     "netz_F7": -1
    },
    "topologie_offen": {},

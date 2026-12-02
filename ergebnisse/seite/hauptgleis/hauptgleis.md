@@ -5,10 +5,10 @@
 | Plan | HT1 | HT2 | HT3 | HT4 | HT5 | HT6 | HT7 | Summe |
 |---|---|---|---|---|---|---|---|---|
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
-| rothrist | 1 ↓2 | 1 ↓4 | · | · | **40** (Basis 5) | · | · | 42 |
 | aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | konolfingen | · | 2 | · | · | 6 | · | · | 8 |
+| rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
@@ -34,44 +34,3 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan
-- **rothrist** HT5: 5 → 40
-  - 548.5/201.3: Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 763 im Plan, nicht in OSM
-  - 639.9/200.3: Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 768 im Plan, nicht in OSM
-  - 360.4/212.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Bern (159801762) im Plan, nicht in OSM
-  - 360.4/200.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Bern (1699887364) im Plan, nicht in OSM
-  - 416.8/212.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 350 im Plan, nicht in OSM
-  - 409.9/200.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 450 im Plan, nicht in OSM
-  - 1472.0/220.4: Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 1 im Plan, nicht in OSM
-  - 1440.3/208.4: Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 2 im Plan, nicht in OSM
-  - 1617.3/220.4: Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 454 im Plan, nicht in OSM
-  - 1578.1/220.4: Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 511 im Plan, nicht in OSM
-  - 1519.1/196.4: Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 513 im Plan, nicht in OSM
-  - 1121.6/220.4: Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 671 im Plan, nicht in OSM
-  - 555.4/213.3: Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 864 in OSM, fehlt im Plan
-  - 639.9/212.3: Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 868 in OSM, fehlt im Plan
-  - 999.6/196.4: Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Olten (13332901791) in OSM, fehlt im Plan
-  - 992.7/184.4: Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Olten (13332901797) in OSM, fehlt im Plan
-  - 1098.6/212.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 451 Olten (7223639881) in OSM, fehlt im Plan
-  - 1098.6/200.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 453 Zofingen (7223639880) in OSM, fehlt im Plan
-  - 880.4/200.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 2 in OSM, fehlt im Plan
-  - 880.4/188.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 3 in OSM, fehlt im Plan
-  - 913.3/176.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 1074.2/200.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 453 in OSM, fehlt im Plan
-  - 1057.4/212.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 454 in OSM, fehlt im Plan
-  - 1018.2/212.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 511 in OSM, fehlt im Plan
-  - 972.2/200.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 512 in OSM, fehlt im Plan
-  - 959.2/188.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 513 in OSM, fehlt im Plan
-  - 994.9/176.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 514 in OSM, fehlt im Plan
-  - 1081.8/212.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 748 in OSM, fehlt im Plan
-  - 541.5/189.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 763 in OSM, fehlt im Plan
-  - 633.0/188.3: Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 768 in OSM, fehlt im Plan
-  - 814.3/204.5: Fahrweg Abgang 450 Bern (159801762) ↔ Abgang 450 Olten (13332901797) in OSM, fehlt im Plan
-  - 702.0/208.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 3 in OSM, fehlt im Plan
-  - 734.9/196.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 895.8/220.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 453 in OSM, fehlt im Plan
-  - 780.8/208.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 513 in OSM, fehlt im Plan
-  - 816.5/196.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 514 in OSM, fehlt im Plan
-  - 460.5/196.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 654 in OSM, fehlt im Plan
-  - 374.8/196.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 674 in OSM, fehlt im Plan
-  - 870.8/204.5: Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 350 in OSM, fehlt im Plan
-  - 1413.2/180.5: Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 513 in OSM, fehlt im Plan

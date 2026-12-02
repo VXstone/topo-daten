@@ -1,47 +1,11 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 241 (geeicht) + 435 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 37 ungeeicht, 0 Pins; behoben 7
+Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7
 
 
-## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 37
+## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 1
 
-- rothrist GG (491.2, 206.1) zwei Gleise 12 px aufeinander
 - rothrist HT2 (1601.5, 232.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-- rothrist HT5 (548.5, 201.3) Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 763 im Plan, nicht in OSM
-- rothrist HT5 (639.9, 200.3) Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 768 im Plan, nicht in OSM
-- rothrist HT5 (360.4, 212.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Bern (159801762) im Plan, nicht in OSM
-- rothrist HT5 (360.4, 200.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Bern (1699887364) im Plan, nicht in OSM
-- rothrist HT5 (416.8, 212.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 350 im Plan, nicht in OSM
-- rothrist HT5 (409.9, 200.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 450 im Plan, nicht in OSM
-- rothrist HT5 (1121.6, 220.4) Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 671 im Plan, nicht in OSM
-- rothrist HT5 (555.4, 213.3) Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 864 in OSM, fehlt im Plan
-- rothrist HT5 (639.9, 212.3) Fahrweg Abgang 400 Bern (10184046207) ↔ Gl. 868 in OSM, fehlt im Plan
-- rothrist HT5 (999.6, 196.4) Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Olten (13332901791) in OSM, fehlt im Plan
-- rothrist HT5 (992.7, 184.4) Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 450 Olten (13332901797) in OSM, fehlt im Plan
-- rothrist HT5 (1098.6, 212.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 451 Olten (7223639881) in OSM, fehlt im Plan
-- rothrist HT5 (1098.6, 200.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Abgang 453 Zofingen (7223639880) in OSM, fehlt im Plan
-- rothrist HT5 (880.4, 200.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 2 in OSM, fehlt im Plan
-- rothrist HT5 (880.4, 188.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 3 in OSM, fehlt im Plan
-- rothrist HT5 (913.3, 176.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 4 in OSM, fehlt im Plan
-- rothrist HT5 (1074.2, 200.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 453 in OSM, fehlt im Plan
-- rothrist HT5 (1057.4, 212.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 454 in OSM, fehlt im Plan
-- rothrist HT5 (1018.2, 212.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 511 in OSM, fehlt im Plan
-- rothrist HT5 (972.2, 200.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 512 in OSM, fehlt im Plan
-- rothrist HT5 (959.2, 188.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 513 in OSM, fehlt im Plan
-- rothrist HT5 (994.9, 176.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 514 in OSM, fehlt im Plan
-- rothrist HT5 (1081.8, 212.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 748 in OSM, fehlt im Plan
-- rothrist HT5 (541.5, 189.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 763 in OSM, fehlt im Plan
-- rothrist HT5 (633.0, 188.3) Fahrweg Abgang 400 Bern (10184046208) ↔ Gl. 768 in OSM, fehlt im Plan
-- rothrist HT5 (814.3, 204.5) Fahrweg Abgang 450 Bern (159801762) ↔ Abgang 450 Olten (13332901797) in OSM, fehlt im Plan
-- rothrist HT5 (702.0, 208.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 3 in OSM, fehlt im Plan
-- rothrist HT5 (734.9, 196.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 4 in OSM, fehlt im Plan
-- rothrist HT5 (895.8, 220.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 453 in OSM, fehlt im Plan
-- rothrist HT5 (780.8, 208.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 513 in OSM, fehlt im Plan
-- rothrist HT5 (816.5, 196.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 514 in OSM, fehlt im Plan
-- rothrist HT5 (460.5, 196.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 654 in OSM, fehlt im Plan
-- rothrist HT5 (374.8, 196.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 674 in OSM, fehlt im Plan
-- rothrist HT5 (870.8, 204.5) Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 350 in OSM, fehlt im Plan
-- rothrist HT5 (1413.2, 180.5) Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 513 in OSM, fehlt im Plan
 
 ## Behoben gegen veröffentlicht: 7
 
@@ -84,7 +48,7 @@ Topologie offen 241 (geeicht) + 435 ungeeicht; neu gegen veröffentlicht: 0 fals
 | region_vereina | 2 | 5 | 0 |
 | thun | 2 | 2 | 0 |
 | mob__montbovon | 1 | 3 | 0 |
-| rothrist | 1 | 43 | 0 |
+| rothrist | 1 | 7 | 0 |
 | kerzers | 0 | 2 | 0 |
 | mob__chamby | 0 | 5 | 0 |
 | neuchatel | 0 | 1 | 0 |
