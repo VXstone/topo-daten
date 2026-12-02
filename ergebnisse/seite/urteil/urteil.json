@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 243 (geeicht) + 402 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 7",
  "seit": "635abfd",
  "geeicht": [
   "GE",
@@ -79,9 +79,9 @@
    "falsch": 0
   },
   "region": {
-   "offen": 34,
-   "ungeeicht": 13,
-   "falsch": 0
+   "offen": 36,
+   "ungeeicht": 16,
+   "falsch": 2
   },
   "region_mob": {
    "offen": 18,
@@ -179,12 +179,33 @@
   },
   "rothrist": {
    "am": "2026-10-29T20:01:28.854Z",
-   "offen": 4,
+   "offen": 6,
    "je_plan": {
-    "region": 3,
+    "region": 5,
     "rothrist": 1
    },
-   "falsch": []
+   "falsch": [
+    {
+     "schluessel": "region:HT7:-834:777",
+     "plan": "region",
+     "regel": "HT7",
+     "art": "Kreuzungen",
+     "text": "Linie der Region (400) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+     "x": -833.7,
+     "y": 776.7,
+     "bahnhof": "rothrist"
+    },
+    {
+     "schluessel": "region:HT7:-846:777",
+     "plan": "region",
+     "regel": "HT7",
+     "art": "Kreuzungen",
+     "text": "Linie der Region (400) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+     "x": -845.6,
+     "y": 776.7,
+     "bahnhof": "rothrist"
+    }
+   ]
   },
   "thun": {
    "am": "2026-10-15T07:46:10.437Z",
@@ -195,10 +216,63 @@
    "falsch": []
   }
  },
- "plan_geaendert": {},
- "neu_falsch": [],
+ "plan_geaendert": {
+  "region": true
+ },
+ "neu_falsch": [
+  {
+   "schluessel": "region:HT7:-834:777",
+   "plan": "region",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (400) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": -833.7,
+   "y": 776.7,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "region:HT7:-846:777",
+   "plan": "region",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (400) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": -845.6,
+   "y": 776.7,
+   "bahnhof": "rothrist"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [
+  {
+   "schluessel": "region:HT6:-449:728",
+   "plan": "region",
+   "regel": "HT6",
+   "art": "Fahrwege wie OSM",
+   "text": "Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)",
+   "x": -449.4,
+   "y": 728.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "region:HT6:-424:737",
+   "plan": "region",
+   "regel": "HT6",
+   "art": "Fahrwege wie OSM",
+   "text": "Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)",
+   "x": -423.5,
+   "y": 736.6,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "region:HT6:-820:781",
+   "plan": "region",
+   "regel": "HT6",
+   "art": "Fahrwege wie OSM",
+   "text": "Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)",
+   "x": -820.1,
+   "y": 780.7,
+   "bahnhof": "rothrist"
+  },
   {
    "schluessel": "rothrist:HT2:1602:232",
    "plan": "rothrist",
