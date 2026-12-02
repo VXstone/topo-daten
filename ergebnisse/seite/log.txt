@@ -62,7 +62,7 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
 index.html 3070 KB, 32 Pläne
-Topologie-Inventur: offen 648 (Kreuzungen 128, Gleis auf Gleis 129, Weichen-Orte 18, Fahrwege wie OSM 298, lose Enden 75), Ausnahmen 0
+Topologie-Inventur: offen 649 (Kreuzungen 128, Gleis auf Gleis 129, Weichen-Orte 18, Fahrwege wie OSM 299, lose Enden 75), Ausnahmen 0
 index.html 3215 KB, 33 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),

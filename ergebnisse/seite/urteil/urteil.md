@@ -1,6 +1,6 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 243 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 0
+Topologie offen 244 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 3 Pins; behoben 0
 
 
 ## Abgenommene Bahnhöfe mit offener Topologie
@@ -19,7 +19,7 @@ Topologie offen 243 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 fals
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 79 | 21 | 0 |
-| region | 36 | 16 | 0 |
+| region | 37 | 16 | 0 |
 | solothurn | 28 | 21 | 0 |
 | bern | 24 | 25 | 0 |
 | region_mob | 18 | 3 | 0 |

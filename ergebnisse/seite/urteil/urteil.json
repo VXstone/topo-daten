@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 243 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 0",
+ "zusammenfassung": "Topologie offen 244 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 3 Pins; behoben 0",
  "seit": "4ffacc8",
  "geeicht": [
   "GE",
@@ -79,7 +79,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 36,
+   "offen": 37,
    "ungeeicht": 16,
    "falsch": 0
   },
@@ -218,6 +218,16 @@
    "text": "Hinweis Daniel a610: Olten–Tecknau: im Tunnel scheint eine Weiche zu viel (Daniel 1.12.)",
    "x": -11.3,
    "y": -490,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:chat02dez-a",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel chat: Rothrist West Richtung Bern: Linie 400 doppelt – die Strecke Rothrist–Abzweig #31 hat im Netz 4 Gleise (2×450 + 2×400), gezeichnet nur die 2 Gleise der 450 (Planrand); die 400 (Gl",
+   "x": -1238.0,
+   "y": 985.0,
    "bahnhof": null
   }
  ],
