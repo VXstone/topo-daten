@@ -148,6 +148,11 @@ jobs:
           set +e
           python3 spurplan/code/osm_ids.py --alle /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --out /tmp/seite/osm_ids 2>&1 | tee /tmp/seite/osm_ids_log.txt | tail -40
           exit 0
+      - name: OSM-Kreuzungen gegen den Plan (R5, 2.12.2026, REGELN 2.5) – OK1 fehlt im Plan, OK2 Niveautrennung ohne Lücke
+        run: |
+          set +e
+          python3 spurplan/code/osm_kreuzungen.py --plaene /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --json /tmp/seite/osm_kreuzungen.json 2>&1 | tee /tmp/seite/osm_kreuzungen_log.txt | tail -20
+          exit 0
       - name: Topologie-Inventur (T0, 29.11.2026, REGELN Kopf «HT8») – alle Stellen absolut, Karte «Topologie-Inventur»
         run: |
           set +e

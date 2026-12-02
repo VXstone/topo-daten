@@ -5866,6 +5866,26 @@ def _t4_auto():
                   pts_ = [(sub_.point(sub_.ilength(t_ * L_)).real, sub_.point(sub_.ilength(t_ * L_)).imag) for t_ in np.linspace(0, 1, max(3, int(L_ / 3)))]
                   _pl.append((sg_, _LSu(pts_)))
           except Exception: pass
+      # R5 (2.12.2026, Rothrist–Born, REGELN 2.5): die Zuleitung eines seitlichen Abgangs (Weiche → Abgangspunkt, im
+      # grünen/schwarzen Gleispfad ohne eigenes Segment) gehört zum Abgang – auch im bare-Plan (Regionalplan), wo der
+      # Abgang selbst von netz_lage gezeichnet wird. Sonst sieht T4 Kreuzungen auf der Zuleitung nicht (Linie 450 über 453).
+      _PATHu = re.compile(r'<path d="([^"]*)" stroke="(#[0-9a-f]+)"')
+      for si_ in SIDE_INFO:
+          for oi_, o_ in enumerate(out):
+              if oi_ == si_.get("ex"): continue
+              m_ = _PATHu.match(o_)
+              if not m_ or m_.group(2) not in (green, black): continue
+              for sp_ in re.split(r"(?=M)", m_.group(1)):
+                  if not sp_.strip(): continue
+                  try:
+                      pp_ = _ppu(sp_)
+                      if pp_.length() < 6: continue
+                      e0_, e1_ = pp_.start, pp_.end
+                      if min(abs(e0_ - complex(si_["x"], si_["y"])), abs(e1_ - complex(si_["x"], si_["y"]))) > 0.8: continue
+                      if abs(e0_.imag - e1_.imag) < 1: continue          # waagrechtes Gleisstück, keine Zuleitung
+                      L_ = pp_.length()
+                      _pl.append((si_["sg"], _LSu([(pp_.point(pp_.ilength(t_ * L_)).real, pp_.point(pp_.ilength(t_ * L_)).imag) for t_ in np.linspace(0, 1, max(3, int(L_ / 3)))])))
+                  except Exception: pass
       for si_ in SIDE_INFO:                  # seitliche Abgänge (Rothrist: Linie 400 unter den Gleisen 450 durch)
           if si_.get("ex") is None: continue
           m_ = re.match(r'<path d="M(-?[\d.]+),(-?[\d.]+)L(-?[\d.]+),(-?[\d.]+)(?:L(-?[\d.]+),(-?[\d.]+))?"', out[si_["ex"]])
@@ -5874,6 +5894,39 @@ def _t4_auto():
           pts_ = [(v_[k_], v_[k_ + 1]) for k_ in range(0, len(v_), 2)]
           pts_ = [p_ for k_, p_ in enumerate(pts_) if k_ == 0 or math.dist(p_, pts_[k_ - 1]) > 0.5]
           if len(pts_) >= 2: _pl.append((si_["sg"], _LSu(pts_)))
+      # R5 (2.12.2026): «Ende» nur, wo das gezeichnete Gleis endet (nicht an Way-Grenzen); Niveau eines Stücks gilt für das
+      # zusammenhängende gezeichnete Gleis bis 40 px um die Kreuzung (Rothrist: Tunnel 45838707 auf 17 px gestaucht).
+      def _anschl(k_, p_):
+          return [j_ for j_ in range(len(_pl)) if j_ != k_ and any(math.dist(p_, c_) < 1.5 for c_ in (_pl[j_][1].coords[0], _pl[j_][1].coords[-1]))]
+      def _echtes_ende(k_, p_): return not _anschl(k_, p_)
+      def _kette(k_, q_):
+          """Ways des zusammenhängend gezeichneten Gleises bis 40 px um q_ (nur durchgehend, nicht über Weichen)"""
+          l_ = _pl[k_][1]; t_ = l_.project(_PTu(q_)); ws_ = [_pl[k_][0]["way"]]
+          for c_, rest_ in ((l_.coords[0], t_), (l_.coords[-1], l_.length - t_)):
+              k2_, p2_, seen_ = k_, c_, {k_}
+              while rest_ < 40:
+                  nb_ = [j_ for j_ in _anschl(k2_, p2_) if j_ not in seen_]
+                  if len(nb_) != 1: break
+                  j_ = nb_[0]; seen_.add(j_); lj_ = _pl[j_][1]; ws_.append(_pl[j_][0]["way"])
+                  p2_ = lj_.coords[-1] if math.dist(lj_.coords[0], p2_) < 1.5 else lj_.coords[0]
+                  rest_ += lj_.length; k2_ = j_
+          return ws_
+      def _osm_ls(w_):
+          return _LSu([(LL[n_][1], LL[n_][0]) for n_ in ways[w_]["nodes"] if n_ in LL])
+      def _niveaus(i_, j_, q_):
+          """Höhen der beiden gezeichneten Gleise an der Kreuzung q_: eigene Ways; sind sie gleich hoch, das Paar aus den
+          beiden Gleisketten (±40 px), das sich in OSM wirklich kreuzt (Rothrist: 513 × Tunnel 45838707, gestaucht)"""
+          va_, vb_ = _lev(ways[_pl[i_][0]["way"]]["tags"]), _lev(ways[_pl[j_][0]["way"]]["tags"])
+          if va_ != vb_: return va_, vb_
+          for wa_ in _kette(i_, q_):
+              for wb_ in _kette(j_, q_):
+                  if wa_ == wb_ or set(ways[wa_]["nodes"]) & set(ways[wb_]["nodes"]): continue
+                  la_, lb_ = _lev(ways[wa_]["tags"]), _lev(ways[wb_]["tags"])
+                  if la_ == lb_: continue
+                  try:
+                      if _osm_ls(wa_).crosses(_osm_ls(wb_)): return la_, lb_
+                  except Exception: pass
+          return va_, vb_
       _gesehen = set()
       for i_ in range(len(_pl)):
           sa_, la_ = _pl[i_]
@@ -5882,12 +5935,13 @@ def _t4_auto():
               if sa_["way"] == sb_["way"] or (sa_["way"], sb_["way"]) in _gesehen: continue
               wa_, wb_ = ways[sa_["way"]], ways[sb_["way"]]
               if set(wa_["nodes"]) & set(wb_["nodes"]): continue
-              va_, vb_ = _lev(wa_["tags"]), _lev(wb_["tags"])
-              if va_ == vb_ or not la_.crosses(lb_): continue
+              if not la_.crosses(lb_): continue
               X_ = la_.intersection(lb_)
               for q_ in getattr(X_, "geoms", [X_]):
                   if q_.geom_type != "Point": continue
-                  if min(q_.distance(_PTu(c_)) for l_ in (la_, lb_) for c_ in (l_.coords[0], l_.coords[-1])) < 10: continue
+                  va_, vb_ = _niveaus(i_, j_, (q_.x, q_.y))
+                  if va_ == vb_: continue
+                  if min(q_.distance(_PTu(c_)) for k_, l_ in ((i_, la_), (j_, lb_)) for c_ in (l_.coords[0], l_.coords[-1]) if _echtes_ende(k_, c_)) < 10 if any(_echtes_ende(k_, c_) for k_, l_ in ((i_, la_), (j_, lb_)) for c_ in (l_.coords[0], l_.coords[-1])) else False: continue
                   ob_, un_ = ((sa_, la_), (sb_, lb_)) if va_ > vb_ else ((sb_, lb_), (sa_, la_))
                   UEBER_AUTO.append((q_.x, q_.y, ob_, un_))
                   _gesehen.add((sa_["way"], sb_["way"]))

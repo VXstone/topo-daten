@@ -1340,6 +1340,36 @@ for r in routes:
                 out.append(f'<path d="M{(pe - v_ * 9.5)[0]:.1f},{(pe - v_ * 9.5)[1]:.1f}L{(pe + v_ * 2.5)[0]:.1f},{(pe + v_ * 2.5)[1]:.1f}" stroke="#fff" stroke-width="{w + 2.4:.1f}" fill="none"/>')
                 l = [inner] + l if end_ == 0 else l + [inner]
             g_["lines"][li_] = l
+    # R5 (2.12.2026, Rothrist–Born, REGELN 2.7): ein Gleis, das aus einem seitlichen Abgang kommt, läuft in Stummelrichtung
+    # gerade weiter bis zum ersten echten Knick der Strecke. Vorher setzte die Strecke mit ihrem eigenen Querabstand (1 Ebene)
+    # an, der Stummel des Bahnhofplans hat aber den Abstand seiner Weichen: kleiner Versatz (2–3 px, «Knubbel») am Stummelende.
+    if L0.get("abgang_gerade", True):
+        for li_, l in enumerate(g_["lines"]):
+            l = [np.asarray(p_, float) for p_ in l]
+            for end_ in (0, -1):
+                L_ = l if end_ == 0 else l[::-1]
+                if len(L_) < 3: continue
+                pe = L_[0]; v_ = None
+                for n_, e_ in ((na, r["first"]), (nb, r["last"])):
+                    a_ = anchor.get((id(e_), n_))
+                    if a_ and a_.get("side") and n_ in pos and any(np.linalg.norm(pos[n_] + p_ - pe) < 1.5 for p_ in a_["pts"]):
+                        v_ = np.asarray(a_["v"], float) / (np.linalg.norm(a_["v"]) or 1)
+                if v_ is None: continue
+                nv_ = np.array([-v_[1], v_[0]]); k_ = 1; quer_ = 0.0
+                while k_ < len(L_) - 1 and abs(float((L_[k_] - pe) @ nv_)) < 4 and float((L_[k_] - pe) @ v_) > -0.5:
+                    quer_ = max(quer_, abs(float((L_[k_] - pe) @ nv_))); k_ += 1
+                if k_ < 2 or quer_ < 0.3: continue                  # kein Versatz: nichts zu tun
+                J_, K_ = L_[k_ - 1], L_[k_]; dk_ = K_ - J_
+                if np.linalg.norm(dk_) < 1e-6 or turn(v_, dk_ / np.linalg.norm(dk_)) < 8: continue
+                den_ = float(v_ @ np.array([dk_[1], -dk_[0]]))
+                if abs(den_) < 1e-9: continue
+                t_ = float((J_ - pe) @ np.array([dk_[1], -dk_[0]])) / den_
+                if t_ <= 2: continue
+                X_ = pe + v_ * t_
+                L_ = [pe, X_] + L_[k_:]
+                l = L_ if end_ == 0 else L_[::-1]
+                print(f"  R5 Abgang gerade: {nodes[na]['name']}–{nodes[nb]['name']} Gleis {li_}: Versatz {quer_:.1f} px weg")
+            g_["lines"][li_] = l
     for l in g_["lines"]: DEFER_L.append((r, l, col, w))      # gezeichnet nach der Schleife (Stösse glätten, 20.10.)
     RLINES.append((r, [np.asarray(l, float) for l in g_["lines"]], col, w))
     # Gleiszahl von Hand kleiner als Abgänge des Spurplans: überzählige Gleise laufen mit 60° in das durchgehende Gleis ein
@@ -1850,6 +1880,106 @@ def _u_kreuzungen():
                     n_u += 1
     if n_u: print(f"  U-Abgang-Kreuzungen: {n_u}")
 if not os.environ.get("OHNE_KREUZUNG") and not OVR_LAGE.get("ohne_kreuzungen"): _u_kreuzungen()
+# R5 (2.12.2026, Rothrist West, Pin e020, REGELN 2.5): eine Strecke, die einen Bahnhof über einen seitlichen Abgang verlässt,
+# kreuzt noch im Kasten ein Gleis desselben Bahnhofs (Rothrist: Linie 400 im Tunnel unter Gl. 671 der 450). Im Bahnhofplan
+# zeichnet T4 die Lücke am Abgangsstrich; im Regionalplan zeichnet netz_lage den Abgang, darum hier: Ebenen aus OSM
+# (Way des Abgangs gegen Way des Bahnhofsgleises aus der ID-Schicht), untere Linie mit Lücke, obere durchgezogen,
+# Brückenflügel nur, wenn das untere Gleis nicht im Tunnel liegt. Gleiche Ebene: nichts (Gleisdurchschneidung).
+_AK_GL = {}; _AK_N = [0]
+def _ak_gleise(n):
+    """Bahnhofsgleise aus der ID-Schicht des bare-Plans im Regionalplan: [(Way, Linie, Farbe, Breite)], OSM-Tags je Way"""
+    if n in _AK_GL: return _AK_GL[n]
+    from shapely.geometry import LineString as _L3
+    from svgpathtools import parse_path as _pp3
+    P = PORTS[n]; cx = (P["x_lo"] + P["x_hi"]) / 2; cy = (P["y_lo"] + P["y_hi"]) / 2; a_ = ROT.get(n, 0)
+    T_ = lambda q_: pos[n] + rotv(np.array([(q_[0] - cx) * S, (q_[1] - cy) * S]), a_)
+    try:
+        bd_ = open(nodes[n]["inset"] + "_bare.svg").read()
+        _W = {e["id"]: e["tags"] for e in json.load(open(nodes[n]["inset"] + ".json"))["elements"] if e["type"] == "way"}
+    except Exception:
+        _AK_GL[n] = ([], {}, T_); return _AK_GL[n]
+    gr_L = []                                    # gezeichnete Gleise mit Farbe und Breite (grün, schwarz, braun)
+    for m_ in re.finditer(r'<path d="([^"]+)" stroke="(#[0-9a-fA-F]+)" stroke-width="([\d.]+)"', bd_):
+        if m_.group(2).lower() in ("#fff", "#ffffff"): continue
+        for sp in re.split(r"(?=M)", m_.group(1)):
+            if not sp.strip(): continue
+            try:
+                q = _pp3(sp); L_ = q.length()
+                if L_ > 0.5: gr_L.append((_L3([(q.point(t).real, q.point(t).imag) for t in np.linspace(0, 1, max(2, int(L_ / 3)))]), m_.group(2), float(m_.group(3))))
+            except Exception: pass
+    gl_ = []
+    for m_ in re.finditer(r'<polyline points="([^"]+)"([^>]*)/>', bd_):
+        w_ = re.search(r'data-w="(\d+)"', m_.group(2))
+        if not w_: continue
+        v_ = [float(z) for z in re.split(r"[\s,]+", m_.group(1).strip())]
+        pl_ = list(zip(v_[0::2], v_[1::2]))
+        if len(pl_) < 2: continue
+        mid_ = _L3(pl_).interpolate(0.5, normalized=True)
+        nah_ = min(gr_L, key=lambda g: g[0].distance(mid_)) if gr_L else None
+        if nah_ is None or nah_[0].distance(mid_) > 1.5: continue
+        gl_.append((int(w_.group(1)), _L3([tuple(T_(q_)) for q_ in pl_]), nah_[1], nah_[2] * 0.72))
+    _AK_GL[n] = (gl_, _W, T_); return _AK_GL[n]
+def _ak_weiss():
+    """weisse Lücken, die schon im Regionalplan liegen (Strecken-Kreuzungen, U-Abgänge)"""
+    erg_ = []
+    for o_ in out:
+        m_ = re.match(r'<path d="([^"]+)" stroke="#fff"', o_)
+        if not m_: continue
+        v_ = [float(z) for z in re.findall(r"-?[\d.]+", m_.group(1))]
+        if len(v_) >= 4: erg_.append(list(zip(v_[0::2], v_[1::2])))
+    return erg_
+def _ak_lev(t_):
+    try: lay_ = float(t_.get("layer", 0) or 0)
+    except ValueError: lay_ = 0
+    return (1 if t_.get("bridge") not in (None, "no") else 0) - (1 if t_.get("tunnel") not in (None, "no") else 0) + lay_
+def _ak_linie(n, po_, l, col, w):
+    """eine Linie (Strecke oder freier Pfeil), die am seitlichen Abgang po_ des Bahnhofs n beginnt: Kreuzungen mit den Gleisen
+    dieses Bahnhofs nach OSM-Ebene zeichnen (untere Linie Lücke, obere durchgezogen, Flügel ausser über Tunnel)"""
+    from shapely.geometry import LineString as _L3, Point as _P3
+    if L0.get("abgang_kreuzungen") is False or os.environ.get("OHNE_KREUZUNG") or OVR_LAGE.get("ohne_kreuzungen"): return
+    gl_, _W, T_ = _ak_gleise(n)
+    st_ = np.asarray(l[0], float); lev_a = _ak_lev(_W.get(po_["way"], {})); LR_ = _L3([tuple(p_) for p_ in l])
+    for wo_, LG_, cg_, wg_ in gl_:
+        if wo_ == po_["way"]: continue
+        if _ak_lev(_W.get(wo_, {})) == lev_a or not LR_.crosses(LG_): continue
+        x_ = LR_.intersection(LG_)
+        for g in getattr(x_, "geoms", [x_]):
+            if g.is_empty or g.geom_type != "Point" or g.distance(_P3(st_)) < 3: continue
+            X_ = np.array([g.x, g.y])
+            if any(_L3(q_).distance(g) < 6 for q_ in _ak_weiss()): continue      # Kreuzung schon gezeichnet (U-Abgang, Montreux 121)
+            def _ri(LL_):
+                d_ = LL_.project(_P3(X_)); a0 = LL_.interpolate(max(0, d_ - 2)); a1 = LL_.interpolate(min(LL_.length, d_ + 2))
+                v_ = np.array([a1.x - a0.x, a1.y - a0.y]); return v_ / (np.linalg.norm(v_) or 1)
+            if lev_a < _ak_lev(_W.get(wo_, {})): uu, wu_, uo, wo, co, t_unten = _ri(LR_), w, _ri(LG_), wg_, cg_, _W.get(po_["way"], {})
+            else: uu, wu_, uo, wo, co, t_unten = _ri(LG_), wg_, _ri(LR_), w, col, _W.get(wo_, {})
+            # Masse wie T4 im Bahnhofplan (Lücke ±10 Plan-px, Strich +4 px), auf den Regionalmassstab
+            no = np.array([-uo[1], uo[0]]); sn = abs(float(uu @ no)) or 1.0; half = 10 * S
+            out.append(f'<path d="M{(X_ - uu * half)[0]:.1f},{(X_ - uu * half)[1]:.1f}L{(X_ + uu * half)[0]:.1f},{(X_ + uu * half)[1]:.1f}" stroke="#fff" stroke-width="{wu_ + 4 * S:.1f}" fill="none"/>')
+            _lr = (wu_ + 4 * S) / 2 / sn + 2
+            a_l, b_l = X_ - uo * _lr, X_ + uo * _lr
+            out.append(f'<path d="M{a_l[0]:.1f},{a_l[1]:.1f}L{b_l[0]:.1f},{b_l[1]:.1f}" stroke="{co}" stroke-width="{wo:.2f}" fill="none" data-fluegel="1"/>')
+            if t_unten.get("tunnel") in (None, "no"):
+                ln_ = half * abs(float(uu @ uo)) + 6; _f = lambda q_: f"{q_[0]:.1f},{q_[1]:.1f}"
+                for sg_, o_ in ((-1, -wo / 2 - 3), (1, wo / 2 + 3)):
+                    b0 = X_ + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
+                    q_ = [a0 + no * sg_ * 4 - uo * 3, a0, a1, a1 + no * sg_ * 4 + uo * 3]
+                    out.append(f'<path d="M{_f(q_[0])}L{_f(q_[1])}L{_f(q_[2])}L{_f(q_[3])}" stroke="{BK}" stroke-width="1.2" fill="none" stroke-linecap="round" data-fluegel="1"/>')
+            _AK_N[0] += 1
+            print(f"  R5 Abgang kreuzt Bahnhofsgleis: {nodes[n]['name']} Abgang {po_.get('ref')} (Way {po_['way']}) × Way {wo_}")
+def _abgang_kreuzungen():
+    for n in [n for n in ids if nodes[n]["inset"] and n in pos]:
+        sp_ = [p for p in PORTS[n]["ports"] if p.get("kind") == "side" and not p.get("u") and p.get("way")]
+        if not sp_: continue
+        T_ = _ak_gleise(n)[2]
+        for r, Ls, col, w in RLINES:
+            if n not in (r["a"], r["b"]): continue
+            for l in Ls:
+                if len(l) < 2: continue
+                if math.dist(l[-1], pos[n]) < math.dist(l[0], pos[n]): l = l[::-1]
+                po_ = min(sp_, key=lambda p_: float(np.linalg.norm(T_((p_["x"], p_["y"])) - np.asarray(l[0], float))))
+                if float(np.linalg.norm(T_((po_["x"], po_["y"])) - np.asarray(l[0], float))) > 1.5: continue
+                _ak_linie(n, po_, l, col, w)
+_abgang_kreuzungen()
 # Planfenster der Spurpläne und Nebengleise/Spurwechsel auf der freien Strecke (17.10., Hinweis "zwischen Stuhl und Bank":
 # Schafis, Serrières–Neuchâtel, Olten–Dulliken). Fenster: spurplan_schema.py mit SPUR_FENSTER=1 -> <bahnhof>_fenster.json
 FEN_U = None; NEBEN_DONE = set(); NEBEN_N = [0]
@@ -2211,7 +2341,10 @@ if L0.get("abgang_frei_pfeil", CFG.get("abgang_frei_pfeil", True)):
             if any(len(pl_) > 1 and _Lq.distance(_LSg(pl_)) < 3 for pl_ in POLYS):
                 print(f"  {nodes[n_]['name']}: freier Abgang {p_.get('ref')} ({p_.get('town')}) – Pfeil läge auf einer Linie, nicht gezeichnet"); continue
             _gu = bool(p_.get("gueter")) or not p_.get("pax", True)
-            path([q0, q1], BK if _gu else G, 1.3 if _gu else 2.4)
+            _nid = len(_ID_LIN); path([q0, q1], BK if _gu else G, 1.3 if _gu else 2.4)
+            if p_.get("way") and len(_ID_LIN) > _nid:      # R5: ID-Schicht – der Pfeil ist das Abgangsgleis, nicht die erste Strecke des Bahnhofs
+                _ID_LIN[-1]["w"] = [int(p_["way"])]; _ID_LIN[-1]["art"] = "abgang"
+            if p_.get("kind") == "side" and p_.get("way"): _ak_linie(n_, p_, [q0, q1], BK if _gu else G, 1.3 if _gu else 2.4)   # R5: Pfeil unter/über Bahnhofsgleis
             arrow = "→" if v_[0] > 0.3 else ("←" if v_[0] < -0.3 else ("↑" if v_[1] < 0 else "↓"))
             if abs(v_[1]) > 0.3 and abs(v_[0]) > 0.3:      # schräg: Beschriftung neben dem Linienende (nicht über dem Bahnhofstitel)
                 anc = "start" if v_[0] > 0 else "end"; lab_ = q1 + np.array([6.0 if v_[0] > 0 else -6.0, 0.0]); dy_ = -2
