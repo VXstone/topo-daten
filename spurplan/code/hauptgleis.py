@@ -237,16 +237,19 @@ def plan_graph(gleise, luecken, boegen):
     """Graph aus den gezeichneten Linien: Knoten = Enden, Berührungen, Schnitte (ohne Lücke); Schnitt ohne DKW-Bögen = Kreuzung"""
     Gs = [g["geo"] for g in gleise]
     tree = STRtree(Gs)
-    pts = []
+    pts = []; enden = set()
     for i, g in enumerate(Gs):
-        pts += [Point(g.coords[0]), Point(g.coords[-1])]
+        pts += [Point(g.coords[0]), Point(g.coords[-1])]; enden.update({len(pts) - 2, len(pts) - 1})
         for j in tree.query(g):
             j = int(j)
             if j <= i: continue
             x = g.intersection(Gs[j])
             for q in getattr(x, "geoms", [x]):
                 if not q.is_empty and q.geom_type == "Point": pts.append(q)
-    gap = lambda p: any(l.contains(p) for l in luecken)
+    # R5 (2.12.2026, Rothrist): in einer Lücke (Niveautrennung) zählen nur Schnitte nicht als Knoten; Linienenden schon – sonst
+    # zerfällt das untere Gleis, wenn eine Way-Grenze in der Lücke liegt (gestauchter Tunnel 45838707, Gl. 4 → Zofingen)
+    _gap0 = lambda p: any(l.contains(p) for l in luecken)
+    gap = lambda p, k=None: (k not in enden) and _gap0(p)
     # DKW-Symbol (Bögen/Klammern): ein Knoten, an den alle Linienenden bis 12 px heranreichen (der Plan unterbricht das
     # durchgehende Gleis unter den Klammern, Aarburg-Oftringen Gl. 2 647–657)
     dkw = []
@@ -256,8 +259,8 @@ def plan_graph(gleise, luecken, boegen):
         else: dkw.append([b.x, b.y, 1])
     knoten = [[c[0], c[1]] for c in dkw]; R_DKW_KN = 12.0
     radius = lambda j: R_DKW_KN if j < len(dkw) else 6.0
-    for p in pts:
-        if gap(p): continue
+    for k_, p in enumerate(pts):
+        if gap(p, k_): continue
         for j, k in enumerate(knoten):
             if math.hypot(k[0] - p.x, k[1] - p.y) < radius(j): break
         else: knoten.append([p.x, p.y])
@@ -266,7 +269,7 @@ def plan_graph(gleise, luecken, boegen):
     # V4e (22.11.2026, Murten): Teilungspunkte aus den ursprünglichen Berührpunkten, nicht nur aus dem zusammengefassten
     # Knoten (zwei Berührungen 5 px auseinander -> ein Knoten am einen Punkt; die Linie durch den anderen wurde nicht geteilt,
     # Gl. 2 hing nicht an Gl. 1)
-    PO = [p for p in pts if not gap(p)]; potree = STRtree(PO) if PO else None
+    PO = [p for k_, p in enumerate(pts) if not gap(p, k_)]; potree = STRtree(PO) if PO else None
     G = Graph(); lage = {}                               # kante -> (linie, LineString)
     for li, g in enumerate(Gs):
         L = g.length
