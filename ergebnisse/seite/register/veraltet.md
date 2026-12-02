@@ -1,4 +1,4 @@
-# Veraltet gegen Code-Stand fcbd236
+# Veraltet gegen Code-Stand a21d55f
 
 - basel: fest (zusatz_plaene.json), Commit -
 - bern: fest (zusatz_plaene.json), Commit -

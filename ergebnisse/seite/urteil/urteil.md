@@ -1,15 +1,7 @@
-# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
+# Urteil AS – veröffentlichbar
 
-Topologie offen 245 (geeicht) + 435 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 37 ungeeicht, 0 Pins; behoben 7
+Topologie offen 241 (geeicht) + 435 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 37 ungeeicht, 0 Pins; behoben 7
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
-
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| region | rothrist | HT7 | -447.9, 742.3 | Linie der Region (450) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
-| region | rothrist | HT7 | -436.3, 742.3 | Linie der Region (450) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
-| region | rothrist | HT7 | -831.3, 772.5 | Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
-| region | rothrist | HT7 | -843.0, 772.5 | Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
 
 ## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 37
 
@@ -69,7 +61,7 @@ Topologie offen 245 (geeicht) + 435 ungeeicht; neu gegen veröffentlicht: 4 fals
 | concise | 2026-10-20 | 1 | region_ne 1 | 0 |
 | cornaux | 2026-10-15 | 1 | region_ne 1 | 0 |
 | kerzers | 2026-10-14 | 1 | region_ne 1 | 0 |
-| rothrist | 2026-10-29 | 8 | region 7, rothrist 1 | 4 |
+| rothrist | 2026-10-29 | 4 | region 3, rothrist 1 | 0 |
 | thun | 2026-10-15 | 2 | thun 2 | 0 |
 
 ## Pläne
@@ -77,7 +69,7 @@ Topologie offen 245 (geeicht) + 435 ungeeicht; neu gegen veröffentlicht: 4 fals
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 79 | 21 | 0 |
-| region | 38 | 13 | 4 |
+| region | 34 | 13 | 0 |
 | solothurn | 28 | 21 | 0 |
 | bern | 24 | 25 | 0 |
 | region_mob | 18 | 3 | 0 |

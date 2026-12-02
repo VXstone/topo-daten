@@ -9,7 +9,6 @@
 | aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | konolfingen | · | 2 | · | · | 6 | · | · | 8 |
-| region | · | · | · | · | · | 0 ↓5 | 6 ↓10 | 6 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
@@ -18,6 +17,7 @@
 | zofingen | 1 | · | · | · | 2 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | mob__montbovon | 2 | · | · | · | · | · | · | 2 |
+| region | · | · | · | · | · | 0 ↓5 | 2 ↓10 | 2 |
 | mob__montreux | · | 1 | · | · | · | · | · | 1 |
 | murten | · | · | · | · | · | · | · | 0 |
 | neuchatel | · | · | · | · | · | · | · | 0 |
