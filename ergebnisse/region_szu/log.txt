@@ -253,7 +253,7 @@ Bahnhof Ringlikon: Achse 7990 m, Ausschnitt s=4143…4707, 2 Weichen, 2 Perrons
 chains 2 lanes 2 segs 16 W 981 H 239
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_giesshubel.json  (2.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_giesshubel.json  (2.1 s, rc 0)
 Bahnhof Zürich Giesshübel: Achse 6905 m, Ausschnitt s=2856…3627, 30 Weichen, 1 Perrons
 R2.15 Linie geht 35° von der Achse weg: Abgang an Weiche 258325981 (Ast 1291635893, 52 Knoten dahinter weg)
 R2.15 Abgang 258325917->3067873454 (43°): läuft zur Achse zurück (Knoten 1263316902) – nicht angewendet
@@ -294,12 +294,6 @@ Bahnhof Uetliberg: Achse 6000 m, Ausschnitt s=4268…4699, 1 Weichen, 3 Perrons
 chains 2 lanes 2 segs 10 W 667 H 239
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_selnau.json --bare --out zurich_selnau_bare.svg  (1.7 s, rc 0)
-Bahnhof Zürich Selnau · Zürich HB SZU Süd: Achse 6895 m, Ausschnitt s=3698…5540, 7 Weichen, 4 Perrons
-R1c Bündel kompakt: [('kette', 2, 1, 3982, 5454)]
-chains 3 lanes 2 segs 45 W 1778 H 239
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_giesshubel.json  (2.2 s, rc 0)
 Bahnhof Zürich Giesshübel: Achse 6905 m, Ausschnitt s=2856…3627, 30 Weichen, 1 Perrons
 R2.15 Linie geht 35° von der Achse weg: Abgang an Weiche 258325981 (Ast 1291635893, 52 Knoten dahinter weg)
@@ -307,6 +301,12 @@ R2.15 Abgang 258325917->3067873454 (43°): läuft zur Achse zurück (Knoten 1263
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 R2.15 Knick hinter dem Planrand: 2 Abgänge seitlich
 chains 13 lanes 9 segs 91 W 1284 H 491
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_selnau.json --bare --out zurich_selnau_bare.svg  (1.6 s, rc 0)
+Bahnhof Zürich Selnau · Zürich HB SZU Süd: Achse 6895 m, Ausschnitt s=3698…5540, 7 Weichen, 4 Perrons
+R1c Bündel kompakt: [('kette', 2, 1, 3982, 5454)]
+chains 3 lanes 2 segs 45 W 1778 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_saalsporthalle.json --nowarp  (1.6 s, rc 0)
@@ -324,7 +324,7 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 659 px -> entzerrt 475 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_binz.json --nowarp  (1.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_binz.json --nowarp  (1.2 s, rc 0)
 Bahnhof Zürich Binz: Achse 6285 m, Ausschnitt s=4284…4704, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 6 W 652 H 216
 
@@ -344,12 +344,7 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_saalsporthalle.json  (1.5 s, rc 0)
-Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
-chains 2 lanes 2 segs 38 W 930 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_giesshubel.json --out /tmp/_chk_zurich_giesshubel.svg  (2.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_giesshubel.json --out /tmp/_chk_zurich_giesshubel.svg  (2.6 s, rc 0)
 83) / yard (way 110676799)
 B x=   403 y=  200  Überlagerung 109px: D2 (way 110676783) / D3 (way 110676804)
 B x=   403 y=  200  Überlagerung 109px: D2 (way 110676783) / yard (way 302540194)
@@ -388,17 +383,22 @@ B x=   435 y=  200  Scheinverbindung: yard (way 110676808) berührt yard (way 30
 F x=   345 y=  193  Weiche falsch herum: Weichenanfang in OSM yard (way 302540869), gezeichnet yard (way 493760366)
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_saalsporthalle.json  (1.5 s, rc 0)
+Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
+chains 2 lanes 2 segs 38 W 930 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_binz.json  (1.2 s, rc 0)
+Bahnhof Zürich Binz: Achse 6285 m, Ausschnitt s=4284…4704, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 6 W 652 H 216
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py zurich_saalsporthalle  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 659 px -> entzerrt 475 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_binz.json  (1.3 s, rc 0)
-Bahnhof Zürich Binz: Achse 6285 m, Ausschnitt s=4284…4704, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 6 W 652 H 216
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_friesenberg.json  (1.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_friesenberg.json  (1.3 s, rc 0)
 Bahnhof Zürich Friesenberg: Achse 7120 m, Ausschnitt s=4283…4703, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 3 W 639 H 216
 
@@ -413,11 +413,6 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_saalsporthalle.json  (1.5 s, rc 0)
-Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
-chains 2 lanes 2 segs 38 W 930 H 240
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_giesshubel.json --bare --out zurich_giesshubel_bare.svg  (2.1 s, rc 0)
 Bahnhof Zürich Giesshübel: Achse 6905 m, Ausschnitt s=2856…3627, 30 Weichen, 1 Perrons
 R2.15 Linie geht 35° von der Achse weg: Abgang an Weiche 258325981 (Ast 1291635893, 52 Knoten dahinter weg)
@@ -425,6 +420,11 @@ R2.15 Abgang 258325917->3067873454 (43°): läuft zur Achse zurück (Knoten 1263
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 R2.15 Knick hinter dem Planrand: 2 Abgänge seitlich
 chains 13 lanes 9 segs 91 W 1284 H 353
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_saalsporthalle.json  (1.5 s, rc 0)
+Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
+chains 2 lanes 2 segs 38 W 930 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_binz.json  (1.3 s, rc 0)
@@ -442,16 +442,16 @@ Bahnhof Zürich Schweighof: Achse 7415 m, Ausschnitt s=4283…4703, 0 Weichen, 1
 chains 1 lanes 1 segs 5 W 675 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_saalsporthalle.json --out /tmp/_chk_zurich_saalsporthalle.svg  (1.6 s, rc 0)
-Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
-chains 2 lanes 2 segs 38 W 930 H 240
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_binz.json --out /tmp/_chk_zurich_binz.svg  (1.3 s, rc 0)
+Bahnhof Zürich Binz: Achse 6285 m, Ausschnitt s=4284…4704, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 6 W 652 H 216
 Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_binz.json --out /tmp/_chk_zurich_binz.svg  (1.3 s, rc 0)
-Bahnhof Zürich Binz: Achse 6285 m, Ausschnitt s=4284…4704, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 6 W 652 H 216
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_saalsporthalle.json --out /tmp/_chk_zurich_saalsporthalle.svg  (1.6 s, rc 0)
+Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
+chains 2 lanes 2 segs 38 W 930 H 240
 Befunde: {}
 eindeutig: {}
 
@@ -468,14 +468,14 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_saalsporthalle.json --bare --out zurich_saalsporthalle_bare.svg  (1.5 s, rc 0)
-Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
-chains 2 lanes 2 segs 38 W 930 H 239
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_binz.json --bare --out zurich_binz_bare.svg  (1.3 s, rc 0)
 Bahnhof Zürich Binz: Achse 6285 m, Ausschnitt s=4284…4704, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 6 W 652 H 215
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_saalsporthalle.json --bare --out zurich_saalsporthalle_bare.svg  (1.5 s, rc 0)
+Bahnhof Zürich Saalsporthalle: Achse 6910 m, Ausschnitt s=2079…2795, 6 Weichen, 2 Perrons
+chains 2 lanes 2 segs 38 W 930 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_schweighof.json  (1.3 s, rc 0)
@@ -488,51 +488,24 @@ Bahnhof Zürich Friesenberg: Achse 7120 m, Ausschnitt s=4283…4703, 0 Weichen, 
 chains 1 lanes 1 segs 3 W 639 H 215
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py zurich_schweighof  (0.7 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py zurich_schweighof  (0.5 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src berghof.json --nowarp  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src berghof.json --nowarp  (1.3 s, rc 0)
 Bahnhof Berghof: Achse 8965 m, Ausschnitt s=4278…4700, 2 Weichen, 0 Perrons
 chains 2 lanes 2 segs 12 W 843 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json --nowarp  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json --nowarp  (1.2 s, rc 0)
 Bahnhof Borrweg: Achse 6790 m, Ausschnitt s=4189…4805, 2 Weichen, 0 Perrons
 chains 2 lanes 2 segs 11 W 1008 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py borrweg  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 566 px -> entzerrt 592 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py berghof  (0.7 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 388 px -> entzerrt 391 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_schweighof.json  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_schweighof.json  (0.9 s, rc 0)
 Bahnhof Zürich Schweighof: Achse 7415 m, Ausschnitt s=4283…4703, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 5 W 675 H 216
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src berghof.json  (1.0 s, rc 0)
-Bahnhof Berghof: Achse 8965 m, Ausschnitt s=4278…4700, 2 Weichen, 0 Perrons
-chains 2 lanes 2 segs 12 W 846 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json  (1.3 s, rc 0)
-Bahnhof Borrweg: Achse 6790 m, Ausschnitt s=4189…4805, 2 Weichen, 0 Perrons
-chains 2 lanes 2 segs 11 W 1033 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_schweighof.json --out /tmp/_chk_zurich_schweighof.svg  (1.2 s, rc 0)
-Bahnhof Zürich Schweighof: Achse 7415 m, Ausschnitt s=4283…4703, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 5 W 675 H 216
-Befunde: {}
-eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py berghof  (0.5 s, rc 0)
@@ -540,24 +513,58 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 388 px -> entzerrt 391 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py borrweg  (0.7 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py borrweg  (0.6 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 566 px -> entzerrt 592 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src berghof.json  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zurich_schweighof.json --out /tmp/_chk_zurich_schweighof.svg  (0.9 s, rc 0)
+Bahnhof Zürich Schweighof: Achse 7415 m, Ausschnitt s=4283…4703, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 5 W 675 H 216
+Befunde: {}
+eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src berghof.json  (1.2 s, rc 0)
 Bahnhof Berghof: Achse 8965 m, Ausschnitt s=4278…4700, 2 Weichen, 0 Perrons
 chains 2 lanes 2 segs 12 W 846 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_schweighof.json --bare --out zurich_schweighof_bare.svg  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json  (1.2 s, rc 0)
+Bahnhof Borrweg: Achse 6790 m, Ausschnitt s=4189…4805, 2 Weichen, 0 Perrons
+chains 2 lanes 2 segs 11 W 1033 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zurich_schweighof.json --bare --out zurich_schweighof_bare.svg  (0.9 s, rc 0)
 Bahnhof Zürich Schweighof: Achse 7415 m, Ausschnitt s=4283…4703, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 5 W 675 H 215
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py berghof  (0.6 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 388 px -> entzerrt 391 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py borrweg  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 566 px -> entzerrt 592 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src berghof.json  (0.8 s, rc 0)
+Bahnhof Berghof: Achse 8965 m, Ausschnitt s=4278…4700, 2 Weichen, 0 Perrons
+chains 2 lanes 2 segs 12 W 846 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json  (0.8 s, rc 0)
 Bahnhof Borrweg: Achse 6790 m, Ausschnitt s=4189…4805, 2 Weichen, 0 Perrons
 chains 2 lanes 2 segs 11 W 1033 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src borrweg.json --out /tmp/_chk_borrweg.svg  (0.8 s, rc 0)
+Bahnhof Borrweg: Achse 6790 m, Ausschnitt s=4189…4805, 2 Weichen, 0 Perrons
+chains 2 lanes 2 segs 11 W 1033 H 240
+Befunde: {}
+eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src berghof.json --out /tmp/_chk_berghof.svg  (0.9 s, rc 0)
@@ -567,21 +574,14 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src borrweg.json --out /tmp/_chk_borrweg.svg  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json --bare --out borrweg_bare.svg  (0.8 s, rc 0)
 Bahnhof Borrweg: Achse 6790 m, Ausschnitt s=4189…4805, 2 Weichen, 0 Perrons
-chains 2 lanes 2 segs 11 W 1033 H 240
-Befunde: {}
-eindeutig: {}
+chains 2 lanes 2 segs 11 W 1033 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src berghof.json --bare --out berghof_bare.svg  (0.8 s, rc 0)
 Bahnhof Berghof: Achse 8965 m, Ausschnitt s=4278…4700, 2 Weichen, 0 Perrons
 chains 2 lanes 2 segs 12 W 846 H 239
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src borrweg.json --bare --out borrweg_bare.svg  (0.8 s, rc 0)
-Bahnhof Borrweg: Achse 6790 m, Ausschnitt s=4189…4805, 2 Weichen, 0 Perrons
-chains 2 lanes 2 segs 11 W 1033 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/verkettung.py region.json betriebspunkte.json --bericht verkettung.json --straenge szu_region_straenge.json  (0.3 s, rc 0)
@@ -611,7 +611,7 @@ senkrecht: []
 ok 3484 795
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/lage_suche.py szu_region --max-sek 1500 --json lage_suche.json  (2.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/lage_suche.py szu_region --max-sek 1500 --json lage_suche.json  (2.1 s, rc 0)
 Lagesuche szu_region: Ausgang Unruhe 158 {'topo_T3': 2, 'topo_T6': 1, 'lage_L3a': 1, 'regel_G2': 4}; Knotenbahnhöfe []
 Lagesuche szu_region: Unruhe 158 -> 158 in 2 s, 1 Varianten
 
@@ -661,7 +661,7 @@ ok 3484 795
   → 10 Befunde
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/gleisenden.py . --json gleisenden.json  (0.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/gleisenden.py . --json gleisenden.json  (0.5 s, rc 0)
 T5: 0 Befunde
 
 
