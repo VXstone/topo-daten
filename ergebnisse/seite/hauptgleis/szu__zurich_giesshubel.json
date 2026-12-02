@@ -4,7 +4,7 @@
   "HT2": 2,
   "HT3": 0,
   "HT4": 0,
-  "HT5": 6,
+  "HT5": 2,
   "HT6": 0,
   "HT7": 0
  },
@@ -37,42 +37,6 @@
   },
   {
    "regel": "HT5",
-   "x": 1059.9,
-   "y": 236.0,
-   "text": "Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 712 Zürich HB (12009857009) im Plan, nicht in OSM",
-   "von": "Abgang 712 Zürich HB (12009834464)",
-   "nach": "Abgang 712 Zürich HB (12009857009)",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 873.4,
-   "y": 232.1,
-   "text": "Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM",
-   "von": "Abgang 712 Zürich HB (12009834464)",
-   "nach": "Abgang 717 Zürich Wiedikon (258325981)",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 873.4,
-   "y": 220.1,
-   "text": "Fahrweg Abgang 712 Zürich HB (12009857009) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM",
-   "von": "Abgang 712 Zürich HB (12009857009)",
-   "nach": "Abgang 717 Zürich Wiedikon (258325981)",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 718.9,
-   "y": 220.1,
-   "text": "Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 13 im Plan, nicht in OSM",
-   "von": "Abgang 717 Zürich Wiedikon (258325981)",
-   "nach": "Gl. 13",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 506.8,
    "y": 179.0,
    "text": "Fahrweg Abgang 713 Uetliberg (11465267216) ↔ Gl. 2 in OSM, fehlt im Plan",
@@ -93,15 +57,15 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 11/11 Ziele im Plan gefunden, OSM 30, Plan 32",
+   "text": "Fahrwege: 11/11 Ziele im Plan gefunden, OSM 30, Plan 28",
    "ohne_lage": []
   }
  ],
- "auf_plan": 1,
+ "auf_plan": 2,
  "osm_abgleich": {
   "VA2": 1,
   "VB1": 1,
   "VB2": 5,
-  "VD1": 6
+  "VD1": 5
  }
 }

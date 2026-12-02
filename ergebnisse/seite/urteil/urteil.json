@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 243 (geeicht) + 439 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 41 ungeeicht, 0 Pins; behoben 9",
+ "zusammenfassung": "Topologie offen 245 (geeicht) + 435 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 37 ungeeicht, 0 Pins; behoben 7",
  "seit": "635abfd",
  "geeicht": [
   "GE",
@@ -94,7 +94,7 @@
    "falsch": 0
   },
   "region_szu": {
-   "offen": 11,
+   "offen": 12,
    "ungeeicht": 3,
    "falsch": 0
   },
@@ -114,8 +114,8 @@
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 8,
-   "ungeeicht": 12,
+   "offen": 9,
+   "ungeeicht": 8,
    "falsch": 0
   },
   "thun": {
@@ -652,46 +652,6 @@
    "x": 1413.2,
    "y": 180.5,
    "bahnhof": "rothrist"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT5:1060:236",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 712 Zürich HB (12009857009) im Plan, nicht in OSM",
-   "x": 1059.9,
-   "y": 236.0,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT5:873:232",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM",
-   "x": 873.4,
-   "y": 232.1,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT5:873:220",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 712 Zürich HB (12009857009) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM",
-   "x": 873.4,
-   "y": 220.1,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT5:654:232",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 2 in OSM, fehlt im Plan",
-   "x": 654.3,
-   "y": 232.1,
-   "bahnhof": "zurich_giesshubel"
   }
  ],
  "neu_pins": [],
@@ -707,16 +667,6 @@
    "bahnhof": null
   },
   {
-   "schluessel": "region_szu:GE:534:68",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.7 px neben einem Gleis (Stoss), Stück 15 px",
-   "x": 533.5,
-   "y": 67.6,
-   "bahnhof": null
-  },
-  {
    "schluessel": "rothrist:GG:1418:136",
    "plan": "rothrist",
    "regel": "GG",
@@ -724,16 +674,6 @@
    "text": "zwei Gleise 66 px aufeinander",
    "x": 1418.4,
    "y": 136.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GE:328:180",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 36 px",
-   "x": 328.5,
-   "y": 180.1,
    "bahnhof": null
   },
   {

@@ -9,9 +9,9 @@
 | aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | konolfingen | · | 2 | · | · | 6 | · | · | 8 |
-| szu__zurich_giesshubel | · | 2 | · | · | **6** (Basis 2) | · | · | 8 |
 | region | · | · | · | · | · | 0 ↓5 | 6 ↓10 | 6 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
+| szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | mob__zweisimmen | · | 3 | · | · | · | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
@@ -75,10 +75,3 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 374.8/196.4: Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 674 in OSM, fehlt im Plan
   - 870.8/204.5: Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 350 in OSM, fehlt im Plan
   - 1413.2/180.5: Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 513 in OSM, fehlt im Plan
-- **szu__zurich_giesshubel** HT5: 2 → 6
-  - 1059.9/236.0: Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 712 Zürich HB (12009857009) im Plan, nicht in OSM
-  - 873.4/232.1: Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM
-  - 873.4/220.1: Fahrweg Abgang 712 Zürich HB (12009857009) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM
-  - 718.9/220.1: Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 13 im Plan, nicht in OSM
-  - 506.8/179.0: Fahrweg Abgang 713 Uetliberg (11465267216) ↔ Gl. 2 in OSM, fehlt im Plan
-  - 654.3/232.1: Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 2 in OSM, fehlt im Plan
