@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 241 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 5",
- "seit": "bd37cf5",
+ "zusammenfassung": "Topologie offen 243 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 0",
+ "seit": "4ffacc8",
  "geeicht": [
   "GE",
   "GS",
@@ -79,7 +79,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 34,
+   "offen": 36,
    "ungeeicht": 16,
    "falsch": 0
   },
@@ -199,57 +199,27 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [],
- "behoben": [
+ "neu_pins": [
   {
-   "schluessel": "rothrist:HT2:1668:160",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1668.5,
-   "y": 160.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "rothrist:HT2:1628:160",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1628.4,
-   "y": 160.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GS:-897:772",
+   "schluessel": "pin:64hbofpddqlnvoczomqn",
    "plan": "region",
-   "regel": "GS",
+   "regel": "Pin",
    "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 139101732/139101733/139101736 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke (rothrist / Strecke)",
-   "x": -896.6,
-   "y": 772.3,
+   "text": "Hinweis Daniel 64hb: Aarau West: Linie 540 (unteres Gleis Schönenwerd–Aarau) geht im Tunnel unter den Eppenberg-Gleisen durch – im Plan kreuzen sich die beiden nicht (bestätigt durch Prüfung OK1 osm_k",
+   "x": 2599.3,
+   "y": -519.7,
    "bahnhof": null
   },
   {
-   "schluessel": "region:GS:-885:772",
+   "schluessel": "pin:a6108dnnblv61k1zgg2n",
    "plan": "region",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 23938603/23938604/52581265/139101734/139101735/139101737/139101738/485226793/485437968/485437969 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne",
-   "x": -884.7,
-   "y": 772.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "rothrist:GS:1668:160",
-   "plan": "rothrist",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 45838707 × 139103033/207931222/545534776 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
-   "x": 1668.0,
-   "y": 160.0,
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel a610: Olten–Tecknau: im Tunnel scheint eine Weiche zu viel (Daniel 1.12.)",
+   "x": -11.3,
+   "y": -490,
    "bahnhof": null
   }
- ]
+ ],
+ "behoben": []
 }

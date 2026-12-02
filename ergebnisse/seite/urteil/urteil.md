@@ -1,15 +1,7 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 241 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 5
+Topologie offen 243 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 0
 
-
-## Behoben gegen veröffentlicht: 5
-
-- rothrist HT2 (1668.5, 160.4) Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-- rothrist HT2 (1628.4, 160.4) Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-- region GS (-896.6, 772.3) Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 139101732/139101733/139101736 – OSM: Niveautrennung (bridge/tunn
-- region GS (-884.7, 772.3) Kreuzung ohne OSM-Grund (IDs): Way 87369578 × 23938603/23938604/52581265/139101734/139101735/139101737/1391017
-- rothrist GS (1668.0, 160.0) Kreuzung ohne OSM-Grund (IDs): Way 45838707 × 139103033/207931222/545534776 – OSM: Niveautrennung (bridge/tunn
 
 ## Abgenommene Bahnhöfe mit offener Topologie
 
@@ -27,7 +19,7 @@ Topologie offen 241 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 fals
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 79 | 21 | 0 |
-| region | 34 | 16 | 0 |
+| region | 36 | 16 | 0 |
 | solothurn | 28 | 21 | 0 |
 | bern | 24 | 25 | 0 |
 | region_mob | 18 | 3 | 0 |

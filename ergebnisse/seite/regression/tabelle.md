@@ -1,9 +1,8 @@
-30 Pläne, 8 geändert: 2 Topologie offen, 4 vermutlich besser, 2 gleichwertig
+30 Pläne, 7 geändert: 4 vermutlich besser, 1 Topologie offen, 2 gleichwertig
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 16 | Topologie offen: 1 | Zahlen: vermutlich besser; G2 0→1, G3 4→12, G6 1→0, GS 2→0, VB2 6→3, W56 4→1, W59 10→3 (Wunsch-Summe -9) | GG 1 · GQ 1 · GT 2 | HT1 2 · HT2 2 · HT5 5 | 2026-12-02T08:30 |
-| region | Region | veröffentlicht | 1 | Topologie offen: 34 | Zahlen: vermutlich besser; GQ 3→4, GS 9→5 | GS 5 · GG 16 · **GQ 4 (Basis 2)** · GP 3 · GW 3 · GT 5 · GE 8 | HT7 5 | 2026-12-02T08:30 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 5 | gleichwertig |  | GQ 1 | **HT5 2 (Basis 0)** | 2026-11-30T20:23 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 5 | gleichwertig |  | GG 2 | – | 2026-11-30T20:23 |
 | olten_hammer | Olten 1 · Knoten Olten | bestätigt 2026-11-07 | 12 | vermutlich besser | W56 4→2, W59 4→1 (Wunsch-Summe -6) | 0 | 0 | 2026-11-30T20:23 |
