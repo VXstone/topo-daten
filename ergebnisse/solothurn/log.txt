@@ -6,9 +6,6 @@ geschrieben solothurn_override.json
 
 $ spurplan_schema.py --src solothurn.json --nowarp
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
-R5b Stumpen an Diagonal-Weiche 630418312: 1 Knoten als 18-px-Stumpen
-R5b Stumpen an Diagonal-Weiche 630418310: 1 Knoten als 18-px-Stumpen
-R5b Stumpen an Diagonal-Weiche 630418303: 1 Knoten als 18-px-Stumpen
 chains 34 lanes 20 segs 133 W 2384 H 664
 
 $ spurplan_warp.py solothurn
@@ -17,8 +14,6 @@ Breite linear 1934 px -> entzerrt 1414 px
 
 $ spurplan_schema.py --src solothurn.json
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
-R5b Stumpen an Diagonal-Weiche 630418312: 1 Knoten als 18-px-Stumpen
-R5b Stumpen an Diagonal-Weiche 630418303: 1 Knoten als 18-px-Stumpen
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 chains 34 lanes 20 segs 133 W 1865 H 664
@@ -29,16 +24,12 @@ Breite linear 1934 px -> entzerrt 1396 px
 
 $ spurplan_schema.py --src solothurn.json
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
-R5b Stumpen an Diagonal-Weiche 630418312: 1 Knoten als 18-px-Stumpen
-R5b Stumpen an Diagonal-Weiche 630418303: 1 Knoten als 18-px-Stumpen
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 chains 34 lanes 20 segs 133 W 1846 H 664
 
 $ spurplan_check.py --src solothurn.json --out /tmp/spurplan_lauf/_check_solothurn.svg
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
-R5b Stumpen an Diagonal-Weiche 630418312: 1 Knoten als 18-px-Stumpen
-R5b Stumpen an Diagonal-Weiche 630418303: 1 Knoten als 18-px-Stumpen
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 chains 34 lanes 20 segs 133 W 1846 H 664
@@ -73,8 +64,6 @@ F x=  1361 y=  432  Weiche falsch herum: Weichenanfang in OSM siding (way 251195
 
 $ spurplan_schema.py --src solothurn.json --bare --out solothurn_bare.svg
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
-R5b Stumpen an Diagonal-Weiche 630418312: 1 Knoten als 18-px-Stumpen
-R5b Stumpen an Diagonal-Weiche 630418303: 1 Knoten als 18-px-Stumpen
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 chains 34 lanes 20 segs 133 W 1846 H 664
