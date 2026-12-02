@@ -2027,7 +2027,10 @@ def _ak_linie(n, po_, l, col, w):
             _lr = (wu_ + 4 * S) / 2 / sn + 2
             a_l, b_l = X_ - uo * _lr, X_ + uo * _lr
             out.append(f'<path d="M{a_l[0]:.1f},{a_l[1]:.1f}L{b_l[0]:.1f},{b_l[1]:.1f}" stroke="{co}" stroke-width="{wo:.2f}" fill="none" data-fluegel="1"/>')
-            if t_unten.get("tunnel") in (None, "no"):
+            # R5b (3.12.2026, Daniel: «beide Enden mit demselben Brückensymbol»): Flügel wie T4 im Bahnhofplan, der sie auch über
+            # einem Tunnel zeichnet (Rothrist West 400, Ost 453) – sonst Bahnhofplan mit, Regionalplan ohne Flügel.
+            # Lage «abgang_kreuzung_fluegel_wie_t4» (Standard an); aus: Tunnel nur Lücke
+            if t_unten.get("tunnel") in (None, "no") or L0.get("abgang_kreuzung_fluegel_wie_t4", True):
                 ln_ = half * abs(float(uu @ uo)) + 6; _f = lambda q_: f"{q_[0]:.1f},{q_[1]:.1f}"
                 for sg_, o_ in ((-1, -wo / 2 - 3), (1, wo / 2 + 3)):
                     b0 = X_ + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
