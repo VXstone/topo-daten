@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 908 Einträge an 124 Orten: 351 Schalter, 245 Ortswissen, 187 Geometrie, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 909 Einträge an 125 Orten: 352 Schalter, 245 Ortswissen, 187 Geometrie, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -110,6 +110,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | gorgier_saint_aubin | 1 | 1 | 1 |  |
 | Werkstatt Olten | grandson | 1 | 1 | 1 |  |
 | Werkstatt Olten | gummenen |  | 1 | 1 |  |
+| Werkstatt Olten | hagendorf |  | 1 |  |  |
 | Werkstatt Olten | kallnach |  | 1 | 1 |  |
 | Werkstatt Olten | kerzers_papiliorama | 1 | 1 | 1 |  |
 | Werkstatt Olten | la_neuveville | 1 | 1 | 1 |  |
@@ -767,6 +768,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | grandson | vorlage | Typvorlage | 7 | Entwurf 16.10.2026 (Claude), Grandson, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | gummenen | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Gümmenen, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | gummenen | vorlage | Typvorlage | 7 | Entwurf 16.10.2026 (Claude), Gümmenen, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
+| Werkstatt Olten | hagendorf | cfg.s_max_fix | Schalter | 1 | 2.12.2026 (H1g, Daniel «Hägendorf im Regionalplan richtig zeichnen»): Fenster Ost bis hinter den ersten OSM-Knoten von Gl. 14 (Way 131647501 | werkstatt/olten/hagendorf_override.json |
 | Werkstatt Olten | ins | knoten_lane | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/ins_override.json |
 | Werkstatt Olten | ins | knoten_x | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/ins_override.json |
 | Werkstatt Olten | ins | platz | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/ins_override.json |

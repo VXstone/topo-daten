@@ -1,7 +1,19 @@
-# Urteil AS – veröffentlichbar
+# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 244 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0
+Topologie offen 247 (geeicht) + 407 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 0
 
+## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
+
+| Plan | Bahnhof | Regel | Lage | Text |
+|---|---|---|---|---|
+| region | hagendorf | GE | -1622.2, 473.0 | Gleisende 2.8 px neben einem Gleis (Stoss), Stück 48 px |
+| region | hagendorf | GE | -1578.7, 470.7 | Gleisende 2.3 px neben einem Gleis (Stoss), Stück 16 px |
+| region | hagendorf | GS | -1541.0, 488.5 | Kreuzung ohne OSM-Grund (IDs): Way 145623761 × 607458371 – kein gemeinsamer Knoten, gleiche Ebene (hagendorf / hagendorf |
+
+## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 2
+
+- region GG (-1597.3, 478.6) zwei Gleise 50 px aufeinander
+- region GG (-1624.3, 474.6) zwei Gleise 13 px aufeinander
 
 ## Abgenommene Bahnhöfe mit offener Topologie
 
@@ -19,7 +31,7 @@ Topologie offen 244 (geeicht) + 405 ungeeicht; neu gegen veröffentlicht: 0 fals
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 79 | 21 | 0 |
-| region | 36 | 14 | 0 |
+| region | 39 | 16 | 3 |
 | solothurn | 28 | 21 | 0 |
 | bern | 24 | 25 | 0 |
 | region_mob | 18 | 3 | 0 |

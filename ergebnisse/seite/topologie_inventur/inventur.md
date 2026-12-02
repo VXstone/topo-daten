@@ -1,18 +1,18 @@
-# Topologie-Inventur – offen 649 (Ziel 0), Ausnahmen 0
+# Topologie-Inventur – offen 654 (Ziel 0), Ausnahmen 0
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
-| Kreuzungen | 130 | GS 112, HT7 5, Pin 13 |
-| Gleis auf Gleis | 127 | GG 121, Pin 6 |
+| Kreuzungen | 131 | GS 113, HT7 5, Pin 13 |
+| Gleis auf Gleis | 129 | GG 123, Pin 6 |
 | Weichen-Orte | 17 | HT8a 0, HT8b 8, HT8c 0, HT8d 0, HT9 0, Pin 9 |
 | Fahrwege wie OSM | 300 | HT1 25, HT2 40, HT3 5, HT4 6, HT5 208, HT6 0, Pin 16 |
-| lose Enden | 75 | GE 68, Pin 7 |
+| lose Enden | 77 | GE 70, Pin 7 |
 
 | Plan | offen |
 |---|---|
 | olten | 220 |
 | basel | 100 |
-| region | 50 |
+| region | 55 |
 | bern | 49 |
 | solothurn | 49 |
 | aarau | 33 |

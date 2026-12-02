@@ -5139,6 +5139,15 @@
   "umfang": 3
  },
  {
+  "datei": "werkstatt/olten/hagendorf_override.json",
+  "weg": "Werkstatt Olten",
+  "ort": "hagendorf",
+  "schluessel": "cfg.s_max_fix",
+  "art": "Schalter",
+  "grund": "2.12.2026 (H1g, Daniel «Hägendorf im Regionalplan richtig zeichnen»): Fenster Ost bis hinter den ersten OSM-Knoten von Gl. 14 (Way 1316475013, s 2625). Diese Way hat zwischen der Weiche 2696569326 und s 2625 keinen Knoten; mit dem Standardfenster (bis s 2409) fiel sie weg und Gl. 4 endete an der Weiche als Abgang (Ebene bis Wangen falsch). Allgemeine Lösung (Randknoten im Code) ist in IDEEN_REVIEW – sie änderte 8 abgenommene Pläne.",
+  "umfang": 1
+ },
+ {
   "datei": "werkstatt/olten/kerzers_override_reg.json",
   "weg": "Werkstatt Olten",
   "ort": "kerzers",
