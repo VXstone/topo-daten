@@ -325,6 +325,12 @@ def pruefen(svg, netze, osm, key=""):
                     gw = near[0] if near and near[0][0].distance(P) <= 6 else None
                     if i not in osm_cache: osm_cache[i] = _linie_osm(i)
                     if gw is not None and gw[1] and _kreuzt_osm(osm_cache[i], _way_geo(gw[1])): continue
+                    # R5b (2.12.2026): Kreuzung genau an der Grenze zweier Stücke (Rothrist 87373494 | 45838707): jedes Gleis
+                    # ≤ 6 px zählt, nicht nur das nächste – sonst Messfehler HT7
+                    if any(t[1] and t[0].distance(P) <= 6 and _kreuzt_osm(osm_cache[i], _way_geo(t[1])) for t in near[1:6]): continue
+                    # Netzmodell-Gerade eines Bahnhofsgleises liegt neben der gezeichneten Linie (Rothrist Gl. 671 unter der 400):
+                    # ohne Gleis ≤ 6 px zählt eines bis 15 px, wenn OSM dort wirklich kreuzt
+                    if gw is None and any(t[1] and t[0].distance(P) <= 15 and _kreuzt_osm(osm_cache[i], _way_geo(t[1])) for t in near[:6]): continue
                     if (gw is None or osm_cache[i] is None) and _osm_kreuzung_bei(_geo_ort(P)): continue   # nur ohne direkte Zuordnung
                     was = f"Gleis {gw[2]} Way {gw[1]}" if gw else "einem Bahnhofsgleis"
                 if any(b["regel"] == "HT7" and math.dist((b["x"], b["y"]), (P.x, P.y)) < 3 for b in befunde): continue
