@@ -331,6 +331,16 @@ def pruefen(svg, netze, osm, key=""):
                     # Netzmodell-Gerade eines Bahnhofsgleises liegt neben der gezeichneten Linie (Rothrist Gl. 671 unter der 400):
                     # ohne Gleis ≤ 6 px zählt eines bis 15 px, wenn OSM dort wirklich kreuzt
                     if gw is None and any(t[1] and t[0].distance(P) <= 15 and _kreuzt_osm(osm_cache[i], _way_geo(t[1])) for t in near[:6]): continue
+                    # ohne Netzmodell des Bahnhofs (Rothrist): kreuzt der OSM-Weg der Linie nahe ihrem Abgang (≤ 40 px vom
+                    # Linienende) einen anderen OSM-Way ohne gemeinsamen Knoten (Brücke/Tunnel), ist das der Grund
+                    if gw is None and osm_cache[i] is not None and _tree is not None and \
+                            min(math.dist((P.x, P.y), poly[0]), math.dist((P.x, P.y), poly[-1])) <= 40:
+                        _hit = False
+                        for j_ in _tree.query(osm_cache[i].buffer(1.0)):
+                            sgj = _seg[int(j_)]
+                            if sgj.crosses(osm_cache[i]) and not osm_cache[i].buffer(0.5).contains(sgj):
+                                _hit = True; break
+                        if _hit: continue
                     if (gw is None or osm_cache[i] is None) and _osm_kreuzung_bei(_geo_ort(P)): continue   # nur ohne direkte Zuordnung
                     was = f"Gleis {gw[2]} Way {gw[1]}" if gw else "einem Bahnhofsgleis"
                 if any(b["regel"] == "HT7" and math.dist((b["x"], b["y"]), (P.x, P.y)) < 3 for b in befunde): continue
