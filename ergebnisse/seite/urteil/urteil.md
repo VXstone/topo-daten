@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 245 (geeicht) + 436 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 41 ungeeicht, 0 Pins; behoben 10
+Topologie offen 243 (geeicht) + 440 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 45 ungeeicht, 0 Pins; behoben 12
 
 ## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
@@ -11,7 +11,7 @@ Topologie offen 245 (geeicht) + 436 ungeeicht; neu gegen veröffentlicht: 4 fals
 | region | rothrist | HT7 | -831.3, 772.5 | Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
 | region | rothrist | HT7 | -843.0, 772.5 | Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung |
 
-## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 41
+## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 45
 
 - region GG (44.5, 309.6) zwei Gleise 12 px aufeinander
 - rothrist GG (491.2, 206.1) zwei Gleise 12 px aufeinander
@@ -54,12 +54,18 @@ Topologie offen 245 (geeicht) + 436 ungeeicht; neu gegen veröffentlicht: 4 fals
 - rothrist HT5 (374.8, 196.4) Fahrweg Abgang 450 Bern (159801762) ↔ Gl. 674 in OSM, fehlt im Plan
 - rothrist HT5 (870.8, 204.5) Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 350 in OSM, fehlt im Plan
 - rothrist HT5 (1413.2, 180.5) Fahrweg Abgang 450 Olten (13332901797) ↔ Gl. 513 in OSM, fehlt im Plan
+- szu__zurich_giesshubel HT5 (1059.9, 236.0) Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 712 Zürich HB (12009857009) im Plan, nicht in OSM
+- szu__zurich_giesshubel HT5 (873.4, 232.1) Fahrweg Abgang 712 Zürich HB (12009834464) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM
+- szu__zurich_giesshubel HT5 (873.4, 220.1) Fahrweg Abgang 712 Zürich HB (12009857009) ↔ Abgang 717 Zürich Wiedikon (258325981) im Plan, nicht in OSM
+- szu__zurich_giesshubel HT5 (654.3, 232.1) Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 2 in OSM, fehlt im Plan
 
-## Behoben gegen veröffentlicht: 10
+## Behoben gegen veröffentlicht: 12
 
 - region GG (-502.8, 732.2) zwei Gleise 28 px aufeinander
 - region GG (34.4, 337.9) zwei Gleise 14 px aufeinander
+- region_szu GE (533.5, 67.6) Gleisende 2.7 px neben einem Gleis (Stoss), Stück 15 px
 - rothrist GG (1418.4, 136.4) zwei Gleise 66 px aufeinander
+- szu__zurich_giesshubel GE (328.5, 180.1) loses Gleisende, Stück 36 px
 - region HT7 (-884.8, 772.5) Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
 - region HT7 (-896.5, 772.5) Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
 - rothrist HT2 (1786.7, 232.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
@@ -88,10 +94,10 @@ Topologie offen 245 (geeicht) + 436 ungeeicht; neu gegen veröffentlicht: 4 fals
 | solothurn | 28 | 21 | 0 |
 | bern | 24 | 25 | 0 |
 | region_mob | 18 | 3 | 0 |
-| region_szu | 12 | 3 | 0 |
+| region_szu | 11 | 3 | 0 |
 | aarau | 10 | 23 | 0 |
-| szu__zurich_giesshubel | 9 | 8 | 0 |
 | region_ne | 8 | 2 | 0 |
+| szu__zurich_giesshubel | 8 | 12 | 0 |
 | konolfingen | 5 | 10 | 0 |
 | mob__montreux | 4 | 3 | 0 |
 | mob__zweisimmen | 2 | 4 | 0 |
