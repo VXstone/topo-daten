@@ -2187,6 +2187,10 @@ if CFG.get("buendel_kompakt", True) and C:
                             if n_ not in SD: _seiten.add(0); continue
                             s_n = SD[n_][0]; da_, db_ = d_at(a_, s_n), d_at(b_, s_n)
                             # Herkunft: der Knoten selbst oder das ferne Ende der Schräge(n), die dort ansetzen (seitlicher Zulauf)
+                            # nur Gleise, die dort seitlich von aussen zulaufen (Abgang aus dem Plan, Rothrist 400) – sonst
+                            # (Gleise aus Weichen im Bahnhof) bleibt es bei R1c (Olten unverändert)
+                            if not any(x_["cut0"] or x_["cut1"] for x_ in segs if not x_["flat"] and n_ in (x_["nodes"][0], x_["nodes"][-1])):
+                                _seiten.add(0); continue
                             _ds = [SD[n_][1]] + [SD[m_][1] for m_ in _diag_an.get(n_, []) if m_ in SD]
                             _sx = {1 if d_ > max(da_, db_) else -1 if d_ < min(da_, db_) else 0 for d_ in _ds} - {0}
                             _seiten.add(_sx.pop() if len(_sx) == 1 else 0)
@@ -2753,7 +2757,8 @@ if CFG.get("nebengleis_seitlich_aus", True):
     # und läuft als kurzer Stumpen in seiner Richtung – sonst liegt er auf der falschen Seite seiner Weiche und überdeckt sich
     # (Rothrist Stumpengleis 773837139/140). Nur tote Äste (Nebengleise, Knoten mit höchstens zwei Gleisen). cfg «stumpen_diag_px».
     _deg = collections.Counter(n_ for sg in segs for n_ in (sg["nodes"][0], sg["nodes"][-1]))
-    for w_ in [n_ for n_ in diag_dir if n_ in xs_over and n_ in SD]:
+    _ngs_nodes = {n_ for g in groups if any(m_ in NG_SEITLICH for x in g for m_ in (x["nodes"][0], x["nodes"][-1])) for x in g for n_ in x["nodes"]}
+    for w_ in [n_ for n_ in diag_dir if n_ in xs_over and n_ in SD and n_ in _ngs_nodes]:     # nur an nach aussen gerückten Strassen
         dx_ = xs_over[w_] - SD[w_][0]
         if abs(dx_) < 1.0: continue
         for st_ in [o for o in segs if w_ in (o["nodes"][0], o["nodes"][-1])]:
@@ -5905,8 +5910,9 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
         for k_ in _soll:
             x, y, end, dy, sg, n = SIDE[k_]
             _grp[(end, dy, exit_ref(sg), exit_town(sg, n))].append(k_)
+        _mit_kreuz = {k_["k"] for k_ in SIDE_KREUZ}
         for (end, dy, _r, _t), ks_ in _grp.items():
-            if len(ks_) < 2: continue
+            if len(ks_) < 2 or not (set(ks_) & _mit_kreuz): continue      # Bündel nur ausrichten, wo ein Abgang ein Gleis kreuzt
             dx_ = -(1 - 2 * end)
             ks_ = sorted(ks_, key=lambda k_: -dy * SIDE[k_][1])          # zuerst das Gleis auf der Seite, zu der der Abgang geht
             if max(SIDE[k_][1] for k_ in ks_) - min(SIDE[k_][1] for k_ in ks_) > 3.1 * CFG["lane_px"]: continue

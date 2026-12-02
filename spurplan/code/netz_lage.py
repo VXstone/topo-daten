@@ -2460,7 +2460,7 @@ try:
                 if q_ and _ls_.distance(_Pid(q_[len(q_) // 2])) <= 40 and _ls_.distance(_Pid(q_[0])) <= 60 and _ls_.distance(_Pid(q_[-1])) <= 60:
                     # R5b (2.12.2026): ein Way, den ein Bahnhofplan zeichnet, gehört dem Bahnhofplan, nicht der Strecke
                     # (Rothrist: 453-Unterführung 45838707 stand in der ID der Strecke Rothrist–Olten)
-                    if L0.get("strecke_ohne_bahnhofways", True) and w_["id"] in _BHF_WAYS: continue
+                    if L0.get("strecke_ohne_bahnhofways", False) and w_["id"] in _BHF_WAYS: continue
                     _ws_.append(w_["id"])
             _RW[id(r_)] = sorted(_ws_)
     # ID1b (30.11.2026): Streckengleise je Gleis. Die gezeichneten Gleise einer Strecke und ihre OSM-Ways werden quer zur
