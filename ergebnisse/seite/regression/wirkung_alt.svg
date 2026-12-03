@@ -1,0 +1,555 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1712" font-family="Helvetica, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="20" y="34" font-size="22" font-weight="700">Wirkung der Regeln je Planart</text>
+<text x="20" y="58" font-size="13" fill="#555">Automatisch aus REGELN.md, Spalte «heute aktiv in» · gilt · teils (nur ein Teil der Regel oder nur ein Teil der Pläne) · fehlt · – betrifft diese Planart nicht · Stand REGELN.md 02.12.2026</text>
+<text x="20" y="78" font-size="13" fill="#555">Nicht aus Code (keine Regel wirkt): Thun, Ins, Murten, Kerzers (Referenzen), Basel, Bern, Blaupausen. Ebene 0 (Grundsätze) und 5 (Wünsche) wirken über die Regeln darunter.</text>
+<text x="20" y="110" font-size="13" font-weight="700">Nr</text><text x="72" y="110" font-size="13" font-weight="700">Regel</text>
+<text x="579.0" y="110" font-size="12" font-weight="700" text-anchor="middle"><title>Linien-Regionen MOB/Vereina/SZU – Bahnhofpläne</title>LR Bf</text>
+<text x="653.0" y="110" font-size="12" font-weight="700" text-anchor="middle"><title>Linien-Regionen – Regionalplan</title>LR Reg</text>
+<text x="727.0" y="110" font-size="12" font-weight="700" text-anchor="middle"><title>Werkstatt Olten – Bahnhofpläne</title>Olten Bf</text>
+<text x="801.0" y="110" font-size="12" font-weight="700" text-anchor="middle"><title>Werkstatt Olten – Regionalplan</title>Olten Reg</text>
+<text x="875.0" y="110" font-size="12" font-weight="700" text-anchor="middle"><title>Werkstatt Neuchâtel – Bahnhofpläne</title>NE Bf</text>
+<text x="949.0" y="110" font-size="12" font-weight="700" text-anchor="middle"><title>Werkstatt Neuchâtel – Regionalplan</title>NE Reg</text>
+<text x="1023.0" y="110" font-size="12" font-weight="700" text-anchor="middle"><title>Repo-Bahnhöfe Konolfingen, Solothurn, Neuchâtel, Vauseyon</title>Repo-Bf</text>
+<line x1="20" x2="1060" y1="122" y2="122" stroke="#999"/>
+<text x="20" y="138" font-size="13" font-weight="700">1.1</text><text x="72" y="138" font-size="13"><title>alle</title>Gleise waagrecht auf Ebenen</text>
+<rect x="545" y="126" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="138" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="126" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="138" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="126" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="138" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="126" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="138" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="126" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="138" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="126" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="138" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="126" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="138" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="160" font-size="13" font-weight="700">1.2</text><text x="72" y="160" font-size="13"><title>alle</title>Ausrundung überall</text>
+<rect x="545" y="148" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="160" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="148" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="160" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="148" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="160" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="148" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="160" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="148" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="160" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="148" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="160" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="148" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="160" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="182" font-size="13" font-weight="700">1.3</text><text x="72" y="182" font-size="13"><title>LR (Gitter), alle (r49_eng)</title>Einheitlicher Winkel</text>
+<rect x="545" y="170" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="182" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="170" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="182" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="170" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="182" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="170" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="182" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="170" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="182" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="170" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="182" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="170" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="182" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="204" font-size="13" font-weight="700">1.4</text><text x="72" y="204" font-size="13"><title>alle (Testfall 25.11.: Giesshübel 712 gerade, 713/717/Depot darüber; Saalsporthalle Gl. 2 eine Ebene)</title>Gleisabstand</text>
+<rect x="545" y="192" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="204" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="192" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="204" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="192" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="204" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="192" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="204" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="192" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="204" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="192" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="204" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="192" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="204" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="226" font-size="13" font-weight="700">1.5</text><text x="72" y="226" font-size="13"><title>alle</title>Ausnahme zu 0.5</text>
+<rect x="545" y="214" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="226" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="214" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="226" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="214" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="226" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="214" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="226" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="214" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="226" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="214" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="226" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="214" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="226" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="248" font-size="13" font-weight="700">1.6</text><text x="72" y="248" font-size="13"><title>alle</title>Stoss oder Gleisende &gt; 1 px neben dem Nachbargleis ist ein Fehler</text>
+<rect x="545" y="236" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="248" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="236" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="248" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="236" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="248" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="236" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="248" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="236" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="248" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="236" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="248" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="236" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="248" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="270" font-size="13" font-weight="700">1.7</text><text x="72" y="270" font-size="13"><title>alle</title>Kein Gleis deckt ein anderes</text>
+<rect x="545" y="258" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="270" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="258" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="270" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="258" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="270" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="258" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="270" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="258" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="270" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="258" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="270" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="258" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="270" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="292" font-size="13" font-weight="700">1.8</text><text x="72" y="292" font-size="13"><title>alle</title>Kein Gleis wechselt die Ebene ohne Weiche oder Werfung</text>
+<rect x="545" y="280" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="292" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="280" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="292" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="280" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="292" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="280" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="292" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="280" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="292" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="280" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="292" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="280" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="292" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="314" font-size="13" font-weight="700">1.9</text><text x="72" y="314" font-size="13"><title>alle</title>Zwischengeraden zwischen zwei Spurwechseln entfallen</text>
+<rect x="545" y="302" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="314" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="302" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="314" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="302" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="314" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="302" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="314" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="302" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="314" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="302" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="314" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="302" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="314" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="336" font-size="13" font-weight="700">1.26</text><text x="72" y="336" font-size="13"><title>alle</title>Nebengleise liegen so nah am Stammgleis wie möglich</text>
+<rect x="545" y="324" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="336" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="324" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="336" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="324" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="336" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="324" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="336" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="324" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="336" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="324" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="336" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="324" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="336" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="358" font-size="13" font-weight="700">1.10</text><text x="72" y="358" font-size="13"><title>LR (Randzone), alle (a4) – Widerspruch 7.2/7.3</title>Streckengleise verlassen den Plan im Standardabstand</text>
+<rect x="545" y="346" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="358" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="346" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="358" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="346" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="358" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="346" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="358" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="346" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="358" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="346" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="358" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="346" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="358" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="380" font-size="13" font-weight="700">1.11</text><text x="72" y="380" font-size="13"><title>alle</title>Streckengleis nach der letzten Weiche läuft auf seiner Ebene gerade a…</text>
+<rect x="545" y="368" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="380" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="368" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="380" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="368" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="380" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="368" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="380" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="368" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="380" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="368" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="380" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="368" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="380" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="402" font-size="13" font-weight="700">1.12</text><text x="72" y="402" font-size="13"><title>alle</title>Abgang mit Liniennummer und Richtungsort</text>
+<rect x="545" y="390" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="402" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="390" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="402" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="390" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="402" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="390" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="402" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="390" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="402" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="390" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="402" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="390" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="402" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="424" font-size="13" font-weight="700">1.13</text><text x="72" y="424" font-size="13"><title>LR (Gleisenden), alle (T12)</title>Abgang mit Pfeil nur, wenn das Gleis ≥ 300 m weitergeht oder zu Bahnh…</text>
+<rect x="545" y="412" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="424" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="412" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="424" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="412" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="424" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="412" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="424" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="412" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="424" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="412" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="424" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="412" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="424" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="446" font-size="13" font-weight="700">1.14</text><text x="72" y="446" font-size="13"><title>LR</title>Pfeile zeigen nur nach aussen, nie auf ein Nachbargleis</text>
+<rect x="545" y="434" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="446" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="434" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="446" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="434" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="446" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="434" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="446" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="434" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="446" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="434" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="446" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="434" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="446" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="468" font-size="13" font-weight="700">1.15</text><text x="72" y="468" font-size="13"><title>alle (nur Stummel)</title>Schräg den Plan verlassende Gleise, die nebeneinander knicken, behalt…</text>
+<rect x="545" y="456" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="468" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="456" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="468" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="456" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="468" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="456" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="468" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="456" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="468" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="456" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="468" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="456" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="468" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="490" font-size="13" font-weight="700">1.16</text><text x="72" y="490" font-size="13"><title>alle</title>Weichen bis 150 m hinter einem seitlichen Abgang als kurzer Stummel a…</text>
+<rect x="545" y="478" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="490" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="478" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="490" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="478" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="490" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="478" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="490" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="478" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="490" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="478" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="490" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="478" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="490" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="512" font-size="13" font-weight="700">1.28</text><text x="72" y="512" font-size="13"><title>alle</title>Nebengleis läuft an einem inneren Knoten längs aus dem Plan, an dem w…</text>
+<rect x="545" y="500" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="512" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="500" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="512" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="500" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="512" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="500" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="512" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="500" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="512" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="500" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="512" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="500" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="512" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="534" font-size="13" font-weight="700">1.27</text><text x="72" y="534" font-size="13"><title>LR</title>Bahnhofsachse läuft durch</text>
+<rect x="545" y="522" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="534" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="522" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="534" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="522" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="534" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="522" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="534" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="522" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="534" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="522" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="534" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="522" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="534" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="556" font-size="13" font-weight="700">1.30</text><text x="72" y="556" font-size="13"><title>alle (Prüfung)</title>Kein loses Gleisende</text>
+<rect x="545" y="544" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="556" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="544" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="556" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="544" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="556" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="544" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="556" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="544" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="556" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="544" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="556" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="544" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="556" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="578" font-size="13" font-weight="700">1.17</text><text x="72" y="578" font-size="13"><title>LR (ausser beidseitig)</title>Jeder Perron aus OSM/SBB wird gezeichnet</text>
+<rect x="545" y="566" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="578" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="566" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="578" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="566" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="578" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="566" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="578" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="566" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="578" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="566" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="578" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="566" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="578" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="600" font-size="13" font-weight="700">1.18</text><text x="72" y="600" font-size="13"><title>LR 80 / sonst noch 110 (V2)</title>Perronlänge 80 px für alle Pläne, Gleisnummer in der Perronmitte</text>
+<rect x="545" y="588" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="600" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="588" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="600" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="588" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="600" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="588" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="600" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="588" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="600" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="588" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="600" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="588" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="600" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="622" font-size="13" font-weight="700">1.19</text><text x="72" y="622" font-size="13"><title>fehlt</title>Perronformen</text>
+<rect x="545" y="610" width="68" height="18" fill="#f6d0d0"/><text x="579.0" y="622" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="619" y="610" width="68" height="18" fill="#f6d0d0"/><text x="653.0" y="622" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="693" y="610" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="622" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="610" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="622" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="610" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="622" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="610" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="622" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="610" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="622" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="644" font-size="13" font-weight="700">1.20</text><text x="72" y="644" font-size="13"><title>alle (MOB: aus_ref aus)</title>Gleisnummern</text>
+<rect x="545" y="632" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="644" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="632" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="644" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="632" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="644" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="632" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="644" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="632" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="644" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="632" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="644" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="632" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="644" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="666" font-size="13" font-weight="700">1.29</text><text x="72" y="666" font-size="13"><title>alle</title>Ein Gleis mit zwei Nummern</text>
+<rect x="545" y="654" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="666" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="654" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="666" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="654" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="666" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="654" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="666" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="654" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="666" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="654" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="666" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="654" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="666" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="688" font-size="13" font-weight="700">1.21</text><text x="72" y="688" font-size="13"><title>alle</title>Grün = im Personenverkehr befahrbar</text>
+<rect x="545" y="676" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="688" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="676" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="688" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="676" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="688" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="676" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="688" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="676" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="688" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="676" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="688" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="676" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="688" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="710" font-size="13" font-weight="700">1.22</text><text x="72" y="710" font-size="13"><title>alle</title>Meterspur/Schmalspur braun</text>
+<rect x="545" y="698" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="710" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="698" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="710" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="698" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="710" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="698" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="710" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="698" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="710" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="698" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="710" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="698" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="710" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="732" font-size="13" font-weight="700">1.23</text><text x="72" y="732" font-size="13"><title>alle</title>Stillgelegtes</text>
+<rect x="545" y="720" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="732" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="720" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="732" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="720" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="732" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="720" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="732" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="720" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="732" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="720" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="732" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="720" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="732" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="754" font-size="13" font-weight="700">1.24</text><text x="72" y="754" font-size="13"><title>LR</title>Hauptgleis aus Funktion</text>
+<rect x="545" y="742" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="754" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="742" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="754" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="742" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="754" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="742" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="754" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="742" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="754" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="742" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="754" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="742" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="754" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="776" font-size="13" font-weight="700">1.25</text><text x="72" y="776" font-size="13"><title>LR</title>Gleis bleibt Gleis</text>
+<rect x="545" y="764" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="776" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="764" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="776" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="764" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="776" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="764" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="776" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="764" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="776" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="764" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="776" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="764" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="776" font-size="13" text-anchor="middle">fehlt</text>
+<line x1="20" x2="1060" y1="786" y2="786" stroke="#999"/>
+<text x="20" y="802" font-size="13" font-weight="700">2.1</text><text x="72" y="802" font-size="13"><title>alle – Prüfung HT9 nur auf der freien Strecke der Regionalpläne</title>Weiche</text>
+<rect x="545" y="790" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="802" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="790" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="802" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="790" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="802" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="790" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="802" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="790" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="802" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="790" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="802" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="790" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="802" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="824" font-size="13" font-weight="700">2.2</text><text x="72" y="824" font-size="13"><title>alle</title>Spurwechsel</text>
+<rect x="545" y="812" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="824" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="812" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="824" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="812" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="824" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="812" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="824" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="812" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="824" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="812" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="824" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="812" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="824" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="846" font-size="13" font-weight="700">2.3</text><text x="72" y="846" font-size="13"><title>alle</title>Weichenstrasse</text>
+<rect x="545" y="834" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="846" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="834" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="846" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="834" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="846" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="834" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="846" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="834" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="846" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="834" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="846" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="834" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="846" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="868" font-size="13" font-weight="700">2.4</text><text x="72" y="868" font-size="13"><title>LR (dkw_auto), alle (Rest)</title>DKW / EKW / Schere</text>
+<rect x="545" y="856" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="868" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="856" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="868" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="856" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="868" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="856" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="868" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="856" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="868" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="856" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="868" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="856" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="868" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="890" font-size="13" font-weight="700">2.5</text><text x="72" y="890" font-size="13"><title>LR (Bahnhof), Reg</title>Kreuzung ohne Verbindung</text>
+<rect x="545" y="878" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="890" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="878" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="890" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="878" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="890" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="878" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="890" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="878" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="890" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="878" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="890" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="878" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="890" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="912" font-size="13" font-weight="700">2.6</text><text x="72" y="912" font-size="13"><title>alle</title>Abzweig / seitlicher Abgang</text>
+<rect x="545" y="900" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="912" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="900" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="912" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="900" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="912" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="900" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="912" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="900" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="912" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="900" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="912" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="900" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="912" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="934" font-size="13" font-weight="700">2.7</text><text x="72" y="934" font-size="13"><title>Stummel + Regionalstrecke; Bahnhofplan-Bündel offen (F4)</title>Bündel knickt</text>
+<rect x="545" y="922" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="934" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="922" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="934" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="922" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="934" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="922" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="934" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="922" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="934" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="922" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="934" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="922" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="934" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="956" font-size="13" font-weight="700">2.8</text><text x="72" y="956" font-size="13"><title>alle</title>Gleisdreieck</text>
+<rect x="545" y="944" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="956" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="944" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="956" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="944" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="956" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="944" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="956" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="944" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="956" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="944" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="956" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="944" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="956" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="978" font-size="13" font-weight="700">2.9</text><text x="72" y="978" font-size="13"><title>O (Kerzers)</title>Kreuzungsbahnhof zweier Linien</text>
+<rect x="545" y="966" width="68" height="18" fill="#f6d0d0"/><text x="579.0" y="978" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="619" y="966" width="68" height="18" fill="#f6d0d0"/><text x="653.0" y="978" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="693" y="966" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="978" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="966" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="978" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="966" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="978" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="966" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="978" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="966" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="978" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="1000" font-size="13" font-weight="700">2.10</text><text x="72" y="1000" font-size="13"><title>alle</title>Anschluss-/Abstellgleise</text>
+<rect x="545" y="988" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1000" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="988" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1000" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="988" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="1000" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="988" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1000" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="988" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="1000" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="988" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1000" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="988" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="1000" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="1022" font-size="13" font-weight="700">2.11</text><text x="72" y="1022" font-size="13"><title>alle</title>Kopfgleise / Stumpfgleise</text>
+<rect x="545" y="1010" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1022" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1010" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1022" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1010" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="1022" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="1010" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1022" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1010" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="1022" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="1010" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1022" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1010" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="1022" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="1044" font-size="13" font-weight="700">2.12</text><text x="72" y="1044" font-size="13"><title>alle</title>Meterspur neben Normalspur</text>
+<rect x="545" y="1032" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1044" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1032" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1044" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1032" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="1044" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="1032" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1044" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1032" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="1044" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="1032" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1044" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1032" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="1044" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="1066" font-size="13" font-weight="700">2.13</text><text x="72" y="1066" font-size="13"><title>LR</title>Schiebebühne</text>
+<rect x="545" y="1054" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1066" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1054" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1066" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1054" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="1066" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="1054" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="1066" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="1054" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="1066" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="1054" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="1066" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="1054" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="1066" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="1088" font-size="13" font-weight="700">2.14</text><text x="72" y="1088" font-size="13"><title>alle</title>Tunnelportal</text>
+<rect x="545" y="1076" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1088" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1076" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1088" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1076" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="1088" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="1076" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1088" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1076" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="1088" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="1076" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1088" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1076" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="1088" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="1110" font-size="13" font-weight="700">2.15</text><text x="72" y="1110" font-size="13"><title>alle (Linie &gt; 30°: Giesshübel 717); Knick zwischen Betriebspunkten: SZU (Giesshübel/Saalsporthalle)</title>Strecke ist Fixpunkt; abgehende Linie = seitlicher Abgang</text>
+<rect x="545" y="1098" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="1110" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="1098" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="1110" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="1098" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="1110" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="1098" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="1110" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="1098" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="1110" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="1098" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="1110" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="1098" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="1110" font-size="13" text-anchor="middle">teils</text>
+<line x1="20" x2="1060" y1="1120" y2="1120" stroke="#999"/>
+<text x="20" y="1136" font-size="13" font-weight="700">3.1</text><text x="72" y="1136" font-size="13"><title>O, Basel/Bern fest</title>Grosser Knoten</text>
+<rect x="545" y="1124" width="68" height="18" fill="#f6d0d0"/><text x="579.0" y="1136" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="619" y="1124" width="68" height="18" fill="#f6d0d0"/><text x="653.0" y="1136" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="693" y="1124" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="1136" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="1124" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1136" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1124" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="1136" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="1124" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="1136" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="1124" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="1136" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="1158" font-size="13" font-weight="700">3.2</text><text x="72" y="1158" font-size="13"><title>LR (vollständig), sonst s_min_fix/s_max_fix von Hand; O (Weichen-Besitz 30.11.), NE (Weichen-Besitz 30.11.), LR: fehlt – Weichen-Besitz</title>Planfenster</text>
+<rect x="545" y="1146" width="68" height="18" fill="#f6d0d0"/><text x="579.0" y="1158" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="619" y="1146" width="68" height="18" fill="#f6d0d0"/><text x="653.0" y="1158" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="693" y="1146" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="1158" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="1146" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="1158" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="1146" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="1158" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="1146" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="1158" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="1146" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="1158" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="1180" font-size="13" font-weight="700">3.3</text><text x="72" y="1180" font-size="13"><title>LR</title>Knotenpläne</text>
+<rect x="545" y="1168" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1180" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1168" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1180" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1168" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="1180" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="1168" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="1180" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="1168" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="1180" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="1168" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="1180" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="1168" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="1180" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="1202" font-size="13" font-weight="700">3.4</text><text x="72" y="1202" font-size="13"><title>alle</title>Jeder SBB-Betriebspunkt ist in einem Plan enthalten</text>
+<rect x="545" y="1190" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1202" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1190" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1202" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1190" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="1202" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="1190" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1202" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1190" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="1202" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="1190" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1202" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1190" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="1202" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="1224" font-size="13" font-weight="700">3.5</text><text x="72" y="1224" font-size="13"><title>LR</title>Kreuzungsgleis</text>
+<rect x="545" y="1212" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1224" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1212" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1224" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1212" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="1224" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="1212" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="1224" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="1212" width="68" height="18" fill="#f6d0d0"/><text x="875.0" y="1224" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="915" y="1212" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="1224" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="1212" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="1224" font-size="13" text-anchor="middle">fehlt</text>
+<text x="20" y="1246" font-size="13" font-weight="700">3.6</text><text x="72" y="1246" font-size="13"><title>NE</title>Anschluss- und Industrieanlagen bis etwa 4–5 Gleise</text>
+<rect x="545" y="1234" width="68" height="18" fill="#f6d0d0"/><text x="579.0" y="1246" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="619" y="1234" width="68" height="18" fill="#f6d0d0"/><text x="653.0" y="1246" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="693" y="1234" width="68" height="18" fill="#f6d0d0"/><text x="727.0" y="1246" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="767" y="1234" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="1246" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="1234" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="1246" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="1234" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1246" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1234" width="68" height="18" fill="#f6d0d0"/><text x="1023.0" y="1246" font-size="13" text-anchor="middle">fehlt</text>
+<line x1="20" x2="1060" y1="1256" y2="1256" stroke="#999"/>
+<text x="20" y="1272" font-size="13" font-weight="700">4.1</text><text x="72" y="1272" font-size="13"><title>alle Regionen</title>Verkettung</text>
+<rect x="545" y="1260" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1272" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1260" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1272" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1260" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1272" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1260" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1272" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1260" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1272" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1260" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1272" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1260" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1272" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1294" font-size="13" font-weight="700">4.2</text><text x="72" y="1294" font-size="13"><title>alle Regionen</title>Ein- und Zweispurwechsel erkennt der Code selbst</text>
+<rect x="545" y="1282" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1294" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1282" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1294" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1282" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1294" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1282" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1294" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1282" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1294" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1282" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1294" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1282" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1294" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1316" font-size="13" font-weight="700">4.3</text><text x="72" y="1316" font-size="13"><title>alle Regionen</title>Reihenfolge wie die Karte</text>
+<rect x="545" y="1304" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1316" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1304" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1316" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1304" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1316" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1304" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1316" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1304" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1316" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1304" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1316" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1304" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1316" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1338" font-size="13" font-weight="700">4.4</text><text x="72" y="1338" font-size="13"><title>LR (Suche)</title>Bahnhof liegt so, dass die Strecken am geradesten anschliessen, dann…</text>
+<rect x="545" y="1326" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1338" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1326" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1338" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1326" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1338" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1326" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="1338" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="1326" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1338" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1326" width="68" height="18" fill="#f6d0d0"/><text x="949.0" y="1338" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="989" y="1326" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1338" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1360" font-size="13" font-weight="700">4.5</text><text x="72" y="1360" font-size="13"><title>alle Regionen – Widerspruch 7.4</title>Zwischen zwei Bahnhöfen eine gerade Strecke ohne Treppen</text>
+<rect x="545" y="1348" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1360" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1348" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1360" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1348" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1360" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1348" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1360" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1348" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1360" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1348" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1360" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1348" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1360" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1382" font-size="13" font-weight="700">4.6</text><text x="72" y="1382" font-size="13"><title>alle Regionen</title>Bündel zwischen zwei Plänen</text>
+<rect x="545" y="1370" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1382" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1370" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1382" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1370" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1382" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1370" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1382" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1370" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1382" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1370" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1382" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1370" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1382" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1404" font-size="13" font-weight="700">4.7</text><text x="72" y="1404" font-size="13"><title>alle Regionen</title>Nebengleise und Spurwechsel auf freier Strecke bleiben im Regionalplan</text>
+<rect x="545" y="1392" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1404" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1392" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1404" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1392" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1404" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1392" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1404" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1392" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1404" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1392" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1404" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1392" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1404" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1426" font-size="13" font-weight="700">4.8</text><text x="72" y="1426" font-size="13"><title>alle Regionen</title>Bündel so legen, dass möglichst wenige Gleise kreuzen</text>
+<rect x="545" y="1414" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1426" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1414" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1426" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1414" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1426" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1414" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1426" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1414" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1426" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1414" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1426" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1414" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1426" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1448" font-size="13" font-weight="700">4.9</text><text x="72" y="1448" font-size="13"><title>alle (gleichmässig: LR)</title>Streckenlänge gestaucht</text>
+<rect x="545" y="1436" width="68" height="18" fill="#ffe9b3"/><text x="579.0" y="1448" font-size="13" text-anchor="middle">teils</text>
+<rect x="619" y="1436" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="1448" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="1436" width="68" height="18" fill="#ffe9b3"/><text x="727.0" y="1448" font-size="13" text-anchor="middle">teils</text>
+<rect x="767" y="1436" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="1448" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="1436" width="68" height="18" fill="#ffe9b3"/><text x="875.0" y="1448" font-size="13" text-anchor="middle">teils</text>
+<rect x="915" y="1436" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="1448" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="1436" width="68" height="18" fill="#ffe9b3"/><text x="1023.0" y="1448" font-size="13" text-anchor="middle">teils</text>
+<text x="20" y="1470" font-size="13" font-weight="700">4.10</text><text x="72" y="1470" font-size="13"><title>alle Regionen</title>Perimeter = Vieleck</text>
+<rect x="545" y="1458" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1470" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1458" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1470" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1458" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1470" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1458" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1470" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1458" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1470" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1458" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1470" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1458" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1470" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1492" font-size="13" font-weight="700">4.11</text><text x="72" y="1492" font-size="13"><title>alle Bahnhofspläne (seit E1 30.11.: keine Regionalvariante mehr – Rothrist nimmt den Bahnhofplan, Olten Ost und Auvernier je eine Fassung; Karten nur für die Knotenliste, feedback/karten.json; Ins/Murten/Kerzers-Karte = NE-Bau; keine Vorschau-Karten)</title>Ein Bauweg für alle Bahnhofspläne</text>
+<rect x="545" y="1480" width="68" height="18" fill="#d9f2dc"/><text x="579.0" y="1492" font-size="13" text-anchor="middle">gilt</text>
+<rect x="619" y="1480" width="68" height="18" fill="#f4f4f4"/><text x="653.0" y="1492" font-size="13" text-anchor="middle">–</text>
+<rect x="693" y="1480" width="68" height="18" fill="#d9f2dc"/><text x="727.0" y="1492" font-size="13" text-anchor="middle">gilt</text>
+<rect x="767" y="1480" width="68" height="18" fill="#f4f4f4"/><text x="801.0" y="1492" font-size="13" text-anchor="middle">–</text>
+<rect x="841" y="1480" width="68" height="18" fill="#d9f2dc"/><text x="875.0" y="1492" font-size="13" text-anchor="middle">gilt</text>
+<rect x="915" y="1480" width="68" height="18" fill="#f4f4f4"/><text x="949.0" y="1492" font-size="13" text-anchor="middle">–</text>
+<rect x="989" y="1480" width="68" height="18" fill="#d9f2dc"/><text x="1023.0" y="1492" font-size="13" text-anchor="middle">gilt</text>
+<text x="20" y="1514" font-size="13" font-weight="700">4.12</text><text x="72" y="1514" font-size="13"><title>Regionalpläne</title>Weniger Knicke vor festem Winkel</text>
+<rect x="545" y="1502" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1514" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1502" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1514" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1502" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1514" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1502" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1514" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1502" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1514" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1502" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1514" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1502" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1514" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1536" font-size="13" font-weight="700">4.13</text><text x="72" y="1536" font-size="13"><title>alle Regionen</title>Jede Linie kommt mit Pfeil an</text>
+<rect x="545" y="1524" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1536" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1524" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1536" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1524" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1536" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1524" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1536" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1524" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1536" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1524" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1536" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1524" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1536" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1558" font-size="13" font-weight="700">4.14</text><text x="72" y="1558" font-size="13"><title>alle Regionen</title>Strecke bis zum Planrand geradeaus</text>
+<rect x="545" y="1546" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1558" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1546" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1558" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1546" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1558" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1546" width="68" height="18" fill="#d9f2dc"/><text x="801.0" y="1558" font-size="13" text-anchor="middle">gilt</text>
+<rect x="841" y="1546" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1558" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1546" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1558" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1546" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1558" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1580" font-size="13" font-weight="700">4.15</text><text x="72" y="1580" font-size="13"><title>Regionalpläne mit Lage auto (MOB, Vereina, SZU, NE); Olten: fehlt (Handlage, Schritt L1 Teil 2)</title>Achsen-Gerüst</text>
+<rect x="545" y="1568" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1580" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1568" width="68" height="18" fill="#d9f2dc"/><text x="653.0" y="1580" font-size="13" text-anchor="middle">gilt</text>
+<rect x="693" y="1568" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1580" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1568" width="68" height="18" fill="#f6d0d0"/><text x="801.0" y="1580" font-size="13" text-anchor="middle">fehlt</text>
+<rect x="841" y="1568" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1580" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1568" width="68" height="18" fill="#d9f2dc"/><text x="949.0" y="1580" font-size="13" text-anchor="middle">gilt</text>
+<rect x="989" y="1568" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1580" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1602" font-size="13" font-weight="700">4.16</text><text x="72" y="1602" font-size="13"><title>alle Regionen (greift heute nur Rothrist West)</title>Seitliche Abgänge laufen ins Bündel ihrer Strecke</text>
+<rect x="545" y="1590" width="68" height="18" fill="#f4f4f4"/><text x="579.0" y="1602" font-size="13" text-anchor="middle">–</text>
+<rect x="619" y="1590" width="68" height="18" fill="#ffe9b3"/><text x="653.0" y="1602" font-size="13" text-anchor="middle">teils</text>
+<rect x="693" y="1590" width="68" height="18" fill="#f4f4f4"/><text x="727.0" y="1602" font-size="13" text-anchor="middle">–</text>
+<rect x="767" y="1590" width="68" height="18" fill="#ffe9b3"/><text x="801.0" y="1602" font-size="13" text-anchor="middle">teils</text>
+<rect x="841" y="1590" width="68" height="18" fill="#f4f4f4"/><text x="875.0" y="1602" font-size="13" text-anchor="middle">–</text>
+<rect x="915" y="1590" width="68" height="18" fill="#ffe9b3"/><text x="949.0" y="1602" font-size="13" text-anchor="middle">teils</text>
+<rect x="989" y="1590" width="68" height="18" fill="#f4f4f4"/><text x="1023.0" y="1602" font-size="13" text-anchor="middle">–</text>
+<text x="20" y="1640" font-size="13" fill="#555">67 Regeln, davon 40 überall «gilt». Ziel (V2, Entscheid 13.11.): jede Zeile ganz grün. Zelle antippen zeigt den Wortlaut der Spalte.</text>
+</svg>
