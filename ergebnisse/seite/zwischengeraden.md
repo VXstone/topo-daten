@@ -1,6 +1,6 @@
 # Zwischengeraden in Bahnhofplänen (REGELN 1.9)
 
-ZG 9 (< 2 Ebenen, legt der Code zusammen), ZL 3 (länger), HK 6 (Höcker)
+ZG 9 (< 2 Ebenen, legt der Code zusammen), ZL 3 (länger), HK 4 (Höcker)
 
 | Plan | ZG | ZL | HK | Lage (x/y) |
 |---|---|---|---|---|
@@ -9,5 +9,4 @@ ZG 9 (< 2 Ebenen, legt der Code zusammen), ZL 3 (länger), HK 6 (Höcker)
 | basel | 1 | 1 | 1 | HK 1306/374, ZL 1618/331, ZG 1385/374 |
 | olten | 0 | 1 | 0 | ZL 917/182 |
 | mob__zweisimmen | 0 | 0 | 1 | HK 365/254 |
-| rothrist | 0 | 0 | 2 | HK 529/227, HK 529/238 |
 | solothurn | 0 | 0 | 1 | HK 1078/456 |
