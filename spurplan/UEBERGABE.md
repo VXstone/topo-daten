@@ -231,7 +231,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   bleiben frei (Pfeile), am Abzweig fächert die 450 in 450+400 auf. Lösung im Code: Anker aus zwei Austrittsrichtungen, wenn `tracks` sonst
   nicht erreicht wird (seitliche Abgänge laufen als eigene Linien zum Bündel); am Abzweig 400 und 450 getrennt, 400↔450-Weichen nach OSM.
   Fertig, wenn keine freien 400-Pfeile mehr, 4 Gleise bis zum Abzweig, sonst nichts geändert. Kommt vor R5b.
-- [ ] **R5b Rothrist: 450er-Schrägen im Ebenenabstand (REGELN 2.7)** (aus R5, 2.12.). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5b:
+- [x] **R5b Rothrist: 450er-Schrägen im Ebenenabstand (REGELN 2.7)** – 3.12. früh, Commits bis bfb32b2, Seite v203 (Nachtrag R5b). War: (aus R5, 2.12.). Einstieg: «Weiter mit UEBERGABE.md – Schritt R5b:
   Rothrist-Schrägen im Ebenenabstand, mit Artefakt und Repo schreibend». Im Bahnhofplan Rothrist verlassen die Gleise 513/512 (Linie 450
   Richtung Born) Gl. 3/2 als seitliche Abgänge mit 35 px Querabstand statt 24 px (1 Ebene wie die Gleise davor); im Regionalplan ergibt das
   14,6 statt 10 px und am ersten Knick G0 «GQ 10.1 statt 14.6» (region −387/709). R1 Bündel-Stummel (`_stub_buendel`) kennt nur Stummel am
@@ -1424,3 +1424,16 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Nur region geändert (Pixelvergleich v201: ein Bereich Rothrist West); NE, MOB, Vereina, SZU lokal byte-/bildgleich. G7 4→3, W53 17→18.
 - Urteil veröffentlichbar (0 falsch, behoben 3). G0 rot wie schon vor R5c (region GQ 2→4, mob GT, vereina GS; Basis nicht neu gesetzt).
 - Nächster Schritt: R5b.
+
+### 3.12.2026 ~01:20 – Schritt R5b Rothrist-Schrägen, Seite v203 (Commits a21d55f…bfb32b2; ergebnisse 4f85f80)
+- Sichtbar: Rothrist Ost – die zwei 450er nach Olten steigen parallel im Ebenenabstand, Gl. 4 → Zofingen mit Lücke darunter, Flügel an den
+  450ern; West – 400 unter 450 mit demselben Symbol, Spurwechsel läuft gerade durch die Weiche (kein Knick); Industriegleis Nord neben Gl. 5.
+  Regionalplan: GQ −387/709 weg, Flügel an beiden Köpfen wie im Bahnhofplan.
+- Beide Köpfe aus Code, Rothrist data-hand 0 (Override `zeichnen`/`knoten_lane` weg); Tests in `spurplan/tests_plaene.json` (ohne Hand,
+  Lücke genau an OSM-layer-Unterschieden) sperren das Urteil (REGELN Kopf AS, 2.5).
+- Code (REGELN 1.4/1.9/2.5/2.7/3.6): Abgang-Kreuzort, doppelspur_rand, SCHRAEG_DURCH (ohne r48-Ausrundung), nebengleis_seitlich_aus,
+  Stumpen an Diagonal-Weiche, Netzmodell-Abgangsknoten am Steigpunkt, Regionalflügel wie T4 (`abgang_kreuzung_fluegel_wie_t4`), HT-R ohne Flügel.
+- Prüfungen Rothrist: G0 nur GT 1 (vorher GG 1), HT5 5 = Basis, Verbindungsprüfung wie vorher (nur 453↔451). Nur rothrist und region geändert.
+- Urteil veröffentlichbar (0 falsch, behoben 7). Seite-Lauf rot nur durch Altlasten: ins HT5 0→2 (seit 30.11., Messänderung, Plan gleich),
+  region_mob GT, region_vereina GS. Pin wamf… behoben.
+- Nächster Schritt: Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, OK1 osm_kreuzungen).
