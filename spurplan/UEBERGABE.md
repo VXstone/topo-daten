@@ -237,7 +237,18 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   14,6 statt 10 px und am ersten Knick G0 «GQ 10.1 statt 14.6» (region −387/709). R1 Bündel-Stummel (`_stub_buendel`) kennt nur Stummel am
   linken/rechten Planrand, nicht seitliche Abgänge; die Abgangslage kommt aus dem Warp (`xpos` der Randknoten), darum Wurzel und Port
   gemeinsam verschieben. Fertig, wenn GQ an dieser Stelle weg ist, Rothrist-Bahnhofplan nur dort anders (Differenzbild), Topologie gleich.
-  Danach: Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, Prüfung OK1 osm_kreuzungen).
+  Danach: R5d, dann Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, Prüfung OK1 osm_kreuzungen).
+- [ ] **R5d Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)** (Daniel 3.12. 06:24/06:33, nach v203). Einstieg: «Weiter mit
+  UEBERGABE.md – Schritt R5d: Rothrist Portal West, mit Artefakt und Repo schreibend». Daniel: «keine Brücke über Tunnel» gilt; gefehlt hat
+  in **Rothrist West** (400 unter 450) das Tunnelportal. **Ost** (453 unter den zwei 450ern) ist für Daniel eine Brücke – in OSM aber
+  453 = Way 45838707 `tunnel=yes, layer=-1`, die 450er 139097762/207931222 ohne bridge/layer. **Zuerst Daniel fragen**, ob Ost als Brücke
+  (Flügel, gegen OSM: Override oder OSM-Korrektur) oder als Tunnel (Portale) gezeichnet wird; nicht raten.
+  Stand Code: Commit 35e519b (3.12. 06:30, ohne Rückfrage gepusht, nicht veröffentlicht) zeichnet jeden Tunnel als Lücke mit grauen Portalen
+  statt Flügeln, Bahnhofplan (T4, Schalter `t4_portal`) und Regionalplan (`_ak_linie`, `_AK_TUN`) gleich, also in Rothrist an **beiden**
+  Köpfen Portale; REGELN 2.5 ist so nachgeführt. Lokal: Rothrist G0 nur GT 1, check {}, HT5 5, Verbindungen wie vorher, Tests 3/3; andere
+  Olten-Bahnhöfe ohne T4-Kreuzung (NE/MOB/Vereina offen, Workflows liefen bei der Unterbrechung). Die Seite v203 zeigt noch Flügel an
+  beiden Köpfen. Fertig, wenn West Portale hat, Ost nach Daniels Antwort, Bahnhof- und Regionalplan gleich, alle Prüfungen wie v203,
+  Differenzbild an Daniel, Seite veröffentlicht. Falls Daniel 35e519b nicht will: zurücknehmen (`git revert 35e519b`) und neu ansetzen.
 - [x] **H1g Hägendorf als Bahnhofplan** – 2.12. früh, Seite v200 (Nachtrag H1g); offen: West zwei Gleise aufeinander (GG). War: (Daniel 1.12. 17:16: «nur ein Bruchteil der Gleise, Hägendorf hat ein Mittelperron»; Inventur chat01dez-c).
   Einstieg: «Weiter mit UEBERGABE.md – Schritt H1g: Hägendorf als Bahnhofplan, mit Artefakt und Repo schreibend». Heute `als_halt`
   (olten_region_lage.json) mit Seitenperrons, Abstellanlage nur ein Stummel; OSM: railway=station, Mittelperron ref 3;4 (Way 4084446490),
@@ -1436,4 +1447,11 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Prüfungen Rothrist: G0 nur GT 1 (vorher GG 1), HT5 5 = Basis, Verbindungsprüfung wie vorher (nur 453↔451). Nur rothrist und region geändert.
 - Urteil veröffentlichbar (0 falsch, behoben 7). Seite-Lauf rot nur durch Altlasten: ins HT5 0→2 (seit 30.11., Messänderung, Plan gleich),
   region_mob GT, region_vereina GS. Pin wamf… behoben.
-- Nächster Schritt: Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, OK1 osm_kreuzungen).
+- Nächster Schritt: Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, OK1 osm_kreuzungen). → ersetzt durch R5d (Nachtrag unten).
+
+### 3.12.2026 06:35 – Nach v203: Rückmeldung Daniel zu den Kreuzungssymbolen, neuer Schritt R5d
+- Daniel 06:24: «ok mit der Regel keine Brücke über Tunnel, aber dann hat das Portal gefehlt, dass man den Tunnel sah»; 06:33: gemeint war
+  Rothrist West, «im Osten wäre es ja schon eine Brücke, oder?» – und: nicht basteln, zuerst sauber übergeben.
+- Mein Fehler: Ich habe die Regionalflügel über Tunnel (bfb32b2, `abgang_kreuzung_fluegel_wie_t4`) gegen REGELN 2.5 eingebaut und danach
+  ohne Rückfrage Portale für alle Tunnel gepusht (35e519b). Stand, offene Frage zu Ost und Abschluss: Schritt R5d in Abschnitt 5, REGELN 2.5.
+- Nächster Schritt: R5d (Einstieg dort), danach Aarau West.
