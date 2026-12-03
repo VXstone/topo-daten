@@ -1006,14 +1006,14 @@
   "bahn_schweiz.osm.pbf": 7.8
  },
  "dienststellen": {
-  "erzeugt": "2026-11-17 04:29 UTC",
+  "erzeugt": "2026-12-03 04:20 UTC",
   "versucht": [
    "https://data.opentransportdata.swiss/api/3/action/package_show?id=service-point-v2: HTTPError HTTP Error 403: Forbidden",
-   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/540e0331-37cd-4bd2-bf4d-9b925b8c976e/download/actual-date-swiss-service-point.csv: HTTPError HTTP Error 404: ",
-   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/551049fd-77fc-46c0-8b8c-13023d4bdd4b/download/timetable-years-swiss-service-point.csv: HTTPError HTTP Error 4",
+   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/6e514a05-3543-4511-9fca-ecea77bab01f/download/actual-date-swiss-service-point.csv: HTTPError HTTP Error 404: ",
+   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/29a9f608-6e38-4e17-819d-07a1717359c2/download/timetable-years-swiss-service-point.csv: HTTPError HTTP Error 4",
    "https://ckan.opendata.swiss/api/3/action/package_show?id=service-point-v2: 3 Ressourcen, keine passt",
-   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/540e0331-37cd-4bd2-bf4d-9b925b8c976e/download/actual-date-swiss-service-point.csv: HTTPError HTTP Error 404: ",
-   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/551049fd-77fc-46c0-8b8c-13023d4bdd4b/download/timetable-years-swiss-service-point.csv: HTTPError HTTP Error 4",
+   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/6e514a05-3543-4511-9fca-ecea77bab01f/download/actual-date-swiss-service-point.csv: HTTPError HTTP Error 404: ",
+   "https://data.opentransportdata.swiss/dataset/39e5f264-257a-4f3f-bccc-5322c37058c5/resource/29a9f608-6e38-4e17-819d-07a1717359c2/download/timetable-years-swiss-service-point.csv: HTTPError HTTP Error 4",
    "https://opendata.swiss/api/3/action/package_show?id=service-point-v2: 3 Ressourcen, keine passt",
    "https://data.opentransportdata.swiss/api/3/action/package_show?id=service-points-actual-date: HTTPError HTTP Error 403: Forbidden",
    "https://ckan.opendata.swiss/api/3/action/package_show?id=service-points-actual-date: HTTPError HTTP Error 404: NOT FOUND",
@@ -1114,19 +1114,19 @@
    "status"
   ],
   "status": "OK",
-  "anzahl": 60539,
-  "mit_abkuerzung": 5813,
-  "mit_koordinaten": 58590,
-  "schweiz": 33039,
+  "anzahl": 60717,
+  "mit_abkuerzung": 5852,
+  "mit_koordinaten": 58762,
+  "schweiz": 33100,
   "je_verkehrsmittel": {
-   "BUS": 44979,
-   "UNKNOWN": 6054,
-   "ohne (Betriebspunkt)": 5694,
+   "BUS": 44996,
+   "UNKNOWN": 6168,
+   "ohne (Betriebspunkt)": 5743,
    "TRAIN": 1743,
    "TRAM": 1171,
    "CHAIRLIFT": 598,
    "CABLE_CAR": 541,
-   "BOAT": 382,
+   "BOAT": 380,
    "CABLE_RAILWAY": 143,
    "METRO": 113,
    "RACK_RAILWAY": 71,
@@ -1377,6 +1377,6 @@
     }
    ]
   },
-  "lauf": "https://github.com/VXstone/topo-daten/actions/runs/44017536842"
+  "lauf": "https://github.com/VXstone/topo-daten/actions/runs/47034481442"
  }
 }
