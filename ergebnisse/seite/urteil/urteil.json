@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7",
- "seit": "635abfd",
+ "zusammenfassung": "Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "seit": "4f85f80",
  "geeicht": [
   "GE",
   "GS",
@@ -198,90 +198,8 @@
  "plan_geaendert": {},
  "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [
-  {
-   "schluessel": "rothrist:HT2:1602:232",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1601.5,
-   "y": 232.4,
-   "bahnhof": "rothrist"
-  }
- ],
+ "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "region:GG:-503:732",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 28 px aufeinander",
-   "x": -502.8,
-   "y": 732.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "rothrist:GG:1418:136",
-   "plan": "rothrist",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 66 px aufeinander",
-   "x": 1418.4,
-   "y": 136.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:HT7:-885:772",
-   "plan": "region",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
-   "x": -884.8,
-   "y": 772.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:HT7:-896:772",
-   "plan": "region",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
-   "x": -896.5,
-   "y": 772.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "rothrist:HT2:1787:232",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1786.7,
-   "y": 232.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "rothrist:HT2:426:208",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 426.2,
-   "y": 208.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "rothrist:HT1:464:160",
-   "plan": "rothrist",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 1699843135 ohne Abzweig im Plan",
-   "x": 463.9,
-   "y": 160.4,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "tests_nicht_bestanden": []
 }

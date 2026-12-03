@@ -1,21 +1,7 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7
+Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0
 
-
-## Neu, ungeeicht (GG/HT1–6, zum Ansehen): 1
-
-- rothrist HT2 (1601.5, 232.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-
-## Behoben gegen veröffentlicht: 7
-
-- region GG (-502.8, 732.2) zwei Gleise 28 px aufeinander
-- rothrist GG (1418.4, 136.4) zwei Gleise 66 px aufeinander
-- region HT7 (-884.8, 772.5) Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
-- region HT7 (-896.5, 772.5) Linie der Region (400) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
-- rothrist HT2 (1786.7, 232.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-- rothrist HT2 (426.2, 208.4) Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-- rothrist HT1 (463.9, 160.4) OSM-Weiche 1699843135 ohne Abzweig im Plan
 
 ## Abgenommene Bahnhöfe mit offener Topologie
 
