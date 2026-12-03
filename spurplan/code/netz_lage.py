@@ -2001,6 +2001,7 @@ def _ak_lev(t_):
     try: lay_ = float(t_.get("layer", 0) or 0)
     except ValueError: lay_ = 0
     return (1 if t_.get("bridge") not in (None, "no") else 0) - (1 if t_.get("tunnel") not in (None, "no") else 0) + lay_
+_AK_TUN = []          # Tunnel-Lücken im Regionalplan (zusammengefasst je unterem Gleis)
 def _ak_linie(n, po_, l, col, w):
     """eine Linie (Strecke oder freier Pfeil), die am seitlichen Abgang po_ des Bahnhofs n beginnt: Kreuzungen mit den Gleisen
     dieses Bahnhofs nach OSM-Ebene zeichnen (untere Linie Lücke, obere durchgezogen, Flügel ausser über Tunnel)"""
@@ -2019,33 +2020,47 @@ def _ak_linie(n, po_, l, col, w):
             def _ri(LL_):
                 d_ = LL_.project(_P3(X_)); a0 = LL_.interpolate(max(0, d_ - 2)); a1 = LL_.interpolate(min(LL_.length, d_ + 2))
                 v_ = np.array([a1.x - a0.x, a1.y - a0.y]); return v_ / (np.linalg.norm(v_) or 1)
-            if lev_a < _ak_lev(_W.get(wo_, {})): uu, wu_, uo, wo, co, t_unten = _ri(LR_), w, _ri(LG_), wg_, cg_, _W.get(po_["way"], {})
-            else: uu, wu_, uo, wo, co, t_unten = _ri(LG_), wg_, _ri(LR_), w, col, _W.get(wo_, {})
+            if lev_a < _ak_lev(_W.get(wo_, {})): uu, wu_, uo, wo, co, t_unten, t_oben, LU_, ku_ = _ri(LR_), w, _ri(LG_), wg_, cg_, _W.get(po_["way"], {}), _W.get(wo_, {}), LR_, (n, "a", po_["way"], round(float(st_[0]), 1))
+            else: uu, wu_, uo, wo, co, t_unten, t_oben, LU_, ku_ = _ri(LG_), wg_, _ri(LR_), w, col, _W.get(wo_, {}), _W.get(po_["way"], {}), LG_, (n, "g", wo_)
             # Masse wie T4 im Bahnhofplan (Lücke ±10 Plan-px, Strich +4 px), auf den Regionalmassstab
             no = np.array([-uo[1], uo[0]]); sn = abs(float(uu @ no)) or 1.0; half = 10 * S
-            out.append(f'<path d="M{(X_ - uu * half)[0]:.1f},{(X_ - uu * half)[1]:.1f}L{(X_ + uu * half)[0]:.1f},{(X_ + uu * half)[1]:.1f}" stroke="#fff" stroke-width="{wu_ + 4 * S:.1f}" fill="none"/>')
             _lr = (wu_ + 4 * S) / 2 / sn + 2
             a_l, b_l = X_ - uo * _lr, X_ + uo * _lr
-            out.append(f'<path d="M{a_l[0]:.1f},{a_l[1]:.1f}L{b_l[0]:.1f},{b_l[1]:.1f}" stroke="{co}" stroke-width="{wo:.2f}" fill="none" data-fluegel="1"/>')
-            # R5b (3.12.2026, Daniel: «beide Enden mit demselben Brückensymbol»): Flügel wie T4 im Bahnhofplan, der sie auch über
-            # einem Tunnel zeichnet (Rothrist West 400, Ost 453) – sonst Bahnhofplan mit, Regionalplan ohne Flügel.
-            # Lage «abgang_kreuzung_fluegel_wie_t4» (Standard an); aus: Tunnel nur Lücke
-            if t_unten.get("tunnel") in (None, "no") or L0.get("abgang_kreuzung_fluegel_wie_t4", True):
+            strich_ = f'<path d="M{a_l[0]:.1f},{a_l[1]:.1f}L{b_l[0]:.1f},{b_l[1]:.1f}" stroke="{co}" stroke-width="{wo:.2f}" fill="none" data-fluegel="1"/>'
+            tun_ = t_unten.get("tunnel") not in (None, "no") and t_oben.get("bridge") in (None, "no")
+            if tun_:
+                # REGELN 2.5 (Daniel 3.12.2026: «keine Brücke über Tunnel, aber dann hat das Portal gefehlt»): Tunnel = Lücke mit
+                # Portalen wie T4 im Bahnhofplan; Kreuzungen am selben unteren Gleis bis 40 Plan-px: ein Tunnel
+                t_ = LU_.project(_P3(X_)); e_ = next((e for e in _AK_TUN if e["k"] == ku_ and min(abs(t_ - v) for v in e["t"]) < 40 * S), None)
+                if e_ is None: e_ = {"k": ku_, "t": [], "i": [], "s": []}; _AK_TUN.append(e_)
+                for k_ in e_["i"]: out[k_] = ""
+                e_["t"].append(t_); e_["s"].append(strich_); e_["i"] = []
+                ta_, tb_ = min(e_["t"]) - half, max(e_["t"]) + half
+                def _am(v):                      # über die Enden gerade verlängert
+                    if 0 <= v <= LU_.length: return LU_.interpolate(v)
+                    c0, c1 = (LU_.coords[0], LU_.coords[1]) if v < 0 else (LU_.coords[-1], LU_.coords[-2])
+                    u0 = np.array(c0) - np.array(c1); u0 = u0 / (np.linalg.norm(u0) or 1); d0 = -v if v < 0 else v - LU_.length
+                    return _P3(c0[0] + u0[0] * d0, c0[1] + u0[1] * d0)
+                vv_ = [_am(v) for v in np.linspace(ta_, tb_, 8)]
+                e_["i"].append(len(out)); out.append(f'<path d="M{vv_[0].x:.1f},{vv_[0].y:.1f}' + "".join(f"L{p_.x:.1f},{p_.y:.1f}" for p_ in vv_[1:]) + f'" stroke="#fff" stroke-width="{wu_ + 4 * S:.1f}" fill="none"/>')
+                for tp_, sg_ in ((ta_, -1), (tb_, 1)):
+                    p_ = _am(tp_); q_ = _am(tp_ + 1); r_ = _am(tp_ - 1)
+                    u_ = np.array([q_.x - r_.x, q_.y - r_.y]); u_ = u_ / (np.linalg.norm(u_) or 1); n_ = np.array([-u_[1], u_[0]])
+                    P_ = np.array([p_.x, p_.y]); h_ = wu_ / 2 + 4.2 * S
+                    e0, e1 = P_ - n_ * h_, P_ + n_ * h_; f0 = e0 + u_ * sg_ * 5 * S - n_ * 3 * S; f1 = e1 + u_ * sg_ * 5 * S + n_ * 3 * S
+                    e_["i"].append(len(out)); out.append(f'<path d="M{f0[0]:.1f},{f0[1]:.1f}L{e0[0]:.1f},{e0[1]:.1f}L{e1[0]:.1f},{e1[1]:.1f}L{f1[0]:.1f},{f1[1]:.1f}" fill="none" stroke="{PORTAL}" stroke-width="{1.4 * 0.72:.2f}" data-portal="1"/>')
+                for st2_ in e_["s"]: e_["i"].append(len(out)); out.append(st2_)
+            else:
+                out.append(f'<path d="M{(X_ - uu * half)[0]:.1f},{(X_ - uu * half)[1]:.1f}L{(X_ + uu * half)[0]:.1f},{(X_ + uu * half)[1]:.1f}" stroke="#fff" stroke-width="{wu_ + 4 * S:.1f}" fill="none"/>')
+                out.append(strich_)
+                # Brückenflügel wie T4 im Bahnhofplan (±9 längs, Abstand Strich/2 + 3.5, Haken 3), auf den Regionalmassstab;
+                # Strichstärke wie die Flügel im eingesetzten Bahnhofplan (1.2 · 0.72)
                 _f = lambda q_: f"{q_[0]:.1f},{q_[1]:.1f}"
-                if L0.get("abgang_kreuzung_fluegel_wie_t4", True):
-                    # Masse genau wie T4 im Bahnhofplan (±9 längs, Abstand Strich/2 + 3.5, Haken 3), auf den Regionalmassstab;
-                    # Strichstärke wie die Flügel im eingesetzten Bahnhofplan (1.2 · 0.72)
-                    for sg_ in (-1, 1):
-                        o_ = wo / 2 + 3.5 * S
-                        q0 = X_ - uo * 9 * S + no * sg_ * o_; q1 = X_ + uo * 9 * S + no * sg_ * o_
-                        q_ = [q0 - uo * 3 * S + no * sg_ * 3 * S, q0, q1, q1 + uo * 3 * S + no * sg_ * 3 * S]
-                        out.append(f'<path d="M{_f(q_[0])}L{_f(q_[1])}L{_f(q_[2])}L{_f(q_[3])}" stroke="{BK}" stroke-width="{1.2 * 0.72:.2f}" fill="none" data-fluegel="1"/>')
-                else:
-                  ln_ = half * abs(float(uu @ uo)) + 6
-                  for sg_, o_ in ((-1, -wo / 2 - 3), (1, wo / 2 + 3)):
-                    b0 = X_ + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
-                    q_ = [a0 + no * sg_ * 4 - uo * 3, a0, a1, a1 + no * sg_ * 4 + uo * 3]
-                    out.append(f'<path d="M{_f(q_[0])}L{_f(q_[1])}L{_f(q_[2])}L{_f(q_[3])}" stroke="{BK}" stroke-width="1.2" fill="none" stroke-linecap="round" data-fluegel="1"/>')
+                for sg_ in (-1, 1):
+                    o_ = wo / 2 + 3.5 * S
+                    q0 = X_ - uo * 9 * S + no * sg_ * o_; q1 = X_ + uo * 9 * S + no * sg_ * o_
+                    q_ = [q0 - uo * 3 * S + no * sg_ * 3 * S, q0, q1, q1 + uo * 3 * S + no * sg_ * 3 * S]
+                    out.append(f'<path d="M{_f(q_[0])}L{_f(q_[1])}L{_f(q_[2])}L{_f(q_[3])}" stroke="{BK}" stroke-width="{1.2 * 0.72:.2f}" fill="none" data-fluegel="1"/>')
             _AK_N[0] += 1
             print(f"  R5 Abgang kreuzt Bahnhofsgleis: {nodes[n]['name']} Abgang {po_.get('ref')} (Way {po_['way']}) × Way {wo_}")
 def _abgang_kreuzungen():

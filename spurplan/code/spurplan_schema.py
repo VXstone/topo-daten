@@ -6263,26 +6263,55 @@ def _t4_auto():
                   if va_ == vb_: continue
                   if min(q_.distance(_PTu(c_)) for k_, l_ in ((i_, la_), (j_, lb_)) for c_ in (l_.coords[0], l_.coords[-1]) if _echtes_ende(k_, c_)) < 10 if any(_echtes_ende(k_, c_) for k_, l_ in ((i_, la_), (j_, lb_)) for c_ in (l_.coords[0], l_.coords[-1])) else False: continue
                   ob_, un_ = ((sa_, la_), (sb_, lb_)) if va_ > vb_ else ((sb_, lb_), (sa_, la_))
-                  UEBER_AUTO.append((q_.x, q_.y, ob_, un_))
+                  iu_, io_ = (j_, i_) if va_ > vb_ else (i_, j_)
+                  # REGELN 2.5 (Daniel 3.12.2026: «keine Brücke über Tunnel, aber dann hat das Portal gefehlt»): liegt das untere
+                  # Gleis in OSM im Tunnel (und das obere nicht auf einer Brücke), Lücke mit Tunnelportalen statt Brückenflügel
+                  tun_ = (RU.get("t4_portal", True)
+                          and any(ways[w_]["tags"].get("tunnel") not in (None, "no") for w_ in _kette(iu_, (q_.x, q_.y)))
+                          and not any(ways[w_]["tags"].get("bridge") not in (None, "no") for w_ in _kette(io_, (q_.x, q_.y))))
+                  UEBER_AUTO.append((q_.x, q_.y, ob_, un_, tun_))
                   _gesehen.add((sa_["way"], sb_["way"]))
       def _rtg(l_, q_):
           t_ = l_.project(_PTu(q_)); a_ = l_.interpolate(max(0, t_ - 6)); b_ = l_.interpolate(min(l_.length, t_ + 6))
           v_ = (b_.x - a_.x, b_.y - a_.y); n_ = math.hypot(*v_) or 1; return (v_[0] / n_, v_[1] / n_)
+      # Tunnel: Kreuzungen am selben unteren Gleis bis 40 px auseinander sind ein Tunnel – eine Lücke, Portale an beiden Enden
+      _tg = []
+      for k_ in sorted([k_ for k_ in UEBER_AUTO if k_[4]], key=lambda k_: (k_[3][0]["way"], k_[3][1].project(_PTu(k_[0], k_[1])))):
+          if _tg and _tg[-1][-1][3][0]["way"] == k_[3][0]["way"] and math.dist(_tg[-1][-1][:2], k_[:2]) < 40: _tg[-1].append(k_)
+          else: _tg.append([k_])
+      for g_ in _tg:
+          su_, lu_ = g_[0][3]; wu_ = 3.6 if su_["pax"] else 1.6
+          ta_ = min(lu_.project(_PTu(k_[0], k_[1])) for k_ in g_) - 10; tb_ = max(lu_.project(_PTu(k_[0], k_[1])) for k_ in g_) + 10
+          def _am(t_):                           # Punkt auf dem unteren Gleis, über die Enden gerade verlängert (Gleis aus mehreren Stücken)
+              if 0 <= t_ <= lu_.length: return lu_.interpolate(t_)
+              c_ = lu_.coords[0] if t_ < 0 else lu_.coords[-1]; u_ = _rtg(lu_, c_); d_ = t_ if t_ < 0 else t_ - lu_.length
+              return _PTu(c_[0] + u_[0] * d_, c_[1] + u_[1] * d_)
+          pa_, pb_ = _am(ta_), _am(tb_)
+          vv_ = [_am(t_) for t_ in np.linspace(ta_, tb_, 8)]
+          out.append(f'<path d="M{vv_[0].x:.1f},{vv_[0].y:.1f}' + "".join(f"L{p_.x:.1f},{p_.y:.1f}" for p_ in vv_[1:]) + f'" stroke="#fff" stroke-width="{wu_ + 4:.1f}" fill="none"/>')
+          for p_, sg_ in ((pa_, -1), (pb_, 1)):             # Portal grau wie Override «portale» (Blaupause E7), öffnet nach aussen
+              u_ = _rtg(lu_, (_am(ta_ + 3) if sg_ < 0 else _am(tb_ - 3)).coords[0]); n_ = (-u_[1], u_[0]); h_ = wu_ / 2 + 4.2
+              e0_ = (p_.x - n_[0] * h_, p_.y - n_[1] * h_); e1_ = (p_.x + n_[0] * h_, p_.y + n_[1] * h_)
+              f0_ = (e0_[0] + u_[0] * sg_ * 5 - n_[0] * 3, e0_[1] + u_[1] * sg_ * 5 - n_[1] * 3)
+              f1_ = (e1_[0] + u_[0] * sg_ * 5 + n_[0] * 3, e1_[1] + u_[1] * sg_ * 5 + n_[1] * 3)
+              out.append(f'<path d="M{f0_[0]:.1f},{f0_[1]:.1f}L{e0_[0]:.1f},{e0_[1]:.1f}L{e1_[0]:.1f},{e1_[1]:.1f}L{f1_[0]:.1f},{f1_[1]:.1f}" fill="none" stroke="#8a8a8a" stroke-width="1.4" data-portal="1"/>')
+          print(f"T4 automatisch: Tunnel Way {su_['way']} unter {len(g_)} Gleis(en), Portale")
       _grp = []                                   # Kreuzungen am selben oberen Gleis bis 40 px auseinander: eine Brücke
       for k_ in sorted(UEBER_AUTO, key=lambda k_: (k_[2][0]["way"], k_[2][1].project(_PTu(k_[0], k_[1])))):
           if _grp and _grp[-1][-1][2][0]["way"] == k_[2][0]["way"] and math.dist(_grp[-1][-1][:2], k_[:2]) < 40: _grp[-1].append(k_)
           else: _grp.append([k_])
       for g_ in _grp:
-          for x_, y_, (so_, lo_), (su_, lu_) in g_:
+          for x_, y_, (so_, lo_), (su_, lu_), tun_ in g_:
+              if tun_: continue                  # Tunnel-Lücke schon oben gezeichnet
               uu_ = _rtg(lu_, (x_, y_)); wu_ = 3.6 if su_["pax"] else 1.6
               out.append(f'<path d="M{x_ - uu_[0] * 10:.1f},{y_ - uu_[1] * 10:.1f}L{x_ + uu_[0] * 10:.1f},{y_ + uu_[1] * 10:.1f}" stroke="#fff" stroke-width="{wu_ + 4:.1f}"/>')
-          (xa_, ya_, (so_, lo_), _), (xb_, yb_, _, _) = g_[0], g_[-1]
+          (xa_, ya_, (so_, lo_), _, _), (xb_, yb_, _, _, _) = g_[0], g_[-1]
           uo_ = _rtg(lo_, (xa_, ya_)); wo_ = 3.6 if so_["pax"] else 1.6
           if (xb_ - xa_) * uo_[0] + (yb_ - ya_) * uo_[1] < 0: uo_ = (-uo_[0], -uo_[1])
           D_ID.append(({"data-w": int(so_["way"])}, f"M{xa_ - uo_[0] * 12:.1f},{ya_ - uo_[1] * 12:.1f}L{xb_ + uo_[0] * 12:.1f},{yb_ + uo_[1] * 12:.1f}"))
           out.append(f'<path d="M{xa_ - uo_[0] * 12:.1f},{ya_ - uo_[1] * 12:.1f}L{xb_ + uo_[0] * 12:.1f},{yb_ + uo_[1] * 12:.1f}" stroke="{green if so_["pax"] else black}" stroke-width="{wo_}" fill="none"/>')
           no_ = (-uo_[1], uo_[0])
-          for sg_ in (-1, 1):
+          for sg_ in ((-1, 1) if not all(k_[4] for k_ in g_) else ()):      # über Tunnel keine Flügel (REGELN 2.5)
               o_ = wo_ / 2 + 3.5
               q0 = (xa_ - uo_[0] * 9 + no_[0] * sg_ * o_, ya_ - uo_[1] * 9 + no_[1] * sg_ * o_)
               q1 = (xb_ + uo_[0] * 9 + no_[0] * sg_ * o_, yb_ + uo_[1] * 9 + no_[1] * sg_ * o_)
