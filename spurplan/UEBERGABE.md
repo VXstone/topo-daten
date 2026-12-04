@@ -238,6 +238,22 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   linken/rechten Planrand, nicht seitliche Abgänge; die Abgangslage kommt aus dem Warp (`xpos` der Randknoten), darum Wurzel und Port
   gemeinsam verschieben. Fertig, wenn GQ an dieser Stelle weg ist, Rothrist-Bahnhofplan nur dort anders (Differenzbild), Topologie gleich.
   Danach: R5d, dann Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, Prüfung OK1 osm_kreuzungen).
+- [ ] **V2a Sperren gegen Ausufern + Schalter-Inventur** (Daniel 4.12. 21:30, CLAUDE.md Punkt 7; Reihenfolge vor R5d = Vorschlag Claude,
+  Daniel bestätigt). Einstieg: «Weiter mit UEBERGABE.md – Schritt V2a: Sperren und Schalter-Inventur, mit Artefakt und Repo schreibend».
+  Pläne, die sich ändern dürfen: keine (nur Prüfungen, Listen, Aufräumen). Arbeiten:
+  (1) `spurplan/schritte.json`: alle offenen Schritte aus Abschnitt 5 mit Nummer, Ziel, «Fertig, wenn», erlaubten Plänen, Daniels Datum;
+  höchstens 1 «in Arbeit», höchstens 7 offen – Daniel streicht/ordnet die heute ~30 offenen Schritte (Vorschlag Claude zur Bestätigung).
+  `regeln_lint` sperrt den Push bei Schritt in UEBERGABE ohne Eintrag in schritte.json.
+  (2) `regeln_lint` sperrt: Schalter im Code ohne Regel in REGELN.md (heute 19, H1-Hinweise → Fehler, Ausgangsliste darf nur sinken);
+  Schalter nur in einzelnen Plänen an/aus ohne Ausnahmezeile mit Daniels Datum (heute 50 Stellen, Inventur 4.12.: Standard an, hier aus 22 –
+  `axis_snap` 11×, `r28b`/`r34p`/`r35` Olten, `r44v` Rothrist/Thun; Standard aus, nur hier an 28 – `r48` 8×, `r43` 5×, `r28d` 5×,
+  `r38m`/`r49` Neuchâtel, `r34n` Olten-Hammer/Tecknau, `r44` Onnens, `u_abgang` MOB); Zahl der Handlinien (heute Olten 97, Neuchâtel 21,
+  Kerzers 2, Ins 2; Regionalpläne zählen die eingesetzten Bahnhöfe mit), Override-Schlüssel je Plan und Ausnahmen steigt (Basis = heute).
+  (3) Urteil sperrt die Veröffentlichung, wenn sich ein Plan ausserhalb der Liste des laufenden Schritts ändert oder eine Prüfung schlechter wird.
+  (4) Inventur als Karte/Galerie: je Stelle Bild «so heute» / «Regel wie überall»; Daniel tippt «überall» oder «Ausnahme (Grund)».
+  Aufräumen: alte Override-Kopien (`olten_override_aktiv_backup.json`, `olten_override_versuch_nord.json`, Kerzers 3 Fassungen),
+  Linien-Region-Sonderweg (`linien_region` in netz_lage/lage_auto: Portal-Gerade, Pfeile, Knicke, Abstände) als Inventurzeilen.
+  Fertig, wenn die Sperren im Workflow `regeln` laufen, schritte.json von Daniel bestätigt ist und die Inventur auf der Seite steht.
 - [ ] **R5d Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)** (Daniel 3.12. 06:24/06:33, nach v203). Einstieg: «Weiter mit
   UEBERGABE.md – Schritt R5d: Rothrist Portal West, mit Artefakt und Repo schreibend». Daniel: «keine Brücke über Tunnel» gilt; gefehlt hat
   in **Rothrist West** (400 unter 450) das Tunnelportal. **Ost** (453 unter den zwei 450ern) ist für Daniel eine Brücke – in OSM aber
@@ -1455,3 +1471,9 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Mein Fehler: Ich habe die Regionalflügel über Tunnel (bfb32b2, `abgang_kreuzung_fluegel_wie_t4`) gegen REGELN 2.5 eingebaut und danach
   ohne Rückfrage Portale für alle Tunnel gepusht (35e519b). Stand, offene Frage zu Ost und Abschluss: Schritt R5d in Abschnitt 5, REGELN 2.5.
 - Nächster Schritt: R5d (Einstieg dort), danach Aarau West.
+
+### 4.12.2026 21:30 – Planung aufgeräumt: Schritt V2a, CLAUDE.md Punkt 7
+- Daniel: «mir scheinen auch noch viele Regeln an vielen Orten ausgeschaltet» und «wie stellen wir sicher, dass das nicht wieder in Schritt
+  nbcdex ausufert?» → Inventur 4.12. (50 Schalter-Stellen, 19 Schalter ohne Regel, Handlinien Olten 97/Neuchâtel 21) und Sperren als Schritt V2a
+  (Abschnitt 5); Arbeitsregel CLAUDE.md Punkt 7. Widerspruch offen: T0 heisst «einziger offener Schritt», R5–R5d liefen daneben – klärt V2a (1).
+- Nächster Schritt: V2a (Vorschlag), dann R5d.

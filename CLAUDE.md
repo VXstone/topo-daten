@@ -15,3 +15,8 @@
    begonnen – auch nicht auf Wunsch eines Hinweises oder weil er klein ist. Neue Ideen kommen nach IDEEN_REVIEW.md.
    Ein Hinweis zu Topologie (Weiche/Spurwechsel zu viel oder fehlend, Kreuzung ohne Grund) wird nie mit «eingeplant» beantwortet,
    sondern kommt als Zeile in die Inventur-Liste. Keine Code-Änderung darf eine Variante wählen, die Topologie verschlechtert.
+7. **Kein Ausufern (Daniel 4.12. 21:30, nach R5→R5b/c/d):** Neue Schritte legt nur Daniel an; ein Rest aus einem Schritt wird eine
+   Zeile in der Inventur oder in IDEEN_REVIEW.md, nie «Schritt Xb». Braucht ein Schritt eine Ausnahme, einen neuen Schalter, eine Änderung
+   an einem Plan ausserhalb seiner Liste oder wird eine Prüfung schlechter: **anhalten und Daniel fragen, bevor Code entsteht oder gepusht
+   wird.** Ein Schalter gilt für alle Pläne; nur-hier an/aus braucht eine Ausnahmezeile mit Daniels Datum in REGELN.md. Handlinien,
+   Override-Schlüssel und Ausnahmen dürfen nur weniger werden. Die Sperren dazu baut Schritt V2a (UEBERGABE Abschnitt 5).
