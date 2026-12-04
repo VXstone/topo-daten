@@ -37,7 +37,7 @@ ART_VON["Pin"] = None                # Zeile aus einem Hinweis Daniels: Fehlerar
 AUSN = {}
 if AUSF and os.path.exists(AUSF): AUSN = {a["schluessel"]: a for a in json.load(open(AUSF)).get("ausnahmen", [])}
 zeilen = []
-WERKZEUG = {"blaupause", "blaupause2", "pruefstand", "fragen", "osm_verdacht", "wirkung", "topologie_inventur"}
+WERKZEUG = {"blaupause", "blaupause2", "pruefstand", "fragen", "osm_verdacht", "wirkung", "topologie_inventur", "schalter_inventur"}
 def add(plan, regel, text, x=None, y=None, schluessel=None, **kw):
     if regel not in ART_VON or plan in WERKZEUG: return
     k = schluessel or f"{plan}:{regel}:{round(x or 0)}:{round(y or 0)}"

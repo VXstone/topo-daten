@@ -211,7 +211,7 @@ if __name__ == "__main__":
     W, WT, N = osm_laden(arg("--osm").split(","))
     print(f"OSM: {len(W)} Ways, {len(N)} Knoten")
     alle = {}; summe = collections.Counter()
-    for f in sorted(glob.glob(os.path.join(arg("--plaene"), "*.svg"))):
+    for f in sorted(g for g in glob.glob(os.path.join(arg("--plaene"), "*.svg")) if not g.endswith("schalter_inventur.svg")):   # V2a-Karte, keine Gleise
         plan = os.path.basename(f)[:-4]
         if arg("--nur") and not re.search(arg("--nur"), plan): continue
         svg = open(f).read()

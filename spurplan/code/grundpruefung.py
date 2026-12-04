@@ -46,7 +46,7 @@ TEXT = {"GS": "Schnitt ohne DKW/Kreuzung/Niveautrennung", "GG": "Gleis auf Gleis
         "GP": "Pfeil nach innen / auf Nachbargleis", "GW": "Knick oder Abgang 90°", "GT": "Treppe",
         "GE": "loses Gleisende (kein Prellbock, Pfeil, Abgang oder Gleis)"}
 LANE_B, LANE_R = 24.0, 24 * 0.42          # Ebenenabstand Bahnhofplan / Regionalplan (S = 0,42)
-NICHT_PLAENE = {"fragen", "pruefstand", "osm_verdacht", "topologie_inventur", "wirkung"}          # Werkzeugkasten-Karten ohne Gleise im Plansinn
+NICHT_PLAENE = {"fragen", "pruefstand", "osm_verdacht", "topologie_inventur", "wirkung", "schalter_inventur"}          # Werkzeugkasten-Karten ohne Gleise im Plansinn
 # Regeln, die in bestimmten Karten nicht gelten (REGELN 1.30, Daniel 25.11.: Blaupausen sind «arbiträre Vorlagen» mit
 # frei endenden Musterstücken – GE dort nicht zählen, im Code statt nur in der Basis)
 REGEL_AUSNAHMEN = {"blaupause": {"GE"}, "blaupause2": {"GE"}}

@@ -148,7 +148,7 @@ if __name__ == "__main__":
     args = [a for a in args if a not in (opt("--json"), opt("--md"), opt("--lane"))]
     dateien = []
     for a in args:
-        if os.path.isdir(a): dateien += sorted(os.path.join(a, f) for f in os.listdir(a) if f.endswith(".svg"))
+        if os.path.isdir(a): dateien += sorted(os.path.join(a, f) for f in os.listdir(a) if f.endswith(".svg") and f != "schalter_inventur.svg")
         else: dateien.append(a)
     erg = {}
     for f in dateien:

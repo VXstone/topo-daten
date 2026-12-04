@@ -348,7 +348,7 @@ if __name__ == "__main__":
         for e in (D["elements"] if isinstance(D, dict) else D):
             if e["type"] == "way": W[e["id"]] = e.get("nodes", []); WT[e["id"]] = e.get("tags", {})
         os.makedirs(arg("--out"), exist_ok=True); summe = collections.Counter()
-        for f in sorted(glob.glob(os.path.join(arg("--alle"), "*.svg"))):
+        for f in sorted(g for g in glob.glob(os.path.join(arg("--alle"), "*.svg")) if not g.endswith("schalter_inventur.svg")):   # V2a-Karte
             svg = open(f).read()
             if 'class="osm-ids"' not in svg: continue
             plan = os.path.basename(f)[:-4]; m = messen(svg); b = befunde(svg, W, WT)

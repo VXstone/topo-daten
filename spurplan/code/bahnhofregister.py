@@ -20,7 +20,7 @@ import csv, gzip, hashlib, json, math, os, re, subprocess, sys, unicodedata, col
 HERE = os.path.dirname(os.path.abspath(__file__)); SP = os.path.dirname(HERE); ROOT = os.path.dirname(SP)
 AB_M = 150            # atlas ↔ OSM: ab hier Verdacht (Vorgabe Schritt V3: «> ~150 m»)
 BAHN_VM = {"TRAIN", "RACK_RAILWAY", "CABLE_RAILWAY", "METRO", "", "UNKNOWN"}
-WERKZEUG = {"blaupause", "blaupause2", "fragen", "pruefstand", "osm_verdacht", "wirkung", "topologie_inventur"}   # wirkung: W0 28.11.2026
+WERKZEUG = {"blaupause", "blaupause2", "fragen", "pruefstand", "osm_verdacht", "wirkung", "topologie_inventur", "schalter_inventur"}   # wirkung: W0 28.11.2026
 
 
 def arg(n, d=None):
