@@ -2,34 +2,117 @@
  "_zweck": "Fahrplan als Liste (Schritt V2a, Daniel 4.12.2026; CLAUDE.md Punkt 7, REGELN Kopf «SP»). Höchstens 1 Schritt «in Arbeit», höchstens 7 nicht erledigte. Neue Schritte legt nur Daniel an (Feld «daniel» mit Datum). «plaene» = Pläne (Dateinamen ohne .svg auf ergebnisse/seite/plaene, * erlaubt), die sich im Schritt ändern dürfen; ändert sich ein anderer Plan, sperrt urteil.py die Veröffentlichung. regeln_lint.py sperrt den Push, wenn UEBERGABE Abschnitt 5 einen offenen Schritt ohne Eintrag hier hat.",
  "bestaetigt": "Daniel 4.12.2026 21:40 (Chat V2a, «So übernehmen»)",
  "schritte": [
-  {"nr": "V2a", "titel": "Sperren gegen Ausufern + Schalter-Inventur", "status": "in Arbeit", "daniel": "4.12.2026",
+  {
+   "nr": "V2a",
+   "titel": "Sperren gegen Ausufern + Schalter-Inventur",
+   "status": "in Arbeit",
+   "daniel": "4.12.2026",
    "ziel": "Sperren im Workflow regeln und im Urteil; schritte.json; Inventur-Karte auf der Seite",
    "fertig_wenn": "Sperren laufen im Workflow regeln, schritte.json von Daniel bestätigt, Inventur steht auf der Seite",
-   "plaene": []},
-  {"nr": "R5d", "titel": "Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)", "status": "offen", "daniel": "3.12.2026",
+   "plaene": [],
+   "freigegeben": [
+    {
+     "plan": "rothrist",
+     "grund": "Portale an beiden Köpfen aus dem R5d-Code 35e519b (REGELN 2.5), Topologie gleich",
+     "datum": "4.12.2026",
+     "daniel": "Chat V2a 23:40 «Freigeben, veröffentlichen»"
+    },
+    {
+     "plan": "region",
+     "grund": "dieselben Portale Rothrist im Regionalplan Olten",
+     "datum": "4.12.2026",
+     "daniel": "Chat V2a 23:40 «Freigeben, veröffentlichen»"
+    }
+   ]
+  },
+  {
+   "nr": "R5d",
+   "titel": "Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)",
+   "status": "offen",
+   "daniel": "3.12.2026",
    "ziel": "West und Ost als Tunnel mit Portalen (Daniel 4.12. 21:40: Ost = Tunnel wie OSM), Bahnhof- und Regionalplan gleich",
    "fertig_wenn": "beide Köpfe Portale, alle Prüfungen wie v203, Differenzbild an Daniel, Seite veröffentlicht",
-   "plaene": ["rothrist", "region"]},
-  {"nr": "ID1c", "titel": "Pins an IDs und Eichung GG/HT auf IDs", "status": "offen", "daniel": "30.11.2026",
+   "plaene": [
+    "rothrist",
+    "region"
+   ]
+  },
+  {
+   "nr": "ID1c",
+   "titel": "Pins an IDs und Eichung GG/HT auf IDs",
+   "status": "offen",
+   "daniel": "30.11.2026",
    "ziel": "offene Pins hängen an OSM-IDs; GG und HT1–HT6 messen auf IDs, Eichung wiederholt",
    "fertig_wenn": "alle offenen Pins mit osm, Eichung GG/HT1–6 von Daniel beurteilt",
-   "plaene": []},
-  {"nr": "T0", "titel": "Topologie-Inventur abbauen (nimmt F0–F3, M1, K, A2, R2, T-SZU2-Rest, Aarau West 540 auf)", "status": "offen", "daniel": "29.11.2026",
+   "plaene": []
+  },
+  {
+   "nr": "T0",
+   "titel": "Topologie-Inventur abbauen (nimmt F0–F3, M1, K, A2, R2, T-SZU2-Rest, Aarau West 540 auf)",
+   "status": "offen",
+   "daniel": "29.11.2026",
    "ziel": "Inventur nach Fehlerart abbauen: Kreuzungen, lose Enden, Weichen-Orte, Fahrwege",
    "fertig_wenn": "Inventur leer oder jede Stelle von Daniel als Ausnahme bestätigt",
-   "plaene": ["*"]},
-  {"nr": "F4", "titel": "Parallel bleibt parallel überall (REGELN 2.7)", "status": "offen", "daniel": "25.11.2026",
+   "plaene": [
+    "*"
+   ]
+  },
+  {
+   "nr": "F4",
+   "titel": "Parallel bleibt parallel überall (REGELN 2.7)",
+   "status": "offen",
+   "daniel": "25.11.2026",
    "ziel": "Prüfung über die ganze Länge, ein Codeweg für Bahnhofplan, Stummel und Regionalstrecke",
    "fertig_wenn": "Prüfung misst die ganze Regel, Befunde 0 oder bestätigte Ausnahme",
-   "plaene": ["*"]},
-  {"nr": "L1", "titel": "Achsen-Gerüst für alle Regionalpläne (inkl. L1b Olten)", "status": "offen", "daniel": "27.11.2026",
+   "plaene": [
+    "*"
+   ]
+  },
+  {
+   "nr": "L1",
+   "titel": "Achsen-Gerüst für alle Regionalpläne (inkl. L1b Olten)",
+   "status": "offen",
+   "daniel": "27.11.2026",
    "ziel": "alle Regionalpläne aus durchgehenden Achsen, kein Schalter je Region",
    "fertig_wenn": "alle Regionen auf dem Gerüst, alter Weg gelöscht, nicht schlechter als vorher",
-   "plaene": ["region*"]}
+   "plaene": [
+    "region*"
+   ]
+  }
  ],
  "gestrichen": {
   "_zweck": "Daniel 4.12.2026 21:40: gestrichen, als Zeile nach IDEEN_REVIEW.md («Gestrichen 4.12.») bzw. in T0 aufgegangen",
-  "in_T0": ["F0", "F1", "F2", "F3", "M1", "K", "A2", "R2", "T-SZU2", "T-SZU2 Teil 3", "T-SZU2 Teil 3c", "Aarau West 540"],
-  "nach_IDEEN_REVIEW": ["V4d", "V5", "V6", "S2b", "R4", "S3", "V2", "R3a", "R3b", "P2a", "P2b", "H1", "H2", "N1", "N2", "5"]
+  "in_T0": [
+   "F0",
+   "F1",
+   "F2",
+   "F3",
+   "M1",
+   "K",
+   "A2",
+   "R2",
+   "T-SZU2",
+   "T-SZU2 Teil 3",
+   "T-SZU2 Teil 3c",
+   "Aarau West 540"
+  ],
+  "nach_IDEEN_REVIEW": [
+   "V4d",
+   "V5",
+   "V6",
+   "S2b",
+   "R4",
+   "S3",
+   "V2",
+   "R3a",
+   "R3b",
+   "P2a",
+   "P2b",
+   "H1",
+   "H2",
+   "N1",
+   "N2",
+   "5"
+  ]
  }
 }
