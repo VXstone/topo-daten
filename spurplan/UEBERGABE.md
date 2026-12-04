@@ -136,34 +136,34 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [x] **V4c NE: HT-Befunde abbauen** – 21.11. (v161/v162)
 - [x] **V4e NE: HT-Rest** – 21./22.11. (v164–v170), alle NE-Pläne HT 0 bzw. Ausnahme Courtepin (Nachträge V4e Teil 1–5)
 - [x] **V4f Neuchâtel im Regionalplan wie im Bahnhofplan** – 23.11. vormittags, Commit 43a3919, Seite v172 (Nachtrag V4f)
-- [ ] **V4d NE ruhig + Nebengleise kürzen** (mittel, REGELN 4.5/5.9): 23.11. Teil 1 v173 – pjyb/zlwn behoben, Onnens kürzer, W59 neu; Teil 2 abends v174: vpkw Muntelier (REGELN 4.12, Weiche 42°); Teil 3 spät v175: Colombier 706 kürzer, W59 Perron = Inhalt (Travers/Galmiz/Avenches ok); Teil 4 v176: Rothrist + Tecknau kürzer; Olten Hammer → V4g erledigt 24.11. – siehe Nachträge V4d
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **V4d NE ruhig + Nebengleise kürzen** (mittel, REGELN 4.5/5.9): 23.11. Teil 1 v173 – pjyb/zlwn behoben, Onnens kürzer, W59 neu; Teil 2 abends v174: vpkw Muntelier (REGELN 4.12, Weiche 42°); Teil 3 spät v175: Colombier 706 kürzer, W59 Perron = Inhalt (Travers/Galmiz/Avenches ok); Teil 4 v176: Rothrist + Tecknau kürzer; Olten Hammer → V4g erledigt 24.11. – siehe Nachträge V4d
 - [x] **V4g Olten Hammer kürzer** – 24.11. früh, Commit f4b39ed, Seite v177 (Nachtrag V4g). War: (klein, Daniel 23.11.: «die drei sollten auch gekürzt werden»): `leer_max` 150 im Bahnhofplan ist gut, aber im
   Regionalplan Olten rückt das Ostende 50 px vom Knoten Olten weg (Plan um die Mitte platziert); `_nebengleise` (netz_lage) verteilt das
   Nebengleis südlich Olten anteilig auf die längere Lücke → Schlaufe über Gl. 3 (G0 GS 8→9, Stelle −8/472). Zielplan: Olten Hammer kürzer, Nebengleis wie heute
 - [x] **K0c Selnau parallel (REGELN 2.2, `r34_kette`)** – 24.11. früh, Commit ca9a7b6, Seite v179 (Nachtrag K0c)
 - [x] **K0d Selnau HB-Ende (REGELN 1.8/1.23)** – 24.11. vormittags, Commits ca69e84/559d9e7, Seite v180 (Nachtrag K0d)
 - [x] **K0e Gleisnummern 21/22 am Mittelperron HB SZU** – 24.11. Mittag, Commit 9a91081, Seite v181 (Nachtrag K0e). War (klein, aus K0d): ein Gleis bekommt heute nur eine Nummer je Kette (`labels` in spurplan_schema: Gl. 1 + 21 sind eine Kette) – zweite Nummer, wo ein weiterer Perron an derselben Kette liegt; Dulliken-Regel (Nummer im Perronbereich) muss bleiben
-- [ ] **V5 ein Lauf für alle Regionen** / **V6 Netz West (Neuchâtel–Biel–Solothurn–Olten)** – danach – Zweisimmen (dünn→dick am Knick), Solothurn (Weiche am Knick, doppelter Abstand), Selnau (ZL ~4 Ebenen, nur auf Daniels Antwort); Liste `ergebnisse/seite/zwischengeraden.md` – vor oder nach T-SZU1, wie Daniel will
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **V5 ein Lauf für alle Regionen** / **V6 Netz West (Neuchâtel–Biel–Solothurn–Olten)** – danach – Zweisimmen (dünn→dick am Knick), Solothurn (Weiche am Knick, doppelter Abstand), Selnau (ZL ~4 Ebenen, nur auf Daniels Antwort); Liste `ergebnisse/seite/zwischengeraden.md` – vor oder nach T-SZU1, wie Daniel will
 - [x] **T-SZU1 DKW aus 4-Arm-Weiche (REGELN 2.4) und Güterverkehr schwarz (REGELN 1.21)** – 24.11. nachmittags, Commits 388c34f/0f13b55/5dbded2, Seite v182 (Nachtrag T-SZU1)
-- [ ] **T-SZU2 Achse knickt im Fenster (REGELN 2.15), Zielplan Giesshübel · Saalsporthalle** (Entscheid Daniel 18.11.: Variante C) – nach S2b/R4/S3 oder wenn Daniel es vorzieht
+- [–] *gestrichen 4.12. (Daniel), → T0:* **T-SZU2 Achse knickt im Fenster (REGELN 2.15), Zielplan Giesshübel · Saalsporthalle** (Entscheid Daniel 18.11.: Variante C) – nach S2b/R4/S3 oder wenn Daniel es vorzieht
   24.11. Teil 1 (nicht veröffentlicht): Code für 2.15 da, beide Schalter aus – Befund und Teil 2 im Nachtrag T-SZU2 (Abschnitt 6)
   24.11. Teil 2 abends: Knick zwischen Betriebspunkten aktiv (Saalsporthalle eigener Plan, 712 seitlich nach unten), Seite v183 – Nachtrag T-SZU2 Teil 2
 - [x] **T-SZU2 Teil 3b** – 25.11. früh: Basen (v184), Doppelspur 1 Ebene (REGELN 1.4), Mass HD, Giesshübel nach Zielbild, Saalsporthalle Gl. 2, Seite v185 (Nachtrag)
 - [x] **D1 SVG-Download je Regionalplan** – 26.11., Commit 82fef04, Seite v188 (Nachtrag D1). War: (klein, Wunsch Daniel 25.11., IDEEN_REVIEW «Ideen 25.11.») – Einstieg: «Weiter mit UEBERGABE.md –
   Schritt D1: SVG-Download Regionalplan, mit Artefakt und Repo schreibend». Knopf «SVG herunterladen» je Regionalplan-Karte auf der
   Feedback-Seite (Vorlage feedback/bauen.py bzw. seite.html, Workflow seite), lädt das gezeichnete region*.svg; keine Planänderung. Danach F0.
-- [ ] **F0 Eichung Kreuzungen (Abschnitt 0a)** – nach D1. Einstieg: «Weiter mit UEBERGABE.md – Schritt F0: Eichung
+- [–] *gestrichen 4.12. (Daniel), → T0:* **F0 Eichung Kreuzungen (Abschnitt 0a)** – nach D1. Einstieg: «Weiter mit UEBERGABE.md – Schritt F0: Eichung
   Kreuzungen, mit Artefakt und Repo schreibend». Aus der letzten Seite (G0 GS + HT7, Bahnhof- und Regionalpläne) eine Stichprobe
   ~20 gemeldete Kreuzungen (über alle Regionen und Plantypen gestreut) + 5 Stellen, wo sich Gleise schneiden und GS schweigt, als
   Ausschnitte auf einer Eichseite (Karte «Eichung» auf der Feedback-Seite oder eigene Seite), Daniel tippt «Fehler/ok» je Stelle.
   Danach: Messung korrigieren, bis sie Daniels Urteil trifft; Liste aller Kreuzungen (echt/Messfehler/Ausnahme) mit Bildern.
   **Keine Planänderung in F0.** Fertig, wenn die Messung geeicht ist und Daniel die Liste hat.
-- [ ] **F1 Kreuzungen beheben** – ein Codeweg für alle Pläne, Galerie aller Stellen, Ziel GS/HT7 0 ohne Basis (nur bestätigte Ausnahmen)
-- [ ] **F2 Gleis auf Gleis (GG)** – Eichung + Behebung wie F0/F1
-- [ ] **F3 Abzweige und Fahrwege wie OSM (HT1–HT6)** – Eichung + Behebung; dazu R4 Rothrist-Regionalvariante, Klosters Einspurwechsel (4.2)
+- [–] *gestrichen 4.12. (Daniel), → T0:* **F1 Kreuzungen beheben** – ein Codeweg für alle Pläne, Galerie aller Stellen, Ziel GS/HT7 0 ohne Basis (nur bestätigte Ausnahmen)
+- [–] *gestrichen 4.12. (Daniel), → T0:* **F2 Gleis auf Gleis (GG)** – Eichung + Behebung wie F0/F1
+- [–] *gestrichen 4.12. (Daniel), → T0:* **F3 Abzweige und Fahrwege wie OSM (HT1–HT6)** – Eichung + Behebung; dazu R4 Rothrist-Regionalvariante, Klosters Einspurwechsel (4.2)
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
 - [x] **W0 Stand-Zeile und Wirkungs-Karte** – 28./29.11., Commits cf91138/9b249f3, Seite v190 (Nachtrag W0)
-- [ ] **T0 Topologie-Inventur – einziger offener Schritt (CLAUDE.md Punkt 6, Daniel 29.11. 22:04).** Einstieg: «Weiter mit UEBERGABE.md –
+- [ ] **T0 Topologie-Inventur (CLAUDE.md Punkt 6, Daniel 29.11. 22:04; Reihenfolge seit 4.12. laut `spurplan/schritte.json`: nach V2a, R5d, ID1c).** Einstieg: «Weiter mit UEBERGABE.md –
   Schritt T0: Topologie-Inventur, mit Artefakt und Repo schreibend». (0) **Eine Topologie für alles (Daniel 29.11. 22:08):** heute liest
   jeder Bahnhofplan OSM selbst (Netzmodell) und netz_lage liest OSM nochmals für die freie Strecke; ob ein Spurwechsel schon in einem
   Bahnhofplan steckt, entscheidet nur die Way-Liste `PORTS[...]["ways"]` (netz_lage ~Z. 1086, `_drawn`) – fehlt dort ein Way, wird die
@@ -254,7 +254,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Aufräumen: alte Override-Kopien (`olten_override_aktiv_backup.json`, `olten_override_versuch_nord.json`, Kerzers 3 Fassungen),
   Linien-Region-Sonderweg (`linien_region` in netz_lage/lage_auto: Portal-Gerade, Pfeile, Knicke, Abstände) als Inventurzeilen.
   Fertig, wenn die Sperren im Workflow `regeln` laufen, schritte.json von Daniel bestätigt ist und die Inventur auf der Seite steht.
-- [ ] **R5d Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)** (Daniel 3.12. 06:24/06:33, nach v203). Einstieg: «Weiter mit
+- [ ] **R5d Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)** (Daniel 3.12. 06:24/06:33, nach v203; **4.12. 21:40 beantwortet: Ost = Tunnel mit Portalen wie OSM**, also 35e519b behalten, beide Köpfe Portale). Einstieg: «Weiter mit
   UEBERGABE.md – Schritt R5d: Rothrist Portal West, mit Artefakt und Repo schreibend». Daniel: «keine Brücke über Tunnel» gilt; gefehlt hat
   in **Rothrist West** (400 unter 450) das Tunnelportal. **Ost** (453 unter den zwei 450ern) ist für Daniel eine Brücke – in OSM aber
   453 = Way 45838707 `tunnel=yes, layer=-1`, die 450er 139097762/207931222 ohne bridge/layer. **Zuerst Daniel fragen**, ob Ost als Brücke
@@ -277,14 +277,14 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Knubbel? HT: Fahrweg je Way-Folge statt Geometrie) und Eichung wiederholen (0a.2, Stichprobe inkl. 3–4 neuer ID-GS wie Olten 1697/1727,
   Region Aarau 2615/2626 «Strecke × Bahnhof», Rothrist «Niveautrennung ohne Lücke»). Erst dann Abbau der Inventur.
 - **Ruhen bis T0 fertig – nicht beginnen:** alles Folgende.
-- [ ] **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
+- [–] *gestrichen 4.12. (Daniel), → T0:* **M1 Rangfolge im Mass der Lagesuche** (Daniel 29.11. 21:37: «Ruhe müsste weniger wert sein als topologisch korrekt und was parallel
   ist bleibt parallel – schaffen wir es, Rabbit Holes zu durchbrechen?») – **vor L1b**. Einstieg: «Weiter mit UEBERGABE.md – Schritt M1:
   Rangfolge im Mass, mit Artefakt und Repo schreibend». Lagesuche/Unruhe als Rangfolge statt Summe: (1) Topologie (T*, HT, G0 GS/GG/GW,
   **erfundene Spurwechsel** – Daniels Pins 29.11. NE: Neuchâtel–Vauseyon 3 statt 2, Colombier–Boudry 2 statt 1, live v190) verbietet jede
   Variante, die sie verschlechtert; (2) Parallel über die ganze Länge (Mass aus F4 vorziehen; GQ misst nur am Knick, Gewicht heute 0)
   ebenso; (3) erst dann Ruhe. Zuerst prüfen, woher die Spurwechsel-Zusätze NE kommen (seit L1? Regression «schlechter? 6 Stellen»).
   Fertig, wenn Vereina/MOB/SZU/NE mit der Rangfolge nicht schlechter sind als v190 (Bilder) und die NE-Pins behoben.
-- [ ] **L1b Versuch 29.11. zurückgenommen** (Branch `l1b-versuch`, Nachtrag L1b) – erst nach M1 wieder aufnehmen.
+- [–] *4.12. (Daniel): Teil von L1:* **L1b Versuch 29.11. zurückgenommen** (Branch `l1b-versuch`, Nachtrag L1b) – erst nach M1 wieder aufnehmen.
 - [ ] **L1 Teil 1 (Schritte 3–4) erledigt 27.11. früh** – Commits a57d5c3/b9e1607, nicht veröffentlicht (Nachtrag L1 Teil 1). Offen in L1:
   **L1b Olten auf das Achsen-Gerüst** (Lage `auto` statt Handlage; `strecke_hand`/`tunnel_hand`/Regionalvariante Olten Ost an Pixeln prüfen,
   Probelauf 27.11.: Aarau schräg, Kreuzungen Aarau, Rothrist schräg) **und G0 in der Lagesuche** (Schritt 7: GT/GS als Mass, MOB Chamby
@@ -303,30 +303,30 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [ ] **F4 Parallel bleibt parallel überall (2.7)** – Prüfung über die ganze Länge (qzk1 Giesshübel–Selnau, Sagliains, Olten), ein Codeweg
 - Ruhen bis F4 erledigt (Abschnitt 0a): T-SZU2 Teil 3c, V4d, S2b, S3, V5/V6, K, A2, R2, R3a/b, P2a/b, H1/H2, N1/N2, 5
 - [x] **HT-R HT auf den Regionalplänen** – 25.11. abends, Commits 0de59bb/16cffda/d68e19b, Seite v186 (Nachtrag HT-R): HT6/HT7, Giesshübel 713/717, HT1 Giesshübel 0
-- [ ] **T-SZU2 Teil 3c Giesshübel Depot-Fächer** (klein): GT 1 (Treppe links im Fächer), ~~HT1 1~~ (erledigt in HT-R, Netzmodell),
+- [–] *gestrichen 4.12. (Daniel), → T0:* **T-SZU2 Teil 3c Giesshübel Depot-Fächer** (klein): GT 1 (Treppe links im Fächer), ~~HT1 1~~ (erledigt in HT-R, Netzmodell),
   VA1 DKW 1263338286 ohne Symbol, Gleisnummer «19» am 713-Abgang (kein Perron?), Saalsporthalle VD1 (zwei Spurwechsel berühren sich) –
   dann GT/HT1-Basis wieder auf 0. Danach: doppelspur_flach/_wechsel für Olten/Aarau prüfen (REGELN 1.4 «Ausweitung offen»), HD-Liste ansehen.
-- [ ] **T-SZU2 Teil 3 Giesshübel Depot und Regionalplan-Rest** (erledigt bis auf 3c; Rest unten nur noch Geschichte) (mittel, aus Teil 2): Zielbild `vergleich/szu/zielbild_giesshuebel.svg`.
+- [–] *gestrichen 4.12. (Daniel), → T0:* **T-SZU2 Teil 3 Giesshübel Depot und Regionalplan-Rest** (erledigt bis auf 3c; Rest unten nur noch Geschichte) (mittel, aus Teil 2): Zielbild `vergleich/szu/zielbild_giesshuebel.svg`.
   (1) Depot-Fächer als eigenes Bündel über Y (OSM: Depot ab Y 899/970 und ab 713; heute hängen Depotgleise an X und kreuzen Y – VC1
   110676795/110676782 an 1263316870, 110676800 an 1263316956; GS 11, GG 15); (2) Regionalplan: 713 nach Binz kreuzt die 712-Abgänge links
   von Giesshübel (Binz liegt im Plan tiefer als der 713-Port); Sihltal-Verbindung mit S-Schwung (3 Ecken T7, T6 1 Haken); (3) Saalsporthalle:
   Gl. 2 wechselt am Perronanfang eine Ebene (Treppe, HT2 1, Planrand 48 px links); (4) Prüfstand-Baustein «achse_knick»/«knick_abgang» fehlt;
   (5) Messartefakt `osm_abgleich.plan_knoten`: Kandidat 1,4 px vor der Weiche verdeckt den Abzweig (HT1 Giesshübel 1260863706) – naive
   Korrektur (jeden Kandidaten prüfen) ergab neue HT2 in Glion/Montreux/Rougemont/Neuchâtel/Olten, verworfen
-- [ ] **S2b Konolfingen Gleisfeld West** (Zielbild Daniel 18.11.), **R4 Rothrist im Regionalplan** und **S3 Aarau
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **S2b Konolfingen Gleisfeld West** (Zielbild Daniel 18.11.), **R4 Rothrist im Regionalplan** und **S3 Aarau
   Zwischengeraden mit Weiche** – nach T-SZU, je eigener Chat, alle gegen die G0-Sperre geprüft
 - [x] **S1b Sagliains-Bündel durchgehend** (klein) – 16.11. früh, Commits af2a110/21556d3, Seite v150
-- [ ] **V2 Ein Regelwerk für alle** (mittel, Rest nach S2)
-- [ ] **K Kreuzungen und Werfungen** (mittel; nimmt R2-Teil Unterwerfung auf) – **vor A2** (Wunsch 11.11.: Aarau-Tunnel-Hinweise)
-- [ ] **A2 Abzweigende Doppelspur** (mittel, Topologie)
-- [ ] **R2 Zwischengeraden und Gleissprünge** (mittel)
-- [ ] **R3a Ausfahrt als Ganzes** (mittel)
-- [ ] **R3b Weichenwinkel mitdrehen + Reparaturpass** (mittel)
-- [ ] **P2a Perron-Modell im Code** (gross → zwei Chats nur wenn nötig)
-- [ ] **P2b Bern und Basel aus dem Code** (mittel)
-- [ ] **H1 Solothurn**, **H2 Konolfingen** (je klein, Hinweisrunden)
-- [ ] **N1 Fenster/Abgänge automatisch (Aarau)**, **N2 NE-Bahnhöfe wieder aus dem Code** (je mittel)
-- [ ] **5 Montbovon und Prüflauf SBB-Bahnhöfe** (Schluss)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **V2 Ein Regelwerk für alle** (mittel, Rest nach S2)
+- [–] *gestrichen 4.12. (Daniel), → T0:* **K Kreuzungen und Werfungen** (mittel; nimmt R2-Teil Unterwerfung auf) – **vor A2** (Wunsch 11.11.: Aarau-Tunnel-Hinweise)
+- [–] *gestrichen 4.12. (Daniel), → T0:* **A2 Abzweigende Doppelspur** (mittel, Topologie)
+- [–] *gestrichen 4.12. (Daniel), → T0:* **R2 Zwischengeraden und Gleissprünge** (mittel)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **R3a Ausfahrt als Ganzes** (mittel)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **R3b Weichenwinkel mitdrehen + Reparaturpass** (mittel)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **P2a Perron-Modell im Code** (gross → zwei Chats nur wenn nötig)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **P2b Bern und Basel aus dem Code** (mittel)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **H1 Solothurn**, **H2 Konolfingen** (je klein, Hinweisrunden)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **N1 Fenster/Abgänge automatisch (Aarau)**, **N2 NE-Bahnhöfe wieder aus dem Code** (je mittel)
+- [–] *gestrichen 4.12. (Daniel), → IDEEN_REVIEW:* **5 Montbovon und Prüflauf SBB-Bahnhöfe** (Schluss)
 
 ### R1a – Regression R1 Teil 1 abschliessen
 - Einstieg: «Weiter mit UEBERGABE.md – Schritt R1a: Regression R1 Teil 1»

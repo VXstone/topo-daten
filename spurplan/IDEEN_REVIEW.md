@@ -68,3 +68,15 @@ als Schritt in die UEBERGABE und entschieden nach REGELN.md.
   OSM-Hauptgleise nahe der Strecke quer – Rothrist–Olten trägt so auch 453-Ways (45838717 …), das Gleis Rothrist–Abzweig #31
   der 400 trägt 450-Ways. Dadurch kann der Test «Lücke wie OSM-Ebene» im Regionalplan nicht laufen (nur im Bahnhofplan
   verankert). Idee: Gleise einer Strecke nach Linie (ref der Abgänge an beiden Enden) filtern. Gehört zu ID1c.
+
+## Gestrichene Schritte (Daniel 4.12.2026, Schritt V2a, schritte.json) – Backlog, erst wieder als neuer Schritt von Daniel
+- **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: weitere lange Bahnhöfe kürzen, REGELN 4.5/5.9)
+- **V5/V6** ein Lauf für alle Regionen / Netz West Neuchâtel–Biel–Solothurn–Olten (Zweisimmen dünn→dick, Solothurn Weiche am Knick)
+- **S2b** Konolfingen Gleisfeld West (Zielbild 18.11.), **R4** Rothrist im Regionalplan (durch E1 weitgehend erledigt), **S3** Aarau Zwischengeraden mit Weiche
+- **V2** Ein Regelwerk für alle – Rest geht in die Schalter-Inventur V2a (Karte «Schalter-Inventur», REGELN Kopf «SP»)
+- **R3a/R3b** Ausfahrt als Ganzes, Weichenwinkel mitdrehen + Reparaturpass
+- **P2a/P2b** Perron-Modell im Code, Bern und Basel aus dem Code
+- **H1/H2** Hinweisrunden Solothurn, Konolfingen (Topologie-Pins dort sind Zeilen der T0-Inventur)
+- **N1/N2** Fenster/Abgänge automatisch (Aarau), NE-Bahnhöfe wieder aus dem Code (Typvorlagen weg)
+- **5** Montbovon und Prüflauf SBB-Bahnhöfe
+- In T0 aufgegangen (keine eigenen Schritte mehr; L1b ist Teil von L1): F0–F3, M1, K, A2, R2, T-SZU2 (Teile 3/3c), Aarau West Linie 540 (Pins 64hb/8tuh)

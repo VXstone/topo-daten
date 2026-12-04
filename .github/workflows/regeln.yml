@@ -4,7 +4,7 @@
 name: regeln
 on:
   push:
-    paths: ["spurplan/**.md", "spurplan/code/**.py", ".github/workflows/regeln.yml"]
+    paths: ["spurplan/**.md", "spurplan/code/**.py", "spurplan/**.json", ".github/workflows/regeln.yml"]   # json: Overrides, schritte, sperren_basis (V2a)
   workflow_dispatch:
 jobs:
   lint:

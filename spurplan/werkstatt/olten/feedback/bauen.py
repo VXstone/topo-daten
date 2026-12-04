@@ -91,6 +91,19 @@ open(os.path.join(HERE, "wirkung.svg"), "w").write(_W.svg(_WR, f"Stand REGELN.md
 plans.append(dict(key="wirkung", name="Wirkung der Regeln je Planart", gruppe="Werkzeugkasten",
                   label="aus REGELN.md, Spalte «heute aktiv in» · gilt · teils · fehlt je Planart",
                   svg=strip(open(os.path.join(HERE, "wirkung.svg")).read()), counts=None, status=None))
+# Schalter-Inventur (V2a, 4.12.2026, Daniel: «mir scheinen auch noch viele Regeln an vielen Orten ausgeschaltet»; REGELN Kopf «SP»):
+# je Schalter, der nur in einem Plan an/aus ist, Bild «so heute» / «Regel wie überall» (spurplan/schalter_probe, code/schalter_probe.py)
+try:
+    _ssp = importlib.util.spec_from_file_location("schalter_karte", os.path.join(_SPD, "code", "schalter_karte.py")); _SK = importlib.util.module_from_spec(_ssp)
+    _ssp.loader.exec_module(_SK)
+    _sk_svg, _sk_z, _sk_n = _SK.karte(os.path.join(_SPD, "schalter_probe"), stand)
+    open(os.path.join(HERE, "schalter_inventur.svg"), "w").write(_sk_svg)
+    json.dump(_sk_z, open(os.path.join(HERE, "schalter_inventur_zeilen.json"), "w"), ensure_ascii=False, indent=1)
+    plans.append(dict(key="schalter_inventur", name="Schalter-Inventur", gruppe="Werkzeugkasten",
+                      label=f"V2a · {len(_sk_z)} Stellen nur-hier an/aus · {_sk_n['anders']} ändern das Bild · Pin «überall» oder «Ausnahme (Grund)»",
+                      svg=strip(_sk_svg), counts=None, status=None))
+except Exception as _e:
+    print("Schalter-Inventur nicht gebaut:", _e)
 # Prüfstand (Schritt 1, 8.11.2026): Kontaktbogen Bausteine × Drehungen vom Workflow «pruefstand» (Branch «ergebnisse»)
 if os.path.exists(os.path.join(HERE, "pruefstand.svg")):
     _pl = os.path.join(HERE, "pruefstand_label.txt")

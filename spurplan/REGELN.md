@@ -144,6 +144,19 @@ Regionalplans nennt «abgenommen mit offener Topologie: Bahnhof n», eine neue f
 Vergleich mit der Fassung der Abnahme selbst auf IDs erst für Abnahmen nach dem 30.11. (ältere Fassungen ohne ID-Schicht).
 Selbsttest `urteil.py --selbsttest` im Workflow.
 
+**Sperren gegen Ausufern (SP, seit 4.12., Entscheid D. Eckenstein «wie stellen wir sicher, dass das nicht wieder in Schritt
+nbcdex ausufert?», CLAUDE.md Punkt 7).** Fahrplan nur in `spurplan/schritte.json` (höchstens 1 «in Arbeit», höchstens 7 offen;
+neue Schritte nur mit Daniels Datum; je Schritt die Pläne, die sich ändern dürfen). `code/regeln_lint.py` (Workflow `regeln`, vor jedem
+Push) vergleicht `code/schalter_inventur.py` mit `spurplan/sperren_basis.json` (Stand 4.12. = Altlast): **S1** neuer Schalter ohne Regel ·
+**S2** Schalter nur in einem Plan an/aus ohne Zeile in Abschnitt 6 «Schalter je Ort» · **S3** mehr Handlinien (`zeichnen.linien`) ·
+**S4** mehr Override-Schlüssel je Plan · **S5** mehr Ausnahmen (HT, Topologie, OSM) · **S6** offener Schritt in der Übergabe ohne
+Eintrag in schritte.json. Zahlen dürfen nur sinken; sinkt eine, wird die Basis im selben Commit gesenkt; erhöhen nur mit Daniels Datum
+(Feld «erhoeht»). `code/urteil.py` sperrt die Veröffentlichung (wie AS), wenn sich ein Plan ausserhalb der Liste des Schritts «in Arbeit»
+ändert (**SP1**), ein geänderter Plan in G0 oder HT eine höhere Zahl je Regel hat als die veröffentlichte Fassung (**SP2**) oder mehr
+gezeichnete Handlinien (`data-hand`) als die Basis (**SP3**). Freigabe einer solchen Stelle nur durch Daniel: Feld «freigegeben» des
+Schritts (Plan, Grund, Datum). Die Karte **«Schalter-Inventur»** zeigt jede nur-hier-Stelle mit Bild; Daniel tippt «überall» oder
+«Ausnahme (Grund)»; erst eine Antwort ändert Code oder Abschnitt 6.
+
 **Bahnhofregister und Sperre «veraltet» (VR, seit 20.11., Entscheid D. Eckenstein «Regionen harmonisieren, OSM-Fehler
 erkennen»).** Jeder Bahnhof steht **einmal** im Register `spurplan/netz/bahnhoefe.json` (Schlüssel **SBB-Abkürzung**, dazu
 BPUIC, atlas-Koordinaten, OSM-Station, Linien, Regionen, Pläne mit Quelle/Workflow); Code-Commit und Fingerabdruck je Plan
@@ -348,6 +361,14 @@ Dateien). **OSM-Ausnahmen** (seit 20.11., VR): ein Befund der Karte «OSM-Verdac
 gemeldet; «A OSM korrigieren» heisst: in OSM beheben, nicht im Code umgehen. **HT-Ausnahmen** (seit 22.11., Courtepin): ein HT-Befund, den
 Daniel als richtig bestätigt (Anlage real so, OSM unvollständig – z. B. Satellitenbild), steht in `spurplan/hauptgleis_ausnahmen.json`
 (Plan, Regel, Lage, Grund); `hauptgleis.py` zählt ihn nicht mehr, zeigt ihn aber im Bericht als «Ausnahme». Eintrag nur auf Daniels Entscheid.
+
+
+**Schalter je Ort** (seit 4.12., Kopf «SP»): ein Schalter, der in einem Plan anders steht als sein Standard im Code, braucht hier eine
+Zeile mit Daniels Datum, sonst ist `regeln_lint` rot (S2). Die 62 Stellen vom 4.12. stehen als Altlast in `sperren_basis.json` und auf der
+Karte «Schalter-Inventur», bis Daniel je Stelle entscheidet.
+
+| Plan | Schalter | Wert | Grund | Daniel, Datum |
+|--|--|--|--|--|
 
 ---
 

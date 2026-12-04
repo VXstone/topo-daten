@@ -8,6 +8,15 @@ Prüft, dass spurplan/REGELN.md die einzige, hierarchische Regelquelle bleibt:
     R2  Datum in einer Überschrift (Chronologie gehört ins Feld «seit»/«alt», nicht in die Gliederung)
     R3  Regelnummer doppelt oder nicht in der Form Ebene.Nr / 7.Nr
     R4  neue Markdown-Datei unter spurplan/ mit Regelinhalt (Name enthält REGEL/ENTSCHEID/RULE), ausser den Archiven
+    S1–S6 Sperren gegen Ausufern (V2a, Daniel 4.12.2026, CLAUDE.md Punkt 7, REGELN Kopf «SP»; Basis spurplan/sperren_basis.json):
+    S1  neuer Schalter im Code ohne Regel in REGELN.md (Altlast = Liste der Basis, darf nur kürzer werden)
+    S2  Schalter in einem Plan anders als sein Standard (an/aus), weder in der Basis noch mit Ausnahmezeile in REGELN 6
+        «Schalter je Ort» (Plan | Schalter | Wert | Grund | Daniel, Datum)
+    S3  mehr Handlinien (`zeichnen.linien`) je Override als in der Basis, oder ein neuer Override mit Handlinien
+    S4  mehr Override-Schlüssel je Plan als in der Basis, oder ein neuer Override
+    S5  mehr Ausnahmen (hauptgleis_ausnahmen, topologie_ausnahmen, osm_ausnahmen) als in der Basis
+    S6  Fahrplan: offener Schritt in UEBERGABE Abschnitt 5 ohne Eintrag in spurplan/schritte.json, mehr als 1 «in Arbeit»
+        oder mehr als 7 nicht erledigte, Eintrag ohne Pflichtfeld
   HINWEIS (Workflow bleibt grün, steht im Bericht)
     H1  cfg-Schalter im Code (region_lauf setdefault, spurplan_schema CFG.get(…, True/False)), der in REGELN.md nicht vorkommt
     H2  Zeile in UEBERGABE.md / IDEEN_REVIEW.md, die einen Entscheid Daniels festhält, ohne Verweis «REGELN x.y»
@@ -62,7 +71,62 @@ def lint():
     for r in _w.regeln(regeln):
         if r["unverstanden"] or r["wirkung"] is None:
             F.append(f"R5 REGELN.md {r['nr']}: Spalte «heute aktiv in» nicht lesbar ({r['unverstanden']}) – Kürzel siehe Kopf «Felder je Regel»")
+    sperren(F, H)
     return F, H, len(nummern)
+
+
+def sperren(F, H):
+    """S1–S6 (V2a, 4.12.2026)"""
+    import json, importlib.util as _iu
+    _sp = _iu.spec_from_file_location("schalter_inventur", os.path.join(HERE, "schalter_inventur.py"))
+    si = _iu.module_from_spec(_sp); _sp.loader.exec_module(si)
+    B = json.load(open(os.path.join(SP, "sperren_basis.json"), encoding="utf-8"))
+    r = si.inventur()
+    for k in r["schalter_ohne_regel"]:
+        if k not in B["schalter_ohne_regel"]: F.append(f"S1 neuer Schalter `{k}` ohne Regel in REGELN.md – Regel nennen oder Daniel fragen")
+    for k in B["schalter_ohne_regel"]:
+        if k not in r["schalter_ohne_regel"]: H.append(f"H3 Schalter `{k}` hat jetzt eine Regel – aus sperren_basis.json streichen")
+    jetzt = set()
+    for x in r["nur_hier"]:
+        k = f'{x["plan"]}|{x["schalter"]}'; jetzt.add(k)
+        if k not in B["nur_hier"] and not x["ausnahme"]:
+            F.append(f"S2 {x['plan']}: Schalter `{x['schalter']}` = {x['wert']} (Standard {x['standard']}) nur hier – Ausnahmezeile mit Daniels Datum in REGELN 6 «Schalter je Ort» oder Standard")
+    for k in B["nur_hier"]:
+        if k not in jetzt: H.append(f"H3 nur-hier `{k}` ist weg – aus sperren_basis.json streichen")
+    for feld, nr, was in (("handlinien_quelle", "S3", "Handlinien"), ("override_schluessel", "S4", "Override-Schlüssel")):
+        for pl, n in r[feld].items():
+            b = B[feld].get(pl)
+            if b is None: F.append(f"{nr} {pl}: {n} {was}, Plan nicht in der Basis (neuer Override) – Daniel fragen")
+            elif n > b: F.append(f"{nr} {pl}: {was} {b} → {n} (dürfen nur weniger werden) – Daniel fragen")
+            elif n < b: H.append(f"H3 {pl}: {was} {b} → {n} – Basis senken")
+        for pl in B[feld]:
+            if pl not in r[feld]: H.append(f"H3 {pl}: keine {was} mehr – aus der Basis streichen")
+    for k, n in r["ausnahmen"].items():
+        b = B["ausnahmen"].get(k)
+        if b is None: continue
+        if n > b: F.append(f"S5 Ausnahmen {k}: {b} → {n} (dürfen nur weniger werden) – nur mit Daniels Datum in sperren_basis «erhoeht»")
+        elif n < b: H.append(f"H3 Ausnahmen {k}: {b} → {n} – Basis senken")
+    schritte_pruefen(F)
+
+
+def schritte_pruefen(F):
+    import json
+    p = os.path.join(SP, "schritte.json")
+    if not os.path.exists(p): F.append("S6 spurplan/schritte.json fehlt"); return
+    S = json.load(open(p, encoding="utf-8"))["schritte"]
+    nr = {s["nr"] for s in S}
+    offen = [s for s in S if s.get("status") != "erledigt"]
+    if sum(1 for s in S if s.get("status") == "in Arbeit") > 1: F.append("S6 schritte.json: mehr als 1 Schritt «in Arbeit»")
+    if len(offen) > 7: F.append(f"S6 schritte.json: {len(offen)} nicht erledigte Schritte (höchstens 7) – Daniel streicht/ordnet")
+    for s in S:
+        for f in ("nr", "titel", "status", "ziel", "fertig_wenn", "plaene", "daniel"):
+            if f not in s: F.append(f"S6 schritte.json {s.get('nr', '?')}: Feld «{f}» fehlt")
+        if not re.search(r"\d{1,2}\.\d{1,2}\.", str(s.get("daniel", ""))): F.append(f"S6 schritte.json {s.get('nr')}: «daniel» ohne Datum (neue Schritte legt nur Daniel an)")
+    L = open(os.path.join(SP, "UEBERGABE.md"), encoding="utf-8").read().split("\n")
+    a = next((i for i, l in enumerate(L) if l.startswith("## 5.")), None); b = next((i for i, l in enumerate(L) if l.startswith("## 6.")), len(L))
+    for i in range(a or 0, b):
+        m = re.match(r"^- \[ \] \*\*([^ *]+)", L[i])
+        if m and m.group(1) not in nr: F.append(f"S6 UEBERGABE.md:{i + 1} offener Schritt «{m.group(1)}» ohne Eintrag in schritte.json")
 
 
 if __name__ == "__main__":

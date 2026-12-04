@@ -9,7 +9,7 @@ on:
       label: { description: "Label des Regionalplans Olten", required: false, default: "Region Olten" }
   push:
     branches: [main]
-    paths: ["spurplan/code/bahnhofregister.py", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/code/urteil.py", "spurplan/code/osm_kreuzungen.py", "spurplan/tests_plaene.json", "spurplan/code/topologie_inventur.py", "spurplan/topologie_hinweise.json", "spurplan/topologie_ausnahmen.json", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/wirkung.py", "spurplan/REGELN.md", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
+    paths: ["spurplan/code/bahnhofregister.py", "spurplan/code/schalter_karte.py", "spurplan/code/urteil.py", "spurplan/schalter_probe/**", "spurplan/schritte.json", "spurplan/sperren_basis.json", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/code/urteil.py", "spurplan/code/osm_kreuzungen.py", "spurplan/tests_plaene.json", "spurplan/code/topologie_inventur.py", "spurplan/topologie_hinweise.json", "spurplan/topologie_ausnahmen.json", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/wirkung.py", "spurplan/REGELN.md", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
   workflow_run:
     workflows: ["regionen", "plaene", "pruefstand"]
     types: [completed]
@@ -175,7 +175,7 @@ jobs:
           python3 spurplan/code/urteil.py --selbsttest 2>&1 | tee /tmp/seite/urteil_selbsttest.txt
           st=${PIPESTATUS[0]}
           python3 spurplan/code/urteil.py --inventur /tmp/seite/topologie_inventur/inventur.json --plaene /tmp/seite/plaene \
-            ${SEIT:+--seit $SEIT} --abnahmen spurplan/abnahmen.json --tests /tmp/seite/osm_kreuzungen.json --out /tmp/seite/urteil 2>&1 | tee /tmp/seite/urteil_log.txt
+            ${SEIT:+--seit $SEIT} --abnahmen spurplan/abnahmen.json --tests /tmp/seite/osm_kreuzungen.json --grund /tmp/seite/grundpruefung --ht /tmp/seite/hauptgleis --out /tmp/seite/urteil 2>&1 | tee /tmp/seite/urteil_log.txt
           rc=${PIPESTATUS[0]}
           echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "st=$st" >> "$GITHUB_OUTPUT"
           exit 0
@@ -196,6 +196,7 @@ jobs:
             --ht /tmp/seite/hauptgleis --ht-basis spurplan/hauptgleis_basis.json --urteil /tmp/seite/urteil/urteil.json \
             --seite /tmp/seite/index.html ${SEIT:+--seit $SEIT} 2>&1 | tee -a /tmp/seite/log.txt || true
           python3 spurplan/code/overrides_liste.py --out /tmp/seite 2>&1 | tee -a /tmp/seite/log.txt || true     # REGELN 6 (B1, 17.11.2026)
+          python3 spurplan/code/schalter_inventur.py --plaene /tmp/seite/plaene --json /tmp/seite/schalter_inventur.json --md /tmp/seite/schalter_inventur.md 2>&1 | tee -a /tmp/seite/log.txt || true   # V2a, REGELN Kopf «SP»
       # Vorschau-Karten (W0) entfernt in E1 30.11.2026 (REGELN 4.11 «eine Fassung je Bahnhof»): jede Karte zeigt den aktuellen
       # Code-Stand; Sperren G0/HT bleiben Meldung, keine zweite Karte mit älterer Fassung
       - name: Ergebnisse auf Branch «ergebnisse» (nur ergebnisse/seite ersetzen)
@@ -235,4 +236,4 @@ jobs:
         if: always()
         run: |
           if [ "${{ steps.urteil.outputs.st }}" != "0" ]; then echo "AS: Selbsttest nicht bestanden"; cat /tmp/seite/urteil_selbsttest.txt; exit 1; fi
-          if [ "${{ steps.urteil.outputs.rc }}" != "0" ]; then grep -E "^FALSCH|Traceback|Error" /tmp/seite/urteil_log.txt || true; echo "AS: neue Topologie-Zeile in geändertem Plan – ergebnisse/seite/urteil/urteil.md; Code zurücknehmen oder beheben, nicht veröffentlichen"; exit 1; fi
+          if [ "${{ steps.urteil.outputs.rc }}" != "0" ]; then grep -E "^FALSCH|^SPERRE|Traceback|Error" /tmp/seite/urteil_log.txt || true; echo "AS: neue Topologie-Zeile in geändertem Plan – ergebnisse/seite/urteil/urteil.md; Code zurücknehmen oder beheben, nicht veröffentlichen"; exit 1; fi

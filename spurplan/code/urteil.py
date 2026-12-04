@@ -20,6 +20,11 @@ REGELN Kopf «AS». Drei Teile:
     «Topologie offen», wo er nur im Regionalplan steckt; eine neue falsche Zeile in einem abgenommenen Bahnhof heisst
     «abgenommen wird falsch». (Ein ID-Vergleich mit der Fassung der Abnahme selbst ist erst für Abnahmen nach dem 30.11. möglich:
     ältere Fassungen tragen keine ID-Schicht.)
+(4) Sperren gegen Ausufern (SP, V2a 4.12.2026, Daniel «wie stellen wir sicher, dass das nicht wieder ausufert?»; REGELN Kopf «SP»):
+    SP1 Plan geändert, der nicht in der Liste «plaene» des Schritts «in Arbeit» (spurplan/schritte.json) steht;
+    SP2 geänderter Plan mit höherer Zahl je Regel in G0 (`--grund`) oder HT (`--ht`) als die veröffentlichte Fassung;
+    SP3 mehr gezeichnete Handlinien (data-hand) als spurplan/sperren_basis.json.
+    Jede SP-Stelle heisst nicht veröffentlichbar, ausser Daniel hat sie im Schritt unter «freigegeben» (plan, grund, datum) erlaubt.
 Ausgabe: urteil.json, urteil.md. Exit 1, wenn falsch (nach dem Schreiben).
 """
 import collections, json, math, os, re, subprocess, sys
@@ -144,6 +149,59 @@ def selbsttest():
     sys.exit(0 if ok else 1)
 
 
+WERKZEUG = {"fragen", "osm_verdacht", "pruefstand", "topologie_inventur", "wirkung", "schalter_inventur", "blaupause", "blaupause2"}
+SP = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+
+def sperren_sp(PL, SEIT, hat_geaendert, grund=None, ht=None, schritte=None, basis=None):
+    """-> Liste der SP-Stellen [dict(sperre, plan, text)] und Liste der freigegebenen"""
+    import fnmatch, glob
+    schritte = schritte or os.path.join(SP, "schritte.json"); basis = basis or os.path.join(SP, "sperren_basis.json")
+    S = json.load(open(schritte, encoding="utf-8")) if os.path.exists(schritte) else {"schritte": []}
+    aktiv = [x for x in S["schritte"] if x.get("status") == "in Arbeit"]
+    erlaubt = (aktiv[0].get("plaene") or []) if aktiv else []
+    frei = {f["plan"] for x in aktiv for f in x.get("freigegeben", []) if f.get("datum") or f.get("daniel")}
+    nr = aktiv[0]["nr"] if aktiv else "–"
+    stellen = []
+    plaene = sorted(os.path.basename(f)[:-4] for f in glob.glob(os.path.join(PL, "*.svg")))
+    for p in plaene:
+        if p in WERKZEUG: continue
+        g = hat_geaendert(p) if SEIT else False
+        if g and not any(fnmatch.fnmatch(p, m) for m in erlaubt):
+            stellen.append(dict(sperre="SP1", plan=p, text=f"Plan geändert, nicht in der Liste von Schritt {nr} ({', '.join(erlaubt) or 'keine'})"))
+        if g:
+            for d, art in ((grund, "G0"), (ht, "HT")):
+                f = os.path.join(d, p + ".json") if d else None
+                if not f or not os.path.exists(f): continue
+                n_ = json.load(open(f)).get("zaehl") or {}
+                raw = git("show", f"{SEIT}:ergebnisse/seite/{'grundpruefung' if art == 'G0' else 'hauptgleis'}/{p}.json")
+                a_ = json.loads(raw).get("zaehl") or {} if raw else {}
+                schl = [f"{k} {a_.get(k, 0)}→{v}" for k, v in n_.items() if v > a_.get(k, 0)]
+                if schl: stellen.append(dict(sperre="SP2", plan=p, text=f"{art} schlechter als veröffentlicht: " + ", ".join(schl)))
+    B = json.load(open(basis, encoding="utf-8")).get("handlinien_gezeichnet", {}) if os.path.exists(basis) else {}
+    for p in plaene:
+        n = open(os.path.join(PL, p + ".svg"), encoding="utf-8", errors="replace").read().count("data-hand")
+        if n > B.get(p, 0): stellen.append(dict(sperre="SP3", plan=p, text=f"Handlinien gezeichnet {B.get(p, 0)}→{n}"))
+    return [x for x in stellen if x["plan"] not in frei], [x for x in stellen if x["plan"] in frei]
+
+
+def selbsttest_sp():
+    """SP: geänderter Plan ausserhalb der Liste sperrt, innerhalb nicht; mehr data-hand sperrt; G0-Zunahme sperrt"""
+    import tempfile
+    d = tempfile.mkdtemp(); pl = os.path.join(d, "plaene"); os.makedirs(pl); g0 = os.path.join(d, "g0"); os.makedirs(g0)
+    for p, t in (("a", "<svg/>"), ("b", "<svg/>"), ("c", '<svg><g data-hand="1"/></svg>')): open(os.path.join(pl, p + ".svg"), "w").write(t)
+    json.dump({"zaehl": {"GS": 2}}, open(os.path.join(g0, "b.json"), "w"))
+    json.dump({"schritte": [{"nr": "X", "status": "in Arbeit", "plaene": ["b"]}]}, open(os.path.join(d, "s.json"), "w"))
+    json.dump({"handlinien_gezeichnet": {}}, open(os.path.join(d, "b.json"), "w"))
+    global git
+    _g = git; git = lambda *a: json.dumps({"zaehl": {"GS": 1}}).encode() if "grundpruefung" in a[-1] else b""
+    st, _ = sperren_sp(pl, "x", lambda p: p in ("a", "b"), grund=g0, schritte=os.path.join(d, "s.json"), basis=os.path.join(d, "b.json"))
+    git = _g
+    ok = sorted((x["sperre"], x["plan"]) for x in st) == [("SP1", "a"), ("SP2", "b"), ("SP3", "c")]
+    print("Selbsttest SP:", "bestanden" if ok else "NICHT bestanden", [(x["sperre"], x["plan"]) for x in st])
+    return ok
+
+
 def kurz(z):
     return dict(schluessel=z["schluessel"], plan=z["plan"], regel=z["regel"], art=z.get("art"), text=z.get("text", "")[:200],
                 x=z.get("x"), y=z.get("y"), bahnhof=z.get("bahnhof"))
@@ -151,7 +209,9 @@ def kurz(z):
 
 def main():
     arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
-    if "--selbsttest" in sys.argv: selbsttest()
+    if "--selbsttest" in sys.argv:
+        if not selbsttest_sp(): sys.exit(1)
+        selbsttest()
     if "--freigabe" in sys.argv:
         c = arg("--freigabe")
         raw = git("show", f"{c}:ergebnisse/seite/urteil/urteil.json")
@@ -162,6 +222,7 @@ def main():
             print(f"AS: veröffentlichbar ({U['zusammenfassung']})"); sys.exit(0)
         print(f"AS: NICHT veröffentlichen – {U['zusammenfassung']}")
         for z in U["neu_falsch"]: print("  falsch:", z["plan"], z["regel"], z.get("bahnhof") or "", z["text"][:120])
+        for x in U.get("sperre_sp", []): print("  Sperre", x["sperre"], x["plan"], x["text"][:120])
         for t in U.get("tests_nicht_bestanden", []): print("  Test nicht bestanden:", t["id"], t["plan"], "; ".join(f["text"][:80] for f in t["fehler"][:3]))
         sys.exit(1)
     INV, PL, SEIT, ABN, OUT = arg("--inventur"), arg("--plaene"), arg("--seit"), arg("--abnahmen"), arg("--out")
@@ -202,18 +263,25 @@ def main():
     tests_f = []
     if arg("--tests") and os.path.exists(arg("--tests")):
         tests_f = [t for t in json.load(open(arg("--tests"))).get("_tests", []) if not t.get("ok")]
-    ok = not neu_f and not tests_f
+    sp, sp_frei = sperren_sp(PL, SEIT, hat_geaendert, grund=arg("--grund"), ht=arg("--ht")) if SEIT else ([], [])
+    ok = not neu_f and not tests_f and not sp
     zus = (f"Topologie offen {sum(v['offen'] for v in je_plan.values())} (geeicht) + {sum(v['ungeeicht'] for v in je_plan.values())} ungeeicht; "
            + (f"neu gegen veröffentlicht: {len(neu_f)} falsch, {len(neu_g)} neu gemessen, {len(neu_u)} ungeeicht, {len(neu_pin)} Pins; "
               f"behoben {len(behoben)}" if alt is not None else "kein Vergleich (keine veröffentlichte Inventur)"))
     if tests_f: zus += f"; Tests NICHT bestanden: {', '.join(t['id'] for t in tests_f)}"
+    if sp: zus += f"; Sperre SP: {len(sp)} ({', '.join(sorted({x['sperre'] + ' ' + x['plan'] for x in sp}))})"
+    if sp_frei: zus += f"; SP von Daniel freigegeben: {len(sp_frei)}"
     U = dict(veroeffentlichbar=ok, zusammenfassung=zus, seit=SEIT, geeicht=sorted(GEEICHT), ungeeicht=sorted(UNGEEICHT),
              je_plan=je_plan, abgenommen=abgenommen, plan_geaendert=geaendert,
              neu_falsch=[kurz(z) for z in neu_f], neu_gemessen=[kurz(z) for z in neu_g], neu_ungeeicht=[kurz(z) for z in neu_u],
              neu_pins=[kurz(z) for z in neu_pin], behoben=[kurz(z) for z in behoben],
+             sperre_sp=sp, sp_freigegeben=sp_frei,
              tests_nicht_bestanden=[dict(id=t["id"], plan=t["plan"], fehler=t.get("fehler", [])[:10]) for t in tests_f])
     json.dump(U, open(os.path.join(OUT, "urteil.json"), "w"), ensure_ascii=False, indent=1)
     md = [f"# Urteil AS – {'veröffentlichbar' if ok else 'NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)'}", "", zus, ""]
+    if sp:
+        md += ["## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen", "", "| Sperre | Plan | Text |", "|---|---|---|"]
+        md += [f"| {x['sperre']} | {x['plan']} | {x['text']} |" for x in sp] + [""]
     if neu_f:
         md += ["## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)", "", "| Plan | Bahnhof | Regel | Lage | Text |", "|---|---|---|---|---|"]
         md += [f"| {z['plan']} | {z.get('bahnhof') or ''} | {z['regel']} | {z.get('x')}, {z.get('y')} | {z['text'][:120]} |" for z in neu_f]
@@ -225,6 +293,7 @@ def main():
     md += [f"| {p} | {v['offen']} | {v['ungeeicht']} | {v['falsch']} |" for p, v in sorted(je_plan.items(), key=lambda x: -x[1]['offen'])]
     open(os.path.join(OUT, "urteil.md"), "w").write("\n".join(md) + "\n")
     print("Urteil AS:", "veröffentlichbar" if ok else "NICHT veröffentlichbar", "–", zus)
+    for x in sp: print("SPERRE", x["sperre"], x["plan"], x["text"][:120])
     for z in neu_f: print("FALSCH", z["plan"], z["regel"], z.get("bahnhof") or "", z.get("x"), z.get("y"), z.get("text", "")[:100])
     sys.exit(0 if ok else 1)
 
