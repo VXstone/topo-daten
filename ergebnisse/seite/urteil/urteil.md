@@ -1,13 +1,6 @@
-# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
+# Urteil AS – veröffentlichbar
 
-Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 2 (SP1 region, SP1 rothrist)
-
-## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
-
-| Sperre | Plan | Text |
-|---|---|---|
-| SP1 | region | Plan geändert, nicht in der Liste von Schritt V2a (keine) |
-| SP1 | rothrist | Plan geändert, nicht in der Liste von Schritt V2a (keine) |
+Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; SP von Daniel freigegeben: 2
 
 
 ## Abgenommene Bahnhöfe mit offener Topologie
