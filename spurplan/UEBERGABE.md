@@ -238,7 +238,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   linken/rechten Planrand, nicht seitliche Abgänge; die Abgangslage kommt aus dem Warp (`xpos` der Randknoten), darum Wurzel und Port
   gemeinsam verschieben. Fertig, wenn GQ an dieser Stelle weg ist, Rothrist-Bahnhofplan nur dort anders (Differenzbild), Topologie gleich.
   Danach: R5d, dann Aarau West – Linie 540 unter den Eppenberg-Gleisen (Pins 64hb/8tuh, Prüfung OK1 osm_kreuzungen).
-- [ ] **V2a Sperren gegen Ausufern + Schalter-Inventur** (Daniel 4.12. 21:30, CLAUDE.md Punkt 7; Reihenfolge vor R5d = Vorschlag Claude,
+- [x] **V2a Sperren gegen Ausufern + Schalter-Inventur** – 4.12. spät, Commits 0b0cdd3/7bdb11b/4559851, Seite v204 (Nachtrag V2a). War: (Daniel 4.12. 21:30, CLAUDE.md Punkt 7; Reihenfolge vor R5d = Vorschlag Claude,
   Daniel bestätigt). Einstieg: «Weiter mit UEBERGABE.md – Schritt V2a: Sperren und Schalter-Inventur, mit Artefakt und Repo schreibend».
   Pläne, die sich ändern dürfen: keine (nur Prüfungen, Listen, Aufräumen). Arbeiten:
   (1) `spurplan/schritte.json`: alle offenen Schritte aus Abschnitt 5 mit Nummer, Ziel, «Fertig, wenn», erlaubten Plänen, Daniels Datum;
@@ -1477,3 +1477,17 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   nbcdex ausufert?» → Inventur 4.12. (50 Schalter-Stellen, 19 Schalter ohne Regel, Handlinien Olten 97/Neuchâtel 21) und Sperren als Schritt V2a
   (Abschnitt 5); Arbeitsregel CLAUDE.md Punkt 7. Widerspruch offen: T0 heisst «einziger offener Schritt», R5–R5d liefen daneben – klärt V2a (1).
 - Nächster Schritt: V2a (Vorschlag), dann R5d.
+
+### 4.12.2026 ~23:45 – Schritt V2a abgeschlossen, Seite v204 (Commits 0b0cdd3, 7bdb11b, 4559851; ergebnisse a4edc05)
+- Sichtbar: Karte «Schalter-Inventur» (Werkzeugkasten): 62 nur-hier-Stellen, 29 ändern das Bild (je «so heute» / «Regel wie überall»),
+  14 ändern nichts, 19 Linien-Regionen-Weg ohne Bild. Daniel tippt je Zeile «überall» oder «Ausnahme (Grund)». Rothrist + Regionalplan
+  Olten zeigen jetzt Tunnelportale an beiden Köpfen (R5d-Code 35e519b, SP1-Freigabe Daniel 23:40, REGELN 2.5).
+- Sperren (REGELN Kopf «SP»): Lint S1–S6 gegen `sperren_basis.json` (Stand 4.12.), Urteil SP1–SP3; `schritte.json` (Daniel 21:40
+  bestätigt: V2a, R5d, ID1c, T0, F4, L1; Rest gestrichen → IDEEN_REVIEW «Gestrichene Schritte»). Kein Schritt «in Arbeit»: der nächste
+  Chat setzt R5d auf «in Arbeit» (sonst sperrt SP1 jede Planänderung). R5d-Frage beantwortet: Ost = Tunnel wie OSM.
+- Aufgeräumt: 5 unbenutzte Override-Kopien gelöscht. Offen als Inventurzeilen: Kerzers 3 Fassungen (ne, ne/regional_kerzers,
+  olten/reg), Neuchâtel 2 Overrides (repo, ne), `linien_region` in netz_lage/lage_auto. Bilder neu: `code/schalter_probe.py --out …`
+  lokal (~6 min) → `spurplan/schalter_probe/`.
+- Seite-Lauf: G0 rot nur Altlasten wie v203 (ins HT5, region_mob GT, region_vereina GS); Urteil veröffentlichbar.
+- Nächster Schritt: R5d.
+
