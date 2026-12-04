@@ -1965,16 +1965,6 @@
    "art": "code",
    "regionalplan": true
   },
-  "schalter_inventur": {
-   "key": "schalter_inventur",
-   "name": "Schalter-Inventur",
-   "gruppe": "Werkzeugkasten",
-   "region": null,
-   "quelle": "fest (zusatz_plaene.json)",
-   "workflow": "-",
-   "art": "fest",
-   "abk": []
-  },
   "basel": {
    "key": "basel",
    "name": "Basel SBB",
@@ -2330,9 +2320,7 @@
    ]
   }
  },
- "ohne_dienststelle": [
-  "schalter_inventur"
- ],
+ "ohne_dienststelle": [],
  "mehrfach": {
   "neuchatel": [
    "werkstatt/ne",
