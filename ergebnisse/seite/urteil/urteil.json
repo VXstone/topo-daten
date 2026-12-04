@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; SP von Daniel freigegeben: 2",
- "seit": "4f85f80",
+ "zusammenfassung": "Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "seit": "a4edc05",
  "geeicht": [
   "GE",
   "GS",
@@ -210,12 +210,12 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
+  "region": false,
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
-  "rothrist": true,
+  "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
@@ -229,17 +229,6 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [],
- "sp_freigegeben": [
-  {
-   "sperre": "SP1",
-   "plan": "region",
-   "text": "Plan geändert, nicht in der Liste von Schritt V2a (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "rothrist",
-   "text": "Plan geändert, nicht in der Liste von Schritt V2a (keine)"
-  }
- ],
+ "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }
