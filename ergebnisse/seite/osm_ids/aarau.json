@@ -1,0 +1,50 @@
+{
+ "plan": "aarau",
+ "abdeckung": {
+  "schicht": true,
+  "gruppen": 1,
+  "laenge_mit_id": 23257,
+  "laenge_nur_strecke": 0,
+  "laenge_ohne_id": 64,
+  "anteil_mit_id": 0.997,
+  "anteil_nur_strecke": 0.0,
+  "ways": 155,
+  "knoten": {
+   "switch": 71,
+   "buffer_stop": 7
+  },
+  "knoten_mehrfach": []
+ },
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": 3147.5,
+   "y": 331.0,
+   "ways": [
+    289118753,
+    377871836
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 289118753 × 377871836 – Verbindung in OSM an Knoten 3804685632, nicht hier"
+  },
+  {
+   "regel": "GS",
+   "x": 836.7,
+   "y": 235.0,
+   "ways": [
+    302923818,
+    302923821
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 864.7,
+   "y": 283.0,
+   "ways": [
+    302923818,
+    538685736
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene"
+  }
+ ]
+}

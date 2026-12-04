@@ -1,0 +1,2228 @@
+{
+ "region": "region_mob",
+ "plan": "region.svg",
+ "weichen": 128,
+ "orte": {
+  "plan": 123
+ },
+ "offen": 3,
+ "stellen": [
+  {
+   "schluessel": "region_mob:HT8b:2478231993",
+   "region": "region_mob",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    2478231993
+   ],
+   "orte": [],
+   "strecke": "Zweisimmen–Oeschseite",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    1310.5,
+    -503.8
+   ],
+   "lagen": [
+    [
+     1310.5,
+     -503.8
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/2478231993"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region_mob:HT8b:6326059659",
+   "region": "region_mob",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    6326059659
+   ],
+   "orte": [],
+   "strecke": "Rougemont–Saanen",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    -460.3,
+    -134.2
+   ],
+   "lagen": [
+    [
+     -460.3,
+     -134.2
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/6326059659"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region_mob:HT8b:8914141694",
+   "region": "region_mob",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    8914141694,
+    8914141697
+   ],
+   "orte": [],
+   "strecke": "Montreux–Vuarennes",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    -5241.1,
+    1767.6
+   ],
+   "lagen": [
+    [
+     -5241.1,
+     1767.6
+    ],
+    [
+     -5241.1,
+     1767.6
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/8914141694",
+    "https://www.openstreetmap.org/node/8914141697"
+   ],
+   "status": "offen"
+  }
+ ],
+ "register": [
+  {
+   "id": 187227891,
+   "lat": 46.5517422,
+   "lon": 7.374926,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    22633845,
+    960003789,
+    1305560400
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 29
+  },
+  {
+   "id": 187227893,
+   "lat": 46.5507987,
+   "lon": 7.3752481,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    23908942,
+    959792640,
+    959792641
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 62
+  },
+  {
+   "id": 187228184,
+   "lat": 46.5305522,
+   "lon": 7.3508667,
+   "orte": [
+    "plan:oeschseite"
+   ],
+   "gleise": [
+    290974224,
+    655317476,
+    655317481
+   ],
+   "hauptgleis": true,
+   "strecke": "Saanenmöser–Oeschseite",
+   "_si": 35,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 187228516,
+   "lat": 46.4913292,
+   "lon": 7.2799964,
+   "orte": [
+    "plan:gruben"
+   ],
+   "gleise": [
+    230499115,
+    674285032,
+    674285041
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönried–Gruben",
+   "_si": 1,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 187228529,
+   "lat": 46.4898804,
+   "lon": 7.2817764,
+   "orte": [
+    "plan:gruben"
+   ],
+   "gleise": [
+    230499115,
+    230593514,
+    674285032
+   ],
+   "hauptgleis": true,
+   "strecke": "Gstaad–Gruben",
+   "_si": 36,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 203404129,
+   "lat": 46.540486,
+   "lon": 7.3858226,
+   "orte": [
+    "plan:blankenburg"
+   ],
+   "gleise": [
+    32598437,
+    631111622,
+    655224129
+   ],
+   "hauptgleis": true,
+   "strecke": "St. Stephan–Blankenburg",
+   "_si": 15,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 207308441,
+   "lat": 46.4470353,
+   "lon": 6.9301008,
+   "orte": [
+    "plan:sendy_sollard"
+   ],
+   "gleise": [
+    275116228,
+    275116230,
+    677497303
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Avants–Sendy-Sollard",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 207308598,
+   "lat": 46.4428114,
+   "lon": 6.9048632,
+   "orte": [
+    "plan:belmont_sur_montreux"
+   ],
+   "gleise": [
+    305916195,
+    677497301
+   ],
+   "hauptgleis": true,
+   "strecke": "Belmont-sur-Montreux–Vuarennes",
+   "_si": 38,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 262531776,
+   "lat": 46.5503086,
+   "lon": 7.3759368,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    24289106,
+    200986826,
+    674288586
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 119
+  },
+  {
+   "id": 263008102,
+   "lat": 46.5521467,
+   "lon": 7.3750646,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    200987562,
+    548735778
+   ],
+   "hauptgleis": true,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 263008475,
+   "lat": 46.5544731,
+   "lon": 7.3753119,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    200987562,
+    548732845
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Abgang 320",
+   "_si": 18,
+   "abstand_strecke_m": 27
+  },
+  {
+   "id": 306504253,
+   "lat": 46.4744755,
+   "lon": 7.1300496,
+   "orte": [
+    "plan:chateau_d_oex"
+   ],
+   "gleise": [
+    636090007,
+    636620332,
+    1455150637
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Rossinière",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 306507930,
+   "lat": 46.4820636,
+   "lon": 7.1855017,
+   "orte": [
+    "plan:flendruz"
+   ],
+   "gleise": [
+    227814912,
+    479774971
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Flendruz",
+   "_si": 7,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 306507986,
+   "lat": 46.488403,
+   "lon": 7.2623486,
+   "orte": [
+    "plan:saanen"
+   ],
+   "gleise": [
+    230346926,
+    675509487,
+    675509488
+   ],
+   "hauptgleis": true,
+   "strecke": "Saanen–Gstaad",
+   "_si": 34,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 361187524,
+   "lat": 46.4498913,
+   "lon": 6.9130942,
+   "orte": [
+    "plan:chamby"
+   ],
+   "gleise": [
+    275120411,
+    532550009
+   ],
+   "hauptgleis": true,
+   "strecke": "Chamby–Abgang 114",
+   "_si": 30,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 366579639,
+   "lat": 46.5419805,
+   "lon": 7.3848786,
+   "orte": [
+    "plan:blankenburg"
+   ],
+   "gleise": [
+    32598437,
+    466419037,
+    655224129
+   ],
+   "hauptgleis": true,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 367006699,
+   "lat": 46.5037567,
+   "lon": 7.2905521,
+   "orte": [
+    "plan:schonried"
+   ],
+   "gleise": [
+    384491618,
+    384491621
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönried–Gruben",
+   "_si": 1,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 367006700,
+   "lat": 46.5049508,
+   "lon": 7.2916459,
+   "orte": [
+    "plan:schonried"
+   ],
+   "gleise": [
+    32644663,
+    384491618,
+    436197437
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönried–Saanenmöser",
+   "_si": 0,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 426953547,
+   "lat": 46.4519249,
+   "lon": 6.9025874,
+   "orte": [
+    "plan:fontanivent"
+   ],
+   "gleise": [
+    98167762,
+    275120796
+   ],
+   "hauptgleis": true,
+   "strecke": "Chernex–Fontanivent",
+   "_si": 27,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 426953561,
+   "lat": 46.4469988,
+   "lon": 6.9083313,
+   "orte": [
+    "plan:chernex"
+   ],
+   "gleise": [
+    97681162,
+    98167762,
+    532526743
+   ],
+   "hauptgleis": true,
+   "strecke": "Chernex–Fontanivent",
+   "_si": 27,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 427804058,
+   "lat": 46.4864011,
+   "lon": 7.043068,
+   "orte": [
+    "plan:montbovon"
+   ],
+   "gleise": [
+    168816144,
+    168816145,
+    717049039
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Sciernes–Montbovon",
+   "_si": 10,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 427804101,
+   "lat": 46.4704039,
+   "lon": 7.0086512,
+   "orte": [
+    "plan:allieres"
+   ],
+   "gleise": [
+    230607799,
+    532518894,
+    1305560399
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Sciernes–Allières",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 427804118,
+   "lat": 46.4569492,
+   "lon": 6.9987872,
+   "orte": [
+    "plan:les_cases"
+   ],
+   "gleise": [
+    120874409,
+    129299942,
+    532518890
+   ],
+   "hauptgleis": true,
+   "strecke": "Allières–Les Cases",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 427804125,
+   "lat": 46.452237,
+   "lon": 6.9423169,
+   "orte": [
+    "plan:les_avants"
+   ],
+   "gleise": [
+    27921765,
+    224907792,
+    701169552
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Avants–Sendy-Sollard",
+   "_si": 3,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 428629669,
+   "lat": 46.474571,
+   "lon": 7.1308405,
+   "orte": [
+    "plan:chateau_d_oex"
+   ],
+   "gleise": [
+    311770479,
+    1305560395,
+    1455150637
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Rossinière",
+   "_si": 6,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 477540578,
+   "lat": 46.4313864,
+   "lon": 6.979746,
+   "orte": [
+    "plan:rochers_de_naye"
+   ],
+   "gleise": [
+    39836325,
+    228123527
+   ],
+   "hauptgleis": true,
+   "strecke": "Rochers de Naye–La Perche",
+   "_si": 12,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 477540786,
+   "lat": 46.4313501,
+   "lon": 6.9394418,
+   "orte": [
+    "plan:caux"
+   ],
+   "gleise": [
+    275102630,
+    275102631,
+    374569729
+   ],
+   "hauptgleis": true,
+   "strecke": "Caux–Les Echets",
+   "_si": 26,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 477540790,
+   "lat": 46.4310704,
+   "lon": 6.9381189,
+   "orte": [
+    "plan:caux"
+   ],
+   "gleise": [
+    275102630,
+    275102631,
+    727584091
+   ],
+   "hauptgleis": true,
+   "strecke": "Caux–Le Tremblex",
+   "_si": 25,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 477540864,
+   "lat": 46.4327796,
+   "lon": 6.9243632,
+   "orte": [
+    "plan:glion"
+   ],
+   "gleise": [
+    275095512,
+    275096212,
+    275096214
+   ],
+   "hauptgleis": true,
+   "strecke": "Glion–Glion-Collège",
+   "_si": 24,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 477694420,
+   "lat": 46.4356925,
+   "lon": 6.9116894,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    39846364,
+    963691446,
+    963691447
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Montreux-Les Planches",
+   "_si": 20,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 974936449,
+   "lat": 46.4314084,
+   "lon": 6.9252229,
+   "orte": [
+    "plan:glion"
+   ],
+   "gleise": [
+    92222989,
+    275095514
+   ],
+   "hauptgleis": true,
+   "strecke": "Glion–Toveyre",
+   "_si": 23,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1119541060,
+   "lat": 46.4646031,
+   "lon": 7.0812047,
+   "orte": [
+    "plan:rossiniere"
+   ],
+   "gleise": [
+    96700327,
+    230610227,
+    513321547
+   ],
+   "hauptgleis": true,
+   "strecke": "La Tine–Rossinière",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1119860848,
+   "lat": 46.4647704,
+   "lon": 7.0846507,
+   "orte": [
+    "plan:rossiniere"
+   ],
+   "gleise": [
+    96700327,
+    513321547,
+    513321548
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Rossinière",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1119860854,
+   "lat": 46.4647865,
+   "lon": 7.0823677,
+   "orte": [
+    "plan:rossiniere"
+   ],
+   "gleise": [
+    96700321,
+    96700327
+   ],
+   "hauptgleis": true,
+   "strecke": "La Tine–Rossinière",
+   "_si": 4,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1119861029,
+   "lat": 46.4647633,
+   "lon": 7.084107,
+   "orte": [
+    "plan:rossiniere"
+   ],
+   "gleise": [
+    96700321,
+    96700327
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Rossinière",
+   "_si": 6,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1126121501,
+   "lat": 46.4360103,
+   "lon": 6.9109386,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    97211375,
+    1112528291
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Vuarennes",
+   "_si": 21,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 1126122400,
+   "lat": 46.4353083,
+   "lon": 6.9118787,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    28566932,
+    1112528289
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Vuarennes",
+   "_si": 21,
+   "abstand_strecke_m": 77
+  },
+  {
+   "id": 1130904000,
+   "lat": 46.4492994,
+   "lon": 6.9134477,
+   "orte": [
+    "plan:chamby"
+   ],
+   "gleise": [
+    97681159,
+    532529613,
+    532550009
+   ],
+   "hauptgleis": true,
+   "strecke": "Chamby–Abgang 114",
+   "_si": 30,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1130904082,
+   "lat": 46.4503845,
+   "lon": 6.9131055,
+   "orte": [
+    "plan:chamby"
+   ],
+   "gleise": [
+    97681168,
+    532529614,
+    532529615
+   ],
+   "hauptgleis": true,
+   "strecke": "Chamby–Sendy-Sollard",
+   "_si": 29,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1130904085,
+   "lat": 46.4489687,
+   "lon": 6.9139163,
+   "orte": [
+    "plan:chamby"
+   ],
+   "gleise": [
+    97681159,
+    97681168
+   ],
+   "hauptgleis": true,
+   "strecke": "Chernex–Chamby",
+   "_si": 28,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1130904119,
+   "lat": 46.4454603,
+   "lon": 6.9109202,
+   "orte": [
+    "plan:chernex"
+   ],
+   "gleise": [
+    97681162,
+    532526743,
+    532526744
+   ],
+   "hauptgleis": true,
+   "strecke": "Chernex–Chamby",
+   "_si": 28,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1130904143,
+   "lat": 46.448701,
+   "lon": 6.9141543,
+   "orte": [
+    "plan:chamby"
+   ],
+   "gleise": [
+    97681168,
+    532529615,
+    1493809261
+   ],
+   "hauptgleis": true,
+   "strecke": "Chernex–Chamby",
+   "_si": 28,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1133654086,
+   "lat": 46.4930562,
+   "lon": 7.4221592,
+   "orte": [
+    "plan:matten"
+   ],
+   "gleise": [
+    210604925,
+    230502458
+   ],
+   "hauptgleis": true,
+   "strecke": "Matten–Lenk im Simmental",
+   "_si": 14,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1135425225,
+   "lat": 46.5507347,
+   "lon": 7.3754,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    548732851,
+    548732852,
+    548740275,
+    959792635
+   ],
+   "hauptgleis": false,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1136061047,
+   "lat": 46.475565,
+   "lon": 7.1338198,
+   "orte": [
+    "plan:chateau_d_oex"
+   ],
+   "gleise": [
+    636620333,
+    959678411,
+    959678412
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Flendruz",
+   "_si": 7,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1426833509,
+   "lat": 46.4555393,
+   "lon": 6.9973453,
+   "orte": [
+    "plan:les_cases"
+   ],
+   "gleise": [
+    120874409,
+    129299930,
+    532518890
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Cases–Jor",
+   "_si": 46,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1427674672,
+   "lat": 46.4921849,
+   "lon": 7.0352405,
+   "orte": [
+    "plan:les_sciernes"
+   ],
+   "gleise": [
+    27922219,
+    230608862,
+    532520960
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Sciernes–Montbovon",
+   "_si": 10,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1667842055,
+   "lat": 46.551221,
+   "lon": 7.3749896,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    154217570,
+    400546215,
+    400546218
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 39
+  },
+  {
+   "id": 1667842076,
+   "lat": 46.5515244,
+   "lon": 7.3751126,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    154217577,
+    400546210,
+    1026495423
+   ],
+   "hauptgleis": true,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 1667842094,
+   "lat": 46.5514788,
+   "lon": 7.3749457,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    400546218,
+    400546222,
+    1305560400
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 33
+  },
+  {
+   "id": 1667842150,
+   "lat": 46.552151,
+   "lon": 7.3751664,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    154217597,
+    548732850,
+    959792642
+   ],
+   "hauptgleis": true,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1667842170,
+   "lat": 46.5519879,
+   "lon": 7.3748728,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    154217556,
+    154217563,
+    960003789
+   ],
+   "hauptgleis": true,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 19
+  },
+  {
+   "id": 1667842176,
+   "lat": 46.5526177,
+   "lon": 7.3747261,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    154217556,
+    204052921
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1800157308,
+   "lat": 46.4832613,
+   "lon": 7.0390812,
+   "orte": [
+    "plan:montbovon"
+   ],
+   "gleise": [
+    168816145,
+    532520954,
+    717049039
+   ],
+   "hauptgleis": true,
+   "strecke": "La Tine–Montbovon",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1800157314,
+   "lat": 46.4863201,
+   "lon": 7.0431095,
+   "orte": [
+    "plan:montbovon"
+   ],
+   "gleise": [
+    716757373,
+    717049036,
+    1422863755
+   ],
+   "hauptgleis": true,
+   "strecke": "Montbovon–Abgang 247",
+   "_si": 37,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1800161995,
+   "lat": 46.4834999,
+   "lon": 7.0396119,
+   "orte": [
+    "plan:montbovon"
+   ],
+   "gleise": [
+    168816145,
+    1076041206
+   ],
+   "hauptgleis": true,
+   "strecke": "La Tine–Montbovon",
+   "_si": 5,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 2186994919,
+   "lat": 46.4743433,
+   "lon": 7.2848064,
+   "orte": [
+    "plan:gstaad"
+   ],
+   "gleise": [
+    37849301,
+    230345920,
+    384490026
+   ],
+   "hauptgleis": true,
+   "strecke": "Gstaad–Gruben",
+   "_si": 36,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2337513736,
+   "lat": 46.4540755,
+   "lon": 6.9439978,
+   "orte": [
+    "plan:les_avants"
+   ],
+   "gleise": [
+    27921765,
+    224907792,
+    1040019980
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Avants–Jor",
+   "_si": 2,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2338086175,
+   "lat": 46.4520631,
+   "lon": 6.9422864,
+   "orte": [
+    "plan:les_avants"
+   ],
+   "gleise": [
+    224968969,
+    701169552
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Avants–Sendy-Sollard",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2338086212,
+   "lat": 46.453757,
+   "lon": 6.9433868,
+   "orte": [
+    "plan:les_avants"
+   ],
+   "gleise": [
+    27921765,
+    224968968
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Avants–Jor",
+   "_si": 2,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 2364536625,
+   "lat": 46.488375,
+   "lon": 7.2078915,
+   "orte": [
+    "plan:rougemont"
+   ],
+   "gleise": [
+    227809373,
+    479774969,
+    479774971
+   ],
+   "hauptgleis": true,
+   "strecke": "Flendruz–Rougemont",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2364536701,
+   "lat": 46.4883835,
+   "lon": 7.208196,
+   "orte": [
+    "plan:rougemont"
+   ],
+   "gleise": [
+    479774969,
+    479774970,
+    479774973
+   ],
+   "hauptgleis": true,
+   "strecke": "Flendruz–Rougemont",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2364536705,
+   "lat": 46.4884795,
+   "lon": 7.210859,
+   "orte": [
+    "plan:rougemont"
+   ],
+   "gleise": [
+    227809373,
+    479774970,
+    479774977
+   ],
+   "hauptgleis": true,
+   "strecke": "Rougemont–Saanen",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2364560995,
+   "lat": 46.4825417,
+   "lon": 7.1879644,
+   "orte": [
+    "plan:flendruz"
+   ],
+   "gleise": [
+    227814912,
+    479774971
+   ],
+   "hauptgleis": true,
+   "strecke": "Flendruz–Rougemont",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2367577767,
+   "lat": 46.4545829,
+   "lon": 6.9633586,
+   "orte": [
+    "plan:jor"
+   ],
+   "gleise": [
+    228122117,
+    311016476
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Avants–Jor",
+   "_si": 2,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2367577768,
+   "lat": 46.454577,
+   "lon": 6.9654701,
+   "orte": [
+    "plan:jor"
+   ],
+   "gleise": [
+    228122117,
+    311016476,
+    532531377
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Cases–Jor",
+   "_si": 46,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2367589168,
+   "lat": 46.4410845,
+   "lon": 6.9763603,
+   "orte": [
+    "plan:jaman"
+   ],
+   "gleise": [
+    228122769,
+    228274508,
+    1307327983
+   ],
+   "hauptgleis": true,
+   "strecke": "Jaman–La Perche",
+   "_si": 32,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2367589190,
+   "lat": 46.4415829,
+   "lon": 6.9771043,
+   "orte": [
+    "plan:jaman"
+   ],
+   "gleise": [
+    228122769,
+    228274508,
+    1307327982
+   ],
+   "hauptgleis": true,
+   "strecke": "Jaman–Paccot",
+   "_si": 33,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2367600209,
+   "lat": 46.4377231,
+   "lon": 6.9633004,
+   "orte": [
+    "plan:paccot"
+   ],
+   "gleise": [
+    228124359,
+    1307327985,
+    1307327986
+   ],
+   "hauptgleis": true,
+   "strecke": "Jaman–Paccot",
+   "_si": 33,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2367600218,
+   "lat": 46.4377465,
+   "lon": 6.9616215,
+   "orte": [
+    "plan:paccot"
+   ],
+   "gleise": [
+    228124359,
+    279103934,
+    1307327985
+   ],
+   "hauptgleis": true,
+   "strecke": "Crêt-d'y-Bau–Paccot",
+   "_si": 41,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2388592383,
+   "lat": 46.4745181,
+   "lon": 7.2845957,
+   "orte": [
+    "plan:gstaad"
+   ],
+   "gleise": [
+    230345920,
+    230345921
+   ],
+   "hauptgleis": true,
+   "strecke": "Gstaad–Gruben",
+   "_si": 36,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2388592384,
+   "lat": 46.4774411,
+   "lon": 7.2796454,
+   "orte": [
+    "plan:gstaad"
+   ],
+   "gleise": [
+    230345919,
+    675503689,
+    1305560396
+   ],
+   "hauptgleis": true,
+   "strecke": "Saanen–Gstaad",
+   "_si": 34,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2388592389,
+   "lat": 46.476179,
+   "lon": 7.2824283,
+   "orte": [
+    "plan:gstaad"
+   ],
+   "gleise": [
+    230345920,
+    384490025,
+    674280658
+   ],
+   "hauptgleis": true,
+   "strecke": "Saanen–Gstaad",
+   "_si": 34,
+   "abstand_strecke_m": 17
+  },
+  {
+   "id": 2388599590,
+   "lat": 46.4884419,
+   "lon": 7.2617206,
+   "orte": [
+    "plan:saanen"
+   ],
+   "gleise": [
+    230346926,
+    230346927
+   ],
+   "hauptgleis": true,
+   "strecke": "Saanen–Gstaad",
+   "_si": 34,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2388599598,
+   "lat": 46.4884305,
+   "lon": 7.2596371,
+   "orte": [
+    "plan:saanen"
+   ],
+   "gleise": [
+    230346926,
+    675509484,
+    675509487
+   ],
+   "hauptgleis": true,
+   "strecke": "Rougemont–Saanen",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2388599618,
+   "lat": 46.4884314,
+   "lon": 7.25983,
+   "orte": [
+    "plan:saanen"
+   ],
+   "gleise": [
+    230346926,
+    675509466
+   ],
+   "hauptgleis": true,
+   "strecke": "Rougemont–Saanen",
+   "_si": 9,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2389975839,
+   "lat": 46.5174807,
+   "lon": 7.3130596,
+   "orte": [
+    "plan:saanenmoser"
+   ],
+   "gleise": [
+    230499514,
+    674081183,
+    674089130
+   ],
+   "hauptgleis": true,
+   "strecke": "Saanenmöser–Oeschseite",
+   "_si": 35,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2389975841,
+   "lat": 46.5175407,
+   "lon": 7.3110501,
+   "orte": [
+    "plan:saanenmoser"
+   ],
+   "gleise": [
+    230499513,
+    674081182,
+    1305560397
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönried–Saanenmöser",
+   "_si": 0,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2389975842,
+   "lat": 46.5175349,
+   "lon": 7.3113132,
+   "orte": [
+    "plan:saanenmoser"
+   ],
+   "gleise": [
+    674081181,
+    674081183,
+    1305560397
+   ],
+   "hauptgleis": true,
+   "strecke": "Schönried–Saanenmöser",
+   "_si": 0,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2389975850,
+   "lat": 46.5175064,
+   "lon": 7.3140974,
+   "orte": [
+    "plan:saanenmoser"
+   ],
+   "gleise": [
+    54064720,
+    230499513,
+    674089130
+   ],
+   "hauptgleis": true,
+   "strecke": "Saanenmöser–Oeschseite",
+   "_si": 35,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2390001281,
+   "lat": 46.4940661,
+   "lon": 7.420929,
+   "orte": [
+    "plan:matten"
+   ],
+   "gleise": [
+    230502457,
+    230502458
+   ],
+   "hauptgleis": true,
+   "strecke": "Matten–St. Stephan",
+   "_si": 13,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2390947982,
+   "lat": 46.4679059,
+   "lon": 7.0066388,
+   "orte": [
+    "plan:allieres"
+   ],
+   "gleise": [
+    129299942,
+    230607799,
+    532518894
+   ],
+   "hauptgleis": true,
+   "strecke": "Allières–Les Cases",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2390967123,
+   "lat": 46.4665329,
+   "lon": 7.0471966,
+   "orte": [
+    "plan:la_tine"
+   ],
+   "gleise": [
+    32342282,
+    230609543
+   ],
+   "hauptgleis": true,
+   "strecke": "La Tine–Rossinière",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2390967125,
+   "lat": 46.4684856,
+   "lon": 7.0452619,
+   "orte": [
+    "plan:la_tine"
+   ],
+   "gleise": [
+    32342282,
+    230609543
+   ],
+   "hauptgleis": true,
+   "strecke": "La Tine–Montbovon",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2400934970,
+   "lat": 46.5054764,
+   "lon": 7.399792,
+   "orte": [
+    "plan:st_stephan"
+   ],
+   "gleise": [
+    210609363,
+    231759521
+   ],
+   "hauptgleis": true,
+   "strecke": "St. Stephan–Blankenburg",
+   "_si": 15,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2400934974,
+   "lat": 46.5056415,
+   "lon": 7.3990514,
+   "orte": [
+    "plan:st_stephan"
+   ],
+   "gleise": [
+    210609363,
+    231759520
+   ],
+   "hauptgleis": true,
+   "strecke": "St. Stephan–Blankenburg",
+   "_si": 15,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2400934975,
+   "lat": 46.5050918,
+   "lon": 7.4015097,
+   "orte": [
+    "plan:st_stephan"
+   ],
+   "gleise": [
+    210609363,
+    231759521
+   ],
+   "hauptgleis": true,
+   "strecke": "Matten–St. Stephan",
+   "_si": 13,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2400934979,
+   "lat": 46.5050443,
+   "lon": 7.4017281,
+   "orte": [
+    "plan:st_stephan"
+   ],
+   "gleise": [
+    210609363,
+    231759520
+   ],
+   "hauptgleis": true,
+   "strecke": "Matten–St. Stephan",
+   "_si": 13,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2400958211,
+   "lat": 46.4852065,
+   "lon": 7.0421826,
+   "orte": [
+    "plan:montbovon"
+   ],
+   "gleise": [
+    716757373,
+    717049038
+   ],
+   "hauptgleis": true,
+   "strecke": "Montbovon–Abgang 247",
+   "_si": 37,
+   "abstand_strecke_m": 84
+  },
+  {
+   "id": 2478231984,
+   "lat": 46.543767,
+   "lon": 7.3763473,
+   "orte": [],
+   "gleise": [
+    240054517,
+    653784997,
+    655293896
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 333
+  },
+  {
+   "id": 2478231993,
+   "lat": 46.5462537,
+   "lon": 7.3739034,
+   "orte": [],
+   "gleise": [
+    240054517,
+    655293895,
+    655293896
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 2752093589,
+   "lat": 46.5523655,
+   "lon": 7.3751507,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    270134484,
+    548732850
+   ],
+   "hauptgleis": true,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 2793859953,
+   "lat": 46.435634,
+   "lon": 6.9114757,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    28566932,
+    274706710,
+    1112528291
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Vuarennes",
+   "_si": 21,
+   "abstand_strecke_m": 37
+  },
+  {
+   "id": 2793859956,
+   "lat": 46.4357422,
+   "lon": 6.9116219,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    39846364,
+    274706715
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Montreux-Les Planches",
+   "_si": 20,
+   "abstand_strecke_m": 17
+  },
+  {
+   "id": 2793859977,
+   "lat": 46.4367121,
+   "lon": 6.910694,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    274706711,
+    274706715
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Montreux-Les Planches",
+   "_si": 20,
+   "abstand_strecke_m": 97
+  },
+  {
+   "id": 2797580838,
+   "lat": 46.4321339,
+   "lon": 6.924111,
+   "orte": [
+    "plan:glion"
+   ],
+   "gleise": [
+    275095514,
+    1307327981,
+    1353493683
+   ],
+   "hauptgleis": true,
+   "strecke": "Glion–Glion-Collège",
+   "_si": 24,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2797580841,
+   "lat": 46.4328596,
+   "lon": 6.9244257,
+   "orte": [
+    "plan:glion"
+   ],
+   "gleise": [
+    275095503,
+    275095512
+   ],
+   "hauptgleis": true,
+   "strecke": "Glion–Glion-Collège",
+   "_si": 24,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2797608968,
+   "lat": 46.4359756,
+   "lon": 6.9327503,
+   "orte": [
+    "plan:le_tremblex"
+   ],
+   "gleise": [
+    275099043,
+    1313226381
+   ],
+   "hauptgleis": true,
+   "strecke": "Le Tremblex–Glion-Collège",
+   "_si": 45,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2797614429,
+   "lat": 46.4312207,
+   "lon": 6.9387664,
+   "orte": [
+    "plan:caux"
+   ],
+   "gleise": [
+    275102626,
+    275102630
+   ],
+   "hauptgleis": true,
+   "strecke": "Caux–Les Echets",
+   "_si": 26,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2797614430,
+   "lat": 46.431248,
+   "lon": 6.9391161,
+   "orte": [
+    "plan:caux"
+   ],
+   "gleise": [
+    275102628,
+    275102631
+   ],
+   "hauptgleis": true,
+   "strecke": "Caux–Les Echets",
+   "_si": 26,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2797724441,
+   "lat": 46.4459455,
+   "lon": 6.9282711,
+   "orte": [
+    "plan:sendy_sollard"
+   ],
+   "gleise": [
+    275116228,
+    275116230,
+    1362301445
+   ],
+   "hauptgleis": true,
+   "strecke": "Chamby–Sendy-Sollard",
+   "_si": 29,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2797743848,
+   "lat": 46.4464423,
+   "lon": 6.9093553,
+   "orte": [
+    "plan:chernex"
+   ],
+   "gleise": [
+    275118957,
+    532526743
+   ],
+   "hauptgleis": true,
+   "strecke": "Chernex–Fontanivent",
+   "_si": 27,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2827337532,
+   "lat": 46.4545592,
+   "lon": 6.9649031,
+   "orte": [
+    "plan:jor"
+   ],
+   "gleise": [
+    278355758,
+    311016476
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Avants–Jor",
+   "_si": 2,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 3645815988,
+   "lat": 46.4322871,
+   "lon": 6.924088,
+   "orte": [
+    "plan:glion"
+   ],
+   "gleise": [
+    39847654,
+    1307327980,
+    1307327981
+   ],
+   "hauptgleis": true,
+   "strecke": "Glion–Glion-Collège",
+   "_si": 24,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 3877871128,
+   "lat": 46.488429,
+   "lon": 7.2594657,
+   "orte": [
+    "plan:saanen"
+   ],
+   "gleise": [
+    675509484
+   ],
+   "hauptgleis": true,
+   "strecke": "Rougemont–Saanen",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 4030958947,
+   "lat": 46.5521447,
+   "lon": 7.3750074,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    24289185,
+    400546207
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Abgang 320",
+   "_si": 18,
+   "abstand_strecke_m": 149
+  },
+  {
+   "id": 4030969893,
+   "lat": 46.5544552,
+   "lon": 7.3752195,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    24289185,
+    548732842
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Abgang 320",
+   "_si": 18,
+   "abstand_strecke_m": 20
+  },
+  {
+   "id": 4030969903,
+   "lat": 46.5550211,
+   "lon": 7.3753532,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    200985074,
+    400549038,
+    548739114
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Abgang 320",
+   "_si": 18,
+   "abstand_strecke_m": 21
+  },
+  {
+   "id": 4030969920,
+   "lat": 46.5559453,
+   "lon": 7.3752699,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    201325764,
+    400547771,
+    400549038
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Abgang 320",
+   "_si": 18,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 5167577302,
+   "lat": 46.4355119,
+   "lon": 6.9119509,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    532556696,
+    532556697
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Montreux-Les Planches",
+   "_si": 20,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 5300983598,
+   "lat": 46.551912,
+   "lon": 7.3754848,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    200987563,
+    548732848,
+    548735775
+   ],
+   "hauptgleis": true,
+   "strecke": "Blankenburg–Zweisimmen",
+   "_si": 16,
+   "abstand_strecke_m": 25
+  },
+  {
+   "id": 5998858175,
+   "lat": 46.4751292,
+   "lon": 7.1325919,
+   "orte": [
+    "plan:chateau_d_oex"
+   ],
+   "gleise": [
+    636090007,
+    636620331
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Flendruz",
+   "_si": 7,
+   "abstand_strecke_m": 20
+  },
+  {
+   "id": 5998858177,
+   "lat": 46.4747584,
+   "lon": 7.1314652,
+   "orte": [
+    "plan:chateau_d_oex"
+   ],
+   "gleise": [
+    636090006,
+    636090007
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Rossinière",
+   "_si": 6,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 6136598382,
+   "lat": 46.5321829,
+   "lon": 7.3541044,
+   "orte": [
+    "plan:oeschseite"
+   ],
+   "gleise": [
+    27922967,
+    290974224,
+    655317481
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Oeschseite",
+   "_si": 17,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 6326059659,
+   "lat": 46.4878889,
+   "lon": 7.2498898,
+   "orte": [],
+   "gleise": [
+    27922701,
+    675509484,
+    675509485
+   ],
+   "hauptgleis": true,
+   "strecke": "Rougemont–Saanen",
+   "_si": 9,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 6734556938,
+   "lat": 46.4856703,
+   "lon": 7.0426194,
+   "orte": [
+    "plan:montbovon"
+   ],
+   "gleise": [
+    168816145,
+    717049036
+   ],
+   "hauptgleis": true,
+   "strecke": "La Tine–Montbovon",
+   "_si": 5,
+   "abstand_strecke_m": 19
+  },
+  {
+   "id": 7903286820,
+   "lat": 46.4906532,
+   "lon": 7.0314018,
+   "orte": [
+    "plan:les_sciernes"
+   ],
+   "gleise": [
+    230608862,
+    532520960,
+    1454360026
+   ],
+   "hauptgleis": true,
+   "strecke": "Les Sciernes–Allières",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8672660027,
+   "lat": 46.4753882,
+   "lon": 7.1334234,
+   "orte": [
+    "plan:chateau_d_oex"
+   ],
+   "gleise": [
+    311770479,
+    1305560394,
+    1305560395
+   ],
+   "hauptgleis": true,
+   "strecke": "Château-d'Oex–Flendruz",
+   "_si": 7,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 8880199773,
+   "lat": 46.5546776,
+   "lon": 7.3753876,
+   "orte": [
+    "plan:zweisimmen"
+   ],
+   "gleise": [
+    154217551,
+    200987563
+   ],
+   "hauptgleis": true,
+   "strecke": "Zweisimmen–Abgang 320",
+   "_si": 18,
+   "abstand_strecke_m": 29
+  },
+  {
+   "id": 8914141694,
+   "lat": 46.4358621,
+   "lon": 6.9111505,
+   "orte": [],
+   "gleise": [
+    963691444,
+    1112528291
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Vuarennes",
+   "_si": 21,
+   "abstand_strecke_m": 8,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 8914141697,
+   "lat": 46.4357763,
+   "lon": 6.9112724,
+   "orte": [],
+   "gleise": [
+    963691445,
+    1112528291
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Vuarennes",
+   "_si": 21,
+   "abstand_strecke_m": 19,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 8914150962,
+   "lat": 46.4355262,
+   "lon": 6.9119301,
+   "orte": [
+    "plan:montreux"
+   ],
+   "gleise": [
+    532556697,
+    963691450
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Montreux-Les Planches",
+   "_si": 20,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 8914589673,
+   "lat": 46.4314879,
+   "lon": 6.9250268,
+   "orte": [
+    "plan:glion"
+   ],
+   "gleise": [
+    92222989,
+    275095513,
+    1307327980
+   ],
+   "hauptgleis": true,
+   "strecke": "Glion–Toveyre",
+   "_si": 23,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 9203014999,
+   "lat": 46.4445547,
+   "lon": 6.9031184,
+   "orte": [
+    "plan:belmont_sur_montreux"
+   ],
+   "gleise": [
+    305916195,
+    677497301
+   ],
+   "hauptgleis": true,
+   "strecke": "Belmont-sur-Montreux–Châtelard",
+   "_si": 39,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 11498419645,
+   "lat": 46.4397012,
+   "lon": 6.9065376,
+   "orte": [
+    "plan:vernex"
+   ],
+   "gleise": [
+    97371774,
+    1237909334
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Vernex",
+   "_si": 19,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 11498419646,
+   "lat": 46.4402252,
+   "lon": 6.9052196,
+   "orte": [
+    "plan:vernex"
+   ],
+   "gleise": [
+    97371956,
+    1237909334
+   ],
+   "hauptgleis": true,
+   "strecke": "Montreux–Vernex",
+   "_si": 19,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 11498419653,
+   "lat": 46.440276,
+   "lon": 6.9051011,
+   "orte": [
+    "plan:vernex"
+   ],
+   "gleise": [
+    97371956,
+    1237909335
+   ],
+   "hauptgleis": true,
+   "strecke": "Vernex–Abgang 100",
+   "_si": 47,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 11498419654,
+   "lat": 46.44086,
+   "lon": 6.9038302,
+   "orte": [
+    "plan:vernex"
+   ],
+   "gleise": [
+    97371774,
+    1237909335
+   ],
+   "hauptgleis": true,
+   "strecke": "Vernex–Abgang 100",
+   "_si": 47,
+   "abstand_strecke_m": 0
+  }
+ ]
+}

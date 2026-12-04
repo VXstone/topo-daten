@@ -1,0 +1,90 @@
+{
+ "zaehl": {
+  "HT1": 1,
+  "HT2": 1,
+  "HT3": 0,
+  "HT4": 0,
+  "HT5": 5,
+  "HT6": 0,
+  "HT7": 0
+ },
+ "befunde": [
+  {
+   "regel": "HT1",
+   "x": 1658.5,
+   "y": 232.4,
+   "text": "OSM-Weiche 7223639881 ohne Abzweig im Plan",
+   "osm": 7223639881
+  },
+  {
+   "regel": "HT2",
+   "x": 1601.5,
+   "y": 232.4,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    30120158,
+    137215787,
+    137215791,
+    773887965
+   ]
+  },
+  {
+   "regel": "HT5",
+   "x": 1472.0,
+   "y": 220.4,
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 1 im Plan, nicht in OSM",
+   "von": "Abgang 453 Zofingen (7223639880)",
+   "nach": "Gl. 1",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1440.3,
+   "y": 208.4,
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 2 im Plan, nicht in OSM",
+   "von": "Abgang 453 Zofingen (7223639880)",
+   "nach": "Gl. 2",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1617.3,
+   "y": 220.4,
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 454 im Plan, nicht in OSM",
+   "von": "Abgang 453 Zofingen (7223639880)",
+   "nach": "Gl. 454",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1578.1,
+   "y": 220.4,
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 511 im Plan, nicht in OSM",
+   "von": "Abgang 453 Zofingen (7223639880)",
+   "nach": "Gl. 511",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1121.6,
+   "y": 220.4,
+   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 671 im Plan, nicht in OSM",
+   "von": "Abgang 453 Zofingen (7223639880)",
+   "nach": "Gl. 671",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "_info",
+   "x": 0,
+   "y": 0,
+   "text": "Fahrwege: 28/28 Ziele im Plan gefunden, OSM 113, Plan 118",
+   "ohne_lage": []
+  }
+ ],
+ "auf_plan": 5,
+ "osm_abgleich": {
+  "VA2": 1,
+  "VB1": 2,
+  "VB2": 1
+ }
+}

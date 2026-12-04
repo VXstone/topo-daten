@@ -1,0 +1,974 @@
+{
+ "schalter_ohne_regel": [
+  "axis_snap",
+  "buendel_ausrichten",
+  "ein_versatz",
+  "einspur_gerade",
+  "fenster_verzweigungen",
+  "halt_ohne_schlaufe",
+  "perron_fortsetzung",
+  "perron_min_m",
+  "perron_min_px",
+  "perron_nummer",
+  "pfeile_connector",
+  "pfeile_reihenfolge",
+  "pfeile_verbinden",
+  "port_am_gleisende",
+  "port_bogen",
+  "r28f",
+  "r36b",
+  "spurgruppe_seite",
+  "u_abgang"
+ ],
+ "nur_hier": [
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "perron_nur_gerade",
+   "wert": true,
+   "standard": false,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "r40",
+   "wert": true,
+   "standard": false,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "r43",
+   "wert": true,
+   "standard": false,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "r48",
+   "wert": true,
+   "standard": false,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "r49",
+   "wert": true,
+   "standard": false,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "r38m",
+   "wert": true,
+   "standard": false,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel_vauseyon@repo",
+   "schalter": "fahrwege",
+   "wert": true,
+   "standard": false,
+   "datei": "bahnhoefe/neuchatel_vauseyon/neuchatel_vauseyon_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "kerzers@ne",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/ne/kerzers_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "kerzers@ne",
+   "schalter": "r28d",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/kerzers_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "murten@ne",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/ne/murten_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "perron_nur_gerade",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "r40",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "r43",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "r48",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "r49",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "r38m",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/neuchatel_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "onnens_bonvillars@ne",
+   "schalter": "r44",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/onnens_bonvillars_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "onnens_bonvillars@ne",
+   "schalter": "r48",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/onnens_bonvillars_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "kerzers@ne/regional_kerzers",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/ne/regional_kerzers/kerzers_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "kerzers@ne/regional_kerzers",
+   "schalter": "r28d",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/ne/regional_kerzers/kerzers_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "aarburg_oftringen@olten",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/aarburg_oftringen_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "daniken@olten",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/daniken_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten_hammer@olten",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/olten_hammer_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten_hammer@olten",
+   "schalter": "r34n",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/olten_hammer_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten_ost@olten/olten_ost",
+   "schalter": "r48",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/olten_ost/olten_ost_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten_ost@olten",
+   "schalter": "r48",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/olten_ost_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "snap_main_only",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/olten_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "r34p",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/olten_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "r35",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/olten_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "r28b",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/olten_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "r43",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/olten_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "kerzers@olten/reg",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/reg/kerzers_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "kerzers@olten/reg",
+   "schalter": "r28d",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/reg/kerzers_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "murten@olten/reg",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/reg/murten_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "thun@olten/reg",
+   "schalter": "r44v",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/reg/thun_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/rothrist_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "r43",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/rothrist_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "r44v",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/rothrist_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "r48",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/rothrist_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "tecknau@olten",
+   "schalter": "r34n",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/tecknau_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "tecknau@olten",
+   "schalter": "r28d",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/tecknau_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "zofingen@olten",
+   "schalter": "axis_snap",
+   "wert": false,
+   "standard": true,
+   "datei": "werkstatt/olten/zofingen_override.json",
+   "art": "Standard an, hier aus",
+   "ausnahme": false
+  },
+  {
+   "plan": "zofingen@olten",
+   "schalter": "r48",
+   "wert": true,
+   "standard": false,
+   "datei": "werkstatt/olten/zofingen_override.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "region_mob",
+   "schalter": "u_abgang",
+   "wert": true,
+   "standard": false,
+   "datei": "regionen/mob/region.json",
+   "art": "Standard aus, hier an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "dkw_auto",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "doppelspur_wechsel",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "fenster_streckenende",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "gleis_mindestlaenge",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "hauptgleis_funktion",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "kreuzung_schnitt",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "linien_region",
+   "wert": true,
+   "standard": null,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "perron_abschnitt",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "perron_frei",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "perron_teile",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "pfeil_aussen",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "r28e",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "r28f",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "r36b",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "r49",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "randzone",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "schiebebuehne",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  },
+  {
+   "plan": "linien_region (MOB, Vereina, SZU)",
+   "schalter": "spurgruppe_seite",
+   "wert": true,
+   "standard": false,
+   "datei": "code/region_lauf.py",
+   "art": "nur Linien-Regionen an",
+   "ausnahme": false
+  }
+ ],
+ "parameter": [
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "r14a_m",
+   "wert": 200,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json"
+  },
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "drop_service",
+   "wert": "[\"siding\", \"yard\", \"spur\"]",
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json"
+  },
+  {
+   "plan": "neuchatel@repo",
+   "schalter": "s_max_fix",
+   "wert": 4400,
+   "datei": "bahnhoefe/neuchatel/neuchatel_override.json"
+  },
+  {
+   "plan": "neuchatel_vauseyon@repo",
+   "schalter": "d_lim_neben",
+   "wert": 100,
+   "datei": "bahnhoefe/neuchatel_vauseyon/neuchatel_vauseyon_override.json"
+  },
+  {
+   "plan": "avenches@ne",
+   "schalter": "s_max_fix",
+   "wert": 3680,
+   "datei": "werkstatt/ne/avenches_override.json"
+  },
+  {
+   "plan": "avenches@ne",
+   "schalter": "d_lim_neben",
+   "wert": 110,
+   "datei": "werkstatt/ne/avenches_override.json"
+  },
+  {
+   "plan": "bern_brunnen_westside@ne",
+   "schalter": "s_max_fix",
+   "wert": 1550,
+   "datei": "werkstatt/ne/bern_brunnen_westside_override.json"
+  },
+  {
+   "plan": "kerzers@ne",
+   "schalter": "d_lim",
+   "wert": 600,
+   "datei": "werkstatt/ne/kerzers_override.json"
+  },
+  {
+   "plan": "marin_epagnier@ne",
+   "schalter": "s_min_fix",
+   "wert": 2000,
+   "datei": "werkstatt/ne/marin_epagnier_override.json"
+  },
+  {
+   "plan": "murten@ne",
+   "schalter": "px_per_m",
+   "wert": 1.5,
+   "datei": "werkstatt/ne/murten_override.json"
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "r14a_m",
+   "wert": 200,
+   "datei": "werkstatt/ne/neuchatel_override.json"
+  },
+  {
+   "plan": "neuchatel@ne",
+   "schalter": "drop_service",
+   "wert": "[\"siding\", \"yard\", \"spur\"]",
+   "datei": "werkstatt/ne/neuchatel_override.json"
+  },
+  {
+   "plan": "onnens_bonvillars@ne",
+   "schalter": "leer_max",
+   "wert": 120,
+   "datei": "werkstatt/ne/onnens_bonvillars_override.json"
+  },
+  {
+   "plan": "kerzers@ne/regional_kerzers",
+   "schalter": "d_lim",
+   "wert": 600,
+   "datei": "werkstatt/ne/regional_kerzers/kerzers_override.json"
+  },
+  {
+   "plan": "aarau@olten",
+   "schalter": "s_min_fix",
+   "wert": 2350,
+   "datei": "werkstatt/olten/aarau_override.json"
+  },
+  {
+   "plan": "aarau@olten",
+   "schalter": "s_max_fix",
+   "wert": 9350,
+   "datei": "werkstatt/olten/aarau_override.json"
+  },
+  {
+   "plan": "daniken@olten",
+   "schalter": "s_min_fix",
+   "wert": 3270,
+   "datei": "werkstatt/olten/daniken_override.json"
+  },
+  {
+   "plan": "hagendorf@olten",
+   "schalter": "s_max_fix",
+   "wert": 2640,
+   "datei": "werkstatt/olten/hagendorf_override.json"
+  },
+  {
+   "plan": "hagendorf@olten",
+   "schalter": "s_min_fix",
+   "wert": 1130,
+   "datei": "werkstatt/olten/hagendorf_override.json"
+  },
+  {
+   "plan": "olten_hammer@olten",
+   "schalter": "s_max_fix",
+   "wert": 5240,
+   "datei": "werkstatt/olten/olten_hammer_override.json"
+  },
+  {
+   "plan": "olten_hammer@olten",
+   "schalter": "leer_max",
+   "wert": 150,
+   "datei": "werkstatt/olten/olten_hammer_override.json"
+  },
+  {
+   "plan": "olten_ost@olten/olten_ost",
+   "schalter": "sw_search_m",
+   "wert": 600,
+   "datei": "werkstatt/olten/olten_ost/olten_ost_override.json"
+  },
+  {
+   "plan": "olten_ost@olten",
+   "schalter": "sw_search_m",
+   "wert": 600,
+   "datei": "werkstatt/olten/olten_ost_override.json"
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "snap_win_m",
+   "wert": 200,
+   "datei": "werkstatt/olten/olten_override.json"
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "snap_smooth_m",
+   "wert": 500,
+   "datei": "werkstatt/olten/olten_override.json"
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "d_lim",
+   "wert": 90,
+   "datei": "werkstatt/olten/olten_override.json"
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "s_min_fix",
+   "wert": 4000,
+   "datei": "werkstatt/olten/olten_override.json"
+  },
+  {
+   "plan": "olten@olten",
+   "schalter": "s_max_fix",
+   "wert": 7060,
+   "datei": "werkstatt/olten/olten_override.json"
+  },
+  {
+   "plan": "kerzers@olten/reg",
+   "schalter": "d_lim",
+   "wert": 600,
+   "datei": "werkstatt/olten/reg/kerzers_override.json"
+  },
+  {
+   "plan": "murten@olten/reg",
+   "schalter": "px_per_m",
+   "wert": 1.5,
+   "datei": "werkstatt/olten/reg/murten_override.json"
+  },
+  {
+   "plan": "thun@olten/reg",
+   "schalter": "d_lim",
+   "wert": 48,
+   "datei": "werkstatt/olten/reg/thun_override.json"
+  },
+  {
+   "plan": "thun@olten/reg",
+   "schalter": "s_min_fix",
+   "wert": 1150,
+   "datei": "werkstatt/olten/reg/thun_override.json"
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "sw_search_m",
+   "wert": 1600,
+   "datei": "werkstatt/olten/rothrist_override.json"
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "d_lim",
+   "wert": 110,
+   "datei": "werkstatt/olten/rothrist_override.json"
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "s_min_fix",
+   "wert": 2380,
+   "datei": "werkstatt/olten/rothrist_override.json"
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "s_max_fix",
+   "wert": 7150,
+   "datei": "werkstatt/olten/rothrist_override.json"
+  },
+  {
+   "plan": "rothrist@olten",
+   "schalter": "leer_max",
+   "wert": 150,
+   "datei": "werkstatt/olten/rothrist_override.json"
+  },
+  {
+   "plan": "schonenwerd@olten",
+   "schalter": "s_max_fix",
+   "wert": 5600,
+   "datei": "werkstatt/olten/schonenwerd_override.json"
+  },
+  {
+   "plan": "tecknau@olten",
+   "schalter": "px_per_m",
+   "wert": 0.7,
+   "datei": "werkstatt/olten/tecknau_override.json"
+  },
+  {
+   "plan": "tecknau@olten",
+   "schalter": "s_max_fix",
+   "wert": 5170,
+   "datei": "werkstatt/olten/tecknau_override.json"
+  },
+  {
+   "plan": "tecknau@olten",
+   "schalter": "side_lane_factor",
+   "wert": 1.0,
+   "datei": "werkstatt/olten/tecknau_override.json"
+  },
+  {
+   "plan": "tecknau@olten",
+   "schalter": "leer_max",
+   "wert": 90,
+   "datei": "werkstatt/olten/tecknau_override.json"
+  },
+  {
+   "plan": "zofingen@olten",
+   "schalter": "d_lim",
+   "wert": 140,
+   "datei": "werkstatt/olten/zofingen_override.json"
+  }
+ ],
+ "handlinien_quelle": {
+  "neuchatel@repo": 11,
+  "auvernier@ne": 1,
+  "bole@ne": 5,
+  "chambrelien@ne": 8,
+  "colombier@ne": 3,
+  "corcelles_peseux@ne": 1,
+  "cornaux@ne": 1,
+  "galmiz@ne": 1,
+  "ins@ne": 1,
+  "kerzers@ne": 2,
+  "le_landeron@ne": 2,
+  "ligerz@ne": 1,
+  "muntelier_lowenberg@ne": 2,
+  "muntschemier@ne": 3,
+  "murten@ne": 1,
+  "neuchatel@ne": 10,
+  "onnens_bonvillars@ne": 3,
+  "kerzers@ne/regional_kerzers": 2,
+  "saint_blaise_cff@ne": 2,
+  "travers@ne": 3,
+  "twann@ne": 2,
+  "aarburg_oftringen@olten": 1,
+  "olten_ost@olten/olten_ost": 3,
+  "olten_ost@olten": 3,
+  "olten@olten": 59,
+  "ins@olten/reg": 1,
+  "kerzers@olten/reg": 2,
+  "murten@olten/reg": 1,
+  "thun@olten/reg": 6,
+  "wangen_bei_olten@olten": 6
+ },
+ "override_schluessel": {
+  "konolfingen@repo": 0,
+  "neuchatel@repo": 21,
+  "neuchatel_vauseyon@repo": 3,
+  "solothurn@repo": 2,
+  "zurich_selnau@szu": 1,
+  "auvernier@ne": 5,
+  "avenches@ne": 4,
+  "bern_brunnen_westside@ne": 2,
+  "bevaix@ne": 1,
+  "bole@ne": 1,
+  "boudry@ne": 4,
+  "chambrelien@ne": 6,
+  "champ_du_moulin@ne": 1,
+  "colombier@ne": 4,
+  "concise@ne": 1,
+  "corcelles_peseux@ne": 6,
+  "cornaux@ne": 3,
+  "courtepin@ne": 1,
+  "couvet@ne": 1,
+  "cressier_fr@ne": 1,
+  "cressier@ne": 1,
+  "domdidier@ne": 1,
+  "dompierre@ne": 1,
+  "faoug@ne": 1,
+  "fraschels@ne": 1,
+  "galmiz@ne": 6,
+  "gampelen@ne": 1,
+  "gorgier_saint_aubin@ne": 1,
+  "grandson@ne": 1,
+  "gummenen@ne": 1,
+  "ins@ne": 9,
+  "kallnach@ne": 1,
+  "kerzers@ne": 18,
+  "kerzers_papiliorama@ne": 1,
+  "la_neuveville@ne": 1,
+  "la_presta_mines_d_asphalte@ne": 1,
+  "le_landeron@ne": 8,
+  "les_deurres@ne": 1,
+  "les_geneveys_sur_coffrane@ne": 1,
+  "les_hauts_geneveys@ne": 1,
+  "ligerz@ne": 2,
+  "marin_epagnier@ne": 7,
+  "motiers@ne": 1,
+  "munchenwiler_courgevaux@ne": 1,
+  "muntelier_lowenberg@ne": 4,
+  "muntschemier@ne": 7,
+  "murten@ne": 4,
+  "neuchatel@ne": 19,
+  "noiraigue@ne": 1,
+  "onnens_bonvillars@ne": 5,
+  "pensier@ne": 1,
+  "kerzers@ne/regional_kerzers": 19,
+  "riedbach@ne": 1,
+  "rosshausern@ne": 1,
+  "saint_blaise_cff@ne": 3,
+  "saint_blaise_lac@ne": 2,
+  "serrieres@ne": 5,
+  "sugiez@ne": 5,
+  "travers@ne": 2,
+  "tuscherz@ne": 1,
+  "twann@ne": 2,
+  "zihlbrucke@ne": 0,
+  "zihlbruecke@ne": 1,
+  "aarau@olten": 3,
+  "aarburg_oftringen@olten": 4,
+  "daniken@olten": 3,
+  "dulliken@olten": 1,
+  "hagendorf@olten": 4,
+  "laufelfingen@olten": 1,
+  "olten_hammer@olten": 6,
+  "olten_ost@olten/olten_ost": 6,
+  "olten_ost@olten": 6,
+  "olten@olten": 28,
+  "ins@olten/reg": 9,
+  "kerzers@olten/reg": 18,
+  "murten@olten/reg": 4,
+  "thun@olten/reg": 15,
+  "rothrist@olten": 14,
+  "safenwil@olten": 1,
+  "schonenwerd@olten": 2,
+  "tecknau@olten": 10,
+  "wangen_bei_olten@olten": 4,
+  "zofingen@olten": 14
+ },
+ "ausnahmen": {
+  "hauptgleis": 1,
+  "topologie": 0,
+  "osm": 0,
+  "schalter_je_ort": 0
+ },
+ "handlinien_gezeichnet": {
+  "ins": 2,
+  "kerzers": 2,
+  "neuchatel": 21,
+  "olten": 97,
+  "region": 101,
+  "region_ne": 61
+ }
+}

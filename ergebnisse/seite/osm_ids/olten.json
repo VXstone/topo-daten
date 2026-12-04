@@ -1,0 +1,37 @@
+{
+ "plan": "olten",
+ "abdeckung": {
+  "schicht": true,
+  "gruppen": 1,
+  "laenge_mit_id": 16842,
+  "laenge_nur_strecke": 0,
+  "laenge_ohne_id": 154,
+  "anteil_mit_id": 0.991,
+  "anteil_nur_strecke": 0.0,
+  "ways": 155,
+  "knoten": {
+   "switch": 84,
+   "railway_crossing": 2
+  },
+  "knoten_mehrfach": []
+ },
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": 1696.9,
+   "y": 207.0,
+   "ways": [
+    10057037,
+    48647120,
+    48647165,
+    48647246,
+    50062969,
+    181147972,
+    1332412902,
+    1332412905,
+    1525494919
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 × 10057037/48647120/48647165/181147972/1332412905/1525494919 – Verbindung in OSM an Knoten 617746807, 635804015, nicht hier"
+  }
+ ]
+}

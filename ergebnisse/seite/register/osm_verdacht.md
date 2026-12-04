@@ -1,11 +1,10 @@
-# OSM-Verdacht (23) – Register 47 Bahnhöfe, 27 Pläne
+# OSM-Verdacht (22) – Register 47 Bahnhöfe, 26 Pläne
 
 - OB Betriebspunkt im Perimeter ohne Plan: 14
 - OG Gleise mit Perron SBB ≠ OSM: 5
 - OR Abkürzung atlas ≠ OSM railway:ref: 1
 - OK Keine OSM-Station gefunden: 1
 - OL Linie SBB nicht unter den OSM-Linien im Plan: 1
-- OX Plan ohne Dienststelle: 1
 
 | Code | Abk | Befund |
 |---|---|---|
@@ -17,7 +16,6 @@
 | OK | SAAV | Sagliains Autoverlad: keine OSM-Station mit diesem Namen, dieser Abkürzung oder BPUIC |
 | OL | SO | Solothurn: Linie SBB 292 (km 0.0) nicht unter den OSM-Linien im Plan (410, 415, 421) |
 | OG | ZGH | Zürich Giesshübel: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 1/2 · OSM 1) |
-| OX |  | Plan schalter_inventur (Schalter-Inventur): keine Dienststelle mit Abkürzung gefunden |
 | OB | ALLI | Region mob: Betriebspunkt Allières (ALLI) im Perimeter ohne Plan |
 | OB | AVA | Region mob: Betriebspunkt Les Avants (AVA) im Perimeter ohne Plan |
 | OB | CASE | Region mob: Betriebspunkt Les Cases (CASE) im Perimeter ohne Plan |

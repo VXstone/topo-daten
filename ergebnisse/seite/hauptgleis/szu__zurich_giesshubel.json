@@ -1,0 +1,71 @@
+{
+ "zaehl": {
+  "HT1": 0,
+  "HT2": 2,
+  "HT3": 0,
+  "HT4": 0,
+  "HT5": 2,
+  "HT6": 0,
+  "HT7": 0
+ },
+ "befunde": [
+  {
+   "regel": "HT2",
+   "x": 257.2,
+   "y": 224.0,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    110676788,
+    110678986,
+    110679006,
+    110679016,
+    302541330,
+    302542005,
+    302542152,
+    351899126
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 398.0,
+   "y": 110.0,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    302539359,
+    302539372
+   ]
+  },
+  {
+   "regel": "HT5",
+   "x": 506.8,
+   "y": 179.0,
+   "text": "Fahrweg Abgang 713 Uetliberg (11465267216) ↔ Gl. 2 in OSM, fehlt im Plan",
+   "von": "Abgang 713 Uetliberg (11465267216)",
+   "nach": "Gl. 2",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 654.3,
+   "y": 232.1,
+   "text": "Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 2 in OSM, fehlt im Plan",
+   "von": "Abgang 717 Zürich Wiedikon (258325981)",
+   "nach": "Gl. 2",
+   "art": "fehlt"
+  },
+  {
+   "regel": "_info",
+   "x": 0,
+   "y": 0,
+   "text": "Fahrwege: 11/11 Ziele im Plan gefunden, OSM 30, Plan 28",
+   "ohne_lage": []
+  }
+ ],
+ "auf_plan": 2,
+ "osm_abgleich": {
+  "VA2": 1,
+  "VB1": 1,
+  "VB2": 5,
+  "VD1": 5
+ }
+}

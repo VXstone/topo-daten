@@ -1,0 +1,245 @@
+{
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 2 (SP1 region, SP1 rothrist)",
+ "seit": "4f85f80",
+ "geeicht": [
+  "GE",
+  "GS",
+  "HT7",
+  "HT8a",
+  "HT8b",
+  "HT8c",
+  "HT8d",
+  "Pin"
+ ],
+ "ungeeicht": [
+  "GG",
+  "HT1",
+  "HT2",
+  "HT3",
+  "HT4",
+  "HT5",
+  "HT6",
+  "HT9"
+ ],
+ "je_plan": {
+  "aarau": {
+   "offen": 10,
+   "ungeeicht": 23,
+   "falsch": 0
+  },
+  "basel": {
+   "offen": 79,
+   "ungeeicht": 21,
+   "falsch": 0
+  },
+  "bern": {
+   "offen": 24,
+   "ungeeicht": 25,
+   "falsch": 0
+  },
+  "kerzers": {
+   "offen": 0,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "konolfingen": {
+   "offen": 5,
+   "ungeeicht": 10,
+   "falsch": 0
+  },
+  "mob__chamby": {
+   "offen": 0,
+   "ungeeicht": 5,
+   "falsch": 0
+  },
+  "mob__montbovon": {
+   "offen": 1,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "mob__montreux": {
+   "offen": 4,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "mob__zweisimmen": {
+   "offen": 2,
+   "ungeeicht": 4,
+   "falsch": 0
+  },
+  "neuchatel": {
+   "offen": 0,
+   "ungeeicht": 1,
+   "falsch": 0
+  },
+  "olten": {
+   "offen": 2,
+   "ungeeicht": 218,
+   "falsch": 0
+  },
+  "region": {
+   "offen": 34,
+   "ungeeicht": 13,
+   "falsch": 0
+  },
+  "region_mob": {
+   "offen": 18,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "region_ne": {
+   "offen": 8,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "region_szu": {
+   "offen": 12,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "region_vereina": {
+   "offen": 2,
+   "ungeeicht": 5,
+   "falsch": 0
+  },
+  "solothurn": {
+   "offen": 28,
+   "ungeeicht": 21,
+   "falsch": 0
+  },
+  "szu__zurich_giesshubel": {
+   "offen": 9,
+   "ungeeicht": 8,
+   "falsch": 0
+  },
+  "thun": {
+   "offen": 2,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "vereina__klosters_platz": {
+   "offen": 0,
+   "ungeeicht": 8,
+   "falsch": 0
+  },
+  "vereina__sagliains": {
+   "offen": 0,
+   "ungeeicht": 6,
+   "falsch": 0
+  },
+  "zofingen": {
+   "offen": 0,
+   "ungeeicht": 4,
+   "falsch": 0
+  },
+  "ins": {
+   "offen": 0,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "rothrist": {
+   "offen": 1,
+   "ungeeicht": 7,
+   "falsch": 0
+  }
+ },
+ "abgenommen": {
+  "aarburg_oftringen": {
+   "am": "2026-10-14T06:40:48.976Z",
+   "offen": 1,
+   "je_plan": {
+    "region": 1
+   },
+   "falsch": []
+  },
+  "concise": {
+   "am": "2026-10-20T11:39:07.938Z",
+   "offen": 1,
+   "je_plan": {
+    "region_ne": 1
+   },
+   "falsch": []
+  },
+  "cornaux": {
+   "am": "2026-10-15T18:41:03.346Z",
+   "offen": 1,
+   "je_plan": {
+    "region_ne": 1
+   },
+   "falsch": []
+  },
+  "kerzers": {
+   "am": "2026-10-14T07:28:32.305Z",
+   "offen": 1,
+   "je_plan": {
+    "region_ne": 1
+   },
+   "falsch": []
+  },
+  "rothrist": {
+   "am": "2026-10-29T20:01:28.854Z",
+   "offen": 4,
+   "je_plan": {
+    "region": 3,
+    "rothrist": 1
+   },
+   "falsch": []
+  },
+  "thun": {
+   "am": "2026-10-15T07:46:10.437Z",
+   "offen": 2,
+   "je_plan": {
+    "thun": 2
+   },
+   "falsch": []
+  }
+ },
+ "plan_geaendert": {
+  "aarau": false,
+  "basel": false,
+  "bern": false,
+  "ins": false,
+  "kerzers": false,
+  "konolfingen": false,
+  "mob__chamby": false,
+  "mob__montbovon": false,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
+  "murten": false,
+  "neuchatel": false,
+  "olten": false,
+  "olten_hammer": false,
+  "region": true,
+  "region_mob": false,
+  "region_ne": false,
+  "region_szu": false,
+  "region_vereina": false,
+  "rothrist": true,
+  "solothurn": false,
+  "szu__zurich_giesshubel": false,
+  "thun": false,
+  "vereina__klosters_platz": false,
+  "vereina__sagliains": false,
+  "zofingen": false
+ },
+ "neu_falsch": [],
+ "neu_gemessen": [],
+ "neu_ungeeicht": [],
+ "neu_pins": [],
+ "behoben": [],
+ "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt V2a (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "rothrist",
+   "text": "Plan geändert, nicht in der Liste von Schritt V2a (keine)"
+  }
+ ],
+ "sp_freigegeben": [],
+ "tests_nicht_bestanden": []
+}

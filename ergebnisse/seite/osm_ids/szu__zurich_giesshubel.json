@@ -1,0 +1,50 @@
+{
+ "plan": "szu__zurich_giesshubel",
+ "abdeckung": {
+  "schicht": true,
+  "gruppen": 1,
+  "laenge_mit_id": 4457,
+  "laenge_nur_strecke": 0,
+  "laenge_ohne_id": 0,
+  "anteil_mit_id": 1.0,
+  "anteil_nur_strecke": 0.0,
+  "ways": 66,
+  "knoten": {
+   "switch": 28,
+   "buffer_stop": 4
+  },
+  "knoten_mehrfach": []
+ },
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": 310.2,
+   "y": 200.0,
+   "ways": [
+    110676793,
+    302542005
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676793 × 302542005 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 373.5,
+   "y": 174.0,
+   "ways": [
+    110676802,
+    110676807
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 365.5,
+   "y": 160.0,
+   "ways": [
+    110676807,
+    302540038
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676807 × 302540038 – kein gemeinsamer Knoten, gleiche Ebene"
+  }
+ ]
+}

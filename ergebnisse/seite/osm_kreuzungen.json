@@ -1,0 +1,162 @@
+{
+ "aarau": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "ins": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "kerzers": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "konolfingen": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "mob__chamby": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "mob__montbovon": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "mob__montreux": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "mob__zweisimmen": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "murten": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "neuchatel": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "olten": {
+  "osm_kreuzungen": 4,
+  "befunde": []
+ },
+ "olten_hammer": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "pruefstand": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "region": {
+  "osm_kreuzungen": 10,
+  "befunde": [
+   {
+    "regel": "OK1",
+    "x": -833.1,
+    "y": 763.9,
+    "ways": [
+     87369578,
+     139097771
+    ],
+    "abstand": 16.8,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 87369578 (450 671, Ebene 0) × Way 139097771 (400 763, Ebene -2) kreuzen sich in OSM, im Plan nicht (nächster Abstand 17 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": 1368.0,
+    "y": -378.0,
+    "ways": [
+     302923821,
+     313264477
+    ],
+    "abstand": 0.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 302923821 (650, Ebene 0) × Way 313264477 (540, Ebene -2) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": 1368.0,
+    "y": -378.0,
+    "ways": [
+     313264477,
+     538685736
+    ],
+    "abstand": 0.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 313264477 (540, Ebene -2) × Way 538685736 (650, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
+   }
+  ]
+ },
+ "region_mob": {
+  "osm_kreuzungen": 1,
+  "befunde": []
+ },
+ "region_ne": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "region_szu": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "region_vereina": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "rothrist": {
+  "osm_kreuzungen": 4,
+  "befunde": []
+ },
+ "solothurn": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "szu__zurich_giesshubel": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "vereina__klosters_platz": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "vereina__sagliains": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "zofingen": {
+  "osm_kreuzungen": 0,
+  "befunde": []
+ },
+ "_tests": [
+  {
+   "id": "rothrist_ohne_hand",
+   "art": "ohne_handlinien",
+   "plan": "rothrist",
+   "seit": "2.12.2026 R5b",
+   "ok": true,
+   "fehler": [],
+   "kreuzungen": null
+  },
+  {
+   "id": "rothrist_region_ohne_hand",
+   "art": "ohne_handlinien",
+   "plan": "region",
+   "bahnhof": "rothrist",
+   "seit": "2.12.2026 R5b",
+   "ok": true,
+   "fehler": [],
+   "kreuzungen": null
+  },
+  {
+   "id": "rothrist_luecke_wie_osm",
+   "art": "luecke_wie_osm",
+   "plan": "rothrist",
+   "seit": "2.12.2026 R5b",
+   "ok": true,
+   "fehler": [],
+   "kreuzungen": 8
+  }
+ ]
+}

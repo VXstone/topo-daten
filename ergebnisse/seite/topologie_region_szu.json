@@ -1,0 +1,679 @@
+{
+ "region": "region_szu",
+ "plan": "region.svg",
+ "weichen": 35,
+ "orte": {
+  "plan": 31
+ },
+ "offen": 2,
+ "stellen": [
+  {
+   "schluessel": "region_szu:HT8b:81968385",
+   "region": "region_szu",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    81968385,
+    1262541542
+   ],
+   "orte": [],
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    854.1,
+    96.2
+   ],
+   "lagen": [
+    [
+     854.1,
+     96.2
+    ],
+    [
+     854.1,
+     96.2
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/81968385",
+    "https://www.openstreetmap.org/node/1262541542"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region_szu:HT8b:259699992",
+   "region": "region_szu",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    259699992,
+    370809442
+   ],
+   "orte": [],
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    934.7,
+    96.2
+   ],
+   "lagen": [
+    [
+     934.7,
+     96.2
+    ],
+    [
+     940.8,
+     96.2
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/259699992",
+    "https://www.openstreetmap.org/node/370809442"
+   ],
+   "status": "offen"
+  }
+ ],
+ "register": [
+  {
+   "id": 81966443,
+   "lat": 47.3590096,
+   "lon": 8.5211542,
+   "orte": [
+    "plan:zurich_saalsporthalle"
+   ],
+   "gleise": [
+    110676791,
+    110676815,
+    302538636
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
+   "_si": 3,
+   "abstand_strecke_m": 14
+  },
+  {
+   "id": 81966448,
+   "lat": 47.355637,
+   "lon": 8.5232952,
+   "orte": [
+    "plan:zurich_saalsporthalle"
+   ],
+   "gleise": [
+    110683213,
+    110683215,
+    302549286
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Saalsporthalle–Abgang 712",
+   "_si": 5,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 81967727,
+   "lat": 47.3659881,
+   "lon": 8.5247366,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    43523175,
+    324980586,
+    1254890323
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 158
+  },
+  {
+   "id": 81968385,
+   "lat": 47.3635628,
+   "lon": 8.5224185,
+   "orte": [],
+   "gleise": [
+    110403410,
+    110586532,
+    302411347
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 5,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 81971591,
+   "lat": 47.3532927,
+   "lon": 8.4875017,
+   "orte": [
+    "plan:uetliberg"
+   ],
+   "gleise": [
+    23837984,
+    110403404,
+    296418819
+   ],
+   "hauptgleis": true,
+   "strecke": "Ringlikon–Uetliberg",
+   "_si": 1,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 81971647,
+   "lat": 47.3625026,
+   "lon": 8.4759193,
+   "orte": [
+    "plan:ringlikon"
+   ],
+   "gleise": [
+    110403393,
+    296418822,
+    296418853
+   ],
+   "hauptgleis": true,
+   "strecke": "Ringlikon–Berghof",
+   "_si": 2,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 258075874,
+   "lat": 47.3693212,
+   "lon": 8.4792878,
+   "orte": [
+    "plan:berghof"
+   ],
+   "gleise": [
+    110403392,
+    296418828,
+    296418837
+   ],
+   "hauptgleis": true,
+   "strecke": "Ringlikon–Berghof",
+   "_si": 2,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 258314878,
+   "lat": 47.359119,
+   "lon": 8.4781478,
+   "orte": [
+    "plan:ringlikon"
+   ],
+   "gleise": [
+    54374705,
+    110403388,
+    296418830
+   ],
+   "hauptgleis": true,
+   "strecke": "Ringlikon–Uetliberg",
+   "_si": 1,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 258325916,
+   "lat": 47.3624555,
+   "lon": 8.52162,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110403414,
+    110676821,
+    302539327
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Binz",
+   "_si": 4,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 258325917,
+   "lat": 47.3625529,
+   "lon": 8.521772,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110676820,
+    302537804,
+    302538425
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Binz",
+   "_si": 4,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 258325981,
+   "lat": 47.3626751,
+   "lon": 8.5219282,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110403397,
+    113971000,
+    113971031
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 259699992,
+   "lat": 47.3707064,
+   "lon": 8.5244227,
+   "orte": [],
+   "gleise": [
+    110588719
+   ],
+   "hauptgleis": false,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 7,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 370809442,
+   "lat": 47.3711097,
+   "lon": 8.5238244,
+   "orte": [],
+   "gleise": [
+    9979948,
+    110588719
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 685205960,
+   "lat": 47.3679032,
+   "lon": 8.4823282,
+   "orte": [
+    "plan:berghof"
+   ],
+   "gleise": [
+    54374703,
+    110403402,
+    296418848
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Schweighof–Berghof",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1234955552,
+   "lat": 47.3735949,
+   "lon": 8.532559,
+   "orte": [
+    "plan:zurich_selnau"
+   ],
+   "gleise": [
+    107459414,
+    302553081,
+    302553084
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1234955559,
+   "lat": 47.3762274,
+   "lon": 8.5352724,
+   "orte": [
+    "plan:zurich_selnau"
+   ],
+   "gleise": [
+    210451302,
+    210451304,
+    302553754
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1234955566,
+   "lat": 47.3741293,
+   "lon": 8.5330464,
+   "orte": [
+    "plan:zurich_selnau"
+   ],
+   "gleise": [
+    107459425,
+    107459426,
+    302553082
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 1260863570,
+   "lat": 47.3640008,
+   "lon": 8.5232417,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110403387,
+    110403403,
+    324980587
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 61
+  },
+  {
+   "id": 1260863599,
+   "lat": 47.3654957,
+   "lon": 8.5242088,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    324980587,
+    1254890322,
+    1254890323
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 134
+  },
+  {
+   "id": 1260863634,
+   "lat": 47.3646693,
+   "lon": 8.5086376,
+   "orte": [
+    "plan:borrweg"
+   ],
+   "gleise": [
+    110403419,
+    302410361,
+    302410362
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Friesenberg–Borrweg",
+   "_si": 7,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1260863706,
+   "lat": 47.363455,
+   "lon": 8.5228149,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    111425579,
+    302538265,
+    302538388
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 37
+  },
+  {
+   "id": 1260863767,
+   "lat": 47.3623999,
+   "lon": 8.521521,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110676789,
+    302539327,
+    302539359
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Binz",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1260863803,
+   "lat": 47.3636946,
+   "lon": 8.5150483,
+   "orte": [
+    "plan:borrweg"
+   ],
+   "gleise": [
+    110403394,
+    110403399,
+    302410217
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Binz–Borrweg",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1262541542,
+   "lat": 47.3637985,
+   "lon": 8.5224296,
+   "orte": [],
+   "gleise": [
+    110586531,
+    110586533,
+    302411348
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Selnau–Zürich Giesshübel",
+   "_si": 0,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 1263316902,
+   "lat": 47.3618137,
+   "lon": 8.5208398,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110676788,
+    110679019,
+    302538626
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1263316941,
+   "lat": 47.3623008,
+   "lon": 8.5214555,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110676808,
+    110676825,
+    302540031
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
+   "_si": 3,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1263316956,
+   "lat": 47.3618646,
+   "lon": 8.5209058,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110676814,
+    302538472,
+    302538627
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
+   "_si": 3,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1263316974,
+   "lat": 47.3594979,
+   "lon": 8.5204922,
+   "orte": [
+    "plan:zurich_saalsporthalle"
+   ],
+   "gleise": [
+    110680662,
+    302538635,
+    302538713
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1263316982,
+   "lat": 47.3623537,
+   "lon": 8.5216031,
+   "orte": [
+    "plan:zurich_giesshubel"
+   ],
+   "gleise": [
+    110676790,
+    110676803,
+    302538471
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
+   "_si": 3,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1263355821,
+   "lat": 47.3566677,
+   "lon": 8.5226131,
+   "orte": [
+    "plan:zurich_saalsporthalle"
+   ],
+   "gleise": [
+    110680665,
+    110683212,
+    302549284
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Saalsporthalle–Abgang 712",
+   "_si": 5,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1263355823,
+   "lat": 47.3557056,
+   "lon": 8.5232532,
+   "orte": [
+    "plan:zurich_saalsporthalle"
+   ],
+   "gleise": [
+    110680663,
+    302549282,
+    302549283
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Saalsporthalle–Abgang 712",
+   "_si": 5,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1263381301,
+   "lat": 47.3546505,
+   "lon": 8.5238409,
+   "orte": [
+    "plan:zurich_saalsporthalle"
+   ],
+   "gleise": [
+    110683211,
+    302549281,
+    302549287
+   ],
+   "hauptgleis": true,
+   "strecke": "Zürich Saalsporthalle–Abgang 712",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2205210662,
+   "lat": 47.3768564,
+   "lon": 8.5359298,
+   "orte": [
+    "plan:zurich_selnau"
+   ],
+   "gleise": [
+    210451306,
+    302553755,
+    302553756
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 11821888686,
+   "lat": 47.3773043,
+   "lon": 8.5399363,
+   "orte": [
+    "plan:zurich_selnau"
+   ],
+   "gleise": [
+    111425502,
+    302554484
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
+  },
+  {
+   "id": 11821888687,
+   "lat": 47.3772225,
+   "lon": 8.5397384,
+   "orte": [
+    "plan:zurich_selnau"
+   ],
+   "gleise": [
+    111425507,
+    302554482
+   ],
+   "hauptgleis": true,
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
+  }
+ ]
+}

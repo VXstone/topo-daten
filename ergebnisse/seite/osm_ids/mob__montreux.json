@@ -1,0 +1,41 @@
+{
+ "plan": "mob__montreux",
+ "abdeckung": {
+  "schicht": true,
+  "gruppen": 1,
+  "laenge_mit_id": 3493,
+  "laenge_nur_strecke": 0,
+  "laenge_ohne_id": 0,
+  "anteil_mit_id": 1.0,
+  "anteil_nur_strecke": 0.0,
+  "ways": 31,
+  "knoten": {
+   "switch": 18,
+   "buffer_stop": 6,
+   "railway_crossing": 3
+  },
+  "knoten_mehrfach": []
+ },
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": 518.6,
+   "y": 260.0,
+   "ways": [
+    97211363,
+    97211390
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211363 × 97211390 – Verbindung in OSM an Knoten 1126122329, nicht hier"
+  },
+  {
+   "regel": "GS",
+   "x": 445.2,
+   "y": 194.0,
+   "ways": [
+    97211375,
+    97211377
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211375 × 97211377 – kein gemeinsamer Knoten, gleiche Ebene"
+  }
+ ]
+}
