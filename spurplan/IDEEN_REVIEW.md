@@ -69,10 +69,6 @@ als Schritt in die UEBERGABE und entschieden nach REGELN.md.
   der 400 trägt 450-Ways. Dadurch kann der Test «Lücke wie OSM-Ebene» im Regionalplan nicht laufen (nur im Bahnhofplan
   verankert). Idee: Gleise einer Strecke nach Linie (ref der Abgänge an beiden Enden) filtern. Gehört zu ID1c.
 
-- **Eigene Prüfung für Portale (Daniel 5.12.2026, aus R5d):** Die Regelprüfung lässt Portal- und Brückenflügel-Symbole bei G3/G4/G6–G8
-  aus (REGELN 0.4 Ausnahme). Idee: die Symbole selbst prüfen – je Tunnel (OSM `tunnel=yes`/layer < 0 an einer Kreuzung) an beiden
-  Seiten des übergeordneten Gleises ein Portal, je Brücke Flügel, keine Flügel über einem Tunnel (REGELN 2.5), Portal quer zum
-  durchlaufenden Gleis, Bahnhofplan und Regionalplan gleich. Fälle: Rothrist West/Ost, Aarau Eppenberg (Pins 64hb/8tuh «zu viele Portale»).
 
 ## Gestrichene Schritte (Daniel 4.12.2026, Schritt V2a, schritte.json) – Backlog, erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: weitere lange Bahnhöfe kürzen, REGELN 4.5/5.9)

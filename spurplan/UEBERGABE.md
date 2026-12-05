@@ -1496,5 +1496,5 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   nur an den beiden Köpfen. G0, HT, OSM-Abgleich, Topologie-Inventur byte-gleich zu v203; Zwischengeraden HK Rothrist 2→0.
 - Regelprüfung G3 zählte die Ecken der Portal-Symbole (region 2→14): `regel_pruefung.py` lässt Portal/Flügel bei G3 aus wie schon bei
   G4/G6 (REGELN 0.4 Ausnahme, Daniel 5.12. «2 a»), region wieder G3 2. Pläne unverändert, Seite nicht neu veröffentlicht.
-- Idee «eigene Prüfung für Portale» → IDEEN_REVIEW. Pins 1fz2/tivu beantwortet (schritt R5d).
+- Portal-Form ist gewollt (Daniel 5.12. 20:57: «ein Portal muss so aussehen»), keine eigene Portal-Prüfung. Pins 1fz2/tivu beantwortet.
 - Nächster Schritt: ID1c (schritte.json), Einstieg in Abschnitt 5.
