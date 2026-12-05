@@ -5,7 +5,7 @@ python3 regel_pruefung.py <plan.svg> [--osm <region.json>] [--rand <rand.json>] 
 Regeln (je Befund: Regel, x, y im Plan, Bahnhof, Text):
   G1  Bahnhof mit Spurplan hat Gleisnummern
   G2  Weichen ausgerundet: Linienende trifft ein anderes Gleis unter > 12° ohne Bogen
-  G3  keine Ecke ohne Ausrundung in einer Linie (Knick > 12° zwischen zwei Geraden)
+  G3  keine Ecke ohne Ausrundung in einer Linie (Knick > 12° zwischen zwei Geraden; Portale/Brückenflügel ausgenommen)
   G4  keine 90°: Gleisstück steiler als 75° zur Linie, an die es anschliesst (Portale/Brückenflügel ausgenommen)
   G5  Spurwechsel kreuzen sich nicht (sähe aus wie DKW)
   G6  Knubbel: zwei Linien enden im selben Punkt mit Knick, ohne Fortsetzung oder tangentialen Abzweig (Onnens 20.10.)
@@ -131,6 +131,8 @@ tree = STRtree([l for _, l in lines]); owner = [i for i, _ in lines]
 # G3 Ecke ohne Ausrundung innerhalb eines Pfads
 for pc in pieces:
     s = pc["seq"]
+    # Portal/Brückenflügel: Symbol mit 2 Ecken, keine Gleisecke (REGELN 0.4 Ausnahme; Daniel 5.12.2026, R5d)
+    if pc["w"] <= 1.4 and len(s) == 3 and all(x[0] == "L" for x in s): continue
     for a, b in zip(s, s[1:]):
         if a[0] == "L" and b[0] == "L":
             t = ang(dirv(a, 1), dirv(b, 0))

@@ -254,7 +254,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   Aufräumen: alte Override-Kopien (`olten_override_aktiv_backup.json`, `olten_override_versuch_nord.json`, Kerzers 3 Fassungen),
   Linien-Region-Sonderweg (`linien_region` in netz_lage/lage_auto: Portal-Gerade, Pfeile, Knicke, Abstände) als Inventurzeilen.
   Fertig, wenn die Sperren im Workflow `regeln` laufen, schritte.json von Daniel bestätigt ist und die Inventur auf der Seite steht.
-- [ ] **R5d Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)** (Daniel 3.12. 06:24/06:33, nach v203; **4.12. 21:40 beantwortet: Ost = Tunnel mit Portalen wie OSM**, also 35e519b behalten, beide Köpfe Portale). Einstieg: «Weiter mit
+- [x] **R5d Rothrist: Kreuzungssymbol je Kopf richtig (REGELN 2.5)** – 5.12. abends, Seite v204, Daniel «ja» (Nachtrag R5d). War: (Daniel 3.12. 06:24/06:33, nach v203; **4.12. 21:40 beantwortet: Ost = Tunnel mit Portalen wie OSM**, also 35e519b behalten, beide Köpfe Portale). Einstieg: «Weiter mit
   UEBERGABE.md – Schritt R5d: Rothrist Portal West, mit Artefakt und Repo schreibend». Daniel: «keine Brücke über Tunnel» gilt; gefehlt hat
   in **Rothrist West** (400 unter 450) das Tunnelportal. **Ost** (453 unter den zwei 450ern) ist für Daniel eine Brücke – in OSM aber
   453 = Way 45838707 `tunnel=yes, layer=-1`, die 450er 139097762/207931222 ohne bridge/layer. **Zuerst Daniel fragen**, ob Ost als Brücke
@@ -1491,3 +1491,10 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - Seite-Lauf: G0 rot nur Altlasten wie v203 (ins HT5, region_mob GT, region_vereina GS); Urteil veröffentlichbar.
 - Nächster Schritt: R5d.
 
+### 5.12.2026 ~21:10 – Schritt R5d abgeschlossen (Seite v204, Daniel 20:56 «ja»)
+- Sichtbar: Rothrist West und Ost mit Tunnelportalen, Bahnhofplan und Regionalplan Olten gleich (REGELN 2.5); Differenzbild v203→v204
+  nur an den beiden Köpfen. G0, HT, OSM-Abgleich, Topologie-Inventur byte-gleich zu v203; Zwischengeraden HK Rothrist 2→0.
+- Regelprüfung G3 zählte die Ecken der Portal-Symbole (region 2→14): `regel_pruefung.py` lässt Portal/Flügel bei G3 aus wie schon bei
+  G4/G6 (REGELN 0.4 Ausnahme, Daniel 5.12. «2 a»), region wieder G3 2. Pläne unverändert, Seite nicht neu veröffentlicht.
+- Idee «eigene Prüfung für Portale» → IDEEN_REVIEW. Pins 1fz2/tivu beantwortet (schritt R5d).
+- Nächster Schritt: ID1c (schritte.json), Einstieg in Abschnitt 5.
