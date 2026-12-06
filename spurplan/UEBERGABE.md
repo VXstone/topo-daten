@@ -270,7 +270,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   (olten_region_lage.json) mit Seitenperrons, Abstellanlage nur ein Stummel; OSM: railway=station, Mittelperron ref 3;4 (Way 4084446490),
   Spurwechsel 263977261, Abstellanlage/Anschlüsse 145623761… Bahnhofplan aus dem gemeinsamen Bauweg (der Oktober-Plan hagendorf_spurplan.svg
   ist unbrauchbar), dann `als_halt` weg. Zeigen mit ganzem Bahnhof und Namen im Ausschnitt.
-- [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (vor T0-Rest). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c: Pins an IDs und
+- [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (vor T0-Rest; **Stand 6.12.: (1) erledigt, (2) gemessen, Eichung wartet auf Daniel** – Nachtrag ID1c). Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c: Pins an IDs und
   Eichung, mit Artefakt und Repo schreibend». (1) Offene Pins ohne `osm` einmal umhängen: Punkt (Regionalplan: `bahnhof`+`lx/ly` lokal im
   Bahnhof, sonst x/y) → nächste Ellipse ≤ 8 px (`osm.n`) sonst nächste Polylinie ≤ 12 px (`osm.w`, `st`, `r`, `lx/ly`) der heutigen Fassung
   (`osm_ids.lesen`); Versionen per `db_query status==offen` holen, je ≤ 50 ops. (2) GG und HT1–HT6 auf IDs (gleiche Ways übereinander =
@@ -1498,3 +1498,15 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
   G4/G6 (REGELN 0.4 Ausnahme, Daniel 5.12. «2 a»), region wieder G3 2. Pläne unverändert, Seite nicht neu veröffentlicht.
 - Portal-Form ist gewollt (Daniel 5.12. 20:57: «ein Portal muss so aussehen»), keine eigene Portal-Prüfung. Pins 1fz2/tivu beantwortet.
 - Nächster Schritt: ID1c (schritte.json), Einstieg in Abschnitt 5.
+
+### 6.12.2026 ~09:45 – Schritt ID1c Teil 1+2: Pins an IDs, GG/HT auf IDs gemessen, Eichung ausgelegt (Seite unverändert v204)
+- (1) 60 von 63 offenen Pins ohne `osm` umgehängt (DB `feedback`, `osm` + `punkte[0].osm`; Punkt wie `posOf`: Anker → Bahnhof-lx/ly → x/y;
+  Ellipse ≤ 8 px, sonst Linie ≤ 12 px, 3 bis 25 px als «weit»: 0bw9, gojt, i06s; 3ctb wie u4i9 «19 war hier»). Ohne ID: Solothurn 1z5a/uyue
+  (Linie ohne `data-w`) → Inventurzeile; foiy (Gleis nicht mehr gezeichnet) → Frage an Daniel, ob erledigt.
+- (2) `code/id_topologie.py` (REGELN Kopf «ID», Workflow `seite`, nur Bericht): GG = Knubbel (GGk/GGv) 28 statt 119; HT1–5 an Berührungen
+  57 statt 280 (HT5 10 statt 208); GF (Stoss ohne Geradeaus-Verbindung, Region 25/NE 18/SZU 9) nur Bericht – Gleissprung oder falsch
+  zugeordnetes Streckengleis, noch nicht unterschieden (→ Inventurzeile).
+- Eichung: Artefakt «Topologie-Eichung» (fa94747f, DB `urteile`, i001–i055: GG 20+5, Fahrwege 20+5, Kreuzungen aus IDs 5). Nach Daniels
+  Urteil: Schwellen anpassen, dann GG/HT1–5 in `topologie_inventur.py`/`urteil.py` von G0/hauptgleis auf `id_topologie` umstellen.
+- Nächster Schritt: ID1c abschliessen (Urteile lesen, Umstellung, veröffentlichen), dann T0.
+

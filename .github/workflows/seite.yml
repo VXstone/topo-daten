@@ -9,7 +9,7 @@ on:
       label: { description: "Label des Regionalplans Olten", required: false, default: "Region Olten" }
   push:
     branches: [main]
-    paths: ["spurplan/code/bahnhofregister.py", "spurplan/code/schalter_karte.py", "spurplan/code/urteil.py", "spurplan/schalter_probe/**", "spurplan/schritte.json", "spurplan/sperren_basis.json", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/code/urteil.py", "spurplan/code/osm_kreuzungen.py", "spurplan/tests_plaene.json", "spurplan/code/topologie_inventur.py", "spurplan/topologie_hinweise.json", "spurplan/topologie_ausnahmen.json", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/wirkung.py", "spurplan/REGELN.md", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
+    paths: ["spurplan/code/bahnhofregister.py", "spurplan/code/schalter_karte.py", "spurplan/code/urteil.py", "spurplan/schalter_probe/**", "spurplan/schritte.json", "spurplan/sperren_basis.json", "spurplan/netz/veraltet_basis.json", "spurplan/netz/osm_ausnahmen.json", "spurplan/werkstatt/**", "spurplan/hinweise.json", "spurplan/hinweise_offen.json", "spurplan/code/osm_abgleich.py", "spurplan/code/hinweis_abdeckung.py", "spurplan/code/ausschnitte.py", "spurplan/code/alle_plaene_pruefen.py", "spurplan/code/urteil.py", "spurplan/code/osm_kreuzungen.py", "spurplan/tests_plaene.json", "spurplan/code/topologie_inventur.py", "spurplan/topologie_hinweise.json", "spurplan/topologie_ausnahmen.json", "spurplan/abnahmen.json", "spurplan/code/grundpruefung.py", "spurplan/grundpruefung_basis.json", "spurplan/grundpruefung_faelle/**", "spurplan/code/hauptgleis.py", "spurplan/code/id_topologie.py", "spurplan/code/wirkung.py", "spurplan/REGELN.md", "spurplan/code/doppelspur.py", "spurplan/hauptgleis_basis.json", "spurplan/hauptgleis_ausnahmen.json", "spurplan/hauptgleis_faelle/**"]
   workflow_run:
     workflows: ["regionen", "plaene", "pruefstand"]
     types: [completed]
@@ -147,6 +147,11 @@ jobs:
         run: |
           set +e
           python3 spurplan/code/osm_ids.py --alle /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --out /tmp/seite/osm_ids 2>&1 | tee /tmp/seite/osm_ids_log.txt | tail -40
+          exit 0
+      - name: GG und HT1–HT5 auf OSM-IDs (ID1c, 6.12.2026, REGELN Kopf «ID») – nur Bericht bis zur Eichung
+        run: |
+          set +e
+          python3 spurplan/code/id_topologie.py --alle /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --out /tmp/seite/id_topologie 2>&1 | tee /tmp/seite/id_topologie_log.txt | tail -30
           exit 0
       - name: OSM-Kreuzungen gegen den Plan (R5, 2.12.2026, REGELN 2.5) – OK1 fehlt im Plan, OK2 Niveautrennung ohne Lücke
         run: |

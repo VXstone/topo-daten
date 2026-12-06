@@ -124,7 +124,13 @@ gezeichnete Gleise kreuzen sich (nicht am Linienende, nicht an einer weissen Lü
 OSM-Knoten – oder der gemeinsame Knoten liegt > 15 px von der Kreuzung (Verbindung anderswo) – oder OSM trennt sie im Niveau,
 der Plan zeichnet aber keine Lücke (Einmündung: die Linie läuft ≥ 3 px bis zu ihrem Ende auf der anderen – die Schicht rundet auf ganze px, seit 1.12.); **HT8a** = derselbe Weichenknoten mehrfach in der Schicht. Die Inventur nimmt GS je Plan
 aus den IDs, wo die Schicht ≥ 90 % der Gleislänge trägt (sonst G0). **Fehlt noch:** feste Pläne (Basel/Bern/Thun,
-Referenzen); alte Pins hängen noch an Pixeln (Schritt ID1c); Eichung GG/HT1–6 auf IDs.
+Referenzen). **Seit 6.12. (ID1c):** offene Pins hängen an IDs (`punkte[].osm`, 60 von 63; Solothurn 2 ohne ID-Linie, 1 Gleis nicht
+mehr gezeichnet). `code/id_topologie.py` (Workflow `seite`, Ordner `id_topologie/`, nur Bericht) misst **GG** als Knubbel (GGk Kappe
+eines einmündenden Gleisendes sichtbar neben dem Gleis, GGv versetzt aufeinander; genau deckend zählt nicht) und **HT1–HT5** an jeder
+Berührung im Plan aus den Ways beidseits (HT1 Weiche mit allen Ästen gezeichnet ohne Abzweig, HT2 Einmündung ohne OSM-Verbindung ≤ 60 m,
+HT3 an falscher Weiche, HT4 Seite, HT5 Fahrweg über die Weiche = Ast + Richtung ab dem Weichenknoten); **GF** (Stoss Bahnhofplan →
+Streckengleis, in OSM nicht geradeaus verbunden) nur Bericht. Stand v204: GG 28 (alt 119), HT1–5 57 (alt 280), GF 65. Eichung
+(Artefakt «Topologie-Eichung», DB `urteile`, Kennung i001–i055) offen; erst danach ersetzen sie GG/HT1–5 in Inventur und Urteil.
 
 **Gefundene Fehler zählen im Urteil (AS, seit 1.12., Entscheid D. Eckenstein «ich will, dass Prüfungen auch das machen, was du
 schreibst»; Anlass Rothrist–Born: HT2/ID-GS fanden die fehlende Unterführung, die Regression sagte «vermutlich besser»).**
