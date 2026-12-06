@@ -67,8 +67,6 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 - **Pins:** 74 offen, alle bis auf 3 hängen an OSM-IDs (ID1c). Topologie-Pins sind Inventurzeilen (`topologie_hinweise.json`).
 
 ## 3. Offen bei Daniel
-- **Pin foiy (Solothurn «Gleis nicht mehr sehr lange»):** das Gleis ist nicht mehr gezeichnet – erledigt? (6.12. ohne Antwort am Pin;
-  neu von Daniel in Solothurn: i6vs «mini S-Kurve», xke0 Rückmeldung «übergrosser Abstand zwischen 2 und 3» – Ruhe, keine Topologie.)
 - **Umbau des Kerns** (Topologie/Geometrie trennen, Bewertung statt Schalter, Muster erkennen; `IDEEN_REVIEW.md` oben): Entscheid nach Pilot P0.
 - Weitere offene Fragen nur auf der Karte «Fragen an Dani» (`fragen/fragen.json`); beantwortete dort löschen und in REGELN.md eintragen.
 
@@ -128,3 +126,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d,
   Regel-Archive, `README_vorbereitung.md`, `spurplan/README.md`, Werkstatt-Übergabe und `daten_github.md` (alles in Commit 3531393);
   `IDEEN_REVIEW.md` bereinigt, neu oben: Umbau des Kerns (Review 6.12.).
 - Daniel 6.12. 20:23: HT1–5 auf IDs **gegen OSM eichen** (Option C, REGELN Kopf «ID»), danach zählt, was echt ist; Rest von ID1c angepasst.
+- Solothurn Pin 5 (T12, Abgang nur mit ≥ 300 m Gleis dahinter) gilt weiter: Daniel hat ihn an den richtigen Pfeil gesetzt (gel1, Way 49565915,
+  Gl. 901), alter Pin foiy gelöscht. Neu von Daniel in Solothurn: Pin 14 i6vs «mini S-Kurve», Rückmeldung an Pin 7 xke0 «übergrosser Abstand
+  zwischen 2 und 3» – Ruhe, keine Topologie (nach T0). Pins werden mit der Nummer der Seite genannt (je Plan nach `erstellt`, Erledigte mitgezählt).
