@@ -1,0 +1,131 @@
+{
+ "plan": "region_szu",
+ "befunde": [
+  {
+   "regel": "GGd",
+   "x": 555.2,
+   "y": 68.9,
+   "text": "deckend: fremde Gleise 22 px aufeinander (Way 110676804 × 110676807)"
+  },
+  {
+   "regel": "HT2",
+   "x": 1370.5,
+   "y": 95.1,
+   "text": "Einmündung ohne OSM-Verbindung: Way 302553085 × 302553081 (in OSM erst über 61 m verbunden)",
+   "ways": [
+    302553081,
+    302553085
+   ],
+   "stoss": false,
+   "osm_m": 61
+  },
+  {
+   "regel": "HT2",
+   "x": 503.5,
+   "y": 86.1,
+   "text": "Einmündung ohne OSM-Verbindung: Way 110678986 × 302542152 (in OSM erst über 110 m verbunden)",
+   "ways": [
+    110678986,
+    302542152
+   ],
+   "stoss": false,
+   "osm_m": 110
+  },
+  {
+   "regel": "GF",
+   "x": 577.7,
+   "y": 96.2,
+   "text": "Stoss ohne OSM-Verbindung: Way 302538472 × 302538473 (in OSM erst über 75 m verbunden)",
+   "ways": [
+    302538472,
+    302538473
+   ],
+   "stoss": true,
+   "osm_m": 75
+  },
+  {
+   "regel": "GF",
+   "x": 516.4,
+   "y": 328.1,
+   "text": "Stoss ohne OSM-Verbindung: Way 302549281 × 302549285 (in OSM erst über 116 m verbunden)",
+   "ways": [
+    302549281,
+    302549285
+   ],
+   "stoss": true,
+   "osm_m": 116
+  },
+  {
+   "regel": "GF",
+   "x": 515.6,
+   "y": 322.2,
+   "text": "Stoss ohne OSM-Verbindung: Way 302549282 × 302549281 (in OSM erst über 66 m verbunden)",
+   "ways": [
+    302549281,
+    302549282
+   ],
+   "stoss": true,
+   "osm_m": 66
+  },
+  {
+   "regel": "GF",
+   "x": 503.6,
+   "y": 308.8,
+   "text": "Stoss ohne OSM-Verbindung: Way 302549288 × 302549283 (in OSM erst über 91 m verbunden)",
+   "ways": [
+    302549283,
+    302549288
+   ],
+   "stoss": true,
+   "osm_m": 91
+  },
+  {
+   "regel": "HT2",
+   "x": 505.4,
+   "y": 312.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 302549288 × 302549283 (in OSM erst über 91 m verbunden)",
+   "ways": [
+    302549283,
+    302549288
+   ],
+   "stoss": false,
+   "osm_m": 91
+  },
+  {
+   "regel": "GF",
+   "x": 414.6,
+   "y": 38.3,
+   "text": "Stoss ohne OSM-Verbindung: Way 302540036 × 302538404 (in OSM erst über 454 m verbunden)",
+   "ways": [
+    302538404,
+    302540036
+   ],
+   "stoss": true,
+   "osm_m": 454
+  },
+  {
+   "regel": "GF",
+   "x": 484.6,
+   "y": 166.3,
+   "text": "Stoss ohne OSM-Verbindung: Way 302538404 × 351899126 (in OSM erst über 260 m verbunden)",
+   "ways": [
+    302538404,
+    351899126
+   ],
+   "stoss": true,
+   "osm_m": 260
+  },
+  {
+   "regel": "GF",
+   "x": 477.7,
+   "y": 89.4,
+   "text": "Stoss ohne OSM-Verbindung: Way 302538404 × 351899126 (in OSM erst über 260 m verbunden)",
+   "ways": [
+    302538404,
+    351899126
+   ],
+   "stoss": true,
+   "osm_m": 260
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "plan": "neuchatel",
+ "befunde": [
+  {
+   "regel": "GF",
+   "x": 801.0,
+   "y": 134.0,
+   "text": "Stoss ohne OSM-Verbindung: Way 1219093729 × 1219093731 (in OSM erst über 65 m verbunden)",
+   "ways": [
+    1219093729,
+    1219093731
+   ],
+   "stoss": true,
+   "osm_m": 65
+  },
+  {
+   "regel": "HT5",
+   "x": 854.8,
+   "y": 205.9,
+   "text": "Fahrweg falsch an Weiche 416783508: im Plan führt Way 32113628 auf Way 230328441 weiter, in OSM ist der Weichenanfang Way 35567581",
+   "weichen": [
+    416783508
+   ],
+   "ways": [
+    32113628,
+    230328441
+   ]
+  },
+  {
+   "regel": "HT5",
+   "x": 586.8,
+   "y": 182.1,
+   "text": "Fahrweg falsch an Weiche 360421628: im Plan führt Way 49689316 auf Way 32113630 weiter, in OSM ist der Weichenanfang Way 1219093733",
+   "weichen": [
+    360421628
+   ],
+   "ways": [
+    32113630,
+    49689316
+   ]
+  },
+  {
+   "regel": "HT5",
+   "x": 1089.7,
+   "y": 253.9,
+   "text": "Fahrweg falsch an Weiche 631669669: im Plan führt Way 579953619 auf Way 49695773 weiter, in OSM ist der Weichenanfang Way 1222936424",
+   "weichen": [
+    631669669
+   ],
+   "ways": [
+    49695773,
+    579953619
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 928.9,
+   "y": 206.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 230328438/579953621/579953623 × 1315365883 (in OSM erst über 64 m verbunden)",
+   "ways": [
+    230328438,
+    579953621,
+    579953623,
+    1315365883
+   ],
+   "stoss": false,
+   "osm_m": 64
+  }
+ ]
+}

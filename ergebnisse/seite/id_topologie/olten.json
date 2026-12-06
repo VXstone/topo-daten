@@ -1,0 +1,177 @@
+{
+ "plan": "olten",
+ "befunde": [
+  {
+   "regel": "HT2",
+   "x": 1225.7,
+   "y": 206.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 196578224/230265773/441319477 × 702696959 (in OSM erst über 484 m verbunden)",
+   "ways": [
+    196578224,
+    230265773,
+    441319477,
+    702696959
+   ],
+   "stoss": false,
+   "osm_m": 484
+  },
+  {
+   "regel": "GF",
+   "x": 1383.3,
+   "y": 182.0,
+   "text": "Stoss ohne OSM-Verbindung: Way 692444534 × 692444531 (in OSM erst über 66 m verbunden)",
+   "ways": [
+    692444531,
+    692444534
+   ],
+   "stoss": true,
+   "osm_m": 66
+  },
+  {
+   "regel": "HT2",
+   "x": 2140.9,
+   "y": 206.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 48647120/181147972 × 679020355 (in OSM erst über 132 m verbunden)",
+   "ways": [
+    48647120,
+    181147972,
+    679020355
+   ],
+   "stoss": false,
+   "osm_m": 132
+  },
+  {
+   "regel": "GF",
+   "x": 1628.0,
+   "y": 374.0,
+   "text": "Stoss ohne OSM-Verbindung: Way 10057037/48647120/48647165/181147972/1332412905/1525494919 × 136910783 (in OSM erst über 206 m verbunden)",
+   "ways": [
+    10057037,
+    48647120,
+    48647165,
+    136910783,
+    181147972,
+    1332412905,
+    1525494919
+   ],
+   "stoss": true,
+   "osm_m": 206
+  },
+  {
+   "regel": "HT3",
+   "x": 1118.9,
+   "y": 254.0,
+   "text": "Gleis an falscher Weiche: Way 176323319/195008185/196578227/197523816/197528374/441319477/679251541/679251566/1264378757/1332417467/1332421867 hängt im Plan an Weiche 6360515787, in OSM an 2077484623",
+   "ways": [
+    176323319,
+    195008185,
+    196578227,
+    197523816,
+    197528374,
+    441319477,
+    679251541,
+    679251566,
+    884583191,
+    1264378757,
+    1332417467,
+    1332421867
+   ],
+   "weichen": [
+    2077484623,
+    6360515787
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 965.9,
+   "y": 206.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 1331904823/1332421867 × 195008189/196578221/196578224/196578227/230265773/230265798/378309424/378517711/441319477/702696956 (in OSM erst über 290 m verbunden)",
+   "ways": [
+    195008189,
+    196578221,
+    196578224,
+    196578227,
+    230265773,
+    230265798,
+    378309424,
+    378517711,
+    441319477,
+    702696956,
+    1331904823,
+    1332421867
+   ],
+   "stoss": false,
+   "osm_m": 290
+  },
+  {
+   "regel": "HT2",
+   "x": 1035.9,
+   "y": 278.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 196578221/230265770/230265777/702696954 × 884583191 (in OSM erst über 173 m verbunden)",
+   "ways": [
+    196578221,
+    230265770,
+    230265777,
+    702696954,
+    884583191
+   ],
+   "stoss": false,
+   "osm_m": 173
+  },
+  {
+   "regel": "HT2",
+   "x": 1203.9,
+   "y": 230.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 196578221/196578227/230265777/441319477 × 679251568 (in OSM erst über 461 m verbunden)",
+   "ways": [
+    196578221,
+    196578227,
+    230265777,
+    441319477,
+    679251568
+   ],
+   "stoss": false,
+   "osm_m": 461
+  },
+  {
+   "regel": "HT2",
+   "x": 212.0,
+   "y": 254.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 137216810 × 230265767/396181909 (in OSM erst über 163 m verbunden)",
+   "ways": [
+    137216810,
+    230265767,
+    396181909
+   ],
+   "stoss": false,
+   "osm_m": 163
+  },
+  {
+   "regel": "HT1",
+   "x": 431.0,
+   "y": 350.0,
+   "text": "OSM-Weiche 635800896: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "weichen": [
+    635800896
+   ]
+  },
+  {
+   "regel": "HT1",
+   "x": 888.0,
+   "y": 206.0,
+   "text": "OSM-Weiche 635801508: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "weichen": [
+    635801508
+   ]
+  },
+  {
+   "regel": "HT1",
+   "x": 1117.0,
+   "y": 206.0,
+   "text": "OSM-Weiche 2696673789: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "weichen": [
+    2696673789
+   ]
+  }
+ ]
+}

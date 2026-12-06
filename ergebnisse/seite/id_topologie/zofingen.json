@@ -1,0 +1,49 @@
+{
+ "plan": "zofingen",
+ "befunde": [
+  {
+   "regel": "GGk",
+   "x": 342.9,
+   "y": 134.0,
+   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet"
+  },
+  {
+   "regel": "HT4",
+   "x": 343.8,
+   "y": 132.5,
+   "text": "Abzweig zur falschen Seite an Weiche 2055859622: Way 195100348 liegt im Plan auf der anderen Seite als in OSM",
+   "weichen": [
+    2055859622
+   ],
+   "ways": [
+    195100348,
+    702942388
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 395.8,
+   "y": 157.1,
+   "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
+   "ways": [
+    195100773,
+    195101325
+   ],
+   "stoss": false,
+   "osm_m": 60
+  },
+  {
+   "regel": "HT5",
+   "x": 395.8,
+   "y": 157.1,
+   "text": "Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weichenanfang Way 195098191",
+   "weichen": [
+    2055879903
+   ],
+   "ways": [
+    195100773,
+    902335243
+   ]
+  }
+ ]
+}
