@@ -67,9 +67,8 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 - **Pins:** 74 offen, alle bis auf 3 hängen an OSM-IDs (ID1c). Topologie-Pins sind Inventurzeilen (`topologie_hinweise.json`).
 
 ## 3. Offen bei Daniel
-- **HT1–5 auf IDs:** mit dem Auge nicht eichbar. Zählen sie in der Inventur als Prüfung gegen OSM (wie die Weichen-Orte), oder nur als
-  Bericht? (Eichung 6.12., REGELN Kopf «ID».)
-- **Pin foiy (Solothurn «Gleis nicht mehr sehr lange»):** das Gleis ist nicht mehr gezeichnet – erledigt?
+- **Pin foiy (Solothurn «Gleis nicht mehr sehr lange»):** das Gleis ist nicht mehr gezeichnet – erledigt? (6.12. ohne Antwort am Pin;
+  neu von Daniel in Solothurn: i6vs «mini S-Kurve», xke0 Rückmeldung «übergrosser Abstand zwischen 2 und 3» – Ruhe, keine Topologie.)
 - **Umbau des Kerns** (Topologie/Geometrie trennen, Bewertung statt Schalter, Muster erkennen; `IDEEN_REVIEW.md` oben): Entscheid nach Pilot P0.
 - Weitere offene Fragen nur auf der Karte «Fragen an Dani» (`fragen/fragen.json`); beantwortete dort löschen und in REGELN.md eintragen.
 
@@ -80,9 +79,12 @@ Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 6.12.:
 V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d, V2a.
 
 - [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (in Arbeit). Erledigt: Pins 60/63 an IDs, `id_topologie.py` (Workflow `seite`),
-  Eichung von Daniel beurteilt (Abschnitt 2). **Rest:** in `topologie_inventur.py` und `urteil.py` die Fehlerart «Gleis auf Gleis» von
-  G0-GG auf `id_topologie` GGk/GGv umstellen (geeicht); HT1–5 nach Daniels Antwort (Abschnitt 3) umstellen oder als Bericht lassen;
-  Solothurn 1z5a/uyue (Linie ohne `data-w`) als Inventurzeile; Seite veröffentlichen. Pläne ändern sich nicht.
+  Eichung von Daniel beurteilt (Abschnitt 2). **Rest:** (a) HT1–5 gegen OSM eichen (Daniel 6.12. Option C, REGELN Kopf «ID»): alle 57
+  Stellen auf der Seite «Topologie-Eichung» (Kennung h001…) mit Planausschnitt und OSM-Ausschnitt derselben Stelle nebeneinander, die
+  betroffenen Ways farbig, die Weiche markiert, Text «im Plan hängt X an …, in OSM an …»; Daniel tippt stimmt / Messfehler / egal.
+  (b) In `topologie_inventur.py` und `urteil.py` «Gleis auf Gleis» von G0-GG auf `id_topologie` GGk/GGv umstellen, die HT-Arten mit
+  überwiegend «stimmt» ebenso, der Rest bleibt Bericht. (c) Solothurn 1z5a/uyue (Linie ohne `data-w`) als Inventurzeile. (d) Seite
+  veröffentlichen. Pläne ändern sich nicht.
   Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c abschliessen: GG/HT auf IDs umstellen, mit Artefakt und Repo schreibend».
 - [ ] **P0 Pilot SAT-Layout** (Daniel 6.12.; Ziel, Abkapselung, Fertig-Bedingung in `schritte.json`; Idee in IDEEN_REVIEW «Umbau des Kerns»).
   Auf Branch `pilot-sat`, Code nur in `pilot/`, eigener Workflow `pilot.yml` → Branch `ergebnisse-pilot`, eigenes Artefakt «Pilot SAT-Layout».
@@ -125,3 +127,4 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d,
 - Doku: `README.md` = Karte des Repos; diese Datei neu geschrieben (nur offene Schritte, letzte Nachträge); gelöscht: Übergabe- und
   Regel-Archive, `README_vorbereitung.md`, `spurplan/README.md`, Werkstatt-Übergabe und `daten_github.md` (alles in Commit 3531393);
   `IDEEN_REVIEW.md` bereinigt, neu oben: Umbau des Kerns (Review 6.12.).
+- Daniel 6.12. 20:23: HT1–5 auf IDs **gegen OSM eichen** (Option C, REGELN Kopf «ID»), danach zählt, was echt ist; Rest von ID1c angepasst.

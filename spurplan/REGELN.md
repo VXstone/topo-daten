@@ -133,7 +133,9 @@ Streckengleis, in OSM nicht geradeaus verbunden) nur Bericht. Stand v204: GG 28 
 **Eichung 6.12. (Artefakt «Topologie-Eichung», DB `urteile` i001–i055):** GG-Knubbel 20/20 Fehler, nicht gemeldet 4/5 ok → **GG zählt**
 (ersetzt G0-GG in Inventur/Urteil, Umstellung = Rest von ID1c). Fahrwege HT1–5: Daniel «seh ich nicht ohne im Plan nachzuschauen –
 anderer Fehlertyp, der nicht ins Auge fällt»; Fehler nur, wo daneben etwas anderes sichtbar ist (HT4 2/2, je 1× Pfeil aufs Gegengleis,
-nicht ausgerundet) → mit dem Auge nicht eichbar, Prüfung gegen OSM; ob sie in der Inventur zählt, entscheidet Daniel. Kreuzungen aus IDs 2/5.
+nicht ausgerundet) → mit dem Auge nicht eichbar. **Entscheid Daniel 6.12. (Option C):** HT1–5 werden gegen OSM geeicht – je Stelle Planausschnitt und OSM-Ausschnitt mit
+markierten Ways/Weiche nebeneinander, Daniel tippt «stimmt / Messfehler / egal»; was sich als echt erweist, zählt in Inventur und Urteil,
+Fehlerarten mit überwiegend Messfehlern bleiben Bericht. Kreuzungen aus IDs 2/5.
 
 **Gefundene Fehler zählen im Urteil (AS, seit 1.12., Entscheid D. Eckenstein «ich will, dass Prüfungen auch das machen, was du
 schreibst»; Anlass Rothrist–Born: HT2/ID-GS fanden die fehlende Unterführung, die Regression sagte «vermutlich besser»).**
