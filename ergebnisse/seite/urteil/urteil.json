@@ -1,9 +1,11 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 241 (geeicht) + 399 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0",
+ "zusammenfassung": "Topologie offen 270 (geeicht) + 280 ungeeicht; neu gegen veröffentlicht: 0 falsch, 28 neu gemessen, 0 ungeeicht, 1 Pins; behoben 119",
  "seit": "a4edc05",
  "geeicht": [
   "GE",
+  "GGk",
+  "GGv",
   "GS",
   "HT7",
   "HT8a",
@@ -24,113 +26,68 @@
  ],
  "je_plan": {
   "aarau": {
-   "offen": 10,
-   "ungeeicht": 23,
+   "offen": 13,
+   "ungeeicht": 17,
    "falsch": 0
   },
   "basel": {
    "offen": 79,
-   "ungeeicht": 21,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "bern": {
    "offen": 24,
-   "ungeeicht": 25,
-   "falsch": 0
-  },
-  "kerzers": {
-   "offen": 0,
-   "ungeeicht": 2,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "konolfingen": {
-   "offen": 5,
-   "ungeeicht": 10,
-   "falsch": 0
-  },
-  "mob__chamby": {
-   "offen": 0,
-   "ungeeicht": 5,
+   "offen": 7,
+   "ungeeicht": 8,
    "falsch": 0
   },
   "mob__montbovon": {
    "offen": 1,
-   "ungeeicht": 3,
-   "falsch": 0
-  },
-  "mob__montreux": {
-   "offen": 4,
-   "ungeeicht": 3,
-   "falsch": 0
-  },
-  "mob__zweisimmen": {
-   "offen": 2,
-   "ungeeicht": 4,
-   "falsch": 0
-  },
-  "neuchatel": {
-   "offen": 0,
-   "ungeeicht": 1,
-   "falsch": 0
-  },
-  "olten": {
-   "offen": 2,
-   "ungeeicht": 218,
+   "ungeeicht": 2,
    "falsch": 0
   },
   "region": {
-   "offen": 34,
-   "ungeeicht": 13,
+   "offen": 38,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "region_mob": {
-   "offen": 18,
-   "ungeeicht": 3,
+   "offen": 23,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "region_ne": {
-   "offen": 8,
-   "ungeeicht": 2,
+   "offen": 10,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "region_szu": {
    "offen": 12,
-   "ungeeicht": 3,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "region_vereina": {
-   "offen": 2,
-   "ungeeicht": 5,
+   "offen": 3,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "solothurn": {
-   "offen": 28,
-   "ungeeicht": 21,
+   "offen": 30,
+   "ungeeicht": 17,
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 9,
-   "ungeeicht": 8,
+   "offen": 11,
+   "ungeeicht": 4,
    "falsch": 0
   },
   "thun": {
    "offen": 2,
-   "ungeeicht": 2,
-   "falsch": 0
-  },
-  "vereina__klosters_platz": {
-   "offen": 0,
-   "ungeeicht": 8,
-   "falsch": 0
-  },
-  "vereina__sagliains": {
-   "offen": 0,
-   "ungeeicht": 6,
-   "falsch": 0
-  },
-  "zofingen": {
-   "offen": 0,
-   "ungeeicht": 4,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "ins": {
@@ -138,9 +95,49 @@
    "ungeeicht": 2,
    "falsch": 0
   },
-  "rothrist": {
+  "mob__chamby": {
    "offen": 1,
+   "ungeeicht": 4,
+   "falsch": 0
+  },
+  "mob__montreux": {
+   "offen": 4,
+   "ungeeicht": 1,
+   "falsch": 0
+  },
+  "mob__zweisimmen": {
+   "offen": 6,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "olten": {
+   "offen": 2,
+   "ungeeicht": 205,
+   "falsch": 0
+  },
+  "rothrist": {
+   "offen": 2,
    "ungeeicht": 7,
+   "falsch": 0
+  },
+  "vereina__klosters_platz": {
+   "offen": 0,
+   "ungeeicht": 4,
+   "falsch": 0
+  },
+  "vereina__sagliains": {
+   "offen": 0,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "zofingen": {
+   "offen": 1,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "olten_hammer": {
+   "offen": 1,
+   "ungeeicht": 0,
    "falsch": 0
   }
  },
@@ -163,9 +160,9 @@
   },
   "cornaux": {
    "am": "2026-10-15T18:41:03.346Z",
-   "offen": 1,
+   "offen": 3,
    "je_plan": {
-    "region_ne": 1
+    "region_ne": 3
    },
    "falsch": []
   },
@@ -177,12 +174,21 @@
    },
    "falsch": []
   },
+  "olten_hammer": {
+   "am": "2026-10-13T15:36:48.749Z",
+   "offen": 2,
+   "je_plan": {
+    "olten_hammer": 1,
+    "region": 1
+   },
+   "falsch": []
+  },
   "rothrist": {
    "am": "2026-10-29T20:01:28.854Z",
-   "offen": 4,
+   "offen": 6,
    "je_plan": {
-    "region": 3,
-    "rothrist": 1
+    "region": 4,
+    "rothrist": 2
    },
    "falsch": []
   },
@@ -193,41 +199,1532 @@
     "thun": 2
    },
    "falsch": []
+  },
+  "zofingen": {
+   "am": "2026-10-14T09:35:00.931Z",
+   "offen": 1,
+   "je_plan": {
+    "zofingen": 1
+   },
+   "falsch": []
   }
  },
  "plan_geaendert": {
   "aarau": false,
-  "basel": false,
-  "bern": false,
-  "ins": false,
-  "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
-  "mob__montbovon": false,
-  "mob__montreux": false,
   "mob__zweisimmen": false,
-  "murten": false,
-  "neuchatel": false,
-  "olten": false,
   "olten_hammer": false,
   "region": false,
   "region_mob": false,
   "region_ne": false,
-  "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
+  "zofingen": false,
+  "basel": false,
+  "bern": false,
+  "ins": false,
+  "kerzers": false,
+  "mob__montbovon": false,
+  "mob__montreux": false,
+  "murten": false,
+  "neuchatel": false,
+  "olten": false,
+  "region_szu": false,
   "thun": false,
   "vereina__klosters_platz": false,
-  "vereina__sagliains": false,
-  "zofingen": false
+  "vereina__sagliains": false
  },
  "neu_falsch": [],
- "neu_gemessen": [],
+ "neu_gemessen": [
+  {
+   "schluessel": "aarau:GGk:2718:163",
+   "plan": "aarau",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 2718.4,
+   "y": 162.8,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "aarau:GGk:2718:136",
+   "plan": "aarau",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 2717.5,
+   "y": 136.4,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "aarau:GGk:878:307",
+   "plan": "aarau",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 878.1,
+   "y": 306.8,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "konolfingen:GGk:609:235",
+   "plan": "konolfingen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 608.7,
+   "y": 234.8,
+   "bahnhof": "konolfingen"
+  },
+  {
+   "schluessel": "konolfingen:GGk:372:283",
+   "plan": "konolfingen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 372.1,
+   "y": 282.8,
+   "bahnhof": "konolfingen"
+  },
+  {
+   "schluessel": "mob__chamby:GGk:502:110",
+   "plan": "mob__chamby",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 501.6,
+   "y": 110.0,
+   "bahnhof": "chamby"
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:782:254",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 781.6,
+   "y": 254.0,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:548:158",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 547.8,
+   "y": 158.0,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:548:182",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 548.0,
+   "y": 182.0,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:490:230",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 490.2,
+   "y": 230.0,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "olten_hammer:GGk:929:158",
+   "plan": "olten_hammer",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 929.1,
+   "y": 158.0,
+   "bahnhof": "olten_hammer"
+  },
+  {
+   "schluessel": "region:GGk:-756:783",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": -756.4,
+   "y": 782.6,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "region:GGk:-160:509",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": -160.2,
+   "y": 509.3,
+   "bahnhof": "olten_hammer"
+  },
+  {
+   "schluessel": "region:GGk:3405:-508",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 3404.8,
+   "y": -507.9,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "region:GGk:2632:-447",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 2631.9,
+   "y": -447.4,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "region_mob:GGk:831:-1221",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 830.9,
+   "y": -1221.1,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:726:-1235",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 725.6,
+   "y": -1234.6,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:728:-1225",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 728.3,
+   "y": -1224.9,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:710:-1199",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 710.1,
+   "y": -1199.2,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:606:-65",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 606.3,
+   "y": -65.1,
+   "bahnhof": "lenk_im_simmental"
+  },
+  {
+   "schluessel": "region_ne:GGk:354:-1507",
+   "plan": "region_ne",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 353.5,
+   "y": -1507.4,
+   "bahnhof": "cornaux"
+  },
+  {
+   "schluessel": "region_ne:GGk:404:-1468",
+   "plan": "region_ne",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 403.7,
+   "y": -1468.4,
+   "bahnhof": "cornaux"
+  },
+  {
+   "schluessel": "region_vereina:GGk:-275:-355",
+   "plan": "region_vereina",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": -275.4,
+   "y": -355.3,
+   "bahnhof": "klosters_selfranga"
+  },
+  {
+   "schluessel": "rothrist:GGk:722:256",
+   "plan": "rothrist",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 721.6,
+   "y": 256.4,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "solothurn:GGk:863:270",
+   "plan": "solothurn",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 863.1,
+   "y": 269.6,
+   "bahnhof": "solothurn"
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GGk:345:193",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 345.1,
+   "y": 193.1,
+   "bahnhof": "zurich_giesshubel"
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GGk:392:110",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 392.0,
+   "y": 110.0,
+   "bahnhof": "zurich_giesshubel"
+  },
+  {
+   "schluessel": "zofingen:GGk:343:134",
+   "plan": "zofingen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 342.9,
+   "y": 134.0,
+   "bahnhof": "zofingen"
+  }
+ ],
  "neu_ungeeicht": [],
- "neu_pins": [],
- "behoben": [],
+ "neu_pins": [
+  {
+   "schluessel": "pin:uyuegakpencttc2e6isq",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel uyue: Solothurn: Perron auf Gleis, «gerader Knubbel» von Gl. 10 her (Linie ohne OSM-ID, ID1c)",
+   "x": 1175.4,
+   "y": 504.9,
+   "bahnhof": "solothurn"
+  }
+ ],
+ "behoben": [
+  {
+   "schluessel": "aarau:GG:2129:379",
+   "plan": "aarau",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 32 px aufeinander",
+   "x": 2129.1,
+   "y": 378.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:GG:3126:211",
+   "plan": "aarau",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 30 px aufeinander",
+   "x": 3125.9,
+   "y": 210.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:GG:3168:235",
+   "plan": "aarau",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 12 px aufeinander",
+   "x": 3167.6,
+   "y": 234.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:GG:2980:283",
+   "plan": "aarau",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 20 px aufeinander",
+   "x": 2979.5,
+   "y": 282.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:GG:2583:211",
+   "plan": "aarau",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 83 px aufeinander",
+   "x": 2583.1,
+   "y": 210.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:GG:1336:307",
+   "plan": "aarau",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 14 px aufeinander",
+   "x": 1335.5,
+   "y": 306.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:492:494",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 28 px aufeinander",
+   "x": 492.1,
+   "y": 494.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:2498:470",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 18 px aufeinander",
+   "x": 2498.5,
+   "y": 470.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:422:518",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 26 px aufeinander",
+   "x": 421.8,
+   "y": 518.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1742:614",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 58 px aufeinander",
+   "x": 1742.5,
+   "y": 614.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1766:542",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 13 px aufeinander",
+   "x": 1766.1,
+   "y": 542.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1625:422",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 23 px aufeinander",
+   "x": 1625.0,
+   "y": 422.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1576:422",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 64 px aufeinander",
+   "x": 1576.1,
+   "y": 422.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:790:441",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 30 px aufeinander",
+   "x": 789.9,
+   "y": 440.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1725:446",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 24 px aufeinander",
+   "x": 1725.1,
+   "y": 446.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1818:470",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 20 px aufeinander",
+   "x": 1817.5,
+   "y": 470.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1462:422",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 60 px aufeinander",
+   "x": 1461.5,
+   "y": 422.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1726:398",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 68 px aufeinander",
+   "x": 1725.6,
+   "y": 398.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1683:566",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 221 px aufeinander",
+   "x": 1683.2,
+   "y": 566.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:627:441",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 152 px aufeinander",
+   "x": 626.9,
+   "y": 440.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1486:246",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 94 px aufeinander",
+   "x": 1486.2,
+   "y": 246.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:741:201",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 135 px aufeinander",
+   "x": 741.2,
+   "y": 201.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:622:518",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 104 px aufeinander",
+   "x": 622.3,
+   "y": 518.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1854:446",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 21 px aufeinander",
+   "x": 1853.5,
+   "y": 446.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1851:470",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 23 px aufeinander",
+   "x": 1850.8,
+   "y": 470.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:521:566",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 31 px aufeinander",
+   "x": 520.6,
+   "y": 566.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GG:1606:614",
+   "plan": "basel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 215 px aufeinander",
+   "x": 1606.1,
+   "y": 614.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1500:110",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 38 px aufeinander",
+   "x": 1500.0,
+   "y": 110.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1136:590",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 128 px aufeinander",
+   "x": 1136.1,
+   "y": 590.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1112:590",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 80 px aufeinander",
+   "x": 1112.0,
+   "y": 590.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1232:613",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 28 px aufeinander",
+   "x": 1232.4,
+   "y": 613.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1112:590",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 80 px aufeinander",
+   "x": 1112.0,
+   "y": 590.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1880:398",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 15 px aufeinander",
+   "x": 1879.9,
+   "y": 398.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1779:326",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 83 px aufeinander",
+   "x": 1779.4,
+   "y": 326.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1884:470",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 27 px aufeinander",
+   "x": 1883.5,
+   "y": 470.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1746:326",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 15 px aufeinander",
+   "x": 1745.7,
+   "y": 326.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1287:134",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 69 px aufeinander",
+   "x": 1287.3,
+   "y": 134.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1670:518",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 48 px aufeinander",
+   "x": 1670.5,
+   "y": 517.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1725:518",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 16 px aufeinander",
+   "x": 1724.8,
+   "y": 518.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1658:422",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 25 px aufeinander",
+   "x": 1658.1,
+   "y": 422.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1650:590",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 35 px aufeinander",
+   "x": 1650.2,
+   "y": 590.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1010:182",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 18 px aufeinander",
+   "x": 1009.7,
+   "y": 182.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:905:254",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 54 px aufeinander",
+   "x": 904.8,
+   "y": 254.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:3031:398",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 59 px aufeinander",
+   "x": 3030.6,
+   "y": 398.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:2125:614",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 58 px aufeinander",
+   "x": 2125.4,
+   "y": 614.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1791:398",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 58 px aufeinander",
+   "x": 1790.8,
+   "y": 398.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1760:419",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 143 px aufeinander",
+   "x": 1759.6,
+   "y": 419.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1791:398",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 58 px aufeinander",
+   "x": 1790.8,
+   "y": 398.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1845:470",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 50 px aufeinander",
+   "x": 1844.9,
+   "y": 470.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1794:470",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 53 px aufeinander",
+   "x": 1793.5,
+   "y": 470.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1659:542",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 26 px aufeinander",
+   "x": 1659.0,
+   "y": 542.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GG:1704:493",
+   "plan": "bern",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 52 px aufeinander",
+   "x": 1704.0,
+   "y": 492.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "kerzers:GG:-39:-67",
+   "plan": "kerzers",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 44 px aufeinander",
+   "x": -38.6,
+   "y": -66.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "kerzers:GG:35:61",
+   "plan": "kerzers",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 44 px aufeinander",
+   "x": 35.1,
+   "y": 60.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "konolfingen:GG:595:211",
+   "plan": "konolfingen",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 49 px aufeinander",
+   "x": 595.0,
+   "y": 210.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "konolfingen:GG:408:259",
+   "plan": "konolfingen",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 18 px aufeinander",
+   "x": 408.5,
+   "y": 258.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "mob__chamby:GG:487:110",
+   "plan": "mob__chamby",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 16 px aufeinander",
+   "x": 487.4,
+   "y": 110.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "mob__montbovon:GG:274:110",
+   "plan": "mob__montbovon",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 40 px aufeinander",
+   "x": 274.1,
+   "y": 110.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "mob__montreux:GG:497:258",
+   "plan": "mob__montreux",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 13 px aufeinander",
+   "x": 497.2,
+   "y": 258.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "mob__montreux:GG:512:259",
+   "plan": "mob__montreux",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 27 px aufeinander",
+   "x": 511.9,
+   "y": 259.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "mob__zweisimmen:GG:242:206",
+   "plan": "mob__zweisimmen",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 15 px aufeinander",
+   "x": 241.6,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "neuchatel:GG:899:206",
+   "plan": "neuchatel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 21 px aufeinander",
+   "x": 898.9,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:716:350",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 16 px aufeinander",
+   "x": 715.5,
+   "y": 350.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:269:158",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 13 px aufeinander",
+   "x": 268.8,
+   "y": 158.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:467:326",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 26 px aufeinander",
+   "x": 467.4,
+   "y": 326.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:775:278",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 16 px aufeinander",
+   "x": 775.0,
+   "y": 278.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:810:302",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 13 px aufeinander",
+   "x": 809.7,
+   "y": 302.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:313:182",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 35 px aufeinander",
+   "x": 312.9,
+   "y": 182.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:939:350",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 35 px aufeinander",
+   "x": 939.3,
+   "y": 350.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:398:302",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 31 px aufeinander",
+   "x": 397.7,
+   "y": 302.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:871:254",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 58 px aufeinander",
+   "x": 871.0,
+   "y": 254.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:1325:289",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 210 px aufeinander",
+   "x": 1325.4,
+   "y": 289.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:1304:301",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 182 px aufeinander",
+   "x": 1304.3,
+   "y": 301.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:1238:287",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 275 px aufeinander",
+   "x": 1237.6,
+   "y": 287.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GG:1215:302",
+   "plan": "olten",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 246 px aufeinander",
+   "x": 1215.1,
+   "y": 302.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:39:1377",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 16 px aufeinander",
+   "x": 39.3,
+   "y": 1377.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:-1666:479",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 77 px aufeinander",
+   "x": -1665.9,
+   "y": 478.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:-1706:475",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 13 px aufeinander",
+   "x": -1706.4,
+   "y": 474.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:-16:374",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 16 px aufeinander",
+   "x": -16.0,
+   "y": 374.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:55:111",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 15 px aufeinander",
+   "x": 54.6,
+   "y": 111.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:34:338",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 14 px aufeinander",
+   "x": 34.4,
+   "y": 337.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:29:-51",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 88 px aufeinander",
+   "x": 29.1,
+   "y": -51.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:34:-42",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 77 px aufeinander",
+   "x": 34.1,
+   "y": -42.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:28:-14",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 115 px aufeinander",
+   "x": 28.3,
+   "y": -14.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:35:-5",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 103 px aufeinander",
+   "x": 34.6,
+   "y": -5.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:3576:-488",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 13 px aufeinander",
+   "x": 3576.4,
+   "y": -487.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:3348:-488",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 36 px aufeinander",
+   "x": 3348.4,
+   "y": -487.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GG:147:-212",
+   "plan": "region",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 93 px aufeinander",
+   "x": 146.7,
+   "y": -212.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GG:-4425:2559",
+   "plan": "region_mob",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 13 px aufeinander",
+   "x": -4424.8,
+   "y": 2559.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GG:-2588:-482",
+   "plan": "region_mob",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 18 px aufeinander",
+   "x": -2588.0,
+   "y": -481.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GG:-2099:2517",
+   "plan": "region_mob",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 50 px aufeinander",
+   "x": -2099.1,
+   "y": 2517.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GG:-1414:263",
+   "plan": "region_ne",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 12 px aufeinander",
+   "x": -1414.5,
+   "y": 262.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GG:432:-1550",
+   "plan": "region_ne",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 15 px aufeinander",
+   "x": 432.2,
+   "y": -1549.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_szu:GG:569:76",
+   "plan": "region_szu",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 18 px aufeinander",
+   "x": 569.0,
+   "y": 76.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_szu:GG:562:54",
+   "plan": "region_szu",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 31 px aufeinander",
+   "x": 562.5,
+   "y": 53.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_szu:GG:546:86",
+   "plan": "region_szu",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 28 px aufeinander",
+   "x": 546.2,
+   "y": 86.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:GG:-699:-570",
+   "plan": "region_vereina",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 22 px aufeinander",
+   "x": -698.9,
+   "y": -570.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:GG:-731:-577",
+   "plan": "region_vereina",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 22 px aufeinander",
+   "x": -730.8,
+   "y": -576.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:GG:-732:-577",
+   "plan": "region_vereina",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 19 px aufeinander",
+   "x": -731.8,
+   "y": -577.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:GG:947:397",
+   "plan": "region_vereina",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 19 px aufeinander",
+   "x": 947.0,
+   "y": 396.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:GG:958:387",
+   "plan": "region_vereina",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 21 px aufeinander",
+   "x": 958.0,
+   "y": 386.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GG:855:184",
+   "plan": "solothurn",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 17 px aufeinander",
+   "x": 855.1,
+   "y": 184.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GG:1413:160",
+   "plan": "solothurn",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 12 px aufeinander",
+   "x": 1412.7,
+   "y": 160.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GG:1434:160",
+   "plan": "solothurn",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 26 px aufeinander",
+   "x": 1433.6,
+   "y": 160.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GG:1496:184",
+   "plan": "solothurn",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 57 px aufeinander",
+   "x": 1495.6,
+   "y": 184.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GG:414:200",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 41 px aufeinander",
+   "x": 413.7,
+   "y": 200.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GG:398:147",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 75 px aufeinander",
+   "x": 397.7,
+   "y": 147.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GG:360:224",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 65 px aufeinander",
+   "x": 359.7,
+   "y": 224.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GG:469:248",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 71 px aufeinander",
+   "x": 469.1,
+   "y": 248.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "thun:GG:571:206",
+   "plan": "thun",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 28 px aufeinander",
+   "x": 570.9,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "thun:GG:322:206",
+   "plan": "thun",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 19 px aufeinander",
+   "x": 321.5,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "vereina__klosters_platz:GG:388:134",
+   "plan": "vereina__klosters_platz",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 50 px aufeinander",
+   "x": 387.8,
+   "y": 134.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "vereina__klosters_platz:GG:310:158",
+   "plan": "vereina__klosters_platz",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 43 px aufeinander",
+   "x": 310.3,
+   "y": 158.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "vereina__klosters_platz:GG:314:158",
+   "plan": "vereina__klosters_platz",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 50 px aufeinander",
+   "x": 313.9,
+   "y": 158.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "vereina__klosters_platz:GG:301:158",
+   "plan": "vereina__klosters_platz",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 61 px aufeinander",
+   "x": 301.1,
+   "y": 158.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "vereina__sagliains:GG:264:123",
+   "plan": "vereina__sagliains",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 14 px aufeinander",
+   "x": 264.3,
+   "y": 123.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "vereina__sagliains:GG:297:184",
+   "plan": "vereina__sagliains",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 43 px aufeinander",
+   "x": 296.8,
+   "y": 184.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "vereina__sagliains:GG:323:160",
+   "plan": "vereina__sagliains",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 48 px aufeinander",
+   "x": 323.0,
+   "y": 160.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "zofingen:GG:427:134",
+   "plan": "zofingen",
+   "regel": "GG",
+   "art": "Gleis auf Gleis",
+   "text": "zwei Gleise 23 px aufeinander",
+   "x": 426.9,
+   "y": 134.0,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []

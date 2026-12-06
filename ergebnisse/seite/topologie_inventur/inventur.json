@@ -1,15 +1,14 @@
 {
- "offen": 640,
+ "offen": 550,
  "ausnahmen": 0,
  "je_art": {
-  "Gleis auf Gleis": 125,
   "lose Enden": 75,
   "Kreuzungen": 125,
   "Fahrwege wie OSM": 297,
+  "Gleis auf Gleis": 35,
   "Weichen-Orte": 18
  },
  "je_regel": {
-  "GG": 119,
   "GE": 68,
   "GS": 109,
   "HT1": 24,
@@ -18,102 +17,36 @@
   "HT5": 208,
   "HT3": 5,
   "HT7": 2,
+  "GGk": 28,
   "HT8b": 8,
-  "Pin": 54
+  "Pin": 55
  },
  "je_plan": {
-  "aarau": 33,
-  "basel": 100,
-  "bern": 49,
-  "kerzers": 2,
+  "aarau": 30,
+  "basel": 79,
+  "bern": 24,
   "konolfingen": 15,
-  "mob__chamby": 5,
-  "mob__montbovon": 4,
-  "mob__montreux": 7,
-  "mob__zweisimmen": 6,
-  "neuchatel": 1,
-  "olten": 220,
-  "region": 47,
-  "region_mob": 21,
+  "mob__montbovon": 3,
+  "region": 38,
+  "region_mob": 23,
   "region_ne": 10,
-  "region_szu": 15,
-  "region_vereina": 7,
-  "solothurn": 49,
-  "szu__zurich_giesshubel": 17,
-  "thun": 4,
-  "vereina__klosters_platz": 8,
-  "vereina__sagliains": 6,
-  "zofingen": 4,
+  "region_szu": 12,
+  "region_vereina": 3,
+  "solothurn": 47,
+  "szu__zurich_giesshubel": 15,
+  "thun": 2,
   "ins": 2,
-  "rothrist": 8
+  "mob__chamby": 5,
+  "mob__montreux": 5,
+  "mob__zweisimmen": 9,
+  "olten": 207,
+  "rothrist": 9,
+  "vereina__klosters_platz": 4,
+  "vereina__sagliains": 3,
+  "zofingen": 4,
+  "olten_hammer": 1
  },
  "zeilen": [
-  {
-   "schluessel": "aarau:GG:2129:379",
-   "plan": "aarau",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 32 px aufeinander",
-   "x": 2129.1,
-   "y": 378.8,
-   "status": "offen",
-   "nr": 133
-  },
-  {
-   "schluessel": "aarau:GG:3126:211",
-   "plan": "aarau",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 30 px aufeinander",
-   "x": 3125.9,
-   "y": 210.8,
-   "status": "offen",
-   "nr": 136
-  },
-  {
-   "schluessel": "aarau:GG:3168:235",
-   "plan": "aarau",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 12 px aufeinander",
-   "x": 3167.6,
-   "y": 234.7,
-   "status": "offen",
-   "nr": 137
-  },
-  {
-   "schluessel": "aarau:GG:2980:283",
-   "plan": "aarau",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 20 px aufeinander",
-   "x": 2979.5,
-   "y": 282.8,
-   "status": "offen",
-   "nr": 135
-  },
-  {
-   "schluessel": "aarau:GG:2583:211",
-   "plan": "aarau",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 83 px aufeinander",
-   "x": 2583.1,
-   "y": 210.8,
-   "status": "offen",
-   "nr": 134
-  },
-  {
-   "schluessel": "aarau:GG:1336:307",
-   "plan": "aarau",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 14 px aufeinander",
-   "x": 1335.5,
-   "y": 306.8,
-   "status": "offen",
-   "nr": 132
-  },
   {
    "schluessel": "aarau:GE:2998:142",
    "plan": "aarau",
@@ -123,7 +56,7 @@
    "x": 2998.1,
    "y": 142.5,
    "status": "offen",
-   "nr": 577
+   "nr": 487
   },
   {
    "schluessel": "aarau:GE:2724:136",
@@ -134,7 +67,7 @@
    "x": 2723.5,
    "y": 136.4,
    "status": "offen",
-   "nr": 576
+   "nr": 486
   },
   {
    "schluessel": "aarau:GE:2712:163",
@@ -145,7 +78,7 @@
    "x": 2712.4,
    "y": 162.8,
    "status": "offen",
-   "nr": 575
+   "nr": 485
   },
   {
    "schluessel": "aarau:GE:800:307",
@@ -156,7 +89,7 @@
    "x": 800.2,
    "y": 306.8,
    "status": "offen",
-   "nr": 573
+   "nr": 483
   },
   {
    "schluessel": "aarau:GE:846:307",
@@ -167,7 +100,7 @@
    "x": 846.1,
    "y": 306.8,
    "status": "offen",
-   "nr": 574
+   "nr": 484
   },
   {
    "schluessel": "basel:GS:1615:398",
@@ -896,237 +829,6 @@
    "nr": 64
   },
   {
-   "schluessel": "basel:GG:492:494",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 28 px aufeinander",
-   "x": 492.1,
-   "y": 494.0,
-   "status": "offen",
-   "nr": 139
-  },
-  {
-   "schluessel": "basel:GG:2498:470",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 18 px aufeinander",
-   "x": 2498.5,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 158
-  },
-  {
-   "schluessel": "basel:GG:422:518",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 26 px aufeinander",
-   "x": 421.8,
-   "y": 518.0,
-   "status": "offen",
-   "nr": 138
-  },
-  {
-   "schluessel": "basel:GG:1742:614",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 58 px aufeinander",
-   "x": 1742.5,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 153
-  },
-  {
-   "schluessel": "basel:GG:1766:542",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": 1766.1,
-   "y": 542.0,
-   "status": "offen",
-   "nr": 154
-  },
-  {
-   "schluessel": "basel:GG:1625:422",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 23 px aufeinander",
-   "x": 1625.0,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 149
-  },
-  {
-   "schluessel": "basel:GG:1576:422",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 64 px aufeinander",
-   "x": 1576.1,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 147
-  },
-  {
-   "schluessel": "basel:GG:790:441",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 30 px aufeinander",
-   "x": 789.9,
-   "y": 440.9,
-   "status": "offen",
-   "nr": 144
-  },
-  {
-   "schluessel": "basel:GG:1725:446",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 24 px aufeinander",
-   "x": 1725.1,
-   "y": 446.0,
-   "status": "offen",
-   "nr": 151
-  },
-  {
-   "schluessel": "basel:GG:1818:470",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 20 px aufeinander",
-   "x": 1817.5,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 155
-  },
-  {
-   "schluessel": "basel:GG:1462:422",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 60 px aufeinander",
-   "x": 1461.5,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 145
-  },
-  {
-   "schluessel": "basel:GG:1726:398",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 68 px aufeinander",
-   "x": 1725.6,
-   "y": 398.0,
-   "status": "offen",
-   "nr": 152
-  },
-  {
-   "schluessel": "basel:GG:1683:566",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 221 px aufeinander",
-   "x": 1683.2,
-   "y": 566.0,
-   "status": "offen",
-   "nr": 150
-  },
-  {
-   "schluessel": "basel:GG:627:441",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 152 px aufeinander",
-   "x": 626.9,
-   "y": 440.9,
-   "status": "offen",
-   "nr": 142
-  },
-  {
-   "schluessel": "basel:GG:1486:246",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 94 px aufeinander",
-   "x": 1486.2,
-   "y": 246.4,
-   "status": "offen",
-   "nr": 146
-  },
-  {
-   "schluessel": "basel:GG:741:201",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 135 px aufeinander",
-   "x": 741.2,
-   "y": 201.1,
-   "status": "offen",
-   "nr": 143
-  },
-  {
-   "schluessel": "basel:GG:622:518",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 104 px aufeinander",
-   "x": 622.3,
-   "y": 518.0,
-   "status": "offen",
-   "nr": 141
-  },
-  {
-   "schluessel": "basel:GG:1854:446",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 21 px aufeinander",
-   "x": 1853.5,
-   "y": 446.0,
-   "status": "offen",
-   "nr": 157
-  },
-  {
-   "schluessel": "basel:GG:1851:470",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 23 px aufeinander",
-   "x": 1850.8,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 156
-  },
-  {
-   "schluessel": "basel:GG:521:566",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 31 px aufeinander",
-   "x": 520.6,
-   "y": 566.0,
-   "status": "offen",
-   "nr": 140
-  },
-  {
-   "schluessel": "basel:GG:1606:614",
-   "plan": "basel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 215 px aufeinander",
-   "x": 1606.1,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 148
-  },
-  {
    "schluessel": "basel:GE:1390:302",
    "plan": "basel",
    "regel": "GE",
@@ -1135,7 +837,7 @@
    "x": 1389.7,
    "y": 302.0,
    "status": "offen",
-   "nr": 582
+   "nr": 492
   },
   {
    "schluessel": "basel:GE:451:494",
@@ -1146,7 +848,7 @@
    "x": 450.7,
    "y": 494.0,
    "status": "offen",
-   "nr": 579
+   "nr": 489
   },
   {
    "schluessel": "basel:GE:2395:490",
@@ -1157,7 +859,7 @@
    "x": 2395.4,
    "y": 489.5,
    "status": "offen",
-   "nr": 589
+   "nr": 499
   },
   {
    "schluessel": "basel:GE:782:374",
@@ -1168,7 +870,7 @@
    "x": 782.1,
    "y": 374.0,
    "status": "offen",
-   "nr": 581
+   "nr": 491
   },
   {
    "schluessel": "basel:GE:1498:619",
@@ -1179,7 +881,7 @@
    "x": 1498.1,
    "y": 619.2,
    "status": "offen",
-   "nr": 584
+   "nr": 494
   },
   {
    "schluessel": "basel:GE:1485:584",
@@ -1190,7 +892,7 @@
    "x": 1484.8,
    "y": 583.9,
    "status": "offen",
-   "nr": 583
+   "nr": 493
   },
   {
    "schluessel": "basel:GE:2561:465",
@@ -1201,7 +903,7 @@
    "x": 2561.1,
    "y": 464.8,
    "status": "offen",
-   "nr": 590
+   "nr": 500
   },
   {
    "schluessel": "basel:GE:704:170",
@@ -1212,7 +914,7 @@
    "x": 704.5,
    "y": 169.6,
    "status": "offen",
-   "nr": 580
+   "nr": 490
   },
   {
    "schluessel": "basel:GE:1888:323",
@@ -1223,7 +925,7 @@
    "x": 1888.0,
    "y": 323.1,
    "status": "offen",
-   "nr": 587
+   "nr": 497
   },
   {
    "schluessel": "basel:GE:1979:1046",
@@ -1234,7 +936,7 @@
    "x": 1979.3,
    "y": 1045.5,
    "status": "offen",
-   "nr": 588
+   "nr": 498
   },
   {
    "schluessel": "basel:GE:276:518",
@@ -1245,7 +947,7 @@
    "x": 276.3,
    "y": 518.0,
    "status": "offen",
-   "nr": 578
+   "nr": 488
   },
   {
    "schluessel": "basel:GE:1866:657",
@@ -1256,7 +958,7 @@
    "x": 1865.9,
    "y": 656.9,
    "status": "offen",
-   "nr": 586
+   "nr": 496
   },
   {
    "schluessel": "basel:GE:1855:1046",
@@ -1267,7 +969,7 @@
    "x": 1855.1,
    "y": 1045.5,
    "status": "offen",
-   "nr": 585
+   "nr": 495
   },
   {
    "schluessel": "bern:GS:1185:590",
@@ -1435,281 +1137,6 @@
    "nr": 88
   },
   {
-   "schluessel": "bern:GG:1500:110",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 38 px aufeinander",
-   "x": 1500.0,
-   "y": 110.0,
-   "status": "offen",
-   "nr": 166
-  },
-  {
-   "schluessel": "bern:GG:1136:590",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 128 px aufeinander",
-   "x": 1136.1,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 163
-  },
-  {
-   "schluessel": "bern:GG:1112:590",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 80 px aufeinander",
-   "x": 1112.0,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 161
-  },
-  {
-   "schluessel": "bern:GG:1232:613",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 28 px aufeinander",
-   "x": 1232.4,
-   "y": 613.0,
-   "status": "offen",
-   "nr": 164
-  },
-  {
-   "schluessel": "bern:GG:1112:590",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 80 px aufeinander",
-   "x": 1112.0,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 162
-  },
-  {
-   "schluessel": "bern:GG:1880:398",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 15 px aufeinander",
-   "x": 1879.9,
-   "y": 398.0,
-   "status": "offen",
-   "nr": 180
-  },
-  {
-   "schluessel": "bern:GG:1779:326",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 83 px aufeinander",
-   "x": 1779.4,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 175
-  },
-  {
-   "schluessel": "bern:GG:1884:470",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 27 px aufeinander",
-   "x": 1883.5,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 181
-  },
-  {
-   "schluessel": "bern:GG:1746:326",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 15 px aufeinander",
-   "x": 1745.7,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 173
-  },
-  {
-   "schluessel": "bern:GG:1287:134",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 69 px aufeinander",
-   "x": 1287.3,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 165
-  },
-  {
-   "schluessel": "bern:GG:1670:518",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 48 px aufeinander",
-   "x": 1670.5,
-   "y": 517.6,
-   "status": "offen",
-   "nr": 170
-  },
-  {
-   "schluessel": "bern:GG:1725:518",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 16 px aufeinander",
-   "x": 1724.8,
-   "y": 518.0,
-   "status": "offen",
-   "nr": 172
-  },
-  {
-   "schluessel": "bern:GG:1658:422",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 25 px aufeinander",
-   "x": 1658.1,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 168
-  },
-  {
-   "schluessel": "bern:GG:1650:590",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 35 px aufeinander",
-   "x": 1650.2,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 167
-  },
-  {
-   "schluessel": "bern:GG:1010:182",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 18 px aufeinander",
-   "x": 1009.7,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 160
-  },
-  {
-   "schluessel": "bern:GG:905:254",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 54 px aufeinander",
-   "x": 904.8,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 159
-  },
-  {
-   "schluessel": "bern:GG:3031:398",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 59 px aufeinander",
-   "x": 3030.6,
-   "y": 398.0,
-   "status": "offen",
-   "nr": 183
-  },
-  {
-   "schluessel": "bern:GG:2125:614",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 58 px aufeinander",
-   "x": 2125.4,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 182
-  },
-  {
-   "schluessel": "bern:GG:1791:398",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 58 px aufeinander",
-   "x": 1790.8,
-   "y": 398.0,
-   "status": "offen",
-   "nr": 176
-  },
-  {
-   "schluessel": "bern:GG:1760:419",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 143 px aufeinander",
-   "x": 1759.6,
-   "y": 419.0,
-   "status": "offen",
-   "nr": 174
-  },
-  {
-   "schluessel": "bern:GG:1791:398",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 58 px aufeinander",
-   "x": 1790.8,
-   "y": 398.0,
-   "status": "offen",
-   "nr": 177
-  },
-  {
-   "schluessel": "bern:GG:1845:470",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 50 px aufeinander",
-   "x": 1844.9,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 179
-  },
-  {
-   "schluessel": "bern:GG:1794:470",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 53 px aufeinander",
-   "x": 1793.5,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 178
-  },
-  {
-   "schluessel": "bern:GG:1659:542",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 26 px aufeinander",
-   "x": 1659.0,
-   "y": 542.0,
-   "status": "offen",
-   "nr": 169
-  },
-  {
-   "schluessel": "bern:GG:1704:493",
-   "plan": "bern",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 52 px aufeinander",
-   "x": 1704.0,
-   "y": 492.6,
-   "status": "offen",
-   "nr": 171
-  },
-  {
    "schluessel": "bern:GE:1250:62",
    "plan": "bern",
    "regel": "GE",
@@ -1718,7 +1145,7 @@
    "x": 1250.5,
    "y": 62.0,
    "status": "offen",
-   "nr": 596
+   "nr": 506
   },
   {
    "schluessel": "bern:GE:1247:27",
@@ -1729,7 +1156,7 @@
    "x": 1247.0,
    "y": 27.4,
    "status": "offen",
-   "nr": 595
+   "nr": 505
   },
   {
    "schluessel": "bern:GE:1990:368",
@@ -1740,7 +1167,7 @@
    "x": 1990.3,
    "y": 367.9,
    "status": "offen",
-   "nr": 599
+   "nr": 509
   },
   {
    "schluessel": "bern:GE:955:230",
@@ -1751,7 +1178,7 @@
    "x": 955.0,
    "y": 230.0,
    "status": "offen",
-   "nr": 592
+   "nr": 502
   },
   {
    "schluessel": "bern:GE:1180:350",
@@ -1762,7 +1189,7 @@
    "x": 1179.9,
    "y": 350.0,
    "status": "offen",
-   "nr": 594
+   "nr": 504
   },
   {
    "schluessel": "bern:GE:860:302",
@@ -1773,7 +1200,7 @@
    "x": 860.0,
    "y": 302.0,
    "status": "offen",
-   "nr": 591
+   "nr": 501
   },
   {
    "schluessel": "bern:GE:1777:302",
@@ -1784,7 +1211,7 @@
    "x": 1777.0,
    "y": 302.0,
    "status": "offen",
-   "nr": 598
+   "nr": 508
   },
   {
    "schluessel": "bern:GE:1006:206",
@@ -1795,7 +1222,7 @@
    "x": 1005.9,
    "y": 206.0,
    "status": "offen",
-   "nr": 593
+   "nr": 503
   },
   {
    "schluessel": "bern:GE:1318:108",
@@ -1806,51 +1233,7 @@
    "x": 1318.2,
    "y": 107.5,
    "status": "offen",
-   "nr": 597
-  },
-  {
-   "schluessel": "kerzers:GG:-39:-67",
-   "plan": "kerzers",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 44 px aufeinander",
-   "x": -38.6,
-   "y": -66.8,
-   "status": "offen",
-   "nr": 184
-  },
-  {
-   "schluessel": "kerzers:GG:35:61",
-   "plan": "kerzers",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 44 px aufeinander",
-   "x": 35.1,
-   "y": 60.8,
-   "status": "offen",
-   "nr": 185
-  },
-  {
-   "schluessel": "konolfingen:GG:595:211",
-   "plan": "konolfingen",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 49 px aufeinander",
-   "x": 595.0,
-   "y": 210.8,
-   "status": "offen",
-   "nr": 187
-  },
-  {
-   "schluessel": "konolfingen:GG:408:259",
-   "plan": "konolfingen",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 18 px aufeinander",
-   "x": 408.5,
-   "y": 258.8,
-   "status": "offen",
-   "nr": 186
+   "nr": 507
   },
   {
    "schluessel": "konolfingen:GE:372:283",
@@ -1861,29 +1244,7 @@
    "x": 372.1,
    "y": 282.8,
    "status": "offen",
-   "nr": 600
-  },
-  {
-   "schluessel": "mob__chamby:GG:487:110",
-   "plan": "mob__chamby",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 16 px aufeinander",
-   "x": 487.4,
-   "y": 110.0,
-   "status": "offen",
-   "nr": 188
-  },
-  {
-   "schluessel": "mob__montbovon:GG:274:110",
-   "plan": "mob__montbovon",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 40 px aufeinander",
-   "x": 274.1,
-   "y": 110.0,
-   "status": "offen",
-   "nr": 189
+   "nr": 510
   },
   {
    "schluessel": "mob__montbovon:GE:323:-10",
@@ -1894,337 +1255,7 @@
    "x": 322.8,
    "y": -10.0,
    "status": "offen",
-   "nr": 601
-  },
-  {
-   "schluessel": "mob__montreux:GG:497:258",
-   "plan": "mob__montreux",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": 497.2,
-   "y": 258.4,
-   "status": "offen",
-   "nr": 190
-  },
-  {
-   "schluessel": "mob__montreux:GG:512:259",
-   "plan": "mob__montreux",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 27 px aufeinander",
-   "x": 511.9,
-   "y": 259.4,
-   "status": "offen",
-   "nr": 191
-  },
-  {
-   "schluessel": "mob__zweisimmen:GG:242:206",
-   "plan": "mob__zweisimmen",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 15 px aufeinander",
-   "x": 241.6,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 192
-  },
-  {
-   "schluessel": "neuchatel:GG:899:206",
-   "plan": "neuchatel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 21 px aufeinander",
-   "x": 898.9,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 193
-  },
-  {
-   "schluessel": "olten:GG:716:350",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 16 px aufeinander",
-   "x": 715.5,
-   "y": 350.0,
-   "status": "offen",
-   "nr": 198
-  },
-  {
-   "schluessel": "olten:GG:269:158",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": 268.8,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 194
-  },
-  {
-   "schluessel": "olten:GG:467:326",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 26 px aufeinander",
-   "x": 467.4,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 197
-  },
-  {
-   "schluessel": "olten:GG:775:278",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 16 px aufeinander",
-   "x": 775.0,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 199
-  },
-  {
-   "schluessel": "olten:GG:810:302",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": 809.7,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 200
-  },
-  {
-   "schluessel": "olten:GG:313:182",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 35 px aufeinander",
-   "x": 312.9,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 195
-  },
-  {
-   "schluessel": "olten:GG:939:350",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 35 px aufeinander",
-   "x": 939.3,
-   "y": 350.0,
-   "status": "offen",
-   "nr": 202
-  },
-  {
-   "schluessel": "olten:GG:398:302",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 31 px aufeinander",
-   "x": 397.7,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 196
-  },
-  {
-   "schluessel": "olten:GG:871:254",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 58 px aufeinander",
-   "x": 871.0,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 201
-  },
-  {
-   "schluessel": "olten:GG:1325:289",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 210 px aufeinander",
-   "x": 1325.4,
-   "y": 289.2,
-   "status": "offen",
-   "nr": 206
-  },
-  {
-   "schluessel": "olten:GG:1304:301",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 182 px aufeinander",
-   "x": 1304.3,
-   "y": 301.3,
-   "status": "offen",
-   "nr": 205
-  },
-  {
-   "schluessel": "olten:GG:1238:287",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 275 px aufeinander",
-   "x": 1237.6,
-   "y": 287.4,
-   "status": "offen",
-   "nr": 204
-  },
-  {
-   "schluessel": "olten:GG:1215:302",
-   "plan": "olten",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 246 px aufeinander",
-   "x": 1215.1,
-   "y": 302.4,
-   "status": "offen",
-   "nr": 203
-  },
-  {
-   "schluessel": "region:GG:39:1377",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 16 px aufeinander",
-   "x": 39.3,
-   "y": 1377.3,
-   "status": "offen",
-   "nr": 215
-  },
-  {
-   "schluessel": "region:GG:-1666:479",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 77 px aufeinander",
-   "x": -1665.9,
-   "y": 478.6,
-   "status": "offen",
-   "nr": 208
-  },
-  {
-   "schluessel": "region:GG:-1706:475",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": -1706.4,
-   "y": 474.6,
-   "status": "offen",
-   "nr": 207
-  },
-  {
-   "schluessel": "region:GG:-16:374",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 16 px aufeinander",
-   "x": -16.0,
-   "y": 374.3,
-   "status": "offen",
-   "nr": 209
-  },
-  {
-   "schluessel": "region:GG:55:111",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 15 px aufeinander",
-   "x": 54.6,
-   "y": 111.2,
-   "status": "offen",
-   "nr": 216
-  },
-  {
-   "schluessel": "region:GG:34:338",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 14 px aufeinander",
-   "x": 34.4,
-   "y": 337.9,
-   "status": "offen",
-   "nr": 213
-  },
-  {
-   "schluessel": "region:GG:29:-51",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 88 px aufeinander",
-   "x": 29.1,
-   "y": -51.4,
-   "status": "offen",
-   "nr": 211
-  },
-  {
-   "schluessel": "region:GG:34:-42",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 77 px aufeinander",
-   "x": 34.1,
-   "y": -42.5,
-   "status": "offen",
-   "nr": 212
-  },
-  {
-   "schluessel": "region:GG:28:-14",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 115 px aufeinander",
-   "x": 28.3,
-   "y": -14.5,
-   "status": "offen",
-   "nr": 210
-  },
-  {
-   "schluessel": "region:GG:35:-5",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 103 px aufeinander",
-   "x": 34.6,
-   "y": -5.0,
-   "status": "offen",
-   "nr": 214
-  },
-  {
-   "schluessel": "region:GG:3576:-488",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": 3576.4,
-   "y": -487.7,
-   "status": "offen",
-   "nr": 219
-  },
-  {
-   "schluessel": "region:GG:3348:-488",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 36 px aufeinander",
-   "x": 3348.4,
-   "y": -487.8,
-   "status": "offen",
-   "nr": 218
-  },
-  {
-   "schluessel": "region:GG:147:-212",
-   "plan": "region",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 93 px aufeinander",
-   "x": 146.7,
-   "y": -212.5,
-   "status": "offen",
-   "nr": 217
+   "nr": 511
   },
   {
    "schluessel": "region:GE:24:753",
@@ -2235,7 +1266,7 @@
    "x": 24.3,
    "y": 752.7,
    "status": "offen",
-   "nr": 605
+   "nr": 515
   },
   {
    "schluessel": "region:GE:3522:-516",
@@ -2246,7 +1277,7 @@
    "x": 3522.3,
    "y": -516.4,
    "status": "offen",
-   "nr": 609
+   "nr": 519
   },
   {
    "schluessel": "region:GE:3402:-508",
@@ -2257,7 +1288,7 @@
    "x": 3402.3,
    "y": -507.9,
    "status": "offen",
-   "nr": 608
+   "nr": 518
   },
   {
    "schluessel": "region:GE:2599:-447",
@@ -2268,7 +1299,7 @@
    "x": 2599.2,
    "y": -447.4,
    "status": "offen",
-   "nr": 606
+   "nr": 516
   },
   {
    "schluessel": "region:GE:2618:-447",
@@ -2279,7 +1310,7 @@
    "x": 2618.5,
    "y": -447.4,
    "status": "offen",
-   "nr": 607
+   "nr": 517
   },
   {
    "schluessel": "region:GE:-249:-1285",
@@ -2290,7 +1321,7 @@
    "x": -249.0,
    "y": -1285.0,
    "status": "offen",
-   "nr": 602
+   "nr": 512
   },
   {
    "schluessel": "region:GE:-16:-1297",
@@ -2301,7 +1332,7 @@
    "x": -15.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 603
+   "nr": 513
   },
   {
    "schluessel": "region:GE:-6:-1297",
@@ -2312,40 +1343,7 @@
    "x": -5.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 604
-  },
-  {
-   "schluessel": "region_mob:GG:-4425:2559",
-   "plan": "region_mob",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 13 px aufeinander",
-   "x": -4424.8,
-   "y": 2559.1,
-   "status": "offen",
-   "nr": 220
-  },
-  {
-   "schluessel": "region_mob:GG:-2588:-482",
-   "plan": "region_mob",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 18 px aufeinander",
-   "x": -2588.0,
-   "y": -481.8,
-   "status": "offen",
-   "nr": 221
-  },
-  {
-   "schluessel": "region_mob:GG:-2099:2517",
-   "plan": "region_mob",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 50 px aufeinander",
-   "x": -2099.1,
-   "y": 2517.4,
-   "status": "offen",
-   "nr": 222
+   "nr": 514
   },
   {
    "schluessel": "region_mob:GE:-3238:582",
@@ -2356,7 +1354,7 @@
    "x": -3237.5,
    "y": 582.1,
    "status": "offen",
-   "nr": 612
+   "nr": 522
   },
   {
    "schluessel": "region_mob:GE:-2546:-516",
@@ -2367,7 +1365,7 @@
    "x": -2545.5,
    "y": -515.5,
    "status": "offen",
-   "nr": 613
+   "nr": 523
   },
   {
    "schluessel": "region_mob:GE:-4236:2766",
@@ -2378,7 +1376,7 @@
    "x": -4235.6,
    "y": 2766.3,
    "status": "offen",
-   "nr": 610
+   "nr": 520
   },
   {
    "schluessel": "region_mob:GE:-3487:766",
@@ -2389,29 +1387,7 @@
    "x": -3487.2,
    "y": 765.8,
    "status": "offen",
-   "nr": 611
-  },
-  {
-   "schluessel": "region_ne:GG:-1414:263",
-   "plan": "region_ne",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 12 px aufeinander",
-   "x": -1414.5,
-   "y": 262.8,
-   "status": "offen",
-   "nr": 223
-  },
-  {
-   "schluessel": "region_ne:GG:432:-1550",
-   "plan": "region_ne",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 15 px aufeinander",
-   "x": 432.2,
-   "y": -1549.7,
-   "status": "offen",
-   "nr": 224
+   "nr": 521
   },
   {
    "schluessel": "region_ne:GE:479:-1520",
@@ -2422,7 +1398,7 @@
    "x": 479.2,
    "y": -1519.8,
    "status": "offen",
-   "nr": 615
+   "nr": 525
   },
   {
    "schluessel": "region_ne:GE:2970:1028",
@@ -2433,7 +1409,7 @@
    "x": 2969.9,
    "y": 1027.5,
    "status": "offen",
-   "nr": 616
+   "nr": 526
   },
   {
    "schluessel": "region_ne:GE:-3331:2674",
@@ -2444,40 +1420,7 @@
    "x": -3330.9,
    "y": 2673.8,
    "status": "offen",
-   "nr": 614
-  },
-  {
-   "schluessel": "region_szu:GG:569:76",
-   "plan": "region_szu",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 18 px aufeinander",
-   "x": 569.0,
-   "y": 76.0,
-   "status": "offen",
-   "nr": 227
-  },
-  {
-   "schluessel": "region_szu:GG:562:54",
-   "plan": "region_szu",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 31 px aufeinander",
-   "x": 562.5,
-   "y": 53.8,
-   "status": "offen",
-   "nr": 226
-  },
-  {
-   "schluessel": "region_szu:GG:546:86",
-   "plan": "region_szu",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 28 px aufeinander",
-   "x": 546.2,
-   "y": 86.1,
-   "status": "offen",
-   "nr": 225
+   "nr": 524
   },
   {
    "schluessel": "region_szu:GE:520:76",
@@ -2488,7 +1431,7 @@
    "x": 519.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 618
+   "nr": 528
   },
   {
    "schluessel": "region_szu:GE:546:65",
@@ -2499,7 +1442,7 @@
    "x": 546.3,
    "y": 64.9,
    "status": "offen",
-   "nr": 621
+   "nr": 531
   },
   {
    "schluessel": "region_szu:GE:555:29",
@@ -2510,7 +1453,7 @@
    "x": 554.7,
    "y": 28.8,
    "status": "offen",
-   "nr": 622
+   "nr": 532
   },
   {
    "schluessel": "region_szu:GE:503:76",
@@ -2521,7 +1464,7 @@
    "x": 502.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 617
+   "nr": 527
   },
   {
    "schluessel": "region_szu:GE:534:68",
@@ -2532,7 +1475,7 @@
    "x": 533.5,
    "y": 67.6,
    "status": "offen",
-   "nr": 619
+   "nr": 529
   },
   {
    "schluessel": "region_szu:GE:534:70",
@@ -2543,62 +1486,7 @@
    "x": 533.5,
    "y": 70.5,
    "status": "offen",
-   "nr": 620
-  },
-  {
-   "schluessel": "region_vereina:GG:-699:-570",
-   "plan": "region_vereina",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 22 px aufeinander",
-   "x": -698.9,
-   "y": -570.1,
-   "status": "offen",
-   "nr": 230
-  },
-  {
-   "schluessel": "region_vereina:GG:-731:-577",
-   "plan": "region_vereina",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 22 px aufeinander",
-   "x": -730.8,
-   "y": -576.8,
-   "status": "offen",
-   "nr": 229
-  },
-  {
-   "schluessel": "region_vereina:GG:-732:-577",
-   "plan": "region_vereina",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 19 px aufeinander",
-   "x": -731.8,
-   "y": -577.4,
-   "status": "offen",
-   "nr": 228
-  },
-  {
-   "schluessel": "region_vereina:GG:947:397",
-   "plan": "region_vereina",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 19 px aufeinander",
-   "x": 947.0,
-   "y": 396.7,
-   "status": "offen",
-   "nr": 231
-  },
-  {
-   "schluessel": "region_vereina:GG:958:387",
-   "plan": "region_vereina",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 21 px aufeinander",
-   "x": 958.0,
-   "y": 386.6,
-   "status": "offen",
-   "nr": 232
+   "nr": 530
   },
   {
    "schluessel": "region_vereina:GE:-430:-444",
@@ -2609,51 +1497,7 @@
    "x": -429.8,
    "y": -444.4,
    "status": "offen",
-   "nr": 623
-  },
-  {
-   "schluessel": "solothurn:GG:855:184",
-   "plan": "solothurn",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 17 px aufeinander",
-   "x": 855.1,
-   "y": 184.4,
-   "status": "offen",
-   "nr": 233
-  },
-  {
-   "schluessel": "solothurn:GG:1413:160",
-   "plan": "solothurn",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 12 px aufeinander",
-   "x": 1412.7,
-   "y": 160.3,
-   "status": "offen",
-   "nr": 234
-  },
-  {
-   "schluessel": "solothurn:GG:1434:160",
-   "plan": "solothurn",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 26 px aufeinander",
-   "x": 1433.6,
-   "y": 160.4,
-   "status": "offen",
-   "nr": 235
-  },
-  {
-   "schluessel": "solothurn:GG:1496:184",
-   "plan": "solothurn",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 57 px aufeinander",
-   "x": 1495.6,
-   "y": 184.4,
-   "status": "offen",
-   "nr": 236
+   "nr": 533
   },
   {
    "schluessel": "solothurn:GE:1384:458",
@@ -2664,7 +1508,7 @@
    "x": 1384.1,
    "y": 458.0,
    "status": "offen",
-   "nr": 634
+   "nr": 544
   },
   {
    "schluessel": "solothurn:GE:1363:458",
@@ -2675,7 +1519,7 @@
    "x": 1363.2,
    "y": 458.0,
    "status": "offen",
-   "nr": 633
+   "nr": 543
   },
   {
    "schluessel": "solothurn:GE:1121:392",
@@ -2686,7 +1530,7 @@
    "x": 1120.6,
    "y": 392.0,
    "status": "offen",
-   "nr": 630
+   "nr": 540
   },
   {
    "schluessel": "solothurn:GE:841:270",
@@ -2697,7 +1541,7 @@
    "x": 840.7,
    "y": 269.6,
    "status": "offen",
-   "nr": 625
+   "nr": 535
   },
   {
    "schluessel": "solothurn:GE:941:506",
@@ -2708,7 +1552,7 @@
    "x": 941.2,
    "y": 506.0,
    "status": "offen",
-   "nr": 627
+   "nr": 537
   },
   {
    "schluessel": "solothurn:GE:1031:482",
@@ -2719,7 +1563,7 @@
    "x": 1031.4,
    "y": 482.0,
    "status": "offen",
-   "nr": 628
+   "nr": 538
   },
   {
    "schluessel": "solothurn:GE:1154:482",
@@ -2730,7 +1574,7 @@
    "x": 1154.5,
    "y": 482.0,
    "status": "offen",
-   "nr": 631
+   "nr": 541
   },
   {
    "schluessel": "solothurn:GE:1160:86",
@@ -2741,7 +1585,7 @@
    "x": 1159.8,
    "y": 86.0,
    "status": "offen",
-   "nr": 632
+   "nr": 542
   },
   {
    "schluessel": "solothurn:GE:1112:86",
@@ -2752,7 +1596,7 @@
    "x": 1111.6,
    "y": 86.0,
    "status": "offen",
-   "nr": 629
+   "nr": 539
   },
   {
    "schluessel": "solothurn:GE:825:243",
@@ -2763,7 +1607,7 @@
    "x": 824.6,
    "y": 243.4,
    "status": "offen",
-   "nr": 624
+   "nr": 534
   },
   {
    "schluessel": "solothurn:GE:905:243",
@@ -2774,51 +1618,7 @@
    "x": 905.0,
    "y": 243.4,
    "status": "offen",
-   "nr": 626
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GG:414:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 41 px aufeinander",
-   "x": 413.7,
-   "y": 200.0,
-   "status": "offen",
-   "nr": 239
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GG:398:147",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 75 px aufeinander",
-   "x": 397.7,
-   "y": 147.2,
-   "status": "offen",
-   "nr": 238
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GG:360:224",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 65 px aufeinander",
-   "x": 359.7,
-   "y": 224.0,
-   "status": "offen",
-   "nr": 237
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GG:469:248",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 71 px aufeinander",
-   "x": 469.1,
-   "y": 248.0,
-   "status": "offen",
-   "nr": 240
+   "nr": 536
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:296:200",
@@ -2829,7 +1629,7 @@
    "x": 295.7,
    "y": 200.0,
    "status": "offen",
-   "nr": 636
+   "nr": 546
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:255:200",
@@ -2840,7 +1640,7 @@
    "x": 255.3,
    "y": 200.0,
    "status": "offen",
-   "nr": 635
+   "nr": 545
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:180",
@@ -2851,7 +1651,7 @@
    "x": 328.5,
    "y": 180.1,
    "status": "offen",
-   "nr": 637
+   "nr": 547
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:187",
@@ -2862,29 +1662,7 @@
    "x": 328.5,
    "y": 186.8,
    "status": "offen",
-   "nr": 638
-  },
-  {
-   "schluessel": "thun:GG:571:206",
-   "plan": "thun",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 28 px aufeinander",
-   "x": 570.9,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 242
-  },
-  {
-   "schluessel": "thun:GG:322:206",
-   "plan": "thun",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 19 px aufeinander",
-   "x": 321.5,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 241
+   "nr": 548
   },
   {
    "schluessel": "thun:GE:825:434",
@@ -2895,7 +1673,7 @@
    "x": 824.9,
    "y": 434.0,
    "status": "offen",
-   "nr": 640
+   "nr": 550
   },
   {
    "schluessel": "thun:GE:778:408",
@@ -2906,95 +1684,7 @@
    "x": 777.6,
    "y": 407.6,
    "status": "offen",
-   "nr": 639
-  },
-  {
-   "schluessel": "vereina__klosters_platz:GG:388:134",
-   "plan": "vereina__klosters_platz",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 50 px aufeinander",
-   "x": 387.8,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 246
-  },
-  {
-   "schluessel": "vereina__klosters_platz:GG:310:158",
-   "plan": "vereina__klosters_platz",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 43 px aufeinander",
-   "x": 310.3,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 244
-  },
-  {
-   "schluessel": "vereina__klosters_platz:GG:314:158",
-   "plan": "vereina__klosters_platz",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 50 px aufeinander",
-   "x": 313.9,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 245
-  },
-  {
-   "schluessel": "vereina__klosters_platz:GG:301:158",
-   "plan": "vereina__klosters_platz",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 61 px aufeinander",
-   "x": 301.1,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 243
-  },
-  {
-   "schluessel": "vereina__sagliains:GG:264:123",
-   "plan": "vereina__sagliains",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 14 px aufeinander",
-   "x": 264.3,
-   "y": 123.2,
-   "status": "offen",
-   "nr": 247
-  },
-  {
-   "schluessel": "vereina__sagliains:GG:297:184",
-   "plan": "vereina__sagliains",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 43 px aufeinander",
-   "x": 296.8,
-   "y": 184.4,
-   "status": "offen",
-   "nr": 248
-  },
-  {
-   "schluessel": "vereina__sagliains:GG:323:160",
-   "plan": "vereina__sagliains",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 48 px aufeinander",
-   "x": 323.0,
-   "y": 160.4,
-   "status": "offen",
-   "nr": 249
-  },
-  {
-   "schluessel": "zofingen:GG:427:134",
-   "plan": "zofingen",
-   "regel": "GG",
-   "art": "Gleis auf Gleis",
-   "text": "zwei Gleise 23 px aufeinander",
-   "x": 426.9,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 250
+   "nr": 549
   },
   {
    "schluessel": "aarau:HT1:2542:211",
@@ -3005,7 +1695,7 @@
    "x": 2541.5,
    "y": 210.8,
    "status": "offen",
-   "nr": 287
+   "nr": 197
   },
   {
    "schluessel": "aarau:HT1:2145:379",
@@ -3016,7 +1706,7 @@
    "x": 2145.0,
    "y": 378.8,
    "status": "offen",
-   "nr": 286
+   "nr": 196
   },
   {
    "schluessel": "aarau:HT1:2678:235",
@@ -3027,7 +1717,7 @@
    "x": 2677.7,
    "y": 234.8,
    "status": "offen",
-   "nr": 288
+   "nr": 198
   },
   {
    "schluessel": "aarau:HT2:3147:331",
@@ -3038,7 +1728,7 @@
    "x": 3147.2,
    "y": 330.8,
    "status": "offen",
-   "nr": 292
+   "nr": 202
   },
   {
    "schluessel": "aarau:HT2:836:235",
@@ -3049,7 +1739,7 @@
    "x": 836.5,
    "y": 234.8,
    "status": "offen",
-   "nr": 289
+   "nr": 199
   },
   {
    "schluessel": "aarau:HT2:887:307",
@@ -3060,7 +1750,7 @@
    "x": 887.1,
    "y": 306.8,
    "status": "offen",
-   "nr": 291
+   "nr": 201
   },
   {
    "schluessel": "aarau:HT2:864:283",
@@ -3071,7 +1761,7 @@
    "x": 864.2,
    "y": 282.8,
    "status": "offen",
-   "nr": 290
+   "nr": 200
   },
   {
    "schluessel": "aarau:HT4:2524:235",
@@ -3082,7 +1772,7 @@
    "x": 2523.8,
    "y": 234.8,
    "status": "offen",
-   "nr": 293
+   "nr": 203
   },
   {
    "schluessel": "aarau:HT5:1587:243",
@@ -3093,7 +1783,7 @@
    "x": 1586.9,
    "y": 242.9,
    "status": "offen",
-   "nr": 296
+   "nr": 206
   },
   {
    "schluessel": "aarau:HT5:1587:267",
@@ -3104,7 +1794,7 @@
    "x": 1586.9,
    "y": 266.9,
    "status": "offen",
-   "nr": 297
+   "nr": 207
   },
   {
    "schluessel": "aarau:HT5:1606:291",
@@ -3115,7 +1805,7 @@
    "x": 1605.5,
    "y": 290.9,
    "status": "offen",
-   "nr": 300
+   "nr": 210
   },
   {
    "schluessel": "aarau:HT5:1607:195",
@@ -3126,7 +1816,7 @@
    "x": 1606.6,
    "y": 194.9,
    "status": "offen",
-   "nr": 301
+   "nr": 211
   },
   {
    "schluessel": "aarau:HT5:1590:207",
@@ -3137,7 +1827,7 @@
    "x": 1590.0,
    "y": 206.9,
    "status": "offen",
-   "nr": 298
+   "nr": 208
   },
   {
    "schluessel": "aarau:HT5:1696:219",
@@ -3148,7 +1838,7 @@
    "x": 1695.8,
    "y": 218.9,
    "status": "offen",
-   "nr": 302
+   "nr": 212
   },
   {
    "schluessel": "aarau:HT5:1590:219",
@@ -3159,7 +1849,7 @@
    "x": 1590.0,
    "y": 218.9,
    "status": "offen",
-   "nr": 299
+   "nr": 209
   },
   {
    "schluessel": "aarau:HT5:1096:207",
@@ -3170,7 +1860,7 @@
    "x": 1095.5,
    "y": 206.9,
    "status": "offen",
-   "nr": 295
+   "nr": 205
   },
   {
    "schluessel": "aarau:HT5:849:206",
@@ -3181,7 +1871,7 @@
    "x": 848.6,
    "y": 205.9,
    "status": "offen",
-   "nr": 294
+   "nr": 204
   },
   {
    "schluessel": "ins:HT5:1017:206",
@@ -3192,7 +1882,7 @@
    "x": 1016.8,
    "y": 206.0,
    "status": "offen",
-   "nr": 304
+   "nr": 214
   },
   {
    "schluessel": "ins:HT5:854:210",
@@ -3203,7 +1893,7 @@
    "x": 853.5,
    "y": 209.9,
    "status": "offen",
-   "nr": 303
+   "nr": 213
   },
   {
    "schluessel": "konolfingen:HT2:362:307",
@@ -3214,7 +1904,7 @@
    "x": 361.5,
    "y": 306.8,
    "status": "offen",
-   "nr": 306
+   "nr": 216
   },
   {
    "schluessel": "konolfingen:HT2:348:331",
@@ -3225,7 +1915,7 @@
    "x": 347.7,
    "y": 330.8,
    "status": "offen",
-   "nr": 305
+   "nr": 215
   },
   {
    "schluessel": "konolfingen:HT5:719:187",
@@ -3236,7 +1926,7 @@
    "x": 719.3,
    "y": 186.8,
    "status": "offen",
-   "nr": 312
+   "nr": 222
   },
   {
    "schluessel": "konolfingen:HT5:569:259",
@@ -3247,7 +1937,7 @@
    "x": 568.7,
    "y": 258.8,
    "status": "offen",
-   "nr": 308
+   "nr": 218
   },
   {
    "schluessel": "konolfingen:HT5:643:187",
@@ -3258,7 +1948,7 @@
    "x": 643.4,
    "y": 186.8,
    "status": "offen",
-   "nr": 309
+   "nr": 219
   },
   {
    "schluessel": "konolfingen:HT5:438:307",
@@ -3269,7 +1959,7 @@
    "x": 438.2,
    "y": 306.8,
    "status": "offen",
-   "nr": 307
+   "nr": 217
   },
   {
    "schluessel": "konolfingen:HT5:645:271",
@@ -3280,7 +1970,7 @@
    "x": 644.6,
    "y": 270.8,
    "status": "offen",
-   "nr": 310
+   "nr": 220
   },
   {
    "schluessel": "konolfingen:HT5:645:259",
@@ -3291,7 +1981,7 @@
    "x": 644.6,
    "y": 258.8,
    "status": "offen",
-   "nr": 311
+   "nr": 221
   },
   {
    "schluessel": "mob__chamby:HT1:358:134",
@@ -3302,7 +1992,7 @@
    "x": 358.1,
    "y": 134.0,
    "status": "offen",
-   "nr": 313
+   "nr": 223
   },
   {
    "schluessel": "mob__chamby:HT2:496:110",
@@ -3313,7 +2003,7 @@
    "x": 495.6,
    "y": 110.0,
    "status": "offen",
-   "nr": 314
+   "nr": 224
   },
   {
    "schluessel": "mob__chamby:HT4:418:110",
@@ -3324,7 +2014,7 @@
    "x": 417.7,
    "y": 110.0,
    "status": "offen",
-   "nr": 315
+   "nr": 225
   },
   {
    "schluessel": "mob__chamby:HT5:356:134",
@@ -3335,7 +2025,7 @@
    "x": 356.0,
    "y": 134.0,
    "status": "offen",
-   "nr": 316
+   "nr": 226
   },
   {
    "schluessel": "mob__montbovon:HT1:245:190",
@@ -3346,7 +2036,7 @@
    "x": 245.2,
    "y": 189.8,
    "status": "offen",
-   "nr": 317
+   "nr": 227
   },
   {
    "schluessel": "mob__montbovon:HT1:254:110",
@@ -3357,7 +2047,7 @@
    "x": 254.0,
    "y": 110.0,
    "status": "offen",
-   "nr": 318
+   "nr": 228
   },
   {
    "schluessel": "mob__montreux:HT2:508:145",
@@ -3368,7 +2058,7 @@
    "x": 508.5,
    "y": 144.8,
    "status": "offen",
-   "nr": 319
+   "nr": 229
   },
   {
    "schluessel": "mob__zweisimmen:HT2:386:230",
@@ -3379,7 +2069,7 @@
    "x": 386.2,
    "y": 230.0,
    "status": "offen",
-   "nr": 321
+   "nr": 231
   },
   {
    "schluessel": "mob__zweisimmen:HT2:448:219",
@@ -3390,7 +2080,7 @@
    "x": 448.4,
    "y": 219.2,
    "status": "offen",
-   "nr": 322
+   "nr": 232
   },
   {
    "schluessel": "mob__zweisimmen:HT2:271:230",
@@ -3401,7 +2091,7 @@
    "x": 270.9,
    "y": 230.0,
    "status": "offen",
-   "nr": 320
+   "nr": 230
   },
   {
    "schluessel": "olten:HT1:431:350",
@@ -3412,7 +2102,7 @@
    "x": 430.8,
    "y": 350.0,
    "status": "offen",
-   "nr": 324
+   "nr": 234
   },
   {
    "schluessel": "olten:HT1:481:326",
@@ -3423,7 +2113,7 @@
    "x": 480.6,
    "y": 326.0,
    "status": "offen",
-   "nr": 325
+   "nr": 235
   },
   {
    "schluessel": "olten:HT1:800:326",
@@ -3434,7 +2124,7 @@
    "x": 799.6,
    "y": 326.0,
    "status": "offen",
-   "nr": 326
+   "nr": 236
   },
   {
    "schluessel": "olten:HT1:957:350",
@@ -3445,7 +2135,7 @@
    "x": 956.7,
    "y": 350.0,
    "status": "offen",
-   "nr": 329
+   "nr": 239
   },
   {
    "schluessel": "olten:HT1:382:302",
@@ -3456,7 +2146,7 @@
    "x": 382.1,
    "y": 302.0,
    "status": "offen",
-   "nr": 323
+   "nr": 233
   },
   {
    "schluessel": "olten:HT1:916:182",
@@ -3467,7 +2157,7 @@
    "x": 915.6,
    "y": 182.0,
    "status": "offen",
-   "nr": 328
+   "nr": 238
   },
   {
    "schluessel": "olten:HT1:800:158",
@@ -3478,7 +2168,7 @@
    "x": 800.1,
    "y": 158.0,
    "status": "offen",
-   "nr": 327
+   "nr": 237
   },
   {
    "schluessel": "olten:HT1:1264:230",
@@ -3489,7 +2179,7 @@
    "x": 1263.7,
    "y": 230.0,
    "status": "offen",
-   "nr": 331
+   "nr": 241
   },
   {
    "schluessel": "olten:HT1:1117:206",
@@ -3500,7 +2190,7 @@
    "x": 1117.1,
    "y": 206.0,
    "status": "offen",
-   "nr": 330
+   "nr": 240
   },
   {
    "schluessel": "olten:HT1:1655:350",
@@ -3511,7 +2201,7 @@
    "x": 1655.3,
    "y": 350.0,
    "status": "offen",
-   "nr": 332
+   "nr": 242
   },
   {
    "schluessel": "olten:HT2:957:314",
@@ -3522,7 +2212,7 @@
    "x": 956.9,
    "y": 314.0,
    "status": "offen",
-   "nr": 343
+   "nr": 253
   },
   {
    "schluessel": "olten:HT2:1697:206",
@@ -3533,7 +2223,7 @@
    "x": 1697.1,
    "y": 206.0,
    "status": "offen",
-   "nr": 350
+   "nr": 260
   },
   {
    "schluessel": "olten:HT2:1186:158",
@@ -3544,7 +2234,7 @@
    "x": 1186.0,
    "y": 158.0,
    "status": "offen",
-   "nr": 347
+   "nr": 257
   },
   {
    "schluessel": "olten:HT2:1226:206",
@@ -3555,7 +2245,7 @@
    "x": 1225.7,
    "y": 206.0,
    "status": "offen",
-   "nr": 349
+   "nr": 259
   },
   {
    "schluessel": "olten:HT2:822:168",
@@ -3566,7 +2256,7 @@
    "x": 821.9,
    "y": 168.0,
    "status": "offen",
-   "nr": 340
+   "nr": 250
   },
   {
    "schluessel": "olten:HT2:850:182",
@@ -3577,7 +2267,7 @@
    "x": 850.0,
    "y": 182.0,
    "status": "offen",
-   "nr": 341
+   "nr": 251
   },
   {
    "schluessel": "olten:HT2:864:302",
@@ -3588,7 +2278,7 @@
    "x": 863.9,
    "y": 302.0,
    "status": "offen",
-   "nr": 342
+   "nr": 252
   },
   {
    "schluessel": "olten:HT3:944:326",
@@ -3599,7 +2289,7 @@
    "x": 944.0,
    "y": 326.0,
    "status": "offen",
-   "nr": 357
+   "nr": 267
   },
   {
    "schluessel": "olten:HT2:1068:278",
@@ -3610,7 +2300,7 @@
    "x": 1068.0,
    "y": 278.0,
    "status": "offen",
-   "nr": 345
+   "nr": 255
   },
   {
    "schluessel": "olten:HT2:2106:182",
@@ -3621,7 +2311,7 @@
    "x": 2105.9,
    "y": 182.0,
    "status": "offen",
-   "nr": 352
+   "nr": 262
   },
   {
    "schluessel": "olten:HT2:2139:206",
@@ -3632,7 +2322,7 @@
    "x": 2138.8,
    "y": 206.0,
    "status": "offen",
-   "nr": 353
+   "nr": 263
   },
   {
    "schluessel": "olten:HT2:1733:206",
@@ -3643,7 +2333,7 @@
    "x": 1733.0,
    "y": 206.0,
    "status": "offen",
-   "nr": 351
+   "nr": 261
   },
   {
    "schluessel": "olten:HT3:266:254",
@@ -3654,7 +2344,7 @@
    "x": 266.0,
    "y": 254.0,
    "status": "offen",
-   "nr": 354
+   "nr": 264
   },
   {
    "schluessel": "olten:HT3:1076:206",
@@ -3665,7 +2355,7 @@
    "x": 1076.0,
    "y": 206.0,
    "status": "offen",
-   "nr": 358
+   "nr": 268
   },
   {
    "schluessel": "olten:HT2:966:206",
@@ -3676,7 +2366,7 @@
    "x": 965.9,
    "y": 206.0,
    "status": "offen",
-   "nr": 344
+   "nr": 254
   },
   {
    "schluessel": "olten:HT2:1178:254",
@@ -3687,7 +2377,7 @@
    "x": 1178.0,
    "y": 254.0,
    "status": "offen",
-   "nr": 346
+   "nr": 256
   },
   {
    "schluessel": "olten:HT2:1204:230",
@@ -3698,7 +2388,7 @@
    "x": 1203.9,
    "y": 230.0,
    "status": "offen",
-   "nr": 348
+   "nr": 258
   },
   {
    "schluessel": "olten:HT3:907:182",
@@ -3709,7 +2399,7 @@
    "x": 907.0,
    "y": 182.0,
    "status": "offen",
-   "nr": 356
+   "nr": 266
   },
   {
    "schluessel": "olten:HT3:395:326",
@@ -3720,7 +2410,7 @@
    "x": 394.8,
    "y": 326.0,
    "status": "offen",
-   "nr": 355
+   "nr": 265
   },
   {
    "schluessel": "olten:HT2:354:326",
@@ -3731,7 +2421,7 @@
    "x": 354.3,
    "y": 326.0,
    "status": "offen",
-   "nr": 338
+   "nr": 248
   },
   {
    "schluessel": "olten:HT2:132:326",
@@ -3742,7 +2432,7 @@
    "x": 132.0,
    "y": 326.0,
    "status": "offen",
-   "nr": 333
+   "nr": 243
   },
   {
    "schluessel": "olten:HT2:158:302",
@@ -3753,7 +2443,7 @@
    "x": 157.9,
    "y": 302.0,
    "status": "offen",
-   "nr": 334
+   "nr": 244
   },
   {
    "schluessel": "olten:HT2:166:302",
@@ -3764,7 +2454,7 @@
    "x": 166.0,
    "y": 302.0,
    "status": "offen",
-   "nr": 335
+   "nr": 245
   },
   {
    "schluessel": "olten:HT2:206:254",
@@ -3775,7 +2465,7 @@
    "x": 205.7,
    "y": 254.0,
    "status": "offen",
-   "nr": 336
+   "nr": 246
   },
   {
    "schluessel": "olten:HT2:238:230",
@@ -3786,7 +2476,7 @@
    "x": 237.9,
    "y": 230.0,
    "status": "offen",
-   "nr": 337
+   "nr": 247
   },
   {
    "schluessel": "olten:HT2:454:134",
@@ -3797,7 +2487,7 @@
    "x": 453.7,
    "y": 134.0,
    "status": "offen",
-   "nr": 339
+   "nr": 249
   },
   {
    "schluessel": "olten:HT4:430:164",
@@ -3808,7 +2498,7 @@
    "x": 430.4,
    "y": 164.0,
    "status": "offen",
-   "nr": 359
+   "nr": 269
   },
   {
    "schluessel": "olten:HT4:439:158",
@@ -3819,7 +2509,7 @@
    "x": 438.8,
    "y": 158.0,
    "status": "offen",
-   "nr": 360
+   "nr": 270
   },
   {
    "schluessel": "olten:HT4:996:254",
@@ -3830,7 +2520,7 @@
    "x": 996.2,
    "y": 254.0,
    "status": "offen",
-   "nr": 361
+   "nr": 271
   },
   {
    "schluessel": "olten:HT4:1119:254",
@@ -3841,7 +2531,7 @@
    "x": 1118.9,
    "y": 254.0,
    "status": "offen",
-   "nr": 362
+   "nr": 272
   },
   {
    "schluessel": "olten:HT5:1179:194",
@@ -3852,7 +2542,7 @@
    "x": 1179.4,
    "y": 194.0,
    "status": "offen",
-   "nr": 476
+   "nr": 386
   },
   {
    "schluessel": "olten:HT5:797:254",
@@ -3863,7 +2553,7 @@
    "x": 797.0,
    "y": 254.0,
    "status": "offen",
-   "nr": 434
+   "nr": 344
   },
   {
    "schluessel": "olten:HT5:797:266",
@@ -3874,7 +2564,7 @@
    "x": 797.0,
    "y": 266.0,
    "status": "offen",
-   "nr": 435
+   "nr": 345
   },
   {
    "schluessel": "olten:HT5:325:206",
@@ -3885,7 +2575,7 @@
    "x": 324.6,
    "y": 206.0,
    "status": "offen",
-   "nr": 364
+   "nr": 274
   },
   {
    "schluessel": "olten:HT5:326:218",
@@ -3896,7 +2586,7 @@
    "x": 325.9,
    "y": 218.0,
    "status": "offen",
-   "nr": 368
+   "nr": 278
   },
   {
    "schluessel": "olten:HT5:850:266",
@@ -3907,7 +2597,7 @@
    "x": 849.9,
    "y": 266.0,
    "status": "offen",
-   "nr": 438
+   "nr": 348
   },
   {
    "schluessel": "olten:HT5:326:230",
@@ -3918,7 +2608,7 @@
    "x": 325.9,
    "y": 230.0,
    "status": "offen",
-   "nr": 369
+   "nr": 279
   },
   {
    "schluessel": "olten:HT5:673:254",
@@ -3929,7 +2619,7 @@
    "x": 673.1,
    "y": 254.0,
    "status": "offen",
-   "nr": 423
+   "nr": 333
   },
   {
    "schluessel": "olten:HT5:673:266",
@@ -3940,7 +2630,7 @@
    "x": 673.3,
    "y": 266.0,
    "status": "offen",
-   "nr": 424
+   "nr": 334
   },
   {
    "schluessel": "olten:HT5:408:206",
@@ -3951,7 +2641,7 @@
    "x": 408.5,
    "y": 206.0,
    "status": "offen",
-   "nr": 389
+   "nr": 299
   },
   {
    "schluessel": "olten:HT5:381:218",
@@ -3962,7 +2652,7 @@
    "x": 381.0,
    "y": 218.0,
    "status": "offen",
-   "nr": 383
+   "nr": 293
   },
   {
    "schluessel": "olten:HT5:381:230",
@@ -3973,7 +2663,7 @@
    "x": 381.1,
    "y": 230.0,
    "status": "offen",
-   "nr": 386
+   "nr": 296
   },
   {
    "schluessel": "olten:HT5:1179:182",
@@ -3984,7 +2674,7 @@
    "x": 1179.4,
    "y": 182.0,
    "status": "offen",
-   "nr": 477
+   "nr": 387
   },
   {
    "schluessel": "olten:HT5:850:290",
@@ -3995,7 +2685,7 @@
    "x": 849.9,
    "y": 290.0,
    "status": "offen",
-   "nr": 439
+   "nr": 349
   },
   {
    "schluessel": "olten:HT5:377:182",
@@ -4006,7 +2696,7 @@
    "x": 377.0,
    "y": 182.0,
    "status": "offen",
-   "nr": 374
+   "nr": 284
   },
   {
    "schluessel": "olten:HT5:377:194",
@@ -4017,7 +2707,7 @@
    "x": 377.0,
    "y": 194.0,
    "status": "offen",
-   "nr": 375
+   "nr": 285
   },
   {
    "schluessel": "olten:HT5:325:242",
@@ -4028,7 +2718,7 @@
    "x": 324.6,
    "y": 242.0,
    "status": "offen",
-   "nr": 365
+   "nr": 275
   },
   {
    "schluessel": "olten:HT5:850:302",
@@ -4039,7 +2729,7 @@
    "x": 849.9,
    "y": 302.0,
    "status": "offen",
-   "nr": 440
+   "nr": 350
   },
   {
    "schluessel": "olten:HT5:377:206",
@@ -4050,7 +2740,7 @@
    "x": 377.0,
    "y": 206.0,
    "status": "offen",
-   "nr": 376
+   "nr": 286
   },
   {
    "schluessel": "olten:HT5:533:212",
@@ -4061,7 +2751,7 @@
    "x": 533.0,
    "y": 212.0,
    "status": "offen",
-   "nr": 409
+   "nr": 319
   },
   {
    "schluessel": "olten:HT5:575:242",
@@ -4072,7 +2762,7 @@
    "x": 575.4,
    "y": 242.0,
    "status": "offen",
-   "nr": 417
+   "nr": 327
   },
   {
    "schluessel": "olten:HT5:525:208",
@@ -4083,7 +2773,7 @@
    "x": 524.7,
    "y": 207.8,
    "status": "offen",
-   "nr": 405
+   "nr": 315
   },
   {
    "schluessel": "olten:HT5:538:237",
@@ -4094,7 +2784,7 @@
    "x": 537.5,
    "y": 236.7,
    "status": "offen",
-   "nr": 412
+   "nr": 322
   },
   {
    "schluessel": "olten:HT5:491:218",
@@ -4105,7 +2795,7 @@
    "x": 491.0,
    "y": 218.0,
    "status": "offen",
-   "nr": 396
+   "nr": 306
   },
   {
    "schluessel": "olten:HT5:408:218",
@@ -4116,7 +2806,7 @@
    "x": 408.5,
    "y": 218.0,
    "status": "offen",
-   "nr": 390
+   "nr": 300
   },
   {
    "schluessel": "olten:HT5:408:242",
@@ -4127,7 +2817,7 @@
    "x": 408.5,
    "y": 242.0,
    "status": "offen",
-   "nr": 391
+   "nr": 301
   },
   {
    "schluessel": "olten:HT5:1917:290",
@@ -4138,7 +2828,7 @@
    "x": 1917.4,
    "y": 290.0,
    "status": "offen",
-   "nr": 524
+   "nr": 434
   },
   {
    "schluessel": "olten:HT5:1432:158",
@@ -4149,7 +2839,7 @@
    "x": 1432.4,
    "y": 158.0,
    "status": "offen",
-   "nr": 492
+   "nr": 402
   },
   {
    "schluessel": "olten:HT5:2163:194",
@@ -4160,7 +2850,7 @@
    "x": 2162.9,
    "y": 194.0,
    "status": "offen",
-   "nr": 527
+   "nr": 437
   },
   {
    "schluessel": "olten:HT5:2109:194",
@@ -4171,7 +2861,7 @@
    "x": 2109.1,
    "y": 194.0,
    "status": "offen",
-   "nr": 526
+   "nr": 436
   },
   {
    "schluessel": "olten:HT5:2029:194",
@@ -4182,7 +2872,7 @@
    "x": 2029.3,
    "y": 194.0,
    "status": "offen",
-   "nr": 525
+   "nr": 435
   },
   {
    "schluessel": "olten:HT5:1903:194",
@@ -4193,7 +2883,7 @@
    "x": 1903.2,
    "y": 194.0,
    "status": "offen",
-   "nr": 520
+   "nr": 430
   },
   {
    "schluessel": "olten:HT5:1887:194",
@@ -4204,7 +2894,7 @@
    "x": 1887.2,
    "y": 194.0,
    "status": "offen",
-   "nr": 519
+   "nr": 429
   },
   {
    "schluessel": "olten:HT5:1852:266",
@@ -4215,7 +2905,7 @@
    "x": 1852.4,
    "y": 266.0,
    "status": "offen",
-   "nr": 518
+   "nr": 428
   },
   {
    "schluessel": "olten:HT5:1432:170",
@@ -4226,7 +2916,7 @@
    "x": 1432.4,
    "y": 170.0,
    "status": "offen",
-   "nr": 493
+   "nr": 403
   },
   {
    "schluessel": "olten:HT5:1380:218",
@@ -4237,7 +2927,7 @@
    "x": 1380.0,
    "y": 218.0,
    "status": "offen",
-   "nr": 488
+   "nr": 398
   },
   {
    "schluessel": "olten:HT5:1381:230",
@@ -4248,7 +2938,7 @@
    "x": 1381.2,
    "y": 230.0,
    "status": "offen",
-   "nr": 489
+   "nr": 399
   },
   {
    "schluessel": "olten:HT5:1905:278",
@@ -4259,7 +2949,7 @@
    "x": 1905.3,
    "y": 278.0,
    "status": "offen",
-   "nr": 522
+   "nr": 432
   },
   {
    "schluessel": "olten:HT5:1432:182",
@@ -4270,7 +2960,7 @@
    "x": 1432.4,
    "y": 182.0,
    "status": "offen",
-   "nr": 494
+   "nr": 404
   },
   {
    "schluessel": "olten:HT5:1756:206",
@@ -4281,7 +2971,7 @@
    "x": 1756.2,
    "y": 206.0,
    "status": "offen",
-   "nr": 513
+   "nr": 423
   },
   {
    "schluessel": "olten:HT5:1756:206",
@@ -4292,7 +2982,7 @@
    "x": 1756.2,
    "y": 206.0,
    "status": "offen",
-   "nr": 514
+   "nr": 424
   },
   {
    "schluessel": "olten:HT5:1728:266",
@@ -4303,7 +2993,7 @@
    "x": 1728.5,
    "y": 266.0,
    "status": "offen",
-   "nr": 512
+   "nr": 422
   },
   {
    "schluessel": "olten:HT5:1756:206",
@@ -4314,7 +3004,7 @@
    "x": 1756.2,
    "y": 206.0,
    "status": "offen",
-   "nr": 515
+   "nr": 425
   },
   {
    "schluessel": "olten:HT5:1588:188",
@@ -4325,7 +3015,7 @@
    "x": 1588.4,
    "y": 188.0,
    "status": "offen",
-   "nr": 507
+   "nr": 417
   },
   {
    "schluessel": "olten:HT5:1580:184",
@@ -4336,7 +3026,7 @@
    "x": 1580.1,
    "y": 183.8,
    "status": "offen",
-   "nr": 505
+   "nr": 415
   },
   {
    "schluessel": "olten:HT5:1593:213",
@@ -4347,7 +3037,7 @@
    "x": 1592.8,
    "y": 212.7,
    "status": "offen",
-   "nr": 508
+   "nr": 418
   },
   {
    "schluessel": "olten:HT5:1612:194",
@@ -4358,7 +3048,7 @@
    "x": 1612.4,
    "y": 194.0,
    "status": "offen",
-   "nr": 510
+   "nr": 420
   },
   {
    "schluessel": "olten:HT5:1573:206",
@@ -4369,7 +3059,7 @@
    "x": 1573.4,
    "y": 206.0,
    "status": "offen",
-   "nr": 502
+   "nr": 412
   },
   {
    "schluessel": "olten:HT5:1594:194",
@@ -4380,7 +3070,7 @@
    "x": 1593.8,
    "y": 194.0,
    "status": "offen",
-   "nr": 509
+   "nr": 419
   },
   {
    "schluessel": "olten:HT5:1567:206",
@@ -4391,7 +3081,7 @@
    "x": 1567.3,
    "y": 206.0,
    "status": "offen",
-   "nr": 500
+   "nr": 410
   },
   {
    "schluessel": "olten:HT5:1549:230",
@@ -4402,7 +3092,7 @@
    "x": 1549.4,
    "y": 230.0,
    "status": "offen",
-   "nr": 499
+   "nr": 409
   },
   {
    "schluessel": "olten:HT5:1546:194",
@@ -4413,7 +3103,7 @@
    "x": 1546.3,
    "y": 194.0,
    "status": "offen",
-   "nr": 498
+   "nr": 408
   },
   {
    "schluessel": "olten:HT5:1464:194",
@@ -4424,7 +3114,7 @@
    "x": 1463.9,
    "y": 194.0,
    "status": "offen",
-   "nr": 496
+   "nr": 406
   },
   {
    "schluessel": "olten:HT5:1320:182",
@@ -4435,7 +3125,7 @@
    "x": 1320.0,
    "y": 182.0,
    "status": "offen",
-   "nr": 485
+   "nr": 395
   },
   {
    "schluessel": "olten:HT5:1464:218",
@@ -4446,7 +3136,7 @@
    "x": 1463.9,
    "y": 218.0,
    "status": "offen",
-   "nr": 497
+   "nr": 407
   },
   {
    "schluessel": "olten:HT5:1436:230",
@@ -4457,7 +3147,7 @@
    "x": 1436.4,
    "y": 230.0,
    "status": "offen",
-   "nr": 495
+   "nr": 405
   },
   {
    "schluessel": "olten:HT5:1903:182",
@@ -4468,7 +3158,7 @@
    "x": 1903.2,
    "y": 182.0,
    "status": "offen",
-   "nr": 521
+   "nr": 431
   },
   {
    "schluessel": "olten:HT5:1756:194",
@@ -4479,7 +3169,7 @@
    "x": 1756.2,
    "y": 194.0,
    "status": "offen",
-   "nr": 516
+   "nr": 426
   },
   {
    "schluessel": "olten:HT5:1756:194",
@@ -4490,7 +3180,7 @@
    "x": 1756.2,
    "y": 194.0,
    "status": "offen",
-   "nr": 517
+   "nr": 427
   },
   {
    "schluessel": "olten:HT5:1573:194",
@@ -4501,7 +3191,7 @@
    "x": 1573.4,
    "y": 194.0,
    "status": "offen",
-   "nr": 503
+   "nr": 413
   },
   {
    "schluessel": "olten:HT5:1567:194",
@@ -4512,7 +3202,7 @@
    "x": 1567.3,
    "y": 194.0,
    "status": "offen",
-   "nr": 501
+   "nr": 411
   },
   {
    "schluessel": "olten:HT5:850:250",
@@ -4523,7 +3213,7 @@
    "x": 850.0,
    "y": 250.1,
    "status": "offen",
-   "nr": 443
+   "nr": 353
   },
   {
    "schluessel": "olten:HT5:723:353",
@@ -4534,7 +3224,7 @@
    "x": 723.0,
    "y": 353.0,
    "status": "offen",
-   "nr": 431
+   "nr": 341
   },
   {
    "schluessel": "olten:HT5:751:353",
@@ -4545,7 +3235,7 @@
    "x": 751.0,
    "y": 353.0,
    "status": "offen",
-   "nr": 433
+   "nr": 343
   },
   {
    "schluessel": "olten:HT5:737:353",
@@ -4556,7 +3246,7 @@
    "x": 737.0,
    "y": 353.0,
    "status": "offen",
-   "nr": 432
+   "nr": 342
   },
   {
    "schluessel": "olten:HT5:709:353",
@@ -4567,7 +3257,7 @@
    "x": 709.0,
    "y": 353.0,
    "status": "offen",
-   "nr": 430
+   "nr": 340
   },
   {
    "schluessel": "olten:HT5:377:218",
@@ -4578,7 +3268,7 @@
    "x": 377.0,
    "y": 218.0,
    "status": "offen",
-   "nr": 377
+   "nr": 287
   },
   {
    "schluessel": "olten:HT5:381:314",
@@ -4589,7 +3279,7 @@
    "x": 381.1,
    "y": 314.0,
    "status": "offen",
-   "nr": 387
+   "nr": 297
   },
   {
    "schluessel": "olten:HT5:848:254",
@@ -4600,7 +3290,7 @@
    "x": 847.8,
    "y": 254.0,
    "status": "offen",
-   "nr": 437
+   "nr": 347
   },
   {
    "schluessel": "olten:HT5:832:254",
@@ -4611,7 +3301,7 @@
    "x": 831.8,
    "y": 254.0,
    "status": "offen",
-   "nr": 436
+   "nr": 346
   },
   {
    "schluessel": "olten:HT5:377:230",
@@ -4622,7 +3312,7 @@
    "x": 377.0,
    "y": 230.0,
    "status": "offen",
-   "nr": 378
+   "nr": 288
   },
   {
    "schluessel": "olten:HT5:325:278",
@@ -4633,7 +3323,7 @@
    "x": 324.6,
    "y": 278.0,
    "status": "offen",
-   "nr": 366
+   "nr": 276
   },
   {
    "schluessel": "olten:HT5:326:290",
@@ -4644,7 +3334,7 @@
    "x": 325.9,
    "y": 290.0,
    "status": "offen",
-   "nr": 370
+   "nr": 280
   },
   {
    "schluessel": "olten:HT5:850:338",
@@ -4655,7 +3345,7 @@
    "x": 849.9,
    "y": 338.0,
    "status": "offen",
-   "nr": 441
+   "nr": 351
   },
   {
    "schluessel": "olten:HT5:326:302",
@@ -4666,7 +3356,7 @@
    "x": 325.9,
    "y": 302.0,
    "status": "offen",
-   "nr": 371
+   "nr": 281
   },
   {
    "schluessel": "olten:HT5:377:242",
@@ -4677,7 +3367,7 @@
    "x": 377.0,
    "y": 242.0,
    "status": "offen",
-   "nr": 379
+   "nr": 289
   },
   {
    "schluessel": "olten:HT5:328:314",
@@ -4688,7 +3378,7 @@
    "x": 328.1,
    "y": 314.0,
    "status": "offen",
-   "nr": 373
+   "nr": 283
   },
   {
    "schluessel": "olten:HT5:701:266",
@@ -4699,7 +3389,7 @@
    "x": 700.8,
    "y": 266.0,
    "status": "offen",
-   "nr": 427
+   "nr": 337
   },
   {
    "schluessel": "olten:HT5:694:278",
@@ -4710,7 +3400,7 @@
    "x": 693.9,
    "y": 278.0,
    "status": "offen",
-   "nr": 425
+   "nr": 335
   },
   {
    "schluessel": "olten:HT5:615:290",
@@ -4721,7 +3411,7 @@
    "x": 614.8,
    "y": 290.0,
    "status": "offen",
-   "nr": 420
+   "nr": 330
   },
   {
    "schluessel": "olten:HT5:701:266",
@@ -4732,7 +3422,7 @@
    "x": 700.8,
    "y": 266.0,
    "status": "offen",
-   "nr": 428
+   "nr": 338
   },
   {
    "schluessel": "olten:HT5:694:278",
@@ -4743,7 +3433,7 @@
    "x": 693.9,
    "y": 278.0,
    "status": "offen",
-   "nr": 426
+   "nr": 336
   },
   {
    "schluessel": "olten:HT5:618:290",
@@ -4754,7 +3444,7 @@
    "x": 618.1,
    "y": 290.0,
    "status": "offen",
-   "nr": 421
+   "nr": 331
   },
   {
    "schluessel": "olten:HT5:701:266",
@@ -4765,7 +3455,7 @@
    "x": 700.8,
    "y": 266.0,
    "status": "offen",
-   "nr": 429
+   "nr": 339
   },
   {
    "schluessel": "olten:HT5:654:278",
@@ -4776,7 +3466,7 @@
    "x": 653.5,
    "y": 278.0,
    "status": "offen",
-   "nr": 422
+   "nr": 332
   },
   {
    "schluessel": "olten:HT5:533:248",
@@ -4787,7 +3477,7 @@
    "x": 533.0,
    "y": 248.0,
    "status": "offen",
-   "nr": 410
+   "nr": 320
   },
   {
    "schluessel": "olten:HT5:575:278",
@@ -4798,7 +3488,7 @@
    "x": 575.4,
    "y": 278.0,
    "status": "offen",
-   "nr": 418
+   "nr": 328
   },
   {
    "schluessel": "olten:HT5:525:244",
@@ -4809,7 +3499,7 @@
    "x": 524.7,
    "y": 243.8,
    "status": "offen",
-   "nr": 406
+   "nr": 316
   },
   {
    "schluessel": "olten:HT5:538:273",
@@ -4820,7 +3510,7 @@
    "x": 537.5,
    "y": 272.6,
    "status": "offen",
-   "nr": 413
+   "nr": 323
   },
   {
    "schluessel": "olten:HT5:557:254",
@@ -4831,7 +3521,7 @@
    "x": 557.0,
    "y": 254.0,
    "status": "offen",
-   "nr": 416
+   "nr": 326
   },
   {
    "schluessel": "olten:HT5:518:266",
@@ -4842,7 +3532,7 @@
    "x": 518.0,
    "y": 266.0,
    "status": "offen",
-   "nr": 404
+   "nr": 314
   },
   {
    "schluessel": "olten:HT5:512:290",
@@ -4853,7 +3543,7 @@
    "x": 512.0,
    "y": 290.0,
    "status": "offen",
-   "nr": 403
+   "nr": 313
   },
   {
    "schluessel": "olten:HT5:528:302",
@@ -4864,7 +3554,7 @@
    "x": 527.6,
    "y": 302.0,
    "status": "offen",
-   "nr": 408
+   "nr": 318
   },
   {
    "schluessel": "olten:HT5:538:254",
@@ -4875,7 +3565,7 @@
    "x": 538.4,
    "y": 254.0,
    "status": "offen",
-   "nr": 415
+   "nr": 325
   },
   {
    "schluessel": "olten:HT5:512:266",
@@ -4886,7 +3576,7 @@
    "x": 511.9,
    "y": 266.0,
    "status": "offen",
-   "nr": 402
+   "nr": 312
   },
   {
    "schluessel": "olten:HT5:494:290",
@@ -4897,7 +3587,7 @@
    "x": 494.1,
    "y": 290.0,
    "status": "offen",
-   "nr": 399
+   "nr": 309
   },
   {
    "schluessel": "olten:HT5:505:302",
@@ -4908,7 +3598,7 @@
    "x": 505.3,
    "y": 302.0,
    "status": "offen",
-   "nr": 400
+   "nr": 310
   },
   {
    "schluessel": "olten:HT5:491:254",
@@ -4919,7 +3609,7 @@
    "x": 491.0,
    "y": 254.0,
    "status": "offen",
-   "nr": 397
+   "nr": 307
   },
   {
    "schluessel": "olten:HT5:408:254",
@@ -4930,7 +3620,7 @@
    "x": 408.5,
    "y": 254.0,
    "status": "offen",
-   "nr": 392
+   "nr": 302
   },
   {
    "schluessel": "olten:HT5:197:314",
@@ -4941,7 +3631,7 @@
    "x": 196.8,
    "y": 314.0,
    "status": "offen",
-   "nr": 363
+   "nr": 273
   },
   {
    "schluessel": "olten:HT5:408:278",
@@ -4952,7 +3642,7 @@
    "x": 408.5,
    "y": 278.0,
    "status": "offen",
-   "nr": 393
+   "nr": 303
   },
   {
    "schluessel": "olten:HT5:381:290",
@@ -4963,7 +3653,7 @@
    "x": 381.0,
    "y": 290.0,
    "status": "offen",
-   "nr": 384
+   "nr": 294
   },
   {
    "schluessel": "olten:HT5:381:302",
@@ -4974,7 +3664,7 @@
    "x": 381.1,
    "y": 302.0,
    "status": "offen",
-   "nr": 388
+   "nr": 298
   },
   {
    "schluessel": "olten:HT5:377:206",
@@ -4985,7 +3675,7 @@
    "x": 377.0,
    "y": 206.0,
    "status": "offen",
-   "nr": 380
+   "nr": 290
   },
   {
    "schluessel": "olten:HT5:377:218",
@@ -4996,7 +3686,7 @@
    "x": 377.0,
    "y": 218.0,
    "status": "offen",
-   "nr": 381
+   "nr": 291
   },
   {
    "schluessel": "olten:HT5:325:266",
@@ -5007,7 +3697,7 @@
    "x": 324.6,
    "y": 266.0,
    "status": "offen",
-   "nr": 367
+   "nr": 277
   },
   {
    "schluessel": "olten:HT5:326:278",
@@ -5018,7 +3708,7 @@
    "x": 325.9,
    "y": 278.0,
    "status": "offen",
-   "nr": 372
+   "nr": 282
   },
   {
    "schluessel": "olten:HT5:850:326",
@@ -5029,7 +3719,7 @@
    "x": 849.9,
    "y": 326.0,
    "status": "offen",
-   "nr": 442
+   "nr": 352
   },
   {
    "schluessel": "olten:HT5:377:230",
@@ -5040,7 +3730,7 @@
    "x": 377.0,
    "y": 230.0,
    "status": "offen",
-   "nr": 382
+   "nr": 292
   },
   {
    "schluessel": "olten:HT5:533:236",
@@ -5051,7 +3741,7 @@
    "x": 533.0,
    "y": 236.0,
    "status": "offen",
-   "nr": 411
+   "nr": 321
   },
   {
    "schluessel": "olten:HT5:575:266",
@@ -5062,7 +3752,7 @@
    "x": 575.4,
    "y": 266.0,
    "status": "offen",
-   "nr": 419
+   "nr": 329
   },
   {
    "schluessel": "olten:HT5:525:232",
@@ -5073,7 +3763,7 @@
    "x": 524.7,
    "y": 231.8,
    "status": "offen",
-   "nr": 407
+   "nr": 317
   },
   {
    "schluessel": "olten:HT5:538:261",
@@ -5084,7 +3774,7 @@
    "x": 537.5,
    "y": 260.6,
    "status": "offen",
-   "nr": 414
+   "nr": 324
   },
   {
    "schluessel": "olten:HT5:491:242",
@@ -5095,7 +3785,7 @@
    "x": 491.0,
    "y": 242.0,
    "status": "offen",
-   "nr": 398
+   "nr": 308
   },
   {
    "schluessel": "olten:HT5:408:242",
@@ -5106,7 +3796,7 @@
    "x": 408.5,
    "y": 242.0,
    "status": "offen",
-   "nr": 394
+   "nr": 304
   },
   {
    "schluessel": "olten:HT5:408:266",
@@ -5117,7 +3807,7 @@
    "x": 408.5,
    "y": 266.0,
    "status": "offen",
-   "nr": 395
+   "nr": 305
   },
   {
    "schluessel": "olten:HT5:381:278",
@@ -5128,7 +3818,7 @@
    "x": 381.0,
    "y": 278.0,
    "status": "offen",
-   "nr": 385
+   "nr": 295
   },
   {
    "schluessel": "olten:HT5:1427:190",
@@ -5139,7 +3829,7 @@
    "x": 1426.8,
    "y": 190.1,
    "status": "offen",
-   "nr": 490
+   "nr": 400
   },
   {
    "schluessel": "olten:HT5:1427:190",
@@ -5150,7 +3840,7 @@
    "x": 1426.8,
    "y": 190.1,
    "status": "offen",
-   "nr": 491
+   "nr": 401
   },
   {
    "schluessel": "olten:HT5:1244:190",
@@ -5161,7 +3851,7 @@
    "x": 1244.0,
    "y": 190.1,
    "status": "offen",
-   "nr": 483
+   "nr": 393
   },
   {
    "schluessel": "olten:HT5:1238:190",
@@ -5172,7 +3862,7 @@
    "x": 1238.0,
    "y": 190.1,
    "status": "offen",
-   "nr": 482
+   "nr": 392
   },
   {
    "schluessel": "olten:HT5:980:341",
@@ -5183,7 +3873,7 @@
    "x": 980.1,
    "y": 341.0,
    "status": "offen",
-   "nr": 457
+   "nr": 367
   },
   {
    "schluessel": "olten:HT5:980:353",
@@ -5194,7 +3884,7 @@
    "x": 980.1,
    "y": 353.0,
    "status": "offen",
-   "nr": 458
+   "nr": 368
   },
   {
    "schluessel": "olten:HT5:976:365",
@@ -5205,7 +3895,7 @@
    "x": 976.0,
    "y": 365.0,
    "status": "offen",
-   "nr": 456
+   "nr": 366
   },
   {
    "schluessel": "olten:HT5:927:341",
@@ -5216,7 +3906,7 @@
    "x": 927.2,
    "y": 341.0,
    "status": "offen",
-   "nr": 448
+   "nr": 358
   },
   {
    "schluessel": "olten:HT5:936:353",
@@ -5227,7 +3917,7 @@
    "x": 935.7,
    "y": 353.0,
    "status": "offen",
-   "nr": 449
+   "nr": 359
   },
   {
    "schluessel": "olten:HT5:924:365",
@@ -5238,7 +3928,7 @@
    "x": 924.4,
    "y": 365.0,
    "status": "offen",
-   "nr": 447
+   "nr": 357
   },
   {
    "schluessel": "olten:HT5:1174:305",
@@ -5249,7 +3939,7 @@
    "x": 1174.4,
    "y": 305.0,
    "status": "offen",
-   "nr": 475
+   "nr": 385
   },
   {
    "schluessel": "olten:HT5:1111:317",
@@ -5260,7 +3950,7 @@
    "x": 1111.0,
    "y": 317.0,
    "status": "offen",
-   "nr": 467
+   "nr": 377
   },
   {
    "schluessel": "olten:HT5:1127:329",
@@ -5271,7 +3961,7 @@
    "x": 1126.6,
    "y": 329.0,
    "status": "offen",
-   "nr": 471
+   "nr": 381
   },
   {
    "schluessel": "olten:HT5:1104:329",
@@ -5282,7 +3972,7 @@
    "x": 1104.3,
    "y": 329.0,
    "status": "offen",
-   "nr": 465
+   "nr": 375
   },
   {
    "schluessel": "olten:HT5:1061:353",
@@ -5293,7 +3983,7 @@
    "x": 1060.8,
    "y": 353.0,
    "status": "offen",
-   "nr": 463
+   "nr": 373
   },
   {
    "schluessel": "olten:HT5:1145:293",
@@ -5304,7 +3994,7 @@
    "x": 1145.0,
    "y": 293.0,
    "status": "offen",
-   "nr": 474
+   "nr": 384
   },
   {
    "schluessel": "olten:HT5:1139:293",
@@ -5315,7 +4005,7 @@
    "x": 1138.9,
    "y": 293.0,
    "status": "offen",
-   "nr": 472
+   "nr": 382
   },
   {
    "schluessel": "olten:HT5:994:341",
@@ -5326,7 +4016,7 @@
    "x": 994.1,
    "y": 341.0,
    "status": "offen",
-   "nr": 460
+   "nr": 370
   },
   {
    "schluessel": "olten:HT5:994:353",
@@ -5337,7 +4027,7 @@
    "x": 994.1,
    "y": 353.0,
    "status": "offen",
-   "nr": 461
+   "nr": 371
   },
   {
    "schluessel": "olten:HT5:990:365",
@@ -5348,7 +4038,7 @@
    "x": 990.0,
    "y": 365.0,
    "status": "offen",
-   "nr": 459
+   "nr": 369
   },
   {
    "schluessel": "olten:HT5:941:341",
@@ -5359,7 +4049,7 @@
    "x": 941.2,
    "y": 341.0,
    "status": "offen",
-   "nr": 451
+   "nr": 361
   },
   {
    "schluessel": "olten:HT5:1228:317",
@@ -5370,7 +4060,7 @@
    "x": 1227.8,
    "y": 317.0,
    "status": "offen",
-   "nr": 480
+   "nr": 390
   },
   {
    "schluessel": "olten:HT5:950:353",
@@ -5381,7 +4071,7 @@
    "x": 949.7,
    "y": 353.0,
    "status": "offen",
-   "nr": 452
+   "nr": 362
   },
   {
    "schluessel": "olten:HT5:1231:317",
@@ -5392,7 +4082,7 @@
    "x": 1231.1,
    "y": 317.0,
    "status": "offen",
-   "nr": 481
+   "nr": 391
   },
   {
    "schluessel": "olten:HT5:938:365",
@@ -5403,7 +4093,7 @@
    "x": 938.4,
    "y": 365.0,
    "status": "offen",
-   "nr": 450
+   "nr": 360
   },
   {
    "schluessel": "olten:HT5:1188:305",
@@ -5414,7 +4104,7 @@
    "x": 1188.4,
    "y": 305.0,
    "status": "offen",
-   "nr": 478
+   "nr": 388
   },
   {
    "schluessel": "olten:HT5:1125:317",
@@ -5425,7 +4115,7 @@
    "x": 1125.0,
    "y": 317.0,
    "status": "offen",
-   "nr": 470
+   "nr": 380
   },
   {
    "schluessel": "olten:HT5:1141:329",
@@ -5436,7 +4126,7 @@
    "x": 1140.6,
    "y": 329.0,
    "status": "offen",
-   "nr": 473
+   "nr": 383
   },
   {
    "schluessel": "olten:HT5:1118:329",
@@ -5447,7 +4137,7 @@
    "x": 1118.3,
    "y": 329.0,
    "status": "offen",
-   "nr": 469
+   "nr": 379
   },
   {
    "schluessel": "olten:HT5:1075:353",
@@ -5458,7 +4148,7 @@
    "x": 1074.8,
    "y": 353.0,
    "status": "offen",
-   "nr": 464
+   "nr": 374
   },
   {
    "schluessel": "olten:HT5:966:341",
@@ -5469,7 +4159,7 @@
    "x": 966.1,
    "y": 341.0,
    "status": "offen",
-   "nr": 454
+   "nr": 364
   },
   {
    "schluessel": "olten:HT5:966:353",
@@ -5480,7 +4170,7 @@
    "x": 966.1,
    "y": 353.0,
    "status": "offen",
-   "nr": 455
+   "nr": 365
   },
   {
    "schluessel": "olten:HT5:962:365",
@@ -5491,7 +4181,7 @@
    "x": 962.0,
    "y": 365.0,
    "status": "offen",
-   "nr": 453
+   "nr": 363
   },
   {
    "schluessel": "olten:HT5:913:341",
@@ -5502,7 +4192,7 @@
    "x": 913.2,
    "y": 341.0,
    "status": "offen",
-   "nr": 445
+   "nr": 355
   },
   {
    "schluessel": "olten:HT5:922:353",
@@ -5513,7 +4203,7 @@
    "x": 921.7,
    "y": 353.0,
    "status": "offen",
-   "nr": 446
+   "nr": 356
   },
   {
    "schluessel": "olten:HT5:910:365",
@@ -5524,7 +4214,7 @@
    "x": 910.4,
    "y": 365.0,
    "status": "offen",
-   "nr": 444
+   "nr": 354
   },
   {
    "schluessel": "olten:HT5:1047:353",
@@ -5535,7 +4225,7 @@
    "x": 1046.8,
    "y": 353.0,
    "status": "offen",
-   "nr": 462
+   "nr": 372
   },
   {
    "schluessel": "olten:HT5:505:278",
@@ -5546,7 +4236,7 @@
    "x": 505.4,
    "y": 278.0,
    "status": "offen",
-   "nr": 401
+   "nr": 311
   },
   {
    "schluessel": "olten:HT5:1905:266",
@@ -5557,7 +4247,7 @@
    "x": 1905.3,
    "y": 266.0,
    "status": "offen",
-   "nr": 523
+   "nr": 433
   },
   {
    "schluessel": "olten:HT5:1631:206",
@@ -5568,7 +4258,7 @@
    "x": 1630.7,
    "y": 206.0,
    "status": "offen",
-   "nr": 511
+   "nr": 421
   },
   {
    "schluessel": "olten:HT5:1574:178",
@@ -5579,7 +4269,7 @@
    "x": 1573.8,
    "y": 178.1,
    "status": "offen",
-   "nr": 504
+   "nr": 414
   },
   {
    "schluessel": "olten:HT5:1301:202",
@@ -5590,7 +4280,7 @@
    "x": 1301.4,
    "y": 202.1,
    "status": "offen",
-   "nr": 484
+   "nr": 394
   },
   {
    "schluessel": "olten:HT5:1588:362",
@@ -5601,7 +4291,7 @@
    "x": 1587.9,
    "y": 362.0,
    "status": "offen",
-   "nr": 506
+   "nr": 416
   },
   {
    "schluessel": "olten:HT5:1117:293",
@@ -5612,7 +4302,7 @@
    "x": 1117.0,
    "y": 293.0,
    "status": "offen",
-   "nr": 468
+   "nr": 378
   },
   {
    "schluessel": "olten:HT5:1111:293",
@@ -5623,7 +4313,7 @@
    "x": 1110.9,
    "y": 293.0,
    "status": "offen",
-   "nr": 466
+   "nr": 376
   },
   {
    "schluessel": "olten:HT5:1328:293",
@@ -5634,7 +4324,7 @@
    "x": 1327.8,
    "y": 293.0,
    "status": "offen",
-   "nr": 486
+   "nr": 396
   },
   {
    "schluessel": "olten:HT5:1328:293",
@@ -5645,7 +4335,7 @@
    "x": 1327.8,
    "y": 293.0,
    "status": "offen",
-   "nr": 487
+   "nr": 397
   },
   {
    "schluessel": "olten:HT5:1202:305",
@@ -5656,7 +4346,7 @@
    "x": 1202.4,
    "y": 305.0,
    "status": "offen",
-   "nr": 479
+   "nr": 389
   },
   {
    "schluessel": "region:HT7:2614:-478",
@@ -5689,7 +4379,7 @@
    "x": 1658.5,
    "y": 232.4,
    "status": "offen",
-   "nr": 528
+   "nr": 438
   },
   {
    "schluessel": "rothrist:HT2:1602:232",
@@ -5700,7 +4390,7 @@
    "x": 1601.5,
    "y": 232.4,
    "status": "offen",
-   "nr": 529
+   "nr": 439
   },
   {
    "schluessel": "rothrist:HT5:1472:220",
@@ -5711,7 +4401,7 @@
    "x": 1472.0,
    "y": 220.4,
    "status": "offen",
-   "nr": 532
+   "nr": 442
   },
   {
    "schluessel": "rothrist:HT5:1440:208",
@@ -5722,7 +4412,7 @@
    "x": 1440.3,
    "y": 208.4,
    "status": "offen",
-   "nr": 531
+   "nr": 441
   },
   {
    "schluessel": "rothrist:HT5:1617:220",
@@ -5733,7 +4423,7 @@
    "x": 1617.3,
    "y": 220.4,
    "status": "offen",
-   "nr": 534
+   "nr": 444
   },
   {
    "schluessel": "rothrist:HT5:1578:220",
@@ -5744,7 +4434,7 @@
    "x": 1578.1,
    "y": 220.4,
    "status": "offen",
-   "nr": 533
+   "nr": 443
   },
   {
    "schluessel": "rothrist:HT5:1122:220",
@@ -5755,7 +4445,7 @@
    "x": 1121.6,
    "y": 220.4,
    "status": "offen",
-   "nr": 530
+   "nr": 440
   },
   {
    "schluessel": "solothurn:HT1:1524:184",
@@ -5766,7 +4456,7 @@
    "x": 1524.0,
    "y": 184.4,
    "status": "offen",
-   "nr": 535
+   "nr": 445
   },
   {
    "schluessel": "solothurn:HT1:1623:184",
@@ -5777,7 +4467,7 @@
    "x": 1622.8,
    "y": 184.4,
    "status": "offen",
-   "nr": 536
+   "nr": 446
   },
   {
    "schluessel": "solothurn:HT2:834:270",
@@ -5788,7 +4478,7 @@
    "x": 834.4,
    "y": 269.6,
    "status": "offen",
-   "nr": 537
+   "nr": 447
   },
   {
    "schluessel": "solothurn:HT5:1236:214",
@@ -5799,7 +4489,7 @@
    "x": 1236.1,
    "y": 213.9,
    "status": "offen",
-   "nr": 545
+   "nr": 455
   },
   {
    "schluessel": "solothurn:HT5:1236:214",
@@ -5810,7 +4500,7 @@
    "x": 1236.2,
    "y": 213.9,
    "status": "offen",
-   "nr": 549
+   "nr": 459
   },
   {
    "schluessel": "solothurn:HT5:1236:202",
@@ -5821,7 +4511,7 @@
    "x": 1236.1,
    "y": 201.9,
    "status": "offen",
-   "nr": 546
+   "nr": 456
   },
   {
    "schluessel": "solothurn:HT5:1236:202",
@@ -5832,7 +4522,7 @@
    "x": 1236.2,
    "y": 201.9,
    "status": "offen",
-   "nr": 550
+   "nr": 460
   },
   {
    "schluessel": "solothurn:HT5:1236:226",
@@ -5843,7 +4533,7 @@
    "x": 1236.1,
    "y": 225.9,
    "status": "offen",
-   "nr": 547
+   "nr": 457
   },
   {
    "schluessel": "solothurn:HT5:1236:226",
@@ -5854,7 +4544,7 @@
    "x": 1236.2,
    "y": 225.9,
    "status": "offen",
-   "nr": 551
+   "nr": 461
   },
   {
    "schluessel": "solothurn:HT5:970:202",
@@ -5865,7 +4555,7 @@
    "x": 969.5,
    "y": 201.9,
    "status": "offen",
-   "nr": 539
+   "nr": 449
   },
   {
    "schluessel": "solothurn:HT5:956:256",
@@ -5876,7 +4566,7 @@
    "x": 956.4,
    "y": 256.5,
    "status": "offen",
-   "nr": 538
+   "nr": 448
   },
   {
    "schluessel": "solothurn:HT5:1225:214",
@@ -5887,7 +4577,7 @@
    "x": 1224.8,
    "y": 213.9,
    "status": "offen",
-   "nr": 544
+   "nr": 454
   },
   {
    "schluessel": "solothurn:HT5:1236:226",
@@ -5898,7 +4588,7 @@
    "x": 1236.1,
    "y": 225.9,
    "status": "offen",
-   "nr": 548
+   "nr": 458
   },
   {
    "schluessel": "solothurn:HT5:1186:202",
@@ -5909,7 +4599,7 @@
    "x": 1185.6,
    "y": 201.9,
    "status": "offen",
-   "nr": 543
+   "nr": 453
   },
   {
    "schluessel": "solothurn:HT5:1141:214",
@@ -5920,7 +4610,7 @@
    "x": 1141.0,
    "y": 213.9,
    "status": "offen",
-   "nr": 542
+   "nr": 452
   },
   {
    "schluessel": "solothurn:HT5:1010:280",
@@ -5931,7 +4621,7 @@
    "x": 1010.3,
    "y": 280.5,
    "status": "offen",
-   "nr": 540
+   "nr": 450
   },
   {
    "schluessel": "solothurn:HT5:1010:292",
@@ -5942,7 +4632,7 @@
    "x": 1010.3,
    "y": 292.5,
    "status": "offen",
-   "nr": 541
+   "nr": 451
   },
   {
    "schluessel": "szu__zurich_giesshubel:HT2:257:224",
@@ -5953,7 +4643,7 @@
    "x": 257.2,
    "y": 224.0,
    "status": "offen",
-   "nr": 552
+   "nr": 462
   },
   {
    "schluessel": "szu__zurich_giesshubel:HT2:398:110",
@@ -5964,7 +4654,7 @@
    "x": 398.0,
    "y": 110.0,
    "status": "offen",
-   "nr": 553
+   "nr": 463
   },
   {
    "schluessel": "szu__zurich_giesshubel:HT5:507:179",
@@ -5975,7 +4665,7 @@
    "x": 506.8,
    "y": 179.0,
    "status": "offen",
-   "nr": 554
+   "nr": 464
   },
   {
    "schluessel": "szu__zurich_giesshubel:HT5:654:232",
@@ -5986,7 +4676,7 @@
    "x": 654.3,
    "y": 232.1,
    "status": "offen",
-   "nr": 555
+   "nr": 465
   },
   {
    "schluessel": "vereina__klosters_platz:HT1:339:158",
@@ -5997,7 +4687,7 @@
    "x": 339.1,
    "y": 158.0,
    "status": "offen",
-   "nr": 557
+   "nr": 467
   },
   {
    "schluessel": "vereina__klosters_platz:HT1:413:134",
@@ -6008,7 +4698,7 @@
    "x": 412.9,
    "y": 134.0,
    "status": "offen",
-   "nr": 558
+   "nr": 468
   },
   {
    "schluessel": "vereina__klosters_platz:HT1:270:158",
@@ -6019,7 +4709,7 @@
    "x": 270.5,
    "y": 158.0,
    "status": "offen",
-   "nr": 556
+   "nr": 466
   },
   {
    "schluessel": "vereina__klosters_platz:HT5:356:158",
@@ -6030,7 +4720,7 @@
    "x": 356.5,
    "y": 158.0,
    "status": "offen",
-   "nr": 559
+   "nr": 469
   },
   {
    "schluessel": "vereina__sagliains:HT1:347:160",
@@ -6041,7 +4731,7 @@
    "x": 346.9,
    "y": 160.4,
    "status": "offen",
-   "nr": 560
+   "nr": 470
   },
   {
    "schluessel": "vereina__sagliains:HT2:767:160",
@@ -6052,7 +4742,7 @@
    "x": 766.7,
    "y": 160.4,
    "status": "offen",
-   "nr": 561
+   "nr": 471
   },
   {
    "schluessel": "vereina__sagliains:HT5:767:160",
@@ -6063,7 +4753,7 @@
    "x": 766.7,
    "y": 160.4,
    "status": "offen",
-   "nr": 562
+   "nr": 472
   },
   {
    "schluessel": "zofingen:HT1:439:134",
@@ -6074,7 +4764,7 @@
    "x": 438.6,
    "y": 134.0,
    "status": "offen",
-   "nr": 563
+   "nr": 473
   },
   {
    "schluessel": "zofingen:HT5:409:134",
@@ -6085,7 +4775,7 @@
    "x": 408.8,
    "y": 134.0,
    "status": "offen",
-   "nr": 564
+   "nr": 474
   },
   {
    "schluessel": "zofingen:HT5:409:146",
@@ -6096,7 +4786,7 @@
    "x": 408.8,
    "y": 146.0,
    "status": "offen",
-   "nr": 565
+   "nr": 475
   },
   {
    "schluessel": "aarau:GS:3148:331",
@@ -6463,6 +5153,370 @@
    "nr": 124
   },
   {
+   "schluessel": "aarau:GGk:2718:163",
+   "plan": "aarau",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 2718.4,
+   "y": 162.8,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 135
+  },
+  {
+   "schluessel": "aarau:GGk:2718:136",
+   "plan": "aarau",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 2717.5,
+   "y": 136.4,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 134
+  },
+  {
+   "schluessel": "aarau:GGk:878:307",
+   "plan": "aarau",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 878.1,
+   "y": 306.8,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 133
+  },
+  {
+   "schluessel": "konolfingen:GGk:609:235",
+   "plan": "konolfingen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 608.7,
+   "y": 234.8,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 137
+  },
+  {
+   "schluessel": "konolfingen:GGk:372:283",
+   "plan": "konolfingen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 372.1,
+   "y": 282.8,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 136
+  },
+  {
+   "schluessel": "mob__chamby:GGk:502:110",
+   "plan": "mob__chamby",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 501.6,
+   "y": 110.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 138
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:782:254",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 781.6,
+   "y": 254.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 142
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:548:158",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 547.8,
+   "y": 158.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 140
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:548:182",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 548.0,
+   "y": 182.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 141
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:490:230",
+   "plan": "mob__zweisimmen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 490.2,
+   "y": 230.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 139
+  },
+  {
+   "schluessel": "olten_hammer:GGk:929:158",
+   "plan": "olten_hammer",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 929.1,
+   "y": 158.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 143
+  },
+  {
+   "schluessel": "region:GGk:-756:783",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": -756.4,
+   "y": 782.6,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 144
+  },
+  {
+   "schluessel": "region:GGk:-160:509",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": -160.2,
+   "y": 509.3,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 145
+  },
+  {
+   "schluessel": "region:GGk:3405:-508",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 3404.8,
+   "y": -507.9,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 147
+  },
+  {
+   "schluessel": "region:GGk:2632:-447",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 2631.9,
+   "y": -447.4,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 146
+  },
+  {
+   "schluessel": "region_mob:GGk:831:-1221",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 830.9,
+   "y": -1221.1,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 152
+  },
+  {
+   "schluessel": "region_mob:GGk:726:-1235",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 725.6,
+   "y": -1234.6,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 150
+  },
+  {
+   "schluessel": "region_mob:GGk:728:-1225",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 728.3,
+   "y": -1224.9,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 151
+  },
+  {
+   "schluessel": "region_mob:GGk:710:-1199",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 710.1,
+   "y": -1199.2,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 149
+  },
+  {
+   "schluessel": "region_mob:GGk:606:-65",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 606.3,
+   "y": -65.1,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 148
+  },
+  {
+   "schluessel": "region_ne:GGk:354:-1507",
+   "plan": "region_ne",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 353.5,
+   "y": -1507.4,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 153
+  },
+  {
+   "schluessel": "region_ne:GGk:404:-1468",
+   "plan": "region_ne",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 403.7,
+   "y": -1468.4,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 154
+  },
+  {
+   "schluessel": "region_vereina:GGk:-275:-355",
+   "plan": "region_vereina",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": -275.4,
+   "y": -355.3,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 155
+  },
+  {
+   "schluessel": "rothrist:GGk:722:256",
+   "plan": "rothrist",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 721.6,
+   "y": 256.4,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 156
+  },
+  {
+   "schluessel": "solothurn:GGk:863:270",
+   "plan": "solothurn",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 3.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 863.1,
+   "y": 269.6,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 157
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GGk:345:193",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 345.1,
+   "y": 193.1,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 158
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GGk:392:110",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 392.0,
+   "y": 110.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 159
+  },
+  {
+   "schluessel": "zofingen:GGk:343:134",
+   "plan": "zofingen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 342.9,
+   "y": 134.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 160
+  },
+  {
    "schluessel": "region:HT8b:635800748",
    "plan": "region",
    "regel": "HT8b",
@@ -6480,7 +5534,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 261
+   "nr": 171
   },
   {
    "schluessel": "region_mob:HT8b:2478231993",
@@ -6500,7 +5554,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 264
+   "nr": 174
   },
   {
    "schluessel": "region_mob:HT8b:6326059659",
@@ -6520,7 +5574,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 263
+   "nr": 173
   },
   {
    "schluessel": "region_mob:HT8b:8914141694",
@@ -6545,7 +5599,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 262
+   "nr": 172
   },
   {
    "schluessel": "region_ne:HT8b:569100757",
@@ -6565,7 +5619,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 266
+   "nr": 176
   },
   {
    "schluessel": "region_ne:HT8b:1947953719",
@@ -6590,7 +5644,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 265
+   "nr": 175
   },
   {
    "schluessel": "region_szu:HT8b:81968385",
@@ -6615,7 +5669,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 267
+   "nr": 177
   },
   {
    "schluessel": "region_szu:HT8b:259699992",
@@ -6640,7 +5694,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 268
+   "nr": 178
   },
   {
    "schluessel": "pin:u8yddue4bn5noubh0xxi",
@@ -6652,7 +5706,7 @@
    "y": -635.7,
    "pin": "u8yddue4bn5noubh0xxi",
    "status": "offen",
-   "nr": 260
+   "nr": 170
   },
   {
    "schluessel": "pin:0uzf2tx36q7rih7tekqo",
@@ -6664,7 +5718,7 @@
    "y": 852.9,
    "pin": "0uzf2tx36q7rih7tekqo",
    "status": "offen",
-   "nr": 259
+   "nr": 169
   },
   {
    "schluessel": "pin:0k4jinypa0yqoixbgsqa",
@@ -6676,7 +5730,7 @@
    "y": -436.5,
    "pin": "0k4jinypa0yqoixbgsqa",
    "status": "offen",
-   "nr": 255
+   "nr": 165
   },
   {
    "schluessel": "pin:3za5possrk2xb0k94bb1",
@@ -6688,7 +5742,7 @@
    "y": 763.7,
    "pin": "3za5possrk2xb0k94bb1",
    "status": "offen",
-   "nr": 252
+   "nr": 162
   },
   {
    "schluessel": "pin:jbs12ofny2vyq8mel03r",
@@ -6700,7 +5754,7 @@
    "y": 762,
    "pin": "jbs12ofny2vyq8mel03r",
    "status": "offen",
-   "nr": 251
+   "nr": 161
   },
   {
    "schluessel": "pin:4xdm1q0bw47yeso6zkbv",
@@ -6712,7 +5766,7 @@
    "y": 924.7,
    "pin": "4xdm1q0bw47yeso6zkbv",
    "status": "offen",
-   "nr": 275
+   "nr": 185
   },
   {
    "schluessel": "pin:ldork0s4anwq6igtf5f9",
@@ -6724,7 +5778,7 @@
    "y": -402.3,
    "pin": "ldork0s4anwq6igtf5f9",
    "status": "offen",
-   "nr": 256
+   "nr": 166
   },
   {
    "schluessel": "pin:lhm4v13k2f7vl5lbeq5n",
@@ -6736,7 +5790,7 @@
    "y": -419.9,
    "pin": "lhm4v13k2f7vl5lbeq5n",
    "status": "offen",
-   "nr": 277
+   "nr": 187
   },
   {
    "schluessel": "pin:r9xva9h38qq0t8tavmi0",
@@ -6748,7 +5802,7 @@
    "y": -470.6,
    "pin": "r9xva9h38qq0t8tavmi0",
    "status": "offen",
-   "nr": 278
+   "nr": 188
   },
   {
    "schluessel": "pin:cw2juyevx8z26ipfyp3o",
@@ -6784,7 +5838,7 @@
    "y": -295.1,
    "pin": "dmr7iutmnhu3tb3dp0nr",
    "status": "offen",
-   "nr": 276
+   "nr": 186
   },
   {
    "schluessel": "pin:lld9ys5a6ksdz6xxwrcy",
@@ -6796,7 +5850,7 @@
    "y": 472,
    "pin": "lld9ys5a6ksdz6xxwrcy",
    "status": "offen",
-   "nr": 254
+   "nr": 164
   },
   {
    "schluessel": "pin:1u2ndwu70jqc3ds85zz4",
@@ -6808,7 +5862,7 @@
    "y": 732.4,
    "pin": "1u2ndwu70jqc3ds85zz4",
    "status": "offen",
-   "nr": 273
+   "nr": 183
   },
   {
    "schluessel": "pin:wvrp8v21eugz9uefje0v",
@@ -6832,7 +5886,7 @@
    "y": -998.1,
    "pin": "q31m0fj39c6p1jm54tpc",
    "status": "offen",
-   "nr": 568
+   "nr": 478
   },
   {
    "schluessel": "pin:b3j5iaapufv3ki8xrzqx",
@@ -6844,7 +5898,7 @@
    "y": -915.7,
    "pin": "b3j5iaapufv3ki8xrzqx",
    "status": "offen",
-   "nr": 282
+   "nr": 192
   },
   {
    "schluessel": "pin:6gk4wv90y3k15001yh4l",
@@ -6856,7 +5910,7 @@
    "y": -946.3,
    "pin": "6gk4wv90y3k15001yh4l",
    "status": "offen",
-   "nr": 280
+   "nr": 190
   },
   {
    "schluessel": "pin:u13hvm3y403lpjp18hvb",
@@ -6868,7 +5922,7 @@
    "y": -990,
    "pin": "u13hvm3y403lpjp18hvb",
    "status": "offen",
-   "nr": 281
+   "nr": 191
   },
   {
    "schluessel": "pin:lotw7vnqxq7t51c29rj2",
@@ -6880,7 +5934,7 @@
    "y": 587.3,
    "pin": "lotw7vnqxq7t51c29rj2",
    "status": "offen",
-   "nr": 567
+   "nr": 477
   },
   {
    "schluessel": "pin:k4qi1w5enz2zcmznepym",
@@ -6892,7 +5946,7 @@
    "y": -8.5,
    "pin": "k4qi1w5enz2zcmznepym",
    "status": "offen",
-   "nr": 279
+   "nr": 189
   },
   {
    "schluessel": "pin:afktn50f0mufp2165915",
@@ -6940,7 +5994,7 @@
    "y": -661,
    "pin": "wt3y6b4l1f74s8afjd4p",
    "status": "offen",
-   "nr": 283
+   "nr": 193
   },
   {
    "schluessel": "pin:qdtvtpn18155vhxfs0el",
@@ -6988,7 +6042,7 @@
    "y": -183.5,
    "pin": "gd0vivn7y4m21oa2pi34",
    "status": "offen",
-   "nr": 572
+   "nr": 482
   },
   {
    "schluessel": "pin:0bw9nnym5m5luilotwzk",
@@ -7024,7 +6078,7 @@
    "y": 375.8,
    "pin": "0fpodu3uvthbowtib2di",
    "status": "offen",
-   "nr": 571
+   "nr": 481
   },
   {
    "schluessel": "pin:zcz3v5yhncmbd21obybz",
@@ -7036,19 +6090,19 @@
    "y": 294.4,
    "pin": "zcz3v5yhncmbd21obybz",
    "status": "offen",
-   "nr": 569
+   "nr": 479
   },
   {
    "schluessel": "pin:1z5axlhjfc7zbwujd6l9",
    "plan": "solothurn",
    "regel": "Pin",
    "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel 1z5a: Solothurn: wie Spitzkehre Perron–Strecke, ist eine Kurve nach oben",
+   "text": "Hinweis Daniel 1z5a: Solothurn: wie Spitzkehre Perron–Strecke, ist eine Kurve nach oben (Linie ohne OSM-ID, ID1c)",
    "x": 1117.6,
    "y": 88.8,
    "pin": "1z5axlhjfc7zbwujd6l9",
    "status": "offen",
-   "nr": 284
+   "nr": 194
   },
   {
    "schluessel": "pin:3d6h8ove5to3gkvyapj0",
@@ -7096,7 +6150,7 @@
    "y": 1756.0,
    "pin": "e011",
    "status": "offen",
-   "nr": 258
+   "nr": 168
   },
   {
    "schluessel": "pin:e013",
@@ -7144,7 +6198,7 @@
    "y": null,
    "pin": "e045",
    "status": "offen",
-   "nr": 566
+   "nr": 476
   },
   {
    "schluessel": "pin:e049",
@@ -7156,7 +6210,7 @@
    "y": null,
    "pin": "e049",
    "status": "offen",
-   "nr": 257
+   "nr": 167
   },
   {
    "schluessel": "pin:e058",
@@ -7168,7 +6222,7 @@
    "y": 214.0,
    "pin": "e058",
    "status": "offen",
-   "nr": 285
+   "nr": 195
   },
   {
    "schluessel": "pin:e065",
@@ -7180,7 +6234,7 @@
    "y": 302.0,
    "pin": "e065",
    "status": "offen",
-   "nr": 270
+   "nr": 180
   },
   {
    "schluessel": "pin:e068",
@@ -7204,7 +6258,7 @@
    "y": 379.0,
    "pin": "e070",
    "status": "offen",
-   "nr": 269
+   "nr": 179
   },
   {
    "schluessel": "pin:e080",
@@ -7216,7 +6270,7 @@
    "y": 86.0,
    "pin": "e080",
    "status": "offen",
-   "nr": 570
+   "nr": 480
   },
   {
    "schluessel": "pin:chat01dez-a",
@@ -7240,7 +6294,7 @@
    "y": 730.0,
    "pin": "chat01dez-b",
    "status": "offen",
-   "nr": 274
+   "nr": 184
   },
   {
    "schluessel": "pin:chat01dez-c",
@@ -7252,7 +6306,7 @@
    "y": 490.0,
    "pin": "chat01dez-c",
    "status": "offen",
-   "nr": 271
+   "nr": 181
   },
   {
    "schluessel": "pin:64hbofpddqlnvoczomqn",
@@ -7276,7 +6330,7 @@
    "y": -490,
    "pin": "a6108dnnblv61k1zgg2n",
    "status": "offen",
-   "nr": 253
+   "nr": 163
   },
   {
    "schluessel": "pin:chat02dez-a",
@@ -7288,7 +6342,19 @@
    "y": 985.0,
    "pin": "chat02dez-a",
    "status": "offen",
-   "nr": 272
+   "nr": 182
+  },
+  {
+   "schluessel": "pin:uyuegakpencttc2e6isq",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel uyue: Solothurn: Perron auf Gleis, «gerader Knubbel» von Gl. 10 her (Linie ohne OSM-ID, ID1c)",
+   "x": 1175.4,
+   "y": 504.9,
+   "pin": "uyuegakpencttc2e6isq",
+   "status": "offen",
+   "nr": 132
   }
  ]
 }
