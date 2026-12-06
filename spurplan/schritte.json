@@ -49,15 +49,15 @@
    "fertig_wenn": "alle offenen Pins mit osm, Eichung GG/HT1–6 von Daniel beurteilt",
    "plaene": [],
    "begonnen": "6.12.2026 08:25",
-   "stand": "Pins 60/63 an IDs; id_topologie.py; Eichung i001–i055 wartet auf Daniel"
+   "stand": "Pins 60/63 an IDs (Rest: Solothurn 1z5a/uyue ohne ID-Linie, foiy Frage an Daniel); id_topologie.py im Workflow seite; Eichung 6.12. von Daniel beurteilt: GG zählt, HT1–5 mit dem Auge nicht eichbar (Entscheid offen), Kreuzungen aus IDs 2/5. Offen: GG in Inventur/Urteil auf id_topologie umstellen"
   },
   {
    "nr": "T0",
    "titel": "Topologie-Inventur abbauen (nimmt F0–F3, M1, K, A2, R2, T-SZU2-Rest, Aarau West 540 auf)",
    "status": "offen",
    "daniel": "29.11.2026",
-   "ziel": "Inventur nach Fehlerart abbauen (Kreuzungen, lose Enden, Weichen-Orte, Fahrwege) – je Fehlerart eine Code-Regel für alle Pläne, nicht Ort für Ort (Daniel 6.12.2026)",
-   "fertig_wenn": "Inventur leer oder jede Stelle von Daniel als Ausnahme bestätigt; je Fehlerart erst fertig, wenn die Overrides/Handlinien, die sie bisher geflickt haben, gelöscht sind und die Prüfung grün bleibt; jeder Bericht nennt oben die Zahl der Override-Dateien und Handlinien (Stand 6.12.: 85 / 174) (Daniel 6.12.2026)",
+   "ziel": "Inventur nach Fehlerart abbauen (Kreuzungen, lose Enden, Gleis auf Gleis, Weichen-Orte, Fahrwege) – je Fehlerart eine Code-Regel für alle Pläne, nicht Ort für Ort; dabei die Overrides der Fehlerart abbauen: Layout-Einträge bekommen die Fehlerart als Grund, Schalter, die nur an 1–3 Orten wirken, werden zuerst gestrichen und im Kern gelöst (Daniel 6.12.2026)",
+   "fertig_wenn": "Inventur leer oder jede Stelle von Daniel als Ausnahme bestätigt; je Fehlerart erst fertig, wenn die Overrides/Handlinien, die sie geflickt haben, gelöscht sind und die Prüfung grün bleibt; jeder Bericht nennt oben die Kennzahlen (Stand 6.12.: sperren_basis Handlinien 147, Override-Schlüssel 372, nur-hier-Schalter 62; overrides_liste Geometrie 177, Schalter 325, Typvorlage 125, Ortswissen 230 bleibt; Achsen-Dateien 69, Warp-Dateien 77) (Daniel 6.12.2026)",
    "plaene": [
     "*"
    ]

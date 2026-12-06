@@ -1,8 +1,8 @@
 # Regeln für die Spurpläne
 
-**Einzige Quelle seit 13.11.2026.** Das Doc «Regelwerk Spurpläne» (Stand 25.10., mit Regelkatalog-Entwurf 24.10.), die
-chronologische Fassung `REGELN_ARCHIV_bis_2026-11-13.md` und die Übergabe-Archive sind nur noch Geschichte: Anlass und
-verworfene Ansätze stehen dort, gelten tut, was hier steht. Neue Entscheide von D. Eckenstein kommen **hier** an die passende
+**Einzige Quelle seit 13.11.2026.** Das Doc «Regelwerk Spurpläne» (Stand 25.10.), die chronologische Fassung und die
+Übergabe-Archive sind nur noch Geschichte (Git, Commit 3531393: `REGELN_ARCHIV_bis_2026-11-13.md`, `UEBERGABE_ARCHIV_*`): Anlass
+und verworfene Ansätze stehen dort, gelten tut, was hier steht. Neue Entscheide von D. Eckenstein kommen **hier** an die passende
 Stelle der Hierarchie (nicht unten anhängen), Datum ins Feld «seit».
 
 ## Wie dieses Regelwerk funktioniert
@@ -129,8 +129,11 @@ mehr gezeichnet). `code/id_topologie.py` (Workflow `seite`, Ordner `id_topologie
 eines einmündenden Gleisendes sichtbar neben dem Gleis, GGv versetzt aufeinander; genau deckend zählt nicht) und **HT1–HT5** an jeder
 Berührung im Plan aus den Ways beidseits (HT1 Weiche mit allen Ästen gezeichnet ohne Abzweig, HT2 Einmündung ohne OSM-Verbindung ≤ 60 m,
 HT3 an falscher Weiche, HT4 Seite, HT5 Fahrweg über die Weiche = Ast + Richtung ab dem Weichenknoten); **GF** (Stoss Bahnhofplan →
-Streckengleis, in OSM nicht geradeaus verbunden) nur Bericht. Stand v204: GG 28 (alt 119), HT1–5 57 (alt 280), GF 65. Eichung
-(Artefakt «Topologie-Eichung», DB `urteile`, Kennung i001–i055) offen; erst danach ersetzen sie GG/HT1–5 in Inventur und Urteil.
+Streckengleis, in OSM nicht geradeaus verbunden) nur Bericht. Stand v204: GG 28 (alt 119), HT1–5 57 (alt 280), GF 65.
+**Eichung 6.12. (Artefakt «Topologie-Eichung», DB `urteile` i001–i055):** GG-Knubbel 20/20 Fehler, nicht gemeldet 4/5 ok → **GG zählt**
+(ersetzt G0-GG in Inventur/Urteil, Umstellung = Rest von ID1c). Fahrwege HT1–5: Daniel «seh ich nicht ohne im Plan nachzuschauen –
+anderer Fehlertyp, der nicht ins Auge fällt»; Fehler nur, wo daneben etwas anderes sichtbar ist (HT4 2/2, je 1× Pfeil aufs Gegengleis,
+nicht ausgerundet) → mit dem Auge nicht eichbar, Prüfung gegen OSM; ob sie in der Inventur zählt, entscheidet Daniel. Kreuzungen aus IDs 2/5.
 
 **Gefundene Fehler zählen im Urteil (AS, seit 1.12., Entscheid D. Eckenstein «ich will, dass Prüfungen auch das machen, was du
 schreibst»; Anlass Rothrist–Born: HT2/ID-GS fanden die fehlende Unterführung, die Regression sagte «vermutlich besser»).**
@@ -390,4 +393,4 @@ Keine offenen. Entschieden 13.11. abends: 7.1 (→ 1.5), 7.6 (→ 1.18); 16.11. 
 
 Alte Nummern (B, N, E, R, V, F11, Regelkatalog T/L/S/W/A/F/D/Z/P) stehen in der Spalte «alt»; Prüf-Kürzel (G1–G8, T1–T8,
 V-, S-, L-Befunde, Prüfstand Q/P/QK/F/K/Z/E/X/T/PF/D) bleiben die Namen der Prüfungen. Vollständige Herleitung:
-`REGELN_ARCHIV_bis_2026-11-13.md`, Doc «Regelwerk Spurpläne» (Tabs «Untitled» und «Regelkatalog (Entwurf 24.10.)»).
+`git show 3531393:spurplan/REGELN_ARCHIV_bis_2026-11-13.md`, Doc «Regelwerk Spurpläne» (Tabs «Untitled» und «Regelkatalog (Entwurf 24.10.)»).
