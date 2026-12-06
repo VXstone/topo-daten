@@ -14,6 +14,12 @@ was verbunden ist; darum wirkt eine Regel je Bahnhof anders und braucht Schalter
 - **Kandidaten + Bewertung statt Schalter:** harte Invarianten (Topologie, keine unerlaubte Kreuzung) und eine Kostenfunktion (gerade
   Hauptgleise, wenige Knicke, gleiche Abstände, kompakt). Statt Bahnhof-Schalter fragen: welche Metrik bewertet das hässliche Ergebnis
   besser als das gewünschte? Hart/weich gibt es schon (REGELN Kopf, 13.11.), das Erzeugen ist noch imperativ.
+- **Konkreter Kandidat (Review 2, 6.12.): Layout mit SAT/CP-SAT nach Luteberget & Johansen** («Drawing with SAT», Formal Aspects of
+  Computing 33, 2021; Werkzeug railplot): Knoten auf eine Achse (Kilometrierung) projizieren → Reihenfolge links/rechts; aus jeder Weiche
+  eine Teilordnung «Gleis a unter Gleis b» → keine ungewollte Kreuzung per Konstruktion; Gleise auf ganzzahlige Ebenen, Diagonalen mit
+  einheitlichem Winkel, Weiche wahlweise waagrecht/schräg (Weichenharfen); weich: Höhe, dann Knicke/Diagonallänge, dann Breite. Würde
+  Kreuzungen und Treppen strukturell lösen statt per Schalter. Offen: Grösse Bern/Basel (nicht geprüft), Perrons/Nummern als zweiter Durchgang,
+  Anschluss an Regionalplan/Ports. Achse aus SBB/BAV-Kilometrierung (`linie-mit-polygon`) passt zu L1. Pilot nur auf Daniels Entscheid.
 - **Muster erkennen statt zuweisen:** Überholgleis, Schere, Stumpfgleis-Bündel, Abzweig im Graphen erkennen; heute 125 Typvorlagen von
   Hand (`typ_vorschlag.py` schlägt nur vor). Gehört zu N2 (unten).
 
