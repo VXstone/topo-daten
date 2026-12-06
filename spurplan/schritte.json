@@ -52,6 +52,17 @@
    "stand": "Pins 60/63 an IDs (Rest: Solothurn 1z5a/uyue ohne ID-Linie, foiy Frage an Daniel); id_topologie.py im Workflow seite; Eichung 6.12. von Daniel beurteilt: GG zählt, HT1–5 mit dem Auge nicht eichbar (Entscheid offen), Kreuzungen aus IDs 2/5. Offen: GG in Inventur/Urteil auf id_topologie umstellen"
   },
   {
+   "nr": "P0",
+   "titel": "Pilot SAT-Layout (Luteberget/Johansen) auf Branch pilot-sat",
+   "status": "offen",
+   "daniel": "6.12.2026",
+   "ziel": "2–3 Bahnhofpläne (Konolfingen, Solothurn, ein einfacher Kreuzungsbahnhof als Kontrolle) aus dem Topologie-Register mit einem Löser (CP-SAT) zeichnen, zunächst nur Gleise; neben dem heutigen Plan mit denselben Prüfungen vergleichen (Kreuzungen, Gleis auf Gleis, Knicke, Topologie gegen OSM)",
+   "fertig_wenn": "Pläne nebeneinander im eigenen Artefakt «Pilot SAT-Layout» mit Prüfzahlen; Daniel entscheidet «Kern umbauen» oder «T0 mit dem alten Kern»",
+   "plaene": [],
+   "abkapselung": "Branch pilot-sat, nie gemerged ohne Daniels Entscheid; Code nur in pilot/ (Wurzel), bestehender Code unverändert; eigener Workflow pilot.yml nur auf dem Branch, schreibt auf Branch ergebnisse-pilot; Workflows plaene/seite/regionen/pruefstand nie auf dem Branch starten; Feedback-Seite, Inventur, Sperren unberührt",
+   "umfang": "1, höchstens 2 Chats; Bern/Basel nur, wenn die drei gut aussehen"
+  },
+  {
    "nr": "T0",
    "titel": "Topologie-Inventur abbauen (nimmt F0–F3, M1, K, A2, R2, T-SZU2-Rest, Aarau West 540 auf)",
    "status": "offen",

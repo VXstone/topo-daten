@@ -3,7 +3,7 @@
 Nur Backlog (CLAUDE.md Punkt 2). Was Daniel entscheidet, wandert nach `REGELN.md`; ein Schritt daraus entsteht nur, wenn Daniel ihn in
 `schritte.json` anlegt (CLAUDE.md Punkt 7). Erledigtes wird hier gelöscht, nicht abgehakt. Ältere Fassung: `git show 3531393:spurplan/IDEEN_REVIEW.md`.
 
-## Umbau des Kerns (Review 6.12.2026, Hebel 2–4) – Entscheid Daniel offen, frühestens nach T0
+## Umbau des Kerns (Review 6.12.2026, Hebel 2–4) – Entscheid Daniel nach Pilot P0
 Befund 6.12.: die Overrides sind zu drei Vierteln Layout (`overrides_liste.py`: Geometrie 177, Schalter 325, Typvorlage 125 – nur
 Ortswissen 230 soll bleiben), dazu 69 Achsen- und 77 Warp-Dateien. Ursache: Erzeugung mit Wenn-dann-Regeln, Geometrie entscheidet mit,
 was verbunden ist; darum wirkt eine Regel je Bahnhof anders und braucht Schalter.
@@ -19,7 +19,7 @@ was verbunden ist; darum wirkt eine Regel je Bahnhof anders und braucht Schalter
   eine Teilordnung «Gleis a unter Gleis b» → keine ungewollte Kreuzung per Konstruktion; Gleise auf ganzzahlige Ebenen, Diagonalen mit
   einheitlichem Winkel, Weiche wahlweise waagrecht/schräg (Weichenharfen); weich: Höhe, dann Knicke/Diagonallänge, dann Breite. Würde
   Kreuzungen und Treppen strukturell lösen statt per Schalter. Offen: Grösse Bern/Basel (nicht geprüft), Perrons/Nummern als zweiter Durchgang,
-  Anschluss an Regionalplan/Ports. Achse aus SBB/BAV-Kilometrierung (`linie-mit-polygon`) passt zu L1. Pilot nur auf Daniels Entscheid.
+  Anschluss an Regionalplan/Ports. Achse aus SBB/BAV-Kilometrierung (`linie-mit-polygon`) passt zu L1. Pilot = Schritt P0 (Daniel 6.12.).
 - **Muster erkennen statt zuweisen:** Überholgleis, Schere, Stumpfgleis-Bündel, Abzweig im Graphen erkennen; heute 125 Typvorlagen von
   Hand (`typ_vorschlag.py` schlägt nur vor). Gehört zu N2 (unten).
 

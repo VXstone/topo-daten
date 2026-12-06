@@ -70,12 +70,12 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 - **HT1–5 auf IDs:** mit dem Auge nicht eichbar. Zählen sie in der Inventur als Prüfung gegen OSM (wie die Weichen-Orte), oder nur als
   Bericht? (Eichung 6.12., REGELN Kopf «ID».)
 - **Pin foiy (Solothurn «Gleis nicht mehr sehr lange»):** das Gleis ist nicht mehr gezeichnet – erledigt?
-- **Umbau des Kerns** (Topologie/Geometrie trennen, Bewertung statt Schalter, Muster erkennen; `IDEEN_REVIEW.md` oben): ob und wann,
-  frühestens nach T0.
+- **Umbau des Kerns** (Topologie/Geometrie trennen, Bewertung statt Schalter, Muster erkennen; `IDEEN_REVIEW.md` oben): Entscheid nach Pilot P0.
 - Weitere offene Fragen nur auf der Karte «Fragen an Dani» (`fragen/fragen.json`); beantwortete dort löschen und in REGELN.md eintragen.
 
 ## 5. Fahrplan
-Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json` (Daniel 4.12.: V2a, R5d, ID1c, dann T0; danach F4, L1).
+Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json` (Daniel 4.12.: V2a, R5d, ID1c, dann T0; danach F4, L1;
+6.12.: P0 zwischen ID1c und T0).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 6.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
 V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d, V2a.
 
@@ -84,6 +84,11 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d,
   G0-GG auf `id_topologie` GGk/GGv umstellen (geeicht); HT1–5 nach Daniels Antwort (Abschnitt 3) umstellen oder als Bericht lassen;
   Solothurn 1z5a/uyue (Linie ohne `data-w`) als Inventurzeile; Seite veröffentlichen. Pläne ändern sich nicht.
   Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c abschliessen: GG/HT auf IDs umstellen, mit Artefakt und Repo schreibend».
+- [ ] **P0 Pilot SAT-Layout** (Daniel 6.12.; Ziel, Abkapselung, Fertig-Bedingung in `schritte.json`; Idee in IDEEN_REVIEW «Umbau des Kerns»).
+  Auf Branch `pilot-sat`, Code nur in `pilot/`, eigener Workflow `pilot.yml` → Branch `ergebnisse-pilot`, eigenes Artefakt «Pilot SAT-Layout».
+  Main bleibt unberührt (ausser schritte.json/Übergabe), nichts wird veröffentlicht. Konolfingen, Solothurn + ein einfacher Kreuzungsbahnhof,
+  zuerst nur Gleise, gleiche Prüfungen wie main. Danach entscheidet Daniel: Kern umbauen oder T0 mit dem alten Kern.
+  Einstieg: «Weiter mit UEBERGABE.md – Schritt P0: Pilot SAT-Layout auf Branch pilot-sat, mit Artefakt und Repo schreibend».
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
