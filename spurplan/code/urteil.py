@@ -30,7 +30,7 @@ Ausgabe: urteil.json, urteil.md. Exit 1, wenn falsch (nach dem Schreiben).
 import collections, json, math, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-GEEICHT = {"GS", "HT7", "GE", "HT8a", "HT8b", "HT8c", "HT8d", "Pin"}
+GEEICHT = {"GS", "HT7", "GE", "HT8a", "HT8b", "HT8c", "HT8d", "Pin", "GGk", "GGv"}   # GGk/GGv: Eichung ID1c 6.12. (20/20)
 UNGEEICHT = {"GG", "HT1", "HT2", "HT3", "HT4", "HT5", "HT6", "HT9"}   # HT9 neu 1.12., bis Daniel eicht
 TOL = 30.0
 

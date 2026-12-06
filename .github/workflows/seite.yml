@@ -166,7 +166,7 @@ jobs:
             git show origin/ergebnisse:$r/topologie.json > /tmp/seite/topologie_$rr.json 2>/dev/null || rm -f /tmp/seite/topologie_$rr.json; done
           T=$(ls /tmp/seite/topologie_region*.json 2>/dev/null | paste -sd, -)
           python3 spurplan/code/topologie_inventur.py --grund /tmp/seite/grundpruefung --ht /tmp/seite/hauptgleis --topo "$T" \
-            --ausnahmen spurplan/topologie_ausnahmen.json --hinweise spurplan/topologie_hinweise.json --ids /tmp/seite/osm_ids --out /tmp/seite/topologie_inventur 2>&1 | tee -a /tmp/seite/log.txt
+            --ausnahmen spurplan/topologie_ausnahmen.json --hinweise spurplan/topologie_hinweise.json --ids /tmp/seite/osm_ids --idtopo /tmp/seite/id_topologie --out /tmp/seite/topologie_inventur 2>&1 | tee -a /tmp/seite/log.txt
           cp /tmp/seite/topologie_inventur/inventur.svg spurplan/werkstatt/olten/feedback/topologie_inventur.svg
           cd spurplan/werkstatt/olten && PLAENE_DIR=/tmp/seite/plaene python3 feedback/bauen.py "${{ github.event.inputs.label || 'Region Olten' }}" feedback/region.svg 2>&1 | tail -1 | tee -a /tmp/seite/log.txt
           cp feedback/index.html /tmp/seite/
