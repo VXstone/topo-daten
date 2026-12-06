@@ -163,7 +163,7 @@ Veröffentlichung). Was grösser wird, am Ende in einen Folgeschritt abspalten s
 - [–] *gestrichen 4.12. (Daniel), → T0:* **F3 Abzweige und Fahrwege wie OSM (HT1–HT6)** – Eichung + Behebung; dazu R4 Rothrist-Regionalvariante, Klosters Einspurwechsel (4.2)
 - [x] **F4a Knick parallel auf Regionalstrecken** – 26.11. abends, Commits 2dd8601/32ce42a, Seite v189 (Nachtrag F4a); vorgezogen auf Wunsch Daniel
 - [x] **W0 Stand-Zeile und Wirkungs-Karte** – 28./29.11., Commits cf91138/9b249f3, Seite v190 (Nachtrag W0)
-- [ ] **T0 Topologie-Inventur (CLAUDE.md Punkt 6, Daniel 29.11. 22:04; Reihenfolge seit 4.12. laut `spurplan/schritte.json`: nach V2a, R5d, ID1c).** Einstieg: «Weiter mit UEBERGABE.md –
+- [ ] **T0 Topologie-Inventur (CLAUDE.md Punkt 6, Daniel 29.11. 22:04; Reihenfolge seit 4.12. laut `spurplan/schritte.json`: nach V2a, R5d, ID1c).** **Seit 6.12. (Daniel):** je Fehlerart eine Code-Regel für alle Pläne; fertig erst, wenn die zugehörigen Overrides/Handlinien gelöscht sind; jeder Bericht zeigt oben Override-Dateien/Handlinien (6.12.: 85 / 174) – Fertig-Bedingung in `schritte.json`. Einstieg: «Weiter mit UEBERGABE.md –
   Schritt T0: Topologie-Inventur, mit Artefakt und Repo schreibend». (0) **Eine Topologie für alles (Daniel 29.11. 22:08):** heute liest
   jeder Bahnhofplan OSM selbst (Netzmodell) und netz_lage liest OSM nochmals für die freie Strecke; ob ein Spurwechsel schon in einem
   Bahnhofplan steckt, entscheidet nur die Way-Liste `PORTS[...]["ways"]` (netz_lage ~Z. 1086, `_drawn`) – fehlt dort ein Way, wird die
