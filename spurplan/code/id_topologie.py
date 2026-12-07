@@ -120,6 +120,94 @@ def _osm_abstand(O, wa, wb, grenze=60.0):
     return 1e9
 
 
+def _nk(O, n):
+    """Lage (Ost, Nord in m, grob ab 47°/8°) eines OSM-Knotens"""
+    for w, i in O["an"].get(n, []):
+        g = O["WG"].get(w) or []
+        if i < len(g) and g[i]: return ((g[i][1] - 8.0) * 76000.0, (g[i][0] - 47.0) * 110540.0)
+    return None
+
+
+def fahrbar(O, wa, wb, anker=None, grenze=300.0, knick=45.0):
+    """Logische Verbindung (Daniel 7.12.2026, REGELN Kopf «ID»): kommt man in OSM von Way-Menge wa ohne Spitzkehre
+    (an jedem Knoten ≤ `knick`° Richtungsänderung) auf einen Way aus wb, innert `grenze` m? Start auf wa nur bis
+    `grenze` m (Luftlinie) um den Anker (Weiche, sonst die nächsten Punkte von wa und wb) – zurück auf A und vorwärts auf B
+    je bis 300 m, egal über welche und wie viele Weichen. -> gefahrene Meter oder None."""
+    import heapq
+    wa, wb = set(wa), set(wb)
+    xy = {}
+    def P(n):
+        if n not in xy: xy[n] = _nk(O, n)
+        return xy[n]
+    na = [n for w in wa for n in O["W"].get(w, []) if P(n)]
+    nb = [n for w in wb for n in O["W"].get(w, []) if P(n)]
+    if not na or not nb: return None
+    if anker is None or not P(anker):
+        best = None
+        for a in na[::max(1, len(na) // 80)]:
+            for b in nb[::max(1, len(nb) // 80)]:
+                d = math.dist(P(a), P(b))
+                if best is None or d < best[0]: best = (d, a, b)
+        ax = ((P(best[1])[0] + P(best[2])[0]) / 2, (P(best[1])[1] + P(best[2])[1]) / 2)
+    else: ax = P(anker)
+    cosk = math.cos(math.radians(knick))
+    H, seen = [], {}
+    for w in wa:
+        ns = O["W"].get(w, [])
+        for i in range(len(ns) - 1):
+            for p, n in ((ns[i], ns[i + 1]), (ns[i + 1], ns[i])):
+                if P(p) and P(n) and math.dist(P(n), ax) <= grenze and math.dist(P(n), ax) < math.dist(P(p), ax):
+                    H.append((0.0, p, n))                # auf A in Richtung Anker fahren (kein Rückweg über A)
+    heapq.heapify(H)
+    while H:
+        d, p, n = heapq.heappop(H)
+        if seen.get((p, n), 1e18) <= d: continue
+        seen[(p, n)] = d
+        u = (P(n)[0] - P(p)[0], P(n)[1] - P(p)[1]); lu = math.hypot(*u)
+        for w, i in O["an"].get(n, []):
+            ns = O["W"][w]
+            for j in (i - 1, i + 1):
+                if not 0 <= j < len(ns) or ns[j] == p or not P(ns[j]): continue
+                m = ns[j]; v = (P(m)[0] - P(n)[0], P(m)[1] - P(n)[1]); lv = math.hypot(*v)
+                if lu > 0.1 and lv > 0.1 and (u[0] * v[0] + u[1] * v[1]) / lu / lv < cosk: continue
+                if w in wb: return d
+                d2 = d + (0.0 if w in wa and math.dist(P(m), ax) <= grenze else lv)
+                if d2 <= grenze and seen.get((n, m), 1e18) > d2: heapq.heappush(H, (d2, n, m))
+    return None
+
+
+def _ways_linie(P, k, t0, reich=60.0, schritt=3.0):
+    """Alle Ways der ID-Schicht längs der gezeichneten Linie k im Bereich t0 ± reich px (die Linie als ein Gleis)."""
+    g = P.G[k]; W = set(); t = max(0.0, t0 - reich)
+    while t <= min(g.length, t0 + reich):
+        q = np.array(g.interpolate(t).coords[0]); w_, _ = P.ways_bei(q)
+        W |= set(w_); t += schritt
+    return W
+
+
+def _anderer_partner(P, i, j, b, r=3.0):
+    """Treffen am Berührpunkt mehrere Linienenden zusammen (Weiche als Knoten gezeichnet): setzt eine andere Linie als j
+    die einmündende Linie i gerader fort? Dann führt A im Plan nicht auf j weiter."""
+    p = np.asarray(b["p"], float); v = np.asarray(b["v"], float)
+    def gerade(k):
+        q = np.asarray(P.lin[k]["echt"], float); best = None
+        for e, idx in ((q[0], 0), (q[-1], -1)):
+            if np.linalg.norm(e - p) <= r:
+                d = _richt(q, idx)          # Richtung am Ende, nach aussen
+                if d is not None:
+                    g = float(-d @ v)       # Fortsetzung: Linie läuft vom Punkt weg in Richtung v
+                    best = g if best is None else max(best, g)
+        return best
+    gj = gerade(j)
+    if gj is None: return False             # j läuft durch: klassische Einmündung
+    for k in P.baum.query(Point(p).buffer(r)):
+        k = int(k)
+        if k in (i, j): continue
+        gk = gerade(k)
+        if gk is not None and gk > gj + 0.2: return True
+    return False
+
+
 def _geradeaus(O, wa, wb, grenze=3000.0):
     """Läuft man von den Enden der Ways wa in OSM geradeaus (an jeder Weiche der am wenigsten abknickende Ast), erreicht
     man innert `grenze` m einen Way aus wb? (Stoss zweier gezeichneter Stücke = dasselbe Gleis, kein Gleissprung)"""
@@ -320,8 +408,15 @@ def pruefen(svg, O):
     for b in J:
         i, j = b["a"], b["b"]
         if not (P.gruen(i) or P.gruen(j)): continue
-        ein = b["e"] - b["v"] * 4                       # etwas innerhalb der einmündenden Linie
-        wa, sta = P.ways_bei(ein, b["v"])
+        # Ways der einmündenden Linie: Mehrheit über 4 … 18 px zurück (7.12.: an der Weiche ist die ID-Schicht unscharf,
+        # Neuchâtel 416783508 las 4 px vor dem Ende den Nachbarast)
+        zaehl_a = collections.Counter(); sta = None; ga_ = P.G[i]; te = ga_.project(Point(b["e"]))
+        for dist in (4, 6, 9, 12, 15, 18):
+            t2 = te - dist if te > ga_.length / 2 else te + dist
+            if t2 < 0 or t2 > ga_.length: break
+            w_, st2 = P.ways_bei(np.array(ga_.interpolate(t2).coords[0]), b["v"])
+            if w_: zaehl_a[frozenset(w_)] += 1; sta = sta or st2
+        wa = set(zaehl_a.most_common(1)[0][0]) if zaehl_a else set()
         S = _seiten_b(P, j, b["t"])
         wbs = []
         for s in S:
@@ -345,6 +440,10 @@ def pruefen(svg, O):
         if not gem:
             ab = _osm_abstand(O, wa, wb, grenze=2000)
             if ab <= 60: continue                       # über ein kurzes, nicht eigens gezeichnetes Stück verbunden
+            if not b["stoss"]:                          # logische Verbindung (7.12.): ganze gezeichnete Linien, ≤ 300 m fahrbar
+                ga = P.G[i]; ta = ga.project(Point(b["e"]))
+                la_ = _ways_linie(P, i, ta) or wa; lb_ = _ways_linie(P, j, b["t"]) or wb
+                if fahrbar(O, la_, lb_ - la_ or wb) is not None: continue
             if b["stoss"] and _geradeaus(O, wa, wb): continue   # zwei Stücke desselben Gleises (Bahnhofplan → Strecke)
             art = "Stoss" if b["stoss"] else "Einmündung"
             add("GF" if b["stoss"] else "HT2", b["p"], f"{art} ohne OSM-Verbindung: Way {'/'.join(map(str, sorted(wa)))} × {'/'.join(map(str, sorted(wb)))}"
@@ -355,6 +454,7 @@ def pruefen(svg, O):
         if lage and min(math.hypot(k["x"] - b["p"][0], k["y"] - b["p"][1]) for k in lage) > 15:
             fremd = [k for ks in P.kn.values() for k in ks if k["t"] == "switch" and math.hypot(k["x"] - b["p"][0], k["y"] - b["p"][1]) <= 8 and k["n"] not in gem]
             if fremd:
+                if fahrbar(O, wa, wb, anker=gem[0]) is not None: continue   # logisch verbunden, nur andere Weiche (7.12.)
                 add("HT3", b["p"], f"Gleis an falscher Weiche: Way {'/'.join(map(str, sorted(wa)))} hängt im Plan an Weiche {fremd[0]['n']}, "
                                    f"in OSM an {gem[0]}", ways=sorted(wa | wb), weichen=[gem[0], fremd[0]["n"]])
                 continue
@@ -403,7 +503,10 @@ def pruefen(svg, O):
             else: kand = []
         if len(kand) != 1: continue
         ast_b = kand[0]
+        if ast_a != k0 and ast_b != k0 and _anderer_partner(P, i, j, b):
+            continue                                     # Knoten aus ≥ 3 Linienenden: A läuft im Plan auf einer anderen Linie weiter (7.12.)
         if ast_a != k0 and ast_b != k0:
+            if fahrbar(O, {wa1}, {A[ast_b][0]}, anker=n) is not None: continue   # über Nachbarweichen fahrbar (7.12.)
             add("HT5", b["p"], f"Fahrweg falsch an Weiche {n}: im Plan führt Way {wa1} auf Way {A[ast_b][0]} weiter, "
                                f"in OSM ist der Weichenanfang Way {A[k0][0]}", weichen=[n], ways=sorted(wa | wb))
             continue

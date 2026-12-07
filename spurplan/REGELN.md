@@ -129,7 +129,12 @@ mehr gezeichnet). `code/id_topologie.py` (Workflow `seite`, Ordner `id_topologie
 eines einmündenden Gleisendes sichtbar neben dem Gleis, GGv versetzt aufeinander; genau deckend zählt nicht) und **HT1–HT5** an jeder
 Berührung im Plan aus den Ways beidseits (HT1 Weiche mit allen Ästen gezeichnet ohne Abzweig, HT2 Einmündung ohne OSM-Verbindung ≤ 60 m,
 HT3 an falscher Weiche, HT4 Seite, HT5 Fahrweg über die Weiche = Ast + Richtung ab dem Weichenknoten); **GF** (Stoss Bahnhofplan →
-Streckengleis, in OSM nicht geradeaus verbunden) nur Bericht. Stand v204: GG 28 (alt 119), HT1–5 57 (alt 280), GF 65.
+Streckengleis, in OSM nicht geradeaus verbunden) nur Bericht. Stand v204: GG 28 (alt 119), HT1–5 57 (alt 280), GF 65. **Seit 7.12. (Daniel: «topologische Korrektheit, nicht jedes Gleis-Meter-Element wiederfinden»):** HT2, HT3 und HT5
+prüfen die **logische Verbindung**: kein Fehler, wenn man in OSM von der einmündenden Linie (auf ihr zur Stelle hin, Start bis 300 m)
+ohne Spitzkehre (≤ 45° je Knoten) innert 300 m auf die Linie kommt, in die sie im Plan mündet – über beliebige, auch gezeichnete
+Weichen (`fahrbar`); bei HT2 zählen alle Ways der beiden gezeichneten Linien ±60 px. Die einmündende Linie wird über 4–18 px gelesen
+(an der Weiche ist die ID-Schicht unscharf). Laufen an einem Punkt mehrere Linienenden zusammen, führt A auf die geradeste weiter
+(`_anderer_partner`). Wirkung auf v204: HT1–5 57 → 22 (HT2 40 → 5).
 **Eichung 6.12. (Artefakt «Topologie-Eichung», DB `urteile` i001–i055):** GG-Knubbel 20/20 Fehler, nicht gemeldet 4/5 ok → **GG zählt**
 (seit 6.12. spät in Inventur und Urteil statt G0-GG: `topologie_inventur.py --idtopo`, Regeln GGk/GGv geeicht in `urteil.py`). Fahrwege HT1–5: Daniel «seh ich nicht ohne im Plan nachzuschauen –
 anderer Fehlertyp, der nicht ins Auge fällt»; Fehler nur, wo daneben etwas anderes sichtbar ist (HT4 2/2, je 1× Pfeil aufs Gegengleis,
