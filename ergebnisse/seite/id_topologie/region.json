@@ -26,18 +26,6 @@
    "text": "Knubbel: Gleisende sticht 1.3 px² neben dem Gleis heraus, in das es mündet"
   },
   {
-   "regel": "HT2",
-   "x": -824.0,
-   "y": 742.3,
-   "text": "Einmündung ohne OSM-Verbindung: Way 773830208 × 773830214 (in OSM erst über 113 m verbunden)",
-   "ways": [
-    773830208,
-    773830214
-   ],
-   "stoss": false,
-   "osm_m": 113
-  },
-  {
    "regel": "GF",
    "x": -983.1,
    "y": 772.6,
@@ -49,18 +37,6 @@
    ],
    "stoss": true,
    "osm_m": 672
-  },
-  {
-   "regel": "HT2",
-   "x": -821.2,
-   "y": 742.0,
-   "text": "Einmündung ohne OSM-Verbindung: Way 87369574 × 773830208 (in OSM erst über 113 m verbunden)",
-   "ways": [
-    87369574,
-    773830208
-   ],
-   "stoss": false,
-   "osm_m": 113
   },
   {
    "regel": "GF",
@@ -125,30 +101,6 @@
    "osm_m": 91
   },
   {
-   "regel": "HT2",
-   "x": 44.3,
-   "y": 1132.6,
-   "text": "Einmündung ohne OSM-Verbindung: Way 195100773 × 195101325 (in OSM erst über 60 m verbunden)",
-   "ways": [
-    195100773,
-    195101325
-   ],
-   "stoss": false,
-   "osm_m": 60
-  },
-  {
-   "regel": "HT2",
-   "x": 44.3,
-   "y": 1130.4,
-   "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195098191 (in OSM erst über 60 m verbunden)",
-   "ways": [
-    195098191,
-    195101325
-   ],
-   "stoss": false,
-   "osm_m": 60
-  },
-  {
    "regel": "GF",
    "x": 44.4,
    "y": 1056.5,
@@ -159,100 +111,6 @@
    ],
    "stoss": true,
    "osm_m": 106
-  },
-  {
-   "regel": "GF",
-   "x": 44.3,
-   "y": 1130.4,
-   "text": "Stoss ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
-   "ways": [
-    195100773,
-    195101325
-   ],
-   "stoss": true,
-   "osm_m": 60
-  },
-  {
-   "regel": "HT2",
-   "x": -16.0,
-   "y": -71.9,
-   "text": "Einmündung ohne OSM-Verbindung: Way 692444534 × 692444511 (in OSM erst über 66 m verbunden)",
-   "ways": [
-    692444511,
-    692444534
-   ],
-   "stoss": false,
-   "osm_m": 66
-  },
-  {
-   "regel": "HT2",
-   "x": -5.9,
-   "y": -9.5,
-   "text": "Einmündung ohne OSM-Verbindung: Way 196578224/230265773/441319477 × 702696959 (in OSM erst über 484 m verbunden)",
-   "ways": [
-    196578224,
-    230265773,
-    441319477,
-    702696959
-   ],
-   "stoss": false,
-   "osm_m": 484
-  },
-  {
-   "regel": "HT2",
-   "x": 44.5,
-   "y": 108.8,
-   "text": "Einmündung ohne OSM-Verbindung: Way 378517711/380867859 × 902335242 (in OSM erst über 592 m verbunden)",
-   "ways": [
-    378517711,
-    380867859,
-    902335242
-   ],
-   "stoss": false,
-   "osm_m": 592
-  },
-  {
-   "regel": "HT2",
-   "x": 24.4,
-   "y": 56.7,
-   "text": "Einmündung ohne OSM-Verbindung: Way 196578221/230265770/230265777/702696954 × 884583191 (in OSM erst über 173 m verbunden)",
-   "ways": [
-    196578221,
-    230265770,
-    230265777,
-    702696954,
-    884583191
-   ],
-   "stoss": false,
-   "osm_m": 173
-  },
-  {
-   "regel": "HT3",
-   "x": 14.3,
-   "y": 45.9,
-   "text": "Gleis an falscher Weiche: Way 196578221/230265770/230265777/702696954 hängt im Plan an Weiche 2077484623, in OSM an 635801267",
-   "ways": [
-    176323319,
-    195008185,
-    196578221,
-    196578227,
-    197523816,
-    197523818,
-    197528374,
-    230265770,
-    230265777,
-    441319477,
-    679251541,
-    679251566,
-    702696954,
-    1264378757,
-    1332417467,
-    1332421867
-   ],
-   "weichen": [
-    635801267,
-    2077484623
-   ]
   },
   {
    "regel": "GF",
@@ -289,18 +147,6 @@
    ],
    "stoss": true,
    "osm_m": 62
-  },
-  {
-   "regel": "HT2",
-   "x": -16.3,
-   "y": -75.6,
-   "text": "Einmündung ohne OSM-Verbindung: Way 692444511 × 50063076 (in OSM erst über 77 m verbunden)",
-   "ways": [
-    50063076,
-    692444511
-   ],
-   "stoss": false,
-   "osm_m": 77
   },
   {
    "regel": "HT4",
@@ -350,6 +196,19 @@
    "osm_m": 786
   },
   {
+   "regel": "HT4",
+   "x": -16.0,
+   "y": -191.3,
+   "text": "Abzweig zur falschen Seite an Weiche 635804013: Way 136910725 liegt im Plan auf der anderen Seite als in OSM",
+   "weichen": [
+    635804013
+   ],
+   "ways": [
+    136910725,
+    378516509
+   ]
+  },
+  {
    "regel": "GF",
    "x": 14.3,
    "y": 453.2,
@@ -378,105 +237,17 @@
    ]
   },
   {
-   "regel": "HT2",
-   "x": 14.3,
-   "y": 393.6,
-   "text": "Einmündung ohne OSM-Verbindung: Way 57016111/137216806/207922003 × 230265767/396181909 (in OSM erst über 186 m verbunden)",
+   "regel": "GF",
+   "x": 24.4,
+   "y": 321.6,
+   "text": "Stoss ohne OSM-Verbindung: Way 230265767/396181909 × 195005895 (in OSM erst über 98 m verbunden)",
    "ways": [
-    57016111,
-    137216806,
-    207922003,
+    195005895,
     230265767,
     396181909
    ],
-   "stoss": false,
-   "osm_m": 186
-  },
-  {
-   "regel": "HT2",
-   "x": -5.9,
-   "y": -393.9,
-   "text": "Einmündung ohne OSM-Verbindung: Way 679020355 × 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 (in OSM erst über 499 m verbunden)",
-   "ways": [
-    10057037,
-    48647165,
-    48647246,
-    50062969,
-    679020355,
-    1332412902,
-    1332412905,
-    1525494919
-   ],
-   "stoss": false,
-   "osm_m": 499
-  },
-  {
-   "regel": "HT2",
-   "x": -5.9,
-   "y": 99.6,
-   "text": "Einmündung ohne OSM-Verbindung: Way 1331904823/1332421867 × 195008189/196578221/196578224/196578227/230265773/230265798/378309424/378517711/441319477/702696956 (in OSM erst über 290 m verbunden)",
-   "ways": [
-    195008189,
-    196578221,
-    196578224,
-    196578227,
-    230265773,
-    230265798,
-    378309424,
-    378517711,
-    441319477,
-    702696956,
-    1331904823,
-    1332421867
-   ],
-   "stoss": false,
-   "osm_m": 290
-  },
-  {
-   "regel": "HT2",
-   "x": 24.4,
-   "y": 70.2,
-   "text": "Einmündung ohne OSM-Verbindung: Way 196578221/230265770/230265777/702696954 × 380867859/884583191 (in OSM erst über 173 m verbunden)",
-   "ways": [
-    196578221,
-    230265770,
-    230265777,
-    380867859,
-    702696954,
-    884583191
-   ],
-   "stoss": false,
-   "osm_m": 173
-  },
-  {
-   "regel": "HT2",
-   "x": 14.3,
-   "y": 10.5,
-   "text": "Einmündung ohne OSM-Verbindung: Way 196578221/196578227/230265777/441319477 × 884583191 (in OSM erst über 173 m verbunden)",
-   "ways": [
-    196578221,
-    196578227,
-    230265777,
-    441319477,
-    884583191
-   ],
-   "stoss": false,
-   "osm_m": 173
-  },
-  {
-   "regel": "HT2",
-   "x": 4.2,
-   "y": -0.3,
-   "text": "Einmündung ohne OSM-Verbindung: Way 196578221/196578227/230265777/441319477 × 679251568 (in OSM erst über 461 m verbunden)",
-   "ways": [
-    196578221,
-    196578227,
-    230265777,
-    441319477,
-    679251568
-   ],
-   "stoss": false,
-   "osm_m": 461
+   "stoss": true,
+   "osm_m": 98
   },
   {
    "regel": "HT2",
@@ -660,42 +431,6 @@
    "osm_m": 516
   },
   {
-   "regel": "HT2",
-   "x": 2635.7,
-   "y": -447.4,
-   "text": "Einmündung ohne OSM-Verbindung: Way 302923818 × 313264481 (in OSM erst über 488 m verbunden)",
-   "ways": [
-    302923818,
-    313264481
-   ],
-   "stoss": false,
-   "osm_m": 488
-  },
-  {
-   "regel": "HT2",
-   "x": -16.0,
-   "y": -566.4,
-   "text": "Einmündung ohne OSM-Verbindung: Way 137711931 × 1003002464 (nicht verbunden)",
-   "ways": [
-    137711931,
-    1003002464
-   ],
-   "stoss": false,
-   "osm_m": null
-  },
-  {
-   "regel": "HT2",
-   "x": 44.5,
-   "y": 971.2,
-   "text": "Einmündung ohne OSM-Verbindung: Way 195005894 × 702942388 (nicht verbunden)",
-   "ways": [
-    195005894,
-    702942388
-   ],
-   "stoss": false,
-   "osm_m": null
-  },
-  {
    "regel": "GF",
    "x": -1253.1,
    "y": 985.0,
@@ -739,36 +474,6 @@
    ],
    "stoss": true,
    "osm_m": null
-  },
-  {
-   "regel": "HT2",
-   "x": 33.7,
-   "y": 920.7,
-   "text": "Einmündung ohne OSM-Verbindung: Way 157748043 × 27833657/27833658/43482321/47701363/64931673/64931674/195005894/195005903/195005904/195098184/195098185/195098186/195098187/195098188/248698888/248698889/545534773/640954958/640954960 (in OSM erst über 401 m verbunden)",
-   "ways": [
-    27833657,
-    27833658,
-    43482321,
-    47701363,
-    64931673,
-    64931674,
-    157748043,
-    195005894,
-    195005903,
-    195005904,
-    195098184,
-    195098185,
-    195098186,
-    195098187,
-    195098188,
-    248698888,
-    248698889,
-    545534773,
-    640954958,
-    640954960
-   ],
-   "stoss": false,
-   "osm_m": 401
   },
   {
    "regel": "GF",
