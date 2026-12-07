@@ -54,12 +54,13 @@ Siehe `README.md`. Kurz: Code `spurplan/code/`, Daten Olten/NE `spurplan/werksta
 und alle Prüfberichte auf Branch `ergebnisse` (`ergebnisse/seite/`), Feedback-Seite https://claude.ai/artifact/CKejJqUWnbF6D6EXgA5Nvv,
 Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 
-## 2. Stand 6.12.2026 (Seite live v204, Code main 6.12.)
-- **Topologie-Inventur** (`ergebnisse/seite/topologie_inventur/inventur.md`): offen 640 – Kreuzungen 125, Gleis auf Gleis 125,
-  Weichen-Orte 18, Fahrwege 297, lose Enden 75. Davon geeicht 241 (Kreuzungen, lose Enden, Weichen-Orte), ungeeicht 399 (GG und HT1–5
-  noch mit der alten Messung). Mit den Messungen auf IDs (`id_topologie/`): GG 28, HT1–5 57, GF 65 (nur Bericht).
+## 2. Stand 7.12.2026 (Seite live v205, Code main bfee623)
+- **Topologie-Inventur** (`ergebnisse/seite/topologie_inventur/inventur.md`): offen 289 – Kreuzungen 125, Gleis auf Gleis 35,
+  Weichen-Orte 18, Fahrwege 36, lose Enden 75. Urteil: 277 geeicht + 3 ungeeicht (HT4, Bericht); dazu 9 Messfehler-Kandidaten
+  (HT in abgenommenen Bahnhöfen, `urteil.json` «messlatte», für Claude). GG und HT1/2/3/5 kommen aus `id_topologie/` (REGELN Kopf «ID»).
 - **Eichungen:** 30.11. (T0b): Kreuzungen GS 18/20, lose Enden GE 7/10 → zählen; GG alt 3/20, HT alt 6/20 → zählen nicht.
-  6.12. (ID1c, auf IDs): GG-Knubbel 20/20 → zählt; HT1–5 mit dem Auge nicht eichbar (Daniel: «anderer Fehlertyp»); Kreuzungen aus IDs 2/5.
+  6.12. (ID1c, auf IDs): GG-Knubbel 20/20 → zählt; Kreuzungen aus IDs 2/5. 7.12.: HT prüft die logische Verbindung (≤ 300 m fahrbar),
+  abgenommene Bahnhöfe sind die Messlatte (Daniel: «wieso abgenommene Bahnhöfe nochmals begutachten») → HT1/2/3/5 zählen, HT4 Bericht.
 - **Overrides** (Kennzahlen für T0): Handlinien 147, Override-Schlüssel 372, nur-hier-Schalter 62, Schalter ohne Regel 19
   (`sperren_basis.json`); je Art `overrides_liste.py`: Geometrie 177, Schalter 325, Typvorlage 125, Ortswissen 230; Achsen 69, Warps 77.
 - **Sperren:** Workflow `seite` endet rot an «Sperre G0» – Altlast seit v203 (region_mob GT 0→1, region_vereina GS 1→2, Basis von
@@ -73,17 +74,9 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 ## 5. Fahrplan
 Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json` (Daniel 4.12.: V2a, R5d, ID1c, dann T0; danach F4, L1;
 6.12.: P0 zwischen ID1c und T0).
-Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 6.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
-V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d, V2a.
+Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
+V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a.
 
-- [ ] **ID1c Pins an IDs und Eichung GG/HT auf IDs** (in Arbeit). Erledigt: Pins 60/63 an IDs, `id_topologie.py` (Workflow `seite`),
-  Eichung von Daniel beurteilt (Abschnitt 2). **Rest:** (a) HT1–5 gegen OSM eichen (Daniel 6.12. Option C, REGELN Kopf «ID»): alle 57
-  Stellen auf der Seite «Topologie-Eichung» (Kennung h001…) mit Planausschnitt und OSM-Ausschnitt derselben Stelle nebeneinander, die
-  betroffenen Ways farbig, die Weiche markiert, Text «im Plan hängt X an …, in OSM an …»; Daniel tippt stimmt / Messfehler / egal.
-  (b) In `topologie_inventur.py` und `urteil.py` «Gleis auf Gleis» von G0-GG auf `id_topologie` GGk/GGv umstellen, die HT-Arten mit
-  überwiegend «stimmt» ebenso, der Rest bleibt Bericht. (c) Solothurn 1z5a/uyue (Linie ohne `data-w`) als Inventurzeile. (d) Seite
-  veröffentlichen. Pläne ändern sich nicht.
-  Einstieg: «Weiter mit UEBERGABE.md – Schritt ID1c abschliessen: GG/HT auf IDs umstellen, mit Artefakt und Repo schreibend».
 - [ ] **P0 Pilot SAT-Layout** (Daniel 6.12.; Ziel, Abkapselung, Fertig-Bedingung in `schritte.json`; Idee in IDEEN_REVIEW «Umbau des Kerns»).
   Auf Branch `pilot-sat`, Code nur in `pilot/`, eigener Workflow `pilot.yml` → Branch `ergebnisse-pilot`, eigenes Artefakt «Pilot SAT-Layout».
   Main bleibt unberührt (ausser schritte.json/Übergabe), nichts wird veröffentlicht. Konolfingen, Solothurn + ein einfacher Kreuzungsbahnhof,
@@ -108,10 +101,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d,
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 4.12.2026 ~23:45 – Schritt V2a abgeschlossen, Seite v204 (Commits 0b0cdd3, 7bdb11b, 4559851; ergebnisse a4edc05)
-- Karte «Schalter-Inventur» (62 nur-hier-Stellen, 29 ändern das Bild); Sperren Lint S1–S6 gegen `sperren_basis.json`, Urteil SP1–SP3
-  (REGELN Kopf «SP»); `schritte.json` von Daniel bestätigt, Rest gestrichen → IDEEN_REVIEW. 5 unbenutzte Override-Kopien gelöscht.
-
 ### 5.12.2026 ~21:10 – Schritt R5d abgeschlossen (Seite v204, Daniel 20:56 «ja»)
 - Rothrist West und Ost mit Tunnelportalen, Bahnhof- und Regionalplan gleich (REGELN 2.5); G3 zählt Portal-Symbole nicht (REGELN 0.4).
 
@@ -129,3 +118,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b, AS, H1g, R5/R5b/R5c/R5d,
 - Solothurn Pin 5 (T12, Abgang nur mit ≥ 300 m Gleis dahinter) gilt weiter: Daniel hat ihn an den richtigen Pfeil gesetzt (gel1, Way 49565915,
   Gl. 901), alter Pin foiy gelöscht. Neu von Daniel in Solothurn: Pin 14 i6vs «mini S-Kurve», Rückmeldung an Pin 7 xke0 «übergrosser Abstand
   zwischen 2 und 3» – Ruhe, keine Topologie (nach T0). Pins werden mit der Nummer der Seite genannt (je Plan nach `erstellt`, Erledigte mitgezählt).
+
+### 7.12.2026 ~20:50 – Schritt ID1c abgeschlossen, Seite v205 (Commits aa55956, bb8227c, bfee623; ergebnisse a19fbbc)
+- GG und HT1/2/3/5 in Inventur und Urteil aus `id_topologie` (REGELN Kopf «ID»). HT prüft die logische Verbindung (Daniel: «nicht jedes
+  Gleis-Meter-Element wiederfinden»): fahrbar ≤ 300 m ohne Spitzkehre, ganze Linien statt Ways an der Weiche; 57 → 19 Stellen.
+- Messlatte (Daniel 7.12.): HT in abgenommenen Bahnhöfen = Messfehler-Kandidat für Claude (9, HT5 Laufelfingen/Tecknau/Bevaix/
+  Muntschemier/Neuchâtel/Zofingen u. a.: ID-Schicht an der Weiche unscharf), Daniel nicht fragen. Übrige 6 Stellen als Claude-Pins
+  (Olten 3× Weiche fehlt?, Region Olten 2×, Region NE 1× Einmündung ohne OSM-Verbindung). Eichungsseiten h…/j… nicht mehr nötig.
+- Solothurn uyue/1z5a als Inventurzeilen. Overrides unverändert (Handlinien 147, Schlüssel 372, nur-hier 62).
+
