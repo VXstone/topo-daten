@@ -176,10 +176,12 @@ def fahrbar(O, wa, wb, anker=None, grenze=300.0, knick=45.0):
     return None
 
 
-def _ways_linie(P, k, t0, reich=60.0, schritt=3.0):
-    """Alle Ways der ID-Schicht längs der gezeichneten Linie k im Bereich t0 ± reich px (die Linie als ein Gleis)."""
-    g = P.G[k]; W = set(); t = max(0.0, t0 - reich)
-    while t <= min(g.length, t0 + reich):
+def _ways_linie(P, k, t0, reich=60.0, schritt=3.0, seite=0):
+    """Alle Ways der ID-Schicht längs der gezeichneten Linie k im Bereich t0 ± reich px (die Linie als ein Gleis);
+    seite +1/-1: nur auf dieser Seite von t0."""
+    g = P.G[k]; W = set()
+    t = t0 if seite > 0 else max(0.0, t0 - reich); ende = t0 if seite < 0 else min(g.length, t0 + reich)
+    while t <= ende:
         q = np.array(g.interpolate(t).coords[0]); w_, _ = P.ways_bei(q)
         W |= set(w_); t += schritt
     return W
@@ -505,8 +507,18 @@ def pruefen(svg, O):
         ast_b = kand[0]
         if ast_a != k0 and ast_b != k0 and _anderer_partner(P, i, j, b):
             continue                                     # Knoten aus ≥ 3 Linienenden: A läuft im Plan auf einer anderen Linie weiter (7.12.)
+        wb_ = A[ast_b][0]; ns_b = O["W"].get(wb_, [])
+        if ast_a != k0 and ast_b != k0 and ns_b and n in (ns_b[0], ns_b[-1]) \
+                and sum(1 for w_, _ in wbs if wb_ in w_) >= 2:
+            continue                                     # ID-Schicht verschmiert: B endet an der Weiche, steht im Plan aber beidseits (7.12.)
         if ast_a != k0 and ast_b != k0:
             if fahrbar(O, {wa1}, {A[ast_b][0]}, anker=n) is not None: continue   # über Nachbarweichen fahrbar (7.12.)
+            # ganze Linien statt Ways an der Weiche (7.12., Messlatte abgenommene Bahnhöfe): A = Linie i bis 60 px zurück,
+            # B = Linie j bis 60 px auf der «weiter»-Seite; an der Weiche ist die ID-Schicht unscharf
+            ga_ = P.G[i]; ta_ = ga_.project(Point(b["e"]))
+            la_ = _ways_linie(P, i, ta_, seite=-1 if ta_ > ga_.length / 2 else 1) or {wa1}
+            lb_ = _ways_linie(P, j, b["t"], seite=s[2]) - la_
+            if lb_ and fahrbar(O, la_, lb_, anker=n) is not None: continue
             add("HT5", b["p"], f"Fahrweg falsch an Weiche {n}: im Plan führt Way {wa1} auf Way {A[ast_b][0]} weiter, "
                                f"in OSM ist der Weichenanfang Way {A[k0][0]}", weichen=[n], ways=sorted(wa | wb))
             continue

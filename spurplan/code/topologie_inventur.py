@@ -9,7 +9,7 @@ eine Stelle, bis sie behoben oder von Daniel als Ausnahme bestätigt ist. Quelle
                    trägt, GS aus osm_ids.py --ids: Ways ohne gemeinsamen Knoten bzw. Verbindung anderswo, ohne Lücke), HT7
   Gleis auf Gleis  GGk/GGv aus id_topologie.py (`--idtopo`, ID1c, Eichung 6.12. 20/20: nur Knubbel zählen); ohne --idtopo GG (G0)
   Weichen-Orte     HT8a–d (topologie_register.py: Weiche doppelt, fehlt, von Hand, Spurwechsel geteilt)
-  Fahrwege wie OSM HT1–HT6 (hauptgleis.py)
+  Fahrwege wie OSM HT1–HT6 (hauptgleis.py); mit --idtopo HT1–HT5 aus id_topologie.py (logische Verbindung, Daniel 7.12.)
   lose Enden       GE (G0: Gleisende ohne Prellbock, Pfeil oder Einmündung)
 Nicht hier (Parallelität/Ruhe, später): GQ, GP, GT, GW.
 Ausgabe: inventur.json (Zeilen mit Schlüssel, Plan, Regel, Lage), inventur.md, inventur.svg (Karte «Topologie-Inventur»).
@@ -22,6 +22,7 @@ TOPO = [f for f in (arg("--topo", "") or "").split(",") if f and os.path.exists(
 AUSF = arg("--ausnahmen")
 HWF = arg("--hinweise")
 IDTOPO = arg("--idtopo")            # ID1c: GG als Knubbel aus der ID-Schicht (id_topologie.py --alle), ersetzt G0-GG
+HT_ID = ("HT1", "HT2", "HT3", "HT4", "HT5", "HT6")   # mit --idtopo: Fahrwege aus id_topologie (logische Verbindung, 7.12.) statt hauptgleis
 IDS = arg("--ids")                   # ID1b: Prüfungen auf der OSM-ID-Schicht (osm_ids.py --alle), ersetzen GS/HT8a je Plan
 ID_PLAENE, ID_BEF = set(), {}
 if IDS and os.path.isdir(IDS):
@@ -54,6 +55,7 @@ for d in (GR, HT):
         for b in J.get("befunde", []):
             if d == GR and b["regel"] == "GS" and plan in ID_PLAENE: continue      # GS aus den IDs (unten)
             if d == GR and b["regel"] == "GG" and IDTOPO: continue                  # GG aus id_topologie (unten)
+            if d == HT and b["regel"] in HT_ID and IDTOPO: continue                 # HT1–5 aus id_topologie (unten, 7.12.)
             add(plan, b["regel"], b.get("text", ""), b.get("x"), b.get("y"))
 for plan, bs in ID_BEF.items():
     for b in bs:
@@ -64,7 +66,7 @@ if IDTOPO and os.path.isdir(IDTOPO):
     for f in sorted(glob.glob(os.path.join(IDTOPO, "*.json"))):
         J = json.load(open(f))
         for b in J.get("befunde", []):
-            if b["regel"] in ("GGk", "GGv"):
+            if b["regel"] in ("GGk", "GGv") or b["regel"] in HT_ID:
                 add(J["plan"], b["regel"], b.get("text", ""), b.get("x"), b.get("y"), ways=b.get("ways"), quelle="id_topologie")
 for f in TOPO:
     J = json.load(open(f)); plan = J["region"]

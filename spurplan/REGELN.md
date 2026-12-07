@@ -134,7 +134,13 @@ prüfen die **logische Verbindung**: kein Fehler, wenn man in OSM von der einmü
 ohne Spitzkehre (≤ 45° je Knoten) innert 300 m auf die Linie kommt, in die sie im Plan mündet – über beliebige, auch gezeichnete
 Weichen (`fahrbar`); bei HT2 zählen alle Ways der beiden gezeichneten Linien ±60 px. Die einmündende Linie wird über 4–18 px gelesen
 (an der Weiche ist die ID-Schicht unscharf). Laufen an einem Punkt mehrere Linienenden zusammen, führt A auf die geradeste weiter
-(`_anderer_partner`). Wirkung auf v204: HT1–5 57 → 22 (HT2 40 → 5).
+(`_anderer_partner`). HT5 liest dazu beide Linien als Ganzes (A 60 px zurück, B 60 px auf der Weiter-Seite) und gilt als verschmierte ID-Schicht,
+wenn B an der Weiche endet, im Plan aber beidseits steht. Wirkung auf v204: HT1–5 57 → 19. **Messlatte (Daniel 7.12., «wieso soll ich
+abgenommene Bahnhöfe nochmals begutachten»):** Was Daniel abgenommen hat, gilt. HT1/2/3/5 aus `id_topologie` zählen in Inventur und
+Urteil (`topologie_inventur.py --idtopo`, `urteil.py` HT_ID); eine solche Zeile in einem abgenommenen Bahnhof ist ein
+Messfehler-Kandidat für Claude (`urteil.json` «messlatte», Prüfung anpassen, Daniel nicht fragen) – ausser sie ist neu in einem
+geänderten Plan, dann «falsch» wie jede Zeile. Stellen ausserhalb abgenommener Bahnhöfe zeigt Claude als eigene Pins im Plan (kein
+Ausschnitt-Prüfbogen mehr). HT4 (Seite des Abzweigs) bleibt Bericht (kein harter Fehler, 22.11.).
 **Eichung 6.12. (Artefakt «Topologie-Eichung», DB `urteile` i001–i055):** GG-Knubbel 20/20 Fehler, nicht gemeldet 4/5 ok → **GG zählt**
 (seit 6.12. spät in Inventur und Urteil statt G0-GG: `topologie_inventur.py --idtopo`, Regeln GGk/GGv geeicht in `urteil.py`). Fahrwege HT1–5: Daniel «seh ich nicht ohne im Plan nachzuschauen –
 anderer Fehlertyp, der nicht ins Auge fällt»; Fehler nur, wo daneben etwas anderes sichtbar ist (HT4 2/2, je 1× Pfeil aufs Gegengleis,

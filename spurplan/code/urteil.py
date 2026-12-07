@@ -39,8 +39,18 @@ def git(*a):
     return subprocess.run(["git"] + list(a), capture_output=True).stdout
 
 
+HT_ID = {"HT1", "HT2", "HT3", "HT5"}   # HT4 (Seite des Abzweigs) bleibt Bericht: REGELN 22.11., Seite kein harter Fehler
+
+
 def geeicht(z):
-    return z["regel"] in GEEICHT
+    """GEEICHT, dazu HT1–5 aus id_topologie (Eichung 7.12.: abgenommene Bahnhöfe sind die Messlatte, REGELN Kopf «ID»)"""
+    return z["regel"] in GEEICHT or (z["regel"] in HT_ID and z.get("quelle") == "id_topologie")
+
+
+def messlatte(z, A):
+    """Daniel 7.12.: Was er abgenommen hat, gilt. Eine HT-Zeile (id_topologie) in einem abgenommenen Bahnhof ist ein
+    Messfehler-Kandidat für Claude, keine offene Stelle für Daniel – ausser sie ist neu in einem geänderten Plan (dann «falsch»)."""
+    return z["regel"] in HT_ID and z.get("quelle") == "id_topologie" and z.get("bahnhof") in A
 
 
 def ways_aus(z):
@@ -246,11 +256,13 @@ def main():
         return geaendert[p]
     neu_f, neu_g, neu_u, neu_pin, behoben = klassieren(zeilen, alt, hat_geaendert) if alt is not None else ([], [], [], [], [])
     je_plan = collections.defaultdict(lambda: dict(offen=0, ungeeicht=0, falsch=0))
-    for z in zeilen:
+    mess = [z for z in zeilen if messlatte(z, A)]
+    zeilen_offen = [z for z in zeilen if not messlatte(z, A)]
+    for z in zeilen_offen:
         je_plan[z["plan"]]["offen" if geeicht(z) else "ungeeicht"] += 1
     for z in neu_f: je_plan[z["plan"]]["falsch"] += 1
     je_bf = collections.defaultdict(lambda: collections.Counter())
-    for z in zeilen:
+    for z in zeilen_offen:
         if z.get("bahnhof") and geeicht(z): je_bf[z["bahnhof"]][z["plan"]] += 1
     abgenommen = {}
     for b, am in sorted(A.items()):
@@ -268,11 +280,12 @@ def main():
     zus = (f"Topologie offen {sum(v['offen'] for v in je_plan.values())} (geeicht) + {sum(v['ungeeicht'] for v in je_plan.values())} ungeeicht; "
            + (f"neu gegen veröffentlicht: {len(neu_f)} falsch, {len(neu_g)} neu gemessen, {len(neu_u)} ungeeicht, {len(neu_pin)} Pins; "
               f"behoben {len(behoben)}" if alt is not None else "kein Vergleich (keine veröffentlichte Inventur)"))
+    if mess: zus += f"; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): {len(mess)}"
     if tests_f: zus += f"; Tests NICHT bestanden: {', '.join(t['id'] for t in tests_f)}"
     if sp: zus += f"; Sperre SP: {len(sp)} ({', '.join(sorted({x['sperre'] + ' ' + x['plan'] for x in sp}))})"
     if sp_frei: zus += f"; SP von Daniel freigegeben: {len(sp_frei)}"
     U = dict(veroeffentlichbar=ok, zusammenfassung=zus, seit=SEIT, geeicht=sorted(GEEICHT), ungeeicht=sorted(UNGEEICHT),
-             je_plan=je_plan, abgenommen=abgenommen, plan_geaendert=geaendert,
+             je_plan=je_plan, abgenommen=abgenommen, plan_geaendert=geaendert, messlatte=[kurz(z) for z in mess],
              neu_falsch=[kurz(z) for z in neu_f], neu_gemessen=[kurz(z) for z in neu_g], neu_ungeeicht=[kurz(z) for z in neu_u],
              neu_pins=[kurz(z) for z in neu_pin], behoben=[kurz(z) for z in behoben],
              sperre_sp=sp, sp_freigegeben=sp_frei,
@@ -285,8 +298,11 @@ def main():
     if neu_f:
         md += ["## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)", "", "| Plan | Bahnhof | Regel | Lage | Text |", "|---|---|---|---|---|"]
         md += [f"| {z['plan']} | {z.get('bahnhof') or ''} | {z['regel']} | {z.get('x')}, {z.get('y')} | {z['text'][:120]} |" for z in neu_f]
-    for t, L in (("Neu gemessen (Zeichnung unverändert)", neu_g), ("Neu, ungeeicht (GG/HT1–6, zum Ansehen)", neu_u), ("Behoben gegen veröffentlicht", behoben)):
+    for t, L in (("Neu gemessen (Zeichnung unverändert)", neu_g), ("Neu, ungeeicht (zum Ansehen)", neu_u), ("Behoben gegen veröffentlicht", behoben)):
         if L: md += ["", f"## {t}: {len(L)}", ""] + [f"- {z['plan']} {z['regel']} ({z.get('x')}, {z.get('y')}) {z.get('text', '')[:110]}" for z in L[:60]]
+    if mess:
+        md += ["", f"## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen ({len(mess)}) – Prüfung anpassen, nicht Daniel fragen (7.12.)", ""]
+        md += [f"- {z['plan']} {z.get('bahnhof')} {z['regel']} ({z.get('x')}, {z.get('y')}) {z.get('text', '')[:110]}" for z in mess]
     md += ["", "## Abgenommene Bahnhöfe mit offener Topologie", "", "| Bahnhof | Abnahme | offen | in Plänen | falsch neu |", "|---|---|---|---|---|"]
     md += [f"| {b} | {v['am'][:10]} | {v['offen']} | {', '.join(f'{p} {n}' for p, n in v['je_plan'].items())} | {len(v['falsch'])} |" for b, v in abgenommen.items()]
     md += ["", "## Pläne", "", "| Plan | offen (geeicht) | ungeeicht | falsch neu |", "|---|---|---|---|"]
