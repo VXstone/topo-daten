@@ -1,50 +1,48 @@
 {
- "offen": 550,
+ "offen": 289,
  "ausnahmen": 0,
  "je_art": {
   "lose Enden": 75,
   "Kreuzungen": 125,
-  "Fahrwege wie OSM": 297,
   "Gleis auf Gleis": 35,
+  "Fahrwege wie OSM": 36,
   "Weichen-Orte": 18
  },
  "je_regel": {
   "GE": 68,
   "GS": 109,
-  "HT1": 24,
-  "HT2": 37,
-  "HT4": 6,
-  "HT5": 208,
-  "HT3": 5,
   "HT7": 2,
   "GGk": 28,
+  "HT5": 6,
+  "HT1": 4,
+  "HT4": 3,
+  "HT2": 5,
+  "HT3": 1,
   "HT8b": 8,
   "Pin": 55
  },
  "je_plan": {
-  "aarau": 30,
+  "aarau": 13,
   "basel": 79,
   "bern": 24,
-  "konolfingen": 15,
-  "mob__montbovon": 3,
-  "region": 38,
+  "konolfingen": 7,
+  "mob__montbovon": 1,
+  "region": 44,
   "region_mob": 23,
-  "region_ne": 10,
+  "region_ne": 15,
   "region_szu": 12,
   "region_vereina": 3,
-  "solothurn": 47,
-  "szu__zurich_giesshubel": 15,
+  "solothurn": 30,
+  "szu__zurich_giesshubel": 11,
   "thun": 2,
-  "ins": 2,
-  "mob__chamby": 5,
-  "mob__montreux": 5,
-  "mob__zweisimmen": 9,
-  "olten": 207,
-  "rothrist": 9,
-  "vereina__klosters_platz": 4,
-  "vereina__sagliains": 3,
-  "zofingen": 4,
-  "olten_hammer": 1
+  "mob__montreux": 4,
+  "mob__zweisimmen": 6,
+  "olten": 6,
+  "mob__chamby": 1,
+  "neuchatel": 1,
+  "olten_hammer": 1,
+  "rothrist": 2,
+  "zofingen": 4
  },
  "zeilen": [
   {
@@ -56,7 +54,7 @@
    "x": 2998.1,
    "y": 142.5,
    "status": "offen",
-   "nr": 487
+   "nr": 226
   },
   {
    "schluessel": "aarau:GE:2724:136",
@@ -67,7 +65,7 @@
    "x": 2723.5,
    "y": 136.4,
    "status": "offen",
-   "nr": 486
+   "nr": 225
   },
   {
    "schluessel": "aarau:GE:2712:163",
@@ -78,7 +76,7 @@
    "x": 2712.4,
    "y": 162.8,
    "status": "offen",
-   "nr": 485
+   "nr": 224
   },
   {
    "schluessel": "aarau:GE:800:307",
@@ -89,7 +87,7 @@
    "x": 800.2,
    "y": 306.8,
    "status": "offen",
-   "nr": 483
+   "nr": 222
   },
   {
    "schluessel": "aarau:GE:846:307",
@@ -100,7 +98,7 @@
    "x": 846.1,
    "y": 306.8,
    "status": "offen",
-   "nr": 484
+   "nr": 223
   },
   {
    "schluessel": "basel:GS:1615:398",
@@ -837,7 +835,7 @@
    "x": 1389.7,
    "y": 302.0,
    "status": "offen",
-   "nr": 492
+   "nr": 231
   },
   {
    "schluessel": "basel:GE:451:494",
@@ -848,7 +846,7 @@
    "x": 450.7,
    "y": 494.0,
    "status": "offen",
-   "nr": 489
+   "nr": 228
   },
   {
    "schluessel": "basel:GE:2395:490",
@@ -859,7 +857,7 @@
    "x": 2395.4,
    "y": 489.5,
    "status": "offen",
-   "nr": 499
+   "nr": 238
   },
   {
    "schluessel": "basel:GE:782:374",
@@ -870,7 +868,7 @@
    "x": 782.1,
    "y": 374.0,
    "status": "offen",
-   "nr": 491
+   "nr": 230
   },
   {
    "schluessel": "basel:GE:1498:619",
@@ -881,7 +879,7 @@
    "x": 1498.1,
    "y": 619.2,
    "status": "offen",
-   "nr": 494
+   "nr": 233
   },
   {
    "schluessel": "basel:GE:1485:584",
@@ -892,7 +890,7 @@
    "x": 1484.8,
    "y": 583.9,
    "status": "offen",
-   "nr": 493
+   "nr": 232
   },
   {
    "schluessel": "basel:GE:2561:465",
@@ -903,7 +901,7 @@
    "x": 2561.1,
    "y": 464.8,
    "status": "offen",
-   "nr": 500
+   "nr": 239
   },
   {
    "schluessel": "basel:GE:704:170",
@@ -914,7 +912,7 @@
    "x": 704.5,
    "y": 169.6,
    "status": "offen",
-   "nr": 490
+   "nr": 229
   },
   {
    "schluessel": "basel:GE:1888:323",
@@ -925,7 +923,7 @@
    "x": 1888.0,
    "y": 323.1,
    "status": "offen",
-   "nr": 497
+   "nr": 236
   },
   {
    "schluessel": "basel:GE:1979:1046",
@@ -936,7 +934,7 @@
    "x": 1979.3,
    "y": 1045.5,
    "status": "offen",
-   "nr": 498
+   "nr": 237
   },
   {
    "schluessel": "basel:GE:276:518",
@@ -947,7 +945,7 @@
    "x": 276.3,
    "y": 518.0,
    "status": "offen",
-   "nr": 488
+   "nr": 227
   },
   {
    "schluessel": "basel:GE:1866:657",
@@ -958,7 +956,7 @@
    "x": 1865.9,
    "y": 656.9,
    "status": "offen",
-   "nr": 496
+   "nr": 235
   },
   {
    "schluessel": "basel:GE:1855:1046",
@@ -969,7 +967,7 @@
    "x": 1855.1,
    "y": 1045.5,
    "status": "offen",
-   "nr": 495
+   "nr": 234
   },
   {
    "schluessel": "bern:GS:1185:590",
@@ -1145,7 +1143,7 @@
    "x": 1250.5,
    "y": 62.0,
    "status": "offen",
-   "nr": 506
+   "nr": 245
   },
   {
    "schluessel": "bern:GE:1247:27",
@@ -1156,7 +1154,7 @@
    "x": 1247.0,
    "y": 27.4,
    "status": "offen",
-   "nr": 505
+   "nr": 244
   },
   {
    "schluessel": "bern:GE:1990:368",
@@ -1167,7 +1165,7 @@
    "x": 1990.3,
    "y": 367.9,
    "status": "offen",
-   "nr": 509
+   "nr": 248
   },
   {
    "schluessel": "bern:GE:955:230",
@@ -1178,7 +1176,7 @@
    "x": 955.0,
    "y": 230.0,
    "status": "offen",
-   "nr": 502
+   "nr": 241
   },
   {
    "schluessel": "bern:GE:1180:350",
@@ -1189,7 +1187,7 @@
    "x": 1179.9,
    "y": 350.0,
    "status": "offen",
-   "nr": 504
+   "nr": 243
   },
   {
    "schluessel": "bern:GE:860:302",
@@ -1200,7 +1198,7 @@
    "x": 860.0,
    "y": 302.0,
    "status": "offen",
-   "nr": 501
+   "nr": 240
   },
   {
    "schluessel": "bern:GE:1777:302",
@@ -1211,7 +1209,7 @@
    "x": 1777.0,
    "y": 302.0,
    "status": "offen",
-   "nr": 508
+   "nr": 247
   },
   {
    "schluessel": "bern:GE:1006:206",
@@ -1222,7 +1220,7 @@
    "x": 1005.9,
    "y": 206.0,
    "status": "offen",
-   "nr": 503
+   "nr": 242
   },
   {
    "schluessel": "bern:GE:1318:108",
@@ -1233,7 +1231,7 @@
    "x": 1318.2,
    "y": 107.5,
    "status": "offen",
-   "nr": 507
+   "nr": 246
   },
   {
    "schluessel": "konolfingen:GE:372:283",
@@ -1244,7 +1242,7 @@
    "x": 372.1,
    "y": 282.8,
    "status": "offen",
-   "nr": 510
+   "nr": 249
   },
   {
    "schluessel": "mob__montbovon:GE:323:-10",
@@ -1255,7 +1253,7 @@
    "x": 322.8,
    "y": -10.0,
    "status": "offen",
-   "nr": 511
+   "nr": 250
   },
   {
    "schluessel": "region:GE:24:753",
@@ -1266,7 +1264,7 @@
    "x": 24.3,
    "y": 752.7,
    "status": "offen",
-   "nr": 515
+   "nr": 254
   },
   {
    "schluessel": "region:GE:3522:-516",
@@ -1277,7 +1275,7 @@
    "x": 3522.3,
    "y": -516.4,
    "status": "offen",
-   "nr": 519
+   "nr": 258
   },
   {
    "schluessel": "region:GE:3402:-508",
@@ -1288,7 +1286,7 @@
    "x": 3402.3,
    "y": -507.9,
    "status": "offen",
-   "nr": 518
+   "nr": 257
   },
   {
    "schluessel": "region:GE:2599:-447",
@@ -1299,7 +1297,7 @@
    "x": 2599.2,
    "y": -447.4,
    "status": "offen",
-   "nr": 516
+   "nr": 255
   },
   {
    "schluessel": "region:GE:2618:-447",
@@ -1310,7 +1308,7 @@
    "x": 2618.5,
    "y": -447.4,
    "status": "offen",
-   "nr": 517
+   "nr": 256
   },
   {
    "schluessel": "region:GE:-249:-1285",
@@ -1321,7 +1319,7 @@
    "x": -249.0,
    "y": -1285.0,
    "status": "offen",
-   "nr": 512
+   "nr": 251
   },
   {
    "schluessel": "region:GE:-16:-1297",
@@ -1332,7 +1330,7 @@
    "x": -15.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 513
+   "nr": 252
   },
   {
    "schluessel": "region:GE:-6:-1297",
@@ -1343,7 +1341,7 @@
    "x": -5.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 514
+   "nr": 253
   },
   {
    "schluessel": "region_mob:GE:-3238:582",
@@ -1354,7 +1352,7 @@
    "x": -3237.5,
    "y": 582.1,
    "status": "offen",
-   "nr": 522
+   "nr": 261
   },
   {
    "schluessel": "region_mob:GE:-2546:-516",
@@ -1365,7 +1363,7 @@
    "x": -2545.5,
    "y": -515.5,
    "status": "offen",
-   "nr": 523
+   "nr": 262
   },
   {
    "schluessel": "region_mob:GE:-4236:2766",
@@ -1376,7 +1374,7 @@
    "x": -4235.6,
    "y": 2766.3,
    "status": "offen",
-   "nr": 520
+   "nr": 259
   },
   {
    "schluessel": "region_mob:GE:-3487:766",
@@ -1387,7 +1385,7 @@
    "x": -3487.2,
    "y": 765.8,
    "status": "offen",
-   "nr": 521
+   "nr": 260
   },
   {
    "schluessel": "region_ne:GE:479:-1520",
@@ -1398,7 +1396,7 @@
    "x": 479.2,
    "y": -1519.8,
    "status": "offen",
-   "nr": 525
+   "nr": 264
   },
   {
    "schluessel": "region_ne:GE:2970:1028",
@@ -1409,7 +1407,7 @@
    "x": 2969.9,
    "y": 1027.5,
    "status": "offen",
-   "nr": 526
+   "nr": 265
   },
   {
    "schluessel": "region_ne:GE:-3331:2674",
@@ -1420,7 +1418,7 @@
    "x": -3330.9,
    "y": 2673.8,
    "status": "offen",
-   "nr": 524
+   "nr": 263
   },
   {
    "schluessel": "region_szu:GE:520:76",
@@ -1431,7 +1429,7 @@
    "x": 519.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 528
+   "nr": 267
   },
   {
    "schluessel": "region_szu:GE:546:65",
@@ -1442,7 +1440,7 @@
    "x": 546.3,
    "y": 64.9,
    "status": "offen",
-   "nr": 531
+   "nr": 270
   },
   {
    "schluessel": "region_szu:GE:555:29",
@@ -1453,7 +1451,7 @@
    "x": 554.7,
    "y": 28.8,
    "status": "offen",
-   "nr": 532
+   "nr": 271
   },
   {
    "schluessel": "region_szu:GE:503:76",
@@ -1464,7 +1462,7 @@
    "x": 502.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 527
+   "nr": 266
   },
   {
    "schluessel": "region_szu:GE:534:68",
@@ -1475,7 +1473,7 @@
    "x": 533.5,
    "y": 67.6,
    "status": "offen",
-   "nr": 529
+   "nr": 268
   },
   {
    "schluessel": "region_szu:GE:534:70",
@@ -1486,7 +1484,7 @@
    "x": 533.5,
    "y": 70.5,
    "status": "offen",
-   "nr": 530
+   "nr": 269
   },
   {
    "schluessel": "region_vereina:GE:-430:-444",
@@ -1497,7 +1495,7 @@
    "x": -429.8,
    "y": -444.4,
    "status": "offen",
-   "nr": 533
+   "nr": 272
   },
   {
    "schluessel": "solothurn:GE:1384:458",
@@ -1508,7 +1506,7 @@
    "x": 1384.1,
    "y": 458.0,
    "status": "offen",
-   "nr": 544
+   "nr": 283
   },
   {
    "schluessel": "solothurn:GE:1363:458",
@@ -1519,7 +1517,7 @@
    "x": 1363.2,
    "y": 458.0,
    "status": "offen",
-   "nr": 543
+   "nr": 282
   },
   {
    "schluessel": "solothurn:GE:1121:392",
@@ -1530,7 +1528,7 @@
    "x": 1120.6,
    "y": 392.0,
    "status": "offen",
-   "nr": 540
+   "nr": 279
   },
   {
    "schluessel": "solothurn:GE:841:270",
@@ -1541,7 +1539,7 @@
    "x": 840.7,
    "y": 269.6,
    "status": "offen",
-   "nr": 535
+   "nr": 274
   },
   {
    "schluessel": "solothurn:GE:941:506",
@@ -1552,7 +1550,7 @@
    "x": 941.2,
    "y": 506.0,
    "status": "offen",
-   "nr": 537
+   "nr": 276
   },
   {
    "schluessel": "solothurn:GE:1031:482",
@@ -1563,7 +1561,7 @@
    "x": 1031.4,
    "y": 482.0,
    "status": "offen",
-   "nr": 538
+   "nr": 277
   },
   {
    "schluessel": "solothurn:GE:1154:482",
@@ -1574,7 +1572,7 @@
    "x": 1154.5,
    "y": 482.0,
    "status": "offen",
-   "nr": 541
+   "nr": 280
   },
   {
    "schluessel": "solothurn:GE:1160:86",
@@ -1585,7 +1583,7 @@
    "x": 1159.8,
    "y": 86.0,
    "status": "offen",
-   "nr": 542
+   "nr": 281
   },
   {
    "schluessel": "solothurn:GE:1112:86",
@@ -1596,7 +1594,7 @@
    "x": 1111.6,
    "y": 86.0,
    "status": "offen",
-   "nr": 539
+   "nr": 278
   },
   {
    "schluessel": "solothurn:GE:825:243",
@@ -1607,7 +1605,7 @@
    "x": 824.6,
    "y": 243.4,
    "status": "offen",
-   "nr": 534
+   "nr": 273
   },
   {
    "schluessel": "solothurn:GE:905:243",
@@ -1618,7 +1616,7 @@
    "x": 905.0,
    "y": 243.4,
    "status": "offen",
-   "nr": 536
+   "nr": 275
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:296:200",
@@ -1629,7 +1627,7 @@
    "x": 295.7,
    "y": 200.0,
    "status": "offen",
-   "nr": 546
+   "nr": 285
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:255:200",
@@ -1640,7 +1638,7 @@
    "x": 255.3,
    "y": 200.0,
    "status": "offen",
-   "nr": 545
+   "nr": 284
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:180",
@@ -1651,7 +1649,7 @@
    "x": 328.5,
    "y": 180.1,
    "status": "offen",
-   "nr": 547
+   "nr": 286
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:187",
@@ -1662,7 +1660,7 @@
    "x": 328.5,
    "y": 186.8,
    "status": "offen",
-   "nr": 548
+   "nr": 287
   },
   {
    "schluessel": "thun:GE:825:434",
@@ -1673,7 +1671,7 @@
    "x": 824.9,
    "y": 434.0,
    "status": "offen",
-   "nr": 550
+   "nr": 289
   },
   {
    "schluessel": "thun:GE:778:408",
@@ -1684,2669 +1682,7 @@
    "x": 777.6,
    "y": 407.6,
    "status": "offen",
-   "nr": 549
-  },
-  {
-   "schluessel": "aarau:HT1:2542:211",
-   "plan": "aarau",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 382373779 ohne Abzweig im Plan",
-   "x": 2541.5,
-   "y": 210.8,
-   "status": "offen",
-   "nr": 197
-  },
-  {
-   "schluessel": "aarau:HT1:2145:379",
-   "plan": "aarau",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 382373821 ohne Abzweig im Plan",
-   "x": 2145.0,
-   "y": 378.8,
-   "status": "offen",
-   "nr": 196
-  },
-  {
-   "schluessel": "aarau:HT1:2678:235",
-   "plan": "aarau",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 10605866262 ohne Abzweig im Plan",
-   "x": 2677.7,
-   "y": 234.8,
-   "status": "offen",
-   "nr": 198
-  },
-  {
-   "schluessel": "aarau:HT2:3147:331",
-   "plan": "aarau",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 3147.2,
-   "y": 330.8,
-   "status": "offen",
-   "nr": 202
-  },
-  {
-   "schluessel": "aarau:HT2:836:235",
-   "plan": "aarau",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 836.5,
-   "y": 234.8,
-   "status": "offen",
-   "nr": 199
-  },
-  {
-   "schluessel": "aarau:HT2:887:307",
-   "plan": "aarau",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 887.1,
-   "y": 306.8,
-   "status": "offen",
-   "nr": 201
-  },
-  {
-   "schluessel": "aarau:HT2:864:283",
-   "plan": "aarau",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 864.2,
-   "y": 282.8,
-   "status": "offen",
-   "nr": 200
-  },
-  {
-   "schluessel": "aarau:HT4:2524:235",
-   "plan": "aarau",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Weiche 13043148474: Äste (Ways 1419400915, 1419400916) im Plan auf der anderen Seite als in OSM",
-   "x": 2523.8,
-   "y": 234.8,
-   "status": "offen",
-   "nr": 203
-  },
-  {
-   "schluessel": "aarau:HT5:1587:243",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 4 im Plan, nicht in OSM",
-   "x": 1586.9,
-   "y": 242.9,
-   "status": "offen",
-   "nr": 206
-  },
-  {
-   "schluessel": "aarau:HT5:1587:267",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 5 im Plan, nicht in OSM",
-   "x": 1586.9,
-   "y": 266.9,
-   "status": "offen",
-   "nr": 207
-  },
-  {
-   "schluessel": "aarau:HT5:1606:291",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 6 im Plan, nicht in OSM",
-   "x": 1605.5,
-   "y": 290.9,
-   "status": "offen",
-   "nr": 210
-  },
-  {
-   "schluessel": "aarau:HT5:1607:195",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 1 in OSM, fehlt im Plan",
-   "x": 1606.6,
-   "y": 194.9,
-   "status": "offen",
-   "nr": 211
-  },
-  {
-   "schluessel": "aarau:HT5:1590:207",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 2 in OSM, fehlt im Plan",
-   "x": 1590.0,
-   "y": 206.9,
-   "status": "offen",
-   "nr": 208
-  },
-  {
-   "schluessel": "aarau:HT5:1696:219",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 23 in OSM, fehlt im Plan",
-   "x": 1695.8,
-   "y": 218.9,
-   "status": "offen",
-   "nr": 212
-  },
-  {
-   "schluessel": "aarau:HT5:1590:219",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 3 in OSM, fehlt im Plan",
-   "x": 1590.0,
-   "y": 218.9,
-   "status": "offen",
-   "nr": 209
-  },
-  {
-   "schluessel": "aarau:HT5:1096:207",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 852 in OSM, fehlt im Plan",
-   "x": 1095.5,
-   "y": 206.9,
-   "status": "offen",
-   "nr": 205
-  },
-  {
-   "schluessel": "aarau:HT5:849:206",
-   "plan": "aarau",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Schönenwerd (635858312) ↔ Gl. 854 in OSM, fehlt im Plan",
-   "x": 848.6,
-   "y": 205.9,
-   "status": "offen",
-   "nr": 204
-  },
-  {
-   "schluessel": "ins:HT5:1017:206",
-   "plan": "ins",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM",
-   "x": 1016.8,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 214
-  },
-  {
-   "schluessel": "ins:HT5:854:210",
-   "plan": "ins",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan",
-   "x": 853.5,
-   "y": 209.9,
-   "status": "offen",
-   "nr": 213
-  },
-  {
-   "schluessel": "konolfingen:HT2:362:307",
-   "plan": "konolfingen",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 361.5,
-   "y": 306.8,
-   "status": "offen",
-   "nr": 216
-  },
-  {
-   "schluessel": "konolfingen:HT2:348:331",
-   "plan": "konolfingen",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 347.7,
-   "y": 330.8,
-   "status": "offen",
-   "nr": 215
-  },
-  {
-   "schluessel": "konolfingen:HT5:719:187",
-   "plan": "konolfingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 460 Luzern (4694402432) ↔ Gl. 81 im Plan, nicht in OSM",
-   "x": 719.3,
-   "y": 186.8,
-   "status": "offen",
-   "nr": 222
-  },
-  {
-   "schluessel": "konolfingen:HT5:569:259",
-   "plan": "konolfingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 430 Hasle-Rüegsau (4694402331) ↔ Gl. 6 in OSM, fehlt im Plan",
-   "x": 568.7,
-   "y": 258.8,
-   "status": "offen",
-   "nr": 218
-  },
-  {
-   "schluessel": "konolfingen:HT5:643:187",
-   "plan": "konolfingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 430 Hasle-Rüegsau (4694402331) ↔ Gl. 81 in OSM, fehlt im Plan",
-   "x": 643.4,
-   "y": 186.8,
-   "status": "offen",
-   "nr": 219
-  },
-  {
-   "schluessel": "konolfingen:HT5:438:307",
-   "plan": "konolfingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 430 Steffisburg (4694358207) ↔ Gl. 6 in OSM, fehlt im Plan",
-   "x": 438.2,
-   "y": 306.8,
-   "status": "offen",
-   "nr": 217
-  },
-  {
-   "schluessel": "konolfingen:HT5:645:271",
-   "plan": "konolfingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 460 Luzern (4694402431) ↔ Gl. 6 in OSM, fehlt im Plan",
-   "x": 644.6,
-   "y": 270.8,
-   "status": "offen",
-   "nr": 220
-  },
-  {
-   "schluessel": "konolfingen:HT5:645:259",
-   "plan": "konolfingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 460 Luzern (4694402432) ↔ Gl. 6 in OSM, fehlt im Plan",
-   "x": 644.6,
-   "y": 258.8,
-   "status": "offen",
-   "nr": 221
-  },
-  {
-   "schluessel": "mob__chamby:HT1:358:134",
-   "plan": "mob__chamby",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 1130904085 ohne Abzweig im Plan",
-   "x": 358.1,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 223
-  },
-  {
-   "schluessel": "mob__chamby:HT2:496:110",
-   "plan": "mob__chamby",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 495.6,
-   "y": 110.0,
-   "status": "offen",
-   "nr": 224
-  },
-  {
-   "schluessel": "mob__chamby:HT4:418:110",
-   "plan": "mob__chamby",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Weiche 361187524: Äste (Ways 275120411, 532550009) im Plan auf der anderen Seite als in OSM",
-   "x": 417.7,
-   "y": 110.0,
-   "status": "offen",
-   "nr": 225
-  },
-  {
-   "schluessel": "mob__chamby:HT5:356:134",
-   "plan": "mob__chamby",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleisende -1279 am Planrand: in OSM läuft das Gleis im Plan weiter (künstlicher Schnitt, Gleis fehlt dazwischen)",
-   "x": 356.0,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 226
-  },
-  {
-   "schluessel": "mob__montbovon:HT1:245:190",
-   "plan": "mob__montbovon",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 427804058 ohne Abzweig im Plan",
-   "x": 245.2,
-   "y": 189.8,
-   "status": "offen",
-   "nr": 227
-  },
-  {
-   "schluessel": "mob__montbovon:HT1:254:110",
-   "plan": "mob__montbovon",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 1800157314 ohne Abzweig im Plan",
-   "x": 254.0,
-   "y": 110.0,
-   "status": "offen",
-   "nr": 228
-  },
-  {
-   "schluessel": "mob__montreux:HT2:508:145",
-   "plan": "mob__montreux",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 508.5,
-   "y": 144.8,
-   "status": "offen",
-   "nr": 229
-  },
-  {
-   "schluessel": "mob__zweisimmen:HT2:386:230",
-   "plan": "mob__zweisimmen",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 386.2,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 231
-  },
-  {
-   "schluessel": "mob__zweisimmen:HT2:448:219",
-   "plan": "mob__zweisimmen",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 448.4,
-   "y": 219.2,
-   "status": "offen",
-   "nr": 232
-  },
-  {
-   "schluessel": "mob__zweisimmen:HT2:271:230",
-   "plan": "mob__zweisimmen",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 270.9,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 230
-  },
-  {
-   "schluessel": "olten:HT1:431:350",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635800896 ohne Abzweig im Plan",
-   "x": 430.8,
-   "y": 350.0,
-   "status": "offen",
-   "nr": 234
-  },
-  {
-   "schluessel": "olten:HT1:481:326",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635800902 ohne Abzweig im Plan",
-   "x": 480.6,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 235
-  },
-  {
-   "schluessel": "olten:HT1:800:326",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635801245 ohne Abzweig im Plan",
-   "x": 799.6,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 236
-  },
-  {
-   "schluessel": "olten:HT1:957:350",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635802164 ohne Abzweig im Plan",
-   "x": 956.7,
-   "y": 350.0,
-   "status": "offen",
-   "nr": 239
-  },
-  {
-   "schluessel": "olten:HT1:382:302",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635800871 ohne Abzweig im Plan",
-   "x": 382.1,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 233
-  },
-  {
-   "schluessel": "olten:HT1:916:182",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635801598 ohne Abzweig im Plan",
-   "x": 915.6,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 238
-  },
-  {
-   "schluessel": "olten:HT1:800:158",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635801196 ohne Abzweig im Plan",
-   "x": 800.1,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 237
-  },
-  {
-   "schluessel": "olten:HT1:1264:230",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635802715 ohne Abzweig im Plan",
-   "x": 1263.7,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 241
-  },
-  {
-   "schluessel": "olten:HT1:1117:206",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 2696673789 ohne Abzweig im Plan",
-   "x": 1117.1,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 240
-  },
-  {
-   "schluessel": "olten:HT1:1655:350",
-   "plan": "olten",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 635804037 ohne Abzweig im Plan",
-   "x": 1655.3,
-   "y": 350.0,
-   "status": "offen",
-   "nr": 242
-  },
-  {
-   "schluessel": "olten:HT2:957:314",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 956.9,
-   "y": 314.0,
-   "status": "offen",
-   "nr": 253
-  },
-  {
-   "schluessel": "olten:HT2:1697:206",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1697.1,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 260
-  },
-  {
-   "schluessel": "olten:HT2:1186:158",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1186.0,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 257
-  },
-  {
-   "schluessel": "olten:HT2:1226:206",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1225.7,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 259
-  },
-  {
-   "schluessel": "olten:HT2:822:168",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 821.9,
-   "y": 168.0,
-   "status": "offen",
-   "nr": 250
-  },
-  {
-   "schluessel": "olten:HT2:850:182",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 850.0,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 251
-  },
-  {
-   "schluessel": "olten:HT2:864:302",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 863.9,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 252
-  },
-  {
-   "schluessel": "olten:HT3:944:326",
-   "plan": "olten",
-   "regel": "HT3",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleis (Way 378517711) im Plan an Knoten 635802175 angebunden, in OSM nicht",
-   "x": 944.0,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 267
-  },
-  {
-   "schluessel": "olten:HT2:1068:278",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1068.0,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 255
-  },
-  {
-   "schluessel": "olten:HT2:2106:182",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 2105.9,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 262
-  },
-  {
-   "schluessel": "olten:HT2:2139:206",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 2138.8,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 263
-  },
-  {
-   "schluessel": "olten:HT2:1733:206",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1733.0,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 261
-  },
-  {
-   "schluessel": "olten:HT3:266:254",
-   "plan": "olten",
-   "regel": "HT3",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleis (Way 230265767) im Plan an Knoten 9233845854 angebunden, in OSM nicht",
-   "x": 266.0,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 264
-  },
-  {
-   "schluessel": "olten:HT3:1076:206",
-   "plan": "olten",
-   "regel": "HT3",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleis (Way 197523818) im Plan an Knoten 635802407 angebunden, in OSM nicht",
-   "x": 1076.0,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 268
-  },
-  {
-   "schluessel": "olten:HT2:966:206",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 965.9,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 254
-  },
-  {
-   "schluessel": "olten:HT2:1178:254",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1178.0,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 256
-  },
-  {
-   "schluessel": "olten:HT2:1204:230",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1203.9,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 258
-  },
-  {
-   "schluessel": "olten:HT3:907:182",
-   "plan": "olten",
-   "regel": "HT3",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleis (Way 195008189) im Plan an Knoten 635801600 angebunden, in OSM nicht",
-   "x": 907.0,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 266
-  },
-  {
-   "schluessel": "olten:HT3:395:326",
-   "plan": "olten",
-   "regel": "HT3",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleis (Way 50062881) im Plan an Knoten 635800864 angebunden, in OSM nicht",
-   "x": 394.8,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 265
-  },
-  {
-   "schluessel": "olten:HT2:354:326",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 354.3,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 248
-  },
-  {
-   "schluessel": "olten:HT2:132:326",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 132.0,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 243
-  },
-  {
-   "schluessel": "olten:HT2:158:302",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 157.9,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 244
-  },
-  {
-   "schluessel": "olten:HT2:166:302",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 166.0,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 245
-  },
-  {
-   "schluessel": "olten:HT2:206:254",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 205.7,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 246
-  },
-  {
-   "schluessel": "olten:HT2:238:230",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 237.9,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 247
-  },
-  {
-   "schluessel": "olten:HT2:454:134",
-   "plan": "olten",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 453.7,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 249
-  },
-  {
-   "schluessel": "olten:HT4:430:164",
-   "plan": "olten",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Weiche 635800855: Äste (Ways 50062913, 195008184) im Plan auf der anderen Seite als in OSM",
-   "x": 430.4,
-   "y": 164.0,
-   "status": "offen",
-   "nr": 269
-  },
-  {
-   "schluessel": "olten:HT4:439:158",
-   "plan": "olten",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Weiche 635800831: Äste (Ways 50062913, 57016119) im Plan auf der anderen Seite als in OSM",
-   "x": 438.8,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 270
-  },
-  {
-   "schluessel": "olten:HT4:996:254",
-   "plan": "olten",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Weiche 2077484616: Äste (Ways 197523816, 378517710) im Plan auf der anderen Seite als in OSM",
-   "x": 996.2,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 271
-  },
-  {
-   "schluessel": "olten:HT4:1119:254",
-   "plan": "olten",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Weiche 6360515787: Äste (Ways 679251541, 1264378757) im Plan auf der anderen Seite als in OSM",
-   "x": 1118.9,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 272
-  },
-  {
-   "schluessel": "olten:HT5:1179:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Abgang 500 Basel (1510193399) im Plan, nicht in OSM",
-   "x": 1179.4,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 386
-  },
-  {
-   "schluessel": "olten:HT5:797:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 174 im Plan, nicht in OSM",
-   "x": 797.0,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 344
-  },
-  {
-   "schluessel": "olten:HT5:797:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 175 im Plan, nicht in OSM",
-   "x": 797.0,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 345
-  },
-  {
-   "schluessel": "olten:HT5:325:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 27 im Plan, nicht in OSM",
-   "x": 324.6,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 274
-  },
-  {
-   "schluessel": "olten:HT5:326:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 28 im Plan, nicht in OSM",
-   "x": 325.9,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 278
-  },
-  {
-   "schluessel": "olten:HT5:850:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 285 im Plan, nicht in OSM",
-   "x": 849.9,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 348
-  },
-  {
-   "schluessel": "olten:HT5:326:230",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 29 im Plan, nicht in OSM",
-   "x": 325.9,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 279
-  },
-  {
-   "schluessel": "olten:HT5:673:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 318 im Plan, nicht in OSM",
-   "x": 673.1,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 333
-  },
-  {
-   "schluessel": "olten:HT5:673:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 319 im Plan, nicht in OSM",
-   "x": 673.3,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 334
-  },
-  {
-   "schluessel": "olten:HT5:408:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 7 im Plan, nicht in OSM",
-   "x": 408.5,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 299
-  },
-  {
-   "schluessel": "olten:HT5:381:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 8 im Plan, nicht in OSM",
-   "x": 381.0,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 293
-  },
-  {
-   "schluessel": "olten:HT5:381:230",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (251694964) ↔ Gl. 9 im Plan, nicht in OSM",
-   "x": 381.1,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 296
-  },
-  {
-   "schluessel": "olten:HT5:1179:182",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Solothurn (635800742) ↔ Abgang 500 Basel (1510193399) im Plan, nicht in OSM",
-   "x": 1179.4,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 387
-  },
-  {
-   "schluessel": "olten:HT5:850:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233838601) ↔ Gl. 285 im Plan, nicht in OSM",
-   "x": 849.9,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 349
-  },
-  {
-   "schluessel": "olten:HT5:377:182",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 1 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 284
-  },
-  {
-   "schluessel": "olten:HT5:377:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 2 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 285
-  },
-  {
-   "schluessel": "olten:HT5:325:242",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 27 im Plan, nicht in OSM",
-   "x": 324.6,
-   "y": 242.0,
-   "status": "offen",
-   "nr": 275
-  },
-  {
-   "schluessel": "olten:HT5:850:302",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 285 im Plan, nicht in OSM",
-   "x": 849.9,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 350
-  },
-  {
-   "schluessel": "olten:HT5:377:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 3 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 286
-  },
-  {
-   "schluessel": "olten:HT5:533:212",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 330 im Plan, nicht in OSM",
-   "x": 533.0,
-   "y": 212.0,
-   "status": "offen",
-   "nr": 319
-  },
-  {
-   "schluessel": "olten:HT5:575:242",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 331 im Plan, nicht in OSM",
-   "x": 575.4,
-   "y": 242.0,
-   "status": "offen",
-   "nr": 327
-  },
-  {
-   "schluessel": "olten:HT5:525:208",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 350 im Plan, nicht in OSM",
-   "x": 524.7,
-   "y": 207.8,
-   "status": "offen",
-   "nr": 315
-  },
-  {
-   "schluessel": "olten:HT5:538:237",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 351 im Plan, nicht in OSM",
-   "x": 537.5,
-   "y": 236.7,
-   "status": "offen",
-   "nr": 322
-  },
-  {
-   "schluessel": "olten:HT5:491:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 382 im Plan, nicht in OSM",
-   "x": 491.0,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 306
-  },
-  {
-   "schluessel": "olten:HT5:408:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 4 im Plan, nicht in OSM",
-   "x": 408.5,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 300
-  },
-  {
-   "schluessel": "olten:HT5:408:242",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233845856) ↔ Gl. 7 im Plan, nicht in OSM",
-   "x": 408.5,
-   "y": 242.0,
-   "status": "offen",
-   "nr": 301
-  },
-  {
-   "schluessel": "olten:HT5:1917:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Abgang 531 Aarau (617747521) im Plan, nicht in OSM",
-   "x": 1917.4,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 434
-  },
-  {
-   "schluessel": "olten:HT5:1432:158",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 1 im Plan, nicht in OSM",
-   "x": 1432.4,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 402
-  },
-  {
-   "schluessel": "olten:HT5:2163:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 114 im Plan, nicht in OSM",
-   "x": 2162.9,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 437
-  },
-  {
-   "schluessel": "olten:HT5:2109:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 124 im Plan, nicht in OSM",
-   "x": 2109.1,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 436
-  },
-  {
-   "schluessel": "olten:HT5:2029:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 154 im Plan, nicht in OSM",
-   "x": 2029.3,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 435
-  },
-  {
-   "schluessel": "olten:HT5:1903:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 161 im Plan, nicht in OSM",
-   "x": 1903.2,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 430
-  },
-  {
-   "schluessel": "olten:HT5:1887:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 171 im Plan, nicht in OSM",
-   "x": 1887.2,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 429
-  },
-  {
-   "schluessel": "olten:HT5:1852:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 174 im Plan, nicht in OSM",
-   "x": 1852.4,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 428
-  },
-  {
-   "schluessel": "olten:HT5:1432:170",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 2 im Plan, nicht in OSM",
-   "x": 1432.4,
-   "y": 170.0,
-   "status": "offen",
-   "nr": 403
-  },
-  {
-   "schluessel": "olten:HT5:1380:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 27 im Plan, nicht in OSM",
-   "x": 1380.0,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 398
-  },
-  {
-   "schluessel": "olten:HT5:1381:230",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 28 im Plan, nicht in OSM",
-   "x": 1381.2,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 399
-  },
-  {
-   "schluessel": "olten:HT5:1905:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 285 im Plan, nicht in OSM",
-   "x": 1905.3,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 432
-  },
-  {
-   "schluessel": "olten:HT5:1432:182",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 3 im Plan, nicht in OSM",
-   "x": 1432.4,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 404
-  },
-  {
-   "schluessel": "olten:HT5:1756:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 302 im Plan, nicht in OSM",
-   "x": 1756.2,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 423
-  },
-  {
-   "schluessel": "olten:HT5:1756:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 312 im Plan, nicht in OSM",
-   "x": 1756.2,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 424
-  },
-  {
-   "schluessel": "olten:HT5:1728:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 318 im Plan, nicht in OSM",
-   "x": 1728.5,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 422
-  },
-  {
-   "schluessel": "olten:HT5:1756:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 322 im Plan, nicht in OSM",
-   "x": 1756.2,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 425
-  },
-  {
-   "schluessel": "olten:HT5:1588:188",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 330 im Plan, nicht in OSM",
-   "x": 1588.4,
-   "y": 188.0,
-   "status": "offen",
-   "nr": 417
-  },
-  {
-   "schluessel": "olten:HT5:1580:184",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 350 im Plan, nicht in OSM",
-   "x": 1580.1,
-   "y": 183.8,
-   "status": "offen",
-   "nr": 415
-  },
-  {
-   "schluessel": "olten:HT5:1593:213",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 351 im Plan, nicht in OSM",
-   "x": 1592.8,
-   "y": 212.7,
-   "status": "offen",
-   "nr": 418
-  },
-  {
-   "schluessel": "olten:HT5:1612:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 352 im Plan, nicht in OSM",
-   "x": 1612.4,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 420
-  },
-  {
-   "schluessel": "olten:HT5:1573:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 353 im Plan, nicht in OSM",
-   "x": 1573.4,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 412
-  },
-  {
-   "schluessel": "olten:HT5:1594:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 362 im Plan, nicht in OSM",
-   "x": 1593.8,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 419
-  },
-  {
-   "schluessel": "olten:HT5:1567:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 363 im Plan, nicht in OSM",
-   "x": 1567.3,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 410
-  },
-  {
-   "schluessel": "olten:HT5:1549:230",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 364 im Plan, nicht in OSM",
-   "x": 1549.4,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 409
-  },
-  {
-   "schluessel": "olten:HT5:1546:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 382 im Plan, nicht in OSM",
-   "x": 1546.3,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 408
-  },
-  {
-   "schluessel": "olten:HT5:1464:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 4 im Plan, nicht in OSM",
-   "x": 1463.9,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 406
-  },
-  {
-   "schluessel": "olten:HT5:1320:182",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 451 im Plan, nicht in OSM",
-   "x": 1320.0,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 395
-  },
-  {
-   "schluessel": "olten:HT5:1464:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 7 im Plan, nicht in OSM",
-   "x": 1463.9,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 407
-  },
-  {
-   "schluessel": "olten:HT5:1436:230",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193399) ↔ Gl. 8 im Plan, nicht in OSM",
-   "x": 1436.4,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 405
-  },
-  {
-   "schluessel": "olten:HT5:1903:182",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193403) ↔ Gl. 161 im Plan, nicht in OSM",
-   "x": 1903.2,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 431
-  },
-  {
-   "schluessel": "olten:HT5:1756:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193403) ↔ Gl. 302 im Plan, nicht in OSM",
-   "x": 1756.2,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 426
-  },
-  {
-   "schluessel": "olten:HT5:1756:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193403) ↔ Gl. 312 im Plan, nicht in OSM",
-   "x": 1756.2,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 427
-  },
-  {
-   "schluessel": "olten:HT5:1573:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193403) ↔ Gl. 353 im Plan, nicht in OSM",
-   "x": 1573.4,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 413
-  },
-  {
-   "schluessel": "olten:HT5:1567:194",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193403) ↔ Gl. 363 im Plan, nicht in OSM",
-   "x": 1567.3,
-   "y": 194.0,
-   "status": "offen",
-   "nr": 411
-  },
-  {
-   "schluessel": "olten:HT5:850:250",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Abgang 503 Sissach (13343327653) im Plan, nicht in OSM",
-   "x": 850.0,
-   "y": 250.1,
-   "status": "offen",
-   "nr": 353
-  },
-  {
-   "schluessel": "olten:HT5:723:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Abgang 540 Aarau (25522388) im Plan, nicht in OSM",
-   "x": 723.0,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 341
-  },
-  {
-   "schluessel": "olten:HT5:751:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Abgang 540 Aarau (3191652525) im Plan, nicht in OSM",
-   "x": 751.0,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 343
-  },
-  {
-   "schluessel": "olten:HT5:737:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Abgang 540 Aarau (635802999) im Plan, nicht in OSM",
-   "x": 737.0,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 342
-  },
-  {
-   "schluessel": "olten:HT5:709:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Abgang 540 Aarau (635803003) im Plan, nicht in OSM",
-   "x": 709.0,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 340
-  },
-  {
-   "schluessel": "olten:HT5:377:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 1 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 287
-  },
-  {
-   "schluessel": "olten:HT5:381:314",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 10 im Plan, nicht in OSM",
-   "x": 381.1,
-   "y": 314.0,
-   "status": "offen",
-   "nr": 297
-  },
-  {
-   "schluessel": "olten:HT5:848:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 161 im Plan, nicht in OSM",
-   "x": 847.8,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 347
-  },
-  {
-   "schluessel": "olten:HT5:832:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 171 im Plan, nicht in OSM",
-   "x": 831.8,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 346
-  },
-  {
-   "schluessel": "olten:HT5:377:230",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 2 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 230.0,
-   "status": "offen",
    "nr": 288
-  },
-  {
-   "schluessel": "olten:HT5:325:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 27 im Plan, nicht in OSM",
-   "x": 324.6,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 276
-  },
-  {
-   "schluessel": "olten:HT5:326:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 28 im Plan, nicht in OSM",
-   "x": 325.9,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 280
-  },
-  {
-   "schluessel": "olten:HT5:850:338",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 285 im Plan, nicht in OSM",
-   "x": 849.9,
-   "y": 338.0,
-   "status": "offen",
-   "nr": 351
-  },
-  {
-   "schluessel": "olten:HT5:326:302",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 29 im Plan, nicht in OSM",
-   "x": 325.9,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 281
-  },
-  {
-   "schluessel": "olten:HT5:377:242",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 3 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 242.0,
-   "status": "offen",
-   "nr": 289
-  },
-  {
-   "schluessel": "olten:HT5:328:314",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 30 im Plan, nicht in OSM",
-   "x": 328.1,
-   "y": 314.0,
-   "status": "offen",
-   "nr": 283
-  },
-  {
-   "schluessel": "olten:HT5:701:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 302 im Plan, nicht in OSM",
-   "x": 700.8,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 337
-  },
-  {
-   "schluessel": "olten:HT5:694:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 303 im Plan, nicht in OSM",
-   "x": 693.9,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 335
-  },
-  {
-   "schluessel": "olten:HT5:615:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 304 im Plan, nicht in OSM",
-   "x": 614.8,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 330
-  },
-  {
-   "schluessel": "olten:HT5:701:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 312 im Plan, nicht in OSM",
-   "x": 700.8,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 338
-  },
-  {
-   "schluessel": "olten:HT5:694:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 313 im Plan, nicht in OSM",
-   "x": 693.9,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 336
-  },
-  {
-   "schluessel": "olten:HT5:618:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 314 im Plan, nicht in OSM",
-   "x": 618.1,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 331
-  },
-  {
-   "schluessel": "olten:HT5:701:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 322 im Plan, nicht in OSM",
-   "x": 700.8,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 339
-  },
-  {
-   "schluessel": "olten:HT5:654:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 323 im Plan, nicht in OSM",
-   "x": 653.5,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 332
-  },
-  {
-   "schluessel": "olten:HT5:533:248",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 330 im Plan, nicht in OSM",
-   "x": 533.0,
-   "y": 248.0,
-   "status": "offen",
-   "nr": 320
-  },
-  {
-   "schluessel": "olten:HT5:575:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 331 im Plan, nicht in OSM",
-   "x": 575.4,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 328
-  },
-  {
-   "schluessel": "olten:HT5:525:244",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 350 im Plan, nicht in OSM",
-   "x": 524.7,
-   "y": 243.8,
-   "status": "offen",
-   "nr": 316
-  },
-  {
-   "schluessel": "olten:HT5:538:273",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 351 im Plan, nicht in OSM",
-   "x": 537.5,
-   "y": 272.6,
-   "status": "offen",
-   "nr": 323
-  },
-  {
-   "schluessel": "olten:HT5:557:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 352 im Plan, nicht in OSM",
-   "x": 557.0,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 326
-  },
-  {
-   "schluessel": "olten:HT5:518:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 353 im Plan, nicht in OSM",
-   "x": 518.0,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 314
-  },
-  {
-   "schluessel": "olten:HT5:512:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 354 im Plan, nicht in OSM",
-   "x": 512.0,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 313
-  },
-  {
-   "schluessel": "olten:HT5:528:302",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 355 im Plan, nicht in OSM",
-   "x": 527.6,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 318
-  },
-  {
-   "schluessel": "olten:HT5:538:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 362 im Plan, nicht in OSM",
-   "x": 538.4,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 325
-  },
-  {
-   "schluessel": "olten:HT5:512:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 363 im Plan, nicht in OSM",
-   "x": 511.9,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 312
-  },
-  {
-   "schluessel": "olten:HT5:494:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 364 im Plan, nicht in OSM",
-   "x": 494.1,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 309
-  },
-  {
-   "schluessel": "olten:HT5:505:302",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 365 im Plan, nicht in OSM",
-   "x": 505.3,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 310
-  },
-  {
-   "schluessel": "olten:HT5:491:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 382 im Plan, nicht in OSM",
-   "x": 491.0,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 307
-  },
-  {
-   "schluessel": "olten:HT5:408:254",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 4 im Plan, nicht in OSM",
-   "x": 408.5,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 302
-  },
-  {
-   "schluessel": "olten:HT5:197:314",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 485 im Plan, nicht in OSM",
-   "x": 196.8,
-   "y": 314.0,
-   "status": "offen",
-   "nr": 273
-  },
-  {
-   "schluessel": "olten:HT5:408:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 7 im Plan, nicht in OSM",
-   "x": 408.5,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 303
-  },
-  {
-   "schluessel": "olten:HT5:381:290",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 8 im Plan, nicht in OSM",
-   "x": 381.0,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 294
-  },
-  {
-   "schluessel": "olten:HT5:381:302",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862947) ↔ Gl. 9 im Plan, nicht in OSM",
-   "x": 381.1,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 298
-  },
-  {
-   "schluessel": "olten:HT5:377:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 1 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 290
-  },
-  {
-   "schluessel": "olten:HT5:377:218",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 2 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 218.0,
-   "status": "offen",
-   "nr": 291
-  },
-  {
-   "schluessel": "olten:HT5:325:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 27 im Plan, nicht in OSM",
-   "x": 324.6,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 277
-  },
-  {
-   "schluessel": "olten:HT5:326:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 28 im Plan, nicht in OSM",
-   "x": 325.9,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 282
-  },
-  {
-   "schluessel": "olten:HT5:850:326",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 285 im Plan, nicht in OSM",
-   "x": 849.9,
-   "y": 326.0,
-   "status": "offen",
-   "nr": 352
-  },
-  {
-   "schluessel": "olten:HT5:377:230",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 3 im Plan, nicht in OSM",
-   "x": 377.0,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 292
-  },
-  {
-   "schluessel": "olten:HT5:533:236",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 330 im Plan, nicht in OSM",
-   "x": 533.0,
-   "y": 236.0,
-   "status": "offen",
-   "nr": 321
-  },
-  {
-   "schluessel": "olten:HT5:575:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 331 im Plan, nicht in OSM",
-   "x": 575.4,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 329
-  },
-  {
-   "schluessel": "olten:HT5:525:232",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 350 im Plan, nicht in OSM",
-   "x": 524.7,
-   "y": 231.8,
-   "status": "offen",
-   "nr": 317
-  },
-  {
-   "schluessel": "olten:HT5:538:261",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 351 im Plan, nicht in OSM",
-   "x": 537.5,
-   "y": 260.6,
-   "status": "offen",
-   "nr": 324
-  },
-  {
-   "schluessel": "olten:HT5:491:242",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 382 im Plan, nicht in OSM",
-   "x": 491.0,
-   "y": 242.0,
-   "status": "offen",
-   "nr": 308
-  },
-  {
-   "schluessel": "olten:HT5:408:242",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 4 im Plan, nicht in OSM",
-   "x": 408.5,
-   "y": 242.0,
-   "status": "offen",
-   "nr": 304
-  },
-  {
-   "schluessel": "olten:HT5:408:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 7 im Plan, nicht in OSM",
-   "x": 408.5,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 305
-  },
-  {
-   "schluessel": "olten:HT5:381:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Luzern (9233862950) ↔ Gl. 8 im Plan, nicht in OSM",
-   "x": 381.0,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 295
-  },
-  {
-   "schluessel": "olten:HT5:1427:190",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 503 Sissach (13343327653) ↔ Gl. 302 im Plan, nicht in OSM",
-   "x": 1426.8,
-   "y": 190.1,
-   "status": "offen",
-   "nr": 400
-  },
-  {
-   "schluessel": "olten:HT5:1427:190",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 503 Sissach (13343327653) ↔ Gl. 312 im Plan, nicht in OSM",
-   "x": 1426.8,
-   "y": 190.1,
-   "status": "offen",
-   "nr": 401
-  },
-  {
-   "schluessel": "olten:HT5:1244:190",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 503 Sissach (13343327653) ↔ Gl. 353 im Plan, nicht in OSM",
-   "x": 1244.0,
-   "y": 190.1,
-   "status": "offen",
-   "nr": 393
-  },
-  {
-   "schluessel": "olten:HT5:1238:190",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 503 Sissach (13343327653) ↔ Gl. 363 im Plan, nicht in OSM",
-   "x": 1238.0,
-   "y": 190.1,
-   "status": "offen",
-   "nr": 392
-  },
-  {
-   "schluessel": "olten:HT5:980:341",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 10 im Plan, nicht in OSM",
-   "x": 980.1,
-   "y": 341.0,
-   "status": "offen",
-   "nr": 367
-  },
-  {
-   "schluessel": "olten:HT5:980:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 11 im Plan, nicht in OSM",
-   "x": 980.1,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 368
-  },
-  {
-   "schluessel": "olten:HT5:976:365",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 12 im Plan, nicht in OSM",
-   "x": 976.0,
-   "y": 365.0,
-   "status": "offen",
-   "nr": 366
-  },
-  {
-   "schluessel": "olten:HT5:927:341",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 30 im Plan, nicht in OSM",
-   "x": 927.2,
-   "y": 341.0,
-   "status": "offen",
-   "nr": 358
-  },
-  {
-   "schluessel": "olten:HT5:936:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 31 im Plan, nicht in OSM",
-   "x": 935.7,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 359
-  },
-  {
-   "schluessel": "olten:HT5:924:365",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 32 im Plan, nicht in OSM",
-   "x": 924.4,
-   "y": 365.0,
-   "status": "offen",
-   "nr": 357
-  },
-  {
-   "schluessel": "olten:HT5:1174:305",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 331 im Plan, nicht in OSM",
-   "x": 1174.4,
-   "y": 305.0,
-   "status": "offen",
-   "nr": 385
-  },
-  {
-   "schluessel": "olten:HT5:1111:317",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 354 im Plan, nicht in OSM",
-   "x": 1111.0,
-   "y": 317.0,
-   "status": "offen",
-   "nr": 377
-  },
-  {
-   "schluessel": "olten:HT5:1127:329",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 355 im Plan, nicht in OSM",
-   "x": 1126.6,
-   "y": 329.0,
-   "status": "offen",
-   "nr": 381
-  },
-  {
-   "schluessel": "olten:HT5:1104:329",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 365 im Plan, nicht in OSM",
-   "x": 1104.3,
-   "y": 329.0,
-   "status": "offen",
-   "nr": 375
-  },
-  {
-   "schluessel": "olten:HT5:1061:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 389 im Plan, nicht in OSM",
-   "x": 1060.8,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 373
-  },
-  {
-   "schluessel": "olten:HT5:1145:293",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (3191652525) ↔ Gl. 353 im Plan, nicht in OSM",
-   "x": 1145.0,
-   "y": 293.0,
-   "status": "offen",
-   "nr": 384
-  },
-  {
-   "schluessel": "olten:HT5:1139:293",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (3191652525) ↔ Gl. 363 im Plan, nicht in OSM",
-   "x": 1138.9,
-   "y": 293.0,
-   "status": "offen",
-   "nr": 382
-  },
-  {
-   "schluessel": "olten:HT5:994:341",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 10 im Plan, nicht in OSM",
-   "x": 994.1,
-   "y": 341.0,
-   "status": "offen",
-   "nr": 370
-  },
-  {
-   "schluessel": "olten:HT5:994:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 11 im Plan, nicht in OSM",
-   "x": 994.1,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 371
-  },
-  {
-   "schluessel": "olten:HT5:990:365",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 12 im Plan, nicht in OSM",
-   "x": 990.0,
-   "y": 365.0,
-   "status": "offen",
-   "nr": 369
-  },
-  {
-   "schluessel": "olten:HT5:941:341",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 30 im Plan, nicht in OSM",
-   "x": 941.2,
-   "y": 341.0,
-   "status": "offen",
-   "nr": 361
-  },
-  {
-   "schluessel": "olten:HT5:1228:317",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 304 im Plan, nicht in OSM",
-   "x": 1227.8,
-   "y": 317.0,
-   "status": "offen",
-   "nr": 390
-  },
-  {
-   "schluessel": "olten:HT5:950:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 31 im Plan, nicht in OSM",
-   "x": 949.7,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 362
-  },
-  {
-   "schluessel": "olten:HT5:1231:317",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 314 im Plan, nicht in OSM",
-   "x": 1231.1,
-   "y": 317.0,
-   "status": "offen",
-   "nr": 391
-  },
-  {
-   "schluessel": "olten:HT5:938:365",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 32 im Plan, nicht in OSM",
-   "x": 938.4,
-   "y": 365.0,
-   "status": "offen",
-   "nr": 360
-  },
-  {
-   "schluessel": "olten:HT5:1188:305",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 331 im Plan, nicht in OSM",
-   "x": 1188.4,
-   "y": 305.0,
-   "status": "offen",
-   "nr": 388
-  },
-  {
-   "schluessel": "olten:HT5:1125:317",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 354 im Plan, nicht in OSM",
-   "x": 1125.0,
-   "y": 317.0,
-   "status": "offen",
-   "nr": 380
-  },
-  {
-   "schluessel": "olten:HT5:1141:329",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 355 im Plan, nicht in OSM",
-   "x": 1140.6,
-   "y": 329.0,
-   "status": "offen",
-   "nr": 383
-  },
-  {
-   "schluessel": "olten:HT5:1118:329",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 365 im Plan, nicht in OSM",
-   "x": 1118.3,
-   "y": 329.0,
-   "status": "offen",
-   "nr": 379
-  },
-  {
-   "schluessel": "olten:HT5:1075:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635802999) ↔ Gl. 389 im Plan, nicht in OSM",
-   "x": 1074.8,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 374
-  },
-  {
-   "schluessel": "olten:HT5:966:341",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 10 im Plan, nicht in OSM",
-   "x": 966.1,
-   "y": 341.0,
-   "status": "offen",
-   "nr": 364
-  },
-  {
-   "schluessel": "olten:HT5:966:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 11 im Plan, nicht in OSM",
-   "x": 966.1,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 365
-  },
-  {
-   "schluessel": "olten:HT5:962:365",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 12 im Plan, nicht in OSM",
-   "x": 962.0,
-   "y": 365.0,
-   "status": "offen",
-   "nr": 363
-  },
-  {
-   "schluessel": "olten:HT5:913:341",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 30 im Plan, nicht in OSM",
-   "x": 913.2,
-   "y": 341.0,
-   "status": "offen",
-   "nr": 355
-  },
-  {
-   "schluessel": "olten:HT5:922:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 31 im Plan, nicht in OSM",
-   "x": 921.7,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 356
-  },
-  {
-   "schluessel": "olten:HT5:910:365",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 32 im Plan, nicht in OSM",
-   "x": 910.4,
-   "y": 365.0,
-   "status": "offen",
-   "nr": 354
-  },
-  {
-   "schluessel": "olten:HT5:1047:353",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (635803003) ↔ Gl. 389 im Plan, nicht in OSM",
-   "x": 1046.8,
-   "y": 353.0,
-   "status": "offen",
-   "nr": 372
-  },
-  {
-   "schluessel": "olten:HT5:505:278",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 450 Bern (9233838601) ↔ Gl. 388 in OSM, fehlt im Plan",
-   "x": 505.4,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 311
-  },
-  {
-   "schluessel": "olten:HT5:1905:266",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193403) ↔ Gl. 285 in OSM, fehlt im Plan",
-   "x": 1905.3,
-   "y": 266.0,
-   "status": "offen",
-   "nr": 433
-  },
-  {
-   "schluessel": "olten:HT5:1631:206",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 500 Basel (1510193403) ↔ Gl. 331 in OSM, fehlt im Plan",
-   "x": 1630.7,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 421
-  },
-  {
-   "schluessel": "olten:HT5:1574:178",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 503 Sissach (13343327653) ↔ Gl. 161 in OSM, fehlt im Plan",
-   "x": 1573.8,
-   "y": 178.1,
-   "status": "offen",
-   "nr": 414
-  },
-  {
-   "schluessel": "olten:HT5:1301:202",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 503 Sissach (13343327653) ↔ Gl. 331 in OSM, fehlt im Plan",
-   "x": 1301.4,
-   "y": 202.1,
-   "status": "offen",
-   "nr": 394
-  },
-  {
-   "schluessel": "olten:HT5:1588:362",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 531 Aarau (617747521) ↔ Gl. 285 in OSM, fehlt im Plan",
-   "x": 1587.9,
-   "y": 362.0,
-   "status": "offen",
-   "nr": 416
-  },
-  {
-   "schluessel": "olten:HT5:1117:293",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 353 in OSM, fehlt im Plan",
-   "x": 1117.0,
-   "y": 293.0,
-   "status": "offen",
-   "nr": 378
-  },
-  {
-   "schluessel": "olten:HT5:1111:293",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (25522388) ↔ Gl. 363 in OSM, fehlt im Plan",
-   "x": 1110.9,
-   "y": 293.0,
-   "status": "offen",
-   "nr": 376
-  },
-  {
-   "schluessel": "olten:HT5:1328:293",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (3191652525) ↔ Gl. 302 in OSM, fehlt im Plan",
-   "x": 1327.8,
-   "y": 293.0,
-   "status": "offen",
-   "nr": 396
-  },
-  {
-   "schluessel": "olten:HT5:1328:293",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (3191652525) ↔ Gl. 312 in OSM, fehlt im Plan",
-   "x": 1327.8,
-   "y": 293.0,
-   "status": "offen",
-   "nr": 397
-  },
-  {
-   "schluessel": "olten:HT5:1202:305",
-   "plan": "olten",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 540 Aarau (3191652525) ↔ Gl. 331 in OSM, fehlt im Plan",
-   "x": 1202.4,
-   "y": 305.0,
-   "status": "offen",
-   "nr": 389
   },
   {
    "schluessel": "region:HT7:2614:-478",
@@ -4369,424 +1705,6 @@
    "y": -457.5,
    "status": "offen",
    "nr": 108
-  },
-  {
-   "schluessel": "rothrist:HT1:1658:232",
-   "plan": "rothrist",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 7223639881 ohne Abzweig im Plan",
-   "x": 1658.5,
-   "y": 232.4,
-   "status": "offen",
-   "nr": 438
-  },
-  {
-   "schluessel": "rothrist:HT2:1602:232",
-   "plan": "rothrist",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 1601.5,
-   "y": 232.4,
-   "status": "offen",
-   "nr": 439
-  },
-  {
-   "schluessel": "rothrist:HT5:1472:220",
-   "plan": "rothrist",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 1 im Plan, nicht in OSM",
-   "x": 1472.0,
-   "y": 220.4,
-   "status": "offen",
-   "nr": 442
-  },
-  {
-   "schluessel": "rothrist:HT5:1440:208",
-   "plan": "rothrist",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 2 im Plan, nicht in OSM",
-   "x": 1440.3,
-   "y": 208.4,
-   "status": "offen",
-   "nr": 441
-  },
-  {
-   "schluessel": "rothrist:HT5:1617:220",
-   "plan": "rothrist",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 454 im Plan, nicht in OSM",
-   "x": 1617.3,
-   "y": 220.4,
-   "status": "offen",
-   "nr": 444
-  },
-  {
-   "schluessel": "rothrist:HT5:1578:220",
-   "plan": "rothrist",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 511 im Plan, nicht in OSM",
-   "x": 1578.1,
-   "y": 220.4,
-   "status": "offen",
-   "nr": 443
-  },
-  {
-   "schluessel": "rothrist:HT5:1122:220",
-   "plan": "rothrist",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 453 Zofingen (7223639880) ↔ Gl. 671 im Plan, nicht in OSM",
-   "x": 1121.6,
-   "y": 220.4,
-   "status": "offen",
-   "nr": 440
-  },
-  {
-   "schluessel": "solothurn:HT1:1524:184",
-   "plan": "solothurn",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 1599161050 ohne Abzweig im Plan",
-   "x": 1524.0,
-   "y": 184.4,
-   "status": "offen",
-   "nr": 445
-  },
-  {
-   "schluessel": "solothurn:HT1:1623:184",
-   "plan": "solothurn",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 630418379 ohne Abzweig im Plan",
-   "x": 1622.8,
-   "y": 184.4,
-   "status": "offen",
-   "nr": 446
-  },
-  {
-   "schluessel": "solothurn:HT2:834:270",
-   "plan": "solothurn",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 834.4,
-   "y": 269.6,
-   "status": "offen",
-   "nr": 447
-  },
-  {
-   "schluessel": "solothurn:HT5:1236:214",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Oensingen (630418379) ↔ Abgang 415 Lyss (9237893722) in OSM, fehlt im Plan",
-   "x": 1236.1,
-   "y": 213.9,
-   "status": "offen",
-   "nr": 455
-  },
-  {
-   "schluessel": "solothurn:HT5:1236:214",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Oensingen (630418379) ↔ Gl. 433 in OSM, fehlt im Plan",
-   "x": 1236.2,
-   "y": 213.9,
-   "status": "offen",
-   "nr": 459
-  },
-  {
-   "schluessel": "solothurn:HT5:1236:202",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Oensingen (80923172) ↔ Abgang 415 Lyss (9237893722) in OSM, fehlt im Plan",
-   "x": 1236.1,
-   "y": 201.9,
-   "status": "offen",
-   "nr": 456
-  },
-  {
-   "schluessel": "solothurn:HT5:1236:202",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Oensingen (80923172) ↔ Gl. 433 in OSM, fehlt im Plan",
-   "x": 1236.2,
-   "y": 201.9,
-   "status": "offen",
-   "nr": 460
-  },
-  {
-   "schluessel": "solothurn:HT5:1236:226",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Oensingen (9237850152) ↔ Abgang 415 Lyss (9237893722) in OSM, fehlt im Plan",
-   "x": 1236.1,
-   "y": 225.9,
-   "status": "offen",
-   "nr": 457
-  },
-  {
-   "schluessel": "solothurn:HT5:1236:226",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 410 Oensingen (9237850152) ↔ Gl. 433 in OSM, fehlt im Plan",
-   "x": 1236.2,
-   "y": 225.9,
-   "status": "offen",
-   "nr": 461
-  },
-  {
-   "schluessel": "solothurn:HT5:970:202",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 1 in OSM, fehlt im Plan",
-   "x": 969.5,
-   "y": 201.9,
-   "status": "offen",
-   "nr": 449
-  },
-  {
-   "schluessel": "solothurn:HT5:956:256",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 3 in OSM, fehlt im Plan",
-   "x": 956.4,
-   "y": 256.5,
-   "status": "offen",
-   "nr": 448
-  },
-  {
-   "schluessel": "solothurn:HT5:1225:214",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 332 in OSM, fehlt im Plan",
-   "x": 1224.8,
-   "y": 213.9,
-   "status": "offen",
-   "nr": 454
-  },
-  {
-   "schluessel": "solothurn:HT5:1236:226",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 343 in OSM, fehlt im Plan",
-   "x": 1236.1,
-   "y": 225.9,
-   "status": "offen",
-   "nr": 458
-  },
-  {
-   "schluessel": "solothurn:HT5:1186:202",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 351 in OSM, fehlt im Plan",
-   "x": 1185.6,
-   "y": 201.9,
-   "status": "offen",
-   "nr": 453
-  },
-  {
-   "schluessel": "solothurn:HT5:1141:214",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 362 in OSM, fehlt im Plan",
-   "x": 1141.0,
-   "y": 213.9,
-   "status": "offen",
-   "nr": 452
-  },
-  {
-   "schluessel": "solothurn:HT5:1010:280",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 5 in OSM, fehlt im Plan",
-   "x": 1010.3,
-   "y": 280.5,
-   "status": "offen",
-   "nr": 450
-  },
-  {
-   "schluessel": "solothurn:HT5:1010:292",
-   "plan": "solothurn",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 415 Lyss (9237893722) ↔ Gl. 6 in OSM, fehlt im Plan",
-   "x": 1010.3,
-   "y": 292.5,
-   "status": "offen",
-   "nr": 451
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT2:257:224",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 257.2,
-   "y": 224.0,
-   "status": "offen",
-   "nr": 462
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT2:398:110",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 398.0,
-   "y": 110.0,
-   "status": "offen",
-   "nr": 463
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT5:507:179",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 713 Uetliberg (11465267216) ↔ Gl. 2 in OSM, fehlt im Plan",
-   "x": 506.8,
-   "y": 179.0,
-   "status": "offen",
-   "nr": 464
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:HT5:654:232",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 2 in OSM, fehlt im Plan",
-   "x": 654.3,
-   "y": 232.1,
-   "status": "offen",
-   "nr": 465
-  },
-  {
-   "schluessel": "vereina__klosters_platz:HT1:339:158",
-   "plan": "vereina__klosters_platz",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 1231713219 ohne Abzweig im Plan",
-   "x": 339.1,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 467
-  },
-  {
-   "schluessel": "vereina__klosters_platz:HT1:413:134",
-   "plan": "vereina__klosters_platz",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 2731398811 ohne Abzweig im Plan",
-   "x": 412.9,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 468
-  },
-  {
-   "schluessel": "vereina__klosters_platz:HT1:270:158",
-   "plan": "vereina__klosters_platz",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 5370737688 ohne Abzweig im Plan",
-   "x": 270.5,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 466
-  },
-  {
-   "schluessel": "vereina__klosters_platz:HT5:356:158",
-   "plan": "vereina__klosters_platz",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 910 Landquart (11660420723) ↔ Gl. 2 in OSM, fehlt im Plan",
-   "x": 356.5,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 469
-  },
-  {
-   "schluessel": "vereina__sagliains:HT1:347:160",
-   "plan": "vereina__sagliains",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 8863709857 ohne Abzweig im Plan",
-   "x": 346.9,
-   "y": 160.4,
-   "status": "offen",
-   "nr": 470
-  },
-  {
-   "schluessel": "vereina__sagliains:HT2:767:160",
-   "plan": "vereina__sagliains",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "x": 766.7,
-   "y": 160.4,
-   "status": "offen",
-   "nr": 471
-  },
-  {
-   "schluessel": "vereina__sagliains:HT5:767:160",
-   "plan": "vereina__sagliains",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleisende -1159 am Planrand: in OSM läuft das Gleis im Plan weiter (künstlicher Schnitt, Gleis fehlt dazwischen)",
-   "x": 766.7,
-   "y": 160.4,
-   "status": "offen",
-   "nr": 472
-  },
-  {
-   "schluessel": "zofingen:HT1:439:134",
-   "plan": "zofingen",
-   "regel": "HT1",
-   "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 2023056388 ohne Abzweig im Plan",
-   "x": 438.6,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 473
-  },
-  {
-   "schluessel": "zofingen:HT5:409:134",
-   "plan": "zofingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 504 Suhr (14310602217) ↔ Gl. 2 in OSM, fehlt im Plan",
-   "x": 408.8,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 474
-  },
-  {
-   "schluessel": "zofingen:HT5:409:146",
-   "plan": "zofingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg Abgang 504 Suhr (14310602217) ↔ Gl. 3 in OSM, fehlt im Plan",
-   "x": 408.8,
-   "y": 146.0,
-   "status": "offen",
-   "nr": 475
   },
   {
    "schluessel": "aarau:GS:3148:331",
@@ -5283,6 +2201,74 @@
    "nr": 139
   },
   {
+   "schluessel": "neuchatel:HT5:1090:254",
+   "plan": "neuchatel",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 631669669: im Plan führt Way 579953619 auf Way 49695773 weiter, in OSM ist der Weichenanfang Way 1222936424",
+   "x": 1089.7,
+   "y": 253.9,
+   "ways": [
+    49695773,
+    579953619
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 196
+  },
+  {
+   "schluessel": "olten:HT1:431:350",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 635800896: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 431.0,
+   "y": 350.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 197
+  },
+  {
+   "schluessel": "olten:HT1:888:206",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 635801508: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 888.0,
+   "y": 206.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 199
+  },
+  {
+   "schluessel": "olten:HT1:884:206",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 2068970968: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 884.0,
+   "y": 206.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 198
+  },
+  {
+   "schluessel": "olten:HT1:1117:206",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 2696673789: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 1117.0,
+   "y": 206.0,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 200
+  },
+  {
    "schluessel": "olten_hammer:GGk:929:158",
    "plan": "olten_hammer",
    "regel": "GGk",
@@ -5346,6 +2332,129 @@
    "quelle": "id_topologie",
    "status": "offen",
    "nr": 146
+  },
+  {
+   "schluessel": "region:HT4:24:150",
+   "plan": "region",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 635801267: Way 196578227 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 24.4,
+   "y": 150.0,
+   "ways": [
+    196578227,
+    230265770,
+    702696954
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 204
+  },
+  {
+   "schluessel": "region:HT4:-16:-191",
+   "plan": "region",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 635804013: Way 136910725 liegt im Plan auf der anderen Seite als in OSM",
+   "x": -16.0,
+   "y": -191.3,
+   "ways": [
+    136910725,
+    378516509
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 203
+  },
+  {
+   "schluessel": "region:HT2:14:416",
+   "plan": "region",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 137216810 × 230265767/396181909 (in OSM erst über 163 m verbunden)",
+   "x": 14.3,
+   "y": 416.3,
+   "ways": [
+    137216810,
+    230265767,
+    396181909
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 201
+  },
+  {
+   "schluessel": "region:HT5:-249:-640",
+   "plan": "region",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 1915868109: im Plan führt Way 181150964 auf Way 57042500 weiter, in OSM ist der Weichenanfang Way 678980186",
+   "x": -249.2,
+   "y": -640.1,
+   "ways": [
+    57042500,
+    181150964
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 205
+  },
+  {
+   "schluessel": "region:HT5:-15:-796",
+   "plan": "region",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 12328327452: im Plan führt Way 1332575178 auf Way 181147015 weiter, in OSM ist der Weichenanfang Way 1332575185",
+   "x": -15.4,
+   "y": -796.5,
+   "ways": [
+    181147015,
+    1332575178
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 206
+  },
+  {
+   "schluessel": "region:HT2:161:-258",
+   "plan": "region",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 50062999 × 48647222/62311064/62311066/62311069/62311077/62311083/62311099/195008185/195008186/195008187/679251542/679251561/679257074/679257075/702696959/1003002464/1263945803/1263945804/1332417461/1332417463/1332417464/1332417465/1332417466/1332417467/1332417468/1332417469 (in OSM erst über 516 m verbunden)",
+   "x": 161.0,
+   "y": -257.6,
+   "ways": [
+    48647222,
+    50062999,
+    62311064,
+    62311066,
+    62311069,
+    62311077,
+    62311083,
+    62311099,
+    195008185,
+    195008186,
+    195008187,
+    679251542,
+    679251561,
+    679257074,
+    679257075,
+    702696959,
+    1003002464,
+    1263945803,
+    1263945804,
+    1332417461,
+    1332417463,
+    1332417464,
+    1332417465,
+    1332417466,
+    1332417467,
+    1332417468,
+    1332417469
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 202
   },
   {
    "schluessel": "region_mob:GGk:831:-1221",
@@ -5439,6 +2548,95 @@
    "nr": 154
   },
   {
+   "schluessel": "region_ne:HT3:-2430:1553",
+   "plan": "region_ne",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 684645116 hängt im Plan an Weiche 1951569819, in OSM an 1951569814",
+   "x": -2430.5,
+   "y": 1552.7,
+   "ways": [
+    184653995,
+    684645116,
+    684645118
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 209
+  },
+  {
+   "schluessel": "region_ne:HT2:-3008:745",
+   "plan": "region_ne",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 184057390/507897181 × 27994979/40109672/61695181/696950944 (in OSM erst über 815 m verbunden)",
+   "x": -3008.3,
+   "y": 744.6,
+   "ways": [
+    27994979,
+    40109672,
+    61695181,
+    184057390,
+    507897181,
+    696950944
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 207
+  },
+  {
+   "schluessel": "region_ne:HT5:-2201:1264",
+   "plan": "region_ne",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 434342847: im Plan führt Way 49168394 auf Way 37277980 weiter, in OSM ist der Weichenanfang Way 684421186",
+   "x": -2200.6,
+   "y": 1264.3,
+   "ways": [
+    37277980,
+    49168394,
+    684421186
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 210
+  },
+  {
+   "schluessel": "region_ne:HT5:1866:-874",
+   "plan": "region_ne",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 29383771: im Plan führt Way 380268817 auf Way 413135398 weiter, in OSM ist der Weichenanfang Way 1041953927",
+   "x": 1866.1,
+   "y": -874.5,
+   "ways": [
+    380268815,
+    380268817,
+    413135398
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 211
+  },
+  {
+   "schluessel": "region_ne:HT2:-2583:1728",
+   "plan": "region_ne",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 184772122 × 37884920/42761855/184772124 (in OSM erst über 870 m verbunden)",
+   "x": -2583.2,
+   "y": 1728.2,
+   "ways": [
+    37884920,
+    42761855,
+    184772122,
+    184772124
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 208
+  },
+  {
    "schluessel": "region_vereina:GGk:-275:-355",
    "plan": "region_vereina",
    "regel": "GGk",
@@ -5515,6 +2713,54 @@
    "quelle": "id_topologie",
    "status": "offen",
    "nr": 160
+  },
+  {
+   "schluessel": "zofingen:HT4:344:132",
+   "plan": "zofingen",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 2055859622: Way 195100348 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 343.8,
+   "y": 132.5,
+   "ways": [
+    195100348,
+    702942388
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 213
+  },
+  {
+   "schluessel": "zofingen:HT2:396:157",
+   "plan": "zofingen",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
+   "x": 395.8,
+   "y": 157.1,
+   "ways": [
+    195100773,
+    195101325
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 212
+  },
+  {
+   "schluessel": "zofingen:HT5:396:157",
+   "plan": "zofingen",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weichenanfang Way 195098191",
+   "x": 395.8,
+   "y": 157.1,
+   "ways": [
+    195100773,
+    902335243
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 214
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -5886,7 +3132,7 @@
    "y": -998.1,
    "pin": "q31m0fj39c6p1jm54tpc",
    "status": "offen",
-   "nr": 478
+   "nr": 217
   },
   {
    "schluessel": "pin:b3j5iaapufv3ki8xrzqx",
@@ -5934,7 +3180,7 @@
    "y": 587.3,
    "pin": "lotw7vnqxq7t51c29rj2",
    "status": "offen",
-   "nr": 477
+   "nr": 216
   },
   {
    "schluessel": "pin:k4qi1w5enz2zcmznepym",
@@ -6042,7 +3288,7 @@
    "y": -183.5,
    "pin": "gd0vivn7y4m21oa2pi34",
    "status": "offen",
-   "nr": 482
+   "nr": 221
   },
   {
    "schluessel": "pin:0bw9nnym5m5luilotwzk",
@@ -6078,7 +3324,7 @@
    "y": 375.8,
    "pin": "0fpodu3uvthbowtib2di",
    "status": "offen",
-   "nr": 481
+   "nr": 220
   },
   {
    "schluessel": "pin:zcz3v5yhncmbd21obybz",
@@ -6090,7 +3336,7 @@
    "y": 294.4,
    "pin": "zcz3v5yhncmbd21obybz",
    "status": "offen",
-   "nr": 479
+   "nr": 218
   },
   {
    "schluessel": "pin:1z5axlhjfc7zbwujd6l9",
@@ -6198,7 +3444,7 @@
    "y": null,
    "pin": "e045",
    "status": "offen",
-   "nr": 476
+   "nr": 215
   },
   {
    "schluessel": "pin:e049",
@@ -6270,7 +3516,7 @@
    "y": 86.0,
    "pin": "e080",
    "status": "offen",
-   "nr": 480
+   "nr": 219
   },
   {
    "schluessel": "pin:chat01dez-a",

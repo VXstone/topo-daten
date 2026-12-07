@@ -1,7 +1,7 @@
 44 Felder
 18 Einträge
 Karten: 21 Bahnhofpläne, 119 nur im Regionalplan
-index.html 3605 KB, 32 Pläne
+index.html 3606 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    G6,MX,VB1,VB2,W1,W2       19.2  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -61,13 +61,13 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 3609 KB, 33 Pläne
-Topologie-Inventur: offen 550 (Kreuzungen 125, Gleis auf Gleis 35, Weichen-Orte 18, Fahrwege wie OSM 297, lose Enden 75), Ausnahmen 0
-index.html 3736 KB, 34 Pläne
+index.html 3612 KB, 33 Pläne
+Topologie-Inventur: offen 289 (Kreuzungen 125, Gleis auf Gleis 35, Weichen-Orte 18, Fahrwege wie OSM 36, lose Enden 75), Ausnahmen 0
+index.html 3681 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
-olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 2  Zahlen: gleichwertig
+olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
 zofingen                     bestätigt 2026-11-08                3 Stellen  Topologie offen: 1  Zahlen: vermutlich besser; VA2 2→0, VB1 2→1
