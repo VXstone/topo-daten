@@ -7,7 +7,7 @@ die Weiche als Ring, dazu ein Satz «im Plan hängt X an …, in OSM an …». D
 
   python3 ht_eichung.py --plaene <ergebnisse/seite/plaene> --ids <ergebnisse/seite/id_topologie> --osm <schweiz_bahn.json.gz> --out probe_h.json
 """
-import argparse, base64, glob, gzip, io, json, math, os, re
+import argparse, base64, collections, glob, gzip, io, json, math, os, re
 import sys
 import cairosvg
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -226,15 +226,28 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--plaene", required=True); ap.add_argument("--ids", required=True)
     ap.add_argument("--osm", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--weg", help="früherer id_topologie-Ordner: Stellen, die neu wegfallen, als Stichprobe dazu")
+    ap.add_argument("--stichprobe", type=int, default=10); ap.add_argument("--praefix", default="h")
     a = ap.parse_args()
     O = OSM(a.osm); probe = []; k = 0
-    for f in sorted(glob.glob(os.path.join(a.ids, "*.json"))):
-        d = json.load(open(f)); plan = d["plan"]
+    def befunde(ordner):
+        for f in sorted(glob.glob(os.path.join(ordner, "*.json"))):
+            d = json.load(open(f))
+            for b in d["befunde"]:
+                if b["regel"].startswith("HT"): yield d["plan"], b
+    neu = list(befunde(a.ids)); quellen = [(pl, b, True) for pl, b in neu]
+    if a.weg:
+        da = {(pl, b["regel"], b["x"], b["y"]) for pl, b in neu}
+        weg = [(pl, b, False) for pl, b in befunde(a.weg) if (pl, b["regel"], b["x"], b["y"]) not in da]
+        schritt = max(1, len(weg) // max(1, a.stichprobe)); quellen += weg[::schritt][:a.stichprobe]
+        print(len(weg), "fallen weg, Stichprobe", min(a.stichprobe, len(weg[::schritt])))
+    nach_plan = collections.defaultdict(list)
+    for pl, b, gem in quellen: nach_plan[pl].append((b, gem))
+    for plan in sorted(nach_plan):
         svgp = os.path.join(a.plaene, plan + ".svg")
         if not os.path.exists(svgp): continue
         svg = open(svgp).read(); linien, knoten = OI.lesen(svg); kpos = {k["n"]: (k["x"], k["y"]) for k in knoten}
-        for b in d["befunde"]:
-            if not b["regel"].startswith("HT"): continue
+        for b, gem in nach_plan[plan]:
             k += 1; R = rollen(b)
             if b["regel"] == "HT1" and R["wo"]:
                 ws = sorted(set(O.an.get(R["wo"], []))); R["A"], R["B"], R["C"] = ws[:1], ws[1:2], ws[2:]
@@ -244,8 +257,8 @@ def main():
             if m:
                 dreh = drehung_knoten(kpos, b["x"], b["y"], O, m)
                 if dreh is None: dreh = drehung(linien, b["x"], b["y"], R, O, m)
-            e = dict(id=f"h{k:03d}", art="Fahrwege gegen OSM", plan=plan, regel=b["regel"], text=b["text"], satz=R["satz"],
-                     x=b["x"], y=b["y"], ways=b.get("ways", []), weichen=b.get("weichen", []), gemeldet=True,
+            e = dict(id=f"{a.praefix}{k:03d}", art="Fahrwege gegen OSM", plan=plan, regel=b["regel"], text=b["text"], satz=R["satz"],
+                     x=b["x"], y=b["y"], ways=b.get("ways", []), weichen=b.get("weichen", []), gemeldet=gem,
                      rollen={x: R[x] for x in ("A", "B", "C", "wp", "wo")})
             e["bild"] = plan_png(svg, b["x"], b["y"], 60, R, kpos); e["bild_weit"] = plan_png(svg, b["x"], b["y"], 200, R, kpos)
             if m:
