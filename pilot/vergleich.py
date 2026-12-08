@@ -7,7 +7,7 @@ Für den heutigen Plan zählen die Befunde aus dem Workflow `seite` (ergebnisse/
 lokal gerechnet. Zusätzlich zwei einfache Ruhe-Masse aus der Zeichnung: Knicke (Ecken ≥ 10° in Gleisen, Ausrundung = Ecke)
 und Winkel (Anzahl verschiedener Schrägen, auf 5° gerundet).
 """
-import collections, json, math, os, sys
+import collections, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "spurplan", "code"))
 import grundpruefung as GP          # noqa: E402
@@ -34,7 +34,15 @@ def ruhe(svg):
             w = abs(math.degrees(math.atan2(-d[1], d[0]))) % 180
             w = min(w, 180 - w)
             if 3 < w < 87: winkel.add(5 * round(w / 5))
-    return dict(knicke=knicke, winkel=len(winkel))
+    # Zwischengerade: waagrechtes Stück < 40 px, an beiden Enden geht eine Schräge weg (auch über Weichen hinweg)
+    segs = [(a, b) for l in D["linien"] for a, b in zip(l["pts"], l["pts"][1:]) if math.hypot(*(b - a)) >= 0.5]
+    schraeg = [(a, b) for a, b in segs if abs(b[1] - a[1]) > 0.5 and abs(b[0] - a[0]) > 0.5]
+    ends = [p for a, b in schraeg for p in (a, b)]
+    nah = lambda p: any(abs(p[0] - q[0]) < 1.5 and abs(p[1] - q[1]) < 1.5 for q in ends)
+    zw = sum(1 for a, b in segs if abs(b[1] - a[1]) < 0.5 and abs(b[0] - a[0]) < 40 and nah(a) and nah(b))
+    vb = re.search(r'viewBox="([^"]+)"', svg)
+    w, h = (float(v) for v in vb.group(1).split()[2:]) if vb else (0, 0)
+    return dict(knicke=knicke, winkel=len(winkel), zwischengeraden=zw, breite_px=round(w), hoehe_px=round(h))
 
 
 def messen(svg, O, netz=None, gp_json=None, id_json=None):
@@ -75,6 +83,6 @@ if __name__ == "__main__":
             e["pilot"] = messen(open(ps).read(), O, json.load(open(os.path.join(P, f"{s}_netz.json"))))
             e["layout"] = json.load(open(os.path.join(P, f"{s}_layout.json")))
         alle[s] = e
-        kurz = lambda r: {**r.get("grund", {}), **r.get("id", {}), "knicke": r.get("knicke"), "winkel": r.get("winkel")} if r else None
+        kurz = lambda r: {**r.get("grund", {}), **r.get("id", {}), "knicke": r.get("knicke"), "winkel": r.get("winkel"), "zw": r.get("zwischengeraden"), "breite": r.get("breite_px")} if r else None
         print(s, "heute", kurz(e.get("heute")), "\n", " " * len(s), "pilot", kurz(e.get("pilot")))
     json.dump(alle, open(os.path.join(OUT, "vergleich.json"), "w"), ensure_ascii=False, indent=1)

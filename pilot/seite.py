@@ -43,6 +43,8 @@ for s in REIHE:
         zeilen.append(f"<tr><td>{NAME[k]} <span class='code'>{k}</span></td>{zelle(a, b)}</tr>")
     zeilen.append(f"<tr class='sep'><td>Knicke (Ecken ≥ 10°)</td>{zelle(h.get('knicke') if h else None, p.get('knicke'))}</tr>")
     zeilen.append(f"<tr><td>verschiedene Schrägen</td>{zelle(h.get('winkel') if h else None, p.get('winkel'))}</tr>")
+    zeilen.append(f"<tr><td>Zwischengeraden (&lt; 40 px)</td>{zelle(h.get('zwischengeraden') if h else None, p.get('zwischengeraden'))}</tr>")
+    zeilen.append(f"<tr><td>Planbreite px</td>{zelle(h.get('breite_px') if h else None, p.get('breite_px'))}</tr>")
     loeser = (f"Löser: {'optimal' if lo.get('status') == 'OPTIMAL' else 'gute Lösung, nicht bewiesen optimal'} in {lo.get('zeit_s')} s · "
               f"{lo.get('knoten')} Knoten, {lo.get('kanten')} Gleisstücke, {lo.get('paare')} Paare übereinander")
     if lo.get("status") != "OPTIMAL" and lo.get("kosten"):

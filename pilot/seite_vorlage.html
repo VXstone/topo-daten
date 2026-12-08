@@ -36,7 +36,7 @@ p{max-width:70ch}.klein{font-size:13.5px;color:var(--mut)}
 </style>
 <header class="band kopf">
 <h1>Der Löser zeichnet Konolfingen und Solothurn ohne einen einzigen Topologie-Befund</h1>
-<p class="lead">Schritt P0: drei Bahnhofpläne aus der OSM-Topologie mit CP-SAT gezeichnet (nach Luteberget &amp; Johansen), nur Gleise, und mit denselben Prüfungen gemessen wie die Seite. Kreuzungen ohne Grund, Gleis auf Gleis, lose Enden und alle Fahrweg-Prüfungen stehen beim Pilot auf null – nicht, weil sie geflickt wurden, sondern weil das Modell sie nicht zulässt. Offen sind Perrons, Gleisnummern, Beschriftung und der Anschluss an den Regionalplan.</p>
+<p class="lead">Schritt P0, Runde 2 (8.12. abends): kürzer, DKW in zwei Formen, weniger Zwischengeraden. Drei Bahnhofpläne aus der OSM-Topologie mit CP-SAT gezeichnet (nach Luteberget &amp; Johansen), nur Gleise, und mit denselben Prüfungen gemessen wie die Seite. Kreuzungen ohne Grund, Gleis auf Gleis, lose Enden und alle Fahrweg-Prüfungen stehen beim Pilot auf null – nicht, weil sie geflickt wurden, sondern weil das Modell sie nicht zulässt. Offen sind Perrons, Gleisnummern, Beschriftung und der Anschluss an den Regionalplan.</p>
 <div class="kpis">%%KPIS%%</div>
 <nav class="nav"><a href="#konolfingen">Konolfingen</a><a href="#solothurn">Solothurn</a><a href="#champ-du-moulin">Champ-du-Moulin (Kontrolle)</a><a href="#offen">Was fehlt</a><a href="#entscheid">Entscheid</a></nav>
 </header>
@@ -70,14 +70,16 @@ td.gut{color:var(--gr);font-weight:700}td.schlecht{color:var(--rot);font-weight:
 <div><h3>Gelöst durch das Modell</h3><ul>
 <li>Keine Kreuzung ohne Grund: zwei Gleisstücke, die längs nebeneinander laufen, liegen ganz übereinander oder ganz untereinander. Gekreuzt wird nur an einer OSM-Kreuzung/DKW (in der Mitte zweier Schrägen) oder an einer Brücke.</li>
 <li>Jede Weiche: ein Ast gerade, der andere schräg, Seite nach OSM (weich gewichtet).</li>
-<li>Eine einzige Schräge im ganzen Plan; die Strecke läuft waagrecht durch; Pfeile am Planrand waagrecht.</li>
+<li>Eine einzige Schräge im ganzen Plan (≈ 60°); die Strecke läuft waagrecht durch; Pfeile am Planrand waagrecht; Weichenanfang immer gerade in die Weiche.</li>
+<li>DKW/Kreuzung in zwei Formen, der Löser wählt je Ort: Schere (beide schräg, Kreuzung zwischen zwei Ebenen) oder ein Gleis waagrecht durch und das andere schräg über eine Gleisbreite. Gleis zwischen Weiche und DKW als eine durchgehende Schräge.</li>
+<li>Runde 2 gegenüber der ersten Fassung: Planbreite Konolfingen 1497 → 1037 px, Solothurn 2838 → 1499 px (jetzt schmaler als heute), Champ-du-Moulin 336 → 225 px; mehrere Knoten dürfen auf einer Spalte stehen, nie auf demselben Punkt.</li>
 <li>Kein Schalter, kein Override je Bahnhof: alle drei Pläne aus demselben Code und denselben Gewichten.</li>
 </ul></div>
 <div><h3>Noch nicht im Pilot</h3><ul>
 <li>Perrons, Gleisnummern, Linien- und Richtungsschilder (zweiter Durchgang, bewusst weggelassen).</li>
 <li>Meterspur Solothurn (RBS, asm) – liegt heute in einer eigenen Datei, im Pilot nicht eingelesen.</li>
-<li>Pläne sind breiter: jeder Knoten hat eine eigene Spalte; Längen folgen nicht der Wirklichkeit.</li>
-<li>Treppe GT an den DKW (Konolfingen 3, Solothurn 1): die X-Form der DKW zählt die Prüfung als Treppe.</li>
+<li>Längen folgen nicht der Wirklichkeit (Reihenfolge ja, Abstände frei); Konolfingen bleibt etwas breiter als heute, weil die Linie 430 schräg über neun Gleise läuft.</li>
+<li>Kleine Reste der Ruhe-Prüfungen: Treppe GT (Konolfingen 2, Solothurn 1), ein Querabstand GQ in Konolfingen, ein Stummel-Pfeil GP in Solothurn.</li>
 <li>Linie 415/421 Solothurn als kurze lose Stücke: ihr Anschluss ist auch heute nicht gezeichnet (Umfang aus der ID-Schicht des heutigen Plans übernommen).</li>
 <li>Solothurn: 120 s Rechenzeit, Lösung nicht bewiesen optimal. Bern/Basel nicht gerechnet; Anschluss an Regionalplan/Ports nicht gebaut.</li>
 </ul></div>
