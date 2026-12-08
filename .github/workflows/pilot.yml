@@ -1,0 +1,57 @@
+# Pilot P0 SAT-Layout (Daniel 6.12.2026, schritte.json P0) – läuft NUR auf Branch pilot-sat, schreibt NUR auf Branch ergebnisse-pilot.
+# Bestehende Workflows (plaene, seite, regionen, pruefstand) laufen nur auf main und werden hier nicht berührt.
+name: pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [pilot-sat]
+    paths: ["pilot/**", ".github/workflows/pilot.yml"]
+permissions:
+  contents: write
+concurrency: { group: pilot, cancel-in-progress: true }
+env:
+  PYTHONHASHSEED: "0"
+jobs:
+  pilot:
+    if: github.ref == 'refs/heads/pilot-sat'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get install -y -q libcairo2 >/dev/null
+          pip install -q numpy scipy shapely svgpathtools cairosvg pillow ortools
+      - name: OSM-Daten (Release «daten») und heutige Pläne (Branch ergebnisse)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download daten -p schweiz_bahn.json.gz -D /tmp --clobber
+          mkdir -p /tmp/heute
+          for p in konolfingen solothurn; do
+            gh api -H 'Accept: application/vnd.github.raw' "repos/${{ github.repository }}/contents/ergebnisse/seite/plaene/$p.svg?ref=ergebnisse" > /tmp/heute/$p.svg
+            gh api -H 'Accept: application/vnd.github.raw' "repos/${{ github.repository }}/contents/ergebnisse/seite/grundpruefung/$p.json?ref=ergebnisse" > /tmp/heute/grundpruefung_$p.json
+            gh api -H 'Accept: application/vnd.github.raw' "repos/${{ github.repository }}/contents/ergebnisse/seite/id_topologie/$p.json?ref=ergebnisse" > /tmp/heute/id_topologie_$p.json
+            gh api -H 'Accept: application/vnd.github.raw' "repos/${{ github.repository }}/contents/ergebnisse/$p/netz.json?ref=ergebnisse" > /tmp/heute/netz_$p.json
+          done
+          cp spurplan/werkstatt/ne/champ_du_moulin_spurplan.svg /tmp/heute/champ_du_moulin.svg
+      - name: Layout rechnen (CP-SAT) und vergleichen
+        run: |
+          mkdir -p ergebnisse-pilot/plaene
+          for s in champ_du_moulin konolfingen solothurn; do
+            python3 pilot/sat_layout.py $s --osm /tmp/schweiz_bahn.json.gz --out ergebnisse-pilot/plaene --zeit 120 | tee ergebnisse-pilot/plaene/$s.log
+            cp /tmp/heute/$s.svg ergebnisse-pilot/plaene/${s}_heute.svg
+          done
+          python3 pilot/vergleich.py --osm /tmp/schweiz_bahn.json.gz --heute /tmp/heute --pilot ergebnisse-pilot/plaene --out ergebnisse-pilot | tee ergebnisse-pilot/vergleich.txt
+      - name: Ergebnisse auf Branch «ergebnisse-pilot»
+        run: |
+          mkdir -p /tmp/erg && cp -r ergebnisse-pilot /tmp/erg/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch -q origin ergebnisse-pilot || true
+          if git rev-parse --verify origin/ergebnisse-pilot >/dev/null 2>&1; then git checkout -q -f -B ergebnisse-pilot origin/ergebnisse-pilot; else git checkout -q --orphan ergebnisse-pilot; git rm -rq --cached . || true; fi
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -r /tmp/erg/ergebnisse-pilot .
+          git add -A ergebnisse-pilot
+          git commit -qm "Pilot SAT $(date -u +%Y-%m-%dT%H:%MZ) (${{ github.sha }})" || echo "keine Änderung"
+          git push -q origin ergebnisse-pilot
