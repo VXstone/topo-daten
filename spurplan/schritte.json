@@ -55,7 +55,7 @@
   {
    "nr": "P0",
    "titel": "Pilot SAT-Layout (Luteberget/Johansen) auf Branch pilot-sat",
-   "status": "in Arbeit",
+   "status": "erledigt",
    "daniel": "6.12.2026",
    "ziel": "2–3 Bahnhofpläne (Konolfingen, Solothurn, ein einfacher Kreuzungsbahnhof als Kontrolle) aus dem Topologie-Register mit einem Löser (CP-SAT) zeichnen, zunächst nur Gleise; neben dem heutigen Plan mit denselben Prüfungen vergleichen (Kreuzungen, Gleis auf Gleis, Knicke, Topologie gegen OSM)",
    "fertig_wenn": "Pläne nebeneinander im eigenen Artefakt «Pilot SAT-Layout» mit Prüfzahlen; Daniel entscheidet «Kern umbauen» oder «T0 mit dem alten Kern»",
@@ -63,7 +63,20 @@
    "abkapselung": "Branch pilot-sat, nie gemerged ohne Daniels Entscheid; Code nur in pilot/ (Wurzel), bestehender Code unverändert; eigener Workflow pilot.yml nur auf dem Branch, schreibt auf Branch ergebnisse-pilot; Workflows plaene/seite/regionen/pruefstand nie auf dem Branch starten; Feedback-Seite, Inventur, Sperren unberührt",
    "umfang": "1, höchstens 2 Chats; Bern/Basel nur, wenn die drei gut aussehen",
    "begonnen": "8.12.2026 15:10",
-   "stand": "8.12. Runde 2 (Daniel 20:27 «testen ob der Pilot gute Resultate bringt ohne alles fertig zu machen»): Branch pilot-sat 911c682, Artefakt «Pilot SAT-Layout» v2 https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Topologie-Befunde heute → Pilot: Konolfingen 8 → 0, Solothurn 29 → 0, Champ-du-Moulin 0 → 0. Breite px heute/Pilot: Konolfingen 929/1037, Solothurn 1846/1457, Champ-du-Moulin 1040/225; Zwischengeraden 7/2, 6/4; Knicke 40/31, 85/60. Rest: GT 2 + GQ 1 Konolfingen, GP 1 Solothurn. DKW als Schere oder durch. Fehlt: Perrons, Nummern, Schilder, Meterspur Solothurn, Ports. Wartet auf Daniels Entscheid «Kern umbauen» oder «T0 mit dem alten Kern»."
+   "stand": "8.12. Runde 2 (Daniel 20:27 «testen ob der Pilot gute Resultate bringt ohne alles fertig zu machen»): Branch pilot-sat 911c682, Artefakt «Pilot SAT-Layout» v2 https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Topologie-Befunde heute → Pilot: Konolfingen 8 → 0, Solothurn 29 → 0, Champ-du-Moulin 0 → 0. Breite px heute/Pilot: Konolfingen 929/1037, Solothurn 1846/1457, Champ-du-Moulin 1040/225; Zwischengeraden 7/2, 6/4; Knicke 40/31, 85/60. Rest: GT 2 + GQ 1 Konolfingen, GP 1 Solothurn. DKW als Schere oder durch. Fehlt: Perrons, Nummern, Schilder, Meterspur Solothurn, Ports. Wartet auf Daniels Entscheid «Kern umbauen» oder «T0 mit dem alten Kern». – Daniel 8.12. 22:43: noch nicht wechseln, zuerst an einer neuen Region testen → P0T2 (Entscheid dort).",
+   "erledigt": "8.12.2026"
+  },
+  {
+   "nr": "P0T2",
+   "titel": "Pilot SAT-Layout Test 2: neue Region Baden–Limmattal auf Branch pilot-sat",
+   "status": "offen",
+   "daniel": "8.12.2026",
+   "ziel": "Regionalplan aus OSM mit dem SAT-Kern (pilot/) für eine neue Region, ohne heutigen Plan: Turgi–Baden–Wettingen–Neuenhof–Killwangen-Spreitenbach, Mägenwil–(Heitersberg)–Killwangen, Gruemet–Dättwil–Baden Oberstadt–Wettingen, Wettingen–Würenlos–Otelfingen, Würenlos–Killwangen. Prüft die zwei offenen Risiken des Piloten: Region (Bahnhöfe einzeln lösen und mit Anschlusspunkten zusammensetzen) und schwere Knoten (Dreieck Wettingen–Würenlos–Killwangen, Abzweige/Überwerfungen)",
+   "entscheide": "Daniel 8.12.2026 22:43: RBL nicht (Planrand östlich Killwangen-Spreitenbach, Gleise zum RBL als Pfeile); keine eigenen Bahnhofpläne, alles nur im Regionalplan; «Gruemet» = Abzweig Gruemet bei Mellingen Heitersberg (Nationalbahn über Dättwil – Baden Oberstadt nach Wettingen)",
+   "fertig_wenn": "Regionalplan im Artefakt «Pilot SAT-Layout» (eigener Abschnitt) mit Prüfzahlen (grundpruefung, id_topologie/HT gegen OSM) und OSM-Ausschnitt daneben; Topologie-Befunde 0 oder jede Stelle benannt; Daniel entscheidet «Kern umbauen» oder «T0 mit dem alten Kern»",
+   "plaene": [],
+   "abkapselung": "Branch pilot-sat, nie gemerged ohne Daniels Entscheid; Code nur in pilot/ (Wurzel), bestehender Code unverändert; eigener Workflow pilot.yml nur auf dem Branch, schreibt auf Branch ergebnisse-pilot; Workflows plaene/seite/regionen/pruefstand nie auf dem Branch starten; Feedback-Seite, Inventur, Sperren unberührt",
+   "umfang": "1–2 Chats; nur Gleise (keine Perrons/Nummern/Schilder), Rechenzeit je Lauf im Workflow ≤ 30 min"
   },
   {
    "nr": "T0",

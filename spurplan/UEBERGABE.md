@@ -73,15 +73,18 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 
 ## 5. Fahrplan
 Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json` (Daniel 4.12.: V2a, R5d, ID1c, dann T0; danach F4, L1;
-6.12.: P0 zwischen ID1c und T0).
+6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
-V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a.
+V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.).
 
-- [ ] **P0 Pilot SAT-Layout** (Daniel 6.12.; Ziel, Abkapselung, Fertig-Bedingung in `schritte.json`; Idee in IDEEN_REVIEW «Umbau des Kerns»).
-  Auf Branch `pilot-sat`, Code nur in `pilot/`, eigener Workflow `pilot.yml` → Branch `ergebnisse-pilot`, eigenes Artefakt «Pilot SAT-Layout».
-  Main bleibt unberührt (ausser schritte.json/Übergabe), nichts wird veröffentlicht. Konolfingen, Solothurn + ein einfacher Kreuzungsbahnhof,
-  zuerst nur Gleise, gleiche Prüfungen wie main. Danach entscheidet Daniel: Kern umbauen oder T0 mit dem alten Kern.
-  Stand 8.12.: Pilot steht (Nachtrag 8.12., Artefakt «Pilot SAT-Layout»); offen ist nur Daniels Entscheid.
+- [x] **P0 Pilot SAT-Layout** (Daniel 6.12.; erledigt 8.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout»).
+- [ ] **P0T2 Pilot Test 2: Region Baden–Limmattal** (Daniel 8.12. 22:43; Ziel, Entscheide, Fertig-Bedingung in `schritte.json`).
+  Lesen: `pilot/README.md`, Kopf von `pilot/sat_layout.py`. Vorgehen: (1) Umfang aus OSM statt aus einer ID-Schicht – Bahnhöfe der Liste
+  (SBB-Kürzel/Koordinaten prüfen), Rail-Ways im Korridor, ohne RBL; Planränder Turgi (Brugg, Koblenz), Mägenwil (Othmarsingen),
+  Killwangen Ost (RBL-Gleise als Pfeile), Otelfingen (Buchs-Dällikon); Umfang als Karte Daniel zeigen, bevor gerechnet wird.
+  (2) Zerlegung: Bahnhofsfenster einzeln mit dem Piloten lösen, Strecken dazwischen, Anschlusspunkte; Anordnung der Bahnhöfe nach
+  Geografie (Reihenfolge-Regel REGELN), Gleisdreieck so ruhig wie möglich. (3) Prüfen wie P0 plus OSM-Ausschnitt; Abschnitt im Artefakt.
+  Einstieg: «Weiter mit UEBERGABE.md – Schritt P0T2: Pilot Region Baden–Limmattal auf Branch pilot-sat, mit Artefakt und Repo schreibend».
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
@@ -138,4 +141,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   (nie denselben Punkt), Breite stärker gewichtet, eine Schräge ≈ 60°, DKW als Schere oder «ein Gleis durch, eines schräg», Gleis Weiche–DKW
   als eine Schräge, Weichenanfang hart gerade. Topologie weiter 0; Breite Solothurn 1457 px (heute 1846), Konolfingen 1037 (heute 929).
 - Offen bleibt nur Daniels Entscheid (`schritte.json` P0 «stand»).
+
+### 8.12.2026 ~22:50 – P0 erledigt, P0T2 angelegt (Daniel 22:43)
+- Daniel will vor dem Entscheid an einer neuen Region testen: Baden–Limmattal (Umfang und Entscheide in `schritte.json` P0T2).
 
