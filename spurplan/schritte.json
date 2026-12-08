@@ -55,13 +55,15 @@
   {
    "nr": "P0",
    "titel": "Pilot SAT-Layout (Luteberget/Johansen) auf Branch pilot-sat",
-   "status": "offen",
+   "status": "in Arbeit",
    "daniel": "6.12.2026",
    "ziel": "2–3 Bahnhofpläne (Konolfingen, Solothurn, ein einfacher Kreuzungsbahnhof als Kontrolle) aus dem Topologie-Register mit einem Löser (CP-SAT) zeichnen, zunächst nur Gleise; neben dem heutigen Plan mit denselben Prüfungen vergleichen (Kreuzungen, Gleis auf Gleis, Knicke, Topologie gegen OSM)",
    "fertig_wenn": "Pläne nebeneinander im eigenen Artefakt «Pilot SAT-Layout» mit Prüfzahlen; Daniel entscheidet «Kern umbauen» oder «T0 mit dem alten Kern»",
    "plaene": [],
    "abkapselung": "Branch pilot-sat, nie gemerged ohne Daniels Entscheid; Code nur in pilot/ (Wurzel), bestehender Code unverändert; eigener Workflow pilot.yml nur auf dem Branch, schreibt auf Branch ergebnisse-pilot; Workflows plaene/seite/regionen/pruefstand nie auf dem Branch starten; Feedback-Seite, Inventur, Sperren unberührt",
-   "umfang": "1, höchstens 2 Chats; Bern/Basel nur, wenn die drei gut aussehen"
+   "umfang": "1, höchstens 2 Chats; Bern/Basel nur, wenn die drei gut aussehen",
+   "begonnen": "8.12.2026 15:10",
+   "stand": "8.12.: Pilot steht (Branch pilot-sat 73aa979, Workflow pilot grün, Ergebnisse ergebnisse-pilot). Artefakt «Pilot SAT-Layout» https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Topologie-Befunde (GS+GG+GE+GGk/GGv+HT1–5) heute → Pilot: Konolfingen 8 → 0, Solothurn 29 → 0, Champ-du-Moulin 0 → 0; Rest GT 3/1 an DKW. Fehlt: Perrons, Nummern, Schilder, Meterspur Solothurn, Ports Regionalplan. Wartet auf Daniels Entscheid «Kern umbauen» oder «T0 mit dem alten Kern»."
   },
   {
    "nr": "T0",

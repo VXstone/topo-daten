@@ -81,7 +81,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Auf Branch `pilot-sat`, Code nur in `pilot/`, eigener Workflow `pilot.yml` → Branch `ergebnisse-pilot`, eigenes Artefakt «Pilot SAT-Layout».
   Main bleibt unberührt (ausser schritte.json/Übergabe), nichts wird veröffentlicht. Konolfingen, Solothurn + ein einfacher Kreuzungsbahnhof,
   zuerst nur Gleise, gleiche Prüfungen wie main. Danach entscheidet Daniel: Kern umbauen oder T0 mit dem alten Kern.
-  Einstieg: «Weiter mit UEBERGABE.md – Schritt P0: Pilot SAT-Layout auf Branch pilot-sat, mit Artefakt und Repo schreibend».
+  Stand 8.12.: Pilot steht (Nachtrag 8.12., Artefakt «Pilot SAT-Layout»); offen ist nur Daniels Entscheid.
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
@@ -100,9 +100,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
-
-### 5.12.2026 ~21:10 – Schritt R5d abgeschlossen (Seite v204, Daniel 20:56 «ja»)
-- Rothrist West und Ost mit Tunnelportalen, Bahnhof- und Regionalplan gleich (REGELN 2.5); G3 zählt Portal-Symbole nicht (REGELN 0.4).
 
 ### 6.12.2026 ~09:45 – Schritt ID1c Teil 1+2 (Seite unverändert v204; Commit 1656640)
 - 60 von 63 offenen Pins an OSM-IDs (`osm` + `punkte[0].osm`). `code/id_topologie.py` misst GG als Knubbel und HT1–5 an jeder Berührung
@@ -126,4 +123,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Muntschemier/Neuchâtel/Zofingen u. a.: ID-Schicht an der Weiche unscharf), Daniel nicht fragen. Übrige 6 Stellen als Claude-Pins
   (Olten 3× Weiche fehlt?, Region Olten 2×, Region NE 1× Einmündung ohne OSM-Verbindung). Eichungsseiten h…/j… nicht mehr nötig.
 - Solothurn uyue/1z5a als Inventurzeilen. Overrides unverändert (Handlinien 147, Schlüssel 372, nur-hier 62).
+
+### 8.12.2026 ~16:00 – Schritt P0 Pilot gebaut, wartet auf Daniels Entscheid (Branch pilot-sat 73aa979, main nur Doku)
+- `pilot/sat_layout.py`: OSM-Ways des heutigen Plans → Graph (Weiche/Kreuzung/Prellbock/Rand/Stummel) → Richtung per Parität → CP-SAT
+  (Ebenen, eine Schräge, Paare ganz über/unter, Weiche ein Ast gerade, Kreuzung in der Mitte zweier Schrägen) → SVG mit ID-Schicht.
+  `pilot/vergleich.py` misst mit `grundpruefung.py`/`id_topologie.py` aus main. Workflow `pilot` nur auf pilot-sat → Branch `ergebnisse-pilot`.
+- Artefakt «Pilot SAT-Layout» https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Topologie-Befunde heute → Pilot: Konolfingen 8 → 0,
+  Solothurn 29 → 0, Champ-du-Moulin 0 → 0; eine Schräge statt 3/9; Rest GT an DKW (3/1).
+- Fehlt im Pilot: Perrons, Gleisnummern, Schilder, Meterspur Solothurn, Ports zum Regionalplan, Bern/Basel; Solothurn 120 s nicht bewiesen optimal.
+- Kennzahlen Overrides unverändert (Handlinien 147, Schlüssel 372, nur-hier 62). Inventur, Seite, Sperren unberührt.
 
