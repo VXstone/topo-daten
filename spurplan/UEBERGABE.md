@@ -133,3 +133,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Fehlt im Pilot: Perrons, Gleisnummern, Schilder, Meterspur Solothurn, Ports zum Regionalplan, Bern/Basel; Solothurn 120 s nicht bewiesen optimal.
 - Kennzahlen Overrides unverändert (Handlinien 147, Schlüssel 372, nur-hier 62). Inventur, Seite, Sperren unberührt.
 
+### 8.12.2026 ~21:15 – P0 Runde 2 (Branch pilot-sat 911c682, Artefakt «Pilot SAT-Layout» v2)
+- Daniel 20:27: Pilot testen, ohne alles fertig zu machen – kürzer, DKW schöner, weniger Zwischengeraden. Gemacht: Knoten teilen Spalten
+  (nie denselben Punkt), Breite stärker gewichtet, eine Schräge ≈ 60°, DKW als Schere oder «ein Gleis durch, eines schräg», Gleis Weiche–DKW
+  als eine Schräge, Weichenanfang hart gerade. Topologie weiter 0; Breite Solothurn 1457 px (heute 1846), Konolfingen 1037 (heute 929).
+- Offen bleibt nur Daniels Entscheid (`schritte.json` P0 «stand»).
+
