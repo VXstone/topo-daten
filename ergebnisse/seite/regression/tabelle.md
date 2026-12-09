@@ -6,7 +6,7 @@
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 3 | Topologie offen: 1 | Zahlen: vermutlich besser; VA2 2→0, VB1 2→1 | GG 1 | HT1 1 · HT5 2 | 2026-11-30T20:23 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 5 | gleichwertig |  | GQ 1 | **HT5 2 (Basis 0)** | 2026-11-30T20:23 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 5 | gleichwertig |  | GG 2 | – | 2026-11-30T20:23 |
-| wirkung | Werkzeugkasten | veröffentlicht | 1 | gleichwertig |  |  | – | 2026-12-08T15:01 |
+| wirkung | Werkzeugkasten | veröffentlicht | 1 | gleichwertig |  |  | – | 2026-12-09T12:02 |
 | murten | NE 3 · Lyss – Kerzers – Murten – Payerne | bestätigt 2026-11-07 | 3 | vermutlich besser | T7 3→2 (Wunsch-Summe -8) | 0 | 0 | 2026-11-30T20:23 |
 
 Grundprüfung G0 aller Pläne: `ergebnisse/seite/grundpruefung/grundpruefung.md`
