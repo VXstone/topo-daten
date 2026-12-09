@@ -73,18 +73,19 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 
 ## 5. Fahrplan
 Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json` (Daniel 4.12.: V2a, R5d, ID1c, dann T0; danach F4, L1;
-6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0).
+6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
-V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.).
+V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.).
 
 - [x] **P0 Pilot SAT-Layout** (Daniel 6.12.; erledigt 8.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout»).
-- [ ] **P0T2 Pilot Test 2: Region Baden–Limmattal** (Daniel 8.12. 22:43; Ziel, Entscheide, Fertig-Bedingung in `schritte.json`).
-  Lesen: `pilot/README.md`, Kopf von `pilot/sat_layout.py`. Vorgehen: (1) Umfang aus OSM statt aus einer ID-Schicht – Bahnhöfe der Liste
-  (SBB-Kürzel/Koordinaten prüfen), Rail-Ways im Korridor, ohne RBL; Planränder Turgi (Brugg, Koblenz), Mägenwil (Othmarsingen),
-  Killwangen Ost (RBL-Gleise als Pfeile), Otelfingen (Buchs-Dällikon); Umfang als Karte Daniel zeigen, bevor gerechnet wird.
-  (2) Zerlegung: Bahnhofsfenster einzeln mit dem Piloten lösen, Strecken dazwischen, Anschlusspunkte; Anordnung der Bahnhöfe nach
-  Geografie (Reihenfolge-Regel REGELN), Gleisdreieck so ruhig wie möglich. (3) Prüfen wie P0 plus OSM-Ausschnitt; Abschnitt im Artefakt.
-  Einstieg: «Weiter mit UEBERGABE.md – Schritt P0T2: Pilot Region Baden–Limmattal auf Branch pilot-sat, mit Artefakt und Repo schreibend».
+- [x] **P0T2 Pilot Test 2: Region Baden–Limmattal** (Daniel 8.12.; erledigt 9.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout» Abschnitt «Test 2»).
+- [ ] **P1 Synthese: Regelwerk in den SAT-Kern** (Daniel 9.12. 19:41; Ziel, Fertig-Bedingung in `schritte.json`). Branch pilot-sat.
+  Lesen: `pilot/README.md`, Köpfe von `pilot/sat_layout.py` und `pilot/region.py`, REGELN.md Ebenen 0–5. Vorgehen: (1) Regeltabelle
+  «SAT: hart / Kosten / Zerlegung / Zeichnen / entfällt» je Regelzeile, Daniel zeigen, bevor Code entsteht. (2) Fenster: Strecke als Fixpunkt,
+  Reihenfolge hart nur für Hauptgleise, Zwischengeraden/Treppen als Kosten; Zählung «Ebenenwechsel in Hauptgleisen» in `vergleich.py`.
+  (3) Region: Korridor-Zerlegung (Achse zuerst), Linie > 30° = seitlicher Abgang, Gleisfolge vom Nachbarn, Bündel über Abzweige.
+  (4) Alle vier Testfälle im Workflow `pilot` (Bahnhöfe mit Eingabe bahnhoefe=ja), Artefakt nachführen.
+  Einstieg: «Weiter mit UEBERGABE.md – Schritt P1: Synthese Regelwerk in den SAT-Kern, Branch pilot-sat, mit Artefakt und Repo schreibend».
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
@@ -103,17 +104,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
-
-### 6.12.2026 ~20:30 – Eichung beurteilt, Doku aufgeräumt
-- Daniel hat die Eichung durch (Ergebnis Abschnitt 2, REGELN Kopf «ID»). T0-Bedingung ergänzt: Overrides je Fehlerart mit Grund, seltene
-  Schalter zuerst streichen, Kennzahlen im Bericht (`schritte.json`, Daniel 6.12.).
-- Doku: `README.md` = Karte des Repos; diese Datei neu geschrieben (nur offene Schritte, letzte Nachträge); gelöscht: Übergabe- und
-  Regel-Archive, `README_vorbereitung.md`, `spurplan/README.md`, Werkstatt-Übergabe und `daten_github.md` (alles in Commit 3531393);
-  `IDEEN_REVIEW.md` bereinigt, neu oben: Umbau des Kerns (Review 6.12.).
-- Daniel 6.12. 20:23: HT1–5 auf IDs **gegen OSM eichen** (Option C, REGELN Kopf «ID»), danach zählt, was echt ist; Rest von ID1c angepasst.
-- Solothurn Pin 5 (T12, Abgang nur mit ≥ 300 m Gleis dahinter) gilt weiter: Daniel hat ihn an den richtigen Pfeil gesetzt (gel1, Way 49565915,
-  Gl. 901), alter Pin foiy gelöscht. Neu von Daniel in Solothurn: Pin 14 i6vs «mini S-Kurve», Rückmeldung an Pin 7 xke0 «übergrosser Abstand
-  zwischen 2 und 3» – Ruhe, keine Topologie (nach T0). Pins werden mit der Nummer der Seite genannt (je Plan nach `erstellt`, Erledigte mitgezählt).
 
 ### 7.12.2026 ~20:50 – Schritt ID1c abgeschlossen, Seite v205 (Commits aa55956, bb8227c, bfee623; ergebnisse a19fbbc)
 - GG und HT1/2/3/5 in Inventur und Urteil aus `id_topologie` (REGELN Kopf «ID»). HT prüft die logische Verbindung (Daniel: «nicht jedes
@@ -147,3 +137,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Artefakt «Pilot SAT-Layout» v3, Abschnitt «Test 2»: GS 11, GW 5, HT1 1, GF 1, sonst 0; 9 Fenster optimal, Killwangen 1 Bedingung verletzt.
 - Sichtbar offen: schiefe Schrägen in gedrehten Fenstern, Doppelspur Wettingen–Killwangen getrennt (Abzweig Heitersberg teilt das Bündel), zwei Bündel mit vertauschter Gleisfolge.
 - Kennzahlen Overrides unverändert (Pilot ohne Override). Inventur, Seite, Sperren unberührt.
+
+### 9.12.2026 ~19:45 – P0T2 erledigt, P1 angelegt (Daniel 19:38/19:41)
+- Daniel: Region «vielversprechend», aber viele Zwischengeraden und Ebenenwechsel, die der alte Kern mit der ruhigen Hauptachse abfängt (REGELN 0.6, 1.9, 2.15).
+- Ursache im Piloten: Gewicht Reihenfolge quer zur Achse 1000 je Paar gegen Knick im Hauptgleis 30 – Hauptgleise weichen Nebengleisen aus.
+- Neu P1 «Synthese» (Ziel und Fertig-Bedingung in `schritte.json`); T0 wartet auf Daniels Entscheid nach P1.
