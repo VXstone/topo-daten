@@ -27,17 +27,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIAG = bool(os.environ.get("PILOT_DIAG")); DIAGL = {}
 AUS = set(os.environ.get("PILOT_AUS", "").split(","))     # Diagnose: Bedingungsgruppen ausschalten (laenge, weiche, kreuz, paar, diag, aussen, rand)
 
-GEWICHT = dict(geo=1000,          # Reihenfolge quer zur Achse wie Geografie (je Paar überlappender Kanten)
-               seite=400,         # Abzweigseite an der Weiche wie OSM
+# P1 Teil A (Daniel 9.12.2026, Regeltabelle pilot/README.md): Gewichte nach REGELN Ebenen – Reihenfolge der Hauptgleise und die
+# Strecke als Fixpunkt sind hart (REGELN 0.2, 2.15), Nebengleise ordnen sich schwach; Weichenseite nur Wunsch unter der Ruhe (2.1);
+# Zwischengerade teurer als ein Knick im Hauptgleis (1.9).
+GEWICHT = dict(geo_haupt=400,     # Reihenfolge quer zur Achse wie Geografie: zwei Hauptgleise, wo die Lage nicht eindeutig ist (sonst hart)
+               geo_misch=60,      # … Hauptgleis ↔ Nebengleis
+               geo_neben=30,      # … zwei Nebengleise
+               seite=30,          # Abzweigseite an der Weiche wie OSM (REGELN 2.1 seit 9.12.: Wunsch, unter der Ruhe)
                hoehe=40,          # Planhöhe (Ebenen)
-               knick_haupt=30,    # Diagonale in einem Hauptgleis
+               knick_haupt=100,   # Diagonale in einem Hauptgleis (Perrongleis, das keine Strecke ist)
                knick=8,           # Diagonale in einem Nebengleis
-               anfang=20,         # Weichenanfang nicht gerade in die Weiche
-               ast_haupt=25,      # Hauptgleis ist an der Weiche der abzweigende Ast, obwohl der andere ein Nebengleis ist
+               ast_haupt=100,     # Hauptgleis ist an der Weiche der abzweigende Ast, obwohl der andere ein Nebengleis ist (1.24)
                linie=30,          # offene Enden derselben Linie links und rechts auf gleicher Höhe (Strecke ist der Fixpunkt)
                dkw=40,            # Gleis zwischen Weiche und Kreuzung/DKW nicht als eine durchgehende Schräge (Schere)
-               zwischen=15,       # Zwischengerade: Gleisstück mit Schräge an beiden Enden
+               zwischen_haupt=150,  # Zwischengerade (Schräge an beiden Enden) in einem Hauptgleis – mehr als ein Knick (1.9)
+               zwischen=40,       # … in einem Nebengleis
+               doppelspur=150,    # je halbe Ebene, die zwei Gleise einer Doppelspur weiter als 1 Ebene auseinander liegen (1.4)
                breite=8, diag=1,
+               strecke_weich=5000,  # P1: Strecke-Fixpunkt verletzt – nur in Fenstern, die sonst unlösbar sind (Befund)
                verletzt=20000)    # P0T2: weiches Kantenpaar verletzt (nur in unlösbaren Fenstern, Befund)
 
 
@@ -88,6 +95,23 @@ class Graph:
                 elif innen(a): geschnitten.add(a)
                 elif innen(b): geschnitten.add(b)
         NT = O["NT"]; self._stummel = set()
+        # P1 (REGELN 0.1): innerer Knoten mit zwei Gleisen im Fenster, an dem ein drittes Gleis das Fenster verlässt, ist eine Weiche –
+        # der verlassende Ast wird ein offenes Ende (Pfeil), statt dass die zwei inneren Gleise still zu einer Kante verschmelzen
+        # (Konolfingen West: Gleis 44 «siding» lief so in Gleis 13 der Strecke 460)
+        self._rand_neu = set()
+        for n in [n for n in list(adj) if len(adj[n]) == 2 and n in geschnitten]:
+            for w in S:
+                ns = O["W"][w]
+                if n not in ns: continue
+                for j in (ns.index(n) - 1, ns.index(n) + 1):
+                    if not (0 <= j < len(ns)) or innen(ns[j]): continue
+                    if any(m == ns[j] for m, _ in adj[n]): continue
+                    g = O["WG"][w][j] if j < len(O["WG"][w]) else None
+                    if not g: continue
+                    m = ns[j]; self.P.setdefault(m, ((g[1] - lon0) * kx, (g[0] - lat0) * 110540))
+                    adj[n].append((m, w)); adj[m].append((n, w)); geschnitten.add(m); self._rand_neu.add(m)
+                    break
+                if len(adj[n]) > 2: break
         # Weiche mit nicht gezeichnetem Ast, deren zwei gezeichnete Gleise in dieselbe Richtung gehen (beide Äste): nicht
         # durchverbinden (wäre eine Spitzkehre), sondern den fehlenden Ast als kurzen Stummel mit Pfeil zeigen
         for n in [n for n in list(adj) if len(adj[n]) == 2 and n in self.P]:
@@ -107,6 +131,7 @@ class Graph:
             d = len(adj[n])
             t = NT.get(n, {})
             if d == 1:
+                if n in self._rand_neu and any(O["WT"][w].get("service") for _, w in adj[n]): self._stummel.add(n)
                 if n in geschnitten: return "offen"
                 if t.get("railway") == "buffer_stop": return "prellbock"
                 weiter = O["an"].get(n, set()) - self.S
@@ -147,7 +172,14 @@ class Graph:
             t = [O["WT"][w] for w in k["ways"]]
             lang = self.laenge(i)
             k["laenge"] = lang
-            k["haupt"] = all(not x.get("service") for x in t)
+            # Hauptgleis aus Funktion (REGELN 1.24, P1): eine Kante aus mehreren Ways ist Hauptgleis, wenn der grössere Teil ihrer
+            # Länge ohne service ist (Konolfingen: Strecke 460 und ein kurzes Stück «siding» an der Fenstergrenze in einer Kante)
+            lw = collections.Counter()
+            for u, v in zip(k["nodes"], k["nodes"][1:]):
+                w = next((w for w in k["ways"] if u in O["W"][w] and v in O["W"][w]), None)
+                if w is not None: lw[w] += math.dist(self.P[u], self.P[v])
+            ohne = sum(l for w, l in lw.items() if not O["WT"][w].get("service"))
+            k["haupt"] = ohne > 0.5 * (sum(lw.values()) or 1) if lw else all(not x.get("service") for x in t)
             k["meter"] = any(x.get("railway") == "narrow_gauge" for x in t)
             k["gl"] = next((x.get("railway:track_ref") for x in t if x.get("railway:track_ref")), None)
             k["linie"] = next((x.get("ref") for x in t if x.get("ref")), None)
@@ -277,6 +309,88 @@ def richtung(G):
             G.km[n] = (k0 - 1) if G.K[G.inz[n][0]]["a"] == n else (k1 + 1)
     G.reihe = sorted(knoten, key=lambda n: G.km[n])
     G.rang = {n: i for i, n in enumerate(G.reihe)}
+    strecken(G)
+
+
+def strecken(G):
+    """P1 (REGELN 1.24, 2.15): durchgehende Streckengleise im Fenster. Ein Streckengleis läuft auf Hauptgleisen (ohne service) von einem
+    offenen Ende links zu einem offenen Ende rechts (sonst zu einem Prellbock: Kopfbahnhof) und nimmt an jeder Weiche den geografisch
+    geradesten Ast (die Strecke ist der Fixpunkt, Nebengleise zweigen ab); bevorzugt bleibt es auf seiner Linie (OSM ref).
+    Ergebnis: G.strecke (Kanten), G.uebergang (n, Kante hinein, Kante hinaus) an jeder Weiche/Kreuzung der Strecke."""
+    import heapq
+    K = G.K
+    gerade = {}                                       # Weiche -> geografisch geradester Ast (zum Anfang)
+    for n, r in G.rolle.items():
+        if "anfang" in r:
+            vt = G.abgang(n, r["anfang"])
+            gerade[n] = min(r["aeste"], key=lambda e: vt[0] * G.abgang(n, e)[0] + vt[1] * G.abgang(n, e)[1])
+    def weiter(e, v):
+        """(Kante, Strafe) nach Kante e an ihrem Ende (v=1: Knoten b, nach rechts; v=0: Knoten a, nach links)"""
+        A, B = ("a", "b") if v else ("b", "a")
+        m = K[e][B]; r = G.rolle.get(m)
+        if not r: return []
+        if "anfang" in r:
+            if e == r["anfang"]: nx = [f for f in r["aeste"] if K[f][A] == m]
+            elif e in r["aeste"] and K[r["anfang"]][A] == m: nx = [r["anfang"]]
+            else: return []
+            ast = lambda f: f if e == r["anfang"] else e
+            return [(f, 0 if ast(f) == gerade.get(m) else 4) for f in nx]
+        for p, q in r["paare"]:
+            if e in (p, q):
+                f = q if e == p else p
+                return [(f, 0)] if K[f][A] == m else []
+        return []
+    # offene Enden: Planrand, und Stummel einer Linie (Hauptgleis mit ref, z. B. Linie 460 Richtung Bern in Konolfingen)
+    offen = [n for n, t in G.typ.items() if t == "offen" and G.inz[n]
+             and (not G.stummel(n) or (K[G.inz[n][0]]["haupt"] and K[G.inz[n][0]]["linie"]))]
+    links = [G.inz[n][0] for n in offen if K[G.inz[n][0]]["a"] == n]
+    rechts = [G.inz[n][0] for n in offen if K[G.inz[n][0]]["b"] == n]
+    kopf = {G.inz[n][0] for n, t in G.typ.items() if t == "prellbock" and G.inz[n]}
+    G.strecke, G.querlinie, uebergang, pfade = set(), set(), {}, []
+    for v, starts, ziele in ((1, links, set(rechts)), (0, rechts, set(links))):
+        for s in starts:
+            if not K[s]["haupt"] or (v == 0 and any(s in p["k"] for p in pfade)): continue
+            lin = K[s]["linie"]
+            dist, vor, h = {s: 0.0}, {s: None}, [(0.0, s)]
+            while h:
+                d, e = heapq.heappop(h)
+                if d > dist[e]: continue
+                for f, strafe in weiter(e, v):
+                    if not K[f]["haupt"] or K[f]["a"] == K[f]["b"]: continue
+                    nd = d + 1 + strafe + (2 if lin and K[f]["linie"] and K[f]["linie"] != lin else 0)
+                    if nd < dist.get(f, 1e18): dist[f], vor[f] = nd, e; heapq.heappush(h, (nd, f))
+            ziel = [e for e in dist if e in ziele] or [e for e in dist if e in kopf]
+            if not ziel: continue
+            e = min(ziel, key=lambda f: (dist[f] + (10 if f in kopf else 0), f))
+            pfad = []
+            while e is not None: pfad.append(e); e = vor[e]
+            pfad = pfad[::-1] if v else pfad                              # immer links → rechts
+            p0, p1 = G.P[K[pfad[0]]["a"]], G.P[K[pfad[-1]]["b"]]
+            sehne = (p1[0] - p0[0], p1[1] - p0[1]); ls = math.hypot(*sehne) or 1
+            pfade.append(dict(k=pfad, lin=lin, quer=abs(sehne[0] * G.oben[0] + sehne[1] * G.oben[1]) / ls))
+    # Querlinie (REGELN 2.15): eine Linie, die das Fenster um mehr als 30° gegen die Achse quert, oder die eine andere Strecke über eine
+    # Kreuzung/DKW quert (Konolfingen: Linie 430 über die Doppelspur 460 – sie kann ihre Ebene nicht halten; quer wird die steilere),
+    # ist keine Strecke im Sinne des Fixpunkts: sie darf als Schräge durch den Bahnhof laufen; der seitliche Abgang folgt in Teil B
+    for p in pfade: p["istquer"] = p["quer"] > math.sin(math.radians(30))
+    in_pfad = collections.defaultdict(list)
+    for ip, p in enumerate(pfade):
+        for e in p["k"]: in_pfad[e].append(ip)
+    for n, r in G.rolle.items():
+        if "paare" not in r: continue
+        (e1, e3), (e2, e4) = r["paare"]
+        A = set(in_pfad[e1]) & set(in_pfad[e3]); B = set(in_pfad[e2]) & set(in_pfad[e4])
+        for ia in A:
+            for ib in B:
+                pa, pb = pfade[ia], pfade[ib]
+                if pa["lin"] == pb["lin"] or pa["istquer"] or pb["istquer"]: continue
+                (pa if pa["quer"] >= pb["quer"] else pb)["istquer"] = True
+    for p in pfade:
+        for i_, e in enumerate(p["k"]):
+            (G.querlinie if p["istquer"] else G.strecke).add(e)
+            if i_ + 1 < len(p["k"]) and not p["istquer"]:
+                uebergang[(K[e]["b"], e, p["k"][i_ + 1])] = 1
+    G.querlinie -= G.strecke
+    G.uebergang = sorted(uebergang)
 
 
 def _quer_bei(G, i, m):
@@ -308,11 +422,26 @@ def _kreuzen_geo(G, i, j):
 
 
 # ---------------------------------------------------------------- 4 Layout (CP-SAT)
-def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
+def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None):
     """weich: Kantenpaare (i, j), deren Übereinander-Bedingung verletzt werden darf (sehr teuer) – P0T2, wenn ein Fenster sonst
-    unlösbar ist; jede verletzte Stelle wird als Befund gemeldet (info['verletzt'])."""
+    unlösbar ist; jede verletzte Stelle wird als Befund gemeldet (info['verletzt']).
+    strecke_weich (P1): None = zuerst hart rechnen und nur, wenn das Fenster so unlösbar ist, nochmals mit den Strecken- und
+    Reihenfolge-Bedingungen der Hauptgleise als (sehr teure) Kosten; jede verletzte Bedingung wird Befund (info['strecke_verletzt'])."""
+    if strecke_weich is None:
+        Lo, info = layout(G, zeit, log, weich, weich_p2, strecke_weich=False)
+        if Lo is None and info["status"] in ("INFEASIBLE", "UNKNOWN", "MODEL_INVALID"):
+            G.weich_lit, G.weich_p2 = [], []
+            Lo, info2 = layout(G, zeit, log, weich, weich_p2, strecke_weich=True)
+            info2["strecke_hart"] = info["status"]; info = info2
+        return Lo, info
     from ortools.sat.python import cp_model
     M = cp_model.CpModel()
+    ST = getattr(G, "strecke", set())
+    fixl = []                                     # (Beschreibung, Literal) der weich gemachten Strecken-Bedingungen
+    def fix(was):
+        """Enforce-Liste einer Strecken-/Reihenfolge-Bedingung: hart, oder (strecke_weich) mit Literal und hohen Kosten"""
+        if not strecke_weich: return []
+        b = M.NewBoolVar(""); fixl.append((was, b)); return [b]
     N, K = G.reihe, G.K
     nk = len(K); XM = 8 * len(N) + 40; YM = 4 * nk + 20
     x = {n: M.NewIntVar(0, XM, f"x{n}") for n in N}
@@ -341,6 +470,16 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
         # E = Ebene, nach der die Weiche ihre Äste ordnet (bei der Schräge: die Höhe der Kreuzung)
         E_[i] = L[i]
         kz = [n_ for n_ in (a, b) if n_ in kreuzknoten]
+        rolle_an = lambda n_: ("anfang" if G.rolle[n_].get("anfang") == i else "ast") if n_ in G.rolle and "anfang" in G.rolle[n_] else None
+        if i in ST or k["gl"]: kz = []
+        if (not kz and i not in ST and not k["gl"] and {rolle_an(a), rolle_an(b)} == {"anfang", "ast"} and "leiter" not in AUS):
+            # P1 (REGELN 1.9/2.3 Weichenstrasse): Gleis zwischen zwei Weichen einer Leiter als eine Schräge ohne waagrechtes Stück;
+            # L = Höhe am Ast-Ende, E = Höhe am Anfang-Ende (nach E ordnet die Weiche am Ast-Ende ihre Äste)
+            rein[i] = M.NewBoolVar(f"r{i}"); s_ = a if rolle_an(a) == "ast" else b; c_ = b if s_ == a else a
+            M.Add(x[b] - x[a] == dl[i] + dr[i]).OnlyEnforceIf(rein[i])
+            M.Add(L[i] == y[s_]).OnlyEnforceIf(rein[i])
+            E_[i] = M.NewIntVar(-YM, YM, f"E{i}")
+            M.Add(E_[i] == y[c_]).OnlyEnforceIf(rein[i]); M.Add(E_[i] == L[i]).OnlyEnforceIf(rein[i].Not())
         if len(kz) == 1:
             rein[i] = M.NewBoolVar(f"r{i}"); c_ = kz[0]; s_ = b if c_ == a else a
             M.Add(x[b] - x[a] == dl[i] + dr[i]).OnlyEnforceIf(rein[i])
@@ -359,9 +498,14 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
             if G.typ.get(n_) == "offen" and not G.stummel(n_): M.Add(h_ == 0)
         w = GEWICHT["knick_haupt"] if k["haupt"] else GEWICHT["knick"]
         kosten += [w * hl[i], w * hr[i], GEWICHT["diag"] * dl[i], GEWICHT["diag"] * dr[i]]
-        zw = M.NewBoolVar(""); M.Add(zw >= hl[i] + hr[i] - 1); kosten.append(GEWICHT["zwischen"] * zw)
+        zw = M.NewBoolVar(""); M.Add(zw >= hl[i] + hr[i] - 1); kosten.append(GEWICHT["zwischen_haupt" if k["haupt"] else "zwischen"] * zw)
+        if i in ST:                                                # Strecke am offenen Ende (auch Stummel einer Linie) waagrecht
+            for n_, h_ in ((a, hl[i]), (b, hr[i])):
+                if G.typ.get(n_) == "offen": M.Add(h_ == 0)
     def _par(v, r):
         h_ = M.NewIntVar(-YM, YM, ""); M.Add(v == 2 * h_ + r)
+    glit, kzv = {}, {}                                          # (Weiche, Ast) -> «Ast gerade»; Kreuzung -> (sch, hp, Paar 1)
+    st_knoten = {n_ for n_, _, _ in getattr(G, "uebergang", [])}
     # Knotentypen
     for n, t in G.typ.items():
         if t == "offen":
@@ -389,14 +533,26 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
             for e_, g_ in ((p, g1), (q, g2)):
                 M.Add(L[e_] == y[n]).OnlyEnforceIf(g_)
                 if e_ in rein: M.AddImplication(g_, rein[e_].Not())
+                glit[(n, e_)] = g_
             M.AddBoolOr([g1, g2])
             # Seite wie OSM (weich)
             falsch = o if q_oben_osm else o.Not()
             kosten.append(GEWICHT["seite"] * falsch)
             # Weichenanfang gerade in die Weiche (weich)
             # Weichenanfang gerade in die Weiche (hart seit Runde 2: sonst V-Knick mit dem schrägen Ast, GW)
-            if t_ in rein: M.Add(rein[t_] == 0)
-            M.Add(L[t_] == y[n])
+            # P1 Weichenstrasse (REGELN 2.3): ausser an der Strecke darf der Anfang schräg in die Weiche laufen, wenn ein Ast die
+            # Schräge in derselben Richtung fortsetzt und der andere waagrecht abzweigt (Schräge läuft durch, nähere Gleise zweigen ab)
+            if t_ in ST or n in st_knoten or K[t_]["gl"] or "leiter" in AUS:
+                if t_ in rein: M.Add(rein[t_] == 0)
+                M.Add(L[t_] == y[n])
+            else:
+                ws, u = M.NewBoolVar(f"ws{n}"), M.NewBoolVar("")
+                M.Add(L[t_] == y[n]).OnlyEnforceIf(ws.Not())
+                if t_ in rein: M.AddImplication(rein[t_], ws)
+                M.Add(L[t_] <= y[n] - 1).OnlyEnforceIf([ws, u]); M.Add(L[t_] >= y[n] + 1).OnlyEnforceIf([ws, u.Not()])
+                for lit_o, ob, un, g_ob, g_un in ((o, p, q, g1, g2), (o.Not(), q, p, g2, g1)):
+                    M.Add(E_[ob] >= y[n] + 1).OnlyEnforceIf([ws, u, lit_o]); M.AddImplication(lit_o, g_un).OnlyEnforceIf([ws, u])
+                    M.Add(E_[un] <= y[n] - 1).OnlyEnforceIf([ws, u.Not(), lit_o]); M.AddImplication(lit_o, g_ob).OnlyEnforceIf([ws, u.Not()])
             # Hauptgleis als gerader Ast, wenn der andere Ast ein Nebengleis ist (weich)
             for h_, ne_, gh in ((p, q, g1), (q, p, g2)):
                 if K[h_]["haupt"] and not K[ne_]["haupt"]: kosten.append(GEWICHT["ast_haupt"] * gh.Not())
@@ -414,6 +570,7 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
             for lit, (a_, b_) in ((o, (aus2, aus1)), (o.Not(), (aus1, aus2))):
                 M.Add(L[a_] == y[n] + 1).OnlyEnforceIf([lit, sch]); M.Add(L[b_] == y[n] - 1).OnlyEnforceIf([lit, sch])
             hp = M.NewBoolVar(f"w{n}")                     # durch: hp = Paar 1 waagrecht, sonst Paar 2
+            kzv[n] = (sch, hp, {ein1, aus1})
             for wl, (wi, wa), (si, sa), oben_ein in ((hp, (ein1, aus1), (ein2, aus2), False), (hp.Not(), (ein2, aus2), (ein1, aus1), True)):
                 c = [sch.Not(), wl]
                 M.Add(L[wi] == y[n]).OnlyEnforceIf(c); M.Add(L[wa] == y[n]).OnlyEnforceIf(c)
@@ -426,8 +583,30 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
             kosten.append(GEWICHT["seite"] * (o.Not() if qa > qb else o))
         else:
             _par(y[n], 0)
-    # Paare überlappender Kanten: ganz oben oder ganz unten (konservativ), Reihenfolge nach Geografie (weich)
+    # P1 Strecke ist Fixpunkt (REGELN 2.15/4.14): an jeder Weiche, an der die Strecke durchläuft und der andere Ast keine Strecke ist,
+    # bleibt sie gerade (der andere Ast zweigt ab); an einer Kreuzung/DKW, deren anderes Paar keine Strecke ist, läuft sie waagrecht durch.
+    # Zweigen zwei Strecken voneinander ab (Doppelspurbeginn, Abzweig einer Linie), wählt der Löser, welche gerade bleibt.
+    for n, e_in, e_out in getattr(G, "uebergang", []):
+        r = G.rolle.get(n, {})
+        if "anfang" in r:
+            ast = e_out if e_in == r["anfang"] else e_in
+            anders = [f for f in r["aeste"] if f != ast]
+            if anders and anders[0] not in ST and (n, ast) in glit:
+                l_ = fix(f"Strecke an Weiche {n}")
+                M.Add(L[ast] == y[n]).OnlyEnforceIf(l_)
+                if l_: M.AddImplication(l_[0], glit[(n, ast)])
+                else: M.Add(glit[(n, ast)] == 1)
+        elif n in kzv:
+            sch, hp, paar1 = kzv[n]
+            anders = [e for pq in r.get("paare", []) for e in pq if e not in (e_in, e_out)]
+            if anders and not all(e in ST for e in anders):
+                l_ = fix(f"Strecke durch Kreuzung {n}")
+                M.Add(sch == 0).OnlyEnforceIf(l_)
+                M.Add(hp == (1 if e_in in paar1 else 0)).OnlyEnforceIf(l_)
+    # Paare überlappender Kanten: ganz oben oder ganz unten (konservativ), Reihenfolge nach Geografie
+    # (P1, REGELN 0.2: hart für zwei Hauptgleise, deren Querlage über die ganze Überlappung eindeutig ist; sonst Kosten nach Klasse)
     R = G.rang
+    ds_paare = []
     iv = [(min(R[k["a"]], R[k["b"]]), max(R[k["a"]], R[k["b"]])) for k in K]
     npaar = 0; G.kreuzpaare = []
     for i in range(nk):
@@ -491,10 +670,24 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
                     M.Add(x[a] + dl[e] <= x[G.reihe[iv[f_][0]]])
                 if b not in gem and R[b] > iv[f_][1]:
                     M.Add(x[b] - dr[e] >= x[G.reihe[iv[f_][1]]])
-            m = (G.km[G.reihe[lo]] + G.km[G.reihe[hi]]) / 2
+            ka, kb = G.km[G.reihe[lo]], G.km[G.reihe[hi]]
+            m = (ka + kb) / 2
             qi, qj = _quer_bei(G, i, m), _quer_bei(G, j, m)
-            if abs(qi - qj) > 0.5:
-                kosten.append(GEWICHT["geo"] * (o.Not() if qi > qj else o))
+            falsch = o.Not() if qi > qj else o
+            if K[i]["haupt"] and K[j]["haupt"]:
+                proben = [_quer_bei(G, i, t) - _quer_bei(G, j, t) for t in (ka + 0.2 * (kb - ka), m, ka + 0.8 * (kb - ka))]
+                if all(d_ > 3 for d_ in proben) or all(d_ < -3 for d_ in proben):
+                    l_ = fix(f"Reihenfolge Hauptgleise {i}/{j}")
+                    M.AddBoolOr([falsch.Not()]).OnlyEnforceIf(l_)
+                elif abs(qi - qj) > 0.5: kosten.append(GEWICHT["geo_haupt"] * falsch)
+                # Doppelspur (REGELN 1.4): zwei Strecken derselben Linie 3–6,5 m nebeneinander → 1 Ebene (2 halbe) auseinander
+                if i in ST and j in ST and K[i]["linie"] and K[i]["linie"] == K[j]["linie"] and all(3 <= abs(d_) <= 6.5 for d_ in proben):
+                    ds_paare.append((i, j))
+            elif abs(qi - qj) > 0.5:
+                kosten.append(GEWICHT["geo_misch" if (K[i]["haupt"] or K[j]["haupt"]) else "geo_neben"] * falsch)
+    for i, j in ds_paare:
+        d_ = M.NewIntVar(0, 2 * YM, ""); M.AddAbsEquality(d_, L[i] - L[j]); kosten.append(GEWICHT["doppelspur"] * (d_ - 2))
+    kosten += [GEWICHT["strecke_weich"] * b.Not() for _, b in fixl]
     # Strecke durch den Bahnhof waagrecht: mittlere Höhe der offenen Enden einer Linie links = rechts
     enden = collections.defaultdict(lambda: ([], []))
     for n, t in G.typ.items():
@@ -524,6 +717,8 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
             G.diag_paare = info["konflikt"]
         return None, info
     info["verletzt"] = [ij for ij, ok in getattr(G, "weich_lit", []) if not S.Value(ok)] + [ij for ij, ok in getattr(G, "weich_p2", []) if not S.Value(ok)]
+    info["strecke_kanten"] = len(ST); info["doppelspur_paare"] = len(ds_paare)
+    if strecke_weich: info["strecke_verletzt"] = [w_ for w_, b in fixl if not S.Value(b)]
     X = {n: S.Value(x[n]) for n in N}; Y = {n: S.Value(y[n]) for n in N}
     LL = {i: S.Value(L[i]) for i in range(nk)}
     return dict(x=X, y=Y, L=LL, breite=S.Value(breite)), info

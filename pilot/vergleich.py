@@ -5,7 +5,7 @@
 
 Für den heutigen Plan zählen die Befunde aus dem Workflow `seite` (ergebnisse/seite/grundpruefung, id_topologie), sonst wird
 lokal gerechnet. Zusätzlich zwei einfache Ruhe-Masse aus der Zeichnung: Knicke (Ecken ≥ 10° in Gleisen, Ausrundung = Ecke)
-und Winkel (Anzahl verschiedener Schrägen, auf 5° gerundet).
+und Winkel (Anzahl verschiedener Schrägen, auf 5° gerundet); seit P1 «Ebenenwechsel in Hauptgleisen» (`ebenenwechsel`, REGELN 2.15/5.3).
 """
 import collections, json, math, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -45,6 +45,86 @@ def ruhe(svg):
     return dict(knicke=knicke, winkel=len(winkel), zwischengeraden=zw, breite_px=round(w), hoehe_px=round(h))
 
 
+def _winkel(u, v):
+    c = max(-1.0, min(1.0, float(u @ v) / (math.hypot(*u) * math.hypot(*v) or 1)))
+    return math.degrees(math.acos(c))
+
+
+def _dp(pts, eps):
+    if len(pts) < 3: return pts
+    a, b = pts[0], pts[-1]; L = math.hypot(*(b - a)) or 1e-9
+    d = [abs(float((b - a)[0] * (p - a)[1] - (b - a)[1] * (p - a)[0])) / L for p in pts[1:-1]]
+    i = max(range(len(d)), key=lambda k: d[k]) + 1
+    return _dp(pts[:i + 1], eps)[:-1] + _dp(pts[i:], eps) if d[i - 1] > eps else [pts[0], pts[-1]]
+
+
+def ebenenwechsel(svg, D=None):
+    """P1 (REGELN 2.15, 0.6, 5.3): Ebenenwechsel in Hauptgleisen – ein grünes Gleis geht schräg auf eine andere Ebene und läuft dort
+    parallel zur alten Richtung weiter (S), ohne dass an der Ecke ein anderes grünes Gleis geradeaus weiterläuft. Ein Abzweig zweier
+    Hauptgleise (Doppelspurbeginn, Linie zweigt ab) zählt also nicht, ein Hauptgleis, das wegen eines Nebengleises ausweicht, schon.
+    Gemessen auf der Zeichnung (Ausrundung = Ecke), gleich für heutigen Plan und Pilot. Ergebnis: Anzahl und Orte (px, Mitte der Schräge)."""
+    import numpy as np
+    D = D or GP.lesen(svg)
+    seg = []                                                       # (p, q) grüner Gleise, kollineare Stücke zusammengefasst
+    for l in D["linien"]:
+        if l["col"] not in GP.GRUEN: continue
+        p = _dp([q for q in l["pts"]], 3.0)                       # Ausrundung (r ≤ 6 px) zurück zur Ecke
+        roh = [(a, b) for a, b in zip(p, p[1:]) if math.hypot(*(b - a)) >= 0.5]
+        for a, b in roh:
+            if seg and seg[-1][2] is l and np.allclose(seg[-1][1], a, atol=0.05) and _winkel(seg[-1][1] - seg[-1][0], b - a) < 3:
+                seg[-1] = (seg[-1][0], b, l)
+            else:
+                seg.append((a, b, l))
+    key = lambda p: (round(p[0] / 2.0), round(p[1] / 2.0))
+    an = collections.defaultdict(list)                             # Punkt -> [(Segment, Richtung von hier weg)]
+    for i, (a, b, _) in enumerate(seg):
+        an[key(a)].append((i, b - a)); an[key(b)].append((i, a - b))
+    def nachbarn(p):
+        k = key(p); out = []
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1): out += an.get((k[0] + dx, k[1] + dy), [])
+        return out
+    def gerade_weiter(p, rein, ohne):
+        """läuft an p ein anderes grünes Gleis in Richtung rein geradeaus weiter (Ende an p oder durch p hindurch)?"""
+        r = rein / (math.hypot(*rein) or 1)
+        for j, (a, b, _) in enumerate(seg):
+            if j in ohne: continue
+            d = b - a; L = math.hypot(*d)
+            if L < 1: continue
+            if min(_winkel(rein, d), _winkel(rein, -d)) >= 10: continue
+            t = float((p - a) @ d) / L ** 2
+            q = a + max(0.0, min(1.0, t)) * d
+            if math.hypot(*(p - q)) > 2.5: continue
+            vor = max(float((a - p) @ r), float((b - p) @ r))      # wie weit das Gleis ab p in Fahrrichtung weitergeht
+            if vor > 5: return True
+        return False
+    gesehen, orte = set(), []
+    for i, (a, b, _) in enumerate(seg):
+        for (p, v) in ((a, b - a), (b, a - b)):                    # Schräge i verlässt p in Richtung v
+            for j, u in nachbarn(p):
+                if j == i: continue
+                rein = -u                                          # Fahrrichtung auf j in p hinein
+                w = _winkel(rein, v)
+                if not (10 <= w <= 90): continue
+                if gerade_weiter(p, rein, {i, j}): continue       # Abzweig zweier Hauptgleise
+                # der Schräge folgen bis zur nächsten Ecke
+                lauf, cur, ende, d = [i], i, (b if np.allclose(p, a) else a), v
+                while True:
+                    nx = [(k, z) for k, z in nachbarn(ende) if k not in lauf and _winkel(d, z) < 10]
+                    if len(nx) != 1: break
+                    k, z = nx[0]; lauf.append(k); ka, kb, _ = seg[k]
+                    ende = kb if np.allclose(ende, ka, atol=2.5) else ka
+                lauf_key = frozenset(lauf)
+                if lauf_key in gesehen: continue
+                for k, z in nachbarn(ende):
+                    if k in lauf or _winkel(rein, z) >= 10: continue
+                    if gerade_weiter(ende, -z, set(lauf) | {k}): continue     # Einmündung in ein durchgehendes Hauptgleis
+                    gesehen.add(lauf_key)
+                    orte.append([round(float((p[0] + ende[0]) / 2)), round(float((p[1] + ende[1]) / 2))])
+                    break
+    return dict(ebenenwechsel_haupt=len(orte), ebenenwechsel_orte=orte)
+
+
 def messen(svg, O, netz=None, gp_json=None, id_json=None):
     if gp_json and os.path.exists(gp_json):
         gb = json.load(open(gp_json))["befunde"]; gq = "Workflow seite"
@@ -61,6 +141,7 @@ def messen(svg, O, netz=None, gp_json=None, id_json=None):
         c = collections.Counter(b["regel"] for b in ib)
         r["id"] = {k: c.get(k, 0) for k in REGELN_ID}; r["id_befunde"] = ib
     r.update(ruhe(svg))
+    r.update(ebenenwechsel(svg))
     return r
 
 
@@ -70,7 +151,7 @@ if __name__ == "__main__":
     if arg("--region"):            # P0T2: Regionalplan (kein heutiger Plan) messen
         b = arg("--region"); r = messen(open(b + ".svg").read(), O, json.load(open(b + "_netz.json")))
         json.dump(r, open(b + "_pruefung.json", "w"), ensure_ascii=False, indent=1)
-        print({**r["grund"], **r.get("id", {}), **{k: r[k] for k in ("knicke", "winkel", "zwischengeraden", "breite_px", "hoehe_px")}})
+        print({**r["grund"], **r.get("id", {}), **{k: r[k] for k in ("ebenenwechsel_haupt", "knicke", "winkel", "zwischengeraden", "breite_px", "hoehe_px")}})
         sys.exit(0)
     H, P, OUT = arg("--heute"), arg("--pilot"), arg("--out")
     os.makedirs(OUT, exist_ok=True)
@@ -88,6 +169,6 @@ if __name__ == "__main__":
             e["pilot"] = messen(open(ps).read(), O, json.load(open(os.path.join(P, f"{s}_netz.json"))))
             e["layout"] = json.load(open(os.path.join(P, f"{s}_layout.json")))
         alle[s] = e
-        kurz = lambda r: {**r.get("grund", {}), **r.get("id", {}), "knicke": r.get("knicke"), "winkel": r.get("winkel"), "zw": r.get("zwischengeraden"), "breite": r.get("breite_px")} if r else None
+        kurz = lambda r: {**r.get("grund", {}), **r.get("id", {}), "ew_haupt": r.get("ebenenwechsel_haupt"), "knicke": r.get("knicke"), "winkel": r.get("winkel"), "zw": r.get("zwischengeraden"), "breite": r.get("breite_px")} if r else None
         print(s, "heute", kurz(e.get("heute")), "\n", " " * len(s), "pilot", kurz(e.get("pilot")))
     json.dump(alle, open(os.path.join(OUT, "vergleich.json"), "w"), ensure_ascii=False, indent=1)

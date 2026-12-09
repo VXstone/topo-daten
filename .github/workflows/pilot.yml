@@ -38,11 +38,11 @@ jobs:
           done
           cp spurplan/werkstatt/ne/champ_du_moulin_spurplan.svg /tmp/heute/champ_du_moulin.svg
       - name: Layout rechnen (CP-SAT) und vergleichen
-        if: github.event.inputs.bahnhoefe == 'ja'
+        if: github.event_name == 'push' || github.event.inputs.bahnhoefe == 'ja'     # P1: Kern ändert sich, Trio jedes Mal
         run: |
           mkdir -p ergebnisse-pilot/plaene
           for s in champ_du_moulin konolfingen solothurn; do
-            python3 pilot/sat_layout.py $s --osm /tmp/schweiz_bahn.json.gz --out ergebnisse-pilot/plaene --zeit 120 | tee ergebnisse-pilot/plaene/$s.log
+            python3 pilot/sat_layout.py $s --osm /tmp/schweiz_bahn.json.gz --out ergebnisse-pilot/plaene --zeit 90 | tee ergebnisse-pilot/plaene/$s.log
             cp /tmp/heute/$s.svg ergebnisse-pilot/plaene/${s}_heute.svg
           done
           python3 pilot/vergleich.py --osm /tmp/schweiz_bahn.json.gz --heute /tmp/heute --pilot ergebnisse-pilot/plaene --out ergebnisse-pilot | tee ergebnisse-pilot/vergleich.txt
