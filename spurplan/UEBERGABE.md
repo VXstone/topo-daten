@@ -106,23 +106,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 7.12.2026 ~20:50 – Schritt ID1c abgeschlossen, Seite v205 (Commits aa55956, bb8227c, bfee623; ergebnisse a19fbbc)
-- GG und HT1/2/3/5 in Inventur und Urteil aus `id_topologie` (REGELN Kopf «ID»). HT prüft die logische Verbindung (Daniel: «nicht jedes
-  Gleis-Meter-Element wiederfinden»): fahrbar ≤ 300 m ohne Spitzkehre, ganze Linien statt Ways an der Weiche; 57 → 19 Stellen.
-- Messlatte (Daniel 7.12.): HT in abgenommenen Bahnhöfen = Messfehler-Kandidat für Claude (9, HT5 Laufelfingen/Tecknau/Bevaix/
-  Muntschemier/Neuchâtel/Zofingen u. a.: ID-Schicht an der Weiche unscharf), Daniel nicht fragen. Übrige 6 Stellen als Claude-Pins
-  (Olten 3× Weiche fehlt?, Region Olten 2×, Region NE 1× Einmündung ohne OSM-Verbindung). Eichungsseiten h…/j… nicht mehr nötig.
-- Solothurn uyue/1z5a als Inventurzeilen. Overrides unverändert (Handlinien 147, Schlüssel 372, nur-hier 62).
-
-### 8.12.2026 ~16:00 – Schritt P0 Pilot gebaut, wartet auf Daniels Entscheid (Branch pilot-sat 73aa979, main nur Doku)
-- `pilot/sat_layout.py`: OSM-Ways des heutigen Plans → Graph (Weiche/Kreuzung/Prellbock/Rand/Stummel) → Richtung per Parität → CP-SAT
-  (Ebenen, eine Schräge, Paare ganz über/unter, Weiche ein Ast gerade, Kreuzung in der Mitte zweier Schrägen) → SVG mit ID-Schicht.
-  `pilot/vergleich.py` misst mit `grundpruefung.py`/`id_topologie.py` aus main. Workflow `pilot` nur auf pilot-sat → Branch `ergebnisse-pilot`.
-- Artefakt «Pilot SAT-Layout» https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Topologie-Befunde heute → Pilot: Konolfingen 8 → 0,
-  Solothurn 29 → 0, Champ-du-Moulin 0 → 0; eine Schräge statt 3/9; Rest GT an DKW (3/1).
-- Fehlt im Pilot: Perrons, Gleisnummern, Schilder, Meterspur Solothurn, Ports zum Regionalplan, Bern/Basel; Solothurn 120 s nicht bewiesen optimal.
-- Kennzahlen Overrides unverändert (Handlinien 147, Schlüssel 372, nur-hier 62). Inventur, Seite, Sperren unberührt.
-
 ### 8.12.2026 ~21:15 – P0 Runde 2 (Branch pilot-sat 911c682, Artefakt «Pilot SAT-Layout» v2)
 - Daniel 20:27: Pilot testen, ohne alles fertig zu machen – kürzer, DKW schöner, weniger Zwischengeraden. Gemacht: Knoten teilen Spalten
   (nie denselben Punkt), Breite stärker gewichtet, eine Schräge ≈ 60°, DKW als Schere oder «ein Gleis durch, eines schräg», Gleis Weiche–DKW
