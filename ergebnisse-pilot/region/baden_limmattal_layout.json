@@ -3,7 +3,7 @@
  "fenster": {
   "BD": {
    "status": "OPTIMAL",
-   "zeit_s": 17.8,
+   "zeit_s": 14.4,
    "kosten": 9385.0,
    "schranke": 9385.0,
    "knoten": 27,
@@ -43,8 +43,8 @@
   "KLWW": {
    "status": "FEASIBLE",
    "zeit_s": 180.0,
-   "kosten": 9862.0,
-   "schranke": 8657.0,
+   "kosten": 9817.0,
+   "schranke": 8744.0,
    "knoten": 53,
    "kanten": 65,
    "paare": 473,
@@ -89,7 +89,7 @@
   },
   "MAEG": {
    "status": "OPTIMAL",
-   "zeit_s": 10.6,
+   "zeit_s": 8.0,
    "kosten": 7053.0,
    "schranke": 7053.0,
    "knoten": 30,
@@ -108,7 +108,7 @@
   },
   "MEL": {
    "status": "OPTIMAL",
-   "zeit_s": 2.9,
+   "zeit_s": 4.3,
    "kosten": 10080.0,
    "schranke": 10080.0,
    "knoten": 26,
@@ -145,7 +145,7 @@
   },
   "TG": {
    "status": "OPTIMAL",
-   "zeit_s": 42.9,
+   "zeit_s": 61.2,
    "kosten": 2471.0,
    "schranke": 2471.0,
    "knoten": 35,
@@ -165,7 +165,7 @@
   },
   "WE": {
    "status": "OPTIMAL",
-   "zeit_s": 33.1,
+   "zeit_s": 33.2,
    "kosten": 2613.0,
    "schranke": 2613.0,
    "knoten": 36,
@@ -205,8 +205,8 @@
  },
  "anordnung": {
   "status": "OPTIMAL",
-  "kosten": 107135.0,
-  "schranke": 107135.0,
+  "kosten": 107985.0,
+  "schranke": 107985.0,
   "fenster": 10,
   "buendel": 11
  },
@@ -214,7 +214,7 @@
   "Bündel LANG–MEL: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)",
   "Bündel MAEG–MEL: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)"
  ],
- "laufzeit_s": 299,
+ "laufzeit_s": 312,
  "umfang": {
   "ways": 400,
   "pruefung": [
@@ -253,22 +253,22 @@
   },
   "KLWW": {
    "pos": [
-    2166,
-    2429
+    2200,
+    2446
    ],
    "drehung": -45
   },
   "LANG": {
    "pos": [
-    1331,
+    1512,
     2003
    ],
    "drehung": 0
   },
   "MAEG": {
    "pos": [
-    -934,
-    2430
+    -951,
+    2447
    ],
    "drehung": 45
   },
@@ -281,7 +281,7 @@
   },
   "OF": {
    "pos": [
-    2167,
+    2201,
     1773
    ],
    "drehung": 45
@@ -302,7 +302,7 @@
   },
   "WUER": {
    "pos": [
-    1926,
+    1942,
     1839
    ],
    "drehung": 0
