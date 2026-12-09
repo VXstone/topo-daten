@@ -93,7 +93,7 @@
    "abkapselung": "wie P0/P0T2: Branch pilot-sat, Code nur in pilot/, Workflow pilot, Ergebnisse auf ergebnisse-pilot; kein Schalter nur für einen Ort, kein Override; Feedback-Seite, Inventur, Sperren unberührt",
    "umfang": "2–3 Chats; nur Gleise; Rechenzeit je Workflow-Lauf ≤ 30 min",
    "begonnen": "9.12.2026 19:45",
-   "stand": "9.12.: Regeltabelle steht (pilot/README.md, pilot-sat 45a04fb; Artefakt «Pilot SAT-Layout» v4 Abschnitt «P1 Regeltabelle»), 31 Zeilen mit P1 = ja. Wartet auf Daniels Okay zur Tabelle, dann Code (A) Fenster, (B) Region."
+   "stand": "9.12. ~23:00: Teil A (Fenster) umgesetzt nach Daniels Okay zur Tabelle – Branch pilot-sat da65537/1067139, Artefakt «Pilot SAT-Layout» v5 (vorher P0T2 / P1 / heute, orange Ringe = Ebenenwechsel in Hauptgleisen, neue Zählung in pilot/vergleich.py). Ebenenwechsel P0T2 → P1 (heute): Konolfingen 5 → 4 (1), Solothurn 8 → 1 (2), Champ-du-Moulin 0 → 0 (0), Region 38 → 26; Zwischengeraden 2 → 2, 4 → 3, 0 → 0, Region 4 → 3; Topologie unverändert (Trio 0, Region GS 11 + HT1 1, GF 1). Neu GT +1 Solothurn (Nebengleis) und Region; Solothurn breiter (1828 statt 1457 px). Offen Teil A: Konolfingen Linie 430 quert die 460 an zwei DKW (Querlinie, Teil B). Nächster Chat: Teil B Region."
   },
   {
    "nr": "T0",

@@ -84,8 +84,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   «SAT: hart / Kosten / Zerlegung / Zeichnen / entfällt» je Regelzeile, Daniel zeigen, bevor Code entsteht. (2) Fenster: Strecke als Fixpunkt,
   Reihenfolge hart nur für Hauptgleise, Zwischengeraden/Treppen als Kosten; Zählung «Ebenenwechsel in Hauptgleisen» in `vergleich.py`.
   (3) Region: Korridor-Zerlegung (Achse zuerst), Linie > 30° = seitlicher Abgang, Gleisfolge vom Nachbarn, Bündel über Abzweige.
-  (4) Alle vier Testfälle im Workflow `pilot` (Bahnhöfe mit Eingabe bahnhoefe=ja), Artefakt nachführen.
-  Einstieg: «Weiter mit UEBERGABE.md – Schritt P1: Synthese Regelwerk in den SAT-Kern, Branch pilot-sat, mit Artefakt und Repo schreibend».
+  (4) Alle vier Testfälle im Workflow `pilot` (seit Teil A rechnet jeder Push auf pilot-sat das Trio mit), Artefakt nachführen.
+  **Stand 9.12.: (1) und (2) = Teil A erledigt** (Nachtrag unten). Offen Teil B (3) – Reihenfolge in `pilot/README.md` «Reihenfolge der Umsetzung».
+  Einstieg: «Weiter mit UEBERGABE.md – Schritt P1: Synthese Regelwerk in den SAT-Kern, Teil B Region, Branch pilot-sat, mit Artefakt und Repo schreibend».
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
@@ -142,3 +143,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Daniel: Region «vielversprechend», aber viele Zwischengeraden und Ebenenwechsel, die der alte Kern mit der ruhigen Hauptachse abfängt (REGELN 0.6, 1.9, 2.15).
 - Ursache im Piloten: Gewicht Reihenfolge quer zur Achse 1000 je Paar gegen Knick im Hauptgleis 30 – Hauptgleise weichen Nebengleisen aus.
 - Neu P1 «Synthese» (Ziel und Fertig-Bedingung in `schritte.json`); T0 wartet auf Daniels Entscheid nach P1.
+
+### 9.12.2026 ~23:00 – P1 Teil A (Fenster) umgesetzt (Branch pilot-sat da65537/1067139, Artefakt «Pilot SAT-Layout» v5, main nur Doku)
+- Daniel 22:05: Regeltabelle ok. Im SAT-Kern für jedes Fenster: Strecke als Fixpunkt hart (REGELN 2.15/4.14), Querlinie > 30° oder über eine
+  Kreuzung kein Fixpunkt, Reihenfolge hart nur Hauptgleise (0.2), Weichenseite schwach (2.1), Weichenstrasse/Zwischengeraden (1.9/2.3), Doppelspur (1.4).
+  Unlösbar hart → nochmals als Kosten, Befund `strecke_verletzt`. Einzelheiten `pilot/README.md` «P1 Teil A».
+- Neue Zählung «Ebenenwechsel in Hauptgleisen» (`pilot/vergleich.py`, orange Ringe auf der Seite). P0T2 → P1 (heute): Konolfingen 5 → 4 (1),
+  Solothurn 8 → 1 (2), Champ-du-Moulin 0 → 0, Region 38 → 26. Topologie unverändert; GT +1 Solothurn und Region; Solothurn breiter (1828 px).
+- Basis «vorher» liegt auf `ergebnisse-pilot/vorher_p0t2`. Seite: `python3 pilot/seite.py <ergebnisse-pilot> <out.html> <…/vorher_p0t2>`.
+- Kennzahlen Overrides unverändert (Pilot ohne Override). Inventur, Seite, Sperren unberührt.
