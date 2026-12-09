@@ -69,14 +69,16 @@
   {
    "nr": "P0T2",
    "titel": "Pilot SAT-Layout Test 2: neue Region Baden–Limmattal auf Branch pilot-sat",
-   "status": "offen",
+   "status": "in Arbeit",
    "daniel": "8.12.2026",
    "ziel": "Regionalplan aus OSM mit dem SAT-Kern (pilot/) für eine neue Region, ohne heutigen Plan: Turgi–Baden–Wettingen–Neuenhof–Killwangen-Spreitenbach, Mägenwil–(Heitersberg)–Killwangen, Gruemet–Dättwil–Baden Oberstadt–Wettingen, Wettingen–Würenlos–Otelfingen, Würenlos–Killwangen. Prüft die zwei offenen Risiken des Piloten: Region (Bahnhöfe einzeln lösen und mit Anschlusspunkten zusammensetzen) und schwere Knoten (Dreieck Wettingen–Würenlos–Killwangen, Abzweige/Überwerfungen)",
    "entscheide": "Daniel 8.12.2026 22:43: RBL nicht (Planrand östlich Killwangen-Spreitenbach, Gleise zum RBL als Pfeile); keine eigenen Bahnhofpläne, alles nur im Regionalplan; «Gruemet» = Abzweig Gruemet bei Mellingen Heitersberg (Nationalbahn über Dättwil – Baden Oberstadt nach Wettingen)",
    "fertig_wenn": "Regionalplan im Artefakt «Pilot SAT-Layout» (eigener Abschnitt) mit Prüfzahlen (grundpruefung, id_topologie/HT gegen OSM) und OSM-Ausschnitt daneben; Topologie-Befunde 0 oder jede Stelle benannt; Daniel entscheidet «Kern umbauen» oder «T0 mit dem alten Kern»",
    "plaene": [],
    "abkapselung": "Branch pilot-sat, nie gemerged ohne Daniels Entscheid; Code nur in pilot/ (Wurzel), bestehender Code unverändert; eigener Workflow pilot.yml nur auf dem Branch, schreibt auf Branch ergebnisse-pilot; Workflows plaene/seite/regionen/pruefstand nie auf dem Branch starten; Feedback-Seite, Inventur, Sperren unberührt",
-   "umfang": "1–2 Chats; nur Gleise (keine Perrons/Nummern/Schilder), Rechenzeit je Lauf im Workflow ≤ 30 min"
+   "umfang": "1–2 Chats; nur Gleise (keine Perrons/Nummern/Schilder), Rechenzeit je Lauf im Workflow ≤ 30 min",
+   "begonnen": "8.12.2026 22:50",
+   "stand": "9.12. (Daniel 9.12. «So rechnen» für den Umfang): Branch pilot-sat 4a4c487, ergebnisse-pilot/region, Artefakt «Pilot SAT-Layout» v3 Abschnitt «Test 2». Umfang aus OSM (16 SBB-Betriebspunkte, OSM ≤ 60 m von atlas, 400 Ways), 10 Fenster + 11 Strecken-Bündel. 9 Fenster optimal; Killwangen (53 Knoten) nur mit 1 weich gemachter Bedingung lösbar. Regionalplan: GS 11, GW 5, HT1 1, GF 1, sonst 0 (GG/GE/HT2–5 0). Offen sichtbar: gedrehte Fenster (45°) haben schiefe Schrägen, Doppelspur Wettingen–Killwangen läuft auseinander (Abzweig Heitersberg teilt das Bündel), Gleisfolge vertauscht auf Langacher–Mellingen und Mägenwil–Mellingen. Wartet auf Daniels Entscheid «Kern umbauen» oder «T0 mit dem alten Kern»."
   },
   {
    "nr": "T0",

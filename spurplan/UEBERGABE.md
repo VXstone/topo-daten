@@ -104,10 +104,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 6.12.2026 ~09:45 – Schritt ID1c Teil 1+2 (Seite unverändert v204; Commit 1656640)
-- 60 von 63 offenen Pins an OSM-IDs (`osm` + `punkte[0].osm`). `code/id_topologie.py` misst GG als Knubbel und HT1–5 an jeder Berührung
-  aus den Ways beidseits (REGELN Kopf «ID»); Eichungsseite i001–i055.
-
 ### 6.12.2026 ~20:30 – Eichung beurteilt, Doku aufgeräumt
 - Daniel hat die Eichung durch (Ergebnis Abschnitt 2, REGELN Kopf «ID»). T0-Bedingung ergänzt: Overrides je Fehlerart mit Grund, seltene
   Schalter zuerst streichen, Kennzahlen im Bericht (`schritte.json`, Daniel 6.12.).
@@ -145,3 +141,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 ### 8.12.2026 ~22:50 – P0 erledigt, P0T2 angelegt (Daniel 22:43)
 - Daniel will vor dem Entscheid an einer neuen Region testen: Baden–Limmattal (Umfang und Entscheide in `schritte.json` P0T2).
 
+### 9.12.2026 ~13:00 – P0T2 Region Baden–Limmattal gerechnet, wartet auf Daniels Entscheid (Branch pilot-sat 4a4c487, main nur Doku)
+- Umfang aus OSM (`pilot/region_umfang.py`, Daniel 9.12. «So rechnen»): 16 Betriebspunkte nach SBB-Kürzel, Ränder Turgi/Mägenwil/Killwangen Ost/Otelfingen, RBL aus.
+- `pilot/region.py`: 10 Fenster je mit dem SAT-Kern, Anordnung CP-SAT (45°-Drehung, oktilineare Strecken, Reihenfolge nach Geografie hart ab 800 m).
+- Artefakt «Pilot SAT-Layout» v3, Abschnitt «Test 2»: GS 11, GW 5, HT1 1, GF 1, sonst 0; 9 Fenster optimal, Killwangen 1 Bedingung verletzt.
+- Sichtbar offen: schiefe Schrägen in gedrehten Fenstern, Doppelspur Wettingen–Killwangen getrennt (Abzweig Heitersberg teilt das Bündel), zwei Bündel mit vertauschter Gleisfolge.
+- Kennzahlen Overrides unverändert (Pilot ohne Override). Inventur, Seite, Sperren unberührt.
