@@ -59,6 +59,38 @@ for s in REIHE:
 <div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">heute</th><th class="n">Pilot</th></tr></thead><tbody>{"".join(zeilen)}</tbody></table>
 <p class="klein">{loeser}. {hq}.</p></div></div></section>''')
 
+# P0T2: Region Baden–Limmattal (eigener Abschnitt, falls gerechnet)
+RG = os.path.join(E, "region")
+if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
+    r = json.load(open(os.path.join(RG, "baden_limmattal_pruefung.json")))
+    lo = json.load(open(os.path.join(RG, "baden_limmattal_layout.json")))
+    g, i = r.get("grund", {}), r.get("id") or {}
+    zeilen = "".join(f"<tr><td>{NAME[k]} <span class='code'>{k}</span></td><td class='n'>{g.get(k, i.get(k, 0))}</td></tr>"
+                     for k in ["GS", "GG", "GE", "GGk", "GGv", "HT1", "HT2", "HT3", "HT4", "HT5", "GW", "GP", "GQ", "GT"])
+    zeilen += f"<tr class='sep'><td>Knicke (Ecken ≥ 10°)</td><td class='n'>{r['knicke']}</td></tr><tr><td>verschiedene Schrägen</td><td class='n'>{r['winkel']}</td></tr>"
+    fen = "".join(f"<tr><td>{html.escape(k)}</td><td class='n'>{v['knoten']}</td><td>{'optimal' if v['status'] == 'OPTIMAL' else ('gute Lösung' if v['status'] == 'FEASIBLE' else v['status'])}, {v['zeit_s']} s</td>"
+                  f"<td class='n {'schlecht' if v.get('verletzt') else ''}'>{len(v.get('verletzt') or [])}</td></tr>" for k, v in sorted(lo["fenster"].items()))
+    bef = "".join(f"<li>{html.escape(b)}</li>" for b in lo.get("befunde", []))
+    rsvg = open(os.path.join(RG, "baden_limmattal.svg")).read()
+    rsvg = re.sub(r'<g class="osm-ids".*?</g>', "", rsvg, flags=re.S).replace("<svg ", '<svg role="img" preserveAspectRatio="xMidYMid meet" ', 1)
+    topo_r = sum(g.get(k, 0) for k in ("GS", "GG", "GE")) + sum(i.get(k, 0) for k in TOPO[3:])
+    kpis.append(f'<div class="kpi"><div class="kn">Region Baden–Limmattal</div><div class="kz"><span class="neu">{topo_r}</span></div>'
+                f'<div class="kl">Topologie-Befunde im Regionalplan (kein heutiger Plan)</div></div>')
+    abschnitte.append(f'''<section class="band st" id="region">
+<h2>Test 2 – Region Baden–Limmattal (P0T2)</h2>
+<p>Neue Region ohne heutigen Plan: Umfang aus OSM (Daniel 9.12. «So rechnen»), in {len(lo["fenster"])} Bahnhofsfenster zerlegt, jedes Fenster mit
+demselben SAT-Kern wie oben gelöst, dann die Fenster gedreht (45°-Schritte) und mit oktilinearen Strecken nach der Geografie angeordnet.
+Nur Gleise. Links der Regionalplan, rechts der OSM-Umfang (grün Strecke, schwarz Nebengleis, orange Planrand).</p>
+<div class="zwei"><div class="plaene">
+<figure><figcaption>Pilot SAT – Regionalplan</figcaption><div class="plan">{rsvg}</div></figure>
+<figure><figcaption>OSM – Umfang der Region</figcaption><div class="plan"><img src="region/baden_limmattal_umfang.png" alt="OSM-Karte des Umfangs" style="width:100%"></div></figure>
+<figure><figcaption>OSM – Knoten im Detail</figcaption><div class="plan"><img src="region/baden_limmattal_lupen.png" alt="OSM-Lupen der Knoten" style="width:100%"></div></figure>
+</div>
+<div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">Pilot</th></tr></thead><tbody>{zeilen}</tbody></table>
+<table><thead><tr><th>Fenster</th><th class="n">Knoten</th><th>Löser</th><th class="n">verletzt</th></tr></thead><tbody>{fen}</tbody></table>
+<p class="klein">«verletzt»: Paare, bei denen das Fenster nur lösbar war, wenn ein Gleisende auf der falschen Seite eines anderen Gleises liegen darf.</p>
+<ul class="klein">{bef}</ul></div></div></section>''')
+
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seite_vorlage.html")).read()
 open(AUS, "w").write(T.replace("%%KPIS%%", "".join(kpis)).replace("%%ABSCHNITTE%%", "".join(abschnitte)))
 print("geschrieben", AUS, os.path.getsize(AUS))
