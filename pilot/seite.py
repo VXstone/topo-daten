@@ -91,6 +91,31 @@ Nur Gleise. Links der Regionalplan, rechts der OSM-Umfang (grün Strecke, schwar
 <p class="klein">«verletzt»: Paare, bei denen das Fenster nur lösbar war, wenn ein Gleisende auf der falschen Seite eines anderen Gleises liegen darf.</p>
 <ul class="klein">{bef}</ul></div></div></section>''')
 
+# P1: Regeltabelle aus pilot/README.md (Daniel 9.12.2026) – Abschnitt vor den Plänen
+_RM = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "README.md")).read()
+_m = re.search(r"<!-- REGELTABELLE -->(.*?)<!-- /REGELTABELLE -->", _RM, re.S)
+if _m:
+    def _md(t):
+        t = html.escape(t)
+        return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
+    rz, nja = [], 0
+    for z in _m.group(1).strip().splitlines()[2:]:
+        c = [x.strip() for x in z.strip().strip("|").split("|")]
+        if len(c) < 6: continue
+        ja = c[5].startswith("ja") or c[5].startswith("**ja")
+        nja += ja
+        rz.append(f"<tr class='{'p1' if ja else ''}'><td class='nr'>{_md(c[0])}</td><td><b>{_md(c[1])}</b><div class='wie'>{_md(c[3])}</div></td>"
+                  f"<td>{_md(c[2])}</td><td>{_md(c[4])}</td><td>{_md(c[5])}</td></tr>")
+    reihe = re.search(r"\*\*Reihenfolge der Umsetzung in P1\*\*(.*?)(?:\n\n|$)", _RM, re.S)
+    abschnitte.insert(0, f'''<section class="band st" id="p1">
+<h2>P1 – Regeltabelle: wo jede Regel im SAT-Kern sitzt</h2>
+<p>Jede Regelzeile aus REGELN.md (Ebenen 0–5) bekommt ihren Platz: <b>hart</b> = Bedingung im Modell (geht es nicht, wird es ein Befund),
+<b>Kosten</b> = Gewicht, <b>Zerlegung</b> = wie Region und Fenster geschnitten werden, <b>Zeichnen</b> = nach dem Löser, <b>entfällt</b> = vom
+Modell schon garantiert. Spalte «Pilot» = heutiger Stand (P0T2), «P1» = was dieser Schritt anfasst ({nja} Zeilen, grün hinterlegt).
+Code entsteht erst nach deinem Okay zur Tabelle.</p>
+<div class="rt"><table><thead><tr><th>Nr</th><th>Regel · wie im SAT-Kern</th><th>SAT</th><th>Pilot</th><th>P1</th></tr></thead><tbody>{"".join(rz)}</tbody></table></div>
+<p class="klein"><b>Reihenfolge:</b>{_md(reihe.group(1).strip()) if reihe else ""}</p></section>''')
+
 T = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "seite_vorlage.html")).read()
 open(AUS, "w").write(T.replace("%%KPIS%%", "".join(kpis)).replace("%%ABSCHNITTE%%", "".join(abschnitte)))
 print("geschrieben", AUS, os.path.getsize(AUS))

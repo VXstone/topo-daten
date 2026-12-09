@@ -17,3 +17,99 @@ Lokal: `python3 pilot/sat_layout.py konolfingen --osm schweiz_bahn.json.gz --out
   `sat_layout.layout` (bei Unlösbarkeit: Bedingung «Endpunkt auf der Seite» weich, jede Verletzung als Befund), Anordnung der gedrehten
   Fenster (45°-Schritte) und oktilinearer Strecken mit CP-SAT (Reihenfolge nach Geografie hart ab 800 m), ein SVG mit ID-Schicht
 - Workflow `pilot` (Push auf pilot-sat): rechnet die Region und misst mit `vergleich.py --region` (grundpruefung, id_topologie)
+
+## P1 – Regeltabelle: wo jede Regel im SAT-Kern sitzt (Daniel 9.12.2026, `schritte.json` P1)
+Je Regelzeile aus `spurplan/REGELN.md` (Ebenen 0–5, Stand main b930083): **hart** = Bedingung im Modell (unlösbar → Befund, nie still),
+**Kosten** = Gewicht in der Zielfunktion, **Zerlegung** = wie Region und Fenster geschnitten/zusammengesetzt werden, **Zeichnen** = nach
+dem Löser beim SVG, **entfällt** = vom Modell schon garantiert oder keine Layout-Regel. Spalte «Pilot» = Stand P0T2 (✓ da, teils, fehlt);
+Spalte «P1» = was dieser Schritt tut (Gleise), «später» = Perrons/Nummern/Schilder oder kein Testfall. Die Regel selbst steht nur in REGELN.md.
+
+<!-- REGELTABELLE -->
+| Nr | Kurz | SAT | Wie im SAT-Kern | Pilot | P1 |
+|---|---|---|---|---|---|
+| 0.1 | Topologie stimmt | hart | Graph 1:1 aus OSM (Weiche, DKW, Prellbock, Rand); Kanten überlappen nur ganz über/unter | ✓ | bleibt |
+| 0.2 | Reihenfolge wie Karte | hart / Kosten | **hart nur Hauptgleis ↔ Hauptgleis**, Nebengleise schwache Kosten (heute 1000 für alle Paare → Hauptgleise weichen Nebengleisen aus) | teils | ja |
+| 0.3 | Jede Weiche ab Hauptgleis sichtbar | hart | jede Weiche ist ein Knoten mit eigener Ast-Kante | ✓ | bleibt |
+| 0.4 | Keine 90° | hart + Zeichnen | eine Schräge (dx = dy), Ausrundung beim Zeichnen | ✓ | bleibt |
+| 0.5 | Parallel bleibt parallel | hart + Zerlegung | im Fenster Ebenenraster; in der Region Bündel als Einheit im Korridor | teils | ja (Region) |
+| 0.6 | Ruhe | Kosten | Ebene 5 | teils | ja |
+| 0.7 | Detailgrad | Zerlegung | Schwelle 3.1 | fehlt | später |
+| 0.8 | Darstellung | Zeichnen | | teils | später |
+| 0.9 | Kartographische Freiheit | Kosten | Spalten statt Meter, Breite/Höhe als Kosten | ✓ | bleibt |
+| 0.10 | Hinweise nach Priorität | entfällt | Seite, keine Layout-Regel | – | – |
+| 1.1 | Ebenen, eine Schräge | hart | ganzzahlige Spalten/Ebenen, Diagonale dx = dy | ✓ | Region: gleicher Winkel auch in gekippten Fenstern |
+| 1.2 | Ausrundung überall | Zeichnen | | ✓ | bleibt |
+| 1.3 | Einheitlicher Winkel | hart | eine Schräge je Plan; Region nur leichtes Kippen (≤ 8°) statt 45°-Drehung | teils | ja |
+| 1.4 | Doppelspur 1 Ebene, durchgehend | hart (Kosten falls unlösbar) | Paar gleicher Linie 3–6,5 m nebeneinander → benachbarte Ebenen, ausser Mittelperron; gilt über Fenstergrenzen | fehlt | ja |
+| 1.5 | Nebengleise enger | Zeichnen | halbe Ebenen für Nebengleis-Paare | fehlt | später |
+| 1.6 | Kein Knubbel | Zeichnen | | ✓ | bleibt |
+| 1.7 | Kein Gleis deckt ein anderes | hart | Paare überlappender Kanten ganz über/unter | ✓ | bleibt |
+| 1.8 | Ebenenwechsel nur an Weiche | entfällt | vom Modell garantiert (Schräge nur an Kantenenden = Knoten) | ✓ | – |
+| 1.9 | Zwischengeraden entfallen | Kosten + hart | Kosten höher als ein Knick im Hauptgleis; Schräge Weiche→Weiche in einem Zug (wie DKW-Schere) auch ohne DKW | teils | ja |
+| 1.26 | Nebengleise nah am Stamm | Kosten | Abstand Nebengleis-Kette ↔ Stammgleis statt nur Gesamthöhe | teils | ja |
+| 1.10 | Abstand am Planrand | hart | Port: gleiche Linie 1 Ebene, verschiedene Linien 2 | fehlt | ja |
+| 1.11 | Strecke nach letzter Weiche gerade raus | hart | offenes Ende ohne Schräge | ✓ | bleibt |
+| 1.12 | Abgang mit Linie und Ort | Zeichnen | | fehlt | später |
+| 1.13 | Pfeil nur ≥ 300 m | Zerlegung | kurzes Ende = Prellbock | teils | bleibt |
+| 1.14 | Pfeile nur nach aussen | hart | offenes Ende auf dem Fensterrand | ✓ | bleibt |
+| 1.15 | Bündel knickt mit gleichem Querabstand | Zeichnen | Gehrung je Gleis | teils | ja (Region) |
+| 1.16 | Weichen ≤ 150 m hinter Abgang als Stummel | Zerlegung | | fehlt | später |
+| 1.28 | Nebengleis läuft aus an Verzweigung | Zerlegung | | – | später |
+| 1.27 | Bahnhofsachse läuft durch | Zerlegung | Korridor = Achse über die Fenster | fehlt | ja |
+| 1.30 | Kein loses Ende | hart | jedes Ende ist Prellbock, Pfeil oder Knoten | ✓ | bleibt |
+| 1.17–1.20, 1.29 | Perrons, Nummern | Zeichnen (+ hart: Platz quer) | Perron als Platzhalter-Ebene zwischen zwei Gleisen | fehlt | später |
+| 1.21 | Grün aus Fahrwegen | Zeichnen | | teils | später |
+| 1.22 | Meterspur braun | Zeichnen | | ✓ | bleibt |
+| 1.23 | Disused nicht | Zerlegung | Daten | ✓ | bleibt |
+| 1.24 | Hauptgleis aus Funktion | Zerlegung (Daten vor dem Löser) | bestimmt, welche Kanten Strecke sind (heute nur «ohne service») | teils | ja |
+| 1.25 | Gleis bleibt Gleis | hart | Mindestspalten waagrecht | ✓ | bleibt |
+| 2.1 | Weiche wie real | hart (längs) / Kosten (Seite) | Reihenfolge längs hart; Seite Kosten 400 (Daniel 22.11.: Seite in engen Knoten kein harter Fehler) | ✓ | bleibt |
+| 2.2 | Spurwechsel eine Diagonale | hart | Kante Weiche–Weiche = eine Schräge; mehrteilige Ways ohne Weiche sind schon eine Kante | ✓ | bleibt |
+| 2.3 | Weichenstrasse | hart / Kosten | Schräge läuft durch, nähere Gleise zweigen ab | teils | ja (mit 1.9) |
+| 2.4 | DKW / Schere | hart | Kreuzung in der Mitte zweier Schrägen | ✓ | bleibt |
+| 2.5 | Kreuzung ohne Verbindung | hart + Zeichnen | Schnitt nur, wo OSM kreuzt (Niveautrennung oder gleiche Ebene), sonst verboten; Lücke/Portal beim Zeichnen | teils | ja (Region GS) |
+| 2.6 | Abzweig ausgerundet, geht weg | hart + Zeichnen | Ast-Kante, Abgang am Fensterrand | teils | ja |
+| 2.7 | Bündel knickt gemeinsam | Zerlegung + Zeichnen | Bündel als Einheit, Gehrung | teils | ja |
+| 2.8 | Gleisdreieck ruhig | Zerlegung + Kosten | zwei Korridore, Schenkel ≤ 90° | teils | ja (Wettingen–Würenlos–Killwangen) |
+| 2.9 | Kreuzungsbahnhof X | Zerlegung | zwei Korridore kreuzen im Fenster | fehlt | später |
+| 2.10 | Anschlussgleise gedrängt | Kosten | Breite | ✓ | bleibt |
+| 2.11 | Kopfgleise | Zerlegung | Prellbock-Knoten | ✓ | bleibt |
+| 2.12 | Meterspur neben Normalspur | Zerlegung | | teils | später |
+| 2.13 | Schiebebühne | Zeichnen | | fehlt | später |
+| 2.14 | Tunnelportal | Zeichnen | | fehlt | später |
+| 2.15 | **Strecke ist Fixpunkt**; Linie > 30° = seitlicher Abgang | hart + Zerlegung | durchgehendes Streckengleis behält im Fenster seine Ebene ausser an seinem eigenen Spurwechsel/Abzweig; Linie > 30° von der Achse wird an ihrer Weiche Port zur Seite, nichts dahinter | fehlt (heute Knick-Kosten 30 < Reihenfolge 1000) | **ja** |
+| 3.1 | Grosser Knoten nur Hauptgleise | Zerlegung | | fehlt | später |
+| 3.2–3.5 | Planfenster, Schnitt an ruhiger Stelle, jeder Betriebspunkt, Kreuzungsgleis | Zerlegung | Fenster aus Weichen ≤ 500 m bzw. gleicher nächster Betriebspunkt | ✓ | bleibt |
+| 3.6 | Anschlussanlagen im Bahnhofplan | Zerlegung | | teils | bleibt |
+| 4.1 | Verkettung nach Strang | hart | **Gleisfolge am Port vom Nachbarn als feste Vorgabe** | teils (2 Bündel vertauscht) | ja |
+| 4.2 | Ein-/Zweispurwechsel | entfällt | Weiche im Graph | ✓ | – |
+| 4.3 | Reihenfolge wie Karte (Region) | hart | Paare ab 800 m (REGELN 1,5 km) | ✓ | bleibt |
+| 4.4 | Bahnhof nach geradestem Anschluss, leicht kippen | Zerlegung + Kosten | Fenster liegt auf seiner Korridor-Achse, Kippen ≤ 8° | fehlt (45°) | ja |
+| 4.5 | Gerade Strecke, kette_paarung | hart + Kosten | Strecke zwischen zwei Fenstern ohne Querversatz; Versatz nur fürs ganze Bündel | teils | ja |
+| 4.6 | Bündel zwischen zwei Plänen | Zerlegung | | teils | ja |
+| 4.7 | Nebengleise auf freier Strecke bleiben | Zerlegung | Anschlussweiche = kleines Fenster | ✓ | bleibt |
+| 4.8 | Wenige Kreuzungen | Kosten (+ hart 2.5) | | teils | ja |
+| 4.9 | Streckenlänge gestaucht, gleichmässig | Kosten | | teils | später |
+| 4.10 | Perimeter | Zerlegung | Umfang aus OSM | ✓ | bleibt |
+| 4.11 | Ein Bauweg | entfällt | ein Kern für Fenster und Region | ✓ | – |
+| 4.12 | Abgangswinkel statt Knick | Zeichnen | Winkel des Abgangs frei 20–75° | fehlt | ja (Korridor-Abgänge) |
+| 4.13 | Jede Linie mit Pfeil | hart | offenes Ende = Pfeil | ✓ | bleibt |
+| 4.14 | Strecke bis Planrand geradeaus | hart | Teil von 2.15 | teils | ja |
+| 4.15 | Achsen-Gerüst | Zerlegung | **Korridore zuerst** (Ketten über die Fenster, Richtung aus Sehne auf 15°), Fenster hängen daran | fehlt | **ja** |
+| 4.16 | Abgänge ins Bündel ihrer Strecke | Zerlegung | Bündel laufen über Abzweige weiter | fehlt | ja |
+| 5.1 | Keine Treppen | hart + Kosten | Mindestlänge zwischen zwei Schrägen einer Kante | ✓ | bleibt |
+| 5.2 | Keine unmotivierten Ecken | Kosten | Knick-Kosten | ✓ | bleibt |
+| 5.3 | Weniger S-Kurven | Kosten | neu gezählt: **Ebenenwechsel in Hauptgleisen** | teils | ja |
+| 5.4 | Parallele Bündel durch Knicke | Zeichnen | Gehrung | teils | ja (Region) |
+| 5.5 | Gleichmässiger Bahnhofsabstand | Kosten | Region | fehlt | später |
+| 5.6 | Kurze Bahnhöfe | Kosten | Breite | ✓ | bleibt |
+| 5.7 | Wenige Kreuzungen | Kosten | | ✓ | bleibt |
+| 5.8 | Lage nahe Karte | Kosten | Richtung je Korridor | ✓ | bleibt |
+| 5.9 | Kurze Nebengleise | Kosten | Spalten | ✓ | bleibt |
+<!-- /REGELTABELLE -->
+
+**Reihenfolge der Umsetzung in P1** (nach Daniels Okay zur Tabelle): (A) Fenster – Hauptgleis aus Funktion (1.24), Strecke als Fixpunkt hart
+(2.15/4.14), Reihenfolge hart nur Hauptgleise (0.2), Zwischengeraden/Weichenstrasse (1.9/2.3), Doppelspur (1.4), Zählung «Ebenenwechsel in
+Hauptgleisen» in `vergleich.py`; prüfen am P0-Trio. (B) Region – Korridore zuerst (4.15/1.27), Fenster auf der Achse leicht gekippt (4.4/1.3),
+Linie > 30° = seitlicher Abgang (2.15), Gleisfolge vom Nachbarn (4.1/4.5), Bündel über Abzweige (4.16), Kreuzung nur wo OSM kreuzt (2.5).
+Kein Schalter nur für einen Ort, kein Override.
