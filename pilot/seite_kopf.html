@@ -1,0 +1,33 @@
+<h1>Die Strecke bleibt jetzt gerade: Solothurn von 8 auf 1 Ebenenwechsel in Hauptgleisen</h1>
+<p class="lead">Schritt P1, Teil A (9.12. abends): die Regeln für das Bahnhofsfenster aus REGELN.md direkt im SAT-Kern, nicht als Nachbearbeitung. Das durchgehende Streckengleis ist hart der Fixpunkt – Nebengleise weichen aus, nicht die Strecke. Die Reihenfolge quer gilt hart nur noch für Hauptgleise, die Weichenseite ist nur noch ein schwacher Wunsch, eine Weichenstrasse darf als eine Schräge durchlaufen. Orange Ringe zeigen jeden Ebenenwechsel eines Hauptgleises ohne eigenen Abzweig (neue Zählung). Topologie bleibt überall bei null bzw. wie vorher.</p>
+<div class="kpis">%%KPIS%%</div>
+<nav class="nav"><a href="#konolfingen">Konolfingen</a><a href="#solothurn">Solothurn</a><a href="#champ-du-moulin">Champ-du-Moulin (Kontrolle)</a><a href="#region">Region Baden–Limmattal</a><a href="#p1">Regeltabelle</a><a href="#offen">Was offen ist</a></nav>
+<!-- SCHLUSS -->
+<section class="band" id="offen">
+<h2>Was Teil A geändert hat – und was offen ist</h2>
+<div class="listen">
+<div><h3>Im Fenster umgesetzt (gilt für alle Pläne)</h3><ul>
+<li><b>Strecke ist Fixpunkt</b> (REGELN 2.15, 4.14): das Streckengleis läuft von Planrand zu Planrand auf dem geradesten Weg; an jeder Weiche, deren anderer Ast keine Strecke ist, bleibt es gerade; durch eine DKW läuft es waagrecht. Nur wo zwei Strecken sich verzweigen (Doppelspurbeginn, Abzweig einer Linie), wählt der Löser.</li>
+<li><b>Querlinie</b>: eine Linie, die mehr als 30° quer läuft oder eine andere Strecke an einer Kreuzung quert (Konolfingen: Linie 430 über die 460), ist kein Fixpunkt – sie darf schräg durch.</li>
+<li><b>Reihenfolge quer</b> (0.2): hart für Hauptgleise mit eindeutiger Lage, sonst Kosten; Nebengleise schwach. <b>Weichenseite</b> (2.1) nur noch Wunsch.</li>
+<li><b>Weichenstrasse</b> (1.9, 2.3): Gleis Weiche–Weiche als eine Schräge, nähere Gleise zweigen waagrecht ab; Zwischengerade im Hauptgleis teurer als ein Knick.</li>
+<li><b>Doppelspur</b> (1.4): zwei Gleise derselben Linie nebeneinander liegen eine Ebene auseinander (Kosten).</li>
+<li>Kein Schalter, kein Override: alle Pläne aus demselben Code. Ist ein Fenster mit der harten Strecke unlösbar, rechnet es mit Kosten weiter und meldet die Stelle.</li>
+</ul></div>
+<div><h3>Offen</h3><ul>
+<li><b>Konolfingen</b> bleibt bei 4 (heute 1): die Linie 430 quert die Doppelspur 460 an zwei getrennten DKW und läuft dazwischen auf eigener Ebene. Eine durchgehende Schräge über zwei DKW kann das Modell noch nicht; das gehört zum seitlichen Abgang der Querlinie (Teil B, REGELN 2.15).</li>
+<li><b>Solothurn ist breiter</b> als vorher (1828 statt 1457 px, heute 1846): die festen Streckengleise lassen weniger Spalten teilen. Gleiche Grössenordnung wie heute.</li>
+<li><b>Treppen GT</b>: Solothurn 0 → 1 (Nebengleis), Region 0 → 1; Konolfingen unverändert 2 (Linie 430).</li>
+<li><b>Region</b>: die übrigen Ringe sitzen vor allem an den Fenstergrenzen (Mellingen, Langacher, Killwangen) – Korridore, Kippen statt 45°, Gleisfolge vom Nachbarn sind Teil B. Killwangen ist weiter nur mit 2 weichen Bedingungen lösbar. GS 11, GW 5, HT1 1, GF 1 wie vorher.</li>
+<li>Perrons, Gleisnummern, Schilder weiterhin nicht im Pilot.</li>
+</ul></div>
+</div>
+</section>
+
+<section class="band" id="entscheid">
+<div class="entscheid">
+<h3>Weiter mit Teil B: Region</h3>
+<p>Korridore zuerst (Strecken als lange Achsen über die Fenster, 4.15/1.27), Fenster auf ihrer Achse leicht gekippt statt 45° gedreht (4.4/1.3), Querlinie als seitlicher Abgang (2.15), Gleisfolge am Anschlusspunkt vom Nachbarn (4.1/4.5), Bündel über Abzweige (4.16), Kreuzung nur wo OSM kreuzt (2.5), Stauchung und gleichmässiger Bahnhofsabstand (4.9/5.5). Danach entscheidest du, ob T0 auf dem neuen Kern läuft.</p>
+<p class="klein">Branch <code>pilot-sat</code> (Code nur in <code>pilot/</code>, main unverändert), Ergebnisse auf Branch <code>ergebnisse-pilot</code> aus Workflow <code>pilot</code>; «vorher» = Stand P0T2 (<code>ergebnisse-pilot/vorher_p0t2</code>). Prüfungen <code>grundpruefung.py</code> und <code>id_topologie.py</code> unverändert aus main; heutige Zahlen aus Workflow <code>seite</code>. Champ-du-Moulin heute: Bahnhofplan aus der Werkstatt NE (ohne ID-Schicht).</p>
+</div>
+</section>

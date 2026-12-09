@@ -113,3 +113,22 @@ Spalte «P1» = was dieser Schritt tut (Gleise), «später» = Perrons/Nummern/S
 Hauptgleisen» in `vergleich.py`; prüfen am P0-Trio. (B) Region – Korridore zuerst (4.15/1.27), Fenster auf der Achse leicht gekippt (4.4/1.3),
 Linie > 30° = seitlicher Abgang (2.15), Gleisfolge vom Nachbarn (4.1/4.5), Bündel über Abzweige (4.16), Kreuzung nur wo OSM kreuzt (2.5), Stauchung und gleichmässiger Bahnhofsabstand längs der Korridore (4.9/5.5, Daniel 9.12.).
 Kein Schalter nur für einen Ort, kein Override.
+
+### P1 Teil A – umgesetzt (9.12.2026 abends, Daniels Okay zur Tabelle)
+In `sat_layout.py`, für jedes Fenster (Bahnhofplan und Fenster der Region), ohne Ortsschalter:
+- **Strecke** (`strecken()`, REGELN 1.24/2.15): Hauptgleis = Kante mit mehr als halber Länge ohne `service`; ein Streckengleis läuft von
+  einem offenen Ende (Planrand oder Stummel einer Linie) zum anderen und nimmt an jeder Weiche den geografisch geradesten Ast.
+  **Querlinie**: Strecke > 30° zur Achse oder Strecke, die eine andere Strecke an einer Kreuzung/DKW quert (die steilere) – kein Fixpunkt.
+- **Fixpunkt hart** (2.15/4.14): an jeder Weiche der Strecke, deren anderer Ast keine Strecke ist, ist der Strecken-Ast gerade; an einer
+  Kreuzung/DKW, deren anderes Paar keine Strecke ist, läuft sie waagrecht durch; am offenen Ende waagrecht. Ist ein Fenster so unlösbar,
+  rechnet `layout()` es nochmals mit diesen Bedingungen als Kosten (5000) und meldet jede verletzte als Befund (`strecke_verletzt`).
+- **Reihenfolge** (0.2): zwei Hauptgleise, deren Querlage über die ganze Überlappung eindeutig ist (> 3 m an 3 Stellen), hart; sonst Kosten
+  400 (Hauptgleise), 60 (gemischt), 30 (Nebengleise). **Weichenseite** 400 → 30 (2.1).
+- **Leiter/Zwischengeraden** (1.9/2.3): Kante Weiche–Weiche (Ast ↔ Anfang) darf eine einzige Schräge sein, der Weichenanfang darf schräg
+  einlaufen, wenn ein Ast die Schräge fortsetzt und der andere waagrecht abzweigt; Zwischengerade im Hauptgleis 150 (> Knick 100).
+- **Doppelspur** (1.4): zwei Strecken derselben Linie 3–6,5 m nebeneinander kosten 150 je halbe Ebene über 1 Ebene.
+- **Weiche am Fensterrand** (0.1): zwei Gleise im Fenster, ein drittes verlässt es am selben Knoten → Weiche mit offenem Ast (früher still
+  zu einer Kante verschmolzen).
+- `vergleich.py` zählt **Ebenenwechsel in Hauptgleisen**: ein grünes Gleis wechselt schräg die Ebene und läuft parallel weiter, ohne dass an
+  der Ecke ein anderes grünes Gleis geradeaus weiterläuft (Abzweig/Einmündung zweier Hauptgleise zählt nicht); auf der Zeichnung gemessen,
+  gleich für heute und Pilot. Workflow `pilot` rechnet das Trio jetzt bei jedem Push.

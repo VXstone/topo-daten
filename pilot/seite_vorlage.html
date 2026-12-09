@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pilot SAT-Layout</title>
-<meta name="claude:search" content="Vergleich schematischer Gleispläne: heutiger Plan und ein mit einem Constraint-Löser (CP-SAT) gezeichneter Plan, je Bahnhof übereinander, mit einer Tabelle der Prüfbefunde. Weisser Grund, grüne Hauptgleise, schwarze Nebengleise, Zahlen heute gegen Pilot. Auch Spurplan, Gleisschema, Track layout, SAT layout.">
+<meta name="claude:search" content="Vergleich schematischer Gleispläne: heutiger Plan, Pilot vorher und Pilot nachher, mit einem Constraint-Löser (CP-SAT) gezeichnet, je Bahnhof übereinander, mit einer Tabelle der Prüfbefunde und markierten Ebenenwechseln. Weisser Grund, grüne Hauptgleise, schwarze Nebengleise. Auch Spurplan, Gleisschema, Track layout, SAT layout.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,10 +35,7 @@ p{max-width:70ch}.klein{font-size:13.5px;color:var(--mut)}
 .nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:18px}.nav a{color:var(--gr);font-weight:600}
 </style>
 <header class="band kopf">
-<h1>Der Löser zeichnet Konolfingen und Solothurn ohne einen einzigen Topologie-Befund</h1>
-<p class="lead">Schritt P0, Runde 2 (8.12. abends): kürzer, DKW in zwei Formen, weniger Zwischengeraden. Drei Bahnhofpläne aus der OSM-Topologie mit CP-SAT gezeichnet (nach Luteberget &amp; Johansen), nur Gleise, und mit denselben Prüfungen gemessen wie die Seite. Kreuzungen ohne Grund, Gleis auf Gleis, lose Enden und alle Fahrweg-Prüfungen stehen beim Pilot auf null – nicht, weil sie geflickt wurden, sondern weil das Modell sie nicht zulässt. Offen sind Perrons, Gleisnummern, Beschriftung und der Anschluss an den Regionalplan.</p>
-<div class="kpis">%%KPIS%%</div>
-<nav class="nav"><a href="#p1">P1 Regeltabelle</a><a href="#konolfingen">Konolfingen</a><a href="#solothurn">Solothurn</a><a href="#champ-du-moulin">Champ-du-Moulin (Kontrolle)</a><a href="#offen">Was fehlt</a><a href="#entscheid">Entscheid</a></nav>
+%%KOPF%%
 </header>
 
 <style>
@@ -66,34 +63,6 @@ td.gut{color:var(--gr);font-weight:700}td.schlecht{color:var(--rot);font-weight:
 .entscheid{background:var(--pap);border-left:6px solid var(--gr);padding:20px 24px;border-radius:4px}
 .entscheid h3{margin:0 0 8px;font-size:20px}
 </style>
-<section class="band" id="offen">
-<h2>Was der Pilot kann – und was noch fehlt</h2>
-<div class="listen">
-<div><h3>Gelöst durch das Modell</h3><ul>
-<li>Keine Kreuzung ohne Grund: zwei Gleisstücke, die längs nebeneinander laufen, liegen ganz übereinander oder ganz untereinander. Gekreuzt wird nur an einer OSM-Kreuzung/DKW (in der Mitte zweier Schrägen) oder an einer Brücke.</li>
-<li>Jede Weiche: ein Ast gerade, der andere schräg, Seite nach OSM (weich gewichtet).</li>
-<li>Eine einzige Schräge im ganzen Plan (≈ 60°); die Strecke läuft waagrecht durch; Pfeile am Planrand waagrecht; Weichenanfang immer gerade in die Weiche.</li>
-<li>DKW/Kreuzung in zwei Formen, der Löser wählt je Ort: Schere (beide schräg, Kreuzung zwischen zwei Ebenen) oder ein Gleis waagrecht durch und das andere schräg über eine Gleisbreite. Gleis zwischen Weiche und DKW als eine durchgehende Schräge.</li>
-<li>Runde 2 gegenüber der ersten Fassung: Planbreite Konolfingen 1497 → 1037 px, Solothurn 2838 → 1457 px (jetzt schmaler als heute), Champ-du-Moulin 336 → 225 px; mehrere Knoten dürfen auf einer Spalte stehen, nie auf demselben Punkt.</li>
-<li>Kein Schalter, kein Override je Bahnhof: alle drei Pläne aus demselben Code und denselben Gewichten.</li>
-</ul></div>
-<div><h3>Noch nicht im Pilot</h3><ul>
-<li>Perrons, Gleisnummern, Linien- und Richtungsschilder (zweiter Durchgang, bewusst weggelassen).</li>
-<li>Meterspur Solothurn (RBS, asm) – liegt heute in einer eigenen Datei, im Pilot nicht eingelesen.</li>
-<li>Längen folgen nicht der Wirklichkeit (Reihenfolge ja, Abstände frei); Konolfingen bleibt etwas breiter als heute, weil die Linie 430 schräg über neun Gleise läuft.</li>
-<li>Kleine Reste der Ruhe-Prüfungen: Treppe GT (Konolfingen 2), ein Querabstand GQ in Konolfingen, ein Stummel-Pfeil GP in Solothurn.</li>
-<li>Linie 415/421 Solothurn als kurze lose Stücke: ihr Anschluss ist auch heute nicht gezeichnet (Umfang aus der ID-Schicht des heutigen Plans übernommen).</li>
-<li>Solothurn: 120 s Rechenzeit, Lösung nicht bewiesen optimal. Bern/Basel nicht gerechnet; Anschluss an Regionalplan/Ports nicht gebaut.</li>
-</ul></div>
-</div>
-</section>
-
-<section class="band" id="entscheid">
-<div class="entscheid">
-<h3>Entscheid bei dir: «Kern umbauen» oder «T0 mit dem alten Kern»</h3>
-<p>Einschätzung (angenommen, nicht geprüft für Bern/Basel): Die Fehlerarten, die T0 abbauen soll – Kreuzungen, Gleis auf Gleis, lose Enden – entstehen im Pilot gar nicht erst, ohne einen einzigen Override. Das spricht für den Umbau. Das Risiko liegt in dem, was der Pilot noch nicht hat: Perrons und Nummern, der Anschluss an die Regionalpläne und die Rechenzeit grosser Knoten. Mit dem alten Kern baut T0 die 289 offenen Inventurstellen und 372 Override-Schlüssel nach Fehlerart im heutigen Code ab.</p>
-<p class="klein">Branch <code>pilot-sat</code> (Code nur in <code>pilot/</code>, main unverändert), Ergebnisse auf Branch <code>ergebnisse-pilot</code> aus Workflow <code>pilot</code>. Prüfungen: <code>grundpruefung.py</code> und <code>id_topologie.py</code> unverändert aus main; heutige Zahlen aus Workflow <code>seite</code>. Champ-du-Moulin heute: Bahnhofplan aus der Werkstatt NE (ohne ID-Schicht).</p>
-</div>
-</section>
+%%SCHLUSS%%
 </body>
 </html>
