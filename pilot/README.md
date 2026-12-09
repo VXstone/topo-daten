@@ -63,7 +63,7 @@ Spalte «P1» = was dieser Schritt tut (Gleise), «später» = Perrons/Nummern/S
 | 1.23 | Disused nicht | Zerlegung | Daten | ✓ | bleibt |
 | 1.24 | Hauptgleis aus Funktion | Zerlegung (Daten vor dem Löser) | bestimmt, welche Kanten Strecke sind (heute nur «ohne service») | teils | ja |
 | 1.25 | Gleis bleibt Gleis | hart | Mindestspalten waagrecht | ✓ | bleibt |
-| 2.1 | Weiche wie real | hart (längs) / Kosten (Seite) | Reihenfolge längs hart; Seite Kosten 400 (Daniel 22.11.: Seite in engen Knoten kein harter Fehler) | ✓ | bleibt |
+| 2.1 | Weiche wie real | hart (längs) / Kosten (Seite) | Reihenfolge längs hart; **Seite nur schwache Kosten unter der Ruhe** (Daniel 9.12.: «Weichenseite ist egal, besser es gibt schöne Pläne»; heute 400) | ✓ | ja (Gewicht senken) |
 | 2.2 | Spurwechsel eine Diagonale | hart | Kante Weiche–Weiche = eine Schräge; mehrteilige Ways ohne Weiche sind schon eine Kante | ✓ | bleibt |
 | 2.3 | Weichenstrasse | hart / Kosten | Schräge läuft durch, nähere Gleise zweigen ab | teils | ja (mit 1.9) |
 | 2.4 | DKW / Schere | hart | Kreuzung in der Mitte zweier Schrägen | ✓ | bleibt |
@@ -89,7 +89,7 @@ Spalte «P1» = was dieser Schritt tut (Gleise), «später» = Perrons/Nummern/S
 | 4.6 | Bündel zwischen zwei Plänen | Zerlegung | | teils | ja |
 | 4.7 | Nebengleise auf freier Strecke bleiben | Zerlegung | Anschlussweiche = kleines Fenster | ✓ | bleibt |
 | 4.8 | Wenige Kreuzungen | Kosten (+ hart 2.5) | | teils | ja |
-| 4.9 | Streckenlänge gestaucht, gleichmässig | Kosten | | teils | später |
+| 4.9 | Streckenlänge gestaucht, gleichmässig | Kosten | Länge je Strecke längs der Korridor-Achse als Variable, Ziel c0 + c1·km^p, Abweichung kostet; Halte gleichmässig verteilt | teils | **ja** (Teil B) |
 | 4.10 | Perimeter | Zerlegung | Umfang aus OSM | ✓ | bleibt |
 | 4.11 | Ein Bauweg | entfällt | ein Kern für Fenster und Region | ✓ | – |
 | 4.12 | Abgangswinkel statt Knick | Zeichnen | Winkel des Abgangs frei 20–75° | fehlt | ja (Korridor-Abgänge) |
@@ -101,7 +101,7 @@ Spalte «P1» = was dieser Schritt tut (Gleise), «später» = Perrons/Nummern/S
 | 5.2 | Keine unmotivierten Ecken | Kosten | Knick-Kosten | ✓ | bleibt |
 | 5.3 | Weniger S-Kurven | Kosten | neu gezählt: **Ebenenwechsel in Hauptgleisen** | teils | ja |
 | 5.4 | Parallele Bündel durch Knicke | Zeichnen | Gehrung | teils | ja (Region) |
-| 5.5 | Gleichmässiger Bahnhofsabstand | Kosten | Region | fehlt | später |
+| 5.5 | Gleichmässiger Bahnhofsabstand | Kosten | im Korridor: Abstand benachbarter Bahnhöfe ∝ gestauchte Distanz (Abweichung kostet, Daniel 9.12.) | fehlt | **ja** (Teil B) |
 | 5.6 | Kurze Bahnhöfe | Kosten | Breite | ✓ | bleibt |
 | 5.7 | Wenige Kreuzungen | Kosten | | ✓ | bleibt |
 | 5.8 | Lage nahe Karte | Kosten | Richtung je Korridor | ✓ | bleibt |
@@ -111,5 +111,5 @@ Spalte «P1» = was dieser Schritt tut (Gleise), «später» = Perrons/Nummern/S
 **Reihenfolge der Umsetzung in P1** (nach Daniels Okay zur Tabelle): (A) Fenster – Hauptgleis aus Funktion (1.24), Strecke als Fixpunkt hart
 (2.15/4.14), Reihenfolge hart nur Hauptgleise (0.2), Zwischengeraden/Weichenstrasse (1.9/2.3), Doppelspur (1.4), Zählung «Ebenenwechsel in
 Hauptgleisen» in `vergleich.py`; prüfen am P0-Trio. (B) Region – Korridore zuerst (4.15/1.27), Fenster auf der Achse leicht gekippt (4.4/1.3),
-Linie > 30° = seitlicher Abgang (2.15), Gleisfolge vom Nachbarn (4.1/4.5), Bündel über Abzweige (4.16), Kreuzung nur wo OSM kreuzt (2.5).
+Linie > 30° = seitlicher Abgang (2.15), Gleisfolge vom Nachbarn (4.1/4.5), Bündel über Abzweige (4.16), Kreuzung nur wo OSM kreuzt (2.5), Stauchung und gleichmässiger Bahnhofsabstand längs der Korridore (4.9/5.5, Daniel 9.12.).
 Kein Schalter nur für einen Ort, kein Override.
