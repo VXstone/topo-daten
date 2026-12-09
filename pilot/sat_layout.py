@@ -37,7 +37,8 @@ GEWICHT = dict(geo=1000,          # Reihenfolge quer zur Achse wie Geografie (je
                linie=30,          # offene Enden derselben Linie links und rechts auf gleicher Höhe (Strecke ist der Fixpunkt)
                dkw=40,            # Gleis zwischen Weiche und Kreuzung/DKW nicht als eine durchgehende Schräge (Schere)
                zwischen=15,       # Zwischengerade: Gleisstück mit Schräge an beiden Enden
-               breite=8, diag=1)
+               breite=8, diag=1,
+               verletzt=20000)    # P0T2: weiches Kantenpaar verletzt (nur in unlösbaren Fenstern, Befund)
 
 
 # ---------------------------------------------------------------- 1 Daten
@@ -61,7 +62,7 @@ def osm_laden(pfad):
 
 # ---------------------------------------------------------------- 2 Topologie
 class Graph:
-    def __init__(self, O, ways, knoten, rand_m=120.0):
+    def __init__(self, O, ways, knoten, rand_m=120.0, innen_menge=None):
         self.O = O
         S = [w for w in ways if w in O["W"] and O["WT"][w].get("railway") in ("rail", "narrow_gauge", "light_rail")]
         self.S = set(S)
@@ -76,6 +77,7 @@ class Graph:
         x0, x1 = min(p[0] for p in kp) - rand_m, max(p[0] for p in kp) + rand_m
         y0, y1 = min(p[1] for p in kp) - rand_m, max(p[1] for p in kp) + rand_m
         innen = lambda n: n in self.P and x0 <= self.P[n][0] <= x1 and y0 <= self.P[n][1] <= y1
+        if innen_menge is not None: innen = lambda n: n in self.P and n in innen_menge      # P0T2: Fenster aus der Region (pilot/region.py)
         # Nachbarschaft im Fenster (Stücke zwischen aufeinanderfolgenden inneren Knoten eines Ways)
         adj = collections.defaultdict(list)          # n -> [(m, way)]
         geschnitten = set()                         # innerer Knoten, dessen Way das Fenster verlässt
@@ -306,7 +308,9 @@ def _kreuzen_geo(G, i, j):
 
 
 # ---------------------------------------------------------------- 4 Layout (CP-SAT)
-def layout(G, zeit=60.0, log=False):
+def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False):
+    """weich: Kantenpaare (i, j), deren Übereinander-Bedingung verletzt werden darf (sehr teuer) – P0T2, wenn ein Fenster sonst
+    unlösbar ist; jede verletzte Stelle wird als Befund gemeldet (info['verletzt'])."""
     from ortools.sat.python import cp_model
     M = cp_model.CpModel()
     N, K = G.reihe, G.K
@@ -441,16 +445,26 @@ def layout(G, zeit=60.0, log=False):
                 """Endknoten von e strikt im Rangintervall von f_ (ohne gemeinsame Knoten)"""
                 return [n for n in (K[e]["a"], K[e]["b"]) if n not in gem and iv[f_][0] < R[n] < iv[f_][1]]
             o = M.NewBoolVar(f"u{i}_{j}")                 # o: i oben
+            ob, un = o, o.Not()
+            if (i, j) in weich or (j, i) in weich:
+                ok = M.NewBoolVar(f"ok{i}_{j}"); kosten.append(GEWICHT["verletzt"] * ok.Not()); G.weich_lit = getattr(G, "weich_lit", []) + [((i, j), ok)]
+                ob, un = M.NewBoolVar(""), M.NewBoolVar("")
+                for l2, l1 in ((ob, o), (un, o.Not())):
+                    M.AddBoolAnd([l1, ok]).OnlyEnforceIf(l2); M.AddBoolOr([l1.Not(), ok.Not()]).OnlyEnforceIf(l2.Not())
             if DIAG: aij = M.NewBoolVar(f"A{i}_{j}"); M.AddAssumption(aij); DIAGL[aij.Index()] = (i, j)
-            for e, f_, lit in (() if "paar" in AUS else ((i, j, o), (j, i, o.Not()))):
+            for e, f_, lit in (() if "paar" in AUS else ((i, j, ob), (j, i, un))):
                 # Abstand 1 halbe Ebene genügt: Gleisebenen sind gerade, also ergibt das zwischen zwei Gleisen immer 2;
                 # nur Kreuzungspunkte (ungerade) dürfen eine halbe Ebene neben einem Gleis liegen
                 nr = [rein[g].Not() for g in (e, f_) if g in rein]       # Bedingungen über L nur, wo das Gleis ein waagrechtes Stück hat
                 if "p1" not in AUS: M.Add(L[e] >= L[f_] + 1).OnlyEnforceIf([lit] + nr)
+                p2w = []
+                if weich_p2 and (ende_innen(e, f_) or ende_innen(f_, e)):     # P0T2: Endpunkt im Bereich des anderen Gleises darf (teuer) auf der falschen Seite liegen
+                    ok2 = M.NewBoolVar(""); kosten.append(GEWICHT["verletzt"] // 4 * ok2.Not()); p2w = [ok2]
+                    G.weich_p2 = getattr(G, "weich_p2", []) + [((e, f_), ok2)]
                 for n in (ende_innen(e, f_) if "p2" not in AUS else []):
-                    M.Add(y[n] >= L[f_] + 1).OnlyEnforceIf([lit] + ([rein[f_].Not()] if f_ in rein else []) + ([aij] if DIAG else []))
+                    M.Add(y[n] >= L[f_] + 1).OnlyEnforceIf([lit] + p2w + ([rein[f_].Not()] if f_ in rein else []) + ([aij] if DIAG else []))
                 for n in (ende_innen(f_, e) if "p2" not in AUS else []):
-                    M.Add(y[n] <= L[e] - 1).OnlyEnforceIf([lit] + ([rein[e].Not()] if e in rein else []) + ([aij] if DIAG else []))
+                    M.Add(y[n] <= L[e] - 1).OnlyEnforceIf([lit] + p2w + ([rein[e].Not()] if e in rein else []) + ([aij] if DIAG else []))
                 # reine Schräge: liegt ganz zwischen ihren Endpunkten – beide (ausser dem gemeinsamen) gegen das andere Gleis
                 if e in rein:
                     for n in (K[e]["a"], K[e]["b"]):
@@ -500,6 +514,7 @@ def layout(G, zeit=60.0, log=False):
     M.Minimize(sum(kosten))
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = zeit; S.parameters.num_workers = 8
     S.parameters.log_search_progress = log; S.parameters.random_seed = 1
+    if DIAG: S.parameters.cp_model_presolve = False; S.parameters.num_workers = 1      # Konfliktkern genauer (P0T2)
     t0 = time.time(); st = S.Solve(M)
     info = dict(status=S.StatusName(st), zeit_s=round(time.time() - t0, 1), kosten=S.ObjectiveValue() if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None,
                 schranke=S.BestObjectiveBound(), knoten=len(N), kanten=nk, paare=npaar, kreuzpaare=len(G.kreuzpaare))
@@ -508,6 +523,7 @@ def layout(G, zeit=60.0, log=False):
             info["konflikt"] = [DIAGL[a] for a in S.SufficientAssumptionsForInfeasibility() if a in DIAGL]
             G.diag_paare = info["konflikt"]
         return None, info
+    info["verletzt"] = [ij for ij, ok in getattr(G, "weich_lit", []) if not S.Value(ok)] + [ij for ij, ok in getattr(G, "weich_p2", []) if not S.Value(ok)]
     X = {n: S.Value(x[n]) for n in N}; Y = {n: S.Value(y[n]) for n in N}
     LL = {i: S.Value(L[i]) for i in range(nk)}
     return dict(x=X, y=Y, L=LL, breite=S.Value(breite)), info
@@ -551,9 +567,11 @@ def _rund(pts, r=6.0):
     return "".join(d)
 
 
-def zeichnen(G, Lo, titel):
+def zeichnen(G, Lo, titel, tf=None, teile_nur=False, ohne_pfeil=()):
+    """tf: Abbildung Fenster-px → Plan-px (P0T2: Fenster in der Region gedreht und verschoben); teile_nur: Bausteine als dict."""
     ymax = max(list(Lo["y"].values()) + list(Lo["L"].values())); ymin = min(list(Lo["y"].values()) + list(Lo["L"].values()))
-    px = _px(Lo, ymax)
+    px0 = _px(Lo, ymax)
+    px = (lambda p: tf(px0(p))) if tf else px0
     W = RAND * 2 + Lo["breite"] * SX; H = RAND * 2 + (ymax - ymin) * SY + 50
     pfade = collections.defaultdict(list); ids, pfeile, punkte, luecken, fluegel = [], [], [], [], []
     farbe = lambda k: BRAUN if k["meter"] else (GRUEN if k["haupt"] else SCHWARZ)
@@ -586,7 +604,7 @@ def zeichnen(G, Lo, titel):
         if t == "prellbock":
             k = G.K[G.inz[n][0]]
             punkte.append(f'<circle cx="{p[0]:.1f}" cy="{p[1]:.1f}" r="3.2" fill="{BRAUN if k["meter"] else SCHWARZ}"/>')
-        elif t == "offen":
+        elif t == "offen" and n not in ohne_pfeil:
             i = G.inz[n][0]; q = gez.get(i)
             if not q: continue
             s, v = (q[0], q[1]) if G.K[i]["a"] == n else (q[-1], q[-2])
@@ -626,6 +644,9 @@ def zeichnen(G, Lo, titel):
                 p1 = (c.x + o_[0], c.y + o_[1]); p2 = (d.x + o_[0], d.y + o_[1])
                 p3 = (d.x + o_[0] + 3 * v[0] + 3 * sgn * nr[0], d.y + o_[1] + 3 * v[1] + 3 * sgn * nr[1])
                 fluegel.append(f'<path data-fluegel="1" d="M{p0[0]:.1f},{p0[1]:.1f}L{p1[0]:.1f},{p1[1]:.1f}L{p2[0]:.1f},{p2[1]:.1f}L{p3[0]:.1f},{p3[1]:.1f}" stroke="{SCHWARZ}" stroke-width="1.2"/>')
+    if teile_nur:
+        G.netz = dict(knoten=netz_knoten)
+        return dict(pfade=pfade, luecken=luecken, fluegel=fluegel, pfeile=pfeile, punkte=punkte, ids=ids, gez=gez)
     teile = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" font-family="Fira Sans, Source Sans 3, Helvetica, Arial, sans-serif">',
              '<rect width="100%" height="100%" fill="#fff"/>', '<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
     # Hauptgleise zuletzt (oben), Lücken dazwischen

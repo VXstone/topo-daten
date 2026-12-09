@@ -3,6 +3,8 @@
 name: pilot
 on:
   workflow_dispatch:
+    inputs:
+      bahnhoefe: { description: "P0-Bahnhöfe neu rechnen (ja/nein)", default: "nein" }
   push:
     branches: [pilot-sat]
     paths: ["pilot/**", ".github/workflows/pilot.yml"]
@@ -15,14 +17,14 @@ jobs:
   pilot:
     if: github.ref == 'refs/heads/pilot-sat'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: |
           sudo apt-get install -y -q libcairo2 >/dev/null
-          pip install -q numpy scipy shapely svgpathtools cairosvg pillow ortools
+          pip install -q numpy scipy shapely svgpathtools cairosvg pillow ortools matplotlib
       - name: OSM-Daten (Release «daten») und heutige Pläne (Branch ergebnisse)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
@@ -36,6 +38,7 @@ jobs:
           done
           cp spurplan/werkstatt/ne/champ_du_moulin_spurplan.svg /tmp/heute/champ_du_moulin.svg
       - name: Layout rechnen (CP-SAT) und vergleichen
+        if: github.event.inputs.bahnhoefe == 'ja'
         run: |
           mkdir -p ergebnisse-pilot/plaene
           for s in champ_du_moulin konolfingen solothurn; do
@@ -43,6 +46,14 @@ jobs:
             cp /tmp/heute/$s.svg ergebnisse-pilot/plaene/${s}_heute.svg
           done
           python3 pilot/vergleich.py --osm /tmp/schweiz_bahn.json.gz --heute /tmp/heute --pilot ergebnisse-pilot/plaene --out ergebnisse-pilot | tee ergebnisse-pilot/vergleich.txt
+      - name: P0T2 Region Baden–Limmattal (Umfang aus OSM, Fenster einzeln, Anordnung, Prüfung)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release download vorbereitung -p dienststellen.csv.gz -D /tmp --clobber
+          mkdir -p ergebnisse-pilot/region
+          python3 pilot/region_umfang.py baden_limmattal --osm /tmp/schweiz_bahn.json.gz --dst /tmp/dienststellen.csv.gz --out ergebnisse-pilot/region | tee ergebnisse-pilot/region/umfang.log
+          python3 pilot/region.py baden_limmattal --osm /tmp/schweiz_bahn.json.gz --umfang ergebnisse-pilot/region/baden_limmattal_umfang.json --out ergebnisse-pilot/region --zeit 60 | tee ergebnisse-pilot/region/region.log
+          python3 pilot/vergleich.py --osm /tmp/schweiz_bahn.json.gz --region ergebnisse-pilot/region/baden_limmattal | tee ergebnisse-pilot/region/pruefung.txt
       - name: Ergebnisse auf Branch «ergebnisse-pilot»
         run: |
           mkdir -p /tmp/erg && cp -r ergebnisse-pilot /tmp/erg/
@@ -50,8 +61,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch -q origin ergebnisse-pilot || true
           if git rev-parse --verify origin/ergebnisse-pilot >/dev/null 2>&1; then git checkout -q -f -B ergebnisse-pilot origin/ergebnisse-pilot; else git checkout -q --orphan ergebnisse-pilot; git rm -rq --cached . || true; fi
-          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
-          cp -r /tmp/erg/ergebnisse-pilot .
+          # nur die neu gerechneten Teile ersetzen (P0-Bahnhöfe bleiben, wenn sie nicht neu gerechnet wurden)
+          for d in /tmp/erg/ergebnisse-pilot/*; do rm -rf "ergebnisse-pilot/$(basename $d)"; done
+          mkdir -p ergebnisse-pilot && cp -r /tmp/erg/ergebnisse-pilot/* ergebnisse-pilot/
           git add -A ergebnisse-pilot
           git commit -qm "Pilot SAT $(date -u +%Y-%m-%dT%H:%MZ) (${{ github.sha }})" || echo "keine Änderung"
           git push -q origin ergebnisse-pilot

@@ -1,0 +1,144 @@
+{
+ "_zweck": "Pilot P0T2 (Daniel 8.12.2026 22:43, schritte.json P0T2): Umfang der Region aus OSM. Bahnhöfe = SBB-Kürzel (Dienststellen), Strecken = Kürzel-Folgen (kürzester Weg auf Streckengleisen), Ränder = Randbahnhof + Richtung nach aussen + Meter Gleis über den Bahnhof hinaus. Kein Override.",
+ "titel": "Baden–Limmattal",
+ "mitte": [
+  47.45,
+  8.3
+ ],
+ "bahnhoefe": [
+  "TG",
+  "BD",
+  "WE",
+  "NHOF",
+  "LANG",
+  "HBLO",
+  "KLWW",
+  "KLW",
+  "MAEG",
+  "MELH",
+  "GMT",
+  "MEL",
+  "DAET",
+  "BDO",
+  "WUER",
+  "OF"
+ ],
+ "strecken": [
+  [
+   "TG",
+   "BD",
+   "WE",
+   "NHOF",
+   "KLW"
+  ],
+  [
+   "MAEG",
+   "MELH",
+   "KLW"
+  ],
+  [
+   "GMT",
+   "DAET",
+   "BDO",
+   "WE"
+  ],
+  [
+   "WE",
+   "WUER",
+   "OF"
+  ],
+  [
+   "WUER",
+   "KLW"
+  ]
+ ],
+ "raender": [
+  {
+   "abk": "TG",
+   "wohin": "Brugg",
+   "richtung": [
+    -0.94,
+    -0.34
+   ],
+   "rand_m": 450
+  },
+  {
+   "abk": "TG",
+   "wohin": "Koblenz",
+   "richtung": [
+    -0.3,
+    0.95
+   ],
+   "rand_m": 450
+  },
+  {
+   "abk": "MAEG",
+   "wohin": "Othmarsingen",
+   "richtung": [
+    -0.94,
+    -0.33
+   ],
+   "rand_m": 250
+  },
+  {
+   "abk": "KLW",
+   "wohin": "Dietikon/RBL",
+   "richtung": [
+    0.83,
+    -0.56
+   ],
+   "rand_m": 450
+  },
+  {
+   "abk": "OF",
+   "wohin": "Buchs-Dällikon",
+   "richtung": [
+    1.0,
+    0.05
+   ],
+   "rand_m": 300
+  }
+ ],
+ "ausschluss": [
+  {
+   "name": "RBL",
+   "mitte": [
+    47.4228,
+    8.3773
+   ],
+   "r": 1300
+  }
+ ],
+ "quer_m": 80,
+ "bahnhof_m": 450,
+ "lupen": [
+  [
+   "TG",
+   700
+  ],
+  [
+   "BD",
+   700
+  ],
+  [
+   "WE",
+   800
+  ],
+  [
+   "KLWW",
+   900
+  ],
+  [
+   "MELH",
+   700
+  ],
+  [
+   "MAEG",
+   600
+  ]
+ ],
+ "bahnhof_m_je": {
+  "TG": 1000
+ },
+ "_bahnhof_m_je": "Turgi: eigenes Gleis der Linie Koblenz ab Baden läuft vor Turgi bis ~900 m neben der Achse (gefunden 9.12. als Lücke)"
+}

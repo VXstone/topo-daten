@@ -67,6 +67,11 @@ def messen(svg, O, netz=None, gp_json=None, id_json=None):
 if __name__ == "__main__":
     arg = lambda k, d=None: sys.argv[sys.argv.index(k) + 1] if k in sys.argv else d
     O = IT.osm_laden(arg("--osm"))
+    if arg("--region"):            # P0T2: Regionalplan (kein heutiger Plan) messen
+        b = arg("--region"); r = messen(open(b + ".svg").read(), O, json.load(open(b + "_netz.json")))
+        json.dump(r, open(b + "_pruefung.json", "w"), ensure_ascii=False, indent=1)
+        print({**r["grund"], **r.get("id", {}), **{k: r[k] for k in ("knicke", "winkel", "zwischengeraden", "breite_px", "hoehe_px")}})
+        sys.exit(0)
     H, P, OUT = arg("--heute"), arg("--pilot"), arg("--out")
     os.makedirs(OUT, exist_ok=True)
     st = json.load(open(os.path.join(HERE, "stationen.json")))["stationen"]
