@@ -3,7 +3,7 @@
  "fenster": {
   "BD": {
    "status": "OPTIMAL",
-   "zeit_s": 19.1,
+   "zeit_s": 16.3,
    "kosten": 9385.0,
    "schranke": 9385.0,
    "knoten": 27,
@@ -43,8 +43,8 @@
   "KLWW": {
    "status": "FEASIBLE",
    "zeit_s": 180.0,
-   "kosten": 9795.0,
-   "schranke": 8556.0,
+   "kosten": 9940.0,
+   "schranke": 3794.0,
    "knoten": 53,
    "kanten": 65,
    "paare": 473,
@@ -89,7 +89,7 @@
   },
   "MAEG": {
    "status": "OPTIMAL",
-   "zeit_s": 8.9,
+   "zeit_s": 12.7,
    "kosten": 7053.0,
    "schranke": 7053.0,
    "knoten": 30,
@@ -108,7 +108,7 @@
   },
   "MEL": {
    "status": "OPTIMAL",
-   "zeit_s": 3.0,
+   "zeit_s": 3.9,
    "kosten": 10080.0,
    "schranke": 10080.0,
    "knoten": 26,
@@ -145,7 +145,7 @@
   },
   "TG": {
    "status": "OPTIMAL",
-   "zeit_s": 56.3,
+   "zeit_s": 56.0,
    "kosten": 2471.0,
    "schranke": 2471.0,
    "knoten": 35,
@@ -165,7 +165,7 @@
   },
   "WE": {
    "status": "OPTIMAL",
-   "zeit_s": 47.8,
+   "zeit_s": 24.7,
    "kosten": 2613.0,
    "schranke": 2613.0,
    "knoten": 36,
@@ -185,7 +185,7 @@
   },
   "WUER": {
    "status": "OPTIMAL",
-   "zeit_s": 0.1,
+   "zeit_s": 0.2,
    "kosten": 594.0,
    "schranke": 594.0,
    "knoten": 10,
@@ -205,8 +205,8 @@
  },
  "anordnung": {
   "status": "OPTIMAL",
-  "kosten": 108695.0,
-  "schranke": 108695.0,
+  "kosten": 106895.0,
+  "schranke": 106895.0,
   "fenster": 10,
   "buendel": 11
  },
@@ -214,7 +214,7 @@
   "Bündel LANG–MEL: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)",
   "Bündel MAEG–MEL: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)"
  ],
- "laufzeit_s": 361,
+ "laufzeit_s": 301,
  "umfang": {
   "ways": 400,
   "pruefung": [
@@ -246,64 +246,64 @@
   },
   "BDO": {
    "pos": [
-    233,
-    343
+    730,
+    840
    ],
    "drehung": -45
   },
   "KLWW": {
    "pos": [
-    1622,
-    1868
+    2033,
+    2313
    ],
    "drehung": -45
   },
   "LANG": {
    "pos": [
-    945,
-    1397
+    1222,
+    1894
    ],
    "drehung": 0
   },
   "MAEG": {
    "pos": [
-    -1585,
-    1869
+    -1036,
+    2314
    ],
    "drehung": 45
   },
   "MEL": {
    "pos": [
-    -882,
-    1234
+    -385,
+    1731
    ],
    "drehung": 45
   },
   "OF": {
    "pos": [
-    1623,
-    1167
+    2034,
+    1664
    ],
    "drehung": 45
   },
   "TG": {
    "pos": [
-    -883,
-    -1213
+    -386,
+    -716
    ],
    "drehung": -45
   },
   "WE": {
    "pos": [
-    724,
-    885
+    1221,
+    1382
    ],
    "drehung": -45
   },
   "WUER": {
    "pos": [
-    1354,
-    1233
+    1817,
+    1730
    ],
    "drehung": 0
   }
