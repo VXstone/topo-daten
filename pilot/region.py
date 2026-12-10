@@ -380,11 +380,16 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
     for g, f in F.items():
         for seite in ("L", "R"):
             ps = sorted((f.Lo["y"][p["knoten"]], i) for i, p in f.port.items() if p["seite"] == seite)
-            nr, vorher = 0, None
+            nr, vorher, lauf, extra = 0, None, [], 1000
             for _, i in ps:
                 k = R.ketten[i]; nb = next((x for x in (R.fen_von.get(k["a"]), R.fen_von.get(k["b"])) if x != g), None)
-                if vorher is not None and nb != vorher: nr += 1
-                lauf_id[(g, i)] = nr; vorher = nb
+                if vorher is not None and nb != vorher:
+                    if any((i, j) in R.osm_kreuzt for j in lauf):
+                        # REGELN 4.16: ein Gleis, das den Lauf in OSM überquert (Überwerfung, z. B. 698 bei Killwangen), teilt das
+                        # Bündel nicht – die Doppelspur bleibt ein Bündel, das querende Gleis läuft für sich
+                        lauf_id[(g, i)] = extra; extra += 1; continue
+                    nr += 1; lauf = []
+                lauf_id[(g, i)] = nr; vorher = nb; lauf.append(i)
     buendel = collections.defaultdict(list)
     for i in R.strecken:
         enden = [g for g in F if i in F[g].port]
@@ -404,9 +409,13 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
         sa = {i: (F[a].port[i]["r"][0] - ra[0]) * na[0] + (F[a].port[i]["r"][1] - ra[1]) * na[1] for i in ks}
         sb = {i: (F[b].port[i]["r"][0] - rb[0]) * nb[0] + (F[b].port[i]["r"][1] - rb[1]) * nb[1] for i in ks}
         sprung = max(abs(sa[i] - sb[i]) for i in ks)
+        spreiz = lambda s: max(s.values()) - min(s.values())
+        # Querversatz gleich am Ende a, wenn dort ein Gleis das Bündel in OSM überquert und es spreizt (Killwangen: 698 zwischen den
+        # 710-Gleisen) – die Doppelspur läuft dann im Normalabstand bis Wettingen (REGELN 4.16); sonst wie bisher am Ende b
+        jog_a = spreiz(sa) > spreiz(sb) + 12 and any((j, i) in R.osm_kreuzt for i in ks for j in F[a].port)
         if len(ks) > 1 and sorted(ks, key=lambda i: sa[i]) != sorted(ks, key=lambda i: sb[i]):
             befunde.append(f"Bündel {F[a].id}–{F[b].id}: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)")
-        l1 = M.NewIntVar(M0, B, ""); l3 = M.NewIntVar(M0 + int(sprung) + 10, B, "")
+        l1 = M.NewIntVar(M0 + (int(sprung) + 10 if jog_a else 0), B, ""); l3 = M.NewIntVar(M0 + (0 if jog_a else int(sprung) + 10), B, "")
         # m = Pb − l3·eb − Pa − l1·da  (Mittelstück), als lineare Ausdrücke je Komponente
         def m_dot(u):
             return lin([(u[0], X[b]), (u[1], Y[b]), (-u[0], X[a]), (-u[1], Y[a]),
@@ -448,7 +457,7 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
         if hal: M.Add(laenge >= SK * HALT_PX * (len(hal) + 1)); soll = max(soll, HALT_PX * (len(hal) + 1))
         ab = M.NewIntVar(0, B, ""); M.Add(SK * ab >= laenge - int(SK * soll)); M.Add(SK * ab >= int(SK * soll) - laenge)
         kosten.append(GEW_R["laenge"] * ab)
-        BU.append(dict(a=a, b=b, da=da, db=db, ende_b=eb, ks=ks, ra=ra, rb=rb, sa=sa, sb=sb, l1=l1, l3=l3, halte=hal,
+        BU.append(dict(a=a, b=b, da=da, db=db, ende_b=eb, ks=ks, jog_a=jog_a, ra=ra, rb=rb, sa=sa, sb=sb, l1=l1, l3=l3, halte=hal,
                        knick=knick, achse=achse, soll=soll, km=km))
     # Fenster überlappen nicht: je Paar getrennt längs einer der Achsrichtungen beider Fenster oder waagrecht/senkrecht
     # (gedrehte Fenster nicht als umschreibendes Rechteck – sonst stehen Fenster auf einer 45°-Achse weit auseinander)
@@ -571,10 +580,16 @@ def zeichnen_region(R, F, A, titel):
             pa = F[a].tf(Xa, Ya)(F[a].px0((F[a].Lo["x"][F[a].port[i]["knoten"]], F[a].Lo["y"][F[a].port[i]["knoten"]])))
             pb = F[b].tf(Xb, Yb)(F[b].px0((F[b].Lo["x"][F[b].port[i]["knoten"]], F[b].Lo["y"][F[b].port[i]["knoten"]])))
             sa, sb = bu["sa"][i], bu["sb"][i]
-            q = _versatz(mitte, sa)
-            if abs(sa - sb) > 0.5:          # Querversatz am Ende b: Schräge vor dem Einlaufen
-                ds = abs(sa - sb); last = q[-1]
-                q = q[:-1] + [(last[0] - eb[0] * (ds + 12), last[1] - eb[1] * (ds + 12)), (q3[0] + nb[0] * sb - eb[0] * 12, q3[1] + nb[1] * sb - eb[1] * 12)]
+            ds = abs(sa - sb)
+            if bu.get("jog_a") and ds > 0.5:      # Querversatz am Ende a: gleich nach dem Ausfahren
+                da_ = bu["da"]; na_ = (-da_[1], da_[0]); q0 = mitte[0]; q = _versatz(mitte, sb)
+                q = [q[0], (q0[0] + na_[0] * sa + da_[0] * 12, q0[1] + na_[1] * sa + da_[1] * 12),
+                     (q[0][0] + da_[0] * (ds + 12), q[0][1] + da_[1] * (ds + 12))] + q[1:]
+            else:
+                q = _versatz(mitte, sa)
+                if ds > 0.5:          # Querversatz am Ende b: Schräge vor dem Einlaufen
+                    last = q[-1]
+                    q = q[:-1] + [(last[0] - eb[0] * (ds + 12), last[1] - eb[1] * (ds + 12)), (q3[0] + nb[0] * sb - eb[0] * 12, q3[1] + nb[1] * sb - eb[1] * 12)]
             q = [pa] + q[1:-1] + [pb] if len(q) > 2 else [pa, pb]
             farbe, br = (SL.GRUEN, 3.6) if k["haupt"] else (SL.SCHWARZ, 1.6)
             teile[(farbe, br)].append(SL._rund(q, r=10))
