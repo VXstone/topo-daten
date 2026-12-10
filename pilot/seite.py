@@ -66,7 +66,7 @@ for s in REIHE:
         v.update(VG.ebenenwechsel(open(os.path.join(VOR, "plaene", s + ".svg")).read()))
     ew = lambda r: r.get("ebenenwechsel_haupt") if r else None
     kpis.append(f'<div class="kpi"><div class="kn">{html.escape(e["name"])}</div><div class="kz"><span class="alt">{ew(v) if v else ew(h)}</span>'
-                f'<span class="pf">→</span><span class="neu">{ew(p)}</span></div><div class="kl">Ebenenwechsel in Hauptgleisen {"vorher → P1" if v else "heute → Pilot"}'
+                f'<span class="pf">→</span><span class="neu">{ew(p)}</span></div><div class="kl">Ebenenwechsel in Hauptgleisen {"vorher → P2" if v else "heute → Pilot"}'
                 f' (heute {ew(h)}) · Topologie-Befunde {topo(p)}</div></div>')
     zeilen = [f"<tr><td><b>Ebenenwechsel in Hauptgleisen</b> <span class='code'>Ringe</span></td>{zelle3(ew(h), ew(v), ew(p))}</tr>"]
     for k in PRUEF:
@@ -75,22 +75,26 @@ for s in REIHE:
     zeilen.append(f"<tr><td>Knicke (Ecken ≥ 10°)</td>{zelle3(wert(h, 'knicke'), wert(v, 'knicke'), wert(p, 'knicke'))}</tr>")
     zeilen.append(f"<tr><td>verschiedene Schrägen</td>{zelle3(wert(h, 'winkel'), wert(v, 'winkel'), wert(p, 'winkel'))}</tr>")
     zeilen.append(f"<tr><td>Planbreite px</td>{zelle3(wert(h, 'breite_px'), wert(v, 'breite_px'), wert(p, 'breite_px'))}</tr>")
+    if v is not None and "perrons" not in v: v.update(VG.perron_mass(open(os.path.join(VOR, "plaene", s + ".svg")).read()))
+    zeilen.append(f"<tr class='sep'><td><b>Perrons</b> (Balken)</td>{zelle3(wert(h, 'perrons'), wert(v, 'perrons'), wert(p, 'perrons'))}</tr>")
+    zeilen.append(f"<tr><td>Perron auf einem Gleis <span class='code'>1.7</span></td>{zelle3(wert(h, 'perron_auf_gleis'), wert(v, 'perron_auf_gleis'), wert(p, 'perron_auf_gleis'))}</tr>")
+    zeilen.append(f"<tr><td>Gleisnummern (davon «?»)</td><td class='n'>{wert(h, 'gleisnummern')}</td><td class='n'>{wert(v, 'gleisnummern')}</td><td class='n'>{wert(p, 'gleisnummern')} ({wert(p, 'gleis_fragezeichen')})</td></tr>")
     loeser = (f"Löser: {'optimal' if lo.get('status') == 'OPTIMAL' else 'gute Lösung, nicht bewiesen optimal'} in {lo.get('zeit_s')} s · "
               f"{lo.get('knoten')} Knoten, {lo.get('kanten')} Gleisstücke, davon {lo.get('strecke_kanten', '–')} Strecke (Fixpunkt)")
     if lo.get("strecke_hart"):
         loeser += f" · Strecke hart unlösbar, als Kosten gerechnet – verletzt: {html.escape(', '.join(lo.get('strecke_verletzt') or []) or 'keine')}"
     hq = "ID-Prüfung nicht möglich (Plan ohne ID-Schicht)" if h and not h.get("id") else "Zahlen heute aus Workflow seite"
-    fig_v = (f'<figure><figcaption>vorher (P1 Teil A) – gleich wie oben</figcaption><div class="plan">{svg(s + ".svg", os.path.join(VOR, "plaene"))}</div></figure>'
+    fig_v = (f'<figure><figcaption>vorher (P1, nur Gleise)</figcaption><div class="plan">{svg(s + ".svg", os.path.join(VOR, "plaene"))}</div></figure>'
              if v else "")
     abschnitte.append(f'''<section class="band st" id="{s.replace('_', '-')}">
 <h2>{html.escape(e["name"])}</h2>
 <div class="zwei"><div class="plaene">
-<figure><figcaption>Pilot P1 – nur Gleise (Teil B ändert Bahnhofpläne nicht)</figcaption><div class="plan">{svg(s + ".svg")}</div></figure>
+<figure><figcaption>Pilot P2 Teil A – mit Perrons und Gleisnummern</figcaption><div class="plan">{svg(s + ".svg")}</div></figure>
 {fig_v}
 <figure><figcaption>Heute (main, live)</figcaption><div class="plan">{svg(s + "_heute.svg")}</div></figure>
 </div>
-<div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">heute</th><th class="n">vorher</th><th class="n">P1</th></tr></thead><tbody>{"".join(zeilen)}</tbody></table>
-<p class="klein">Orange Ringe: Ebenenwechsel eines Hauptgleises ohne eigenen Abzweig. Violette Kästchen: Zwischengerade (waagrechtes Stück unter 40 px zwischen zwei Schrägen). Farbe der P1-Zahl: grün besser, rot schlechter als vorher. {loeser}. {hq}.</p></div></div></section>''')
+<div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">heute</th><th class="n">vorher</th><th class="n">P2</th></tr></thead><tbody>{"".join(zeilen)}</tbody></table>
+<p class="klein">Orange Ringe: Ebenenwechsel eines Hauptgleises ohne eigenen Abzweig. Violette Kästchen: Zwischengerade (waagrechtes Stück unter 40 px zwischen zwei Schrägen). Farbe der P2-Zahl: grün besser, rot schlechter als vorher (P1). Grüne Balken: Perrons (80 px), Zahl auf dem Gleis: Gleisnummer (SBB vor OSM). {loeser}. {hq}.</p></div></div></section>''')
 
 # P0T2/P1: Region Baden–Limmattal (eigener Abschnitt, falls gerechnet), vorher (P0T2) und P1
 RG = os.path.join(E, "region")
@@ -107,6 +111,10 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
     zeilen += (f"<tr class='sep'><td>Zwischengeraden (&lt; 40 px) <span class='code'>Kästchen</span></td>{zelle(wert(rv, 'zwischengeraden'), wert(r, 'zwischengeraden'))}</tr>"
                f"<tr><td>Knicke (Ecken ≥ 10°)</td>{zelle(wert(rv, 'knicke'), wert(r, 'knicke'))}</tr>"
                f"<tr><td>verschiedene Schrägen</td>{zelle(wert(rv, 'winkel'), wert(r, 'winkel'))}</tr>")
+    if rv is not None and "perrons" not in rv: rv.update(VG.perron_mass(open(os.path.join(RV, "baden_limmattal.svg")).read()))
+    zeilen += (f"<tr class='sep'><td><b>Perrons</b> (Balken)</td>{zelle(wert(rv, 'perrons'), wert(r, 'perrons'))}</tr>"
+               f"<tr><td>Perron auf einem Gleis <span class='code'>1.7</span></td>{zelle(wert(rv, 'perron_auf_gleis'), wert(r, 'perron_auf_gleis'))}</tr>"
+               f"<tr><td>Gleisnummern (davon «?»)</td><td class='n'>{wert(rv, 'gleisnummern')}</td><td class='n'>{wert(r, 'gleisnummern')} ({wert(r, 'gleis_fragezeichen')})</td></tr>")
     fen = "".join(f"<tr><td>{html.escape(k)}</td><td class='n'>{v['knoten']}</td><td>{'optimal' if v['status'] == 'OPTIMAL' else ('gute Lösung' if v['status'] == 'FEASIBLE' else v['status'])}, {v['zeit_s']} s</td>"
                   f"<td class='n {'schlecht' if (v.get('verletzt') or v.get('strecke_verletzt')) else ''}'>{len(v.get('verletzt') or []) + len(v.get('strecke_verletzt') or [])}</td></tr>" for k, v in sorted(lo["fenster"].items()))
     bef = "".join(f"<li>{html.escape(b)}</li>" for b in lo.get("befunde", []))
@@ -121,22 +129,22 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
     kpis.append(f'<div class="kpi"><div class="kn">Region Baden–Limmattal</div><div class="kz">'
                 + (f'<span class="alt">{wert(rv, "ebenenwechsel_haupt")}</span><span class="pf">→</span>' if rv else "")
                 + f'<span class="neu">{wert(r, "ebenenwechsel_haupt")}</span></div>'
-                f'<div class="kl">Ebenenwechsel in Hauptgleisen {"vorher → P1" if rv else ""} · Topologie-Befunde {topo_r}</div></div>')
-    fig_v = (f'<figure><figcaption>vorher (P1 Teil A)</figcaption><div class="plan">{rsvg_(RV)}</div></figure>' if rv else "")
+                f'<div class="kl">Ebenenwechsel in Hauptgleisen {"vorher → P2" if rv else ""} · Topologie-Befunde {topo_r}</div></div>')
+    fig_v = (f'<figure><figcaption>vorher (P1, nur Gleise)</figcaption><div class="plan">{rsvg_(RV)}</div></figure>' if rv else "")
     abschnitte.append(f'''<section class="band st" id="region">
 <h2>Region Baden–Limmattal</h2>
-<p>Teil B ordnet die Region neu: zuerst die Achsen (710 Turgi–Baden–Wettingen–Killwangen, 650 Mägenwil–Mellingen–Langacher,
-703 Baden Oberstadt–Würenlos–Otelfingen), jedes Bahnhofsfenster liegt in der Richtung seiner Achse (15°-Raster statt 45°-Drehung), Strecken
-auf einer Achse laufen gerade durch, abgehende Linien mit freiem Winkel bis 75°, Gleisfolge am Anschluss vom Nachbarn, Länge gestaucht nach
-km. «vorher» = Teil A. Umfang aus OSM, nur Gleise.</p>
+<p>P2 Teil A setzt in jedes Bahnhofsfenster die Perrons (OSM-Perronflächen, sonst SBB-Perronkante) und die Gleisnummern (SBB vor OSM,
+REGELN 1.20). Ein Perron ist ein Balken von 80 px auf dem geraden Stück seines Gleises; auf seiner Seite darf kein anderes Gleis näher als
+anderthalb Gleisabstände liegen, ein Mittelperron hat die zwei Gleise zwei Gleisabstände auseinander. «vorher» = P1 (nur Gleise). Halte ohne
+Weiche auf der Strecke (Neuenhof, Dättwil, Mellingen Heitersberg) haben noch keinen Perron.</p>
 <p class="zhinweis">Zoomen: Knöpfe oben rechts im Plan, Doppelklick, ziehen zum Verschieben; ⛶ öffnet den Plan gross (dort auch Mausrad), Esc schliesst.</p>
 <div class="zwei"><div class="plaene">
-<figure><figcaption>Pilot P1 Teil B – Regionalplan</figcaption><div class="plan">{rsvg_(RG)}</div></figure>
+<figure><figcaption>Pilot P2 Teil A – Regionalplan mit Perrons</figcaption><div class="plan">{rsvg_(RG)}</div></figure>
 {fig_v}
 <figure><figcaption>OSM – Umfang der Region</figcaption><div class="plan"><img src="region/baden_limmattal_umfang.png" alt="OSM-Karte des Umfangs" style="width:100%"></div></figure>
 <figure><figcaption>OSM – Knoten im Detail</figcaption><div class="plan"><img src="region/baden_limmattal_lupen.png" alt="OSM-Lupen der Knoten" style="width:100%"></div></figure>
 </div>
-<div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">vorher</th><th class="n">P1</th></tr></thead><tbody>{zeilen}</tbody></table>
+<div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">vorher</th><th class="n">P2</th></tr></thead><tbody>{zeilen}</tbody></table>
 <table><thead><tr><th>Fenster</th><th class="n">Knoten</th><th>Löser</th><th class="n">verletzt</th></tr></thead><tbody>{fen}</tbody></table>
 <p class="klein">«verletzt»: Bedingungen, die ein Fenster nur als Kosten erfüllen konnte (Gleisende auf der falschen Seite, Strecke nicht gerade an einer Weiche).</p>
 <ul class="klein">{bef}</ul></div></div></section>''')

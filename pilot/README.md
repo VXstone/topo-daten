@@ -157,3 +157,18 @@ Offen nach Teil B: 4 der 5 GS sind echte OSM-Kreuzungen (Nationalbahn unter der 
 aber auf der Strecke statt an der Brücke gezeichnet; 1 GS am Port Killwangen (698 über ein Fenstergleis). Lange Strecke Langacher–Mellingen
 (Achse 650 bei 15° gegen Achse 710 bei −45°, Geografie ab 1,5 km hart). 4.16 (Bündel über Abzweige) nur teils: getrennte Läufe statt Spreizung.
 Killwangen bleibt nur mit 1 weicher Bedingung lösbar (Löserzeit-abhängig).
+
+## P2 Teil A – Perrons und Gleisnummern (10.12.2026 abends, `schritte.json` P2)
+`perrons.py`, aufgerufen aus `sat_layout.richtung` (finden), `layout` (Bedingungen) und `zeichnen` – gleich für Bahnhofplan und Regionsfenster:
+- **Finden** (REGELN 1.17): OSM `railway=platform` (ohne disused) im Fenster; ein Gleis wird bedient, wenn es ≥ 15 m höchstens 3,5 m neben dem
+  Perronrand läuft (wie `perron_inventar.py`), mit Seite (oben/unten nach Kantenrichtung). Nur Hauptgleise oder Gleise mit SBB-Eintrag
+  (`gleisnummern.json`) sind Perrongleise. Gleis mit SBB-Perronkante (gleiche Nummer) ohne OSM-Fläche → Seitenperron auf der Seite der Kante.
+  Unten + oben bedient → Mittelperron (ein Balken), sonst Seitenperron je Gleisseite.
+- **Bedingungen**: Balken [lo, hi] ≥ 12 Spalten (84 px, 1.18) auf dem waagrechten Stück; Perronseite hart frei (1.7): jede andere Kante ganz
+  links/rechts oder ganz jenseits (Seitenperron ≥ 3 halbe Ebenen, Mittelperron Gleise ≥ 4 halbe Ebenen auseinander, mehr kostet 60 je halbe Ebene).
+- **Nummern** (1.20): SBB (`gleisnummern.json`, Release vorbereitung) > OSM `railway:track_ref` in Gleisnummernform; nur Perrongleise; Fenster
+  mit einem Perrongleis ohne Nummer; sonst «?». **Zeichnen**: Balken 8 px (`data-perron`), Nummer auf weissem Schild in der Perronmitte.
+- `vergleich.py`: Perrons, Perron auf Gleis, Gleisnummern. Ergebnis P1 → P2: Perron auf Gleis überall 0; Trio Topologie gleich; Konolfingen
+  Ebenenwechsel 4 → 6, Zwischengeraden 2 → 3; Solothurn Zwischengeraden 3 → 4; Region Ebenenwechsel 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen).
+  Wartet auf Daniels Entscheid (Artefakt v11 «Deine Frage vor Teil B»). Offen: Halte auf der Strecke ohne Perron; Mellingen/Baden Oberstadt
+  nur SBB Hilfs-/Dienstkante.
