@@ -3,6 +3,7 @@ import html, json, os, re, sys
 
 E, AUS = sys.argv[1], sys.argv[2]
 VOR = sys.argv[3] if len(sys.argv) > 3 else None          # P1: Stand vor dem Schritt (seit Teil B: vorher_teil_a), für Vorher/Nachher
+VOR2 = sys.argv[4] if len(sys.argv) > 4 else None         # P2 Teil B: Zwischenstand Teil A (vorher_p2a) für die Planlängen
 V = json.load(open(os.path.join(E, "vergleich.json")))
 P = os.path.join(E, "plaene")
 VV = json.load(open(os.path.join(VOR, "vergleich.json"))) if VOR else {}
@@ -57,6 +58,19 @@ def zelle(a, b):
     return f'<td class="n">{a}</td><td class="n {cls}">{b}</td>'
 
 
+_OC = []
+def _O():
+    if not _OC:
+        import sat_layout as SL_
+        _OC.append(SL_.osm_laden(os.environ.get("PILOT_OSM", "/tmp/schweiz_bahn.json.gz")))
+    return _OC[0]
+_UF = os.path.join(E, "region", "baden_limmattal_umfang.json")
+R_N = {}
+if os.path.exists(_UF):
+    _u = json.load(open(_UF)); _lo = json.load(open(os.path.join(E, "region", "baden_limmattal_layout.json")))
+    for fid in _lo.get("fenster", {}):
+        b_ = fid.split("_")[0]
+        R_N[fid] = _u.get("bahnhoefe", {}).get(b_, {}).get("name", fid)
 kpis, abschnitte = [], []
 PRUEF = ["GS", "GG", "GE", "GGk", "GGv", "HT1", "HT2", "HT3", "HT4", "HT5", "GW", "GP", "GQ", "GT"]
 for s in REIHE:
@@ -74,7 +88,8 @@ for s in REIHE:
     zeilen.append(f"<tr class='sep'><td>Zwischengeraden (&lt; 40 px) <span class='code'>Kästchen</span></td>{zelle3(wert(h, 'zwischengeraden'), wert(v, 'zwischengeraden'), wert(p, 'zwischengeraden'))}</tr>")
     zeilen.append(f"<tr><td>Knicke (Ecken ≥ 10°)</td>{zelle3(wert(h, 'knicke'), wert(v, 'knicke'), wert(p, 'knicke'))}</tr>")
     zeilen.append(f"<tr><td>verschiedene Schrägen</td>{zelle3(wert(h, 'winkel'), wert(v, 'winkel'), wert(p, 'winkel'))}</tr>")
-    zeilen.append(f"<tr><td>Planbreite px</td>{zelle3(wert(h, 'breite_px'), wert(v, 'breite_px'), wert(p, 'breite_px'))}</tr>")
+    va = ((json.load(open(os.path.join(VOR2, "vergleich.json"))) if VOR2 else {}).get(s) or {}).get("pilot")
+    zeilen.append(f"<tr><td><b>Planlänge px</b> (Teil A: {wert(va, 'breite_px') if va else '–'})</td>{zelle3(wert(h, 'breite_px'), wert(v, 'breite_px'), wert(p, 'breite_px'))}</tr>")
     if v is not None and "perrons" not in v: v.update(VG.perron_mass(open(os.path.join(VOR, "plaene", s + ".svg")).read()))
     zeilen.append(f"<tr class='sep'><td><b>Perrons</b> (Balken)</td>{zelle3(wert(h, 'perrons'), wert(v, 'perrons'), wert(p, 'perrons'))}</tr>")
     zeilen.append(f"<tr><td>Perron auf einem Gleis <span class='code'>1.7</span></td>{zelle3(wert(h, 'perron_auf_gleis'), wert(v, 'perron_auf_gleis'), wert(p, 'perron_auf_gleis'))}</tr>")
@@ -89,7 +104,7 @@ for s in REIHE:
     abschnitte.append(f'''<section class="band st" id="{s.replace('_', '-')}">
 <h2>{html.escape(e["name"])}</h2>
 <div class="zwei"><div class="plaene">
-<figure><figcaption>Pilot P2 Teil A – mit Perrons und Gleisnummern</figcaption><div class="plan">{svg(s + ".svg")}</div></figure>
+<figure><figcaption>Pilot P2 Teil B – gestaucht, mit Perrons</figcaption><div class="plan">{svg(s + ".svg")}</div></figure>
 {fig_v}
 <figure><figcaption>Heute (main, live)</figcaption><div class="plan">{svg(s + "_heute.svg")}</div></figure>
 </div>
@@ -118,6 +133,24 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
     fen = "".join(f"<tr><td>{html.escape(k)}</td><td class='n'>{v['knoten']}</td><td>{'optimal' if v['status'] == 'OPTIMAL' else ('gute Lösung' if v['status'] == 'FEASIBLE' else v['status'])}, {v['zeit_s']} s</td>"
                   f"<td class='n {'schlecht' if (v.get('verletzt') or v.get('strecke_verletzt')) else ''}'>{len(v.get('verletzt') or []) + len(v.get('strecke_verletzt') or [])}</td></tr>" for k, v in sorted(lo["fenster"].items()))
     bef = "".join(f"<li>{html.escape(b)}</li>" for b in lo.get("befunde", []))
+    # P2 Teil B (REGELN 5.6/4.9): Planlänge je Bahnhof – Weichen bis Prellböcke längs der Fensterachse, P1 · Teil A · Teil B
+    def _pl(ordner):
+        if not ordner: return {}
+        q = os.path.join(ordner, "baden_limmattal_pruefung.json")
+        r_ = json.load(open(q)) if os.path.exists(q) else {}
+        if "planlaenge" not in r_ and os.path.exists(os.path.join(ordner, "baden_limmattal.svg")):
+            import sat_layout as SL_, id_topologie as IT_
+            uf = os.path.join(RG, "baden_limmattal_umfang.json")
+            r_["planlaenge"] = VG.planlaengen(open(os.path.join(ordner, "baden_limmattal.svg")).read(), _O(), json.load(open(uf)),
+                                              json.load(open(os.path.join(ordner, "baden_limmattal_layout.json"))))
+        return r_.get("planlaenge", {})
+    pl1, pla, plb = _pl(RV), _pl(os.path.join(VOR2, "region") if VOR2 else None), _pl(RG)
+    namen = {k: R_N.get(k, k) for k in plb}
+    plz = "".join(f"<tr><td>{html.escape(namen[k])}</td><td class='n'>{pl1.get(k, '–')}</td><td class='n'>{pla.get(k, '–')}</td>"
+                  f"<td class='n {'gut' if isinstance(pl1.get(k), int) and plb[k] < pl1[k] else ('schlecht' if isinstance(pl1.get(k), int) and plb[k] > pl1[k] else '')}'>{plb[k]}</td></tr>"
+                  for k in sorted(plb, key=lambda k: -plb[k]))
+    plz += (f"<tr class='sep'><td><b>Summe</b></td><td class='n'>{sum(pl1.values()) if pl1 else '–'}</td><td class='n'>{sum(pla.values()) if pla else '–'}</td>"
+            f"<td class='n'><b>{sum(plb.values())}</b></td></tr>")
     def rsvg_(ordner):
         t = open(os.path.join(ordner, "baden_limmattal.svg")).read()
         orte = VG.ebenenwechsel(t)["ebenenwechsel_orte"]
@@ -139,12 +172,14 @@ anderthalb Gleisabstände liegen, ein Mittelperron hat die zwei Gleise zwei Glei
 Weiche auf der Strecke (Neuenhof, Dättwil, Mellingen Heitersberg) haben noch keinen Perron.</p>
 <p class="zhinweis">Zoomen: Knöpfe oben rechts im Plan, Doppelklick, ziehen zum Verschieben; ⛶ öffnet den Plan gross (dort auch Mausrad), Esc schliesst.</p>
 <div class="zwei"><div class="plaene">
-<figure><figcaption>Pilot P2 Teil A – Regionalplan mit Perrons</figcaption><div class="plan">{rsvg_(RG)}</div></figure>
+<figure><figcaption>Pilot P2 Teil B – Regionalplan gestaucht, mit Perrons</figcaption><div class="plan">{rsvg_(RG)}</div></figure>
 {fig_v}
 <figure><figcaption>OSM – Umfang der Region</figcaption><div class="plan"><img src="region/baden_limmattal_umfang.png" alt="OSM-Karte des Umfangs" style="width:100%"></div></figure>
 <figure><figcaption>OSM – Knoten im Detail</figcaption><div class="plan"><img src="region/baden_limmattal_lupen.png" alt="OSM-Lupen der Knoten" style="width:100%"></div></figure>
 </div>
 <div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">vorher</th><th class="n">P2</th></tr></thead><tbody>{zeilen}</tbody></table>
+<table><thead><tr><th>Planlänge je Bahnhof (px)</th><th class="n">P1</th><th class="n">Teil A</th><th class="n">Teil B</th></tr></thead><tbody>{plz}</tbody></table>
+<p class="klein">Planlänge: von der ersten bis zur letzten Weiche bzw. zum letzten Prellbock des Bahnhofs, längs seiner Achse. Grün kürzer, rot länger als P1.</p>
 <table><thead><tr><th>Fenster</th><th class="n">Knoten</th><th>Löser</th><th class="n">verletzt</th></tr></thead><tbody>{fen}</tbody></table>
 <p class="klein">«verletzt»: Bedingungen, die ein Fenster nur als Kosten erfüllen konnte (Gleisende auf der falschen Seite, Strecke nicht gerade an einer Weiche).</p>
 <ul class="klein">{bef}</ul></div></div></section>''')

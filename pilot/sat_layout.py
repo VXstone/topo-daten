@@ -45,7 +45,7 @@ GEWICHT = dict(geo_haupt=400,     # Reihenfolge quer zur Achse wie Geografie: zw
                zwischen_haupt=150,  # Zwischengerade (Schräge an beiden Enden) in einem Hauptgleis – mehr als ein Knick (1.9)
                zwischen=40,       # … in einem Nebengleis
                doppelspur=150,
-               zwischengerade=200,  # P2 Teil B: waagrechtes Stück < 40 px zwischen zwei Schrägen (auch über eine Weiche, 1.9)    # je halbe Ebene, die zwei Gleise einer Doppelspur weiter als 1 Ebene auseinander liegen (1.4)
+               zwischengerade=100,  # P2 Teil B: waagrechtes Stück < 40 px zwischen zwei Schrägen (auch über eine Weiche, 1.9)    # je halbe Ebene, die zwei Gleise einer Doppelspur weiter als 1 Ebene auseinander liegen (1.4)
                breite=25, diag=1,  # P2 Teil B: Planlänge (5.6) schwerer als vorher (8), Daniel 10.12. «Längenentwicklung»
                strecke_weich=5000,  # P1: Strecke-Fixpunkt verletzt – nur in Fenstern, die sonst unlösbar sind (Befund)
                verletzt=20000)    # P0T2: weiches Kantenpaar verletzt (nur in unlösbaren Fenstern, Befund)
@@ -506,6 +506,12 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
             M.Add(L[i] == y[s_]).OnlyEnforceIf(rein[i])
             E_[i] = M.NewIntVar(-YM, YM, f"E{i}")
             M.Add(E_[i] == y[c_]).OnlyEnforceIf(rein[i]); M.Add(E_[i] == L[i]).OnlyEnforceIf(rein[i].Not())
+        if len(kz) == 2 and "kreuzrein" not in A_:
+            # P2 Teil B (REGELN 1.9, Wettingen): Gleis zwischen zwei Kreuzungen darf eine durchgehende Schräge sein – ein Spurwechsel
+            # über mehrere Gleise ist eine Gerade, keine Treppe mit Zwischengeraden; die Kreuzungen sehen dann das andere Ende (Vk)
+            rein[i] = M.NewBoolVar(f"r{i}")
+            M.Add(x[b] - x[a] == dl[i] + dr[i]).OnlyEnforceIf(rein[i])
+            M.Add(L[i] == y[a]).OnlyEnforceIf(rein[i]); M.Add(dr[i] >= 1).OnlyEnforceIf(rein[i])
         if len(kz) == 1:
             rein[i] = M.NewBoolVar(f"r{i}"); c_ = kz[0]; s_ = b if c_ == a else a
             M.Add(x[b] - x[a] == dl[i] + dr[i]).OnlyEnforceIf(rein[i])
@@ -558,6 +564,17 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
     def _par(v, r):
         h_ = M.NewIntVar(-YM, YM, ""); M.Add(v == 2 * h_ + r)
     glit, kzv = {}, {}                                          # (Weiche, Ast) -> «Ast gerade»; Kreuzung -> (sch, hp, Paar 1)
+    L_alle = L
+    def Vk(n_):
+        """Sicht der Kreuzung n_ auf ihre Kanten: Gleisebene L, bei einer reinen Schräge die Höhe ihres anderen Endes (P2 Teil B)"""
+        d_ = {}
+        for e in G.inz.get(n_, []):
+            if e not in rein: d_[e] = L_alle[e]; continue
+            ande = K[e]["b"] if K[e]["a"] == n_ else K[e]["a"]
+            v_ = M.NewIntVar(-YM, YM, "")
+            M.Add(v_ == y[ande]).OnlyEnforceIf(rein[e]); M.Add(v_ == L_alle[e]).OnlyEnforceIf(rein[e].Not())
+            d_[e] = v_
+        return collections.ChainMap(d_, L_alle)
     st_knoten = {n_ for n_, _, _ in getattr(G, "uebergang", [])}
     # Knotentypen
     for n, t in G.typ.items():
@@ -614,6 +631,7 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
             #  Schere – beide Paare schräg, Kreuzungspunkt in der Mitte zwischen zwei Ebenen (y ungerade; REGELN Durchschneidung)
             #  durch  – ein Paar bleibt waagrecht auf seiner Ebene, das andere kreuzt als Schräge über eine ganze Gleisbreite
             sch = M.NewBoolVar(f"s{n}"); hy = M.NewIntVar(-YM, YM, ""); M.Add(y[n] == 2 * hy + sch)
+            L = Vk(n)                                      # Ebene, wie die Kreuzung ihre Gleise sieht (reine Schräge: anderes Ende)
             (e1, e3), (e2, e4) = G.rolle[n]["paare"]
             ein1, ein2 = (e1 if K[e1]["b"] == n else e3), (e2 if K[e2]["b"] == n else e4)
             aus1, aus2 = (e3 if ein1 == e1 else e1), (e4 if ein2 == e2 else e2)
@@ -632,6 +650,7 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
                 s_oben = o if oben_ein else o.Not()
                 M.Add(L[si] == y[n] + 2).OnlyEnforceIf(c + [s_oben]); M.Add(L[sa] == y[n] - 2).OnlyEnforceIf(c + [s_oben])
                 M.Add(L[si] == y[n] - 2).OnlyEnforceIf(c + [s_oben.Not()]); M.Add(L[sa] == y[n] + 2).OnlyEnforceIf(c + [s_oben.Not()])
+            L = L_alle
             qa, qb = _quer_bei(G, ein1, G.km[n] - 5), _quer_bei(G, ein2, G.km[n] - 5)
             kosten.append(GW_["seite"] * (o.Not() if qa > qb else o))
         else:

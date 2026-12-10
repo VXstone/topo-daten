@@ -149,7 +149,12 @@ def planlaengen(svg, O, umfang, layout):
     """P2 Teil B (REGELN 5.6/4.9): Planlänge je Bahnhofsfenster der Region – Ausdehnung seiner Weichen, Kreuzungen und Prellböcke
     (Ellipsen der ID-Schicht, data-n) längs der Fensterachse (Drehung aus <region>_layout.json), in px. Gleich für vorher und nachher."""
     import region as RG
-    R = RG.Region(O, umfang).zerlegen()
+    an = collections.defaultdict(set)                       # Gleisgraph wie sat_layout.osm_laden (id_topologie: Liste (way, index))
+    for w, ns in O["W"].items():
+        t = O["WT"][w]
+        if t.get("railway") in ("rail", "narrow_gauge", "light_rail") and not t.get("disused") and not t.get("abandoned"):
+            for n in ns: an[n].add(w)
+    R = RG.Region(dict(O, an=an), umfang).zerlegen()
     pos = {int(n): (float(x), float(y)) for x, y, n in re.findall(r'<ellipse cx="([-\d.]+)" cy="([-\d.]+)" rx="5" data-n="(\d+)"', svg)}
     lage = layout.get("fenster_lage", {})
     out = {}
