@@ -159,7 +159,7 @@
   },
   "layout": {
    "status": "OPTIMAL",
-   "zeit_s": 80.7,
+   "zeit_s": 61.9,
    "kosten": 6136.0,
    "schranke": 6136.0,
    "knoten": 47,
@@ -404,12 +404,18 @@
     "GG": 0,
     "GE": 0,
     "GW": 0,
-    "GP": 0,
+    "GP": 1,
     "GQ": 0,
     "GT": 1
    },
    "grund_quelle": "lokal",
    "grund_befunde": [
+    {
+     "regel": "GP",
+     "x": 1010.0,
+     "y": 516.0,
+     "text": "Pfeil zeigt innert 36 px auf ein Gleis"
+    },
     {
      "regel": "GT",
      "x": 886.0,
@@ -429,15 +435,15 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 61,
+   "knicke": 58,
    "winkel": 1,
-   "zwischengeraden": 2,
+   "zwischengeraden": 3,
    "breite_px": 1828,
-   "hoehe_px": 722,
+   "hoehe_px": 674,
    "ebenenwechsel_haupt": 1,
    "ebenenwechsel_orte": [
     [
-     1397,
+     1383,
      204
     ]
    ]
@@ -445,8 +451,8 @@
   "layout": {
    "status": "FEASIBLE",
    "zeit_s": 90.0,
-   "kosten": 9650.0,
-   "schranke": 9084.0,
+   "kosten": 9472.0,
+   "schranke": 9135.0,
    "knoten": 85,
    "kanten": 94,
    "paare": 941,

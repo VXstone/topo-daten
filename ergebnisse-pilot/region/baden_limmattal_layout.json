@@ -3,9 +3,9 @@
  "fenster": {
   "KLWW": {
    "status": "FEASIBLE",
-   "zeit_s": 180.1,
-   "kosten": 26174.0,
-   "schranke": 20602.0,
+   "zeit_s": 180.0,
+   "kosten": 26580.0,
+   "schranke": 20823.0,
    "knoten": 55,
    "kanten": 67,
    "paare": 489,
@@ -44,7 +44,7 @@
   },
   "TG": {
    "status": "OPTIMAL",
-   "zeit_s": 5.0,
+   "zeit_s": 3.4,
    "kosten": 7044.0,
    "schranke": 7044.0,
    "knoten": 35,
@@ -67,7 +67,7 @@
   },
   "BD": {
    "status": "OPTIMAL",
-   "zeit_s": 4.9,
+   "zeit_s": 5.5,
    "kosten": 22028.0,
    "schranke": 22028.0,
    "knoten": 27,
@@ -96,7 +96,7 @@
   },
   "WE": {
    "status": "OPTIMAL",
-   "zeit_s": 27.6,
+   "zeit_s": 24.2,
    "kosten": 4878.0,
    "schranke": 4878.0,
    "knoten": 36,
@@ -119,7 +119,7 @@
   },
   "MAEG": {
    "status": "OPTIMAL",
-   "zeit_s": 15.6,
+   "zeit_s": 13.3,
    "kosten": 2674.0,
    "schranke": 2674.0,
    "knoten": 30,
@@ -141,7 +141,7 @@
   },
   "MEL": {
    "status": "OPTIMAL",
-   "zeit_s": 13.6,
+   "zeit_s": 5.5,
    "kosten": 67946.0,
    "schranke": 67946.0,
    "knoten": 26,
@@ -266,14 +266,14 @@
  },
  "anordnung": {
   "status": "OPTIMAL",
-  "kosten": 37656.0,
-  "schranke": 37656.0,
+  "kosten": 37805.0,
+  "schranke": 37805.0,
   "fenster": 10,
   "buendel": 13,
   "stufe": 0
  },
  "befunde": [],
- "laufzeit_s": 270,
+ "laufzeit_s": 248,
  "umfang": {
   "ways": 400,
   "pruefung": [
@@ -379,15 +379,15 @@
  "fenster_lage": {
   "KLWW": {
    "pos": [
-    2356,
-    2360
+    2362,
+    2383
    ],
    "drehung": -45,
    "kipp": -16
   },
   "TG": {
    "pos": [
-    -778,
+    -777,
     -879
    ],
    "drehung": -45,
@@ -412,7 +412,7 @@
   "MAEG": {
    "pos": [
     -897,
-    2526
+    2549
    ],
    "drehung": 15,
    "kipp": -26
@@ -420,7 +420,7 @@
   "MEL": {
    "pos": [
     -73,
-    2281
+    2303
    ],
    "drehung": 15,
    "kipp": -31
@@ -435,8 +435,8 @@
   },
   "LANG": {
    "pos": [
-    1566,
-    1918
+    1503,
+    1956
    ],
    "drehung": 15,
    "kipp": 2
@@ -470,7 +470,7 @@
    ],
    "km": 3.7,
    "soll_px": 300,
-   "laenge_px": 300,
+   "laenge_px": 299,
    "halte": []
   },
   {
@@ -498,7 +498,7 @@
    ],
    "km": 5.26,
    "soll_px": 373,
-   "laenge_px": 1839,
+   "laenge_px": 1861,
    "halte": [
     "DAET"
    ]
@@ -528,7 +528,7 @@
    ],
    "km": 1.06,
    "soll_px": 154,
-   "laenge_px": 160,
+   "laenge_px": 177,
    "halte": []
   },
   {
@@ -542,7 +542,7 @@
    ],
    "km": 1.17,
    "soll_px": 161,
-   "laenge_px": 270,
+   "laenge_px": 329,
    "halte": []
   },
   {
@@ -572,10 +572,8 @@
    ],
    "km": 2.86,
    "soll_px": 258,
-   "laenge_px": 392,
-   "halte": [
-    "NHOF"
-   ]
+   "laenge_px": 409,
+   "halte": []
   },
   {
    "von": "KLWW",
@@ -602,7 +600,7 @@
    ],
    "km": 5.02,
    "soll_px": 362,
-   "laenge_px": 1268,
+   "laenge_px": 1203,
    "halte": []
   },
   {
