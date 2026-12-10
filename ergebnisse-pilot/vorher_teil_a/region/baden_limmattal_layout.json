@@ -1,0 +1,468 @@
+{
+ "region": "baden_limmattal",
+ "fenster": {
+  "BD": {
+   "status": "OPTIMAL",
+   "zeit_s": 5.8,
+   "kosten": 22004.0,
+   "schranke": 22004.0,
+   "knoten": 27,
+   "kanten": 34,
+   "paare": 98,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 16,
+   "doppelspur_paare": 8,
+   "strecke_verletzt": [
+    "Reihenfolge Hauptgleise 6/31",
+    "Reihenfolge Hauptgleise 6/33",
+    "Reihenfolge Hauptgleise 7/31"
+   ],
+   "strecke_hart": "INFEASIBLE",
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 4,
+   "typen": {
+    "offen": 4,
+    "weiche": 19,
+    "kreuzung": 1,
+    "prellbock": 3
+   }
+  },
+  "BDO": {
+   "status": "OPTIMAL",
+   "zeit_s": 0.0,
+   "kosten": 336.0,
+   "schranke": 336.0,
+   "knoten": 6,
+   "kanten": 5,
+   "paare": 4,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 2,
+   "doppelspur_paare": 0,
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 2,
+   "typen": {
+    "offen": 2,
+    "weiche": 2,
+    "prellbock": 2
+   }
+  },
+  "KLWW": {
+   "status": "FEASIBLE",
+   "zeit_s": 180.0,
+   "kosten": 26150.0,
+   "schranke": 22865.0,
+   "knoten": 55,
+   "kanten": 67,
+   "paare": 489,
+   "kreuzpaare": 0,
+   "verletzt": [
+    [
+     1,
+     33
+    ],
+    [
+     66,
+     33
+    ]
+   ],
+   "strecke_kanten": 35,
+   "doppelspur_paare": 10,
+   "strecke_verletzt": [
+    "Strecke an Weiche 1297080607"
+   ],
+   "strecke_hart": "INFEASIBLE",
+   "weich": [
+    "p2"
+   ],
+   "befunde_topologie": [
+    "Kantenpaar 1/33 übereinander verletzt (Fenster sonst unlösbar)",
+    "Kantenpaar 66/33 übereinander verletzt (Fenster sonst unlösbar)"
+   ],
+   "ports": 5,
+   "typen": {
+    "weiche": 38,
+    "offen": 13,
+    "prellbock": 3,
+    "dkw": 1
+   }
+  },
+  "LANG": {
+   "status": "OPTIMAL",
+   "zeit_s": 0.0,
+   "kosten": 2516.0,
+   "schranke": 2516.0,
+   "knoten": 8,
+   "kanten": 8,
+   "paare": 9,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 6,
+   "doppelspur_paare": 4,
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 4,
+   "typen": {
+    "offen": 4,
+    "weiche": 4
+   }
+  },
+  "MAEG": {
+   "status": "OPTIMAL",
+   "zeit_s": 18.6,
+   "kosten": 2674.0,
+   "schranke": 2674.0,
+   "knoten": 30,
+   "kanten": 32,
+   "paare": 121,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 9,
+   "doppelspur_paare": 1,
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 2,
+   "typen": {
+    "offen": 8,
+    "weiche": 17,
+    "prellbock": 5
+   }
+  },
+  "MEL": {
+   "status": "OPTIMAL",
+   "zeit_s": 20.6,
+   "kosten": 16968.0,
+   "schranke": 16968.0,
+   "knoten": 26,
+   "kanten": 28,
+   "paare": 106,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 8,
+   "doppelspur_paare": 0,
+   "strecke_verletzt": [
+    "Reihenfolge Hauptgleise 6/20",
+    "Reihenfolge Hauptgleise 8/20",
+    "Reihenfolge Hauptgleise 9/20"
+   ],
+   "strecke_hart": "INFEASIBLE",
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 5,
+   "typen": {
+    "offen": 5,
+    "weiche": 15,
+    "prellbock": 6
+   }
+  },
+  "OF": {
+   "status": "OPTIMAL",
+   "zeit_s": 0.0,
+   "kosten": 314.0,
+   "schranke": 314.0,
+   "knoten": 4,
+   "kanten": 3,
+   "paare": 1,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 3,
+   "doppelspur_paare": 1,
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 1,
+   "typen": {
+    "offen": 3,
+    "weiche": 1
+   }
+  },
+  "TG": {
+   "status": "OPTIMAL",
+   "zeit_s": 3.5,
+   "kosten": 6996.0,
+   "schranke": 6996.0,
+   "knoten": 35,
+   "kanten": 42,
+   "paare": 163,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 22,
+   "doppelspur_paare": 13,
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 2,
+   "typen": {
+    "offen": 6,
+    "weiche": 23,
+    "prellbock": 5,
+    "dkw": 1
+   }
+  },
+  "WE": {
+   "status": "OPTIMAL",
+   "zeit_s": 17.6,
+   "kosten": 4854.0,
+   "schranke": 4854.0,
+   "knoten": 36,
+   "kanten": 41,
+   "paare": 230,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 11,
+   "doppelspur_paare": 6,
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 6,
+   "typen": {
+    "weiche": 14,
+    "offen": 6,
+    "prellbock": 10,
+    "dkw": 6
+   }
+  },
+  "WUER": {
+   "status": "OPTIMAL",
+   "zeit_s": 0.0,
+   "kosten": 1182.0,
+   "schranke": 1182.0,
+   "knoten": 10,
+   "kanten": 11,
+   "paare": 12,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 8,
+   "doppelspur_paare": 1,
+   "weich": [],
+   "befunde_topologie": [],
+   "ports": 3,
+   "typen": {
+    "weiche": 6,
+    "offen": 3,
+    "prellbock": 1
+   }
+  }
+ },
+ "anordnung": {
+  "status": "FEASIBLE",
+  "kosten": 113045.0,
+  "schranke": 104537.0,
+  "fenster": 10,
+  "buendel": 11
+ },
+ "befunde": [
+  "Bündel LANG–MEL: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)",
+  "Bündel MAEG–MEL: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)"
+ ],
+ "laufzeit_s": 311,
+ "umfang": {
+  "ways": 400,
+  "pruefung": [
+   "TG Turgi: OSM-Station 3080695760 «Turgi» 58 m",
+   "BD Baden: OSM-Station 3080695733 «Baden» 5 m",
+   "WE Wettingen: OSM-Station 3080695762 «Wettingen» 6 m",
+   "NHOF Neuenhof: OSM-Station 1297096971 «Neuenhof» 11 m",
+   "LANG Langacher (Spw): keine OSM-Station mit Kürzel (nur Betriebspunkt)",
+   "HBLO Heitersberglinie Ost (Abzw): keine OSM-Station mit Kürzel (nur Betriebspunkt)",
+   "KLWW Killwangen West (Abzw): keine OSM-Station mit Kürzel (nur Betriebspunkt)",
+   "KLW Killwangen-Spreitenbach: OSM-Station 3080695745 «Killwangen-Spreitenbach» 8 m",
+   "MAEG Mägenwil: OSM-Station 3080695753 «Mägenwil» 5 m",
+   "MELH Mellingen Heitersberg: OSM-Station 1248689899 «Mellingen Heitersberg» 35 m",
+   "GMT Gruemet (Abzw): keine OSM-Station mit Kürzel (nur Betriebspunkt)",
+   "MEL Mellingen: OSM-Station 4989728167 «Mellingen» 40 m",
+   "DAET Dättwil: keine OSM-Station mit Kürzel (nur Betriebspunkt)",
+   "BDO Baden Oberstadt: keine OSM-Station mit Kürzel (nur Betriebspunkt)",
+   "WUER Würenlos: OSM-Station 1296263124 «Würenlos» 8 m",
+   "OF Otelfingen: OSM-Station 1295889766 «Otelfingen» 55 m"
+  ]
+ },
+ "fenster_lage": {
+  "BD": {
+   "pos": [
+    0,
+    0
+   ],
+   "drehung": 90
+  },
+  "BDO": {
+   "pos": [
+    974,
+    1250
+   ],
+   "drehung": -45
+  },
+  "KLWW": {
+   "pos": [
+    2608,
+    3104
+   ],
+   "drehung": -45
+  },
+  "LANG": {
+   "pos": [
+    1603,
+    2544
+   ],
+   "drehung": 0
+  },
+  "MAEG": {
+   "pos": [
+    -1173,
+    3105
+   ],
+   "drehung": 45
+  },
+  "MEL": {
+   "pos": [
+    -364,
+    2363
+   ],
+   "drehung": 45
+  },
+  "OF": {
+   "pos": [
+    2705,
+    2278
+   ],
+   "drehung": 45
+  },
+  "TG": {
+   "pos": [
+    -365,
+    -878
+   ],
+   "drehung": -45
+  },
+  "WE": {
+   "pos": [
+    1602,
+    1912
+   ],
+   "drehung": -45
+  },
+  "WUER": {
+   "pos": [
+    2388,
+    2362
+   ],
+   "drehung": 0
+  }
+ },
+ "buendel": [
+  {
+   "von": "LANG",
+   "nach": "MEL",
+   "gleise": 2,
+   "knick": [
+    true,
+    true
+   ],
+   "halte": []
+  },
+  {
+   "von": "BD",
+   "nach": "WE",
+   "gleise": 2,
+   "knick": [
+    false,
+    true
+   ],
+   "halte": []
+  },
+  {
+   "von": "BD",
+   "nach": "TG",
+   "gleise": 2,
+   "knick": [
+    true,
+    false
+   ],
+   "halte": []
+  },
+  {
+   "von": "MAEG",
+   "nach": "MEL",
+   "gleise": 2,
+   "knick": [
+    false,
+    false
+   ],
+   "halte": []
+  },
+  {
+   "von": "BDO",
+   "nach": "MEL",
+   "gleise": 1,
+   "knick": [
+    true,
+    true
+   ],
+   "halte": [
+    "DAET"
+   ]
+  },
+  {
+   "von": "KLWW",
+   "nach": "LANG",
+   "gleise": 2,
+   "knick": [
+    true,
+    false
+   ],
+   "halte": []
+  },
+  {
+   "von": "KLWW",
+   "nach": "WE",
+   "gleise": 2,
+   "knick": [
+    false,
+    false
+   ],
+   "halte": [
+    "NHOF"
+   ]
+  },
+  {
+   "von": "OF",
+   "nach": "WUER",
+   "gleise": 1,
+   "knick": [
+    true,
+    false
+   ],
+   "halte": []
+  },
+  {
+   "von": "WE",
+   "nach": "WUER",
+   "gleise": 1,
+   "knick": [
+    false,
+    true
+   ],
+   "halte": []
+  },
+  {
+   "von": "KLWW",
+   "nach": "WUER",
+   "gleise": 1,
+   "knick": [
+    true,
+    true
+   ],
+   "halte": []
+  },
+  {
+   "von": "BDO",
+   "nach": "WE",
+   "gleise": 1,
+   "knick": [
+    false,
+    false
+   ],
+   "halte": []
+  }
+ ]
+}
