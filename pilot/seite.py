@@ -77,12 +77,12 @@ for s in REIHE:
     if lo.get("strecke_hart"):
         loeser += f" · Strecke hart unlösbar, als Kosten gerechnet – verletzt: {html.escape(', '.join(lo.get('strecke_verletzt') or []) or 'keine')}"
     hq = "ID-Prüfung nicht möglich (Plan ohne ID-Schicht)" if h and not h.get("id") else "Zahlen heute aus Workflow seite"
-    fig_v = (f'<figure><figcaption>vorher (P1 Teil A)</figcaption><div class="plan">{svg(s + ".svg", os.path.join(VOR, "plaene"))}</div></figure>'
+    fig_v = (f'<figure><figcaption>vorher (P1 Teil A) – gleich wie oben</figcaption><div class="plan">{svg(s + ".svg", os.path.join(VOR, "plaene"))}</div></figure>'
              if v else "")
     abschnitte.append(f'''<section class="band st" id="{s.replace('_', '-')}">
 <h2>{html.escape(e["name"])}</h2>
 <div class="zwei"><div class="plaene">
-<figure><figcaption>Pilot P1 Teil A – nur Gleise</figcaption><div class="plan">{svg(s + ".svg")}</div></figure>
+<figure><figcaption>Pilot P1 – nur Gleise (Teil B ändert Bahnhofpläne nicht)</figcaption><div class="plan">{svg(s + ".svg")}</div></figure>
 {fig_v}
 <figure><figcaption>Heute (main, live)</figcaption><div class="plan">{svg(s + "_heute.svg")}</div></figure>
 </div>
