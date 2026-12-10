@@ -9,6 +9,7 @@ VV = json.load(open(os.path.join(VOR, "vergleich.json"))) if VOR else {}
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import vergleich as VG                                     # noqa: E402  Ebenenwechsel für die Ringe (auch heute und vorher)
 RING = "#e8590c"
+ZW = "#7048e8"                                           # Zwischengerade (violettes Kästchen)
 REIHE = ["konolfingen", "solothurn", "champ_du_moulin"]
 TOPO = ["GS", "GG", "GE", "GGk", "GGv", "HT1", "HT2", "HT3", "HT4", "HT5"]
 NAME = {"GS": "Kreuzung ohne Grund", "GG": "Gleis auf Gleis", "GE": "loses Ende", "GGk": "Knubbel", "GGv": "versetzt aufeinander",
@@ -21,7 +22,9 @@ def svg(f, ordner=None, ringe=True):
     s = open(os.path.join(ordner or P, f)).read()
     if ringe:
         orte = VG.ebenenwechsel(s)["ebenenwechsel_orte"]
-        s = s.replace("</svg>", "".join(f'<circle cx="{x}" cy="{y}" r="16" fill="none" stroke="{RING}" stroke-width="3.5"/>' for x, y in orte) + "</svg>")
+        zo = VG.ruhe(s)["zwischengeraden_orte"]
+        s = s.replace("</svg>", "".join(f'<circle cx="{x}" cy="{y}" r="16" fill="none" stroke="{RING}" stroke-width="3.5"/>' for x, y in orte)
+                      + "".join(f'<rect x="{x - 15}" y="{y - 11}" width="30" height="22" rx="3" fill="none" stroke="{ZW}" stroke-width="3"/>' for x, y in zo) + "</svg>")
     s = re.sub(r'<g class="osm-ids".*?</g>', "", s, flags=re.S)
     s = re.sub(r"<\?xml[^>]*>", "", s)
     return s.replace("<svg ", '<svg role="img" preserveAspectRatio="xMidYMid meet" ', 1)
@@ -68,7 +71,7 @@ for s in REIHE:
     zeilen = [f"<tr><td><b>Ebenenwechsel in Hauptgleisen</b> <span class='code'>Ringe</span></td>{zelle3(ew(h), ew(v), ew(p))}</tr>"]
     for k in PRUEF:
         zeilen.append(f"<tr{' class=sep' if k == 'GS' else ''}><td>{NAME[k]} <span class='code'>{k}</span></td>{zelle3(wert(h, k), wert(v, k), wert(p, k))}</tr>")
-    zeilen.append(f"<tr class='sep'><td>Zwischengeraden (&lt; 40 px)</td>{zelle3(wert(h, 'zwischengeraden'), wert(v, 'zwischengeraden'), wert(p, 'zwischengeraden'))}</tr>")
+    zeilen.append(f"<tr class='sep'><td>Zwischengeraden (&lt; 40 px) <span class='code'>Kästchen</span></td>{zelle3(wert(h, 'zwischengeraden'), wert(v, 'zwischengeraden'), wert(p, 'zwischengeraden'))}</tr>")
     zeilen.append(f"<tr><td>Knicke (Ecken ≥ 10°)</td>{zelle3(wert(h, 'knicke'), wert(v, 'knicke'), wert(p, 'knicke'))}</tr>")
     zeilen.append(f"<tr><td>verschiedene Schrägen</td>{zelle3(wert(h, 'winkel'), wert(v, 'winkel'), wert(p, 'winkel'))}</tr>")
     zeilen.append(f"<tr><td>Planbreite px</td>{zelle3(wert(h, 'breite_px'), wert(v, 'breite_px'), wert(p, 'breite_px'))}</tr>")
@@ -87,7 +90,7 @@ for s in REIHE:
 <figure><figcaption>Heute (main, live)</figcaption><div class="plan">{svg(s + "_heute.svg")}</div></figure>
 </div>
 <div class="tab"><table><thead><tr><th>Prüfung</th><th class="n">heute</th><th class="n">vorher</th><th class="n">P1</th></tr></thead><tbody>{"".join(zeilen)}</tbody></table>
-<p class="klein">Orange Ringe: Ebenenwechsel eines Hauptgleises ohne eigenen Abzweig (neue Zählung P1). Farbe der P1-Zahl: grün besser, rot schlechter als vorher. {loeser}. {hq}.</p></div></div></section>''')
+<p class="klein">Orange Ringe: Ebenenwechsel eines Hauptgleises ohne eigenen Abzweig. Violette Kästchen: Zwischengerade (waagrechtes Stück unter 40 px zwischen zwei Schrägen). Farbe der P1-Zahl: grün besser, rot schlechter als vorher. {loeser}. {hq}.</p></div></div></section>''')
 
 # P0T2/P1: Region Baden–Limmattal (eigener Abschnitt, falls gerechnet), vorher (P0T2) und P1
 RG = os.path.join(E, "region")
@@ -101,7 +104,7 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
     zeilen = f"<tr><td><b>Ebenenwechsel in Hauptgleisen</b> <span class='code'>Ringe</span></td>{zelle(wert(rv, 'ebenenwechsel_haupt'), wert(r, 'ebenenwechsel_haupt'))}</tr>"
     zeilen += "".join(f"<tr{' class=sep' if k == 'GS' else ''}><td>{NAME[k]} <span class='code'>{k}</span></td>{zelle(wert(rv, k), wert(r, k))}</tr>"
                       for k in ["GS", "GG", "GE", "GGk", "GGv", "HT1", "HT2", "HT3", "HT4", "HT5", "GW", "GP", "GQ", "GT"])
-    zeilen += (f"<tr class='sep'><td>Zwischengeraden (&lt; 40 px)</td>{zelle(wert(rv, 'zwischengeraden'), wert(r, 'zwischengeraden'))}</tr>"
+    zeilen += (f"<tr class='sep'><td>Zwischengeraden (&lt; 40 px) <span class='code'>Kästchen</span></td>{zelle(wert(rv, 'zwischengeraden'), wert(r, 'zwischengeraden'))}</tr>"
                f"<tr><td>Knicke (Ecken ≥ 10°)</td>{zelle(wert(rv, 'knicke'), wert(r, 'knicke'))}</tr>"
                f"<tr><td>verschiedene Schrägen</td>{zelle(wert(rv, 'winkel'), wert(r, 'winkel'))}</tr>")
     fen = "".join(f"<tr><td>{html.escape(k)}</td><td class='n'>{v['knoten']}</td><td>{'optimal' if v['status'] == 'OPTIMAL' else ('gute Lösung' if v['status'] == 'FEASIBLE' else v['status'])}, {v['zeit_s']} s</td>"
@@ -110,7 +113,9 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
     def rsvg_(ordner):
         t = open(os.path.join(ordner, "baden_limmattal.svg")).read()
         orte = VG.ebenenwechsel(t)["ebenenwechsel_orte"]
-        t = t.replace("</svg>", "".join(f'<circle cx="{x}" cy="{y}" r="22" fill="none" stroke="{RING}" stroke-width="5"/>' for x, y in orte) + "</svg>")
+        zo = VG.ruhe(t)["zwischengeraden_orte"]
+        t = t.replace("</svg>", "".join(f'<circle cx="{x}" cy="{y}" r="22" fill="none" stroke="{RING}" stroke-width="5"/>' for x, y in orte)
+                      + "".join(f'<rect x="{x - 20}" y="{y - 15}" width="40" height="30" rx="4" fill="none" stroke="{ZW}" stroke-width="4"/>' for x, y in zo) + "</svg>")
         return re.sub(r'<g class="osm-ids".*?</g>', "", t, flags=re.S).replace("<svg ", '<svg role="img" preserveAspectRatio="xMidYMid meet" ', 1)
     topo_r = sum(wert(r, k) or 0 for k in ("GS", "GG", "GE")) + sum(wert(r, k) or 0 for k in TOPO[3:])
     kpis.append(f'<div class="kpi"><div class="kn">Region Baden–Limmattal</div><div class="kz">'
@@ -124,6 +129,7 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
 703 Baden Oberstadt–Würenlos–Otelfingen), jedes Bahnhofsfenster liegt in der Richtung seiner Achse (15°-Raster statt 45°-Drehung), Strecken
 auf einer Achse laufen gerade durch, abgehende Linien mit freiem Winkel bis 75°, Gleisfolge am Anschluss vom Nachbarn, Länge gestaucht nach
 km. «vorher» = Teil A. Umfang aus OSM, nur Gleise.</p>
+<p class="zhinweis">Zoomen: Knöpfe oben rechts im Plan, Doppelklick, ziehen zum Verschieben; ⛶ öffnet den Plan gross (dort auch Mausrad), Esc schliesst.</p>
 <div class="zwei"><div class="plaene">
 <figure><figcaption>Pilot P1 Teil B – Regionalplan</figcaption><div class="plan">{rsvg_(RG)}</div></figure>
 {fig_v}
