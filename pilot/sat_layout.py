@@ -24,6 +24,8 @@ Stufen (Topologie und Geometrie getrennt, IDEEN_REVIEW «Umbau des Kerns»):
 import collections, gzip, json, math, os, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import perrons                                                  # noqa: E402  P2 Teil A
 DIAG = bool(os.environ.get("PILOT_DIAG")); DIAGL = {}
 AUS = set(os.environ.get("PILOT_AUS", "").split(","))     # Diagnose: Bedingungsgruppen ausschalten (laenge, weiche, kreuz, paar, diag, aussen, rand)
 
@@ -80,6 +82,7 @@ class Graph:
         lat0 = sum(g[0] for g in ll.values()) / len(ll); lon0 = sum(g[1] for g in ll.values()) / len(ll)
         kx = 111320 * math.cos(math.radians(lat0))
         self.P = {n: ((g[1] - lon0) * kx, (g[0] - lat0) * 110540) for n, g in ll.items()}     # Meter, x Ost, y Nord
+        self.proj = lambda g: ((g[1] - lon0) * kx, (g[0] - lat0) * 110540)                     # (lat, lon) → Meter (P2 Perrons)
         kp = [self.P[n] for n in knoten if n in self.P] or list(self.P.values())
         x0, x1 = min(p[0] for p in kp) - rand_m, max(p[0] for p in kp) + rand_m
         y0, y1 = min(p[1] for p in kp) - rand_m, max(p[1] for p in kp) + rand_m
@@ -310,6 +313,7 @@ def richtung(G):
     G.reihe = sorted(knoten, key=lambda n: G.km[n])
     G.rang = {n: i for i, n in enumerate(G.reihe)}
     strecken(G)
+    perrons.finden(G)                                          # P2 Teil A (REGELN 1.17–1.20): Perrons und Gleisnummern
 
 
 def strecken(G):
@@ -708,6 +712,8 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
     # P1 Teil B (REGELN 4.1/4.5): Gleisfolge am Port vom schon gelösten Nachbarfenster als feste Vorgabe (G.folge: y[n1] < y[n2])
     for n1, n2 in getattr(G, "folge", []):
         if n1 in y and n2 in y: M.Add(y[n1] < y[n2])
+    # P2 Teil A (REGELN 1.17/1.18/1.7): Perronbalken auf dem waagrechten Stück seines Gleises, Perronseite frei
+    bars = perrons.bedingungen(G, M, x, y, L, dl, dr, kosten, YM, XM)
     ymax, ymin = M.NewIntVar(-YM, YM, "ymax"), M.NewIntVar(-YM, YM, "ymin")
     M.AddMaxEquality(ymax, [L[i] for i in range(nk)] + [y[n] for n in N]); M.AddMinEquality(ymin, [L[i] for i in range(nk)] + [y[n] for n in N])
     kosten += [GEWICHT["hoehe"] * (ymax - ymin), GEWICHT["breite"] * breite]
@@ -728,7 +734,8 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
     if strecke_weich: info["strecke_verletzt"] = [w_ for w_, b in fixl if not S.Value(b)]
     X = {n: S.Value(x[n]) for n in N}; Y = {n: S.Value(y[n]) for n in N}
     LL = {i: S.Value(L[i]) for i in range(nk)}
-    return dict(x=X, y=Y, L=LL, breite=S.Value(breite)), info
+    info["perrons"] = len(bars); info["perron_flaechen"] = getattr(G, "perron_flaechen", 0)
+    return dict(x=X, y=Y, L=LL, breite=S.Value(breite), perron={ip: (S.Value(a), S.Value(b)) for ip, (a, b) in bars.items()}), info
 
 
 # ---------------------------------------------------------------- 5 Zeichnen
@@ -847,11 +854,13 @@ def zeichnen(G, Lo, titel, tf=None, teile_nur=False, ohne_pfeil=()):
                 p1 = (c.x + o_[0], c.y + o_[1]); p2 = (d.x + o_[0], d.y + o_[1])
                 p3 = (d.x + o_[0] + 3 * v[0] + 3 * sgn * nr[0], d.y + o_[1] + 3 * v[1] + 3 * sgn * nr[1])
                 fluegel.append(f'<path data-fluegel="1" d="M{p0[0]:.1f},{p0[1]:.1f}L{p1[0]:.1f},{p1[1]:.1f}L{p2[0]:.1f},{p2[1]:.1f}L{p3[0]:.1f},{p3[1]:.1f}" stroke="{SCHWARZ}" stroke-width="1.2"/>')
+    pbalken, schilder = perrons.zeichnen(G, Lo, px, farbe, SX, SY)      # P2 Teil A: Perrons und Gleisnummern (REGELN 1.17–1.20)
     if teile_nur:
         G.netz = dict(knoten=netz_knoten)
-        return dict(pfade=pfade, luecken=luecken, fluegel=fluegel, pfeile=pfeile, punkte=punkte, ids=ids, gez=gez)
+        return dict(pfade=pfade, luecken=luecken, fluegel=fluegel, pfeile=pfeile, punkte=punkte, ids=ids, gez=gez,
+                    perrons=pbalken, schilder=schilder)
     teile = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H:.0f}" font-family="Fira Sans, Source Sans 3, Helvetica, Arial, sans-serif">',
-             '<rect width="100%" height="100%" fill="#fff"/>', '<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
+             '<rect width="100%" height="100%" fill="#fff"/>'] + pbalken + ['<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
     # Hauptgleise zuletzt (oben), Lücken dazwischen
     for (c, w), ds in sorted(pfade.items(), key=lambda kv: kv[0][1]):
         if c == GRUEN: continue
@@ -859,7 +868,7 @@ def zeichnen(G, Lo, titel, tf=None, teile_nur=False, ohne_pfeil=()):
     teile += luecken
     for (c, w), ds in pfade.items():
         if c == GRUEN: teile.append(f'<path d="{" ".join(ds)}" stroke="{c}" stroke-width="{w}"/>')
-    teile += fluegel + ["</g>"] + pfeile + punkte
+    teile += fluegel + ["</g>"] + pfeile + punkte + schilder
     teile.append(f'<text x="{W / 2:.0f}" y="{H - 18:.0f}" font-size="28" font-weight="700" text-anchor="middle" fill="{GRUEN}">{titel} – Pilot SAT</text>')
     teile.append('<g class="osm-ids" fill="none" stroke="#000" stroke-opacity="0" stroke-width="6" pointer-events="stroke">' + "".join(ids) + "</g>")
     teile.append("</svg>")

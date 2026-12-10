@@ -563,6 +563,7 @@ def _versatz(pts, s):
 
 def zeichnen_region(R, F, A, titel):
     teile = collections.defaultdict(list); pfeile, punkte, ids, luecken, fluegel, texte = [], [], [], [], [], []
+    pbalken, schilder = [], []                               # P2 Teil A: Perrons und Gleisnummern der Fenster
     netz = {}
     ports_alle = {p["knoten"] for f in F.values() for p in f.port.values()}
     for g, f in F.items():
@@ -570,6 +571,7 @@ def zeichnen_region(R, F, A, titel):
         d = SL.zeichnen(f.G, f.Lo, f.id, tf=f.tf(X, Y), teile_nur=True, ohne_pfeil=ports_alle)
         for k_, v in d["pfade"].items(): teile[k_] += v
         pfeile += d["pfeile"]; punkte += d["punkte"]; ids += d["ids"]; luecken += d["luecken"]; fluegel += d["fluegel"]
+        pbalken += d["perrons"]; schilder += d["schilder"]
         netz.update(f.G.netz["knoten"])
         name = R.U["bahnhoefe"][f.bahnhof]["name"]
         pts = [p for q in d["gez"].values() for p in q]
@@ -633,13 +635,13 @@ def zeichnen_region(R, F, A, titel):
     x0, y0, x1, y1 = min(xs) - 80, min(ys) - 80, max(xs) + 80, max(ys) + 80
     W, H = x1 - x0, y1 - y0 + 60
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} {W:.0f} {H:.0f}" font-family="Fira Sans, Source Sans 3, Helvetica, Arial, sans-serif">',
-           f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{W:.0f}" height="{H:.0f}" fill="#fff"/>', '<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
+           f'<rect x="{x0:.0f}" y="{y0:.0f}" width="{W:.0f}" height="{H:.0f}" fill="#fff"/>'] + pbalken + ['<g fill="none" stroke-linecap="round" stroke-linejoin="round">']
     for (c, w), ds in sorted(teile.items(), key=lambda kv: kv[0][1]):
         if c != SL.GRUEN: out.append(f'<path d="{" ".join(ds)}" stroke="{c}" stroke-width="{w}"/>')
     out += luecken
     for (c, w), ds in teile.items():
         if c == SL.GRUEN: out.append(f'<path d="{" ".join(ds)}" stroke="{c}" stroke-width="{w}"/>')
-    out += fluegel + ["</g>"] + pfeile + punkte
+    out += fluegel + ["</g>"] + pfeile + punkte + schilder
     for x, y, t, fs in texte:
         out.append(f'<text x="{x:.0f}" y="{y:.0f}" font-size="{fs}" font-weight="600" text-anchor="middle" fill="#333">{t}</text>')
     out.append(f'<text x="{x0 + W / 2:.0f}" y="{y1 + 30:.0f}" font-size="34" font-weight="700" text-anchor="middle" fill="{SL.GRUEN}">{titel} – Pilot SAT</text>')

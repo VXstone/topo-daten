@@ -29,6 +29,7 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release download daten -p schweiz_bahn.json.gz -D /tmp --clobber
+          gh release download vorbereitung -p gleisnummern.json -p perronkanten.json -D /tmp --clobber   # P2 Teil A: Perrons/Gleisnummern (REGELN 1.20)
           mkdir -p /tmp/heute
           for p in konolfingen solothurn; do
             gh api -H 'Accept: application/vnd.github.raw' "repos/${{ github.repository }}/contents/ergebnisse/seite/plaene/$p.svg?ref=ergebnisse" > /tmp/heute/$p.svg

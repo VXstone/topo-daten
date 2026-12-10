@@ -128,6 +128,23 @@ def ebenenwechsel(svg, D=None):
     return dict(ebenenwechsel_haupt=len(orte), ebenenwechsel_orte=orte)
 
 
+def perron_mass(svg, D=None):
+    """P2 Teil A (REGELN 1.7/1.17/1.20): Perronbalken (Pilot data-perron, heute rect 8 px hoch), Balken, die ein gezeichnetes Gleis
+    berühren (1.7), Gleisnummern (Text auf weissem Schild) und «?»."""
+    from shapely.geometry import Polygon, LineString, box
+    D = D or GP.lesen(svg)
+    balken = []
+    for m in re.finditer(r'<path data-perron="1" d="([^"]+)"', svg):
+        pts = [tuple(map(float, t.split(","))) for t in re.findall(r"[ML]([-\d.]+,[-\d.]+)", m.group(1))]
+        if len(pts) >= 3: balken.append(Polygon(pts))
+    for m in re.finditer(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8"', svg):
+        x, y, w = (float(v) for v in m.groups()); balken.append(box(x, y, x + w, y + 8))
+    ls = [LineString(l["pts"]).buffer(l["w"] / 2) for l in D["linien"] if len(l["pts"]) >= 2]
+    auf = [[round(b.centroid.x), round(b.centroid.y)] for b in balken if any(b.intersects(l) for l in ls)]
+    nr = re.findall(r'height="16" fill="#fff"/>\s*<text[^>]*>([^<]+)</text>', svg)
+    return dict(perrons=len(balken), perron_auf_gleis=len(auf), perron_auf_gleis_orte=auf, gleisnummern=len(nr), gleis_fragezeichen=nr.count("?"))
+
+
 def messen(svg, O, netz=None, gp_json=None, id_json=None):
     if gp_json and os.path.exists(gp_json):
         gb = json.load(open(gp_json))["befunde"]; gq = "Workflow seite"
@@ -145,6 +162,7 @@ def messen(svg, O, netz=None, gp_json=None, id_json=None):
         r["id"] = {k: c.get(k, 0) for k in REGELN_ID}; r["id_befunde"] = ib
     r.update(ruhe(svg))
     r.update(ebenenwechsel(svg))
+    r.update(perron_mass(svg))
     return r
 
 
@@ -154,7 +172,7 @@ if __name__ == "__main__":
     if arg("--region"):            # P0T2: Regionalplan (kein heutiger Plan) messen
         b = arg("--region"); r = messen(open(b + ".svg").read(), O, json.load(open(b + "_netz.json")))
         json.dump(r, open(b + "_pruefung.json", "w"), ensure_ascii=False, indent=1)
-        print({**r["grund"], **r.get("id", {}), **{k: r[k] for k in ("ebenenwechsel_haupt", "knicke", "winkel", "zwischengeraden", "breite_px", "hoehe_px")}})
+        print({**r["grund"], **r.get("id", {}), **{k: r[k] for k in ("ebenenwechsel_haupt", "knicke", "winkel", "zwischengeraden", "breite_px", "hoehe_px", "perrons", "perron_auf_gleis", "gleisnummern", "gleis_fragezeichen")}})
         sys.exit(0)
     H, P, OUT = arg("--heute"), arg("--pilot"), arg("--out")
     os.makedirs(OUT, exist_ok=True)
@@ -172,6 +190,6 @@ if __name__ == "__main__":
             e["pilot"] = messen(open(ps).read(), O, json.load(open(os.path.join(P, f"{s}_netz.json"))))
             e["layout"] = json.load(open(os.path.join(P, f"{s}_layout.json")))
         alle[s] = e
-        kurz = lambda r: {**r.get("grund", {}), **r.get("id", {}), "ew_haupt": r.get("ebenenwechsel_haupt"), "knicke": r.get("knicke"), "winkel": r.get("winkel"), "zw": r.get("zwischengeraden"), "breite": r.get("breite_px")} if r else None
+        kurz = lambda r: {**r.get("grund", {}), **r.get("id", {}), "ew_haupt": r.get("ebenenwechsel_haupt"), "knicke": r.get("knicke"), "winkel": r.get("winkel"), "zw": r.get("zwischengeraden"), "breite": r.get("breite_px"), "perrons": r.get("perrons"), "pf_auf_gleis": r.get("perron_auf_gleis"), "nr": r.get("gleisnummern")} if r else None
         print(s, "heute", kurz(e.get("heute")), "\n", " " * len(s), "pilot", kurz(e.get("pilot")))
     json.dump(alle, open(os.path.join(OUT, "vergleich.json"), "w"), ensure_ascii=False, indent=1)
