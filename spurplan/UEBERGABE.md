@@ -85,8 +85,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Reihenfolge hart nur für Hauptgleise, Zwischengeraden/Treppen als Kosten; Zählung «Ebenenwechsel in Hauptgleisen» in `vergleich.py`.
   (3) Region: Korridor-Zerlegung (Achse zuerst), Linie > 30° = seitlicher Abgang, Gleisfolge vom Nachbarn, Bündel über Abzweige.
   (4) Alle vier Testfälle im Workflow `pilot` (seit Teil A rechnet jeder Push auf pilot-sat das Trio mit), Artefakt nachführen.
-  **Stand 9.12.: (1) und (2) = Teil A erledigt** (Nachtrag unten). Offen Teil B (3) – Reihenfolge in `pilot/README.md` «Reihenfolge der Umsetzung».
-  Einstieg: «Weiter mit UEBERGABE.md – Schritt P1: Synthese Regelwerk in den SAT-Kern, Teil B Region, Branch pilot-sat, mit Artefakt und Repo schreibend».
+  **Stand 10.12.: Teil A (Fenster) und Teil B (Region) umgesetzt** (Nachträge unten, `pilot/README.md`). Fertig-Bedingung erfüllt ausser
+  Daniels Entscheid «T0 auf dem neuen Kern» oder «T0 mit dem alten Kern» (Artefakt «Pilot SAT-Layout» v7, Abschnitt «Entscheid»).
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
@@ -105,12 +105,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
-
-### 8.12.2026 ~21:15 – P0 Runde 2 (Branch pilot-sat 911c682, Artefakt «Pilot SAT-Layout» v2)
-- Daniel 20:27: Pilot testen, ohne alles fertig zu machen – kürzer, DKW schöner, weniger Zwischengeraden. Gemacht: Knoten teilen Spalten
-  (nie denselben Punkt), Breite stärker gewichtet, eine Schräge ≈ 60°, DKW als Schere oder «ein Gleis durch, eines schräg», Gleis Weiche–DKW
-  als eine Schräge, Weichenanfang hart gerade. Topologie weiter 0; Breite Solothurn 1457 px (heute 1846), Konolfingen 1037 (heute 929).
-- Offen bleibt nur Daniels Entscheid (`schritte.json` P0 «stand»).
 
 ### 8.12.2026 ~22:50 – P0 erledigt, P0T2 angelegt (Daniel 22:43)
 - Daniel will vor dem Entscheid an einer neuen Region testen: Baden–Limmattal (Umfang und Entscheide in `schritte.json` P0T2).
@@ -135,3 +129,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Solothurn 8 → 1 (2), Champ-du-Moulin 0 → 0, Region 38 → 26. Topologie unverändert; GT +1 Solothurn und Region; Solothurn breiter (1828 px).
 - Basis «vorher» liegt auf `ergebnisse-pilot/vorher_p0t2`. Seite: `python3 pilot/seite.py <ergebnisse-pilot> <out.html> <…/vorher_p0t2>`.
 - Kennzahlen Overrides unverändert (Pilot ohne Override). Inventur, Seite, Sperren unberührt.
+
+### 10.12.2026 ~07:15 – P1 Teil B (Region) umgesetzt (Branch pilot-sat 472aa16…ef1e9f8, Artefakt «Pilot SAT-Layout» v7, main nur Doku)
+- Region nach Achsen (REGELN 4.15/1.27): Fenster in Achsrichtung im 15°-Raster (4.4/1.3), gerade Strecke auf der Achse (4.5), freier Abgang ≤ 75°
+  (4.12), seitlicher Abgang (2.15), Gleisfolge vom Nachbarn hart (4.1, Topologie vor Ruhe), Seite der Achse, Reihenfolge ab 1,5 km (4.3),
+  Stauchung 60 + 90·km^0,75 px (4.9/5.5), 4 Spalten Gerade vor Pfeil (1.11). Einzelheiten `pilot/README.md` «P1 Teil B».
+- Region Teil A → B: GS 11 → 6, GW 5 → 1, Ebenenwechsel 26 → 23, Zwischengeraden 3 → 0, GT/HT1/GF je 1 unverändert; Trio unverändert.
+- Offen: 4 GS an echten OSM-Kreuzungen (Baden Oberstadt, Killwangen 698) an falscher Stelle gezeichnet; Mellingen Strecke 13 statt 3 Stellen nur
+  als Kosten gerade (Preis der Gleisfolge); Langacher–Mellingen lang; Killwangen löserabhängig (4.16 teils).
+- Zwischengerade in `pilot/vergleich.py` erst ab 3 px. Basis «vorher» = `ergebnisse-pilot/vorher_teil_a`. Overrides unverändert (Pilot ohne).

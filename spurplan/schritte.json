@@ -93,7 +93,7 @@
    "abkapselung": "wie P0/P0T2: Branch pilot-sat, Code nur in pilot/, Workflow pilot, Ergebnisse auf ergebnisse-pilot; kein Schalter nur für einen Ort, kein Override; Feedback-Seite, Inventur, Sperren unberührt",
    "umfang": "2–3 Chats; nur Gleise; Rechenzeit je Workflow-Lauf ≤ 30 min",
    "begonnen": "9.12.2026 19:45",
-   "stand": "9.12. ~23:00: Teil A (Fenster) umgesetzt nach Daniels Okay zur Tabelle – Branch pilot-sat da65537/1067139, Artefakt «Pilot SAT-Layout» v5 (vorher P0T2 / P1 / heute, orange Ringe = Ebenenwechsel in Hauptgleisen, neue Zählung in pilot/vergleich.py). Ebenenwechsel P0T2 → P1 (heute): Konolfingen 5 → 4 (1), Solothurn 8 → 1 (2), Champ-du-Moulin 0 → 0 (0), Region 38 → 26; Zwischengeraden 2 → 2, 4 → 3, 0 → 0, Region 4 → 3; Topologie unverändert (Trio 0, Region GS 11 + HT1 1, GF 1). Neu GT +1 Solothurn (Nebengleis) und Region; Solothurn breiter (1828 statt 1457 px). Offen Teil A: Konolfingen Linie 430 quert die 460 an zwei DKW (Querlinie, Teil B). Nächster Chat: Teil B Region."
+   "stand": "10.12. ~07:15: Teil A und Teil B umgesetzt – Branch pilot-sat ef1e9f8, ergebnisse-pilot 7cca0e2, Artefakt «Pilot SAT-Layout» v7 https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Region Teil A → B: GS 11 → 6, GW 5 → 1, Ebenenwechsel 26 → 23, Zwischengeraden 3 → 0, GT/HT1/GF je 1; Trio unverändert (Ebenenwechsel Konolfingen 4, Solothurn 1, Champ-du-Moulin 0). Offen: 4 GS an echten OSM-Kreuzungen an falscher Stelle, Mellingen Strecke 13 Stellen nur als Kosten (Gleisfolge hart), Killwangen löserabhängig. Wartet auf Daniels Entscheid «T0 auf dem neuen Kern» oder «T0 mit dem alten Kern»."
   },
   {
    "nr": "T0",
