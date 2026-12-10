@@ -84,7 +84,7 @@
   {
    "nr": "P1",
    "titel": "Synthese: Regelwerk in den SAT-Kern (Branch pilot-sat)",
-   "status": "in Arbeit",
+   "status": "erledigt",
    "daniel": "9.12.2026",
    "ziel": "Die Erfahrungen des alten Kerns (REGELN.md Ebenen 0–5) einmal und vollständig in den SAT-Kern (pilot/) überführen statt als Nachbearbeitung: zuerst je Regelzeile eine Zuordnung «SAT: hart / Kosten / Zerlegung / Zeichnen / entfällt»; dann umsetzen. Kernpunkte: Strecke als Fixpunkt – durchgehendes Streckengleis behält im Bahnhof seine Ebene ausser an Spurwechsel/Abzweig (REGELN 2.15, 0.6); geografische Reihenfolge hart nur für Hauptgleise, für Nebengleise schwache Kosten; Zwischengeraden und Treppen als Kosten (1.9, 5.1); Region nach Strecken-Korridoren zerlegen (Achse zuerst, Bahnhöfe hängen daran, leichtes Kippen statt 45°-Drehung, 4.5; Gedanke wie L1 Schritte 3–5), Linie > 30° = seitlicher Abgang (2.15); Gleisfolge am Anschlusspunkt vom Nachbarn als feste Vorgabe, Bündel laufen über Abzweige weiter (4.5 kette_paarung)",
    "entscheide": "Daniel 9.12. 19:38/19:41: Synthese ohne Bastelei – Vorschlag Claude (Regeltabelle zuerst, Strecke als Fixpunkt, Korridor-Zerlegung, Gleisfolge vom Nachbarn, Testfälle P0-Trio + Baden–Limmattal) «Passt» · Daniel 9.12. 19:57: Weichenseite egal, schöne Pläne vor (REGELN 2.1); Stauchung und Bahnhofsabstand (4.9/5.5) gehören in Teil B",
@@ -93,7 +93,28 @@
    "abkapselung": "wie P0/P0T2: Branch pilot-sat, Code nur in pilot/, Workflow pilot, Ergebnisse auf ergebnisse-pilot; kein Schalter nur für einen Ort, kein Override; Feedback-Seite, Inventur, Sperren unberührt",
    "umfang": "2–3 Chats; nur Gleise; Rechenzeit je Workflow-Lauf ≤ 30 min",
    "begonnen": "9.12.2026 19:45",
-   "stand": "10.12. ~07:15: Teil A und Teil B umgesetzt – Branch pilot-sat ef1e9f8, ergebnisse-pilot 7cca0e2, Artefakt «Pilot SAT-Layout» v7 https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Region Teil A → B: GS 11 → 6, GW 5 → 1, Ebenenwechsel 26 → 23, Zwischengeraden 3 → 0, GT/HT1/GF je 1; Trio unverändert (Ebenenwechsel Konolfingen 4, Solothurn 1, Champ-du-Moulin 0). Offen: 4 GS an echten OSM-Kreuzungen an falscher Stelle, Mellingen Strecke 13 Stellen nur als Kosten (Gleisfolge hart), Killwangen löserabhängig. Wartet auf Daniels Entscheid «T0 auf dem neuen Kern» oder «T0 mit dem alten Kern»."
+   "stand": "10.12. ~07:15: Teil A und Teil B umgesetzt – Branch pilot-sat ef1e9f8, ergebnisse-pilot 7cca0e2, Artefakt «Pilot SAT-Layout» v7 https://claude.ai/artifact/6aoRiM9nwfkV8SmxPua6Yw. Region Teil A → B: GS 11 → 6, GW 5 → 1, Ebenenwechsel 26 → 23, Zwischengeraden 3 → 0, GT/HT1/GF je 1; Trio unverändert (Ebenenwechsel Konolfingen 4, Solothurn 1, Champ-du-Moulin 0). Offen: 4 GS an echten OSM-Kreuzungen an falscher Stelle, Mellingen Strecke 13 Stellen nur als Kosten (Gleisfolge hart), Killwangen löserabhängig. Wartet auf Daniels Entscheid «T0 auf dem neuen Kern» oder «T0 mit dem alten Kern». 10.12. 15:40: Doppelspur Wettingen–Killwangen ein Bündel (Achse zuerst am Port, pilot-sat be96ce6, Artefakt v10). 10.12. 19:34 Daniel: vor dem Entscheid T0-Kern zuerst P2 (Perrons und gestauchte Bahnhöfe im Piloten)."
+  },
+  {
+   "nr": "P2",
+   "titel": "Pilot: Perrons und gestauchte Bahnhöfe im SAT-Kern (Branch pilot-sat)",
+   "status": "offen",
+   "daniel": "10.12.2026 19:34",
+   "ziel": "Zwei Lücken des Piloten schliessen, die Daniel in der Region Baden–Limmattal sah (Würenlos: Perrons passen nicht hinein, Zwischengeraden über-ultralang; Wettingen–Killwangen fast ein Bahnhofkopf): (A) Perrons – jeder Perron aus OSM/SBB wird im Fenster gezeichnet (REGELN 1.17–1.20, 1.7), Perronseite des Gleises hart frei (keine Nebengleis-Ebene dazwischen), Gleisnummern nach 1.20; (B) Bahnhöfe in der Region gestaucht – Planlänge je Inhalt (Weichenachsen, Perrons) kurz wie REGELN 5.6/5.9/1.9, im Verhältnis zu den nach 4.9 gestauchten Strecken.",
+   "entscheide": [
+    "10.12. 19:34: «ja» auf «Perrons, Stauchen oder beides?» – beides, vor dem Entscheid T0-Kern"
+   ],
+   "fertig_wenn": "In Würenlos, Wettingen, Solothurn (und Konolfingen, Champ-du-Moulin) stehen alle Perrons ohne Überlappung mit Gleisen (1.7) an ihren Gleisen, Gleisnummern nach 1.20; Bahnhöfe in der Region sichtbar kürzer (Planlänge je Bahnhof vor/nach im Artefakt); Topologie-Befunde, Ebenenwechsel und Zwischengeraden gleich oder besser als P1; Daniel schaut im Artefakt «Pilot SAT-Layout» und entscheidet dann T0-Kern.",
+   "plaene": [
+    "konolfingen",
+    "solothurn",
+    "champ_du_moulin",
+    "Region baden_limmattal (Würenlos, Wettingen im Fokus)"
+   ],
+   "abkapselung": "Code nur in pilot/ auf Branch pilot-sat; main nur Doku; Basis «vorher» = Stand P1 (ergebnisse-pilot/vorher_p1).",
+   "umfang": "ein Chat je Teil (A Perrons, B Stauchen), kein Schritt «P2b»",
+   "begonnen": null,
+   "stand": ""
   },
   {
    "nr": "T0",
