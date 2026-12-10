@@ -44,8 +44,8 @@ GEWICHT = dict(geo_haupt=400,     # Reihenfolge quer zur Achse wie Geografie: zw
                dkw=40,            # Gleis zwischen Weiche und Kreuzung/DKW nicht als eine durchgehende Schräge (Schere)
                zwischen_haupt=150,  # Zwischengerade (Schräge an beiden Enden) in einem Hauptgleis – mehr als ein Knick (1.9)
                zwischen=40,       # … in einem Nebengleis
-               doppelspur=150,
-               zwischengerade=100,  # P2 Teil B: waagrechtes Stück < 40 px zwischen zwei Schrägen (auch über eine Weiche, 1.9)    # je halbe Ebene, die zwei Gleise einer Doppelspur weiter als 1 Ebene auseinander liegen (1.4)
+               doppelspur=150,    # je halbe Ebene, die zwei Gleise einer Doppelspur weiter als 1 Ebene auseinander liegen (1.4)
+               zwischengerade=200,  # P2 Teil B: waagrechtes Stück < 40 px zwischen zwei Schrägen (auch über eine Weiche, 1.9)
                breite=25, diag=1,  # P2 Teil B: Planlänge (5.6) schwerer als vorher (8), Daniel 10.12. «Längenentwicklung»
                strecke_weich=5000,  # P1: Strecke-Fixpunkt verletzt – nur in Fenstern, die sonst unlösbar sind (Befund)
                verletzt=20000)    # P0T2: weiches Kantenpaar verletzt (nur in unlösbaren Fenstern, Befund)
