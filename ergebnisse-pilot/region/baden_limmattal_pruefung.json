@@ -12,14 +12,14 @@
  "grund_befunde": [
   {
    "regel": "GS",
-   "x": 2008.1,
-   "y": 1910.3,
+   "x": 2008.5,
+   "y": 1910.6,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 2022.2,
-   "y": 1856.6,
+   "x": 2022.6,
+   "y": 1856.9,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
@@ -36,14 +36,14 @@
   },
   {
    "regel": "GS",
-   "x": 1811.1,
-   "y": 1848.6,
+   "x": 1786.8,
+   "y": 1823.8,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1976.5,
-   "y": 1776.9,
+   "x": 1976.3,
+   "y": 1776.6,
    "text": "Gleise kreuzen sich (77°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
@@ -74,7 +74,7 @@
   {
    "regel": "GF",
    "x": -111.0,
-   "y": 2350.5,
+   "y": 2318.5,
    "text": "Stoss ohne OSM-Verbindung: Way 114586426 × 108947294 (in OSM erst über 265 m verbunden)",
    "ways": [
     108947294,
@@ -86,39 +86,40 @@
   {
    "regel": "HT1",
    "x": -1286.0,
-   "y": 2666.0,
+   "y": 2633.0,
    "text": "OSM-Weiche 1206066359: alle Äste gezeichnet, im Plan keine Abzweigung",
    "weichen": [
     1206066359
    ]
   }
  ],
- "knicke": 189,
- "winkel": 9,
+ "knicke": 187,
+ "winkel": 10,
  "zwischengeraden": 0,
- "breite_px": 4424,
- "hoehe_px": 4508,
- "ebenenwechsel_haupt": 23,
+ "zwischengeraden_orte": [],
+ "breite_px": 4389,
+ "hoehe_px": 4461,
+ "ebenenwechsel_haupt": 20,
  "ebenenwechsel_orte": [
   [
    2266,
    2202
   ],
   [
-   2148,
-   2051
+   2136,
+   2039
   ],
   [
-   2471,
-   2339
+   2461,
+   2329
   ],
   [
-   2535,
-   2369
+   2525,
+   2359
   ],
   [
-   2528,
-   2464
+   2509,
+   2445
   ],
   [
    2193,
@@ -129,40 +130,28 @@
    2329
   ],
   [
-   2154,
-   2260
-  ],
-  [
-   2381,
-   2453
+   2007,
+   2113
   ],
   [
    2266,
-   2405
+   2406
   ],
   [
-   2011,
-   2219
+   2377,
+   2517
   ],
   [
-   1850,
-   2058
+   1490,
+   1928
   ],
   [
-   2545,
-   2685
+   1666,
+   1906
   ],
   [
-   1435,
-   1974
-  ],
-  [
-   1611,
-   1952
-  ],
-  [
-   1571,
-   1938
+   1626,
+   1892
   ],
   [
    -495,
@@ -181,16 +170,16 @@
    844
   ],
   [
-   1791,
-   1675
+   1790,
+   1674
   ],
   [
    199,
-   2323
+   2291
   ],
   [
    189,
-   2289
+   2257
   ]
  ]
 }

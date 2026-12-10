@@ -79,6 +79,24 @@
    "knicke": 40,
    "winkel": 3,
    "zwischengeraden": 4,
+   "zwischengeraden_orte": [
+    [
+     296,
+     123
+    ],
+    [
+     298,
+     123
+    ],
+    [
+     289,
+     123
+    ],
+    [
+     379,
+     283
+    ]
+   ],
    "breite_px": 929,
    "hoehe_px": 518,
    "ebenenwechsel_haupt": 1,
@@ -135,6 +153,16 @@
    "knicke": 28,
    "winkel": 1,
    "zwischengeraden": 2,
+   "zwischengeraden_orte": [
+    [
+     361,
+     348
+    ],
+    [
+     627,
+     276
+    ]
+   ],
    "breite_px": 918,
    "hoehe_px": 554,
    "ebenenwechsel_haupt": 4,
@@ -159,7 +187,7 @@
   },
   "layout": {
    "status": "OPTIMAL",
-   "zeit_s": 70.1,
+   "zeit_s": 73.9,
    "kosten": 6136.0,
    "schranke": 6136.0,
    "knoten": 47,
@@ -384,6 +412,24 @@
    "knicke": 85,
    "winkel": 9,
    "zwischengeraden": 4,
+   "zwischengeraden_orte": [
+    [
+     1359,
+     432
+    ],
+    [
+     1419,
+     392
+    ],
+    [
+     1118,
+     405
+    ],
+    [
+     1418,
+     392
+    ]
+   ],
    "breite_px": 1846,
    "hoehe_px": 664,
    "ebenenwechsel_haupt": 2,
@@ -412,15 +458,15 @@
    "grund_befunde": [
     {
      "regel": "GP",
-     "x": 1003.0,
-     "y": 516.0,
+     "x": 1185.0,
+     "y": 540.0,
      "text": "Pfeil zeigt innert 36 px auf ein Gleis"
     },
     {
      "regel": "GT",
-     "x": 886.0,
-     "y": 252.0,
-     "text": "Treppe, Versatz 84.0 px"
+     "x": 1348.0,
+     "y": 564.0,
+     "text": "Treppe, Versatz 55.6 px"
     }
    ],
    "id_quelle": "lokal",
@@ -435,15 +481,21 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 59,
+   "knicke": 57,
    "winkel": 1,
-   "zwischengeraden": 3,
-   "breite_px": 1842,
-   "hoehe_px": 674,
+   "zwischengeraden": 1,
+   "zwischengeraden_orte": [
+    [
+     2108,
+     228
+    ]
+   ],
+   "breite_px": 2353,
+   "hoehe_px": 770,
    "ebenenwechsel_haupt": 1,
    "ebenenwechsel_orte": [
     [
-     1390,
+     1708,
      204
     ]
    ]
@@ -451,8 +503,8 @@
   "layout": {
    "status": "FEASIBLE",
    "zeit_s": 90.0,
-   "kosten": 9490.0,
-   "schranke": 9147.0,
+   "kosten": 10746.0,
+   "schranke": 8972.0,
    "knoten": 85,
    "kanten": 94,
    "paare": 941,
@@ -488,6 +540,7 @@
    "knicke": 4,
    "winkel": 1,
    "zwischengeraden": 0,
+   "zwischengeraden_orte": [],
    "breite_px": 1040,
    "hoehe_px": 235,
    "ebenenwechsel_haupt": 0,
@@ -520,6 +573,7 @@
    "knicke": 2,
    "winkel": 1,
    "zwischengeraden": 0,
+   "zwischengeraden_orte": [],
    "breite_px": 323,
    "hoehe_px": 194,
    "ebenenwechsel_haupt": 0,
