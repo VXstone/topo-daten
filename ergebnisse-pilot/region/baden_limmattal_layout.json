@@ -3,35 +3,31 @@
  "fenster": {
   "KLWW": {
    "status": "FEASIBLE",
-   "zeit_s": 180.0,
-   "kosten": 26174.0,
-   "schranke": 20273.0,
+   "zeit_s": 180.1,
+   "kosten": 26192.0,
+   "schranke": 13406.0,
    "knoten": 55,
    "kanten": 67,
    "paare": 489,
    "kreuzpaare": 0,
    "verletzt": [
     [
-     1,
-     33
-    ],
-    [
-     66,
-     33
+     36,
+     1
     ]
    ],
    "strecke_kanten": 35,
    "doppelspur_paare": 10,
    "strecke_verletzt": [
-    "Strecke an Weiche 1297080607"
+    "Reihenfolge Hauptgleise 1/35",
+    "Reihenfolge Hauptgleise 35/66"
    ],
    "strecke_hart": "INFEASIBLE",
    "weich": [
     "p2"
    ],
    "befunde_topologie": [
-    "Kantenpaar 1/33 übereinander verletzt (Fenster sonst unlösbar)",
-    "Kantenpaar 66/33 übereinander verletzt (Fenster sonst unlösbar)"
+    "Kantenpaar 36/1 übereinander verletzt (Fenster sonst unlösbar)"
    ],
    "folge": 0,
    "ports": 5,
@@ -44,7 +40,7 @@
   },
   "TG": {
    "status": "OPTIMAL",
-   "zeit_s": 2.0,
+   "zeit_s": 2.7,
    "kosten": 7044.0,
    "schranke": 7044.0,
    "knoten": 35,
@@ -67,7 +63,7 @@
   },
   "BD": {
    "status": "OPTIMAL",
-   "zeit_s": 5.1,
+   "zeit_s": 8.8,
    "kosten": 22028.0,
    "schranke": 22028.0,
    "knoten": 27,
@@ -96,7 +92,7 @@
   },
   "WE": {
    "status": "OPTIMAL",
-   "zeit_s": 21.8,
+   "zeit_s": 21.9,
    "kosten": 4878.0,
    "schranke": 4878.0,
    "knoten": 36,
@@ -119,7 +115,7 @@
   },
   "MAEG": {
    "status": "OPTIMAL",
-   "zeit_s": 13.3,
+   "zeit_s": 13.5,
    "kosten": 2674.0,
    "schranke": 2674.0,
    "knoten": 30,
@@ -141,7 +137,7 @@
   },
   "MEL": {
    "status": "OPTIMAL",
-   "zeit_s": 6.0,
+   "zeit_s": 11.0,
    "kosten": 67946.0,
    "schranke": 67946.0,
    "knoten": 26,
@@ -266,14 +262,14 @@
  },
  "anordnung": {
   "status": "OPTIMAL",
-  "kosten": 35609.0,
-  "schranke": 35609.0,
+  "kosten": 31256.0,
+  "schranke": 31256.0,
   "fenster": 10,
   "buendel": 12,
   "stufe": 0
  },
  "befunde": [],
- "laufzeit_s": 246,
+ "laufzeit_s": 257,
  "umfang": {
   "ways": 400,
   "pruefung": [
@@ -379,8 +375,8 @@
  "fenster_lage": {
   "KLWW": {
    "pos": [
-    2230,
-    2401
+    2386,
+    2373
    ],
    "drehung": -45,
    "kipp": -16,
@@ -388,9 +384,9 @@
     "L": [
      "97>LANG",
      "39>WE",
+     "104>WE",
      "35>LANG",
-     "170>WUER",
-     "104>WE"
+     "170>WUER"
     ],
     "R": []
    }
@@ -398,7 +394,7 @@
   "TG": {
    "pos": [
     -778,
-    -880
+    -879
    ],
    "drehung": -45,
    "kipp": -20,
@@ -451,7 +447,7 @@
   "MAEG": {
    "pos": [
     -897,
-    2433
+    2527
    ],
    "drehung": 15,
    "kipp": -26,
@@ -466,7 +462,7 @@
   "MEL": {
    "pos": [
     -73,
-    2188
+    2281
    ],
    "drehung": 15,
    "kipp": -31,
@@ -484,8 +480,8 @@
   },
   "WUER": {
    "pos": [
-    2190,
-    1751
+    2349,
+    1710
    ],
    "drehung": -15,
    "kipp": -16,
@@ -501,8 +497,8 @@
   },
   "LANG": {
    "pos": [
-    921,
-    1998
+    1566,
+    1918
    ],
    "drehung": 15,
    "kipp": 2,
@@ -535,8 +531,8 @@
   },
   "OF": {
    "pos": [
-    2623,
-    1867
+    2781,
+    1826
    ],
    "drehung": -15,
    "kipp": -39,
@@ -560,7 +556,7 @@
    ],
    "km": 3.7,
    "soll_px": 300,
-   "laenge_px": 301,
+   "laenge_px": 300,
    "halte": []
   },
   {
@@ -588,7 +584,7 @@
    ],
    "km": 5.26,
    "soll_px": 373,
-   "laenge_px": 1746,
+   "laenge_px": 1839,
    "halte": [
     "DAET"
    ]
@@ -610,46 +606,46 @@
   {
    "von": "KLWW",
    "nach": "LANG",
-   "gleise": 2,
+   "gleise": 1,
    "achse": false,
    "knick": [
     false,
     false
    ],
-   "km": 1.11,
-   "soll_px": 158,
-   "laenge_px": 768,
+   "km": 1.06,
+   "soll_px": 154,
+   "laenge_px": 183,
+   "halte": []
+  },
+  {
+   "von": "KLWW",
+   "nach": "LANG",
+   "gleise": 1,
+   "achse": false,
+   "knick": [
+    false,
+    false
+   ],
+   "km": 1.17,
+   "soll_px": 161,
+   "laenge_px": 294,
    "halte": []
   },
   {
    "von": "KLWW",
    "nach": "WE",
-   "gleise": 1,
+   "gleise": 2,
    "achse": true,
    "knick": [
     false,
     false
    ],
-   "km": 2.86,
-   "soll_px": 258,
-   "laenge_px": 259,
+   "km": 2.99,
+   "soll_px": 264,
+   "laenge_px": 342,
    "halte": [
     "NHOF"
    ]
-  },
-  {
-   "von": "KLWW",
-   "nach": "WE",
-   "gleise": 1,
-   "achse": false,
-   "knick": [
-    true,
-    true
-   ],
-   "km": 3.11,
-   "soll_px": 271,
-   "laenge_px": 297,
-   "halte": []
   },
   {
    "von": "KLWW",
@@ -662,7 +658,7 @@
    ],
    "km": 1.43,
    "soll_px": 178,
-   "laenge_px": 227,
+   "laenge_px": 226,
    "halte": []
   },
   {
@@ -676,7 +672,7 @@
    ],
    "km": 5.02,
    "soll_px": 362,
-   "laenge_px": 600,
+   "laenge_px": 1268,
    "halte": []
   },
   {
@@ -690,7 +686,7 @@
    ],
    "km": 1.82,
    "soll_px": 201,
-   "laenge_px": 201,
+   "laenge_px": 202,
    "halte": []
   },
   {
@@ -704,7 +700,7 @@
    ],
    "km": 1.92,
    "soll_px": 207,
-   "laenge_px": 207,
+   "laenge_px": 206,
    "halte": []
   },
   {
@@ -718,7 +714,7 @@
    ],
    "km": 3.24,
    "soll_px": 277,
-   "laenge_px": 273,
+   "laenge_px": 427,
    "halte": []
   }
  ]

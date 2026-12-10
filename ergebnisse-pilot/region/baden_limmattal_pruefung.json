@@ -1,9 +1,9 @@
 {
  "grund": {
-  "GS": 6,
+  "GS": 5,
   "GG": 0,
   "GE": 0,
-  "GW": 3,
+  "GW": 1,
   "GP": 0,
   "GQ": 0,
   "GT": 1
@@ -12,14 +12,8 @@
  "grund_befunde": [
   {
    "regel": "GS",
-   "x": 1882.5,
-   "y": 1951.6,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 1896.6,
-   "y": 1897.9,
+   "x": 2015.1,
+   "y": 1917.3,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
@@ -36,33 +30,21 @@
   },
   {
    "regel": "GS",
-   "x": 1728.6,
-   "y": 1893.4,
-   "text": "Gleise kreuzen sich (71°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1848.0,
+   "y": 1817.6,
+   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1850.8,
-   "y": 1818.1,
-   "text": "Gleise kreuzen sich (77°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1794.7,
+   "y": 1831.9,
+   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GW",
    "x": 1458.4,
    "y": 1307.5,
    "text": "Knick 119° im Gleis"
-  },
-  {
-   "regel": "GW",
-   "x": 1595.4,
-   "y": 1834.3,
-   "text": "Knick 160° im Gleis"
-  },
-  {
-   "regel": "GW",
-   "x": 1605.9,
-   "y": 1839.3,
-   "text": "Knick 140° im Gleis"
   },
   {
    "regel": "GT",
@@ -86,7 +68,7 @@
   {
    "regel": "GF",
    "x": -111.0,
-   "y": 2235.5,
+   "y": 2328.5,
    "text": "Stoss ohne OSM-Verbindung: Way 114586426 × 108947294 (in OSM erst über 265 m verbunden)",
    "ways": [
     108947294,
@@ -98,72 +80,80 @@
   {
    "regel": "HT1",
    "x": -1286.0,
-   "y": 2550.0,
+   "y": 2644.0,
    "text": "OSM-Weiche 1206066359: alle Äste gezeichnet, im Plan keine Abzweigung",
    "weichen": [
     1206066359
    ]
   }
  ],
- "knicke": 199,
- "winkel": 11,
+ "knicke": 187,
+ "winkel": 9,
  "zwischengeraden": 0,
  "zwischengeraden_orte": [],
- "breite_px": 4263,
- "hoehe_px": 4503,
- "ebenenwechsel_haupt": 20,
+ "breite_px": 4439,
+ "hoehe_px": 4488,
+ "ebenenwechsel_haupt": 19,
  "ebenenwechsel_orte": [
   [
-   2140,
-   2243
+   2273,
+   2209
   ],
   [
-   2335,
-   2370
+   2144,
+   2046
   ],
   [
-   2399,
-   2400
+   2463,
+   2331
   ],
   [
-   2383,
-   2486
+   2520,
+   2456
   ],
   [
-   2067,
-   2306
+   2250,
+   2084
   ],
   [
-   2097,
-   2370
+   2200,
+   2272
   ],
   [
-   2023,
-   2296
+   2230,
+   2336
   ],
   [
-   2140,
-   2447
+   2015,
+   2121
   ],
   [
-   2251,
-   2558
+   2272,
+   2412
   ],
   [
-   853,
-   2016
+   2384,
+   2524
   ],
   [
-   989,
-   1980
+   1498,
+   1936
+  ],
+  [
+   1674,
+   1914
+  ],
+  [
+   1634,
+   1900
   ],
   [
    -495,
-   -453
+   -452
   ],
   [
    -453,
-   -495
+   -494
   ],
   [
    842,
@@ -174,24 +164,12 @@
    844
   ],
   [
-   1774,
-   1894
-  ],
-  [
-   1689,
-   1978
-  ],
-  [
-   1720,
-   1840
-  ],
-  [
    199,
-   2208
+   2301
   ],
   [
    189,
-   2174
+   2267
   ]
  ]
 }
