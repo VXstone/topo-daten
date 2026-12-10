@@ -119,26 +119,32 @@
     "GE": 0,
     "GW": 0,
     "GP": 1,
-    "GQ": 0,
+    "GQ": 1,
     "GT": 2
    },
    "grund_quelle": "lokal",
    "grund_befunde": [
     {
+     "regel": "GQ",
+     "x": 158.0,
+     "y": 72.0,
+     "text": "Querabstand nach dem Knick 24.0 px statt 36.3 px wie davor"
+    },
+    {
      "regel": "GP",
-     "x": 366.0,
+     "x": 415.0,
      "y": 372.0,
      "text": "Pfeil zeigt innert 36 px auf ein Gleis"
     },
     {
      "regel": "GT",
-     "x": 886.0,
-     "y": 396.0,
-     "text": "Treppe, Versatz 84.0 px"
+     "x": 158.0,
+     "y": 108.0,
+     "text": "Treppe, Versatz 55.6 px"
     },
     {
      "regel": "GT",
-     "x": 893.0,
+     "x": 879.0,
      "y": 228.0,
      "text": "Treppe, Versatz 55.6 px"
     }
@@ -155,49 +161,41 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 31,
+   "knicke": 32,
    "winkel": 1,
-   "zwischengeraden": 3,
+   "zwischengeraden": 1,
    "zwischengeraden_orte": [
     [
-     431,
+     452,
      324
-    ],
-    [
-     361,
-     348
-    ],
-    [
-     767,
-     276
     ]
    ],
-   "breite_px": 1058,
-   "hoehe_px": 554,
+   "breite_px": 1044,
+   "hoehe_px": 578,
    "ebenenwechsel_haupt": 6,
    "ebenenwechsel_orte": [
     [
-     760,
+     746,
      276
     ],
     [
-     826,
+     812,
      252
     ],
     [
-     893,
+     879,
      228
     ],
     [
-     666,
+     676,
      300
     ],
     [
-     564,
+     599,
      336
     ],
     [
-     578,
+     613,
      312
     ]
    ],
@@ -210,8 +208,8 @@
   "layout": {
    "status": "FEASIBLE",
    "zeit_s": 90.0,
-   "kosten": 6438.0,
-   "schranke": 6178.0,
+   "kosten": 8840.0,
+   "schranke": 7679.0,
    "knoten": 47,
    "kanten": 52,
    "paare": 321,
@@ -221,6 +219,11 @@
    "doppelspur_paare": 7,
    "perrons": 3,
    "perron_flaechen": 3,
+   "durchgang1": {
+    "status": "OPTIMAL",
+    "zeit_s": 80.4,
+    "breite": 134
+   },
    "befunde_topologie": [],
    "typen": {
     "weiche": 24,
@@ -486,19 +489,25 @@
     "GW": 0,
     "GP": 1,
     "GQ": 0,
-    "GT": 1
+    "GT": 2
    },
    "grund_quelle": "lokal",
    "grund_befunde": [
     {
      "regel": "GP",
-     "x": 1150.0,
-     "y": 540.0,
+     "x": 1024.0,
+     "y": 564.0,
      "text": "Pfeil zeigt innert 36 px auf ein Gleis"
     },
     {
      "regel": "GT",
-     "x": 956.0,
+     "x": 1215.0,
+     "y": 588.0,
+     "text": "Treppe, Versatz 55.6 px"
+    },
+    {
+     "regel": "GT",
+     "x": 928.0,
      "y": 252.0,
      "text": "Treppe, Versatz 84.0 px"
     }
@@ -515,33 +524,21 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 56,
+   "knicke": 52,
    "winkel": 1,
-   "zwischengeraden": 4,
+   "zwischengeraden": 1,
    "zwischengeraden_orte": [
     [
-     543,
+     1428,
      324
-    ],
-    [
-     1558,
-     300
-    ],
-    [
-     1222,
-     540
-    ],
-    [
-     1666,
-     228
     ]
    ],
-   "breite_px": 1912,
-   "hoehe_px": 698,
+   "breite_px": 1814,
+   "hoehe_px": 794,
    "ebenenwechsel_haupt": 1,
    "ebenenwechsel_orte": [
     [
-     1460,
+     1352,
      204
     ]
    ],
@@ -554,8 +551,8 @@
   "layout": {
    "status": "FEASIBLE",
    "zeit_s": 90.1,
-   "kosten": 9652.0,
-   "schranke": 9279.0,
+   "kosten": 13944.0,
+   "schranke": 12632.0,
    "knoten": 85,
    "kanten": 94,
    "paare": 941,
@@ -565,6 +562,11 @@
    "doppelspur_paare": 13,
    "perrons": 5,
    "perron_flaechen": 7,
+   "durchgang1": {
+    "status": "FEASIBLE",
+    "zeit_s": 90.0,
+    "breite": 277
+   },
    "befunde_topologie": [],
    "typen": {
     "weiche": 50,
@@ -645,8 +647,8 @@
   "layout": {
    "status": "OPTIMAL",
    "zeit_s": 0.0,
-   "kosten": 782.0,
-   "schranke": 782.0,
+   "kosten": 1343.0,
+   "schranke": 1343.0,
    "knoten": 4,
    "kanten": 4,
    "paare": 1,
@@ -656,6 +658,11 @@
    "doppelspur_paare": 0,
    "perrons": 2,
    "perron_flaechen": 2,
+   "durchgang1": {
+    "status": "OPTIMAL",
+    "zeit_s": 0.0,
+    "breite": 33
+   },
    "befunde_topologie": [],
    "typen": {
     "weiche": 2,
