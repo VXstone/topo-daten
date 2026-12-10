@@ -392,7 +392,7 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
             befunde.append(f"Strecke {i} ({R.ketten[i]['laenge']:.0f} m) hat {len(enden)} Fenster-Ports – nicht gezeichnet"); continue
         a, b = sorted(enden, key=lambda g: F[g].id)
         buendel[(a, F[a].port[i]["seite"], lauf_id[(a, i)], b, F[b].port[i]["seite"], lauf_id[(b, i)])].append(i)
-    BU, achse_paar = [], set()
+    BU, achse_paar, halt_vergeben = [], set(), set()
     bahnhof_fenster = {F[g].bahnhof for g in F}
     for (a, _, _, b, _, _), ks in sorted(buendel.items(), key=lambda kv: (F[kv[0][0]].id, F[kv[0][3]].id, -len(kv[1]), kv[0][1:3], kv[0][4:])):
         ra = [sum(F[a].port[i]["r"][j] for i in ks) / len(ks) for j in (0, 1)]
@@ -443,6 +443,8 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
         hal = [k_ for k_, bfv in R.U["bahnhoefe"].items() if k_ not in bahnhof_fenster
                and not any(math.dist(R.P[n], bfv["p"]) < 400 for g in F for n in R.fenster[g]["knoten"])
                and any(min(math.dist(R.P[n], bfv["p"]) for n in R.ketten[i]["nodes"]) < 120 for i in ks)]
+        hal = [h for h in hal if (h, a, b) not in halt_vergeben]          # ein Halt nur einmal je Fensterpaar (grösstes Bündel zuerst)
+        halt_vergeben |= {(h, a, b) for h in hal}
         if hal: M.Add(laenge >= SK * HALT_PX * (len(hal) + 1)); soll = max(soll, HALT_PX * (len(hal) + 1))
         ab = M.NewIntVar(0, B, ""); M.Add(SK * ab >= laenge - int(SK * soll)); M.Add(SK * ab >= int(SK * soll) - laenge)
         kosten.append(GEW_R["laenge"] * ab)
