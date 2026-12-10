@@ -83,7 +83,7 @@ Spalte «P1» = was dieser Schritt tut (Gleise), «später» = Perrons/Nummern/S
 | 3.6 | Anschlussanlagen im Bahnhofplan | Zerlegung | | teils | bleibt |
 | 4.1 | Verkettung nach Strang | hart | **Gleisfolge am Port vom Nachbarn als feste Vorgabe** | teils (2 Bündel vertauscht) | ja |
 | 4.2 | Ein-/Zweispurwechsel | entfällt | Weiche im Graph | ✓ | – |
-| 4.3 | Reihenfolge wie Karte (Region) | hart | Paare ab 800 m (REGELN 1,5 km) | ✓ | bleibt |
+| 4.3 | Reihenfolge wie Karte (Region) | hart | Paare ab 1,5 km wie REGELN (P0T2: 800 m) | ✓ | ja (1,5 km) |
 | 4.4 | Bahnhof nach geradestem Anschluss, leicht kippen | Zerlegung + Kosten | Fenster liegt auf seiner Korridor-Achse, Kippen ≤ 8° | fehlt (45°) | ja |
 | 4.5 | Gerade Strecke, kette_paarung | hart + Kosten | Strecke zwischen zwei Fenstern ohne Querversatz; Versatz nur fürs ganze Bündel | teils | ja |
 | 4.6 | Bündel zwischen zwei Plänen | Zerlegung | | teils | ja |
@@ -132,3 +132,28 @@ In `sat_layout.py`, für jedes Fenster (Bahnhofplan und Fenster der Region), ohn
 - `vergleich.py` zählt **Ebenenwechsel in Hauptgleisen**: ein grünes Gleis wechselt schräg die Ebene und läuft parallel weiter, ohne dass an
   der Ecke ein anderes grünes Gleis geradeaus weiterläuft (Abzweig/Einmündung zweier Hauptgleise zählt nicht); auf der Zeichnung gemessen,
   gleich für heute und Pilot. Workflow `pilot` rechnet das Trio jetzt bei jedem Push.
+
+### P1 Teil B – umgesetzt (10.12.2026 früh)
+In `region.py` (Region) und `sat_layout.py`, ohne Ortsschalter, ohne Override:
+- **Korridore zuerst** (REGELN 4.15/1.27, `korridore()`): je Linie die Folge der Fenster, geteilt nur an starken Knicken (> 75° oder
+  Abweichung > 0,35 der Sehne, Werte aus REGELN 4.15); Rang nach Gleiszahl, dann Länge; jedes Fenster gehört zum ranghöchsten Korridor.
+  Baden–Limmattal: 710 Turgi–Baden–Wettingen–Killwangen (−45°), 650 Mägenwil–Mellingen–Langacher (15°), 703 Baden Oberstadt–Würenlos–Otelfingen (−15°).
+- **Fenster auf der Achse** (4.4/1.3): Drehung aus dem Korridor (15°-Raster) statt 45°-Schritte; Fenster ohne Achse: eigene Richtung auf 15°.
+- **Gerade Strecke auf der Achse** (4.5): zwischen zwei Fenstern derselben Achse läuft das Bündel ohne Knick und ohne Querversatz.
+- **Freier Abgangswinkel** (4.12): sonst Port gerade hinaus, Mittelstück in freier Richtung ≤ 75° gegen beide Ports, Port gerade hinein;
+  ist die Wende grösser als 75°, gibt es zwei Ecken statt einer.
+- **Seitlicher Abgang** (2.15): Linie, die am Port > 30° von der Bahnhofsachse (eigener Geo-Rahmen) weggeht, verlässt ihn schräg zur Geoseite;
+  nie zwischen zwei Fenstern derselben Achse.
+- **Gleisfolge vom Nachbarn** (4.1/4.5): grosse Fenster zuerst, jedes weitere übernimmt die Folge an den Ports der gelösten Nachbarn hart
+  (`G.folge` in `sat_layout.layout`); ein Bündel sind nur nebeneinanderliegende Gleise zum selben Nachbarn (Abzweig dazwischen → getrennt).
+- **Seite einer Achse** (0.2/4.3): Fenster neben einer Achse liegt ganz auf seiner Seite – Nachbar nach der Gleisfolge am Port, ausser seine
+  Strecke kreuzt die Achse in OSM (dann Geografie); Reihenfolge hart erst ab 1,5 km wie REGELN 4.3 (vorher 800 m).
+- **Überlappung**: Fenster getrennt längs einer Achsrichtung (statt umschreibendem Rechteck – 45°-Fenster standen sonst weit auseinander).
+- **Stauchung** (4.9/5.5): Länge Port zu Port ≈ 60 + 90 · km^0,75 px, Abweichung kostet (gleiche Formel überall = gleichmässig); Halt ohne Weiche 120 px.
+- **Pfeil am Planrand** (1.11, `sat_layout`): mindestens 4 Spalten gerade vor einem Pfeil – sonst sass die letzte Weiche auf der Spitze (HT1 Killwangen Ost).
+- `vergleich.py`: Zwischengerade zählt erst ab 3 px (Stücke der Ausrundung in gedrehten Fenstern wurden als «waagrecht» gezählt); alte Stände unverändert.
+
+Offen nach Teil B: 4 der 5 GS sind echte OSM-Kreuzungen (Nationalbahn unter der 710 bei Baden Oberstadt, 698 über die 710 bei Killwangen),
+aber auf der Strecke statt an der Brücke gezeichnet; 1 GS am Port Killwangen (698 über ein Fenstergleis). Lange Strecke Langacher–Mellingen
+(Achse 650 bei 15° gegen Achse 710 bei −45°, Geografie ab 1,5 km hart). 4.16 (Bündel über Abzweige) nur teils: getrennte Läufe statt Spreizung.
+Killwangen bleibt nur mit 1 weicher Bedingung lösbar (Löserzeit-abhängig).

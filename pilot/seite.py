@@ -2,7 +2,7 @@
 import html, json, os, re, sys
 
 E, AUS = sys.argv[1], sys.argv[2]
-VOR = sys.argv[3] if len(sys.argv) > 3 else None          # P1: Stand vor dem Schritt (ergebnisse-pilot von P0T2), für Vorher/Nachher
+VOR = sys.argv[3] if len(sys.argv) > 3 else None          # P1: Stand vor dem Schritt (seit Teil B: vorher_teil_a), für Vorher/Nachher
 V = json.load(open(os.path.join(E, "vergleich.json")))
 P = os.path.join(E, "plaene")
 VV = json.load(open(os.path.join(VOR, "vergleich.json"))) if VOR else {}
@@ -77,7 +77,7 @@ for s in REIHE:
     if lo.get("strecke_hart"):
         loeser += f" · Strecke hart unlösbar, als Kosten gerechnet – verletzt: {html.escape(', '.join(lo.get('strecke_verletzt') or []) or 'keine')}"
     hq = "ID-Prüfung nicht möglich (Plan ohne ID-Schicht)" if h and not h.get("id") else "Zahlen heute aus Workflow seite"
-    fig_v = (f'<figure><figcaption>Pilot vorher (P0T2)</figcaption><div class="plan">{svg(s + ".svg", os.path.join(VOR, "plaene"))}</div></figure>'
+    fig_v = (f'<figure><figcaption>vorher (P1 Teil A)</figcaption><div class="plan">{svg(s + ".svg", os.path.join(VOR, "plaene"))}</div></figure>'
              if v else "")
     abschnitte.append(f'''<section class="band st" id="{s.replace('_', '-')}">
 <h2>{html.escape(e["name"])}</h2>
@@ -117,13 +117,15 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
                 + (f'<span class="alt">{wert(rv, "ebenenwechsel_haupt")}</span><span class="pf">→</span>' if rv else "")
                 + f'<span class="neu">{wert(r, "ebenenwechsel_haupt")}</span></div>'
                 f'<div class="kl">Ebenenwechsel in Hauptgleisen {"vorher → P1" if rv else ""} · Topologie-Befunde {topo_r}</div></div>')
-    fig_v = (f'<figure><figcaption>Pilot vorher (P0T2)</figcaption><div class="plan">{rsvg_(RV)}</div></figure>' if rv else "")
+    fig_v = (f'<figure><figcaption>vorher (P1 Teil A)</figcaption><div class="plan">{rsvg_(RV)}</div></figure>' if rv else "")
     abschnitte.append(f'''<section class="band st" id="region">
 <h2>Region Baden–Limmattal</h2>
-<p>Teil A ändert nur die Bahnhofsfenster; Zerlegung und Anordnung der Region (Korridore, Kippen statt 45°, Gleisfolge vom Nachbarn) kommen in Teil B.
-Was hier besser wird, kommt allein aus den Fenstern. Umfang aus OSM (Daniel 9.12. «So rechnen»), nur Gleise.</p>
+<p>Teil B ordnet die Region neu: zuerst die Achsen (710 Turgi–Baden–Wettingen–Killwangen, 650 Mägenwil–Mellingen–Langacher,
+703 Baden Oberstadt–Würenlos–Otelfingen), jedes Bahnhofsfenster liegt in der Richtung seiner Achse (15°-Raster statt 45°-Drehung), Strecken
+auf einer Achse laufen gerade durch, abgehende Linien mit freiem Winkel bis 75°, Gleisfolge am Anschluss vom Nachbarn, Länge gestaucht nach
+km. «vorher» = Teil A. Umfang aus OSM, nur Gleise.</p>
 <div class="zwei"><div class="plaene">
-<figure><figcaption>Pilot P1 Teil A – Regionalplan</figcaption><div class="plan">{rsvg_(RG)}</div></figure>
+<figure><figcaption>Pilot P1 Teil B – Regionalplan</figcaption><div class="plan">{rsvg_(RG)}</div></figure>
 {fig_v}
 <figure><figcaption>OSM – Umfang der Region</figcaption><div class="plan"><img src="region/baden_limmattal_umfang.png" alt="OSM-Karte des Umfangs" style="width:100%"></div></figure>
 <figure><figcaption>OSM – Knoten im Detail</figcaption><div class="plan"><img src="region/baden_limmattal_lupen.png" alt="OSM-Lupen der Knoten" style="width:100%"></div></figure>
@@ -154,7 +156,7 @@ if _m:
 <p>Jede Regelzeile aus REGELN.md (Ebenen 0–5) bekommt ihren Platz: <b>hart</b> = Bedingung im Modell (geht es nicht, wird es ein Befund),
 <b>Kosten</b> = Gewicht, <b>Zerlegung</b> = wie Region und Fenster geschnitten werden, <b>Zeichnen</b> = nach dem Löser, <b>entfällt</b> = vom
 Modell schon garantiert. Spalte «Pilot» = Stand P0T2, «P1» = was dieser Schritt anfasst ({nja} Zeilen, grün hinterlegt).
-Okay zur Tabelle 9.12. abends; Teil A (Fenster) ist umgesetzt, Teil B (Region) folgt.</p>
+Okay zur Tabelle 9.12. abends; Teil A (Fenster) und Teil B (Region) sind umgesetzt.</p>
 <div class="rt"><table><thead><tr><th>Nr</th><th>Regel · wie im SAT-Kern</th><th>SAT</th><th>Pilot</th><th>P1</th></tr></thead><tbody>{"".join(rz)}</tbody></table></div>
 <p class="klein"><b>Reihenfolge:</b>{_md(reihe.group(1).strip()) if reihe else ""}</p></section>''')
 

@@ -491,6 +491,10 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
         if "laenge" not in AUS:
             if i in rein: M.Add(x[b] - x[a] >= dl[i] + dr[i] + flach).OnlyEnforceIf(rein[i].Not())
             else: M.Add(x[b] - x[a] >= dl[i] + dr[i] + flach)   # Gleis mit Nummer: sichtbares waagrechtes Stück
+        # P1 Teil B (REGELN 1.11/1.14): vor einem Pfeil am Planrand ein sichtbares gerades Stück – sonst sitzt die letzte Weiche
+        # auf der Pfeilspitze und ist im Plan nicht zu sehen (HT1, Killwangen Ost am Planrand)
+        if any(G.typ.get(n_) == "offen" and not G.stummel(n_) for n_ in (a, b)):
+            M.Add(x[b] - x[a] >= dl[i] + dr[i] + MIN_PFEIL)
         # Keine Treppe (GT, ruhe.py T7): Diagonalen an beiden Enden – dazwischen mindestens MIN_TREPPE Spalten waagrecht (> 100 px)
         M.Add(x[b] - x[a] - dl[i] - dr[i] >= MIN_TREPPE).OnlyEnforceIf([hl[i], hr[i]])
         # Pfeil am Planrand waagrecht (GP): keine Diagonale am offenen Ende
@@ -701,6 +705,9 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
         d = M.NewIntVar(0, 4 * YM * len(li) * len(re_), "")
         M.AddAbsEquality(d, len(re_) * sum(y[n] for n in li) - len(li) * sum(y[n] for n in re_))
         kosten.append(GEWICHT["linie"] * d)
+    # P1 Teil B (REGELN 4.1/4.5): Gleisfolge am Port vom schon gelösten Nachbarfenster als feste Vorgabe (G.folge: y[n1] < y[n2])
+    for n1, n2 in getattr(G, "folge", []):
+        if n1 in y and n2 in y: M.Add(y[n1] < y[n2])
     ymax, ymin = M.NewIntVar(-YM, YM, "ymax"), M.NewIntVar(-YM, YM, "ymin")
     M.AddMaxEquality(ymax, [L[i] for i in range(nk)] + [y[n] for n in N]); M.AddMinEquality(ymin, [L[i] for i in range(nk)] + [y[n] for n in N])
     kosten += [GEWICHT["hoehe"] * (ymax - ymin), GEWICHT["breite"] * breite]
@@ -729,6 +736,7 @@ GRUEN, SCHWARZ, BRAUN = "#00862f", "#111", "#9a5b1e"
 SX, SY, RAND = 7.0, 12.0, 60.0            # px je Spalte, px je halbe Ebene (Gleisabstand 24 px), Rand – Schräge überall atan(12/7) ≈ 60°
 NACHBARN = 24                             # Knotenpaare (in Reihenfolge), die nicht auf denselben Punkt fallen dürfen
 MIN_TREPPE = 15                           # Spalten waagrecht zwischen zwei Diagonalen einer Kante (15 × 7 px > 100 px, T7)
+MIN_PFEIL = 4                             # Spalten gerade vor einem Pfeil am Planrand (P1 Teil B, REGELN 1.11)
 MIN_GL = 6                                # Spalten waagrecht für ein Gleis mit Nummer (Perrongleis)            # px je Spalte, px je halbe Ebene (Gleisabstand 24 px), Rand
 
 

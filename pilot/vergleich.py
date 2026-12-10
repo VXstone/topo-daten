@@ -39,7 +39,8 @@ def ruhe(svg):
     schraeg = [(a, b) for a, b in segs if abs(b[1] - a[1]) > 0.5 and abs(b[0] - a[0]) > 0.5]
     ends = [p for a, b in schraeg for p in (a, b)]
     nah = lambda p: any(abs(p[0] - q[0]) < 1.5 and abs(p[1] - q[1]) < 1.5 for q in ends)
-    zw = sum(1 for a, b in segs if abs(b[1] - a[1]) < 0.5 and abs(b[0] - a[0]) < 40 and nah(a) and nah(b))
+    # P1 Teil B: Stücke unter 3 px sind Teile einer Ausrundung (in gedrehten Fenstern sonst als «waagrecht» gezählt), keine Gerade
+    zw = sum(1 for a, b in segs if abs(b[1] - a[1]) < 0.5 and 3 <= abs(b[0] - a[0]) < 40 and nah(a) and nah(b))
     vb = re.search(r'viewBox="([^"]+)"', svg)
     w, h = (float(v) for v in vb.group(1).split()[2:]) if vb else (0, 0)
     return dict(knicke=knicke, winkel=len(winkel), zwischengeraden=zw, breite_px=round(w), hoehe_px=round(h))
