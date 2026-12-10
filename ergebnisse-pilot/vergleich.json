@@ -132,7 +132,7 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 29,
+   "knicke": 28,
    "winkel": 1,
    "zwischengeraden": 2,
    "breite_px": 918,
@@ -159,7 +159,7 @@
   },
   "layout": {
    "status": "OPTIMAL",
-   "zeit_s": 82.7,
+   "zeit_s": 80.7,
    "kosten": 6136.0,
    "schranke": 6136.0,
    "knoten": 47,
@@ -404,21 +404,15 @@
     "GG": 0,
     "GE": 0,
     "GW": 0,
-    "GP": 1,
+    "GP": 0,
     "GQ": 0,
     "GT": 1
    },
    "grund_quelle": "lokal",
    "grund_befunde": [
     {
-     "regel": "GP",
-     "x": 1024.0,
-     "y": 516.0,
-     "text": "Pfeil zeigt innert 36 px auf ein Gleis"
-    },
-    {
      "regel": "GT",
-     "x": 900.0,
+     "x": 886.0,
      "y": 252.0,
      "text": "Treppe, Versatz 84.0 px"
     }
@@ -435,24 +429,24 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 59,
+   "knicke": 61,
    "winkel": 1,
-   "zwischengeraden": 3,
-   "breite_px": 1856,
-   "hoehe_px": 674,
+   "zwischengeraden": 2,
+   "breite_px": 1828,
+   "hoehe_px": 722,
    "ebenenwechsel_haupt": 1,
    "ebenenwechsel_orte": [
     [
-     1404,
+     1397,
      204
     ]
    ]
   },
   "layout": {
    "status": "FEASIBLE",
-   "zeit_s": 90.1,
-   "kosten": 9506.0,
-   "schranke": 9099.0,
+   "zeit_s": 90.0,
+   "kosten": 9650.0,
+   "schranke": 9084.0,
    "knoten": 85,
    "kanten": 94,
    "paare": 941,
