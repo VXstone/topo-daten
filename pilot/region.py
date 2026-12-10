@@ -383,12 +383,13 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
             nbs = []
             for _, i in ps:
                 k = R.ketten[i]; nbs.append(next((x for x in (R.fen_von.get(k["a"]), R.fen_von.get(k["b"])) if x != g), None))
-            # REGELN 4.16: ein einzelnes fremdes Gleis zwischen Gleisen zum selben Nachbarn (Abzweig, Überwerfung) teilt das Bündel nicht –
-            # die Doppelspur bleibt ein Bündel (Daniel 10.12.: Wettingen–Killwangen); zwei und mehr fremde Gleise (ein Bündel) teilen es
-            quer = {j for j in range(1, len(ps) - 1) if nbs[j - 1] == nbs[j + 1] != nbs[j]}
-            nr, vorher, extra = 0, None, 1000
+            # REGELN 4.16 / Achse zuerst: alle Gleise zum Nachbarn auf derselben Achse sind ein Bündel, auch wenn am Port Gleise anderer
+            # Linien dazwischen liegen (Killwangen: 698 und 704 zwischen den 710-Gleisen) – die Doppelspur läuft durch (Daniel 10.12.);
+            # für die übrigen Nachbarn teilt jedes fremde Gleis den Lauf
+            achs_nb = {x for x in nbs if x is not None and KO["zu"].get(g) is not None and KO["zu"].get(g) == KO["zu"].get(x)}
+            nr, vorher = 0, None
             for j, (_, i) in enumerate(ps):
-                if j in quer: lauf_id[(g, i)] = extra; extra += 1; continue
+                if nbs[j] in achs_nb: lauf_id[(g, i)] = 500; vorher = "achse"; continue
                 if vorher is not None and nbs[j] != vorher: nr += 1
                 lauf_id[(g, i)] = nr; vorher = nbs[j]
     buendel = collections.defaultdict(list)
@@ -413,7 +414,9 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
         spreiz = lambda s: max(s.values()) - min(s.values())
         # Querversatz gleich am Ende a, wenn dort ein Gleis das Bündel in OSM überquert und es spreizt (Killwangen: 698 zwischen den
         # 710-Gleisen) – die Doppelspur läuft dann im Normalabstand bis Wettingen (REGELN 4.16); sonst wie bisher am Ende b
-        jog_a = spreiz(sa) > spreiz(sb) + 12 and any(lauf_id.get((a, j), 0) >= 1000 for j in F[a].port)
+        ya = [F[a].Lo["y"][F[a].port[i]["knoten"]] for i in ks]; seite_a = F[a].port[ks[0]]["seite"]
+        fremd_a = any(min(ya) < F[a].Lo["y"][p_["knoten"]] < max(ya) for j, p_ in F[a].port.items() if j not in ks and p_["seite"] == seite_a)
+        jog_a = fremd_a and spreiz(sa) > spreiz(sb) + 12
         if len(ks) > 1 and sorted(ks, key=lambda i: sa[i]) != sorted(ks, key=lambda i: sb[i]):
             befunde.append(f"Bündel {F[a].id}–{F[b].id}: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)")
         l1 = M.NewIntVar(M0 + (int(sprung) + 10 if jog_a else 0), B, ""); l3 = M.NewIntVar(M0 + (0 if jog_a else int(sprung) + 10), B, "")
