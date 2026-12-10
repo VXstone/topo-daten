@@ -5,7 +5,7 @@
    "status": "FEASIBLE",
    "zeit_s": 180.0,
    "kosten": 26174.0,
-   "schranke": 12635.0,
+   "schranke": 20273.0,
    "knoten": 55,
    "kanten": 67,
    "paare": 489,
@@ -44,7 +44,7 @@
   },
   "TG": {
    "status": "OPTIMAL",
-   "zeit_s": 4.5,
+   "zeit_s": 2.0,
    "kosten": 7044.0,
    "schranke": 7044.0,
    "knoten": 35,
@@ -67,7 +67,7 @@
   },
   "BD": {
    "status": "OPTIMAL",
-   "zeit_s": 8.9,
+   "zeit_s": 5.1,
    "kosten": 22028.0,
    "schranke": 22028.0,
    "knoten": 27,
@@ -96,7 +96,7 @@
   },
   "WE": {
    "status": "OPTIMAL",
-   "zeit_s": 22.2,
+   "zeit_s": 21.8,
    "kosten": 4878.0,
    "schranke": 4878.0,
    "knoten": 36,
@@ -119,7 +119,7 @@
   },
   "MAEG": {
    "status": "OPTIMAL",
-   "zeit_s": 17.7,
+   "zeit_s": 13.3,
    "kosten": 2674.0,
    "schranke": 2674.0,
    "knoten": 30,
@@ -141,7 +141,7 @@
   },
   "MEL": {
    "status": "OPTIMAL",
-   "zeit_s": 11.4,
+   "zeit_s": 6.0,
    "kosten": 67946.0,
    "schranke": 67946.0,
    "knoten": 26,
@@ -266,14 +266,14 @@
  },
  "anordnung": {
   "status": "OPTIMAL",
-  "kosten": 37656.0,
-  "schranke": 37656.0,
+  "kosten": 35609.0,
+  "schranke": 35609.0,
   "fenster": 10,
-  "buendel": 13,
+  "buendel": 12,
   "stufe": 0
  },
  "befunde": [],
- "laufzeit_s": 269,
+ "laufzeit_s": 246,
  "umfang": {
   "ways": 400,
   "pruefung": [
@@ -379,19 +379,36 @@
  "fenster_lage": {
   "KLWW": {
    "pos": [
-    2356,
-    2360
+    2230,
+    2401
    ],
    "drehung": -45,
-   "kipp": -16
+   "kipp": -16,
+   "ports": {
+    "L": [
+     "97>LANG",
+     "39>WE",
+     "35>LANG",
+     "170>WUER",
+     "104>WE"
+    ],
+    "R": []
+   }
   },
   "TG": {
    "pos": [
     -778,
-    -879
+    -880
    ],
    "drehung": -45,
-   "kipp": -20
+   "kipp": -20,
+   "ports": {
+    "L": [],
+    "R": [
+     "15>BD",
+     "65>BD"
+    ]
+   }
   },
   "BD": {
    "pos": [
@@ -399,7 +416,17 @@
     0
    ],
    "drehung": 135,
-   "kipp": 50
+   "kipp": 50,
+   "ports": {
+    "L": [
+     "188>WE",
+     "6>WE"
+    ],
+    "R": [
+     "65>TG",
+     "15>TG"
+    ]
+   }
   },
   "WE": {
    "pos": [
@@ -407,39 +434,88 @@
     1229
    ],
    "drehung": -45,
-   "kipp": -4
+   "kipp": -4,
+   "ports": {
+    "L": [
+     "6>BD",
+     "188>BD",
+     "186>BDO"
+    ],
+    "R": [
+     "39>KLWW",
+     "104>KLWW",
+     "165>WUER"
+    ]
+   }
   },
   "MAEG": {
    "pos": [
     -897,
-    2516
+    2433
    ],
    "drehung": 15,
-   "kipp": -26
+   "kipp": -26,
+   "ports": {
+    "L": [],
+    "R": [
+     "23>MEL",
+     "143>MEL"
+    ]
+   }
   },
   "MEL": {
    "pos": [
     -73,
-    2271
+    2188
    ],
    "drehung": 15,
-   "kipp": -31
+   "kipp": -31,
+   "ports": {
+    "L": [
+     "23>MAEG",
+     "143>MAEG"
+    ],
+    "R": [
+     "0>LANG",
+     "44>LANG",
+     "25>BDO"
+    ]
+   }
   },
   "WUER": {
    "pos": [
-    2315,
-    1710
+    2190,
+    1751
    ],
    "drehung": -15,
-   "kipp": -16
+   "kipp": -16,
+   "ports": {
+    "L": [
+     "170>KLWW",
+     "165>WE"
+    ],
+    "R": [
+     "161>OF"
+    ]
+   }
   },
   "LANG": {
    "pos": [
-    1558,
-    1910
+    921,
+    1998
    ],
    "drehung": 15,
-   "kipp": 2
+   "kipp": 2,
+   "ports": {
+    "L": [
+     "0>MEL",
+     "44>MEL"
+    ],
+    "R": [
+     "97>KLWW",
+     "35>KLWW"
+    ]
+   }
   },
   "BDO": {
    "pos": [
@@ -447,15 +523,29 @@
     458
    ],
    "drehung": -15,
-   "kipp": 13
+   "kipp": 13,
+   "ports": {
+    "L": [
+     "25>MEL"
+    ],
+    "R": [
+     "186>WE"
+    ]
+   }
   },
   "OF": {
    "pos": [
-    2749,
-    1826
+    2623,
+    1867
    ],
    "drehung": -15,
-   "kipp": -39
+   "kipp": -39,
+   "ports": {
+    "L": [
+     "161>WUER"
+    ],
+    "R": []
+   }
   }
  },
  "buendel": [
@@ -470,7 +560,7 @@
    ],
    "km": 3.7,
    "soll_px": 300,
-   "laenge_px": 300,
+   "laenge_px": 301,
    "halte": []
   },
   {
@@ -498,7 +588,7 @@
    ],
    "km": 5.26,
    "soll_px": 373,
-   "laenge_px": 1829,
+   "laenge_px": 1746,
    "halte": [
     "DAET"
    ]
@@ -520,29 +610,15 @@
   {
    "von": "KLWW",
    "nach": "LANG",
-   "gleise": 1,
+   "gleise": 2,
    "achse": false,
    "knick": [
     false,
     false
    ],
-   "km": 1.06,
-   "soll_px": 154,
-   "laenge_px": 171,
-   "halte": []
-  },
-  {
-   "von": "KLWW",
-   "nach": "LANG",
-   "gleise": 1,
-   "achse": false,
-   "knick": [
-    false,
-    false
-   ],
-   "km": 1.17,
-   "soll_px": 161,
-   "laenge_px": 282,
+   "km": 1.11,
+   "soll_px": 158,
+   "laenge_px": 768,
    "halte": []
   },
   {
@@ -554,9 +630,9 @@
     false,
     false
    ],
-   "km": 3.11,
-   "soll_px": 271,
-   "laenge_px": 318,
+   "km": 2.86,
+   "soll_px": 258,
+   "laenge_px": 259,
    "halte": [
     "NHOF"
    ]
@@ -570,9 +646,9 @@
     true,
     true
    ],
-   "km": 2.86,
-   "soll_px": 258,
-   "laenge_px": 409,
+   "km": 3.11,
+   "soll_px": 271,
+   "laenge_px": 297,
    "halte": []
   },
   {
@@ -586,7 +662,7 @@
    ],
    "km": 1.43,
    "soll_px": 178,
-   "laenge_px": 226,
+   "laenge_px": 227,
    "halte": []
   },
   {
@@ -600,7 +676,7 @@
    ],
    "km": 5.02,
    "soll_px": 362,
-   "laenge_px": 1259,
+   "laenge_px": 600,
    "halte": []
   },
   {
@@ -614,7 +690,7 @@
    ],
    "km": 1.82,
    "soll_px": 201,
-   "laenge_px": 202,
+   "laenge_px": 201,
    "halte": []
   },
   {
@@ -628,7 +704,7 @@
    ],
    "km": 1.92,
    "soll_px": 207,
-   "laenge_px": 208,
+   "laenge_px": 207,
    "halte": []
   },
   {
@@ -642,7 +718,7 @@
    ],
    "km": 3.24,
    "soll_px": 277,
-   "laenge_px": 393,
+   "laenge_px": 273,
    "halte": []
   }
  ]

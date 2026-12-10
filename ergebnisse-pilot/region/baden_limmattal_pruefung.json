@@ -3,7 +3,7 @@
   "GS": 6,
   "GG": 0,
   "GE": 0,
-  "GW": 1,
+  "GW": 3,
   "GP": 0,
   "GQ": 0,
   "GT": 1
@@ -12,14 +12,14 @@
  "grund_befunde": [
   {
    "regel": "GS",
-   "x": 2008.5,
-   "y": 1910.6,
+   "x": 1882.5,
+   "y": 1951.6,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 2022.6,
-   "y": 1856.9,
+   "x": 1896.6,
+   "y": 1897.9,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
@@ -36,14 +36,14 @@
   },
   {
    "regel": "GS",
-   "x": 1786.8,
-   "y": 1823.8,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1728.6,
+   "y": 1893.4,
+   "text": "Gleise kreuzen sich (71°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1976.3,
-   "y": 1776.6,
+   "x": 1850.8,
+   "y": 1818.1,
    "text": "Gleise kreuzen sich (77°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
@@ -51,6 +51,18 @@
    "x": 1458.4,
    "y": 1307.5,
    "text": "Knick 119° im Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 1595.4,
+   "y": 1834.3,
+   "text": "Knick 160° im Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 1605.9,
+   "y": 1839.3,
+   "text": "Knick 140° im Gleis"
   },
   {
    "regel": "GT",
@@ -74,7 +86,7 @@
   {
    "regel": "GF",
    "x": -111.0,
-   "y": 2318.5,
+   "y": 2235.5,
    "text": "Stoss ohne OSM-Verbindung: Way 114586426 × 108947294 (in OSM erst über 265 m verbunden)",
    "ways": [
     108947294,
@@ -86,80 +98,72 @@
   {
    "regel": "HT1",
    "x": -1286.0,
-   "y": 2633.0,
+   "y": 2550.0,
    "text": "OSM-Weiche 1206066359: alle Äste gezeichnet, im Plan keine Abzweigung",
    "weichen": [
     1206066359
    ]
   }
  ],
- "knicke": 187,
- "winkel": 10,
+ "knicke": 199,
+ "winkel": 11,
  "zwischengeraden": 0,
  "zwischengeraden_orte": [],
- "breite_px": 4389,
- "hoehe_px": 4461,
+ "breite_px": 4263,
+ "hoehe_px": 4503,
  "ebenenwechsel_haupt": 20,
  "ebenenwechsel_orte": [
   [
-   2266,
-   2202
+   2140,
+   2243
   ],
   [
-   2136,
-   2039
+   2335,
+   2370
   ],
   [
-   2461,
-   2329
+   2399,
+   2400
   ],
   [
-   2525,
-   2359
+   2383,
+   2486
   ],
   [
-   2509,
-   2445
+   2067,
+   2306
   ],
   [
-   2193,
-   2265
+   2097,
+   2370
   ],
   [
-   2223,
-   2329
+   2023,
+   2296
   ],
   [
-   2007,
-   2113
+   2140,
+   2447
   ],
   [
-   2266,
-   2406
+   2251,
+   2558
   ],
   [
-   2377,
-   2517
+   853,
+   2016
   ],
   [
-   1490,
-   1928
-  ],
-  [
-   1666,
-   1906
-  ],
-  [
-   1626,
-   1892
+   989,
+   1980
   ],
   [
    -495,
-   -452
+   -453
   ],
   [
    -453,
-   -494
+   -495
   ],
   [
    842,
@@ -170,16 +174,24 @@
    844
   ],
   [
-   1790,
-   1674
+   1774,
+   1894
+  ],
+  [
+   1689,
+   1978
+  ],
+  [
+   1720,
+   1840
   ],
   [
    199,
-   2291
+   2208
   ],
   [
    189,
-   2257
+   2174
   ]
  ]
 }
