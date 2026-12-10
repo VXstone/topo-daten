@@ -1,0 +1,609 @@
+{
+ "konolfingen": {
+  "name": "Konolfingen",
+  "heute_quelle": "ergebnisse/seite/plaene/konolfingen.svg (Branch ergebnisse)",
+  "heute": {
+   "grund": {
+    "GS": 3,
+    "GG": 2,
+    "GE": 1,
+    "GW": 0,
+    "GP": 0,
+    "GQ": 0,
+    "GT": 0
+   },
+   "grund_quelle": "Workflow seite",
+   "grund_befunde": [
+    {
+     "regel": "GS",
+     "x": 361.5,
+     "y": 306.8,
+     "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 347.7,
+     "y": 330.8,
+     "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 396.5,
+     "y": 282.8,
+     "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GG",
+     "x": 595.0,
+     "y": 210.8,
+     "text": "zwei Gleise 49 px aufeinander"
+    },
+    {
+     "regel": "GG",
+     "x": 408.5,
+     "y": 258.8,
+     "text": "zwei Gleise 18 px aufeinander"
+    },
+    {
+     "regel": "GE",
+     "x": 372.1,
+     "y": 282.8,
+     "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 249 px"
+    }
+   ],
+   "id_quelle": "Workflow seite",
+   "id": {
+    "GGk": 2,
+    "GGv": 0,
+    "HT1": 0,
+    "HT2": 0,
+    "HT3": 0,
+    "HT4": 0,
+    "HT5": 0,
+    "GF": 0
+   },
+   "id_befunde": [
+    {
+     "regel": "GGk",
+     "x": 608.7,
+     "y": 234.8,
+     "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet"
+    },
+    {
+     "regel": "GGk",
+     "x": 372.1,
+     "y": 282.8,
+     "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet"
+    }
+   ],
+   "knicke": 40,
+   "winkel": 3,
+   "zwischengeraden": 4,
+   "zwischengeraden_orte": [
+    [
+     296,
+     123
+    ],
+    [
+     298,
+     123
+    ],
+    [
+     289,
+     123
+    ],
+    [
+     379,
+     283
+    ]
+   ],
+   "breite_px": 929,
+   "hoehe_px": 518,
+   "ebenenwechsel_haupt": 1,
+   "ebenenwechsel_orte": [
+    [
+     602,
+     235
+    ]
+   ]
+  },
+  "pilot": {
+   "grund": {
+    "GS": 0,
+    "GG": 0,
+    "GE": 0,
+    "GW": 0,
+    "GP": 1,
+    "GQ": 0,
+    "GT": 2
+   },
+   "grund_quelle": "lokal",
+   "grund_befunde": [
+    {
+     "regel": "GP",
+     "x": 366.0,
+     "y": 372.0,
+     "text": "Pfeil zeigt innert 36 px auf ein Gleis"
+    },
+    {
+     "regel": "GT",
+     "x": 746.0,
+     "y": 396.0,
+     "text": "Treppe, Versatz 84.0 px"
+    },
+    {
+     "regel": "GT",
+     "x": 753.0,
+     "y": 228.0,
+     "text": "Treppe, Versatz 55.6 px"
+    }
+   ],
+   "id_quelle": "lokal",
+   "id": {
+    "GGk": 0,
+    "GGv": 0,
+    "HT1": 0,
+    "HT2": 0,
+    "HT3": 0,
+    "HT4": 0,
+    "HT5": 0,
+    "GF": 0
+   },
+   "id_befunde": [],
+   "knicke": 29,
+   "winkel": 1,
+   "zwischengeraden": 2,
+   "zwischengeraden_orte": [
+    [
+     361,
+     348
+    ],
+    [
+     627,
+     276
+    ]
+   ],
+   "breite_px": 918,
+   "hoehe_px": 554,
+   "ebenenwechsel_haupt": 4,
+   "ebenenwechsel_orte": [
+    [
+     620,
+     276
+    ],
+    [
+     686,
+     252
+    ],
+    [
+     753,
+     228
+    ],
+    [
+     550,
+     300
+    ]
+   ]
+  },
+  "layout": {
+   "status": "OPTIMAL",
+   "zeit_s": 71.5,
+   "kosten": 6136.0,
+   "schranke": 6136.0,
+   "knoten": 47,
+   "kanten": 52,
+   "paare": 321,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 10,
+   "doppelspur_paare": 7,
+   "befunde_topologie": [],
+   "typen": {
+    "weiche": 24,
+    "offen": 8,
+    "dkw": 3,
+    "prellbock": 12
+   }
+  }
+ },
+ "solothurn": {
+  "name": "Solothurn",
+  "heute_quelle": "ergebnisse/seite/plaene/solothurn.svg (Branch ergebnisse)",
+  "heute": {
+   "grund": {
+    "GS": 12,
+    "GG": 4,
+    "GE": 11,
+    "GW": 0,
+    "GP": 0,
+    "GQ": 0,
+    "GT": 1
+   },
+   "grund_quelle": "Workflow seite",
+   "grund_befunde": [
+    {
+     "regel": "GS",
+     "x": 1379.2,
+     "y": 392.0,
+     "text": "Gleise kreuzen sich (78°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1412.1,
+     "y": 392.0,
+     "text": "Gleise kreuzen sich (77°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1449.6,
+     "y": 344.4,
+     "text": "Gleise kreuzen sich (82°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1382.1,
+     "y": 378.8,
+     "text": "Gleise kreuzen sich (78°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1415.2,
+     "y": 378.8,
+     "text": "Gleise kreuzen sich (75°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1376.3,
+     "y": 405.2,
+     "text": "Gleise kreuzen sich (75°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1372.4,
+     "y": 418.4,
+     "text": "Gleise kreuzen sich (68°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1385.2,
+     "y": 365.6,
+     "text": "Gleise kreuzen sich (75°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1419.2,
+     "y": 365.6,
+     "text": "Gleise kreuzen sich (73°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1097.5,
+     "y": 433.8,
+     "text": "Gleise kreuzen sich (24°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 1410.6,
+     "y": 398.4,
+     "text": "Gleise kreuzen sich (24°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GS",
+     "x": 834.4,
+     "y": 269.6,
+     "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+    },
+    {
+     "regel": "GG",
+     "x": 855.1,
+     "y": 184.4,
+     "text": "zwei Gleise 17 px aufeinander"
+    },
+    {
+     "regel": "GG",
+     "x": 1412.7,
+     "y": 160.3,
+     "text": "zwei Gleise 12 px aufeinander"
+    },
+    {
+     "regel": "GG",
+     "x": 1433.6,
+     "y": 160.4,
+     "text": "zwei Gleise 26 px aufeinander"
+    },
+    {
+     "regel": "GG",
+     "x": 1495.6,
+     "y": 184.4,
+     "text": "zwei Gleise 57 px aufeinander"
+    },
+    {
+     "regel": "GT",
+     "x": 1462.6,
+     "y": 380.0,
+     "text": "Treppe, Versatz 54.8 px"
+    },
+    {
+     "regel": "GE",
+     "x": 1384.1,
+     "y": 458.0,
+     "text": "loses Gleisende, Stück 133 px"
+    },
+    {
+     "regel": "GE",
+     "x": 1363.2,
+     "y": 458.0,
+     "text": "loses Gleisende, Stück 27 px"
+    },
+    {
+     "regel": "GE",
+     "x": 1120.6,
+     "y": 392.0,
+     "text": "loses Gleisende, Stück 13 px"
+    },
+    {
+     "regel": "GE",
+     "x": 840.7,
+     "y": 269.6,
+     "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 14 px"
+    },
+    {
+     "regel": "GE",
+     "x": 941.2,
+     "y": 506.0,
+     "text": "loses Gleisende, Stück 90 px"
+    },
+    {
+     "regel": "GE",
+     "x": 1031.4,
+     "y": 482.0,
+     "text": "loses Gleisende, Stück 123 px"
+    },
+    {
+     "regel": "GE",
+     "x": 1154.5,
+     "y": 482.0,
+     "text": "loses Gleisende, Stück 123 px"
+    },
+    {
+     "regel": "GE",
+     "x": 1159.8,
+     "y": 86.0,
+     "text": "loses Gleisende, Stück 40 px"
+    },
+    {
+     "regel": "GE",
+     "x": 1111.6,
+     "y": 86.0,
+     "text": "loses Gleisende, Stück 52 px"
+    },
+    {
+     "regel": "GE",
+     "x": 824.6,
+     "y": 243.4,
+     "text": "loses Gleisende, Stück 80 px"
+    },
+    {
+     "regel": "GE",
+     "x": 905.0,
+     "y": 243.4,
+     "text": "loses Gleisende, Stück 80 px"
+    }
+   ],
+   "id_quelle": "Workflow seite",
+   "id": {
+    "GGk": 1,
+    "GGv": 0,
+    "HT1": 0,
+    "HT2": 0,
+    "HT3": 0,
+    "HT4": 0,
+    "HT5": 0,
+    "GF": 0
+   },
+   "id_befunde": [
+    {
+     "regel": "GGk",
+     "x": 863.1,
+     "y": 269.6,
+     "text": "Knubbel: Gleisende sticht 3.3 px² neben dem Gleis heraus, in das es mündet"
+    }
+   ],
+   "knicke": 85,
+   "winkel": 9,
+   "zwischengeraden": 4,
+   "zwischengeraden_orte": [
+    [
+     1359,
+     432
+    ],
+    [
+     1419,
+     392
+    ],
+    [
+     1118,
+     405
+    ],
+    [
+     1418,
+     392
+    ]
+   ],
+   "breite_px": 1846,
+   "hoehe_px": 664,
+   "ebenenwechsel_haupt": 2,
+   "ebenenwechsel_orte": [
+    [
+     1237,
+     294
+    ],
+    [
+     1259,
+     270
+    ]
+   ]
+  },
+  "pilot": {
+   "grund": {
+    "GS": 0,
+    "GG": 0,
+    "GE": 0,
+    "GW": 0,
+    "GP": 1,
+    "GQ": 0,
+    "GT": 1
+   },
+   "grund_quelle": "lokal",
+   "grund_befunde": [
+    {
+     "regel": "GP",
+     "x": 1003.0,
+     "y": 516.0,
+     "text": "Pfeil zeigt innert 36 px auf ein Gleis"
+    },
+    {
+     "regel": "GT",
+     "x": 886.0,
+     "y": 252.0,
+     "text": "Treppe, Versatz 84.0 px"
+    }
+   ],
+   "id_quelle": "lokal",
+   "id": {
+    "GGk": 0,
+    "GGv": 0,
+    "HT1": 0,
+    "HT2": 0,
+    "HT3": 0,
+    "HT4": 0,
+    "HT5": 0,
+    "GF": 0
+   },
+   "id_befunde": [],
+   "knicke": 59,
+   "winkel": 1,
+   "zwischengeraden": 3,
+   "zwischengeraden_orte": [
+    [
+     1474,
+     300
+    ],
+    [
+     1152,
+     516
+    ],
+    [
+     1582,
+     228
+    ]
+   ],
+   "breite_px": 1828,
+   "hoehe_px": 674,
+   "ebenenwechsel_haupt": 1,
+   "ebenenwechsel_orte": [
+    [
+     1383,
+     204
+    ]
+   ]
+  },
+  "layout": {
+   "status": "FEASIBLE",
+   "zeit_s": 90.0,
+   "kosten": 9472.0,
+   "schranke": 9110.0,
+   "knoten": 85,
+   "kanten": 94,
+   "paare": 941,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 18,
+   "doppelspur_paare": 13,
+   "befunde_topologie": [],
+   "typen": {
+    "weiche": 50,
+    "offen": 19,
+    "prellbock": 15,
+    "dkw": 1
+   }
+  }
+ },
+ "champ_du_moulin": {
+  "name": "Champ-du-Moulin",
+  "heute_quelle": "spurplan/werkstatt/ne/champ_du_moulin_spurplan.svg (Bahnhofplan, abgenommen 15.10.; im Regionalplan NE eingebettet)",
+  "heute": {
+   "grund": {
+    "GS": 0,
+    "GG": 0,
+    "GE": 0,
+    "GW": 0,
+    "GP": 0,
+    "GQ": 0,
+    "GT": 0
+   },
+   "grund_quelle": "lokal",
+   "grund_befunde": [],
+   "id_quelle": "keine ID-Schicht",
+   "knicke": 4,
+   "winkel": 1,
+   "zwischengeraden": 0,
+   "zwischengeraden_orte": [],
+   "breite_px": 1040,
+   "hoehe_px": 235,
+   "ebenenwechsel_haupt": 0,
+   "ebenenwechsel_orte": []
+  },
+  "pilot": {
+   "grund": {
+    "GS": 0,
+    "GG": 0,
+    "GE": 0,
+    "GW": 0,
+    "GP": 0,
+    "GQ": 0,
+    "GT": 0
+   },
+   "grund_quelle": "lokal",
+   "grund_befunde": [],
+   "id_quelle": "lokal",
+   "id": {
+    "GGk": 0,
+    "GGv": 0,
+    "HT1": 0,
+    "HT2": 0,
+    "HT3": 0,
+    "HT4": 0,
+    "HT5": 0,
+    "GF": 0
+   },
+   "id_befunde": [],
+   "knicke": 2,
+   "winkel": 1,
+   "zwischengeraden": 0,
+   "zwischengeraden_orte": [],
+   "breite_px": 323,
+   "hoehe_px": 194,
+   "ebenenwechsel_haupt": 0,
+   "ebenenwechsel_orte": []
+  },
+  "layout": {
+   "status": "OPTIMAL",
+   "zeit_s": 0.0,
+   "kosten": 666.0,
+   "schranke": 666.0,
+   "knoten": 4,
+   "kanten": 4,
+   "paare": 1,
+   "kreuzpaare": 0,
+   "verletzt": [],
+   "strecke_kanten": 3,
+   "doppelspur_paare": 0,
+   "befunde_topologie": [],
+   "typen": {
+    "weiche": 2,
+    "offen": 2
+   }
+  }
+ }
+}
