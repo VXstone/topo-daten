@@ -211,7 +211,9 @@ def bedingungen(G, M, x, y, L, dl, dr, kosten, YM, XM):
             a, b = K[f]["a"], K[f]["b"]
             z = [M.NewBoolVar("") for _ in range(4)]           # links, rechts, darüber, darunter
             M.AddBoolOr(z)
-            M.Add(x[b] <= lo).OnlyEnforceIf(z[0]); M.Add(x[a] >= hi).OnlyEnforceIf(z[1])
+            # Pfeil eines Stummels ragt 9 px über sein Ende hinaus (P2 Teil B, Solothurn): dort 2 Spalten Luft zum Balken
+            pa_ = 2 if G.typ.get(a) == "offen" else 0; pb_ = 2 if G.typ.get(b) == "offen" else 0
+            M.Add(x[b] + pb_ <= lo).OnlyEnforceIf(z[0]); M.Add(x[a] - pa_ >= hi).OnlyEnforceIf(z[1])
             M.Add(ymin[f] >= oben_grenze).OnlyEnforceIf(z[2]); M.Add(ymax[f] <= unten_grenze).OnlyEnforceIf(z[3])
         bars[ip] = (lo, hi)
     return bars

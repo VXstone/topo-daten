@@ -44,8 +44,9 @@ GEWICHT = dict(geo_haupt=400,     # Reihenfolge quer zur Achse wie Geografie: zw
                dkw=40,            # Gleis zwischen Weiche und Kreuzung/DKW nicht als eine durchgehende Schräge (Schere)
                zwischen_haupt=150,  # Zwischengerade (Schräge an beiden Enden) in einem Hauptgleis – mehr als ein Knick (1.9)
                zwischen=40,       # … in einem Nebengleis
-               doppelspur=150,    # je halbe Ebene, die zwei Gleise einer Doppelspur weiter als 1 Ebene auseinander liegen (1.4)
-               breite=8, diag=1,
+               doppelspur=150,
+               zwischengerade=200,  # P2 Teil B: waagrechtes Stück < 40 px zwischen zwei Schrägen (auch über eine Weiche, 1.9)    # je halbe Ebene, die zwei Gleise einer Doppelspur weiter als 1 Ebene auseinander liegen (1.4)
+               breite=25, diag=1,  # P2 Teil B: Planlänge (5.6) schwerer als vorher (8), Daniel 10.12. «Längenentwicklung»
                strecke_weich=5000,  # P1: Strecke-Fixpunkt verletzt – nur in Fenstern, die sonst unlösbar sind (Befund)
                verletzt=20000)    # P0T2: weiches Kantenpaar verletzt (nur in unlösbaren Fenstern, Befund)
 
@@ -427,15 +428,36 @@ def _kreuzen_geo(G, i, j):
 
 # ---------------------------------------------------------------- 4 Layout (CP-SAT)
 def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None):
+    """P2 Teil B: zwei Durchgänge. (1) Modell wie P2 Teil A (Schrägen nur hintereinander, Breite leicht, ohne Zwischengeraden-Kosten);
+    (2) Modell mit gestapelten Schrägen, Zwischengeraden-Kosten und schwerer Breite (REGELN 1.9/5.6), mit (1) als Startwert – die
+    Lösung aus (1) ist in (2) zulässig, (2) wird also nie schlechter als (1) im Mass von (2). Ohne (1) unlösbar: nur (1)."""
+    if "p2b" in AUS or "stapel" in AUS:
+        return _layout(G, zeit, log, weich, weich_p2, strecke_weich)
+    Lo1, info1 = _layout(G, zeit, log, weich, weich_p2, strecke_weich, extra={"stapel", "zw"}, gew=dict(breite=8))
+    if not Lo1: return Lo1, info1
+    sw = info1.get("strecke_hart") is not None                 # (1) musste die Strecke weich rechnen: (2) ebenso
+    vl = list(getattr(G, "weich_lit", [])), list(getattr(G, "weich_p2", []))
+    G.weich_lit, G.weich_p2 = [], []
+    Lo2, info2 = _layout(G, zeit, log, weich, weich_p2, sw, hint=Lo1)
+    if not Lo2:
+        G.weich_lit, G.weich_p2 = vl
+        info1["p2b"] = f"Durchgang 2 {info2['status']} – Lösung aus Durchgang 1"; return Lo1, info1
+    if sw: info2["strecke_hart"] = info1["strecke_hart"]
+    info2["durchgang1"] = dict(status=info1["status"], zeit_s=info1["zeit_s"], breite=Lo1["breite"])
+    return Lo2, info2
+
+
+def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None, extra=(), gew=None, hint=None):
     """weich: Kantenpaare (i, j), deren Übereinander-Bedingung verletzt werden darf (sehr teuer) – P0T2, wenn ein Fenster sonst
     unlösbar ist; jede verletzte Stelle wird als Befund gemeldet (info['verletzt']).
     strecke_weich (P1): None = zuerst hart rechnen und nur, wenn das Fenster so unlösbar ist, nochmals mit den Strecken- und
     Reihenfolge-Bedingungen der Hauptgleise als (sehr teure) Kosten; jede verletzte Bedingung wird Befund (info['strecke_verletzt'])."""
+    A_ = AUS | set(extra); GW_ = dict(GEWICHT, **(gew or {}))
     if strecke_weich is None:
-        Lo, info = layout(G, zeit, log, weich, weich_p2, strecke_weich=False)
+        Lo, info = _layout(G, zeit, log, weich, weich_p2, strecke_weich=False, extra=extra, gew=gew, hint=hint)
         if Lo is None and info["status"] in ("INFEASIBLE", "UNKNOWN", "MODEL_INVALID"):
             G.weich_lit, G.weich_p2 = [], []
-            Lo, info2 = layout(G, zeit, log, weich, weich_p2, strecke_weich=True)
+            Lo, info2 = _layout(G, zeit, log, weich, weich_p2, strecke_weich=True, extra=extra, gew=gew, hint=hint)
             info2["strecke_hart"] = info["status"]; info = info2
         return Lo, info
     from ortools.sat.python import cp_model
@@ -476,7 +498,7 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
         kz = [n_ for n_ in (a, b) if n_ in kreuzknoten]
         rolle_an = lambda n_: ("anfang" if G.rolle[n_].get("anfang") == i else "ast") if n_ in G.rolle and "anfang" in G.rolle[n_] else None
         if i in ST or k["gl"]: kz = []
-        if (not kz and i not in ST and not k["gl"] and {rolle_an(a), rolle_an(b)} == {"anfang", "ast"} and "leiter" not in AUS):
+        if (not kz and i not in ST and not k["gl"] and {rolle_an(a), rolle_an(b)} == {"anfang", "ast"} and "leiter" not in A_):
             # P1 (REGELN 1.9/2.3 Weichenstrasse): Gleis zwischen zwei Weichen einer Leiter als eine Schräge ohne waagrechtes Stück;
             # L = Höhe am Ast-Ende, E = Höhe am Anfang-Ende (nach E ordnet die Weiche am Ast-Ende ihre Äste)
             rein[i] = M.NewBoolVar(f"r{i}"); s_ = a if rolle_an(a) == "ast" else b; c_ = b if s_ == a else a
@@ -490,9 +512,9 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
             M.Add(L[i] == y[s_]).OnlyEnforceIf(rein[i])                 # Schräge beginnt an der Weiche
             E_[i] = M.NewIntVar(-YM, YM, f"E{i}")
             M.Add(E_[i] == y[c_]).OnlyEnforceIf(rein[i]); M.Add(E_[i] == L[i]).OnlyEnforceIf(rein[i].Not())
-            if G.typ.get(s_) == "weiche": kosten.append(GEWICHT["dkw"] * rein[i].Not())
+            if G.typ.get(s_) == "weiche": kosten.append(GW_["dkw"] * rein[i].Not())
         flach = (MIN_GL if k["gl"] else 1)
-        if "laenge" not in AUS:
+        if "laenge" not in A_:
             if i in rein: M.Add(x[b] - x[a] >= dl[i] + dr[i] + flach).OnlyEnforceIf(rein[i].Not())
             else: M.Add(x[b] - x[a] >= dl[i] + dr[i] + flach)   # Gleis mit Nummer: sichtbares waagrechtes Stück
         # P1 Teil B (REGELN 1.11/1.14): vor einem Pfeil am Planrand ein sichtbares gerades Stück – sonst sitzt die letzte Weiche
@@ -504,12 +526,35 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
         # Pfeil am Planrand waagrecht (GP): keine Diagonale am offenen Ende
         for n_, h_ in ((a, hl[i]), (b, hr[i])):
             if G.typ.get(n_) == "offen" and not G.stummel(n_): M.Add(h_ == 0)
-        w = GEWICHT["knick_haupt"] if k["haupt"] else GEWICHT["knick"]
-        kosten += [w * hl[i], w * hr[i], GEWICHT["diag"] * dl[i], GEWICHT["diag"] * dr[i]]
-        zw = M.NewBoolVar(""); M.Add(zw >= hl[i] + hr[i] - 1); kosten.append(GEWICHT["zwischen_haupt" if k["haupt"] else "zwischen"] * zw)
+        w = GW_["knick_haupt"] if k["haupt"] else GW_["knick"]
+        kosten += [w * hl[i], w * hr[i], GW_["diag"] * dl[i], GW_["diag"] * dr[i]]
+        zw = M.NewBoolVar(""); M.Add(zw >= hl[i] + hr[i] - 1); kosten.append(GW_["zwischen_haupt" if k["haupt"] else "zwischen"] * zw)
         if i in ST:                                                # Strecke am offenen Ende (auch Stummel einer Linie) waagrecht
             for n_, h_ in ((a, hl[i]), (b, hr[i])):
                 if G.typ.get(n_) == "offen": M.Add(h_ == 0)
+    # P2 Teil B (REGELN 1.9, Daniel 10.12. 22:12 «mir gefallen die Zwischengeraden viel weniger»): ein waagrechtes Stück unter
+    # ZW_MIN Spalten (< 40 px), an dessen beiden Enden eine Schräge weggeht – die eigene oder die eines anderen Gleises am selben
+    # Knoten (Weichenast) –, ist eine Zwischengerade (wie vergleich.ruhe misst); sie kostet mehr als ein Knick im Hauptgleis.
+    if "zw" not in A_:
+        def schraeg_an(n_, e):
+            lits = []
+            for f_ in G.inz.get(n_, []):
+                if K[f_]["a"] == K[f_]["b"]: continue
+                lits.append(hl[f_] if K[f_]["a"] == n_ else hr[f_])
+            s_ = M.NewBoolVar(""); M.AddMaxEquality(s_, lits) if lits else M.Add(s_ == 0)
+            return s_
+        _sch = {}
+        for i, k in enumerate(K):
+            a, b = k["a"], k["b"]
+            if a == b: continue
+            for n_ in (a, b):
+                if n_ not in _sch: _sch[n_] = schraeg_an(n_, i)
+            kurz = M.NewBoolVar("")
+            M.Add(x[b] - x[a] - dl[i] - dr[i] <= ZW_MIN - 1).OnlyEnforceIf(kurz)
+            M.Add(x[b] - x[a] - dl[i] - dr[i] >= ZW_MIN).OnlyEnforceIf(kurz.Not())
+            z_ = M.NewBoolVar("")
+            M.Add(z_ >= _sch[a] + _sch[b] + kurz - 2 - (rein[i] if i in rein else 0))
+            kosten.append(GW_["zwischengerade"] * z_)
     def _par(v, r):
         h_ = M.NewIntVar(-YM, YM, ""); M.Add(v == 2 * h_ + r)
     glit, kzv = {}, {}                                          # (Weiche, Ast) -> «Ast gerade»; Kreuzung -> (sch, hp, Paar 1)
@@ -524,7 +569,7 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
             _par(y[n], 0)
         elif t == "prellbock":
             _par(y[n], 0)
-        elif n in G.rolle and "anfang" in G.rolle[n] and "weiche" not in AUS:
+        elif n in G.rolle and "anfang" in G.rolle[n] and "weiche" not in A_:
             r = G.rolle[n]; t_, (p, q) = r["anfang"], r["aeste"]
             _par(y[n], 0)
             # Seite nach OSM: vom Anfang aus gesehen liegt der eine Ast links (oben, wenn die Äste nach rechts gehen)
@@ -545,12 +590,12 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
             M.AddBoolOr([g1, g2])
             # Seite wie OSM (weich)
             falsch = o if q_oben_osm else o.Not()
-            kosten.append(GEWICHT["seite"] * falsch)
+            kosten.append(GW_["seite"] * falsch)
             # Weichenanfang gerade in die Weiche (weich)
             # Weichenanfang gerade in die Weiche (hart seit Runde 2: sonst V-Knick mit dem schrägen Ast, GW)
             # P1 Weichenstrasse (REGELN 2.3): ausser an der Strecke darf der Anfang schräg in die Weiche laufen, wenn ein Ast die
             # Schräge in derselben Richtung fortsetzt und der andere waagrecht abzweigt (Schräge läuft durch, nähere Gleise zweigen ab)
-            if t_ in ST or n in st_knoten or K[t_]["gl"] or "leiter" in AUS:
+            if t_ in ST or n in st_knoten or K[t_]["gl"] or "leiter" in A_:
                 if t_ in rein: M.Add(rein[t_] == 0)
                 M.Add(L[t_] == y[n])
             else:
@@ -563,8 +608,8 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
                     M.Add(E_[un] <= y[n] - 1).OnlyEnforceIf([ws, u.Not(), lit_o]); M.AddImplication(lit_o, g_ob).OnlyEnforceIf([ws, u.Not()])
             # Hauptgleis als gerader Ast, wenn der andere Ast ein Nebengleis ist (weich)
             for h_, ne_, gh in ((p, q, g1), (q, p, g2)):
-                if K[h_]["haupt"] and not K[ne_]["haupt"]: kosten.append(GEWICHT["ast_haupt"] * gh.Not())
-        elif n in G.rolle and "paare" in G.rolle[n] and "kreuz" not in AUS:
+                if K[h_]["haupt"] and not K[ne_]["haupt"]: kosten.append(GW_["ast_haupt"] * gh.Not())
+        elif n in G.rolle and "paare" in G.rolle[n] and "kreuz" not in A_:
             # Kreuzung/DKW in einer von zwei Formen (der Löser wählt je Ort):
             #  Schere – beide Paare schräg, Kreuzungspunkt in der Mitte zwischen zwei Ebenen (y ungerade; REGELN Durchschneidung)
             #  durch  – ein Paar bleibt waagrecht auf seiner Ebene, das andere kreuzt als Schräge über eine ganze Gleisbreite
@@ -588,7 +633,7 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
                 M.Add(L[si] == y[n] + 2).OnlyEnforceIf(c + [s_oben]); M.Add(L[sa] == y[n] - 2).OnlyEnforceIf(c + [s_oben])
                 M.Add(L[si] == y[n] - 2).OnlyEnforceIf(c + [s_oben.Not()]); M.Add(L[sa] == y[n] + 2).OnlyEnforceIf(c + [s_oben.Not()])
             qa, qb = _quer_bei(G, ein1, G.km[n] - 5), _quer_bei(G, ein2, G.km[n] - 5)
-            kosten.append(GEWICHT["seite"] * (o.Not() if qa > qb else o))
+            kosten.append(GW_["seite"] * (o.Not() if qa > qb else o))
         else:
             _par(y[n], 0)
     # P1 Strecke ist Fixpunkt (REGELN 2.15/4.14): an jeder Weiche, an der die Strecke durchläuft und der andere Ast keine Strecke ist,
@@ -615,6 +660,22 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
     # (P1, REGELN 0.2: hart für zwei Hauptgleise, deren Querlage über die ganze Überlappung eindeutig ist; sonst Kosten nach Klasse)
     R = G.rang
     ds_paare = []
+    _db = {}
+    def dbereich(e, seite):
+        """Höhenbereich (lo, hi) der Diagonale an Ende a (seite 0) bzw. b (1) der Kante e – zwischen Knotenhöhe und Gleisebene"""
+        if (e, seite) not in _db:
+            n_ = K[e]["b"] if seite else K[e]["a"]
+            lo_, hi_ = M.NewIntVar(-YM, YM, ""), M.NewIntVar(-YM, YM, "")
+            M.AddMinEquality(lo_, [y[n_], L[e]]); M.AddMaxEquality(hi_, [y[n_], L[e]])
+            _db[(e, seite)] = (lo_, hi_)
+        return _db[(e, seite)]
+    def ybereich(e):
+        """Höhenbereich (lo, hi) der ganzen Kante e (Knoten und Gleisebene)"""
+        if ("k", e) not in _db:
+            lo_, hi_ = M.NewIntVar(-YM, YM, ""), M.NewIntVar(-YM, YM, "")
+            M.AddMinEquality(lo_, [y[K[e]["a"]], y[K[e]["b"]], L[e]]); M.AddMaxEquality(hi_, [y[K[e]["a"]], y[K[e]["b"]], L[e]])
+            _db[("k", e)] = (lo_, hi_)
+        return _db[("k", e)]
     iv = [(min(R[k["a"]], R[k["b"]]), max(R[k["a"]], R[k["b"]])) for k in K]
     npaar = 0; G.kreuzpaare = []
     for i in range(nk):
@@ -634,23 +695,23 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
             o = M.NewBoolVar(f"u{i}_{j}")                 # o: i oben
             ob, un = o, o.Not()
             if (i, j) in weich or (j, i) in weich:
-                ok = M.NewBoolVar(f"ok{i}_{j}"); kosten.append(GEWICHT["verletzt"] * ok.Not()); G.weich_lit = getattr(G, "weich_lit", []) + [((i, j), ok)]
+                ok = M.NewBoolVar(f"ok{i}_{j}"); kosten.append(GW_["verletzt"] * ok.Not()); G.weich_lit = getattr(G, "weich_lit", []) + [((i, j), ok)]
                 ob, un = M.NewBoolVar(""), M.NewBoolVar("")
                 for l2, l1 in ((ob, o), (un, o.Not())):
                     M.AddBoolAnd([l1, ok]).OnlyEnforceIf(l2); M.AddBoolOr([l1.Not(), ok.Not()]).OnlyEnforceIf(l2.Not())
             if DIAG: aij = M.NewBoolVar(f"A{i}_{j}"); M.AddAssumption(aij); DIAGL[aij.Index()] = (i, j)
-            for e, f_, lit in (() if "paar" in AUS else ((i, j, ob), (j, i, un))):
+            for e, f_, lit in (() if "paar" in A_ else ((i, j, ob), (j, i, un))):
                 # Abstand 1 halbe Ebene genügt: Gleisebenen sind gerade, also ergibt das zwischen zwei Gleisen immer 2;
                 # nur Kreuzungspunkte (ungerade) dürfen eine halbe Ebene neben einem Gleis liegen
                 nr = [rein[g].Not() for g in (e, f_) if g in rein]       # Bedingungen über L nur, wo das Gleis ein waagrechtes Stück hat
-                if "p1" not in AUS: M.Add(L[e] >= L[f_] + 1).OnlyEnforceIf([lit] + nr)
+                if "p1" not in A_: M.Add(L[e] >= L[f_] + 1).OnlyEnforceIf([lit] + nr)
                 p2w = []
                 if weich_p2 and (ende_innen(e, f_) or ende_innen(f_, e)):     # P0T2: Endpunkt im Bereich des anderen Gleises darf (teuer) auf der falschen Seite liegen
-                    ok2 = M.NewBoolVar(""); kosten.append(GEWICHT["verletzt"] // 4 * ok2.Not()); p2w = [ok2]
+                    ok2 = M.NewBoolVar(""); kosten.append(GW_["verletzt"] // 4 * ok2.Not()); p2w = [ok2]
                     G.weich_p2 = getattr(G, "weich_p2", []) + [((e, f_), ok2)]
-                for n in (ende_innen(e, f_) if "p2" not in AUS else []):
+                for n in (ende_innen(e, f_) if "p2" not in A_ else []):
                     M.Add(y[n] >= L[f_] + 1).OnlyEnforceIf([lit] + p2w + ([rein[f_].Not()] if f_ in rein else []) + ([aij] if DIAG else []))
-                for n in (ende_innen(f_, e) if "p2" not in AUS else []):
+                for n in (ende_innen(f_, e) if "p2" not in A_ else []):
                     M.Add(y[n] <= L[e] - 1).OnlyEnforceIf([lit] + p2w + ([rein[e].Not()] if e in rein else []) + ([aij] if DIAG else []))
                 # reine Schräge: liegt ganz zwischen ihren Endpunkten – beide (ausser dem gemeinsamen) gegen das andere Gleis
                 if e in rein:
@@ -662,22 +723,34 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
                     for n in (K[f_]["a"], K[f_]["b"]):
                         if n in gem: continue
                         M.Add(y[n] <= L[e] - 1).OnlyEnforceIf([lit, rein[f_]] + ([rein[e].Not()] if e in rein else []))
-                for n in (gem if "p4" not in AUS else []): M.Add(E_[e] >= y[n]).OnlyEnforceIf(lit); M.Add(E_[f_] <= y[n]).OnlyEnforceIf(lit)
+                for n in (gem if "p4" not in A_ else []): M.Add(E_[e] >= y[n]).OnlyEnforceIf(lit); M.Add(E_[f_] <= y[n]).OnlyEnforceIf(lit)
             # Diagonalen zweier Kanten liegen nicht über derselben Spalte (ausser beide am gemeinsamen Knoten – dort gehen sie auseinander)
+            # P2 Teil B (REGELN 5.6/1.9, Daniel 10.12. «Längenentwicklung»): … oder sie liegen ganz über-/untereinander (Höhenbereiche
+            # getrennt) – sonst stehen alle Schrägen eines Bahnhofs hintereinander und der Bahnhof wird so lang wie ihre Summe
             def diags(e):
-                return [(K[e]["a"], x[K[e]["a"]], x[K[e]["a"]] + dl[e], hl[e]), (K[e]["b"], x[K[e]["b"]] - dr[e], x[K[e]["b"]], hr[e])]
-            for (na, a0, a1, ha) in (diags(i) if "diag" not in AUS else []):
-                for (nb, b0, b1, hb) in diags(j):
+                return [(K[e]["a"], x[K[e]["a"]], x[K[e]["a"]] + dl[e], hl[e], *dbereich(e, 0)),
+                        (K[e]["b"], x[K[e]["b"]] - dr[e], x[K[e]["b"]], hr[e], *dbereich(e, 1))]
+            for (na, a0, a1, ha, alo, ahi) in (diags(i) if "diag" not in A_ else []):
+                for (nb, b0, b1, hb, blo, bhi) in diags(j):
                     if na == nb and na in gem: continue
-                    z = M.NewBoolVar("")
-                    M.Add(a1 <= b0).OnlyEnforceIf([z, ha, hb]); M.Add(b1 <= a0).OnlyEnforceIf([z.Not(), ha, hb])
+                    if "stapel" in A_:
+                        z = M.NewBoolVar("")
+                        M.Add(a1 <= b0).OnlyEnforceIf([z, ha, hb]); M.Add(b1 <= a0).OnlyEnforceIf([z.Not(), ha, hb])
+                        continue
+                    z = [M.NewBoolVar("") for _ in range(4)]
+                    M.AddBoolOr(z).OnlyEnforceIf([ha, hb])
+                    M.Add(a1 <= b0).OnlyEnforceIf(z[0]); M.Add(b1 <= a0).OnlyEnforceIf(z[1])
+                    M.Add(ahi + STAPEL <= blo).OnlyEnforceIf(z[2]); M.Add(bhi + STAPEL <= alo).OnlyEnforceIf(z[3])
             # Diagonale eines Endes ausserhalb der Überlappung ist fertig, bevor die andere Kante beginnt bzw. nach ihrem Ende
-            for e, f_ in (((i, j), (j, i)) if "aussen" not in AUS else ()):
+            # P2 Teil B: … oder die Diagonale liegt ganz über/unter der anderen Kante (Höhenbereich getrennt) – dann darf sie über ihr liegen
+            for e, f_ in (((i, j), (j, i)) if "aussen" not in A_ else ()):
                 a, b = K[e]["a"], K[e]["b"]
-                if a not in gem and R[a] < iv[f_][0]:
-                    M.Add(x[a] + dl[e] <= x[G.reihe[iv[f_][0]]])
-                if b not in gem and R[b] > iv[f_][1]:
-                    M.Add(x[b] - dr[e] >= x[G.reihe[iv[f_][1]]])
+                for n_, seite, bed in ((a, 0, lambda: x[a] + dl[e] <= x[G.reihe[iv[f_][0]]]), (b, 1, lambda: x[b] - dr[e] >= x[G.reihe[iv[f_][1]]])):
+                    if n_ in gem or not ((seite == 0 and R[a] < iv[f_][0]) or (seite == 1 and R[b] > iv[f_][1])): continue
+                    if "stapel" in A_: M.Add(bed()); continue
+                    lo_, hi_ = dbereich(e, seite); flo, fhi = ybereich(f_)
+                    z = [M.NewBoolVar("") for _ in range(3)]; M.AddBoolOr(z)
+                    M.Add(bed()).OnlyEnforceIf(z[0]); M.Add(lo_ >= fhi + 1).OnlyEnforceIf(z[1]); M.Add(hi_ + 1 <= flo).OnlyEnforceIf(z[2])
             ka, kb = G.km[G.reihe[lo]], G.km[G.reihe[hi]]
             m = (ka + kb) / 2
             qi, qj = _quer_bei(G, i, m), _quer_bei(G, j, m)
@@ -687,15 +760,15 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
                 if all(d_ > 3 for d_ in proben) or all(d_ < -3 for d_ in proben):
                     l_ = fix(f"Reihenfolge Hauptgleise {i}/{j}")
                     M.AddBoolOr([falsch.Not()]).OnlyEnforceIf(l_)
-                elif abs(qi - qj) > 0.5: kosten.append(GEWICHT["geo_haupt"] * falsch)
+                elif abs(qi - qj) > 0.5: kosten.append(GW_["geo_haupt"] * falsch)
                 # Doppelspur (REGELN 1.4): zwei Strecken derselben Linie 3–6,5 m nebeneinander → 1 Ebene (2 halbe) auseinander
                 if i in ST and j in ST and K[i]["linie"] and K[i]["linie"] == K[j]["linie"] and all(3 <= abs(d_) <= 6.5 for d_ in proben):
                     ds_paare.append((i, j))
             elif abs(qi - qj) > 0.5:
-                kosten.append(GEWICHT["geo_misch" if (K[i]["haupt"] or K[j]["haupt"]) else "geo_neben"] * falsch)
+                kosten.append(GW_["geo_misch" if (K[i]["haupt"] or K[j]["haupt"]) else "geo_neben"] * falsch)
     for i, j in ds_paare:
-        d_ = M.NewIntVar(0, 2 * YM, ""); M.AddAbsEquality(d_, L[i] - L[j]); kosten.append(GEWICHT["doppelspur"] * (d_ - 2))
-    kosten += [GEWICHT["strecke_weich"] * b.Not() for _, b in fixl]
+        d_ = M.NewIntVar(0, 2 * YM, ""); M.AddAbsEquality(d_, L[i] - L[j]); kosten.append(GW_["doppelspur"] * (d_ - 2))
+    kosten += [GW_["strecke_weich"] * b.Not() for _, b in fixl]
     # Strecke durch den Bahnhof waagrecht: mittlere Höhe der offenen Enden einer Linie links = rechts
     enden = collections.defaultdict(lambda: ([], []))
     for n, t in G.typ.items():
@@ -708,7 +781,7 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
         if abs(sum(G.q[n] for n in li) / len(li) - sum(G.q[n] for n in re_) / len(re_)) > 100: continue
         d = M.NewIntVar(0, 4 * YM * len(li) * len(re_), "")
         M.AddAbsEquality(d, len(re_) * sum(y[n] for n in li) - len(li) * sum(y[n] for n in re_))
-        kosten.append(GEWICHT["linie"] * d)
+        kosten.append(GW_["linie"] * d)
     # P1 Teil B (REGELN 4.1/4.5): Gleisfolge am Port vom schon gelösten Nachbarfenster als feste Vorgabe (G.folge: y[n1] < y[n2])
     for n1, n2 in getattr(G, "folge", []):
         if n1 in y and n2 in y: M.Add(y[n1] < y[n2])
@@ -716,8 +789,16 @@ def layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=None
     bars = perrons.bedingungen(G, M, x, y, L, dl, dr, kosten, YM, XM)
     ymax, ymin = M.NewIntVar(-YM, YM, "ymax"), M.NewIntVar(-YM, YM, "ymin")
     M.AddMaxEquality(ymax, [L[i] for i in range(nk)] + [y[n] for n in N]); M.AddMinEquality(ymin, [L[i] for i in range(nk)] + [y[n] for n in N])
-    kosten += [GEWICHT["hoehe"] * (ymax - ymin), GEWICHT["breite"] * breite]
+    kosten += [GW_["hoehe"] * (ymax - ymin), GW_["breite"] * breite]
     M.Minimize(sum(kosten))
+    if hint:                                                   # P2 Teil B: Lösung aus Durchgang 1 als Startwert
+        for n in N:
+            if n in hint["x"]: M.AddHint(x[n], hint["x"][n]); M.AddHint(y[n], hint["y"][n])
+        for i in range(nk):
+            if i in hint["L"]: M.AddHint(L[i], hint["L"][i])
+        for ip, (lo_, hi_) in bars.items():
+            if ip in hint.get("perron", {}): M.AddHint(lo_, hint["perron"][ip][0]); M.AddHint(hi_, hint["perron"][ip][1])
+        M.AddHint(breite, hint["breite"])
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = zeit; S.parameters.num_workers = 8
     S.parameters.log_search_progress = log; S.parameters.random_seed = 1
     if DIAG: S.parameters.cp_model_presolve = False; S.parameters.num_workers = 1      # Konfliktkern genauer (P0T2)
@@ -744,7 +825,9 @@ SX, SY, RAND = 7.0, 12.0, 60.0            # px je Spalte, px je halbe Ebene (Gle
 NACHBARN = 24                             # Knotenpaare (in Reihenfolge), die nicht auf denselben Punkt fallen dürfen
 MIN_TREPPE = 15                           # Spalten waagrecht zwischen zwei Diagonalen einer Kante (15 × 7 px > 100 px, T7)
 MIN_PFEIL = 4                             # Spalten gerade vor einem Pfeil am Planrand (P1 Teil B, REGELN 1.11)
-MIN_GL = 6                                # Spalten waagrecht für ein Gleis mit Nummer (Perrongleis)            # px je Spalte, px je halbe Ebene (Gleisabstand 24 px), Rand
+MIN_GL = 6                                # Spalten waagrecht für ein Gleis mit Nummer (Perrongleis)
+ZW_MIN = 6                                # P2 Teil B: Spalten waagrecht, ab denen ein Stück keine Zwischengerade ist (6 × 7 px > 40 px)
+STAPEL = 2                                # P2 Teil B: halbe Ebenen frei zwischen zwei Schrägen über denselben Spalten (ein Gleisabstand)
 
 
 def _punkte_kante(G, Lo, i):

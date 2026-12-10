@@ -145,6 +145,23 @@ def perron_mass(svg, D=None):
     return dict(perrons=len(balken), perron_auf_gleis=len(auf), perron_auf_gleis_orte=auf, gleisnummern=len(nr), gleis_fragezeichen=nr.count("?"))
 
 
+def planlaengen(svg, O, umfang, layout):
+    """P2 Teil B (REGELN 5.6/4.9): Planlänge je Bahnhofsfenster der Region – Ausdehnung seiner Weichen, Kreuzungen und Prellböcke
+    (Ellipsen der ID-Schicht, data-n) längs der Fensterachse (Drehung aus <region>_layout.json), in px. Gleich für vorher und nachher."""
+    import region as RG
+    R = RG.Region(O, umfang).zerlegen()
+    pos = {int(n): (float(x), float(y)) for x, y, n in re.findall(r'<ellipse cx="([-\d.]+)" cy="([-\d.]+)" rx="5" data-n="(\d+)"', svg)}
+    lage = layout.get("fenster_lage", {})
+    out = {}
+    for g, f in R.fenster.items():
+        th = lage.get(f["id"], {}).get("drehung")
+        if th is None: continue
+        u = (math.cos(math.radians(th)), -math.sin(math.radians(th)))
+        t = [pos[n][0] * u[0] + pos[n][1] * u[1] for n in f["knoten"] if n in pos]
+        if len(t) >= 2: out[f["id"]] = round(max(t) - min(t))
+    return out
+
+
 def messen(svg, O, netz=None, gp_json=None, id_json=None):
     if gp_json and os.path.exists(gp_json):
         gb = json.load(open(gp_json))["befunde"]; gq = "Workflow seite"
@@ -171,8 +188,11 @@ if __name__ == "__main__":
     O = IT.osm_laden(arg("--osm"))
     if arg("--region"):            # P0T2: Regionalplan (kein heutiger Plan) messen
         b = arg("--region"); r = messen(open(b + ".svg").read(), O, json.load(open(b + "_netz.json")))
+        if os.path.exists(b + "_umfang.json") and os.path.exists(b + "_layout.json"):        # P2 Teil B: Planlänge je Bahnhof
+            r["planlaenge"] = planlaengen(open(b + ".svg").read(), O, json.load(open(b + "_umfang.json")), json.load(open(b + "_layout.json")))
+            r["planlaenge_summe"] = sum(r["planlaenge"].values())
         json.dump(r, open(b + "_pruefung.json", "w"), ensure_ascii=False, indent=1)
-        print({**r["grund"], **r.get("id", {}), **{k: r[k] for k in ("ebenenwechsel_haupt", "knicke", "winkel", "zwischengeraden", "breite_px", "hoehe_px", "perrons", "perron_auf_gleis", "gleisnummern", "gleis_fragezeichen")}})
+        print({**r["grund"], **r.get("id", {}), **{k: r[k] for k in ("ebenenwechsel_haupt", "knicke", "winkel", "zwischengeraden", "breite_px", "hoehe_px", "perrons", "perron_auf_gleis", "gleisnummern", "gleis_fragezeichen")}, "planlaenge": r.get("planlaenge")})
         sys.exit(0)
     H, P, OUT = arg("--heute"), arg("--pilot"), arg("--out")
     os.makedirs(OUT, exist_ok=True)
