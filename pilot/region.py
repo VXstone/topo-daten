@@ -358,7 +358,7 @@ class Fenster:
         return lambda p: (X + self.R((p[0] - self.c[0], p[1] - self.c[1]))[0], Y + self.R((p[0] - self.c[0], p[1] - self.c[1]))[1])
 
 
-def anordnen(R, F, KO, zeit=60, ordnung_hart=True):
+def anordnen(R, F, KO, zeit=60, stufe=0):
     """Fenster auf ihre Korridore legen. Jede Strecke (Bündel) läuft vom Port a gerade hinaus (l1), dann in einer freien Richtung
     (m, höchstens KEGEL° gegen beide Ports) und gerade in den Port b hinein (l3). Zwischen zwei Fenstern derselben Achse ist m in
     Achsrichtung (gerade Strecke ohne Querversatz, REGELN 4.5). Länge Port zu Port ≈ gestauchte Soll-Länge (4.9/5.5)."""
@@ -369,8 +369,9 @@ def anordnen(R, F, KO, zeit=60, ordnung_hart=True):
     def lin(terme, konst=0.0):
         """Σ c·v + konst mit Gleitkomma-c, skaliert mit SK"""
         return sum(int(round(SK * c)) * v for c, v in terme if abs(c) > 1e-9) + int(round(SK * konst))
-    def hart(bed, was):
-        if ordnung_hart: M.Add(bed)
+    def hart(bed, was, form=False):
+        """stufe 0: alles hart; 1: Reihenfolge/Seite als Kosten; 2: auch Form (Kegel, gerade Achse) – jede Verletzung ein Befund"""
+        if stufe == 0 or (form and stufe < 2): M.Add(bed)
         else:
             b = M.NewBoolVar(""); M.Add(bed).OnlyEnforceIf(b); kosten.append(GEW_R["ordnung"] * b.Not()); weich.append((was, b))
     # Lauf am Port: Gleise einer Fensterseite nach Höhe; ein Bündel sind nur nebeneinanderliegende Gleise zum selben Nachbarn
@@ -391,9 +392,9 @@ def anordnen(R, F, KO, zeit=60, ordnung_hart=True):
             befunde.append(f"Strecke {i} ({R.ketten[i]['laenge']:.0f} m) hat {len(enden)} Fenster-Ports – nicht gezeichnet"); continue
         a, b = sorted(enden, key=lambda g: F[g].id)
         buendel[(a, F[a].port[i]["seite"], lauf_id[(a, i)], b, F[b].port[i]["seite"], lauf_id[(b, i)])].append(i)
-    BU = []
+    BU, achse_paar = [], set()
     bahnhof_fenster = {F[g].bahnhof for g in F}
-    for (a, _, _, b, _, _), ks in sorted(buendel.items(), key=lambda kv: (F[kv[0][0]].id, F[kv[0][3]].id, kv[0][1:3], kv[0][4:])):
+    for (a, _, _, b, _, _), ks in sorted(buendel.items(), key=lambda kv: (F[kv[0][0]].id, F[kv[0][3]].id, -len(kv[1]), kv[0][1:3], kv[0][4:])):
         ra = [sum(F[a].port[i]["r"][j] for i in ks) / len(ks) for j in (0, 1)]
         rb = [sum(F[b].port[i]["r"][j] for i in ks) / len(ks) for j in (0, 1)]
         da = _einheit([sum(F[a].port[i]["d"][j] for i in ks) for j in (0, 1)])
@@ -413,11 +414,11 @@ def anordnen(R, F, KO, zeit=60, ordnung_hart=True):
                        u[0] * (rb[0] - ra[0]) + u[1] * (rb[1] - ra[1]))
         # Kegel: Mittelstück höchstens KEGEL° gegen die Ausfahrt aus a und gegen die Einfahrt in b
         for d_ in (da, eb):
-            for s_ in (1, -1): M.Add(m_dot(_drehe(d_, s_ * (90 - KEGEL))) >= 0)
+            for s_ in (1, -1): hart(m_dot(_drehe(d_, s_ * (90 - KEGEL))) >= 0, f"Abgang > {KEGEL}° {F[a].id}–{F[b].id}", form=True)
         # Ausfahrt und Einfahrt stärker als KEGEL° gegeneinander: das Mittelstück muss es geben (zwei Ecken ≤ KEGEL° statt einer)
         um0 = _einheit((da[0] + eb[0], da[1] + eb[1]))
         if math.degrees(math.acos(max(-1.0, min(1.0, da[0] * eb[0] + da[1] * eb[1])))) > KEGEL:
-            M.Add(m_dot(um0) >= SK * 30)
+            hart(m_dot(um0) >= SK * 30, f"Wende ohne Mittelstück {F[a].id}–{F[b].id}", form=True)
         achse = KO["zu"].get(a) is not None and KO["zu"].get(a) == KO["zu"].get(b) and \
             not any(F[a].port[i]["seitlich"] or F[b].port[i]["seitlich"] for i in ks)
         knick = []
@@ -426,8 +427,10 @@ def anordnen(R, F, KO, zeit=60, ordnung_hart=True):
             q_px = M.NewIntVar(0, B, ""); M.Add(SK * q_px >= e_); M.Add(SK * q_px >= -e_)
             gerade = M.NewBoolVar(""); M.Add(e_ <= 2 * SK).OnlyEnforceIf(gerade); M.Add(e_ >= -2 * SK).OnlyEnforceIf(gerade)
             kosten += [GEW_R["quer"] * q_px, GEW_R["knick"] * gerade.Not()]; knick.append(gerade)
+        if achse and (a, b) in achse_paar: achse = False     # zweites Bündel desselben Paars (Abzweig dazwischen): nur Kosten
         if achse:      # gerade Strecke auf der Achse (REGELN 4.5): kein Knick an beiden Ports
-            for gl in knick: M.Add(gl == 1)
+            achse_paar.add((a, b))
+            for gl in knick: hart(gl == 1, f"Achse nicht gerade {F[a].id}–{F[b].id}", form=True)
         # Luftlinie: Querversatz des Mittelstücks gegen die Geografie (schwach)
         geo = _einheit((F[b].mitte_geo[0] - F[a].mitte_geo[0], -(F[b].mitte_geo[1] - F[a].mitte_geo[1])))
         e_ = m_dot((-geo[1], geo[0])); gq = M.NewIntVar(0, B, ""); M.Add(SK * gq >= e_); M.Add(SK * gq >= -e_)
@@ -507,13 +510,13 @@ def anordnen(R, F, KO, zeit=60, ordnung_hart=True):
     S = cp_model.CpSolver(); S.parameters.max_time_in_seconds = zeit; S.parameters.num_workers = 8; S.parameters.random_seed = 1
     st = S.Solve(M)
     info = dict(status=S.StatusName(st), kosten=S.ObjectiveValue() if st in (cp_model.OPTIMAL, cp_model.FEASIBLE) else None,
-                schranke=S.BestObjectiveBound(), fenster=len(F), buendel=len(BU), ordnung_hart=ordnung_hart)
+                schranke=S.BestObjectiveBound(), fenster=len(F), buendel=len(BU), stufe=stufe)
     if st not in (cp_model.OPTIMAL, cp_model.FEASIBLE):
-        if ordnung_hart:
-            A, info2, bef2 = anordnen(R, F, KO, zeit, ordnung_hart=False)
-            info2["hart"] = info["status"]; return A, info2, bef2
+        if stufe < 2:
+            A, info2, bef2 = anordnen(R, F, KO, zeit, stufe=stufe + 1)
+            info2.setdefault("vorher", []).insert(0, info["status"]); return A, info2, bef2
         return None, info, befunde
-    befunde += [f"Reihenfolge/Seite verletzt: {w}" for w, b in weich if not S.Value(b)]
+    befunde += [f"verletzt (nur als Kosten lösbar): {w}" for w, b in weich if not S.Value(b)]
     pos = {g: (S.Value(X[g]), S.Value(Y[g])) for g in F}
     for bu in BU:
         a, b = bu["a"], bu["b"]
