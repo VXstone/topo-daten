@@ -1,0 +1,27 @@
+{
+ "status": "FEASIBLE",
+ "zeit_s": 90.0,
+ "kosten": 8921.0,
+ "schranke": 7624.0,
+ "knoten": 47,
+ "kanten": 52,
+ "paare": 321,
+ "kreuzpaare": 0,
+ "verletzt": [],
+ "strecke_kanten": 10,
+ "doppelspur_paare": 7,
+ "perrons": 3,
+ "perron_flaechen": 3,
+ "durchgang1": {
+  "status": "OPTIMAL",
+  "zeit_s": 77.0,
+  "breite": 134
+ },
+ "befunde_topologie": [],
+ "typen": {
+  "weiche": 24,
+  "offen": 8,
+  "dkw": 3,
+  "prellbock": 12
+ }
+}

@@ -1,212 +1,172 @@
 {
  "grund": {
-  "GS": 6,
+  "GS": 5,
   "GG": 0,
   "GE": 0,
   "GW": 0,
   "GP": 0,
   "GQ": 1,
-  "GT": 2
+  "GT": 0
  },
  "grund_quelle": "lokal",
  "grund_befunde": [
   {
    "regel": "GS",
-   "x": 1953.4,
-   "y": 1924.6,
+   "x": 1960.0,
+   "y": 1846.1,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1967.5,
-   "y": 1870.8,
+   "x": 524.4,
+   "y": 558.3,
+   "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 663.4,
+   "y": 595.5,
+   "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 1795.8,
+   "y": 1749.9,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 559.3,
-   "y": 593.3,
-   "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 698.4,
-   "y": 630.5,
-   "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 1753.9,
-   "y": 1775.1,
-   "text": "Gleise kreuzen sich (61°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 1913.6,
-   "y": 1815.7,
-   "text": "Gleise kreuzen sich (65°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1742.3,
+   "y": 1764.2,
+   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GQ",
-   "x": -1289.9,
-   "y": 2416.8,
+   "x": -1107.4,
+   "y": 2352.2,
    "text": "Querabstand nach dem Knick 36.2 px statt 24.0 px wie davor"
-  },
-  {
-   "regel": "GT",
-   "x": 1827.6,
-   "y": 1892.1,
-   "text": "Treppe, Versatz 84.8 px"
-  },
-  {
-   "regel": "GT",
-   "x": 1904.0,
-   "y": 1815.7,
-   "text": "Treppe, Versatz 84.9 px"
   }
  ],
  "id_quelle": "lokal",
  "id": {
   "GGk": 0,
   "GGv": 0,
-  "HT1": 2,
+  "HT1": 0,
   "HT2": 0,
   "HT3": 0,
   "HT4": 0,
   "HT5": 0,
-  "GF": 0
+  "GF": 1
  },
  "id_befunde": [
   {
-   "regel": "HT1",
-   "x": 2821.0,
-   "y": 2928.0,
-   "text": "OSM-Weiche 1219183109: alle Äste gezeichnet, im Plan keine Abzweigung",
-   "weichen": [
-    1219183109
-   ]
-  },
-  {
-   "regel": "HT1",
-   "x": -1377.0,
-   "y": 2577.0,
-   "text": "OSM-Weiche 1206066359: alle Äste gezeichnet, im Plan keine Abzweigung",
-   "weichen": [
-    1206066359
-   ]
+   "regel": "GF",
+   "x": -136.6,
+   "y": 2253.6,
+   "text": "Stoss ohne OSM-Verbindung: Way 114586426 × 108947294 (in OSM erst über 265 m verbunden)",
+   "ways": [
+    108947294,
+    114586426
+   ],
+   "stoss": true,
+   "osm_m": 265
   }
  ],
- "knicke": 189,
+ "knicke": 184,
  "winkel": 10,
  "zwischengeraden": 0,
  "zwischengeraden_orte": [],
- "breite_px": 4532,
- "hoehe_px": 4747,
- "ebenenwechsel_haupt": 26,
+ "breite_px": 4311,
+ "hoehe_px": 4455,
+ "ebenenwechsel_haupt": 22,
  "ebenenwechsel_orte": [
   [
-   2236,
-   2241
+   2208,
+   2128
   ],
   [
-   2094,
-   2065
+   2088,
+   1974
   ],
   [
-   2458,
-   2395
+   2390,
+   2242
   ],
   [
-   2514,
-   2418
+   2440,
+   2361
   ],
   [
-   2493,
-   2498
+   2182,
+   2000
   ],
   [
-   2183,
+   2140,
+   2196
+  ],
+  [
+   2170,
+   2260
+  ],
+  [
+   1964,
+   2054
+  ],
+  [
+   2200,
    2324
   ],
   [
-   2213,
-   2388
+   2324,
+   2448
   ],
   [
-   2129,
-   2304
+   -195,
+   2306
   ],
   [
-   2250,
-   2459
+   1447,
+   1868
   ],
   [
-   1968,
-   2211
+   1623,
+   1846
   ],
   [
-   1790,
-   2032
+   1583,
+   1832
   ],
   [
-   2382,
-   2590
+   -509,
+   -483
   ],
   [
-   -350,
-   2363
+   -466,
+   -525
   ],
   [
-   1304,
-   1921
+   916,
+   945
   ],
   [
-   1496,
-   1894
+   959,
+   902
   ],
   [
-   1472,
-   1875
+   220,
+   2214
   ],
   [
-   -544,
-   -518
+   211,
+   2179
   ],
   [
-   -501,
-   -560
+   -246,
+   2320
   ],
   [
-   952,
-   980
-  ],
-  [
-   990,
-   932
-  ],
-  [
-   1828,
-   1892
-  ],
-  [
-   1904,
-   1816
-  ],
-  [
-   255,
-   2220
-  ],
-  [
-   246,
-   2185
-  ],
-  [
-   -401,
-   2377
-  ],
-  [
-   -413,
-   2330
+   -258,
+   2274
   ]
  ],
  "perrons": 17,
@@ -215,15 +175,15 @@
  "gleisnummern": 24,
  "gleis_fragezeichen": 0,
  "planlaenge": {
-  "LANG": 309,
-  "WUER": 434,
-  "BD": 882,
-  "TG": 1092,
-  "WE": 966,
-  "MEL": 588,
-  "MAEG": 734,
-  "KLWW": 1336,
+  "LANG": 273,
+  "WUER": 399,
+  "BD": 769,
+  "TG": 987,
+  "WE": 895,
+  "MEL": 393,
+  "MAEG": 708,
+  "KLWW": 1177,
   "BDO": 14
  },
- "planlaenge_summe": 6355
+ "planlaenge_summe": 5615
 }
