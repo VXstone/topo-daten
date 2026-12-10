@@ -80,7 +80,7 @@ for s in REIHE:
         v.update(VG.ebenenwechsel(open(os.path.join(VOR, "plaene", s + ".svg")).read()))
     ew = lambda r: r.get("ebenenwechsel_haupt") if r else None
     kpis.append(f'<div class="kpi"><div class="kn">{html.escape(e["name"])}</div><div class="kz"><span class="alt">{ew(v) if v else ew(h)}</span>'
-                f'<span class="pf">→</span><span class="neu">{ew(p)}</span></div><div class="kl">Ebenenwechsel in Hauptgleisen {"vorher → P2" if v else "heute → Pilot"}'
+                f'<span class="pf">→</span><span class="neu">{ew(p)}</span></div><div class="kl">Ebenenwechsel in Hauptgleisen {"P1 → P2" if v else "heute → Pilot"}'
                 f' (heute {ew(h)}) · Topologie-Befunde {topo(p)}</div></div>')
     zeilen = [f"<tr><td><b>Ebenenwechsel in Hauptgleisen</b> <span class='code'>Ringe</span></td>{zelle3(ew(h), ew(v), ew(p))}</tr>"]
     for k in PRUEF:
@@ -166,10 +166,10 @@ if os.path.exists(os.path.join(RG, "baden_limmattal_pruefung.json")):
     fig_v = (f'<figure><figcaption>vorher (P1, nur Gleise)</figcaption><div class="plan">{rsvg_(RV)}</div></figure>' if rv else "")
     abschnitte.append(f'''<section class="band st" id="region">
 <h2>Region Baden–Limmattal</h2>
-<p>P2 Teil A setzt in jedes Bahnhofsfenster die Perrons (OSM-Perronflächen, sonst SBB-Perronkante) und die Gleisnummern (SBB vor OSM,
-REGELN 1.20). Ein Perron ist ein Balken von 80 px auf dem geraden Stück seines Gleises; auf seiner Seite darf kein anderes Gleis näher als
-anderthalb Gleisabstände liegen, ein Mittelperron hat die zwei Gleise zwei Gleisabstände auseinander. «vorher» = P1 (nur Gleise). Halte ohne
-Weiche auf der Strecke (Neuenhof, Dättwil, Mellingen Heitersberg) haben noch keinen Perron.</p>
+<p>P2 Teil B staucht die Bahnhofsfenster: Schrägen dürfen übereinander liegen, ein Spurwechsel über mehrere Gleise ist eine Schräge,
+Planlänge und kurze Zwischengeraden kosten mehr. Die Perrons aus Teil A (80 px auf dem geraden Stück, Perronseite frei, Gleisnummer SBB vor OSM)
+bleiben. Die Tabelle rechts zeigt die Planlänge je Bahnhof in P1 (ohne Perrons), Teil A (mit Perrons) und Teil B. «vorher» = P1 (nur Gleise).
+Halte ohne Weiche auf der Strecke (Neuenhof, Dättwil) haben noch keinen Perron.</p>
 <p class="zhinweis">Zoomen: Knöpfe oben rechts im Plan, Doppelklick, ziehen zum Verschieben; ⛶ öffnet den Plan gross (dort auch Mausrad), Esc schliesst.</p>
 <div class="zwei"><div class="plaene">
 <figure><figcaption>Pilot P2 Teil B – Regionalplan gestaucht, mit Perrons</figcaption><div class="plan">{rsvg_(RG)}</div></figure>

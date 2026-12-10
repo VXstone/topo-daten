@@ -1,35 +1,36 @@
-<h1>Perrons sind im SAT-Kern – sie bekommen ihren Platz, und der kostet in Killwangen und Konolfingen etwas Ruhe</h1>
-<p class="lead">Schritt P2 Teil A (10.12. abends): jedes Bahnhofsfenster zeichnet seine Perrons (aus OSM, sonst SBB-Perronkante) als Balken von 80 px auf dem geraden Stück des Gleises und schreibt die Gleisnummer (SBB vor OSM) in die Perronmitte. Auf der Perronseite liegt kein anderes Gleis näher als anderthalb Gleisabstände; ein Mittelperron steht zwischen zwei Gleisen im doppelten Abstand. Würenlos 2 und 3, Wettingen 1, 3/4 und 5, Konolfingen, Solothurn und Champ-du-Moulin stehen alle ohne Perron auf einem Gleis. Topologie in den Bahnhofplänen unverändert; in der Region und in Konolfingen gibt es mehr Ebenenwechsel – siehe unten, darum frage ich dich, bevor Teil B beginnt.</p>
+<h1>Bahnhöfe gestaucht: Wettingen ist kürzer als in P1, Region und Konolfingen haben weniger Zwischengeraden – Solothurn eine mehr</h1>
+<p class="lead">Schritt P2 Teil B (11.12. nachts): Der SAT-Kern darf Schrägen jetzt übereinander statt nur hintereinander legen, ein Spurwechsel über mehrere Gleise ist eine durchgehende Schräge statt einer Treppe, und Planlänge sowie kurze Zwischengeraden kosten mehr. <b>Wettingen</b> ist 17 % kürzer als in P1 (895 statt 1078 px), Mellingen und Mägenwil ebenfalls; die Region zusammen ist kürzer als in P1, obwohl jetzt Perrons drin sind. Die Doppelspur Wettingen–Killwangen hat wieder so viel freie Strecke wie in P1 (341 px; Teil A 259 px). Topologie in der Region besser als P1 (Weiche fehlt 1 → 0, Treppen 1 → 0). Offen: Solothurn hat 4 statt 3 Zwischengeraden, Baden, Turgi und Würenlos sind wegen der Perrons noch länger als in P1.</p>
 <div class="kpis">%%KPIS%%</div>
-<nav class="nav"><a href="#konolfingen">Konolfingen</a><a href="#solothurn">Solothurn</a><a href="#champ-du-moulin">Champ-du-Moulin (Kontrolle)</a><a href="#region">Region Baden–Limmattal</a><a href="#p1">Regeltabelle</a><a href="#offen">Was offen ist</a></nav>
+<nav class="nav"><a href="#region">Region Baden–Limmattal</a><a href="#konolfingen">Konolfingen</a><a href="#solothurn">Solothurn</a><a href="#champ-du-moulin">Champ-du-Moulin (Kontrolle)</a><a href="#offen">Was Teil B geändert hat</a><a href="#entscheid">Dein Entscheid</a><a href="#p1">Regeltabelle</a></nav>
 <!-- SCHLUSS -->
 <section class="band" id="offen">
-<h2>Was Teil A geändert hat – und was schlechter wurde</h2>
+<h2>Was Teil B geändert hat – und was offen bleibt</h2>
 <div class="listen">
 <div><h3>Umgesetzt (für alle Fenster, Bahnhofplan und Region gleich)</h3><ul>
-<li><b>Jeder Perron wird gezeichnet</b> (1.17): OSM-Perronfläche → bediente Gleise (läuft ≥ 15 m höchstens 3,5 m neben dem Perronrand), mit Seite. Fehlt die OSM-Fläche, aber hat das Gleis eine SBB-Perronkante, kommt ein Seitenperron auf deren Seite.</li>
-<li><b>Mittelperron</b>: Perron mit einem Gleis unten und einem oben = ein Balken zwischen beiden; die zwei Gleise liegen zwei Gleisabstände auseinander (mehr kostet).</li>
-<li><b>Perronlänge 80 px</b> (1.18) auf dem waagrechten Stück des Perrongleises, ohne Schräge darunter.</li>
-<li><b>Perronseite frei</b> (1.7, hart): jedes andere Gleis liegt ganz links, ganz rechts oder ganz jenseits des Perrons – nie im Perron. Prüfung «Perron auf einem Gleis» überall 0.</li>
-<li><b>Gleisnummern</b> (1.20): SBB-Perronkanten > SBB-Perronflächen > OSM; nur Gleise mit Perron; Halt mit einem Gleis ohne Nummer; sonst «?» (rot). Nebengleise ohne SBB-Eintrag neben einem Perron (Konolfingen Spur S41, Solothurn Abstellgleis) zählen nicht als Perrongleis.</li>
+<li><b>Schrägen übereinander</b> (5.6): zwei Schrägen dürfen über denselben Spalten liegen, wenn sie mindestens einen Gleisabstand übereinander liegen – vorher standen alle Schrägen eines Bahnhofs hintereinander, der Bahnhof wurde so lang wie ihre Summe. Ebenso darf die Schräge am Ende eines Gleises über einem anderen Gleis liegen, wenn sie es nicht berührt.</li>
+<li><b>Spurwechsel über mehrere Gleise als eine Schräge</b> (1.9): zwischen zwei Kreuzungen läuft das Gleis gerade schräg durch, statt nach jeder Kreuzung waagrecht abzusetzen (Wettingen Gl. 5 → Gl. 1).</li>
+<li><b>Zwischengerade kostet</b> (1.9): ein waagrechtes Stück unter 40 px mit einer Schräge an beiden Enden – auch über eine Weiche hinweg – kostet so viel wie ein Knick im Hauptgleis.</li>
+<li><b>Planlänge schwerer</b> (5.6): eine Spalte kostet dreimal so viel wie vorher.</li>
+<li>Zwei Durchgänge je Fenster: zuerst wie Teil A, dann das neue Modell mit dieser Lösung als Startwert – es wird nie schlechter als Teil A im neuen Mass.</li>
+<li>Pfeil eines Stummels mit Luft zum Perron (Solothurn: der Pfeil stiess an den Perron 2).</li>
+<li>Neu gemessen: <b>Planlänge je Bahnhof</b> (erste bis letzte Weiche bzw. Prellbock, längs der Bahnhofsachse) in der Tabelle der Region.</li>
 <li>Kein Schalter, kein Override.</li>
 </ul></div>
-<div><h3>Schlechter als P1 (prio) und offen</h3><ul>
-<li><b>Region: Ebenenwechsel 19 → 25, Kreuzungen GS 5 → 6, Treppen GT 1 → 3</b> – fast alles in Killwangen. Das Fenster ist schon in P1 nur mit einer weichen Bedingung und nicht bewiesen optimal lösbar; mit den zwei Mittelperrons (3/4, 5/6) landet der Löser in einer anderen Lösung, die 698 und 704 laufen anders hinein. Dazu zwei Ringe am Querversatz Mägenwil–Mellingen (Mägenwil ist durch den Mittelperron 2/3 breiter).</li>
-<li><b>Konolfingen: Ebenenwechsel 4 → 6, Zwischengeraden 2 → 3</b> (optimal gelöst, also kein Zufall): Gleis 4 liegt wegen des Mittelperrons 3/4 eine Ebene tiefer, die Linie 430 steigt darum von Gleis 5 eine Ebene mehr bis über Gleis 3.</li>
-<li>Solothurn: Ebenenwechsel 1 = 1, Zwischengeraden 3 → 4; Champ-du-Moulin unverändert (wie heute: Perron 1 aussen, Mittelperron 1/2).</li>
-<li><b>Halte auf der Strecke</b> (Neuenhof, Dättwil, Mellingen Heitersberg) haben noch keinen Perron – sie sind kein Fenster, nur ein Kreis auf dem Bündel.</li>
-<li>Nicht gezeichnet, weil nur in den SBB-Daten als Hilfs-/Dienstkante: Mellingen Gl. 2/3 («Hilfskante»), Baden Oberstadt («Dienstperron»).</li>
-<li>Konolfingen Gl. 1 ohne Nummer: SBB hat dort keine Perronkante (heute steht «1»).</li>
-<li>Gleisnummer-Schild «2» in Würenlos unter dem Namen «Killwangen West (Abzw)» (Beschriftung der Fenster, von vorher).</li>
+<div><h3>Schlechter als P1 oder offen</h3><ul>
+<li><b>Solothurn: Zwischengeraden 3 → 4</b> (P1 3; Planlänge 1828 → 1772, kürzer). Mit doppeltem Gewicht für die Zwischengerade waren es 3 – dann aber in der Region eine Kreuzung und eine fehlende Weiche mehr und alle Bahnhöfe länger (Lauf be71ef7, liegt als <code>versuch_zw200</code>). Ich habe den kürzeren Stand genommen.</li>
+<li><b>Baden, Turgi, Würenlos länger als P1</b> (769/987/399 statt 721/911/343 px): dort brauchen die Perrons Platz, den P1 nicht hatte; gegenüber Teil A gleich oder ±1 Spalte.</li>
+<li><b>Konolfingen 981 px</b> (P1 918, Teil A 1058): kürzer als Teil A, aber länger als P1 – ebenfalls wegen der Perrons (Mittelperron 3/4).</li>
+<li>Region: neu ein Querabstand nach Knick (GQ 1); Kreuzungen GS 5 wie P1 (die 4 echten OSM-Kreuzungen an falscher Stelle von P1 bleiben).</li>
+<li>Killwangen bleibt löserabhängig (1 weiche Bedingung), Solothurn im zweiten Durchgang nicht bewiesen optimal.</li>
+<li>Halte auf der Strecke (Neuenhof, Dättwil) haben weiter keinen Perron.</li>
 </ul></div>
 </div>
 </section>
 
 <section class="band" id="entscheid">
 <div class="entscheid">
-<h3>Deine Frage vor Teil B: Platz für Perrons gegen Ebenenwechsel</h3>
-<p>Perrons brauchen Platz quer zum Gleis (du: «es muss sichtbar Platz für die Perrons bleiben»). Die Fertig-Bedingung von P2 verlangt aber Ebenenwechsel und Topologie gleich oder besser als P1 – das hält Teil A in Konolfingen und in der Region nicht. Möglich: (1) so annehmen – mehr Ebenenwechsel als Preis der Perrons, Teil B (Stauchen) als Nächstes; (2) zuerst Killwangen stabilisieren (Fenster mit der P1-Lösung als Startwert rechnen, damit Perrons nur dort verschieben, wo sie müssen) und Konolfingen nachsehen; (3) Perronabstand enger (heute 36 px statt 48 px beim Mittelperron) – braucht ein feineres Ebenenraster im Kern.</p>
-<p class="klein">Branch <code>pilot-sat</code> (Code nur in <code>pilot/</code>, main unverändert), Ergebnisse auf Branch <code>ergebnisse-pilot</code> aus Workflow <code>pilot</code>; «vorher» = Stand P1 (<code>ergebnisse-pilot/vorher_p1</code>). Prüfungen <code>grundpruefung.py</code> und <code>id_topologie.py</code> unverändert aus main; heutige Zahlen aus Workflow <code>seite</code>. Perron-Zählung neu in <code>pilot/vergleich.py</code> (Balken, Balken auf Gleis, Gleisnummern). Champ-du-Moulin heute: Bahnhofplan aus der Werkstatt NE (ohne ID-Schicht).</p>
+<h3>Dein Entscheid: T0 auf dem neuen Kern oder mit dem alten?</h3>
+<p>P2 ist bis auf Solothurn (eine Zwischengerade mehr als P1) erfüllt: alle Perrons stehen frei, die Region ist trotz Perrons kürzer als in P1, die Topologie dort besser. Schau bitte vor allem Wettingen–Würenlos–Killwangen im Regionalplan an (mit «vorher» = P1 darunter). Dann: (1) <b>T0 auf dem neuen Kern</b> – der SAT-Kern ersetzt Schritt für Schritt den alten, T0 baut die Inventur dort ab; (2) <b>T0 mit dem alten Kern</b> – Pilot bleibt auf dem Branch; (3) erst noch Solothurn auf ≤ 3 Zwischengeraden bringen.</p>
+<p class="klein">Branch <code>pilot-sat</code> (Code nur in <code>pilot/</code>, main unverändert), Ergebnisse auf Branch <code>ergebnisse-pilot</code> aus Workflow <code>pilot</code> (Lauf 6a24fb5); «vorher» = Stand P1 (<code>ergebnisse-pilot/vorher_p1</code>), Teil A in <code>vorher_p2a</code>. Prüfungen <code>grundpruefung.py</code> und <code>id_topologie.py</code> unverändert aus main; heutige Zahlen aus Workflow <code>seite</code>. Zwischengeraden zählt <code>vergleich.py</code> nur waagrecht – in den schräg gedrehten Fenstern der Region sind es darum immer 0; dort zählt die Planlänge.</p>
 </div>
 </section>

@@ -172,3 +172,20 @@ Killwangen bleibt nur mit 1 weicher Bedingung lösbar (Löserzeit-abhängig).
   Ebenenwechsel 4 → 6, Zwischengeraden 2 → 3; Solothurn Zwischengeraden 3 → 4; Region Ebenenwechsel 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen).
   Wartet auf Daniels Entscheid (Artefakt v11 «Deine Frage vor Teil B»). Offen: Halte auf der Strecke ohne Perron; Mellingen/Baden Oberstadt
   nur SBB Hilfs-/Dienstkante.
+
+## P2 Teil B – Bahnhöfe stauchen (11.12.2026 nachts, `schritte.json` P2)
+Ziel (Daniel 10.12. 22:12, REGELN 5.10): Zwischengeraden ≤ P1 und kürzere Bahnhöfe. In `sat_layout._layout`, gleich für Bahnhofplan und Regionsfenster:
+- **Schrägen übereinander** (5.6): zwei Schrägen dürfen über denselben Spalten liegen, wenn ihre Höhenbereiche ≥ `STAPEL` = 2 halbe Ebenen
+  getrennt sind; die Schräge am Ende eines Gleises darf über einem anderen Gleis liegen, wenn sie ganz über/unter ihm bleibt (vorher «aussen» hart).
+- **Schräge durch zwei Kreuzungen** (1.9): Gleis zwischen zwei Kreuzungen darf eine reine Schräge sein; die Kreuzung sieht dann das andere Ende
+  (`Vk`) statt einer Ebene – Spurwechsel über mehrere Gleise ohne Treppe (Wettingen Gl. 5 → 1).
+- **Zwischengerade** (1.9): waagrechtes Stück < `ZW_MIN` = 6 Spalten mit einer Schräge an beiden Enden (eigene oder eines Weichenasts) kostet 100;
+  **Breite** 25 statt 8 je Spalte (5.6).
+- **Zwei Durchgänge**: (1) Modell wie Teil A, (2) neues Modell mit (1) als Startwert (`AddHint`) – (2) nie schlechter als (1) im Mass von (2).
+- Perron: Stummel-Pfeil 2 Spalten Luft zum Balken (Solothurn). `vergleich.planlaengen`: Planlänge je Bahnhof der Region (Weichen/Prellböcke längs Achse).
+
+Ergebnis (Lauf 6a24fb5; P1 → Teil A → Teil B): Region Planlänge Summe 5714 → 5965 → 5615 px, Wettingen 1078 → 1162 → 895, Mellingen 434 → 393,
+Mägenwil 742 → 708; länger als P1: Baden 721 → 769, Turgi 911 → 987, Würenlos 343 → 399 (Perrons). Region GS 5 → 6 → 5, HT1 1 → 1 → 0, GT 1 → 3 → 0,
+GW 1 → 1 → 0, GQ 0 → 0 → 1, Ebenenwechsel 19 → 25 → 22. Trio: Konolfingen Zwischengeraden 2 → 3 → 1, Länge 918 → 1058 → 981; Solothurn
+Zwischengeraden 3 → 4 → **4** (offen), Länge 1828 → 1912 → 1772; Champ-du-Moulin unverändert. Mit Zwischengerade 200 (Lauf be71ef7,
+`ergebnisse-pilot/versuch_zw200`): Solothurn 3, aber Region GS 6, HT1 2, alle Bahnhöfe länger – verworfen.
