@@ -105,7 +105,12 @@
      602,
      235
     ]
-   ]
+   ],
+   "perrons": 3,
+   "perron_auf_gleis": 0,
+   "perron_auf_gleis_orte": [],
+   "gleisnummern": 6,
+   "gleis_fragezeichen": 0
   },
   "pilot": {
    "grund": {
@@ -127,13 +132,13 @@
     },
     {
      "regel": "GT",
-     "x": 746.0,
+     "x": 886.0,
      "y": 396.0,
      "text": "Treppe, Versatz 84.0 px"
     },
     {
      "regel": "GT",
-     "x": 753.0,
+     "x": 893.0,
      "y": 228.0,
      "text": "Treppe, Versatz 55.6 px"
     }
@@ -150,46 +155,63 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 29,
+   "knicke": 31,
    "winkel": 1,
-   "zwischengeraden": 2,
+   "zwischengeraden": 3,
    "zwischengeraden_orte": [
+    [
+     431,
+     324
+    ],
     [
      361,
      348
     ],
     [
-     627,
+     767,
      276
     ]
    ],
-   "breite_px": 918,
+   "breite_px": 1058,
    "hoehe_px": 554,
-   "ebenenwechsel_haupt": 4,
+   "ebenenwechsel_haupt": 6,
    "ebenenwechsel_orte": [
     [
-     620,
+     760,
      276
     ],
     [
-     686,
+     826,
      252
     ],
     [
-     753,
+     893,
      228
     ],
     [
-     550,
+     666,
      300
+    ],
+    [
+     564,
+     336
+    ],
+    [
+     578,
+     312
     ]
-   ]
+   ],
+   "perrons": 3,
+   "perron_auf_gleis": 0,
+   "perron_auf_gleis_orte": [],
+   "gleisnummern": 5,
+   "gleis_fragezeichen": 0
   },
   "layout": {
-   "status": "OPTIMAL",
-   "zeit_s": 71.5,
-   "kosten": 6136.0,
-   "schranke": 6136.0,
+   "status": "FEASIBLE",
+   "zeit_s": 90.0,
+   "kosten": 6438.0,
+   "schranke": 6178.0,
    "knoten": 47,
    "kanten": 52,
    "paare": 321,
@@ -197,6 +219,8 @@
    "verletzt": [],
    "strecke_kanten": 10,
    "doppelspur_paare": 7,
+   "perrons": 3,
+   "perron_flaechen": 3,
    "befunde_topologie": [],
    "typen": {
     "weiche": 24,
@@ -442,7 +466,17 @@
      1259,
      270
     ]
-   ]
+   ],
+   "perrons": 5,
+   "perron_auf_gleis": 1,
+   "perron_auf_gleis_orte": [
+    [
+     1120,
+     494
+    ]
+   ],
+   "gleisnummern": 5,
+   "gleis_fragezeichen": 0
   },
   "pilot": {
    "grund": {
@@ -458,13 +492,13 @@
    "grund_befunde": [
     {
      "regel": "GP",
-     "x": 1003.0,
-     "y": 516.0,
+     "x": 1150.0,
+     "y": 540.0,
      "text": "Pfeil zeigt innert 36 px auf ein Gleis"
     },
     {
      "regel": "GT",
-     "x": 886.0,
+     "x": 956.0,
      "y": 252.0,
      "text": "Treppe, Versatz 84.0 px"
     }
@@ -481,38 +515,47 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 59,
+   "knicke": 56,
    "winkel": 1,
-   "zwischengeraden": 3,
+   "zwischengeraden": 4,
    "zwischengeraden_orte": [
     [
-     1474,
+     543,
+     324
+    ],
+    [
+     1558,
      300
     ],
     [
-     1152,
-     516
+     1222,
+     540
     ],
     [
-     1582,
+     1666,
      228
     ]
    ],
-   "breite_px": 1828,
-   "hoehe_px": 674,
+   "breite_px": 1912,
+   "hoehe_px": 698,
    "ebenenwechsel_haupt": 1,
    "ebenenwechsel_orte": [
     [
-     1383,
+     1460,
      204
     ]
-   ]
+   ],
+   "perrons": 5,
+   "perron_auf_gleis": 0,
+   "perron_auf_gleis_orte": [],
+   "gleisnummern": 7,
+   "gleis_fragezeichen": 0
   },
   "layout": {
    "status": "FEASIBLE",
-   "zeit_s": 90.0,
-   "kosten": 9472.0,
-   "schranke": 9110.0,
+   "zeit_s": 90.1,
+   "kosten": 9652.0,
+   "schranke": 9279.0,
    "knoten": 85,
    "kanten": 94,
    "paare": 941,
@@ -520,6 +563,8 @@
    "verletzt": [],
    "strecke_kanten": 18,
    "doppelspur_paare": 13,
+   "perrons": 5,
+   "perron_flaechen": 7,
    "befunde_topologie": [],
    "typen": {
     "weiche": 50,
@@ -552,7 +597,12 @@
    "breite_px": 1040,
    "hoehe_px": 235,
    "ebenenwechsel_haupt": 0,
-   "ebenenwechsel_orte": []
+   "ebenenwechsel_orte": [],
+   "perrons": 2,
+   "perron_auf_gleis": 0,
+   "perron_auf_gleis_orte": [],
+   "gleisnummern": 0,
+   "gleis_fragezeichen": 0
   },
   "pilot": {
    "grund": {
@@ -582,16 +632,21 @@
    "winkel": 1,
    "zwischengeraden": 0,
    "zwischengeraden_orte": [],
-   "breite_px": 323,
-   "hoehe_px": 194,
+   "breite_px": 351,
+   "hoehe_px": 218,
    "ebenenwechsel_haupt": 0,
-   "ebenenwechsel_orte": []
+   "ebenenwechsel_orte": [],
+   "perrons": 2,
+   "perron_auf_gleis": 0,
+   "perron_auf_gleis_orte": [],
+   "gleisnummern": 2,
+   "gleis_fragezeichen": 0
   },
   "layout": {
    "status": "OPTIMAL",
    "zeit_s": 0.0,
-   "kosten": 666.0,
-   "schranke": 666.0,
+   "kosten": 782.0,
+   "schranke": 782.0,
    "knoten": 4,
    "kanten": 4,
    "paare": 1,
@@ -599,6 +654,8 @@
    "verletzt": [],
    "strecke_kanten": 3,
    "doppelspur_paare": 0,
+   "perrons": 2,
+   "perron_flaechen": 2,
    "befunde_topologie": [],
    "typen": {
     "weiche": 2,
