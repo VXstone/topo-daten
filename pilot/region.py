@@ -646,15 +646,11 @@ def lauf(region, osm, umfang, out, zeit=60.0, cache=None):
         z = zeit * min(4.0, max(1.0, nk / 12))                                  # grosse Knoten länger
         G, Lo, info, ports = fenster_loesen(R, g, z, G, ports)
         info["folge"] = len(G.folge)
-        if G.folge and (not Lo or info.get("strecke_hart")):
-            # Vorgabe unlösbar oder Strecke nur als Kosten: auch ohne Vorgabe rechnen; die Strecke als Fixpunkt (REGELN 2.15) geht vor
-            G2, ports2 = fenster_graph(R, g)
-            G2, Lo2, info2, ports2 = fenster_loesen(R, g, z, G2, ports2)
-            n1 = len(info.get("strecke_verletzt") or []) if Lo else 10 ** 6
-            n2 = len(info2.get("strecke_verletzt") or []) if Lo2 else 10 ** 6
-            if n2 < n1:
-                G, Lo, info, ports = G2, Lo2, info2, ports2
-                info["folge"] = 0; info["befunde_topologie"].append("Gleisfolge vom Nachbarn nicht als Vorgabe (sonst Strecke weniger gerade oder unlösbar)")
+        if not Lo and G.folge:                                                  # Vorgabe unlösbar: ohne, als Befund
+            # (nur dann – eine Vorgabe, die die Strecke unruhiger macht, bleibt: Topologie vor Ruhe, CLAUDE.md 6; Mellingen 10.12.)
+            G, ports = fenster_graph(R, g)
+            G, Lo, info, ports = fenster_loesen(R, g, z, G, ports)
+            info["folge"] = 0; info["befunde_topologie"].append("Gleisfolge vom Nachbarn nicht einzuhalten (Fenster sonst unlösbar)")
         fen_info[f_["id"]] = dict({k: v for k, v in info.items() if k not in ("konflikt",)}, ports=len(ports),
                                   typen=dict(collections.Counter(G.typ.values())))
         print(f'Fenster {f_["id"]}: {info["status"]} {info["zeit_s"]} s, {info["knoten"]} Knoten, Folge {info["folge"]}, weich {len(info.get("weich", []))}, verletzt {info.get("verletzt")}', flush=True)
