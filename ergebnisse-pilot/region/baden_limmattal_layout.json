@@ -4,37 +4,41 @@
   "KLWW": {
    "status": "FEASIBLE",
    "zeit_s": 180.0,
-   "kosten": 29683.0,
-   "schranke": 13096.0,
+   "kosten": 29756.0,
+   "schranke": 13192.0,
    "knoten": 55,
    "kanten": 67,
    "paare": 489,
    "kreuzpaare": 0,
    "verletzt": [
     [
-     36,
-     1
+     1,
+     33
+    ],
+    [
+     66,
+     33
     ]
    ],
    "strecke_kanten": 35,
    "doppelspur_paare": 10,
    "strecke_verletzt": [
-    "Reihenfolge Hauptgleise 1/35",
-    "Reihenfolge Hauptgleise 35/66"
+    "Strecke an Weiche 1297080607"
    ],
    "perrons": 2,
    "perron_flaechen": 8,
    "strecke_hart": "INFEASIBLE",
    "durchgang1": {
     "status": "FEASIBLE",
-    "zeit_s": 180.0,
-    "breite": 191
+    "zeit_s": 180.1,
+    "breite": 181
    },
    "weich": [
     "p2"
    ],
    "befunde_topologie": [
-    "Kantenpaar 36/1 übereinander verletzt (Fenster sonst unlösbar)"
+    "Kantenpaar 1/33 übereinander verletzt (Fenster sonst unlösbar)",
+    "Kantenpaar 66/33 übereinander verletzt (Fenster sonst unlösbar)"
    ],
    "folge": 0,
    "ports": 5,
@@ -47,9 +51,9 @@
   },
   "TG": {
    "status": "OPTIMAL",
-   "zeit_s": 4.9,
-   "kosten": 9999.0,
-   "schranke": 9999.0,
+   "zeit_s": 4.8,
+   "kosten": 10074.0,
+   "schranke": 10074.0,
    "knoten": 35,
    "kanten": 42,
    "paare": 163,
@@ -61,7 +65,7 @@
    "perron_flaechen": 3,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 2.3,
+    "zeit_s": 2.6,
     "breite": 151
    },
    "weich": [],
@@ -77,9 +81,9 @@
   },
   "BD": {
    "status": "OPTIMAL",
-   "zeit_s": 8.7,
-   "kosten": 24490.0,
-   "schranke": 24490.0,
+   "zeit_s": 4.6,
+   "kosten": 24540.0,
+   "schranke": 24540.0,
    "knoten": 27,
    "kanten": 34,
    "paare": 98,
@@ -97,7 +101,7 @@
    "strecke_hart": "INFEASIBLE",
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 6.3,
+    "zeit_s": 3.4,
     "breite": 117
    },
    "weich": [],
@@ -113,9 +117,9 @@
   },
   "WE": {
    "status": "OPTIMAL",
-   "zeit_s": 38.7,
-   "kosten": 7128.0,
-   "schranke": 7128.0,
+   "zeit_s": 31.2,
+   "kosten": 7178.0,
+   "schranke": 7178.0,
    "knoten": 36,
    "kanten": 41,
    "paare": 230,
@@ -127,7 +131,7 @@
    "perron_flaechen": 3,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 35.3,
+    "zeit_s": 31.4,
     "breite": 146
    },
    "weich": [],
@@ -143,7 +147,7 @@
   },
   "MAEG": {
    "status": "OPTIMAL",
-   "zeit_s": 12.4,
+   "zeit_s": 5.8,
    "kosten": 4747.0,
    "schranke": 4747.0,
    "knoten": 30,
@@ -157,7 +161,7 @@
    "perron_flaechen": 2,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 10.7,
+    "zeit_s": 10.6,
     "breite": 122
    },
    "weich": [],
@@ -172,9 +176,9 @@
   },
   "MEL": {
    "status": "OPTIMAL",
-   "zeit_s": 46.6,
-   "kosten": 69858.0,
-   "schranke": 69858.0,
+   "zeit_s": 32.7,
+   "kosten": 69958.0,
+   "schranke": 69958.0,
    "knoten": 26,
    "kanten": 28,
    "paare": 106,
@@ -202,7 +206,7 @@
    "strecke_hart": "INFEASIBLE",
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 14.0,
+    "zeit_s": 8.6,
     "breite": 70
    },
    "weich": [],
@@ -218,8 +222,8 @@
   "WUER": {
    "status": "OPTIMAL",
    "zeit_s": 0.1,
-   "kosten": 2499.0,
-   "schranke": 2499.0,
+   "kosten": 2524.0,
+   "schranke": 2524.0,
    "knoten": 10,
    "kanten": 11,
    "paare": 12,
@@ -231,7 +235,7 @@
    "perron_flaechen": 2,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 0.0,
+    "zeit_s": 0.1,
     "breite": 65
    },
    "weich": [],
@@ -247,8 +251,8 @@
   "LANG": {
    "status": "OPTIMAL",
    "zeit_s": 0.0,
-   "kosten": 3463.0,
-   "schranke": 3463.0,
+   "kosten": 3488.0,
+   "schranke": 3488.0,
    "knoten": 8,
    "kanten": 8,
    "paare": 9,
@@ -332,14 +336,14 @@
  },
  "anordnung": {
   "status": "OPTIMAL",
-  "kosten": 30798.0,
-  "schranke": 30798.0,
+  "kosten": 29915.0,
+  "schranke": 29915.0,
   "fenster": 10,
   "buendel": 12,
   "stufe": 0
  },
  "befunde": [],
- "laufzeit_s": 557,
+ "laufzeit_s": 516,
  "umfang": {
   "ways": 400,
   "pruefung": [
@@ -445,8 +449,8 @@
  "fenster_lage": {
   "KLWW": {
    "pos": [
-    2316,
-    2287
+    2348,
+    2421
    ],
    "drehung": -45,
    "kipp": -16,
@@ -454,17 +458,17 @@
     "L": [
      "97>LANG",
      "39>WE",
-     "104>WE",
      "35>LANG",
-     "170>WUER"
+     "170>WUER",
+     "104>WE"
     ],
     "R": []
    }
   },
   "TG": {
    "pos": [
-    -819,
-    -937
+    -891,
+    -1009
    ],
    "drehung": -45,
    "kipp": -20,
@@ -496,8 +500,8 @@
   },
   "WE": {
    "pos": [
-    1347,
-    1214
+    1407,
+    1274
    ],
    "drehung": -45,
    "kipp": -4,
@@ -516,8 +520,8 @@
   },
   "MAEG": {
    "pos": [
-    -829,
-    2377
+    -998,
+    2438
    ],
    "drehung": 15,
    "kipp": -26,
@@ -531,8 +535,8 @@
   },
   "MEL": {
    "pos": [
-    -31,
-    2188
+    -91,
+    2219
    ],
    "drehung": 15,
    "kipp": -31,
@@ -550,8 +554,8 @@
   },
   "WUER": {
    "pos": [
-    2321,
-    1646
+    2304,
+    1736
    ],
    "drehung": -15,
    "kipp": -16,
@@ -567,8 +571,8 @@
   },
   "LANG": {
    "pos": [
-    1515,
-    1850
+    1388,
+    1898
    ],
    "drehung": 15,
    "kipp": 2,
@@ -585,8 +589,8 @@
   },
   "BDO": {
    "pos": [
-    325,
-    480
+    360,
+    515
    ],
    "drehung": -15,
    "kipp": 13,
@@ -601,8 +605,8 @@
   },
   "OF": {
    "pos": [
-    2808,
-    1776
+    2809,
+    1871
    ],
    "drehung": -15,
    "kipp": -39,
@@ -626,7 +630,7 @@
    ],
    "km": 3.7,
    "soll_px": 300,
-   "laenge_px": 300,
+   "laenge_px": 301,
    "halte": []
   },
   {
@@ -640,7 +644,7 @@
    ],
    "km": 1.22,
    "soll_px": 165,
-   "laenge_px": 916,
+   "laenge_px": 917,
    "halte": []
   },
   {
@@ -654,7 +658,7 @@
    ],
    "km": 5.26,
    "soll_px": 373,
-   "laenge_px": 1730,
+   "laenge_px": 1701,
    "halte": [
     "DAET"
    ]
@@ -684,7 +688,7 @@
    ],
    "km": 1.06,
    "soll_px": 154,
-   "laenge_px": 178,
+   "laenge_px": 262,
    "halte": []
   },
   {
@@ -698,7 +702,7 @@
    ],
    "km": 1.17,
    "soll_px": 161,
-   "laenge_px": 288,
+   "laenge_px": 400,
    "halte": []
   },
   {
@@ -712,7 +716,7 @@
    ],
    "km": 2.99,
    "soll_px": 264,
-   "laenge_px": 341,
+   "laenge_px": 258,
    "halte": [
     "NHOF"
    ]
@@ -742,7 +746,7 @@
    ],
    "km": 5.02,
    "soll_px": 362,
-   "laenge_px": 1192,
+   "laenge_px": 1008,
    "halte": []
   },
   {
@@ -756,7 +760,7 @@
    ],
    "km": 1.82,
    "soll_px": 201,
-   "laenge_px": 200,
+   "laenge_px": 201,
    "halte": []
   },
   {
@@ -770,7 +774,7 @@
    ],
    "km": 1.92,
    "soll_px": 207,
-   "laenge_px": 207,
+   "laenge_px": 208,
    "halte": []
   },
   {
@@ -784,7 +788,7 @@
    ],
    "km": 3.24,
    "soll_px": 277,
-   "laenge_px": 426,
+   "laenge_px": 308,
    "halte": []
   }
  ]
