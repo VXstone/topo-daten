@@ -102,9 +102,10 @@
    "daniel": "10.12.2026 19:34",
    "ziel": "Zwei Lücken des Piloten schliessen, die Daniel in der Region Baden–Limmattal sah (Würenlos: Perrons passen nicht hinein, Zwischengeraden über-ultralang; Wettingen–Killwangen fast ein Bahnhofkopf): (A) Perrons – jeder Perron aus OSM/SBB wird im Fenster gezeichnet (REGELN 1.17–1.20, 1.7), Perronseite des Gleises hart frei (keine Nebengleis-Ebene dazwischen), Gleisnummern nach 1.20; (B) Bahnhöfe in der Region gestaucht – Planlänge je Inhalt (Weichenachsen, Perrons) kurz wie REGELN 5.6/5.9/1.9, im Verhältnis zu den nach 4.9 gestauchten Strecken.",
    "entscheide": [
-    "10.12. 19:34: «ja» auf «Perrons, Stauchen oder beides?» – beides, vor dem Entscheid T0-Kern"
+    "10.12. 19:34: «ja» auf «Perrons, Stauchen oder beides?» – beides, vor dem Entscheid T0-Kern",
+    "10.12. 22:12 nach Teil A: «Mehr Wechsel wegen Perrons ist ok, mir gefallen die Zwischengeraden viel weniger und insgesamt die Längenentwicklung» – Ebenenwechsel durch Perronplatz zählen nicht mehr gegen P2 (REGELN 5.10); Teil B zielt auf Zwischengeraden und Längen"
    ],
-   "fertig_wenn": "In Würenlos, Wettingen, Solothurn (und Konolfingen, Champ-du-Moulin) stehen alle Perrons ohne Überlappung mit Gleisen (1.7) an ihren Gleisen, Gleisnummern nach 1.20; Bahnhöfe in der Region sichtbar kürzer (Planlänge je Bahnhof vor/nach im Artefakt); Topologie-Befunde, Ebenenwechsel und Zwischengeraden gleich oder besser als P1; Daniel schaut im Artefakt «Pilot SAT-Layout» und entscheidet dann T0-Kern.",
+   "fertig_wenn": "In Würenlos, Wettingen, Solothurn (und Konolfingen, Champ-du-Moulin) stehen alle Perrons ohne Überlappung mit Gleisen (1.7) an ihren Gleisen, Gleisnummern nach 1.20; Bahnhöfe in der Region sichtbar kürzer (Planlänge je Bahnhof vor/nach im Artefakt); Topologie-Befunde und Zwischengeraden gleich oder besser als P1 (Ebenenwechsel durch Perronplatz erlaubt, 10.12. 22:12, REGELN 5.10); Daniel schaut im Artefakt «Pilot SAT-Layout» und entscheidet dann T0-Kern.",
    "plaene": [
     "konolfingen",
     "solothurn",
@@ -114,7 +115,7 @@
    "abkapselung": "Code nur in pilot/ auf Branch pilot-sat; main nur Doku; Basis «vorher» = Stand P1 (ergebnisse-pilot/vorher_p1).",
    "umfang": "ein Chat je Teil (A Perrons, B Stauchen), kein Schritt «P2b»",
    "begonnen": "10.12.2026 19:50",
-   "stand": "10.12. ~21:20: Teil A (Perrons) umgesetzt – pilot-sat d229cdc/f87d4f1, ergebnisse-pilot (Basis vorher_p1), Artefakt «Pilot SAT-Layout» v11. Alle Perrons der Fenster ohne Überlappung (Perron auf Gleis 0), Gleisnummern SBB > OSM. Schlechter als P1: Konolfingen Ebenenwechsel 4 → 6, Zwischengeraden 2 → 3; Solothurn Zwischengeraden 3 → 4; Region Ebenenwechsel 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen). Wartet auf Daniel (CLAUDE.md 7): annehmen, Killwangen stabilisieren oder engerer Perronabstand. Offen: Halte auf der Strecke ohne Perron, Mellingen/Baden Oberstadt nur SBB Hilfs-/Dienstkante."
+   "stand": "10.12. ~21:20: Teil A (Perrons) umgesetzt – pilot-sat d229cdc/f87d4f1, ergebnisse-pilot (Basis vorher_p1), Artefakt «Pilot SAT-Layout» v11. Alle Perrons der Fenster ohne Überlappung (Perron auf Gleis 0), Gleisnummern SBB > OSM. Schlechter als P1: Konolfingen Ebenenwechsel 4 → 6, Zwischengeraden 2 → 3; Solothurn Zwischengeraden 3 → 4; Region Ebenenwechsel 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen). Wartet auf Daniel (CLAUDE.md 7): annehmen, Killwangen stabilisieren oder engerer Perronabstand. Offen: Halte auf der Strecke ohne Perron, Mellingen/Baden Oberstadt nur SBB Hilfs-/Dienstkante. 10.12. 22:12: Daniel nimmt die Ebenenwechsel an; offen für Teil B: Zwischengeraden (Konolfingen 2 → 3, Solothurn 3 → 4) und Längenentwicklung der Bahnhöfe."
   },
   {
    "nr": "T0",

@@ -147,4 +147,4 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Gleisen, Nummern SBB > OSM (REGELN 1.17/1.18/1.20, 1.7); Einzelheiten `pilot/README.md` «P2 Teil A». Perron auf Gleis überall 0.
 - Schlechter als P1 (Prüfung schlechter → Daniel fragen, CLAUDE.md 7): Konolfingen Ebenenwechsel 4 → 6, Region 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen).
 - Basis «vorher» = `ergebnisse-pilot/vorher_p1`. Teil B (Stauchen) erst nach Daniels Antwort. Overrides unverändert (Pilot ohne).
-
+- 10.12. 22:12 Daniel: Ebenenwechsel durch Perronplatz ok (REGELN 5.10); stören ihn Zwischengeraden und Längenentwicklung → Teil B (Stauchen) zielt darauf, Messlatte Zwischengeraden ≤ P1, Planlänge je Bahnhof vor/nach.
