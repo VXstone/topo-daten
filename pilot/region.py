@@ -380,16 +380,17 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
     for g, f in F.items():
         for seite in ("L", "R"):
             ps = sorted((f.Lo["y"][p["knoten"]], i) for i, p in f.port.items() if p["seite"] == seite)
-            nr, vorher, lauf, extra = 0, None, [], 1000
+            nbs = []
             for _, i in ps:
-                k = R.ketten[i]; nb = next((x for x in (R.fen_von.get(k["a"]), R.fen_von.get(k["b"])) if x != g), None)
-                if vorher is not None and nb != vorher:
-                    if any((i, j) in R.osm_kreuzt for j in lauf):
-                        # REGELN 4.16: ein Gleis, das den Lauf in OSM überquert (Überwerfung, z. B. 698 bei Killwangen), teilt das
-                        # Bündel nicht – die Doppelspur bleibt ein Bündel, das querende Gleis läuft für sich
-                        lauf_id[(g, i)] = extra; extra += 1; continue
-                    nr += 1; lauf = []
-                lauf_id[(g, i)] = nr; vorher = nb; lauf.append(i)
+                k = R.ketten[i]; nbs.append(next((x for x in (R.fen_von.get(k["a"]), R.fen_von.get(k["b"])) if x != g), None))
+            # REGELN 4.16: ein einzelnes fremdes Gleis zwischen Gleisen zum selben Nachbarn (Abzweig, Überwerfung) teilt das Bündel nicht –
+            # die Doppelspur bleibt ein Bündel (Daniel 10.12.: Wettingen–Killwangen); zwei und mehr fremde Gleise (ein Bündel) teilen es
+            quer = {j for j in range(1, len(ps) - 1) if nbs[j - 1] == nbs[j + 1] != nbs[j]}
+            nr, vorher, extra = 0, None, 1000
+            for j, (_, i) in enumerate(ps):
+                if j in quer: lauf_id[(g, i)] = extra; extra += 1; continue
+                if vorher is not None and nbs[j] != vorher: nr += 1
+                lauf_id[(g, i)] = nr; vorher = nbs[j]
     buendel = collections.defaultdict(list)
     for i in R.strecken:
         enden = [g for g in F if i in F[g].port]
@@ -412,7 +413,7 @@ def anordnen(R, F, KO, zeit=60, stufe=0):
         spreiz = lambda s: max(s.values()) - min(s.values())
         # Querversatz gleich am Ende a, wenn dort ein Gleis das Bündel in OSM überquert und es spreizt (Killwangen: 698 zwischen den
         # 710-Gleisen) – die Doppelspur läuft dann im Normalabstand bis Wettingen (REGELN 4.16); sonst wie bisher am Ende b
-        jog_a = spreiz(sa) > spreiz(sb) + 12 and any((j, i) in R.osm_kreuzt for i in ks for j in F[a].port)
+        jog_a = spreiz(sa) > spreiz(sb) + 12 and any(lauf_id.get((a, j), 0) >= 1000 for j in F[a].port)
         if len(ks) > 1 and sorted(ks, key=lambda i: sa[i]) != sorted(ks, key=lambda i: sb[i]):
             befunde.append(f"Bündel {F[a].id}–{F[b].id}: Gleisfolge an den Enden vertauscht (Kreuzung auf der Strecke)")
         l1 = M.NewIntVar(M0 + (int(sprung) + 10 if jog_a else 0), B, ""); l3 = M.NewIntVar(M0 + (0 if jog_a else int(sprung) + 10), B, "")
@@ -691,7 +692,11 @@ def anordnen_zeichnen(region, R, F, KO, fen_info, U, out, zeit, t0):
         svg, netz = zeichnen_region(R, F, A, R.U.get("titel", region) if "titel" in R.U else "Baden–Limmattal")
         open(os.path.join(out, f"{region}.svg"), "w").write(svg)
         json.dump(netz, open(os.path.join(out, f"{region}_netz.json"), "w"))
-        erg["fenster_lage"] = {F[g].id: dict(pos=A["pos"][g], drehung=round(F[g].theta), kipp=round(F[g].kipp)) for g in F}
+        def folge(f, s_):                                   # Gleise am Port von unten nach oben: Kette und Ziel
+            return [f"{i}>{F[x].id if (x := next((y for y in (R.fen_von.get(R.ketten[i]['a']), R.fen_von.get(R.ketten[i]['b'])) if y != f.g), None)) in F else '?'}"
+                    for _, i in sorted((f.Lo["y"][p["knoten"]], i) for i, p in f.port.items() if p["seite"] == s_)]
+        erg["fenster_lage"] = {F[g].id: dict(pos=A["pos"][g], drehung=round(F[g].theta), kipp=round(F[g].kipp),
+                                             ports={s_: folge(F[g], s_) for s_ in ("L", "R")}) for g in F}
         erg["buendel"] = [dict(von=F[b["a"]].id, nach=F[b["b"]].id, gleise=len(b["ks"]), achse=b["achse"], knick=b["knicke"],
                                km=round(b["km"], 2), soll_px=round(b["soll"]), laenge_px=b["laenge_px"], halte=b["halte"]) for b in A["buendel"]]
     json.dump(erg, open(os.path.join(out, f"{region}_layout.json"), "w"), ensure_ascii=False, indent=1)
