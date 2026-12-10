@@ -148,3 +148,10 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Schlechter als P1 (Prüfung schlechter → Daniel fragen, CLAUDE.md 7): Konolfingen Ebenenwechsel 4 → 6, Region 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen).
 - Basis «vorher» = `ergebnisse-pilot/vorher_p1`. Teil B (Stauchen) erst nach Daniels Antwort. Overrides unverändert (Pilot ohne).
 - 10.12. 22:12 Daniel: Ebenenwechsel durch Perronplatz ok (REGELN 5.10); stören ihn Zwischengeraden und Längenentwicklung → Teil B (Stauchen) zielt darauf, Messlatte Zwischengeraden ≤ P1, Planlänge je Bahnhof vor/nach.
+
+### 11.12.2026 ~00:05 – P2 Teil B (Stauchen) umgesetzt, wartet auf Daniel (pilot-sat b250aa1…3bfe6e6, Artefakt «Pilot SAT-Layout» v13, main nur Doku)
+- SAT-Kern: Schrägen übereinander statt nur hintereinander, Schräge durch zwei Kreuzungen, Zwischengerade < 40 px kostet, Breite schwerer (REGELN 1.9/5.6);
+  zweiter Durchgang mit Teil-A-Lösung als Startwert. Einzelheiten `pilot/README.md` «P2 Teil B».
+- Region P1 → Teil B: Planlänge 5714 → 5615 px (Wettingen 1078 → 895), HT1 1 → 0, GT 1 → 0, GS 5 = 5, GQ 0 → 1. Trio: Zwischengeraden Konolfingen 2 → 1,
+  Solothurn 3 → 4 (offen, Prüfung schlechter → Daniel fragen); mit Gewicht 200 Solothurn 3, aber Region schlechter (`ergebnisse-pilot/versuch_zw200`).
+- Basis Teil A = `ergebnisse-pilot/vorher_p2a`; Seite: `python3 pilot/seite.py <ergebnisse-pilot> <out> <…/vorher_p1> <…/vorher_p2a>`. Overrides unverändert (Pilot ohne).
