@@ -12,57 +12,57 @@
  "grund_befunde": [
   {
    "regel": "GS",
-   "x": 1673.2,
-   "y": 1644.3,
+   "x": 1511.6,
+   "y": 1481.7,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1687.3,
-   "y": 1590.6,
+   "x": 1525.8,
+   "y": 1428.0,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 477.3,
-   "y": 511.3,
+   "x": 416.5,
+   "y": 433.5,
    "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 616.5,
-   "y": 548.6,
+   "x": 555.7,
+   "y": 470.8,
    "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1540.6,
-   "y": 1562.7,
-   "text": "Gleise kreuzen sich (63°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1384.7,
+   "y": 1388.7,
+   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1633.3,
-   "y": 1535.4,
-   "text": "Gleise kreuzen sich (65°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1471.8,
+   "y": 1372.9,
+   "text": "Gleise kreuzen sich (62°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GQ",
-   "x": -1182.9,
-   "y": 2116.8,
-   "text": "Querabstand nach dem Knick 36.2 px statt 24.0 px wie davor"
+   "x": -965.8,
+   "y": 1843.3,
+   "text": "Querabstand nach dem Knick 36.4 px statt 24.1 px wie davor"
   },
   {
    "regel": "GT",
-   "x": 1547.3,
-   "y": 1611.8,
-   "text": "Treppe, Versatz 84.8 px"
+   "x": 1402.8,
+   "y": 1440.8,
+   "text": "Treppe, Versatz 67.9 px"
   },
   {
    "regel": "GT",
-   "x": 1623.7,
-   "y": 1535.4,
-   "text": "Treppe, Versatz 84.9 px"
+   "x": 1470.7,
+   "y": 1372.9,
+   "text": "Treppe, Versatz 67.9 px"
   }
  ],
  "id_quelle": "lokal",
@@ -79,8 +79,8 @@
  "id_befunde": [
   {
    "regel": "GF",
-   "x": -183.6,
-   "y": 2010.6,
+   "x": -112.0,
+   "y": 1763.1,
    "text": "Stoss ohne OSM-Verbindung: Way 114586426 × 108947294 (in OSM erst über 265 m verbunden)",
    "ways": [
     108947294,
@@ -91,117 +91,93 @@
   },
   {
    "regel": "HT1",
-   "x": -1270.0,
-   "y": 2277.0,
-   "text": "OSM-Weiche 1206066359: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 1842.0,
+   "y": 1914.0,
+   "text": "OSM-Weiche 1219183109: alle Äste gezeichnet, im Plan keine Abzweigung",
    "weichen": [
-    1206066359
+    1219183109
    ]
   }
  ],
- "knicke": 173,
- "winkel": 10,
+ "knicke": 118,
+ "winkel": 8,
  "zwischengeraden": 0,
  "zwischengeraden_orte": [],
- "breite_px": 4040,
- "hoehe_px": 4175,
- "ebenenwechsel_haupt": 24,
+ "breite_px": 3389,
+ "hoehe_px": 3360,
+ "ebenenwechsel_haupt": 18,
  "ebenenwechsel_orte": [
   [
-   1916,
-   1921
+   1526,
+   1496
   ],
   [
-   1795,
-   1766
+   1704,
+   1640
   ],
   [
-   2074,
-   2011
+   1736,
+   1638
   ],
   [
-   2130,
-   2034
+   1414,
+   1554
   ],
   [
-   2119,
-   2124
+   1612,
+   1752
   ],
   [
-   1792,
-   1966
+   1534,
+   1707
   ],
   [
-   1861,
-   2070
+   1692,
+   1866
   ],
   [
-   1670,
-   1912
+   1628,
+   1530
   ],
   [
-   1538,
-   1781
+   639,
+   1588
   ],
   [
-   1997,
-   2206
+   1250,
+   1450
   ],
   [
-   -242,
-   2063
+   -370,
+   -361
   ],
   [
-   1124,
-   1699
+   -328,
+   -403
   ],
   [
-   1300,
-   1677
+   838,
+   849
   ],
   [
-   1260,
-   1663
+   880,
+   806
   ],
   [
-   -462,
-   -437
+   1403,
+   1441
   ],
   [
-   -420,
-   -479
+   1471,
+   1373
   ],
   [
-   870,
-   898
+   -211,
+   1846
   ],
   [
-   912,
-   855
-  ],
-  [
-   1547,
-   1612
-  ],
-  [
-   1624,
-   1535
-  ],
-  [
-   173,
-   1971
-  ],
-  [
-   164,
-   1936
-  ],
-  [
-   -293,
-   2077
-  ],
-  [
-   -306,
-   2031
+   -227,
+   1788
   ]
  ],
  "perrons": 17,
@@ -210,15 +186,15 @@
  "gleisnummern": 24,
  "gleis_fragezeichen": 0,
  "planlaenge": {
-  "LANG": 273,
-  "WUER": 399,
-  "BD": 622,
-  "TG": 987,
-  "WE": 686,
-  "MEL": 393,
-  "MAEG": 734,
-  "KLWW": 1120,
+  "LANG": 35,
+  "WUER": 161,
+  "BD": 413,
+  "TG": 721,
+  "WE": 532,
+  "MEL": 232,
+  "MAEG": 553,
+  "KLWW": 539,
   "BDO": 14
  },
- "planlaenge_summe": 5228
+ "planlaenge_summe": 3200
 }

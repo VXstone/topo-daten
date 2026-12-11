@@ -3,9 +3,9 @@
  "fenster": {
   "KLWW": {
    "status": "FEASIBLE",
-   "zeit_s": 180.0,
-   "kosten": 28991.0,
-   "schranke": 12936.0,
+   "zeit_s": 180.1,
+   "kosten": 24238.0,
+   "schranke": 4198.0,
    "knoten": 55,
    "kanten": 67,
    "paare": 489,
@@ -31,7 +31,7 @@
    "durchgang1": {
     "status": "FEASIBLE",
     "zeit_s": 180.0,
-    "breite": 175
+    "breite": 139
    },
    "weich": [
     "p2"
@@ -51,9 +51,9 @@
   },
   "TG": {
    "status": "OPTIMAL",
-   "zeit_s": 12.4,
-   "kosten": 9999.0,
-   "schranke": 9999.0,
+   "zeit_s": 21.0,
+   "kosten": 8861.0,
+   "schranke": 8861.0,
    "knoten": 35,
    "kanten": 42,
    "paare": 163,
@@ -65,8 +65,8 @@
    "perron_flaechen": 3,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 2.7,
-    "breite": 151
+    "zeit_s": 6.5,
+    "breite": 136
    },
    "weich": [],
    "befunde_topologie": [],
@@ -81,9 +81,9 @@
   },
   "BD": {
    "status": "OPTIMAL",
-   "zeit_s": 8.4,
-   "kosten": 23647.0,
-   "schranke": 23647.0,
+   "zeit_s": 5.9,
+   "kosten": 22601.0,
+   "schranke": 22601.0,
    "knoten": 27,
    "kanten": 34,
    "paare": 98,
@@ -101,8 +101,8 @@
    "strecke_hart": "INFEASIBLE",
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 2.2,
-    "breite": 98
+    "zeit_s": 11.1,
+    "breite": 83
    },
    "weich": [],
    "befunde_topologie": [],
@@ -117,9 +117,9 @@
   },
   "WE": {
    "status": "OPTIMAL",
-   "zeit_s": 22.2,
-   "kosten": 6142.0,
-   "schranke": 6142.0,
+   "zeit_s": 47.1,
+   "kosten": 5626.0,
+   "schranke": 5626.0,
    "knoten": 36,
    "kanten": 41,
    "paare": 230,
@@ -131,8 +131,8 @@
    "perron_flaechen": 3,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 17.1,
-    "breite": 116
+    "zeit_s": 37.8,
+    "breite": 97
    },
    "weich": [],
    "befunde_topologie": [],
@@ -147,9 +147,9 @@
   },
   "MAEG": {
    "status": "OPTIMAL",
-   "zeit_s": 10.4,
-   "kosten": 4747.0,
-   "schranke": 4747.0,
+   "zeit_s": 11.2,
+   "kosten": 4029.0,
+   "schranke": 4029.0,
    "knoten": 30,
    "kanten": 32,
    "paare": 121,
@@ -161,8 +161,8 @@
    "perron_flaechen": 2,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 10.2,
-    "breite": 122
+    "zeit_s": 6.4,
+    "breite": 105
    },
    "weich": [],
    "befunde_topologie": [],
@@ -176,9 +176,9 @@
   },
   "MEL": {
    "status": "OPTIMAL",
-   "zeit_s": 69.5,
-   "kosten": 69858.0,
-   "schranke": 69858.0,
+   "zeit_s": 19.5,
+   "kosten": 68411.0,
+   "schranke": 68411.0,
    "knoten": 26,
    "kanten": 28,
    "paare": 106,
@@ -207,7 +207,7 @@
    "durchgang1": {
     "status": "OPTIMAL",
     "zeit_s": 12.4,
-    "breite": 70
+    "breite": 45
    },
    "weich": [],
    "befunde_topologie": [],
@@ -222,8 +222,8 @@
   "WUER": {
    "status": "OPTIMAL",
    "zeit_s": 0.1,
-   "kosten": 2499.0,
-   "schranke": 2499.0,
+   "kosten": 1067.0,
+   "schranke": 1067.0,
    "knoten": 10,
    "kanten": 11,
    "paare": 12,
@@ -235,8 +235,8 @@
    "perron_flaechen": 2,
    "durchgang1": {
     "status": "OPTIMAL",
-    "zeit_s": 0.0,
-    "breite": 65
+    "zeit_s": 0.1,
+    "breite": 30
    },
    "weich": [],
    "befunde_topologie": [],
@@ -251,8 +251,8 @@
   "LANG": {
    "status": "OPTIMAL",
    "zeit_s": 0.0,
-   "kosten": 3463.0,
-   "schranke": 3463.0,
+   "kosten": 669.0,
+   "schranke": 669.0,
    "knoten": 8,
    "kanten": 8,
    "paare": 9,
@@ -265,7 +265,7 @@
    "durchgang1": {
     "status": "OPTIMAL",
     "zeit_s": 0.0,
-    "breite": 47
+    "breite": 13
    },
    "weich": [],
    "befunde_topologie": [],
@@ -336,14 +336,14 @@
  },
  "anordnung": {
   "status": "OPTIMAL",
-  "kosten": 27816.0,
-  "schranke": 27816.0,
+  "kosten": 28209.0,
+  "schranke": 28209.0,
   "fenster": 10,
   "buendel": 12,
   "stufe": 0
  },
  "befunde": [],
- "laufzeit_s": 553,
+ "laufzeit_s": 568,
  "umfang": {
   "ways": 400,
   "pruefung": [
@@ -449,8 +449,8 @@
  "fenster_lage": {
   "KLWW": {
    "pos": [
-    1991,
-    2064
+    1646,
+    1684
    ],
    "drehung": -45,
    "kipp": -16,
@@ -467,8 +467,8 @@
   },
   "TG": {
    "pos": [
-    -772,
-    -891
+    -586,
+    -721
    ],
    "drehung": -45,
    "kipp": -20,
@@ -500,8 +500,8 @@
   },
   "WE": {
    "pos": [
-    1226,
-    1093
+    1148,
+    981
    ],
    "drehung": -45,
    "kipp": -4,
@@ -520,8 +520,8 @@
   },
   "MAEG": {
    "pos": [
-    -891,
-    2138
+    -728,
+    1879
    ],
    "drehung": 15,
    "kipp": -26,
@@ -535,8 +535,8 @@
   },
   "MEL": {
    "pos": [
-    -78,
-    1945
+    -81,
+    1730
    ],
    "drehung": 15,
    "kipp": -31,
@@ -554,8 +554,8 @@
   },
   "WUER": {
    "pos": [
-    2007,
-    1451
+    1725,
+    1267
    ],
    "drehung": -15,
    "kipp": -16,
@@ -571,8 +571,8 @@
   },
   "LANG": {
    "pos": [
-    1192,
-    1681
+    1202,
+    1450
    ],
    "drehung": 15,
    "kipp": 2,
@@ -589,8 +589,8 @@
   },
   "BDO": {
    "pos": [
-    278,
-    433
+    194,
+    349
    ],
    "drehung": -15,
    "kipp": 13,
@@ -605,8 +605,8 @@
   },
   "OF": {
    "pos": [
-    2494,
-    1581
+    2094,
+    1378
    ],
    "drehung": -15,
    "kipp": -39,
@@ -644,7 +644,7 @@
    ],
    "km": 1.22,
    "soll_px": 165,
-   "laenge_px": 916,
+   "laenge_px": 978,
    "halte": []
   },
   {
@@ -658,7 +658,7 @@
    ],
    "km": 5.26,
    "soll_px": 373,
-   "laenge_px": 1534,
+   "laenge_px": 1412,
    "halte": [
     "DAET"
    ]
@@ -674,7 +674,7 @@
    ],
    "km": 1.04,
    "soll_px": 152,
-   "laenge_px": 762,
+   "laenge_px": 826,
    "halte": []
   },
   {
@@ -688,7 +688,7 @@
    ],
    "km": 1.06,
    "soll_px": 154,
-   "laenge_px": 166,
+   "laenge_px": 163,
    "halte": []
   },
   {
@@ -702,7 +702,7 @@
    ],
    "km": 1.17,
    "soll_px": 161,
-   "laenge_px": 305,
+   "laenge_px": 246,
    "halte": []
   },
   {
@@ -716,7 +716,7 @@
    ],
    "km": 2.99,
    "soll_px": 264,
-   "laenge_px": 258,
+   "laenge_px": 240,
    "halte": [
     "NHOF"
    ]
@@ -732,7 +732,7 @@
    ],
    "km": 1.43,
    "soll_px": 178,
-   "laenge_px": 227,
+   "laenge_px": 228,
    "halte": []
   },
   {
@@ -746,7 +746,7 @@
    ],
    "km": 5.02,
    "soll_px": 362,
-   "laenge_px": 907,
+   "laenge_px": 1123,
    "halte": []
   },
   {
@@ -788,7 +788,7 @@
    ],
    "km": 3.24,
    "soll_px": 277,
-   "laenge_px": 308,
+   "laenge_px": 280,
    "halte": []
   }
  ]
