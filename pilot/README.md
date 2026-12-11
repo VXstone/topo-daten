@@ -189,3 +189,13 @@ Mägenwil 742 → 708; länger als P1: Baden 721 → 769, Turgi 911 → 987, Wü
 GW 1 → 1 → 0, GQ 0 → 0 → 1, Ebenenwechsel 19 → 25 → 22. Trio: Konolfingen Zwischengeraden 2 → 3 → 1, Länge 918 → 1058 → 981; Solothurn
 Zwischengeraden 3 → 4 → **4** (offen), Länge 1828 → 1912 → 1772; Champ-du-Moulin unverändert. Mit Zwischengerade 200 (Lauf be71ef7,
 `ergebnisse-pilot/versuch_zw200`): Solothurn 3, aber Region GS 6, HT1 2, alle Bahnhöfe länger – verworfen.
+
+### Nachtrag 11.12. 15:09 – Treppen aus Spurwechseln (Daniel: «Solche Zwischengeraden lassen mich noch zögern», Wettingen)
+- Ursache: Eine reine Schräge durch eine Kreuzung musste genau ein Gleis weit gehen, und eine Weichenverbindung zwischen zwei Weichenästen
+  hatte immer an beiden Enden eine Schräge, mit ≥ `MIN_TREPPE` Spalten waagrecht dazwischen. Lagen die Gleise wegen der Perrons weiter
+  auseinander, entstand eine Treppe mit langer Zwischengerade.
+- Neu (REGELN 1.9): Die Kreuzung verlangt von einer reinen Schräge nur noch die Richtung (`Vk`). Eine Weichenverbindung Ast–Ast darf eine
+  reine Schräge sein (`verb_rein`), und jede Weiche ordnet ihre Äste nach der Höhe des anderen Endes (`Ew`).
+- Ergebnis (Lauf d7ef3f5; P1 → jetzt): Region Planlänge 5714 → 3200 px (Wettingen 1078 → 532), Plan 4439×4488 → 3389×3360 px,
+  Ebenenwechsel 19 → 18. Konolfingen 918 → 883 px, Zwischengeraden 2 → 2; Solothurn 1828 → 1401 px, Zwischengeraden 3 → 2.
+  **Offen**: Killwangen GS 6 statt 5, GT 2 (P1 1); Fenster FEASIBLE nach 180 s, 2 Paarbedingungen weich. Zwischenlauf f455d60 (nur Kreuzung) gleich.

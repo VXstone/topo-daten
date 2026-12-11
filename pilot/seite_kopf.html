@@ -1,5 +1,5 @@
-<h1>Bahnhöfe gestaucht: Wettingen ist kürzer als in P1, Region und Konolfingen haben weniger Zwischengeraden – Solothurn eine mehr</h1>
-<p class="lead">Schritt P2 Teil B (11.12. nachts): Der SAT-Kern darf Schrägen jetzt übereinander statt nur hintereinander legen, ein Spurwechsel über mehrere Gleise ist eine durchgehende Schräge statt einer Treppe, und Planlänge sowie kurze Zwischengeraden kosten mehr. <b>Wettingen</b> ist 17 % kürzer als in P1 (895 statt 1078 px), Mellingen und Mägenwil ebenfalls; die Region zusammen ist kürzer als in P1, obwohl jetzt Perrons drin sind. Die Doppelspur Wettingen–Killwangen hat wieder so viel freie Strecke wie in P1 (341 px; Teil A 259 px). Topologie in der Region besser als P1 (Weiche fehlt 1 → 0, Treppen 1 → 0). Offen: Solothurn hat 4 statt 3 Zwischengeraden, Baden, Turgi und Würenlos sind wegen der Perrons noch länger als in P1.</p>
+<h1>Spurwechsel als eine Schräge: keine Treppen mehr in Wettingen, alle Bahnhöfe kürzer als P1 – in Killwangen eine Kreuzung mehr</h1>
+<p class="lead">Nachtrag 11.12. nachmittags zu P2 Teil B, nach deinem Hinweis zu den Treppen in Wettingen: Eine Weichenverbindung zwischen zwei Weichenästen und ein Gleis durch eine Kreuzung dürfen jetzt eine einzige Schräge sein, auch über mehrere Gleise. Vorher musste der Code dort in Stufen mit mindestens 100 px Zwischengerade herunterführen. <b>Wettingen</b>: der Spurwechsel 1 → 5 läuft in einer Linie, Planlänge 1078 (P1) → 532 px. <b>Alle Bahnhöfe der Region sind kürzer als in P1</b>, zusammen 5714 → 3200 px, mit Perrons. Konolfingen 918 → 883 px, Zwischengeraden 2 wie P1; Solothurn 1828 → 1401 px, Zwischengeraden 3 → 2. Offen: In Killwangen kreuzen sich Gleise einmal mehr als in P1, und es gibt dort 2 Treppen (Löser kommt im Fenster Killwangen nicht ans Optimum).</p>
 <div class="kpis">%%KPIS%%</div>
 <nav class="nav"><a href="#region">Region Baden–Limmattal</a><a href="#konolfingen">Konolfingen</a><a href="#solothurn">Solothurn</a><a href="#champ-du-moulin">Champ-du-Moulin (Kontrolle)</a><a href="#offen">Was Teil B geändert hat</a><a href="#entscheid">Dein Entscheid</a><a href="#p1">Regeltabelle</a></nav>
 <!-- SCHLUSS -->
@@ -14,14 +14,12 @@
 <li>Zwei Durchgänge je Fenster: zuerst wie Teil A, dann das neue Modell mit dieser Lösung als Startwert – es wird nie schlechter als Teil A im neuen Mass.</li>
 <li>Pfeil eines Stummels mit Luft zum Perron (Solothurn: der Pfeil stiess an den Perron 2).</li>
 <li>Neu gemessen: <b>Planlänge je Bahnhof</b> (erste bis letzte Weiche bzw. Prellbock, längs der Bahnhofsachse) in der Tabelle der Region.</li>
+<li><b>Neu 11.12.:</b> Weichenverbindung zwischen zwei Weichenästen als eine Schräge (jede Weiche ordnet nach dem anderen Ende), und eine Schräge geht gerade durch eine Kreuzung, egal wie weit ihr anderes Ende weg ist.</li>
 <li>Kein Schalter, kein Override.</li>
 </ul></div>
 <div><h3>Schlechter als P1 oder offen</h3><ul>
-<li><b>Solothurn: Zwischengeraden 3 → 4</b> (P1 3; Planlänge 1828 → 1772, kürzer). Mit doppeltem Gewicht für die Zwischengerade waren es 3 – dann aber in der Region eine Kreuzung und eine fehlende Weiche mehr und alle Bahnhöfe länger (Lauf be71ef7, liegt als <code>versuch_zw200</code>). Ich habe den kürzeren Stand genommen.</li>
-<li><b>Baden, Turgi, Würenlos länger als P1</b> (769/987/399 statt 721/911/343 px): dort brauchen die Perrons Platz, den P1 nicht hatte; gegenüber Teil A gleich oder ±1 Spalte.</li>
-<li><b>Konolfingen 981 px</b> (P1 918, Teil A 1058): kürzer als Teil A, aber länger als P1 – ebenfalls wegen der Perrons (Mittelperron 3/4).</li>
-<li>Region: neu ein Querabstand nach Knick (GQ 1); Kreuzungen GS 5 wie P1 (die 4 echten OSM-Kreuzungen an falscher Stelle von P1 bleiben).</li>
-<li>Killwangen bleibt löserabhängig (1 weiche Bedingung), Solothurn im zweiten Durchgang nicht bewiesen optimal.</li>
+<li><b>Killwangen</b>: 6 statt 5 Kreuzungen ohne Weiche und 2 Treppen (P1: 1). Das Fenster ist das grösste (55 Knoten) und wird in 3 Minuten nicht optimal gelöst; es löst 2 Bedingungen nur als Kosten. Vor einem Umstieg muss das weg – ich würde Killwangen mehr Rechenzeit geben, nicht eine Ausnahme.</li>
+<li>Ein Querabstand nach Knick (GQ 1) an der Strecke im Südwesten, wie in Teil B vorher.</li>
 <li>Halte auf der Strecke (Neuenhof, Dättwil) haben weiter keinen Perron.</li>
 </ul></div>
 </div>
@@ -29,8 +27,8 @@
 
 <section class="band" id="entscheid">
 <div class="entscheid">
-<h3>Dein Entscheid: T0 auf dem neuen Kern oder mit dem alten?</h3>
-<p>P2 ist bis auf Solothurn (eine Zwischengerade mehr als P1) erfüllt: alle Perrons stehen frei, die Region ist trotz Perrons kürzer als in P1, die Topologie dort besser. Schau bitte vor allem Wettingen–Würenlos–Killwangen im Regionalplan an (mit «vorher» = P1 darunter). Dann: (1) <b>T0 auf dem neuen Kern</b> – der SAT-Kern ersetzt Schritt für Schritt den alten, T0 baut die Inventur dort ab; (2) <b>T0 mit dem alten Kern</b> – Pilot bleibt auf dem Branch; (3) erst noch Solothurn auf ≤ 3 Zwischengeraden bringen.</p>
-<p class="klein">Branch <code>pilot-sat</code> (Code nur in <code>pilot/</code>, main unverändert), Ergebnisse auf Branch <code>ergebnisse-pilot</code> aus Workflow <code>pilot</code> (Lauf 6a24fb5); «vorher» = Stand P1 (<code>ergebnisse-pilot/vorher_p1</code>), Teil A in <code>vorher_p2a</code>. Prüfungen <code>grundpruefung.py</code> und <code>id_topologie.py</code> unverändert aus main; heutige Zahlen aus Workflow <code>seite</code>. Zwischengeraden zählt <code>vergleich.py</code> nur waagrecht – in den schräg gedrehten Fenstern der Region sind es darum immer 0; dort zählt die Planlänge.</p>
+<h3>Dein Entscheid</h3>
+<p>Die Zwischengeraden aus Wettingen sind weg, die Bahnhöfe kürzer als in P1, Konolfingen und Solothurn erfüllen P2. Offen ist Killwangen (eine Kreuzung mehr als P1). Schau bitte Wettingen–Würenlos–Killwangen im Regionalplan an. Dann: (1) <b>zuerst Killwangen</b> mit mehr Rechenzeit auf P1-Topologie bringen, dann Entscheid; (2) <b>T0 auf dem neuen Kern</b> (Killwangen wird eine Zeile der Inventur); (3) <b>T0 mit dem alten Kern</b>.</p>
+<p class="klein">Branch <code>pilot-sat</code> (Code nur in <code>pilot/</code>, main unverändert), Ergebnisse auf Branch <code>ergebnisse-pilot</code> aus Workflow <code>pilot</code> (Lauf d7ef3f5); «vorher» = Stand P1 (<code>ergebnisse-pilot/vorher_p1</code>), Teil A in <code>vorher_p2a</code>. Prüfungen <code>grundpruefung.py</code> und <code>id_topologie.py</code> unverändert aus main; heutige Zahlen aus Workflow <code>seite</code>. Zwischengeraden zählt <code>vergleich.py</code> nur waagrecht – in den schräg gedrehten Fenstern der Region sind es darum immer 0; dort zählt die Planlänge.</p>
 </div>
 </section>
