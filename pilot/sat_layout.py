@@ -483,6 +483,7 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
     L, dl, dr, hl, hr, rein, E_ = {}, {}, {}, {}, {}, {}, {}
     kreuzknoten = {n for n in G.typ if n in G.rolle and "paare" in G.rolle[n]}
     kosten = []
+    verb_rein = set()                                           # Weichenverbindungen, die eine reine Schräge sein dürfen
     for i, k in enumerate(K):
         a, b = k["a"], k["b"]
         hk = M.NewIntVar(-YM // 2, YM // 2, f"h{i}"); L[i] = M.NewIntVar(-YM, YM, f"L{i}"); M.Add(L[i] == 2 * hk)
@@ -506,6 +507,13 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
             M.Add(L[i] == y[s_]).OnlyEnforceIf(rein[i])
             E_[i] = M.NewIntVar(-YM, YM, f"E{i}")
             M.Add(E_[i] == y[c_]).OnlyEnforceIf(rein[i]); M.Add(E_[i] == L[i]).OnlyEnforceIf(rein[i].Not())
+        if (not kz and i not in ST and not k["gl"] and rolle_an(a) == "ast" and rolle_an(b) == "ast" and "verbrein" not in A_):
+            # Daniel 11.12. 15:09 (Wettingen 4 → 5): Weichenverbindung zwischen zwei Weichenästen als eine Schräge – sonst hat sie an
+            # beiden Enden eine Schräge und dazwischen mindestens MIN_TREPPE Spalten waagrecht (lange Zwischengerade, Treppe);
+            # jede der beiden Weichen ordnet ihre Äste dann nach der Höhe des anderen Endes (Ew)
+            rein[i] = M.NewBoolVar(f"r{i}"); verb_rein.add(i)
+            M.Add(x[b] - x[a] == dl[i] + dr[i]).OnlyEnforceIf(rein[i])
+            M.Add(L[i] == y[a]).OnlyEnforceIf(rein[i]); M.Add(dr[i] >= 1).OnlyEnforceIf(rein[i])
         if len(kz) == 2 and "kreuzrein" not in A_:
             # P2 Teil B (REGELN 1.9, Wettingen): Gleis zwischen zwei Kreuzungen darf eine durchgehende Schräge sein – ein Spurwechsel
             # über mehrere Gleise ist eine Gerade, keine Treppe mit Zwischengeraden; die Kreuzungen sehen dann das andere Ende (Vk)
@@ -565,6 +573,16 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
         h_ = M.NewIntVar(-YM, YM, ""); M.Add(v == 2 * h_ + r)
     glit, kzv = {}, {}                                          # (Weiche, Ast) -> «Ast gerade»; Kreuzung -> (sch, hp, Paar 1)
     L_alle = L
+    def Ew(e, n_):
+        """Ebene, nach der die Weiche n_ den Ast e ordnet – bei einer reinen Weichenverbindung die Höhe ihres anderen Endes"""
+        if e not in verb_rein: return E_[e]
+        if (e, n_) not in _ew:
+            ande = K[e]["b"] if K[e]["a"] == n_ else K[e]["a"]
+            v_ = M.NewIntVar(-YM, YM, "")
+            M.Add(v_ == y[ande]).OnlyEnforceIf(rein[e]); M.Add(v_ == E_[e]).OnlyEnforceIf(rein[e].Not())
+            _ew[(e, n_)] = v_
+        return _ew[(e, n_)]
+    _ew = {}
     def Vk(n_):
         """Sicht der Kreuzung n_ auf ihre Kanten: Gleisebene L, bei einer reinen Schräge die Höhe ihres anderen Endes (P2 Teil B)"""
         d_ = {}
@@ -603,8 +621,8 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
             q_oben_osm = (kreuz > 0) == rechts
             o = M.NewBoolVar(f"o{n}")                     # o: p oben, q unten
             for (ob, un, lit) in ((p, q, o), (q, p, o.Not())):
-                M.Add(E_[ob] >= y[n]).OnlyEnforceIf(lit); M.Add(E_[un] <= y[n]).OnlyEnforceIf(lit)
-                M.Add(E_[ob] >= E_[un] + 1).OnlyEnforceIf(lit)
+                M.Add(Ew(ob, n) >= y[n]).OnlyEnforceIf(lit); M.Add(Ew(un, n) <= y[n]).OnlyEnforceIf(lit)
+                M.Add(Ew(ob, n) >= Ew(un, n) + 1).OnlyEnforceIf(lit)
             g1, g2 = M.NewBoolVar(""), M.NewBoolVar("")  # ein Ast gerade (eine Schere-Schräge ist nie der gerade Ast)
             for e_, g_ in ((p, g1), (q, g2)):
                 M.Add(L[e_] == y[n]).OnlyEnforceIf(g_)
@@ -627,8 +645,8 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
                 if t_ in rein: M.AddImplication(rein[t_], ws)
                 M.Add(L[t_] <= y[n] - 1).OnlyEnforceIf([ws, u]); M.Add(L[t_] >= y[n] + 1).OnlyEnforceIf([ws, u.Not()])
                 for lit_o, ob, un, g_ob, g_un in ((o, p, q, g1, g2), (o.Not(), q, p, g2, g1)):
-                    M.Add(E_[ob] >= y[n] + 1).OnlyEnforceIf([ws, u, lit_o]); M.AddImplication(lit_o, g_un).OnlyEnforceIf([ws, u])
-                    M.Add(E_[un] <= y[n] - 1).OnlyEnforceIf([ws, u.Not(), lit_o]); M.AddImplication(lit_o, g_ob).OnlyEnforceIf([ws, u.Not()])
+                    M.Add(Ew(ob, n) >= y[n] + 1).OnlyEnforceIf([ws, u, lit_o]); M.AddImplication(lit_o, g_un).OnlyEnforceIf([ws, u])
+                    M.Add(Ew(un, n) <= y[n] - 1).OnlyEnforceIf([ws, u.Not(), lit_o]); M.AddImplication(lit_o, g_ob).OnlyEnforceIf([ws, u.Not()])
             # Hauptgleis als gerader Ast, wenn der andere Ast ein Nebengleis ist (weich)
             for h_, ne_, gh in ((p, q, g1), (q, p, g2)):
                 if K[h_]["haupt"] and not K[ne_]["haupt"]: kosten.append(GW_["ast_haupt"] * gh.Not())
@@ -748,7 +766,7 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
                     for n in (K[f_]["a"], K[f_]["b"]):
                         if n in gem: continue
                         M.Add(y[n] <= L[e] - 1).OnlyEnforceIf([lit, rein[f_]] + ([rein[e].Not()] if e in rein else []))
-                for n in (gem if "p4" not in A_ else []): M.Add(E_[e] >= y[n]).OnlyEnforceIf(lit); M.Add(E_[f_] <= y[n]).OnlyEnforceIf(lit)
+                for n in (gem if "p4" not in A_ else []): M.Add(Ew(e, n) >= y[n]).OnlyEnforceIf(lit); M.Add(Ew(f_, n) <= y[n]).OnlyEnforceIf(lit)
             # Diagonalen zweier Kanten liegen nicht über derselben Spalte (ausser beide am gemeinsamen Knoten – dort gehen sie auseinander)
             # P2 Teil B (REGELN 5.6/1.9, Daniel 10.12. «Längenentwicklung»): … oder sie liegen ganz über-/untereinander (Höhenbereiche
             # getrennt) – sonst stehen alle Schrägen eines Bahnhofs hintereinander und der Bahnhof wird so lang wie ihre Summe
