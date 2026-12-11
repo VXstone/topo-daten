@@ -572,7 +572,13 @@ def _layout(G, zeit=60.0, log=False, weich=(), weich_p2=False, strecke_weich=Non
             if e not in rein: d_[e] = L_alle[e]; continue
             ande = K[e]["b"] if K[e]["a"] == n_ else K[e]["a"]
             v_ = M.NewIntVar(-YM, YM, "")
-            M.Add(v_ == y[ande]).OnlyEnforceIf(rein[e]); M.Add(v_ == L_alle[e]).OnlyEnforceIf(rein[e].Not())
+            # Daniel 11.12. (Wettingen, Treppe im Nebengleis): eine reine Schräge geht gerade durch die Kreuzung, egal wie weit ihr
+            # anderes Ende weg ist – die Kreuzung verlangt nur die Richtung (anderes Ende mindestens so weit wie ihre Ebene ±1/±2),
+            # nicht mehr «genau ein Gleis weiter»; sonst muss das Gleis zwischen zwei weit getrennten Gleisen treppen
+            auf_ = M.NewBoolVar("")
+            M.Add(y[ande] >= v_).OnlyEnforceIf([rein[e], auf_]); M.Add(v_ >= y[n_] + 1).OnlyEnforceIf([rein[e], auf_])
+            M.Add(y[ande] <= v_).OnlyEnforceIf([rein[e], auf_.Not()]); M.Add(v_ <= y[n_] - 1).OnlyEnforceIf([rein[e], auf_.Not()])
+            M.Add(v_ == L_alle[e]).OnlyEnforceIf(rein[e].Not())
             d_[e] = v_
         return collections.ChainMap(d_, L_alle)
     st_knoten = {n_ for n_, _, _ in getattr(G, "uebergang", [])}
