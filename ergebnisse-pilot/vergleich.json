@@ -120,25 +120,19 @@
     "GW": 0,
     "GP": 1,
     "GQ": 0,
-    "GT": 2
+    "GT": 1
    },
    "grund_quelle": "lokal",
    "grund_befunde": [
     {
      "regel": "GP",
-     "x": 359.0,
+     "x": 310.0,
      "y": 372.0,
      "text": "Pfeil zeigt innert 36 px auf ein Gleis"
     },
     {
      "regel": "GT",
-     "x": 158.0,
-     "y": 108.0,
-     "text": "Treppe, Versatz 55.6 px"
-    },
-    {
-     "regel": "GT",
-     "x": 830.0,
+     "x": 823.0,
      "y": 228.0,
      "text": "Treppe, Versatz 55.6 px"
     }
@@ -155,17 +149,17 @@
     "GF": 0
    },
    "id_befunde": [],
-   "knicke": 32,
+   "knicke": 31,
    "winkel": 1,
    "zwischengeraden": 1,
    "zwischengeraden_orte": [
     [
-     392,
+     344,
      324
     ]
    ],
-   "breite_px": 981,
-   "hoehe_px": 578,
+   "breite_px": 967,
+   "hoehe_px": 554,
    "ebenenwechsel_haupt": 6,
    "ebenenwechsel_orte": [
     [
@@ -173,23 +167,23 @@
      276
     ],
     [
-     756,
+     753,
      252
     ],
     [
-     830,
+     823,
      228
     ],
     [
-     613,
+     599,
      300
     ],
     [
-     536,
+     508,
      336
     ],
     [
-     550,
+     522,
      312
     ]
    ],
@@ -202,8 +196,8 @@
   "layout": {
    "status": "FEASIBLE",
    "zeit_s": 90.0,
-   "kosten": 8815.0,
-   "schranke": 7726.0,
+   "kosten": 8701.0,
+   "schranke": 7368.0,
    "knoten": 47,
    "kanten": 52,
    "paare": 321,
@@ -214,8 +208,8 @@
    "perrons": 3,
    "perron_flaechen": 3,
    "durchgang1": {
-    "status": "OPTIMAL",
-    "zeit_s": 88.8,
+    "status": "FEASIBLE",
+    "zeit_s": 90.0,
     "breite": 134
    },
    "befunde_topologie": [],
@@ -489,14 +483,14 @@
    "grund_befunde": [
     {
      "regel": "GP",
-     "x": 1010.0,
+     "x": 1073.0,
      "y": 540.0,
      "text": "Pfeil zeigt innert 36 px auf ein Gleis"
     },
     {
      "regel": "GT",
-     "x": 900.0,
-     "y": 276.0,
+     "x": 914.0,
+     "y": 252.0,
      "text": "Treppe, Versatz 84.0 px"
     }
    ],
@@ -514,18 +508,14 @@
    "id_befunde": [],
    "knicke": 49,
    "winkel": 1,
-   "zwischengeraden": 4,
+   "zwischengeraden": 3,
    "zwischengeraden_orte": [
     [
-     543,
-     324
+     1436,
+     300
     ],
     [
-     1422,
-     324
-    ],
-    [
-     1408,
+     1418,
      540
     ],
     [
@@ -538,7 +528,7 @@
    "ebenenwechsel_haupt": 1,
    "ebenenwechsel_orte": [
     [
-     1366,
+     1369,
      204
     ]
    ],
@@ -551,8 +541,8 @@
   "layout": {
    "status": "FEASIBLE",
    "zeit_s": 90.1,
-   "kosten": 13606.0,
-   "schranke": 12259.0,
+   "kosten": 13604.0,
+   "schranke": 12952.0,
    "knoten": 85,
    "kanten": 94,
    "paare": 941,
@@ -565,7 +555,7 @@
    "durchgang1": {
     "status": "FEASIBLE",
     "zeit_s": 90.0,
-    "breite": 285
+    "breite": 256
    },
    "befunde_topologie": [],
    "typen": {

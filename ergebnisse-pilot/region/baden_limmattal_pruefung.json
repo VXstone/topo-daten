@@ -1,57 +1,75 @@
 {
  "grund": {
-  "GS": 5,
+  "GS": 6,
   "GG": 0,
   "GE": 0,
   "GW": 0,
   "GP": 0,
   "GQ": 1,
-  "GT": 0
+  "GT": 2
  },
  "grund_quelle": "lokal",
  "grund_befunde": [
   {
    "regel": "GS",
-   "x": 1960.0,
-   "y": 1846.1,
+   "x": 1673.2,
+   "y": 1644.3,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 524.4,
-   "y": 558.3,
+   "x": 1687.3,
+   "y": 1590.6,
+   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 477.3,
+   "y": 511.3,
    "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 663.4,
-   "y": 595.5,
+   "x": 616.5,
+   "y": 548.6,
    "text": "Gleise kreuzen sich (30°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1795.8,
-   "y": 1749.9,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1540.6,
+   "y": 1562.7,
+   "text": "Gleise kreuzen sich (63°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1742.3,
-   "y": 1764.2,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 1633.3,
+   "y": 1535.4,
+   "text": "Gleise kreuzen sich (65°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GQ",
-   "x": -1107.4,
-   "y": 2352.2,
+   "x": -1182.9,
+   "y": 2116.8,
    "text": "Querabstand nach dem Knick 36.2 px statt 24.0 px wie davor"
+  },
+  {
+   "regel": "GT",
+   "x": 1547.3,
+   "y": 1611.8,
+   "text": "Treppe, Versatz 84.8 px"
+  },
+  {
+   "regel": "GT",
+   "x": 1623.7,
+   "y": 1535.4,
+   "text": "Treppe, Versatz 84.9 px"
   }
  ],
  "id_quelle": "lokal",
  "id": {
   "GGk": 0,
   "GGv": 0,
-  "HT1": 0,
+  "HT1": 1,
   "HT2": 0,
   "HT3": 0,
   "HT4": 0,
@@ -61,8 +79,8 @@
  "id_befunde": [
   {
    "regel": "GF",
-   "x": -136.6,
-   "y": 2253.6,
+   "x": -183.6,
+   "y": 2010.6,
    "text": "Stoss ohne OSM-Verbindung: Way 114586426 × 108947294 (in OSM erst über 265 m verbunden)",
    "ways": [
     108947294,
@@ -70,103 +88,120 @@
    ],
    "stoss": true,
    "osm_m": 265
+  },
+  {
+   "regel": "HT1",
+   "x": -1270.0,
+   "y": 2277.0,
+   "text": "OSM-Weiche 1206066359: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "weichen": [
+    1206066359
+   ]
   }
  ],
- "knicke": 184,
+ "knicke": 173,
  "winkel": 10,
  "zwischengeraden": 0,
  "zwischengeraden_orte": [],
- "breite_px": 4311,
- "hoehe_px": 4455,
- "ebenenwechsel_haupt": 22,
+ "breite_px": 4040,
+ "hoehe_px": 4175,
+ "ebenenwechsel_haupt": 24,
  "ebenenwechsel_orte": [
   [
-   2208,
-   2128
+   1916,
+   1921
   ],
   [
-   2088,
-   1974
+   1795,
+   1766
   ],
   [
-   2390,
-   2242
+   2074,
+   2011
   ],
   [
-   2440,
-   2361
+   2130,
+   2034
   ],
   [
-   2182,
-   2000
+   2119,
+   2124
   ],
   [
-   2140,
-   2196
+   1792,
+   1966
   ],
   [
-   2170,
-   2260
+   1861,
+   2070
   ],
   [
-   1964,
-   2054
+   1670,
+   1912
   ],
   [
-   2200,
-   2324
+   1538,
+   1781
   ],
   [
-   2324,
-   2448
+   1997,
+   2206
   ],
   [
-   -195,
-   2306
+   -242,
+   2063
   ],
   [
-   1447,
-   1868
+   1124,
+   1699
   ],
   [
-   1623,
-   1846
+   1300,
+   1677
   ],
   [
-   1583,
-   1832
+   1260,
+   1663
   ],
   [
-   -509,
-   -483
+   -462,
+   -437
   ],
   [
-   -466,
-   -525
+   -420,
+   -479
   ],
   [
-   916,
-   945
+   870,
+   898
   ],
   [
-   959,
-   902
+   912,
+   855
   ],
   [
-   220,
-   2214
+   1547,
+   1612
   ],
   [
-   211,
-   2179
+   1624,
+   1535
   ],
   [
-   -246,
-   2320
+   173,
+   1971
   ],
   [
-   -258,
-   2274
+   164,
+   1936
+  ],
+  [
+   -293,
+   2077
+  ],
+  [
+   -306,
+   2031
   ]
  ],
  "perrons": 17,
@@ -177,13 +212,13 @@
  "planlaenge": {
   "LANG": 273,
   "WUER": 399,
-  "BD": 769,
+  "BD": 622,
   "TG": 987,
-  "WE": 895,
+  "WE": 686,
   "MEL": 393,
-  "MAEG": 708,
-  "KLWW": 1177,
+  "MAEG": 734,
+  "KLWW": 1120,
   "BDO": 14
  },
- "planlaenge_summe": 5615
+ "planlaenge_summe": 5228
 }

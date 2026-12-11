@@ -1,8 +1,8 @@
 {
  "status": "FEASIBLE",
  "zeit_s": 90.0,
- "kosten": 8815.0,
- "schranke": 7726.0,
+ "kosten": 8701.0,
+ "schranke": 7368.0,
  "knoten": 47,
  "kanten": 52,
  "paare": 321,
@@ -13,8 +13,8 @@
  "perrons": 3,
  "perron_flaechen": 3,
  "durchgang1": {
-  "status": "OPTIMAL",
-  "zeit_s": 88.8,
+  "status": "FEASIBLE",
+  "zeit_s": 90.0,
   "breite": 134
  },
  "befunde_topologie": [],
