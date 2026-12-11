@@ -155,3 +155,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Region P1 → Teil B: Planlänge 5714 → 5615 px (Wettingen 1078 → 895), HT1 1 → 0, GT 1 → 0, GS 5 = 5, GQ 0 → 1. Trio: Zwischengeraden Konolfingen 2 → 1,
   Solothurn 3 → 4 (offen, Prüfung schlechter → Daniel fragen); mit Gewicht 200 Solothurn 3, aber Region schlechter (`ergebnisse-pilot/versuch_zw200`).
 - Basis Teil A = `ergebnisse-pilot/vorher_p2a`; Seite: `python3 pilot/seite.py <ergebnisse-pilot> <out> <…/vorher_p1> <…/vorher_p2a>`. Overrides unverändert (Pilot ohne).
+- 11.12. 15:50 Nachtrag (Daniel 15:09 «Solche Zwischengeraden lassen mich noch zögern», Wettingen): Weichenverbindung Ast–Ast und Schräge durch
+  Kreuzung dürfen eine Schräge sein (REGELN 1.9; `pilot/README.md` Nachtrag 11.12.). Region Planlänge 5714 → 3200 px, Trio erfüllt P2
+  (Zwischengeraden ≤ P1, kürzer). Offen: Killwangen GS 6 statt 5, GT 2 – Prüfung schlechter als P1, Daniel gefragt.
