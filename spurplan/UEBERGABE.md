@@ -87,9 +87,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   (4) Alle vier Testfälle im Workflow `pilot` (seit Teil A rechnet jeder Push auf pilot-sat das Trio mit), Artefakt nachführen.
   **Stand 10.12.: Teil A (Fenster) und Teil B (Region) umgesetzt** (Nachträge unten, `pilot/README.md`). Fertig-Bedingung erfüllt ausser
   Daniels Entscheid «T0 auf dem neuen Kern» oder «T0 mit dem alten Kern» (Artefakt «Pilot SAT-Layout» v7, Abschnitt «Entscheid»).
-- [ ] **P2 Pilot: Perrons und gestauchte Bahnhöfe** (Daniel 10.12. 19:34; Ziel, Fertig-Bedingung in `schritte.json`). Branch pilot-sat,
-  Teil A Perrons (REGELN 1.17–1.20, 1.7), Teil B Bahnhöfe stauchen (5.6/5.9/1.9 gegen 4.9). Zuerst Basis `ergebnisse-pilot/vorher_p1` sichern.
-  Danach Daniels Entscheid «T0 auf dem neuen Kern» oder «T0 mit dem alten Kern».
+- [–] **P2 Pilot: Perrons und gestauchte Bahnhöfe** – zurückgestellt (hold), nicht übernommen (Daniel 12.12. 21:08); Bilanz `pilot/README.md`
+  auf Branch pilot-sat, Ideen in IDEEN_REVIEW «Aus dem Pilot SAT».
+- [ ] **SK1 Konzepttest Netzskelett + Bahnhofblöcke** (Daniel 12.12. 21:25; Ziel, Fertig-Bedingung in `schritte.json`). Von Hand, ohne
+  Kern-Code, Branch `konzept-skelett`, eigenes Artefakt «Konzept Netzskelett». (1) Topologie-Graph Pilot vs. alter Kern je T0-Stelle;
+  (2) Schnitte nach Ruhe aus dem Skelett (Baden–Limmattal, Olten) neben heutigen Fenstern; (3) Skelett + Blöcke + Planhälfte verschieben +
+  Abgang 0°/±30°/±45° für Wettingen–Würenlos–Killwangen und Konolfingen mit Hasle/Thun. Lesen: IDEEN_REVIEW «Aus dem Pilot SAT»,
+  `pilot/README.md` «Bilanz P0–P2». Einstieg: «Weiter mit UEBERGABE.md – Schritt SK1, mit Artefakt und Repo schreibend».
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
@@ -163,3 +167,4 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Daniel 21:08: Code noch nicht vielversprechend genug (Wettingen–Killwangen, Mägenwil, Zwischengeraden Solothurn Gl. 1/2), Sorge vor Labyrinth aus Einzelkorrekturen.
 - Bilanz (was funktioniert hat / was nicht): `pilot/README.md` auf Branch `pilot-sat` (dff1cbc). Übertragbare Ideen und Daniels Konzept
   «Netzskelett + Bahnhofblöcke» (21:11/21:15): `IDEEN_REVIEW.md` «Aus dem Pilot SAT». Nächster Schritt legt Daniel an (Vorschlag: Konzepttest von Hand).
+- 12.12. 21:30: Schritt **SK1** angelegt (Daniel 21:25 «Trag ein und mach einen neuen Schritt um das zu testen»), vor T0; P0/P0T2/P1 bleiben erledigt, P2 zurückgestellt.

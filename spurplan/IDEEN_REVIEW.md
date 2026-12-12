@@ -31,7 +31,15 @@ Der SAT-Kern wird zurzeit nicht übernommen. Bilanz (was funktioniert hat, was n
   der letzten Weiche in 0°, ±30° oder ±45° verlassen (Bsp. Konolfingen: Hasle/Thun schräg nach oben/unten), damit kein S-Knick entsteht
   (passt zu REGELN 4.12). Drei getrennte Prüfstellen: Skelett (Reihenfolge/Seiten), Block (Bahnhofplan), Anschluss (Gleisfolge am Blockrand).
   Offene Frage: Schnitt, den eine Strecke schräg kreuzt (Schleife Baden–Wettingen–Killwangen–Mägenwil). Vorschlag: zuerst von Hand
-  durchspielen (Wettingen–Würenlos–Killwangen, Konolfingen mit Hasle/Thun) – Daniel 21:15 «klingt gut», Schritt noch nicht angelegt.
+  durchspielen (Wettingen–Würenlos–Killwangen, Konolfingen mit Hasle/Thun) – Daniel 21:15 «klingt gut»; Test ist Schritt **SK1** (12.12. 21:25).
+- **Schnitte nach Ruhe aus dem Skelett** (Daniel 12.12. 21:24): Bahnhofsgrenzen nicht aus den Betriebspunkten in OSM, sondern ruhige
+  Abschnitte (gleiche Gleiszahl, keine Weiche/Kreuzung/Abgang) als Stränge, alles dazwischen ein Block, Schnitt in der Mitte des ruhigen
+  Stücks; «ruhig» nach gezeichneter Länge nach Stauchung (zu kurz → ein Block, wie Olten/Olten Hammer). Betriebspunkte nur für Namen und als
+  OSM-Prüfung (Betriebspunkt mitten im Strang oder fehlend beim Block = Verdacht). Spurwechsel auf offener Strecke Mini-Block,
+  Ein-/Doppelspurwechsel Strangart, Halt ohne Weiche Punkt mit Perron, Anschlussgleise bis 4–5 Gleise zum nächsten Block. Ersetzt Fenster-Overrides wie Hägendorf. Test: SK1.
+- **Topologie-Holung des Piloten übernehmen** (Daniel 12.12. 21:22): Weichen mit Anfang/Ästen, Kreuzungen/DKW, durchgehende Strecke mit
+  geradestem Ast, Querlinie > 30°, Perron-Zuordnung, Regionsumfang über SBB-Kürzel (`pilot/sat_layout.py` Stufen 1–2, `pilot/perrons.py`,
+  `pilot/region_umfang.py`). Zuerst Vergleich mit dem alten Kern je T0-Inventurstelle (SK1), erst dann übernehmen. Grundlage für Skelett und Blöcke.
 - **Zwischengeraden und Treppen in jeder Drehung messen**: `pilot/vergleich.ruhe` zählt nur waagrechte Stücke, in gedrehten Fenstern immer 0.
 - **Planlänge je Bahnhof** als Mass (`pilot/vergleich.planlaengen`: erste bis letzte Weiche/Prellbock längs der Achse), Vorher/Nachher je Bahnhof.
 - **Perrons als harte Bedingung** (`pilot/perrons.py`): Perron aus OSM/SBB finden (≥ 15 m ≤ 3,5 m neben dem Rand), Perronseite frei, Balken

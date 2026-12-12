@@ -55,7 +55,7 @@
   {
    "nr": "P0",
    "titel": "Pilot SAT-Layout (Luteberget/Johansen) auf Branch pilot-sat",
-   "status": "zurückgestellt (hold), nicht übernommen",
+   "status": "erledigt",
    "daniel": "6.12.2026",
    "ziel": "2–3 Bahnhofpläne (Konolfingen, Solothurn, ein einfacher Kreuzungsbahnhof als Kontrolle) aus dem Topologie-Register mit einem Löser (CP-SAT) zeichnen, zunächst nur Gleise; neben dem heutigen Plan mit denselben Prüfungen vergleichen (Kreuzungen, Gleis auf Gleis, Knicke, Topologie gegen OSM)",
    "fertig_wenn": "Pläne nebeneinander im eigenen Artefakt «Pilot SAT-Layout» mit Prüfzahlen; Daniel entscheidet «Kern umbauen» oder «T0 mit dem alten Kern»",
@@ -69,7 +69,7 @@
   {
    "nr": "P0T2",
    "titel": "Pilot SAT-Layout Test 2: neue Region Baden–Limmattal auf Branch pilot-sat",
-   "status": "zurückgestellt (hold), nicht übernommen",
+   "status": "erledigt",
    "daniel": "8.12.2026",
    "ziel": "Regionalplan aus OSM mit dem SAT-Kern (pilot/) für eine neue Region, ohne heutigen Plan: Turgi–Baden–Wettingen–Neuenhof–Killwangen-Spreitenbach, Mägenwil–(Heitersberg)–Killwangen, Gruemet–Dättwil–Baden Oberstadt–Wettingen, Wettingen–Würenlos–Otelfingen, Würenlos–Killwangen. Prüft die zwei offenen Risiken des Piloten: Region (Bahnhöfe einzeln lösen und mit Anschlusspunkten zusammensetzen) und schwere Knoten (Dreieck Wettingen–Würenlos–Killwangen, Abzweige/Überwerfungen)",
    "entscheide": "Daniel 8.12.2026 22:43: RBL nicht (Planrand östlich Killwangen-Spreitenbach, Gleise zum RBL als Pfeile); keine eigenen Bahnhofpläne, alles nur im Regionalplan; «Gruemet» = Abzweig Gruemet bei Mellingen Heitersberg (Nationalbahn über Dättwil – Baden Oberstadt nach Wettingen)",
@@ -84,7 +84,7 @@
   {
    "nr": "P1",
    "titel": "Synthese: Regelwerk in den SAT-Kern (Branch pilot-sat)",
-   "status": "zurückgestellt (hold), nicht übernommen",
+   "status": "erledigt",
    "daniel": "9.12.2026",
    "ziel": "Die Erfahrungen des alten Kerns (REGELN.md Ebenen 0–5) einmal und vollständig in den SAT-Kern (pilot/) überführen statt als Nachbearbeitung: zuerst je Regelzeile eine Zuordnung «SAT: hart / Kosten / Zerlegung / Zeichnen / entfällt»; dann umsetzen. Kernpunkte: Strecke als Fixpunkt – durchgehendes Streckengleis behält im Bahnhof seine Ebene ausser an Spurwechsel/Abzweig (REGELN 2.15, 0.6); geografische Reihenfolge hart nur für Hauptgleise, für Nebengleise schwache Kosten; Zwischengeraden und Treppen als Kosten (1.9, 5.1); Region nach Strecken-Korridoren zerlegen (Achse zuerst, Bahnhöfe hängen daran, leichtes Kippen statt 45°-Drehung, 4.5; Gedanke wie L1 Schritte 3–5), Linie > 30° = seitlicher Abgang (2.15); Gleisfolge am Anschlusspunkt vom Nachbarn als feste Vorgabe, Bündel laufen über Abzweige weiter (4.5 kette_paarung)",
    "entscheide": "Daniel 9.12. 19:38/19:41: Synthese ohne Bastelei – Vorschlag Claude (Regeltabelle zuerst, Strecke als Fixpunkt, Korridor-Zerlegung, Gleisfolge vom Nachbarn, Testfälle P0-Trio + Baden–Limmattal) «Passt» · Daniel 9.12. 19:57: Weichenseite egal, schöne Pläne vor (REGELN 2.1); Stauchung und Bahnhofsabstand (4.9/5.5) gehören in Teil B",
@@ -117,6 +117,25 @@
    "umfang": "ein Chat je Teil (A Perrons, B Stauchen), kein Schritt «P2b»",
    "begonnen": "10.12.2026 19:50",
    "stand": "10.12. ~21:20: Teil A (Perrons) umgesetzt – pilot-sat d229cdc/f87d4f1, ergebnisse-pilot (Basis vorher_p1), Artefakt «Pilot SAT-Layout» v11. Alle Perrons der Fenster ohne Überlappung (Perron auf Gleis 0), Gleisnummern SBB > OSM. Schlechter als P1: Konolfingen Ebenenwechsel 4 → 6, Zwischengeraden 2 → 3; Solothurn Zwischengeraden 3 → 4; Region Ebenenwechsel 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen). Wartet auf Daniel (CLAUDE.md 7): annehmen, Killwangen stabilisieren oder engerer Perronabstand. Offen: Halte auf der Strecke ohne Perron, Mellingen/Baden Oberstadt nur SBB Hilfs-/Dienstkante. 10.12. 22:12: Daniel nimmt die Ebenenwechsel an; offen für Teil B: Zwischengeraden (Konolfingen 2 → 3, Solothurn 3 → 4) und Längenentwicklung der Bahnhöfe. 11.12. ~00:05: Teil B (Stauchen) umgesetzt – pilot-sat b250aa1…3bfe6e6, ergebnisse-pilot 6fdf5a7 (Lauf 6a24fb5; Basis Teil A in vorher_p2a), Artefakt «Pilot SAT-Layout» v13. Region Planlänge P1 → B 5714 → 5615 px (Wettingen 1078 → 895), Topologie besser als P1 (HT1 1 → 0, GS 5 = 5, GT 1 → 0). Zwischengeraden Konolfingen 2 → 1, Solothurn 3 → 4 (offen); Baden/Turgi/Würenlos länger als P1 (Perrons). Wartet auf Daniel: Entscheid T0-Kern oder Solothurn zuerst. 11.12. 15:50: Nachtrag nach Daniels Hinweis zu Treppen in Wettingen – Weichenverbindung Ast–Ast und Schräge durch Kreuzung als eine Schräge (pilot-sat f455d60, d7ef3f5; ergebnisse-pilot e300da0; Artefakt v14). Region Planlänge P1 → jetzt 5714 → 3200 px, Konolfingen Zwischengeraden 2 → 2 (883 px), Solothurn 3 → 2 (1401 px). Offen: Killwangen GS 6 statt 5, GT 2 (löserabhängig). Wartet auf Daniel: Killwangen zuerst, T0 neuer Kern oder alter Kern. 12.12. 21:25: zurückgestellt – Bilanz in pilot/README.md (Branch pilot-sat dff1cbc), Ideen in IDEEN_REVIEW.md «Aus dem Pilot SAT»."
+  },
+  {
+   "nr": "SK1",
+   "titel": "Konzepttest Netzskelett + Bahnhofblöcke (von Hand, ohne Kern-Code)",
+   "status": "offen",
+   "daniel": "12.12.2026 21:25",
+   "ziel": "Testen, was nach dem Pilot SAT besprochen wurde (IDEEN_REVIEW «Aus dem Pilot SAT»), bevor gebaut wird: (1) Topologie-Graph des Piloten (Weichen mit Anfang/Ästen, Kreuzungen/DKW, durchgehende Strecke, Querlinie, Perron-Zuordnung) neben den des alten Kerns legen – je Stelle der T0-Inventur: entsteht der Fehler beim Holen der Topologie oder erst beim Zeichnen? (2) Schnitte nach Ruhe aus dem Skelett statt Betriebspunkte blind aus OSM: ruhige Abschnitte (gleiche Gleiszahl, keine Weiche/Kreuzung/Abgang) sind Stränge, alles dazwischen ein Block, Schnitt in der Mitte des ruhigen Stücks, «ruhig» nach gezeichneter Länge nach Stauchung (zu kurz → ein Block); Betriebspunkte nur für Namen und OSM-Prüfung; Regeln für Spurwechsel auf offener Strecke (Mini-Block), Ein-/Doppelspurwechsel (Strangart), Halt ohne Weiche (Punkt mit Perron), Anschlussgleise bis 4–5 Gleise zum nächsten Block. (3) Netzskelett mit Bahnhöfen als Punkten in gleichmässigem Haltepunkt-Abstand, Bahnhöfe als gerade Blöcke wie ihr Bahnhofplan, fehlt Platz: rechte oder linke Planhälfte quer verschieben; Abgang aus dem Block nach der letzten Weiche 0°/±30°/±45° ohne S-Knick (REGELN 4.12).",
+   "entscheide": [
+    "12.12. 21:11: Bild «Netz mit durchgehender Ein-/Doppelspur, Bahnhöfe als Layer drüber, Abstand Haltepunkte gleich, bei Platzmangel rechte oder linke Planhälfte verschieben»",
+    "12.12. 21:15: von Hand durchtesten; Linie darf den Bahnhof auch in 30° oder 45° verlassen (Konolfingen: Hasle/Thun), sonst S-Knick",
+    "12.12. 21:22: funktionierende Topologie-Holung des Piloten übernehmen – zuerst Vergleich mit dem alten Kern",
+    "12.12. 21:24/21:25: Schnitte nach Ruhe aus dem Skelett statt Betriebspunkte blind aus OSM; «Trag ein und mach einen neuen Schritt um das zu testen»"
+   ],
+   "fertig_wenn": "Im Artefakt: (a) Tabelle je T0-Inventurstelle: Fehler im Topologie-Graph alt / Pilot / erst beim Zeichnen; (b) Schnitte nach Ruhe für die Regionen Baden–Limmattal und Olten als Karte neben den heutigen Fenstern/Betriebspunkten, mit den Abweichungen (Mini-Blöcke, zusammengelegte Blöcke, OSM-Verdacht); (c) Bilder Wettingen–Würenlos–Killwangen und Konolfingen mit Hasle/Thun: Skelett allein, Blöcke eingesetzt, Verschieben vorher/nachher, Abgangswinkel; offene Frage schräg gekreuzter Schnitt (Schleife Baden–Wettingen–Killwangen–Mägenwil) beantwortet. Danach entscheidet Daniel, ob und was gebaut wird.",
+   "plaene": [],
+   "abkapselung": "Keine Änderung an spurplan/code (Kern) und an Plänen auf main; Skripte und Bilder nur unter konzept/ auf Branch konzept-skelett, Seite als eigenes Artefakt «Konzept Netzskelett».",
+   "umfang": "ein bis zwei Chats",
+   "begonnen": null,
+   "stand": "angelegt 12.12. 21:30, noch nicht begonnen"
   },
   {
    "nr": "T0",
