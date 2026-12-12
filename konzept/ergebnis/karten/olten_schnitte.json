@@ -1,0 +1,766 @@
+{
+ "region": "olten",
+ "parameter": {
+  "ruhe_px": 120.0,
+  "ruhe_m": 582,
+  "quer_m": 60.0,
+  "anschluss_m": 1500.0
+ },
+ "bloecke": 21,
+ "je_art": {
+  "spurwechsel": 6,
+  "bahnhof": 14,
+  "mini_anschluss": 1
+ },
+ "strangwechsel": 2,
+ "angehaengt": [
+  {
+   "an": "Aarburg-Oftringen",
+   "m": 765
+  },
+  {
+   "an": "Suhr",
+   "m": 761
+  },
+  {
+   "an": "Olten",
+   "m": 649
+  },
+  {
+   "an": "Aarburg-Oftringen",
+   "m": 774
+  },
+  {
+   "an": "Hägendorf",
+   "m": 682
+  }
+ ],
+ "heute": 15,
+ "zusammengelegt": [
+  {
+   "block": "2077418698",
+   "art": "bahnhof",
+   "name": "Olten",
+   "weichen": 307,
+   "heute": {
+    "olten_hammer": 30,
+    "olten": 266
+   },
+   "ohne_fenster": 18
+  },
+  {
+   "block": "7026304037",
+   "art": "bahnhof",
+   "name": "Dulliken",
+   "weichen": 33,
+   "heute": {
+    "dulliken": 7,
+    "olten_ost": 18
+   },
+   "ohne_fenster": 8
+  }
+ ],
+ "geteilt": {
+  "olten": [
+   "Olten Tunnel (Spw)",
+   "Olten"
+  ],
+  "rothrist": [
+   "Rothrist",
+   "Bifang AG (Spw)"
+  ],
+  "schonenwerd": [
+   "3736070797",
+   "Schönenwerd SO"
+  ]
+ },
+ "neu": [
+  {
+   "block": "13043148472",
+   "art": "bahnhof",
+   "name": "Aarau",
+   "weichen": 75,
+   "heute": {},
+   "ohne_fenster": 75
+  },
+  {
+   "block": "3736070803",
+   "art": "bahnhof",
+   "name": "Wöschnau Tunnel",
+   "weichen": 8,
+   "heute": {},
+   "ohne_fenster": 8
+  },
+  {
+   "block": "2102072339",
+   "art": "bahnhof",
+   "name": "Suhr",
+   "weichen": 34,
+   "heute": {},
+   "ohne_fenster": 34
+  },
+  {
+   "block": "12328279742",
+   "art": "mini_anschluss",
+   "name": "Hauenstein Süd (Spw)",
+   "weichen": 4,
+   "heute": {},
+   "ohne_fenster": 4
+  },
+  {
+   "block": "12328327443",
+   "art": "spurwechsel",
+   "name": "Hauenstein Nord (Spw)",
+   "weichen": 4,
+   "heute": {},
+   "ohne_fenster": 4
+  }
+ ],
+ "halte": [
+  "Trimbach",
+  "Kölliken Oberdorf",
+  "Oberentfelden",
+  "Rümlingen",
+  "Küngoldingen",
+  "Kölliken",
+  "Walterswil-Striegel",
+  "Buckten",
+  "Sommerau",
+  "Diepflingen"
+ ],
+ "verdacht": [
+  {
+   "abk": null,
+   "name": null,
+   "p": [
+    8952,
+    3224
+   ],
+   "text": "spurwechsel ohne Betriebspunkt ≤ 600 m (2 Weichen/Kreuzungen)"
+  },
+  {
+   "abk": null,
+   "name": null,
+   "p": [
+    3212,
+    1106
+   ],
+   "text": "spurwechsel ohne Betriebspunkt ≤ 600 m (4 Weichen/Kreuzungen)"
+  }
+ ],
+ "schnitte": 24,
+ "schnitt_liste": [
+  {
+   "p": [
+    -4124,
+    1743
+   ],
+   "gleise": 2,
+   "laenge_m": 2534,
+   "px": 241,
+   "enden": [
+    "12328279742",
+    "1510193404"
+   ],
+   "von_bis": [
+    "Hauenstein Süd (Spw)",
+    "Olten Tunnel (Spw)"
+   ]
+  },
+  {
+   "p": [
+    4591,
+    -3120
+   ],
+   "gleise": 2,
+   "laenge_m": 835,
+   "px": 139,
+   "enden": [
+    "('x', 2107770178)",
+    "('x', 3992498530)"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Strangwechsel"
+   ]
+  },
+  {
+   "p": [
+    6502,
+    -1001
+   ],
+   "gleise": 1,
+   "laenge_m": 4911,
+   "px": 357,
+   "enden": [
+    "('x', 3992498530)",
+    "2102072339"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Suhr"
+   ]
+  },
+  {
+   "p": [
+    3444,
+    -4872
+   ],
+   "gleise": 1,
+   "laenge_m": 3960,
+   "px": 313,
+   "enden": [
+    "('x', 2107770178)",
+    "2107828569"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Safenwil"
+   ]
+  },
+  {
+   "p": [
+    -6706,
+    -85
+   ],
+   "gleise": 1,
+   "laenge_m": 6140,
+   "px": 411,
+   "enden": [
+    "1915868097",
+    "2077418698"
+   ],
+   "von_bis": [
+    "Läufelfingen",
+    "Olten"
+   ]
+  },
+  {
+   "p": [
+    -3372,
+    -811
+   ],
+   "gleise": 6,
+   "laenge_m": 1438,
+   "px": 178,
+   "enden": [
+    "2077418698",
+    "7026304037"
+   ],
+   "von_bis": [
+    "Olten",
+    "Dulliken"
+   ]
+  },
+  {
+   "p": [
+    5634,
+    2303
+   ],
+   "gleise": 4,
+   "laenge_m": 1006,
+   "px": 150,
+   "enden": [
+    "13043148472",
+    "3736070803"
+   ],
+   "von_bis": [
+    "Aarau",
+    "Wöschnau Tunnel"
+   ]
+  },
+  {
+   "p": [
+    -4484,
+    -3823
+   ],
+   "gleise": 2,
+   "laenge_m": 2683,
+   "px": 249,
+   "enden": [
+    "2077418698",
+    "4894835822"
+   ],
+   "von_bis": [
+    "Olten",
+    "Aarburg-Oftringen"
+   ]
+  },
+  {
+   "p": [
+    -5829,
+    -6471
+   ],
+   "gleise": 2,
+   "laenge_m": 1130,
+   "px": 159,
+   "enden": [
+    "7223639881",
+    "7335296808"
+   ],
+   "von_bis": [
+    "Bifang AG (Spw)",
+    "Rothrist"
+   ]
+  },
+  {
+   "p": [
+    8324,
+    3092
+   ],
+   "gleise": 2,
+   "laenge_m": 1527,
+   "px": 184,
+   "enden": [
+    "1250100879",
+    "13043148472"
+   ],
+   "von_bis": [
+    "spurwechsel",
+    "Aarau"
+   ]
+  },
+  {
+   "p": [
+    -4964,
+    -6162
+   ],
+   "gleise": 2,
+   "laenge_m": 946,
+   "px": 146,
+   "enden": [
+    "4894835822",
+    "7223639881"
+   ],
+   "von_bis": [
+    "Aarburg-Oftringen",
+    "Bifang AG (Spw)"
+   ]
+  },
+  {
+   "p": [
+    -2778,
+    -7231
+   ],
+   "gleise": 2,
+   "laenge_m": 2695,
+   "px": 249,
+   "enden": [
+    "2055906261",
+    "4894835822"
+   ],
+   "von_bis": [
+    "Zofingen",
+    "Aarburg-Oftringen"
+   ]
+  },
+  {
+   "p": [
+    -3729,
+    143
+   ],
+   "gleise": 2,
+   "laenge_m": 704,
+   "px": 129,
+   "enden": [
+    "1510193404",
+    "2077418698"
+   ],
+   "von_bis": [
+    "Olten Tunnel (Spw)",
+    "Olten"
+   ]
+  },
+  {
+   "p": [
+    -5350,
+    -4608
+   ],
+   "gleise": 2,
+   "laenge_m": 5379,
+   "px": 378,
+   "enden": [
+    "2077418698",
+    "7335296808"
+   ],
+   "von_bis": [
+    "Olten",
+    "Rothrist"
+   ]
+  },
+  {
+   "p": [
+    -6419,
+    -2502
+   ],
+   "gleise": 2,
+   "laenge_m": 1420,
+   "px": 177,
+   "enden": [
+    "1590106311",
+    "2077418698"
+   ],
+   "von_bis": [
+    "Wangen bei Olten",
+    "Olten"
+   ]
+  },
+  {
+   "p": [
+    -949,
+    -1761
+   ],
+   "gleise": 4,
+   "laenge_m": 2892,
+   "px": 260,
+   "enden": [
+    "10238034943",
+    "7026304037"
+   ],
+   "von_bis": [
+    "Däniken SO",
+    "Dulliken"
+   ]
+  },
+  {
+   "p": [
+    2623,
+    596
+   ],
+   "gleise": 2,
+   "laenge_m": 1199,
+   "px": 163,
+   "enden": [
+    "3736070797",
+    "5272305425"
+   ],
+   "von_bis": [
+    "spurwechsel",
+    "Schönenwerd SO"
+   ]
+  },
+  {
+   "p": [
+    2119,
+    -577
+   ],
+   "gleise": 2,
+   "laenge_m": 1375,
+   "px": 174,
+   "enden": [
+    "10238034943",
+    "5272305425"
+   ],
+   "von_bis": [
+    "Däniken SO",
+    "Schönenwerd SO"
+   ]
+  },
+  {
+   "p": [
+    3222,
+    6
+   ],
+   "gleise": 2,
+   "laenge_m": 5412,
+   "px": 379,
+   "enden": [
+    "10238034943",
+    "3736070803"
+   ],
+   "von_bis": [
+    "Däniken SO",
+    "Wöschnau Tunnel"
+   ]
+  },
+  {
+   "p": [
+    4179,
+    1689
+   ],
+   "gleise": 2,
+   "laenge_m": 2132,
+   "px": 219,
+   "enden": [
+    "3736070797",
+    "3736070803"
+   ],
+   "von_bis": [
+    "spurwechsel",
+    "Wöschnau Tunnel"
+   ]
+  },
+  {
+   "p": [
+    -5375,
+    6802
+   ],
+   "gleise": 2,
+   "laenge_m": 2646,
+   "px": 247,
+   "enden": [
+    "12328327443",
+    "1915831686"
+   ],
+   "von_bis": [
+    "Hauenstein Nord (Spw)",
+    "Tecknau"
+   ]
+  },
+  {
+   "p": [
+    -1536,
+    -5916
+   ],
+   "gleise": 1,
+   "laenge_m": 5891,
+   "px": 400,
+   "enden": [
+    "2055906261",
+    "2107828569"
+   ],
+   "von_bis": [
+    "Zofingen",
+    "Safenwil"
+   ]
+  },
+  {
+   "p": [
+    -8232,
+    -3670
+   ],
+   "gleise": 2,
+   "laenge_m": 1391,
+   "px": 175,
+   "enden": [
+    "1590042001",
+    "1590106311"
+   ],
+   "von_bis": [
+    "Hägendorf",
+    "Wangen bei Olten"
+   ]
+  },
+  {
+   "p": [
+    -4743,
+    4248
+   ],
+   "gleise": 2,
+   "laenge_m": 2570,
+   "px": 243,
+   "enden": [
+    "12328279742",
+    "12328327443"
+   ],
+   "von_bis": [
+    "Hauenstein Süd (Spw)",
+    "Hauenstein Nord (Spw)"
+   ]
+  }
+ ],
+ "vergleich": [
+  {
+   "block": "1510193404",
+   "art": "spurwechsel",
+   "name": "Olten Tunnel (Spw)",
+   "weichen": 4,
+   "heute": {
+    "olten": 3
+   },
+   "ohne_fenster": 1
+  },
+  {
+   "block": "2077418698",
+   "art": "bahnhof",
+   "name": "Olten",
+   "weichen": 307,
+   "heute": {
+    "olten_hammer": 30,
+    "olten": 266
+   },
+   "ohne_fenster": 18
+  },
+  {
+   "block": "13043148472",
+   "art": "bahnhof",
+   "name": "Aarau",
+   "weichen": 75,
+   "heute": {},
+   "ohne_fenster": 75
+  },
+  {
+   "block": "4894835822",
+   "art": "bahnhof",
+   "name": "Aarburg-Oftringen",
+   "weichen": 14,
+   "heute": {
+    "aarburg_oftringen": 7
+   },
+   "ohne_fenster": 7
+  },
+  {
+   "block": "2055906261",
+   "art": "bahnhof",
+   "name": "Zofingen",
+   "weichen": 28,
+   "heute": {
+    "zofingen": 28
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "7335296808",
+   "art": "bahnhof",
+   "name": "Rothrist",
+   "weichen": 53,
+   "heute": {
+    "rothrist": 7
+   },
+   "ohne_fenster": 46
+  },
+  {
+   "block": "3736070803",
+   "art": "bahnhof",
+   "name": "Wöschnau Tunnel",
+   "weichen": 8,
+   "heute": {},
+   "ohne_fenster": 8
+  },
+  {
+   "block": "7223639881",
+   "art": "spurwechsel",
+   "name": "Bifang AG (Spw)",
+   "weichen": 2,
+   "heute": {
+    "rothrist": 2
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "7026304037",
+   "art": "bahnhof",
+   "name": "Dulliken",
+   "weichen": 33,
+   "heute": {
+    "dulliken": 7,
+    "olten_ost": 18
+   },
+   "ohne_fenster": 8
+  },
+  {
+   "block": "2102072339",
+   "art": "bahnhof",
+   "name": "Suhr",
+   "weichen": 34,
+   "heute": {},
+   "ohne_fenster": 34
+  },
+  {
+   "block": "1590106311",
+   "art": "bahnhof",
+   "name": "Wangen bei Olten",
+   "weichen": 18,
+   "heute": {
+    "wangen_bei_olten": 18
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1915868097",
+   "art": "bahnhof",
+   "name": "Läufelfingen",
+   "weichen": 2,
+   "heute": {
+    "laufelfingen": 2
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1250100879",
+   "art": "spurwechsel",
+   "name": null,
+   "weichen": 2,
+   "heute": {
+    "aarau": 2
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "10238034943",
+   "art": "bahnhof",
+   "name": "Däniken SO",
+   "weichen": 90,
+   "heute": {
+    "daniken": 73
+   },
+   "ohne_fenster": 17
+  },
+  {
+   "block": "12328279742",
+   "art": "mini_anschluss",
+   "name": "Hauenstein Süd (Spw)",
+   "weichen": 4,
+   "heute": {},
+   "ohne_fenster": 4
+  },
+  {
+   "block": "3736070797",
+   "art": "spurwechsel",
+   "name": null,
+   "weichen": 4,
+   "heute": {
+    "schonenwerd": 3
+   },
+   "ohne_fenster": 1
+  },
+  {
+   "block": "1590042001",
+   "art": "bahnhof",
+   "name": "Hägendorf",
+   "weichen": 17,
+   "heute": {
+    "hagendorf": 14
+   },
+   "ohne_fenster": 3
+  },
+  {
+   "block": "1915831686",
+   "art": "bahnhof",
+   "name": "Tecknau",
+   "weichen": 17,
+   "heute": {
+    "tecknau": 17
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "2107828569",
+   "art": "bahnhof",
+   "name": "Safenwil",
+   "weichen": 5,
+   "heute": {
+    "safenwil": 5
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "5272305425",
+   "art": "spurwechsel",
+   "name": "Schönenwerd SO",
+   "weichen": 4,
+   "heute": {
+    "schonenwerd": 4
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "12328327443",
+   "art": "spurwechsel",
+   "name": "Hauenstein Nord (Spw)",
+   "weichen": 4,
+   "heute": {},
+   "ohne_fenster": 4
+  }
+ ]
+}

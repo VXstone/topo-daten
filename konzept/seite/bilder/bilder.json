@@ -1,0 +1,263 @@
+{
+ "A": {
+  "konflikte": [
+   {
+    "zwischen": "Baden Oberstadt–Wettingen",
+    "ist": 38,
+    "noetig": 80
+   },
+   {
+    "zwischen": "Baden–Wettingen",
+    "ist": -76,
+    "noetig": 56
+   },
+   {
+    "zwischen": "Mägenwil–Mellingen",
+    "ist": 43,
+    "noetig": 99
+   },
+   {
+    "zwischen": "Wettingen–Würenlos",
+    "ist": -56,
+    "noetig": 102
+   },
+   {
+    "zwischen": "Wettingen–Neuenhof",
+    "ist": 17,
+    "noetig": 56
+   },
+   {
+    "zwischen": "Neuenhof–Killwangen",
+    "ist": 2,
+    "noetig": 56
+   },
+   {
+    "zwischen": "Würenlos–Killwangen",
+    "ist": -65,
+    "noetig": 76
+   },
+   {
+    "zwischen": "Killwangen–Dietikon →",
+    "ist": -24,
+    "noetig": 56
+   }
+  ],
+  "A3_0": {
+   "ecken": 17,
+   "s_knicke": 4,
+   "eingefuegt": 560,
+   "naehte": [
+    {
+     "zwischen": "Baden Oberstadt–Dättwil",
+     "d": 24,
+     "ausweichen": [
+      "Baden",
+      "Mägenwil"
+     ]
+    },
+    {
+     "zwischen": "Baden Oberstadt–Wettingen",
+     "d": 36,
+     "ausweichen": [
+      "Baden",
+      "Mägenwil"
+     ]
+    },
+    {
+     "zwischen": "Baden–Wettingen",
+     "d": 72,
+     "ausweichen": [
+      "Mägenwil"
+     ]
+    },
+    {
+     "zwischen": "Mägenwil–Mellingen",
+     "d": 75,
+     "ausweichen": [
+      "Wettingen"
+     ]
+    },
+    {
+     "zwischen": "Wettingen–Würenlos",
+     "d": 176,
+     "ausweichen": []
+    },
+    {
+     "zwischen": "Neuenhof–Killwangen",
+     "d": 54,
+     "ausweichen": [
+      "Würenlos"
+     ]
+    },
+    {
+     "zwischen": "Würenlos–Killwangen",
+     "d": 123,
+     "ausweichen": []
+    }
+   ],
+   "breite": 1384
+  },
+  "A3_0_30": {
+   "ecken": 16,
+   "s_knicke": 3,
+   "eingefuegt": 514,
+   "naehte": [
+    {
+     "zwischen": "Baden Oberstadt–Wettingen",
+     "d": 48,
+     "ausweichen": [
+      "Baden",
+      "Mägenwil"
+     ]
+    },
+    {
+     "zwischen": "Baden–Wettingen",
+     "d": 84,
+     "ausweichen": [
+      "Mägenwil"
+     ]
+    },
+    {
+     "zwischen": "Mägenwil–Mellingen",
+     "d": 63,
+     "ausweichen": [
+      "Wettingen"
+     ]
+    },
+    {
+     "zwischen": "Wettingen–Würenlos",
+     "d": 165,
+     "ausweichen": []
+    },
+    {
+     "zwischen": "Neuenhof–Killwangen",
+     "d": 54,
+     "ausweichen": [
+      "Würenlos"
+     ]
+    },
+    {
+     "zwischen": "Würenlos–Killwangen",
+     "d": 100,
+     "ausweichen": []
+    }
+   ],
+   "breite": 1338
+  },
+  "A3_0_30_45": {
+   "ecken": 12,
+   "s_knicke": 0,
+   "eingefuegt": 488,
+   "naehte": [
+    {
+     "zwischen": "Baden Oberstadt–Wettingen",
+     "d": 42,
+     "ausweichen": [
+      "Baden",
+      "Mägenwil"
+     ]
+    },
+    {
+     "zwischen": "Baden–Wettingen",
+     "d": 90,
+     "ausweichen": [
+      "Mägenwil"
+     ]
+    },
+    {
+     "zwischen": "Mägenwil–Mellingen",
+     "d": 57,
+     "ausweichen": [
+      "Wettingen"
+     ]
+    },
+    {
+     "zwischen": "Wettingen–Würenlos",
+     "d": 158,
+     "ausweichen": []
+    },
+    {
+     "zwischen": "Neuenhof–Killwangen",
+     "d": 54,
+     "ausweichen": [
+      "Würenlos"
+     ]
+    },
+    {
+     "zwischen": "Würenlos–Killwangen",
+     "d": 87,
+     "ausweichen": []
+    }
+   ],
+   "breite": 1312
+  }
+ },
+ "K": {
+  "konflikte": [
+   {
+    "zwischen": "Tägertschi–Konolfingen",
+    "ist": 17,
+    "noetig": 56
+   },
+   {
+    "zwischen": "Konolfingen–Zäziwil",
+    "ist": 17,
+    "noetig": 56
+   }
+  ],
+  "K3_0": {
+   "ecken": 4,
+   "s_knicke": 0,
+   "eingefuegt": 86,
+   "naehte": [
+    {
+     "zwischen": "Tägertschi–Konolfingen",
+     "d": 39,
+     "ausweichen": []
+    },
+    {
+     "zwischen": "Konolfingen–Grosshöchstetten",
+     "d": 48,
+     "ausweichen": []
+    }
+   ],
+   "breite": 766
+  },
+  "K3_0_30": {
+   "ecken": 0,
+   "s_knicke": 0,
+   "eingefuegt": 78,
+   "naehte": [
+    {
+     "zwischen": "Tägertschi–Konolfingen",
+     "d": 39,
+     "ausweichen": []
+    },
+    {
+     "zwischen": "Konolfingen–Zäziwil",
+     "d": 39,
+     "ausweichen": []
+    }
+   ],
+   "breite": 890
+  },
+  "K3_0_30_45": {
+   "ecken": 0,
+   "s_knicke": 0,
+   "eingefuegt": 78,
+   "naehte": [
+    {
+     "zwischen": "Tägertschi–Konolfingen",
+     "d": 39,
+     "ausweichen": []
+    },
+    {
+     "zwischen": "Konolfingen–Zäziwil",
+     "d": 39,
+     "ausweichen": []
+    }
+   ],
+   "breite": 776
+  }
+ }
+}

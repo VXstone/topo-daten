@@ -1,0 +1,340 @@
+{
+ "region": "baden_limmattal",
+ "parameter": {
+  "ruhe_px": 120.0,
+  "ruhe_m": 582,
+  "quer_m": 60.0,
+  "anschluss_m": 1500.0
+ },
+ "bloecke": 10,
+ "je_art": {
+  "spurwechsel": 1,
+  "bahnhof": 9
+ },
+ "strangwechsel": 1,
+ "angehaengt": [],
+ "heute": 10,
+ "zusammengelegt": [],
+ "geteilt": {
+  "MAEG": [
+   "Mägenwil",
+   "Mägenwil"
+  ]
+ },
+ "neu": [],
+ "halte": [
+  "Otelfingen",
+  "Neuenhof",
+  "Dättwil"
+ ],
+ "verdacht": [],
+ "schnitte": 12,
+ "schnitt_liste": [
+  {
+   "p": [
+    -19,
+    -1989
+   ],
+   "gleise": 2,
+   "laenge_m": 5173,
+   "px": 369,
+   "enden": [
+    "12532035381",
+    "968829415"
+   ],
+   "von_bis": [
+    "Mellingen",
+    "Langacher (Spw)"
+   ]
+  },
+  {
+   "p": [
+    377,
+    1886
+   ],
+   "gleise": 2,
+   "laenge_m": 1245,
+   "px": 166,
+   "enden": [
+    "1297219304",
+    "1298342339"
+   ],
+   "von_bis": [
+    "Wettingen",
+    "Baden"
+   ]
+  },
+  {
+   "p": [
+    -1337,
+    3727
+   ],
+   "gleise": 2,
+   "laenge_m": 3717,
+   "px": 301,
+   "enden": [
+    "1166341727",
+    "1298342339"
+   ],
+   "von_bis": [
+    "Turgi",
+    "Baden"
+   ]
+  },
+  {
+   "p": [
+    -3304,
+    -2561
+   ],
+   "gleise": 2,
+   "laenge_m": 1854,
+   "px": 203,
+   "enden": [
+    "11687691670",
+    "12532035381"
+   ],
+   "von_bis": [
+    "Mägenwil",
+    "Mellingen"
+   ]
+  },
+  {
+   "p": [
+    -907,
+    404
+   ],
+   "gleise": 1,
+   "laenge_m": 5263,
+   "px": 373,
+   "enden": [
+    "12532035312",
+    "12532035381"
+   ],
+   "von_bis": [
+    "Baden Oberstadt",
+    "Mellingen"
+   ]
+  },
+  {
+   "p": [
+    3183,
+    -1359
+   ],
+   "gleise": 2,
+   "laenge_m": 1167,
+   "px": 161,
+   "enden": [
+    "1219183171",
+    "968829415"
+   ],
+   "von_bis": [
+    "Killwangen-Spreitenbach",
+    "Langacher (Spw)"
+   ]
+  },
+  {
+   "p": [
+    2497,
+    -250
+   ],
+   "gleise": 2,
+   "laenge_m": 3114,
+   "px": 271,
+   "enden": [
+    "1219183171",
+    "1297219304"
+   ],
+   "von_bis": [
+    "Killwangen-Spreitenbach",
+    "Wettingen"
+   ]
+  },
+  {
+   "p": [
+    -4501,
+    -3687
+   ],
+   "gleise": 1,
+   "laenge_m": 1202,
+   "px": 163,
+   "enden": [
+    "11687691670",
+    "1251667220"
+   ],
+   "von_bis": [
+    "Mägenwil",
+    "Mägenwil"
+   ]
+  },
+  {
+   "p": [
+    5355,
+    -35
+   ],
+   "gleise": 1,
+   "laenge_m": 1920,
+   "px": 207,
+   "enden": [
+    "('x', 1295891113)",
+    "1296267547"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Würenlos"
+   ]
+  },
+  {
+   "p": [
+    2708,
+    409
+   ],
+   "gleise": 1,
+   "laenge_m": 3242,
+   "px": 277,
+   "enden": [
+    "1296267547",
+    "1297219304"
+   ],
+   "von_bis": [
+    "Würenlos",
+    "Wettingen"
+   ]
+  },
+  {
+   "p": [
+    3454,
+    -1022
+   ],
+   "gleise": 1,
+   "laenge_m": 1430,
+   "px": 178,
+   "enden": [
+    "1219183171",
+    "1296267547"
+   ],
+   "von_bis": [
+    "Killwangen-Spreitenbach",
+    "Würenlos"
+   ]
+  },
+  {
+   "p": [
+    517,
+    1806
+   ],
+   "gleise": 1,
+   "laenge_m": 1036,
+   "px": 152,
+   "enden": [
+    "12532035312",
+    "1297219304"
+   ],
+   "von_bis": [
+    "Baden Oberstadt",
+    "Wettingen"
+   ]
+  }
+ ],
+ "vergleich": [
+  {
+   "block": "968829415",
+   "art": "spurwechsel",
+   "name": "Langacher (Spw)",
+   "weichen": 4,
+   "heute": {
+    "LANG": 4
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1296267547",
+   "art": "bahnhof",
+   "name": "Würenlos",
+   "weichen": 6,
+   "heute": {
+    "WUER": 6
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1298342339",
+   "art": "bahnhof",
+   "name": "Baden",
+   "weichen": 20,
+   "heute": {
+    "BD": 20
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1166341727",
+   "art": "bahnhof",
+   "name": "Turgi",
+   "weichen": 24,
+   "heute": {
+    "TG": 24
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1297219304",
+   "art": "bahnhof",
+   "name": "Wettingen",
+   "weichen": 20,
+   "heute": {
+    "WE": 20
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "12532035381",
+   "art": "bahnhof",
+   "name": "Mellingen",
+   "weichen": 15,
+   "heute": {
+    "MEL": 15
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1219183171",
+   "art": "bahnhof",
+   "name": "Killwangen-Spreitenbach",
+   "weichen": 36,
+   "heute": {
+    "KLWW": 36
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "11687691670",
+   "art": "bahnhof",
+   "name": "Mägenwil",
+   "weichen": 15,
+   "heute": {
+    "MAEG": 15
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "1251667220",
+   "art": "bahnhof",
+   "name": "Mägenwil",
+   "weichen": 1,
+   "heute": {
+    "MAEG": 1
+   },
+   "ohne_fenster": 0
+  },
+  {
+   "block": "12532035312",
+   "art": "bahnhof",
+   "name": "Baden Oberstadt",
+   "weichen": 2,
+   "heute": {
+    "BDO": 2
+   },
+   "ohne_fenster": 0
+  }
+ ]
+}

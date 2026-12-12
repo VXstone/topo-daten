@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Konzept Netzskelett</title>
+<meta name="claude:search" content="Konzepttest für schematische Spurpläne: Netzskelett mit durchgehenden Ein- und Doppelspursträngen, Bahnhöfe als gerade Blöcke darüber, Planhälften verschieben und schräge Abgänge. Bildfolgen für Wettingen–Würenlos–Killwangen und Konolfingen, Karten der Schnitte nach Ruhe und eine Tabelle, wo Topologiefehler entstehen.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1311);--ink:light-dark(#141816,#e8ece9);--mut:light-dark(#5b625e,#9aa39e);--gr:#00862f;--band:light-dark(#eaf6ee,#13241a);--rot:#d11;--line:light-dark(#dde3df,#2a312d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Fira Sans",Helvetica,Arial,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:0 18px 60px}
+h1{font-size:40px;line-height:1.05;margin:28px 0 10px}h2{font-size:26px;line-height:1.15;margin:44px 0 8px}h3{font-size:18px;margin:26px 0 6px}
+p,li{max-width:72ch}.mut{color:var(--mut);font-size:14px}
+img.bild{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:6px;display:block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){h1{font-size:32px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.kopf{background:var(--gr);color:#fff;margin:0 -18px;padding:10px 18px;font-size:14px}
+.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.zahl{background:var(--band);border-radius:8px;padding:12px 14px}.zahl b{display:block;font-size:30px;line-height:1.1}
+nav.scroll{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);white-space:nowrap}nav a{color:var(--gr);font-weight:600;text-decoration:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+</style>
+<main>
+<div class="kopf">SK1 · Konzepttest von Hand · Branch <code>konzept-skelett</code> · kein Plan auf main geändert – Overrides unverändert: Handlinien 147 · Override-Schlüssel 372 · nur-hier-Schalter 62 · Schalter ohne Regel 19</div>
+<h1>Netzskelett + Bahnhofblöcke: hält das Konzept?</h1>
+<p><b>Kurz:</b> Ja, in den beiden Testfällen. Mit schrägen Abgängen (±45°) nach der letzten Weiche verschwinden die S-Knicke: Wettingen–Würenlos–Killwangen von 4 auf 0, Konolfingen ohne eine einzige Ecke in der Linie 430. Raum für zu lange Bahnhöfe entsteht durch Nähte, die nur durch ruhige Stränge laufen – auch quer durch die Schleife über Mellingen. Und die Hälfte der heutigen Topologiefehler entsteht schon <i>vor</i> dem Zeichnen, im alten Graph.</p>
+<div class="zahlen">
+<div class="zahl"><b>4 → 0</b>S-Knicke Wettingen–Killwangen (nur 0° → ±45°)</div>
+<div class="zahl"><b>4 → 0</b>Ecken der Linie 430 in Konolfingen</div>
+<div class="zahl"><b>97 / 184</b>Inventurstellen entstehen schon im alten Graph (mit ID-Schicht)</div>
+<div class="zahl"><b>10 = 10</b>Blöcke nach Ruhe = heutige Fenster Baden–Limmattal (1 Abweichung)</div>
+</div>
+<nav class="scroll"><a href="#c">Bilder Skelett + Blöcke</a><a href="#frage">Schräger Schnitt</a><a href="#b">Schnitte nach Ruhe</a><a href="#a">Topologie alt / Pilot</a><a href="#weiter">Was daraus folgt</a></nav>
+
+<style>.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--gr);background:var(--bg);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--gr);color:#fff}.tabs button:focus-visible{outline:3px solid #f0a020}</style>
+<section id="c">
+<h2>(c) Von Hand: Skelett, Blöcke, Verschieben, Abgangswinkel</h2>
+<p>Lage, Blöcke und Ports sind von Hand gesetzt (kein Löser, kein Kern-Code): Haltepunkte im gleichen Abstand S = 170 px, Bahnhöfe als gerade Blöcke – vereinfacht, aber mit Gleiszahl, Perrons und Anschlussseiten wie in OSM. Fehlt Platz, läuft eine Naht quer durch das ruhige Stück und die rechte Planhälfte rückt. Ports oben/unten am Block dürfen schräg hinaus, Durchgangsgleise bleiben 0°.</p>
+
+<h3>Wettingen–Würenlos–Killwangen, mit der Schleife über Baden Oberstadt–Mellingen</h3>
+<div class="paar"><img class="bild" src="bilder/A1_skelett.svg" alt="Skelett allein"><img class="bild" src="bilder/A2_bloecke.svg" alt="Blöcke eingesetzt"></div>
+<p class="mut" id="a2liste"></p>
+<p><b>Verschoben, je nach erlaubtem Abgangswinkel</b> – Ecken und S-Knicke über alle Stränge des Bilds gezählt:</p>
+<div class="tabs" id="tA"></div>
+<img class="bild" id="iA" alt="verschobenes Netz Wettingen–Killwangen">
+<p class="mut" id="mA"></p>
+
+<h3>Konolfingen mit Linie 430 nach Hasle (oben) und Thun (unten)</h3>
+<div class="paar"><img class="bild" src="bilder/K1_skelett.svg" alt="Skelett Konolfingen"><img class="bild" src="bilder/K2_bloecke.svg" alt="Block Konolfingen eingesetzt"></div>
+<div class="tabs" id="tK"></div>
+<img class="bild" id="iK" alt="verschobenes Netz Konolfingen">
+<p class="mut" id="mK"></p>
+<p>Bei <b>0°</b> muss die 430 erst ein Stück neben der 460 laufen und dann abbiegen – sie liest sich wie ein drittes Gleis der 460, und jeder Halt danach knickt. Bei <b>±30°/±45°</b> gleiten Grosshöchstetten und Stalden i.E. auf den Strahl (gleiche Seite wie in der Karte): eine gerade Linie ohne Ecke. Die Reihenfolge der Abgänge um Konolfingen (Bern W, Hasle N, Luzern E, Thun S) bleibt.</p>
+</section>
+
+<section id="frage">
+<h2>Offene Frage beantwortet: Schnitt, den eine Strecke schräg kreuzt</h2>
+<p><b>Die Naht ist keine gerade Schere, sondern eine Linie, die nur durch ruhige Stränge läuft.</b> In der Schleife Baden–Wettingen–Killwangen–Mellingen–Baden Oberstadt kreuzt jede senkrechte Naht die Schleife zweimal: oben im Strang der 710, unten in Dättwil–Mellingen oder Langacher–Killwangen. Dort passiert Folgendes:</p>
+<ul>
+<li><b>Strang kreuzt schräg</b> (Dättwil–Mellingen, Langacher–Killwangen): seine Enden rücken auseinander, er <b>kippt</b> und wird länger – kein zusätzlicher Knick, weil der Winkel im Strang frei ist (REGELN 4.12, «kein starres Winkelraster im Regionalplan»). Zu sehen in A3: graue Kreise = Lage vorher.</li>
+<li><b>Naht träfe einen Block</b> (z. B. Würenlos, Mägenwil): sie weicht aus; der Block bleibt ganz auf der Seite seiner Mitte. Im Bild ist die Naht dort unterbrochen.</li>
+<li><b>Nicht lösbar mit einer Naht</b> sind nur Paare, die auf derselben Seite liegen (eine Spitzkehre in Achsrichtung). Das kam einmal vor – Baden Oberstadt, wo die Nationalbahn in Achsrichtung umkehrt – und ist gelöst, indem beide Ports auf derselben Blockseite liegen, wie in OSM.</li>
+</ul>
+</section>
+
+<style>#b .karten{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}</style>
+<section id="b">
+<h2>(b) Schnitte nach Ruhe – aus dem Skelett statt aus den Betriebspunkten</h2>
+<p>Unruhe = Weiche oder Kreuzung. Zwei gehören in denselben Block, wenn das Gleis zwischen ihnen <b>gestaucht kürzer als 120 px</b> ist (≈ 580 m, Stauchformel des Piloten) oder sie quer ≤ 60 m nebeneinander liegen. Alles dazwischen ist Strang, der Schnitt liegt in der Mitte. Betriebspunkte geben nur den Namen und dienen als OSM-Prüfung. Blau gestrichelt = heutige Fenster.</p>
+<div class="karten"><img class="bild" src="karten/baden_limmattal_schnitte.png" alt="Schnitte Baden–Limmattal"><img class="bild" src="karten/olten_schnitte.png" alt="Schnitte Region Olten"></div>
+<h3>Was anders herauskommt als heute</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Region</th><th>Stelle</th><th>Schnitt nach Ruhe</th><th>heute</th></tr></thead><tbody id="abw"></tbody></table></div>
+<p class="mut">Halte ohne Weiche (Punkt mit Perron): Baden–Limmattal Neuenhof, Dättwil, Otelfingen; Olten Trimbach, Küngoldingen, Walterswil-Striegel, Kölliken, Kölliken Oberdorf, Oberentfelden, Rümlingen, Buckten, Sommerau, Diepflingen. Ein-/Doppelspurwechsel (Strangart, kein Block): 1 bzw. 2. Aarau: das heutige Fenster liess sich aus seinen Ports nicht abgrenzen – Vergleich dort angenommen, nicht geprüft.</p>
+</section>
+
+<style>.mat td,.mat th{text-align:right}.mat td:first-child,.mat th:first-child{text-align:left}.mat b{color:var(--gr)}</style>
+<section id="a">
+<h2>(a) Wo entstehen die Topologiefehler? Alter Graph gegen Pilot-Graph</h2>
+<p>Je Stelle der T0-Inventur (289, Stand Seite v205): die gezeichneten Elemente an der Stelle über die ID-Schicht holen und gegen OSM prüfen. <b>Alter Graph</b> = Fehler steckt schon in dem, was der alte Kern als Topologie hat (Weiche fehlt, Gleis abgeschnitten, Verbindung nach Geometrie, falsche Weichenrolle). <b>Zeichnen</b> = Topologie stimmt, erst die Lage ist falsch. Der Pilot-Graph baut nur aus OSM-Knoten; wo messbar (HT1, HT3, HT5, Kreuzungspaare), ist an der Stelle geprüft, ob er es richtig hat.</p>
+<div class="scroll"><table class="mat"><thead><tr><th>Fehlerart</th><th>alter Graph</th><th>Strich ohne ID</th><th>Handlinie</th><th>erst Zeichnen</th><th>OSM</th><th>ohne ID-Schicht</th></tr></thead><tbody id="mat"></tbody></table></div>
+<p><b>Lesart:</b> Von den 184 Stellen in Plänen mit ID-Schicht entstehen <b>97 schon vor dem Zeichnen</b> (alter Graph 70, Striche ohne OSM-ID 23, Handlinien 4) – der Pilot-Graph hätte sie nicht. 85 entstehen erst beim Zeichnen (Kreuzungen in falscher Reihenfolge, Knubbel); die verhindert im Pilot die harte Bedingung, im Konzept der Block. <b>105 Stellen</b> (Basel 79, Bern 24, Thun 2) liegen in Plänen ohne ID-Schicht und lassen sich nicht zuordnen. 55 Stellen sind Hinweise (Pins) und nur nach ihrem Text eingeordnet, nicht gemessen.</p>
+<details><summary>Alle 289 Stellen</summary><div class="scroll"><table class="stack"><thead><tr><th>Nr</th><th>Plan</th><th>Regel</th><th>Befund</th><th>Ort</th><th>Pilot</th><th>warum</th></tr></thead><tbody id="alle"><tr><td colspan="7">lädt …</td></tr></tbody></table></div></details>
+</section>
+
+<section id="weiter">
+<h2>Was daraus folgt – dein Entscheid</h2>
+<ol>
+<li><b>Topologie-Holung des Piloten übernehmen</b> (Knoten-Graph, Weichenrolle, Perrons): trifft die 97 Stellen, die schon im alten Graph falsch sind.</li>
+<li><b>Schnitte nach Ruhe</b> statt Fenster aus Betriebspunkten: stimmt in Baden–Limmattal mit heute überein, legt in Olten Olten + Olten Hammer zusammen (wie du es erwartet hast) und zeigt Spurwechsel auf offener Strecke als Mini-Blöcke.</li>
+<li><b>Skelett + Blöcke + Nähte + Abgang 0°/±30°/±45°</b>: zuerst an einer Region im Code, ohne Löser – die Bilder oben sind das Zielbild.</li>
+</ol>
+<p class="mut">Nicht geprüft: Blöcke sind vereinfacht (nicht die echten Bahnhofpläne); die Lage im Skelett ist von Hand gesetzt; Konflikte nur waagrecht (längs der Hauptachse) gemessen.</p>
+</section>
+</main>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V=[['0','nur 0°'],['0_30','0° / ±30°'],['0_30_45','0° / ±30° / ±45°']];
+function tabs(k,box,img,mut,daten){
+  const b=document.getElementById(box),i=document.getElementById(img),m=document.getElementById(mut);
+  const zeig=v=>{i.src=`bilder/${k}3_${v}.svg`;const d=daten[`${k}3_${v}`];
+    m.textContent=d?`Ecken ${d.ecken} · S-Knicke ${d.s_knicke} · eingefügt ${d.eingefuegt} px in ${d.naehte.length} Nähten (${d.naehte.map(n=>n.zwischen+' +'+n.d).join(', ')})`:'';
+    for(const x of b.children)x.setAttribute('aria-pressed',x.dataset.v===v)};
+  b.innerHTML=V.map(([v,t])=>{const d=daten[`${k}3_${v}`];return `<button data-v="${v}">${t}${d?` · ${d.s_knicke} S / ${d.ecken} Ecken`:''}</button>`}).join('');
+  b.addEventListener('click',e=>{const x=e.target.closest('button');if(x)zeig(x.dataset.v)});
+  zeig('0_30_45');
+}
+fetch('bilder/bilder.json').then(r=>r.json()).then(d=>{
+  tabs('A','tA','iA','mA',d.A);tabs('K','tK','iK','mK',d.K);
+  document.getElementById('a2liste').textContent='Zu wenig Platz in A2: '+d.A.konflikte.map(k=>`${k.zwischen} ${k.ist} statt ${k.noetig} px`).join(' · ');
+}).catch(()=>{});
+const ABW=[
+ ['Baden–Limmattal','Mägenwil','zwei Blöcke: die einzelne Weiche West liegt 1,2 km vor dem Bahnhof','ein Fenster Mägenwil'],
+ ['Baden–Limmattal','Langacher','Mini-Block Spurwechsel','eigenes Fenster (gleich)'],
+ ['Olten','Olten + Olten Hammer','ein Block (307 Weichen/Kreuzungen, inkl. Abstellanlagen)','zwei Bahnhofpläne'],
+ ['Olten','Olten Tunnel (Spw)','eigener Mini-Block Spurwechsel','im Plan Olten'],
+ ['Olten','Dulliken + Olten Ost','ein Block','zwei Pläne (Olten Ost, Dulliken)'],
+ ['Olten','Rothrist','Bahnhof + Rothrist West in einem Block; Bifang (Spw) eigener Mini-Block','ein Plan Rothrist'],
+ ['Olten','Schönenwerd','zwei Mini-Blöcke Spurwechsel','ein Plan'],
+ ['Olten','Hauenstein Nord/Süd (Spw), Wöschnau Tunnel','eigene Mini-Blöcke','heute auf der Strecke gezeichnet'],
+ ['Olten','5 Anschlüsse (Aarburg 2×, Suhr, Olten, Hägendorf)','zum nächsten Bahnhof-Block angehängt (650–775 m)','—'],
+ ['Olten','2 Spurwechsel ohne Betriebspunkt ≤ 600 m','OSM-Verdacht (Name fehlt)','—']];
+document.getElementById('abw').innerHTML=ABW.map(r=>'<tr>'+r.map(c=>`<td>${esc(c)}</td>`).join('')+'</tr>').join('');
+const ORT={graph_alt:'alter Graph',ohne_id:'Strich ohne ID',handlinie:'Handlinie',zeichnen:'erst Zeichnen',osm:'OSM',keine_ids:'ohne ID-Schicht'};
+fetch('topo_vergleich.json').then(r=>r.json()).then(d=>{
+  const arten=['Kreuzungen','lose Enden','Gleis auf Gleis','Weichen-Orte','Fahrwege wie OSM'],sp=Object.keys(ORT);
+  const z={};for(const r of d.zeilen){z[r.art]??={};z[r.art][r.ort]=(z[r.art][r.ort]||0)+1}
+  const sum={};
+  document.getElementById('mat').innerHTML=arten.map(a=>'<tr><td>'+esc(a)+'</td>'+sp.map(o=>{const n=z[a]?.[o]||0;sum[o]=(sum[o]||0)+n;return `<td>${n||''}</td>`}).join('')+'</tr>').join('')
+    +'<tr><td><b>Summe</b></td>'+sp.map(o=>`<td><b>${sum[o]}</b></td>`).join('')+'</tr>';
+  document.getElementById('alle').innerHTML=d.zeilen.sort((a,b)=>a.nr-b.nr).map(r=>`<tr><td>${esc(r.nr)}</td><td>${esc(r.plan)}</td><td>${esc(r.regel)}</td><td>${esc(r.text)}</td><td>${esc(ORT[r.ort]||r.ort)}</td><td>${esc(r.pilot)}</td><td>${esc(r.warum)}</td></tr>`).join('');
+}).catch(()=>{document.getElementById('alle').innerHTML='<tr><td colspan="7">Tabelle nicht geladen</td></tr>'});
+}
+</script>
+</body>
+</html>
