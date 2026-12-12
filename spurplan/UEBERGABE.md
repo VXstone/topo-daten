@@ -168,3 +168,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Bilanz (was funktioniert hat / was nicht): `pilot/README.md` auf Branch `pilot-sat` (dff1cbc). Übertragbare Ideen und Daniels Konzept
   «Netzskelett + Bahnhofblöcke» (21:11/21:15): `IDEEN_REVIEW.md` «Aus dem Pilot SAT». Nächster Schritt legt Daniel an (Vorschlag: Konzepttest von Hand).
 - 12.12. 21:30: Schritt **SK1** angelegt (Daniel 21:25 «Trag ein und mach einen neuen Schritt um das zu testen»), vor T0; P0/P0T2/P1 bleiben erledigt, P2 zurückgestellt.
+
+### 12.12.2026 ~21:55 – SK1 gezeigt, wartet auf Daniels Entscheid (Branch konzept-skelett 19d9053, main nur Doku)
+- Artefakt «Konzept Netzskelett» https://claude.ai/artifact/18DCn6uV7Ls6Bhr9MUZCev; Skripte und Zahlen `konzept/README.md` auf dem Branch.
+- (a) 289 Inventurstellen: 97 schon im alten Graph (70 Graph, 23 Striche ohne OSM-ID, 4 Handlinien), 85 erst beim Zeichnen, 2 OSM, 105 ohne ID-Schicht (Basel/Bern/Thun).
+- (b) Schnitte nach Ruhe (gestaucht ≥ 120 px, quer ≤ 60 m): Baden–Limmattal = heutige Fenster bis auf Mägenwil West; Olten 21 Blöcke (Olten + Hammer eins, Mini-Blöcke Spw).
+- (c) Von Hand: S-Knicke Wettingen–Killwangen 4 → 0 mit ±45°, Konolfingen 430 Ecken 4 → 0; schräger Schnitt: Naht nur durch ruhige Stränge, gekreuzte Stränge kippen (REGELN 4.12).
