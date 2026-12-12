@@ -1,5 +1,10 @@
 # Pilot P0 – SAT-Layout (Branch `pilot-sat`, nie nach main ohne Daniels Entscheid)
 
+> **Status 12.12.2026: zurückgestellt (hold), zurzeit nicht übernommen.** Daniel 12.12. 21:08: «im Moment scheint mir der Code noch nicht
+> vielversprechend genug» (Wettingen–Killwangen, Mägenwil, Zwischengeraden Solothurn Gl. 1/2) – Sorge, wieder in ein Labyrinth aus
+> Einzelkorrekturen zu geraten. Der Branch bleibt als Referenz; letzter Stand Code `d7ef3f5`, Ergebnisse `ergebnisse-pilot` `e300da0`,
+> Artefakt «Pilot SAT-Layout» v14. Bilanz unten («Bilanz P0–P2»); übertragbare Ideen stehen auf main in `spurplan/IDEEN_REVIEW.md`.
+
 Schritt P0 (Daniel 6.12.2026, `spurplan/schritte.json`): Bahnhofpläne aus der Topologie mit einem Löser (CP-SAT, nach
 Luteberget & Johansen «Drawing with SAT», 2021) zeichnen und neben dem heutigen Plan mit denselben Prüfungen vergleichen.
 
@@ -199,3 +204,31 @@ Zwischengeraden 3 → 4 → **4** (offen), Länge 1828 → 1912 → 1772; Champ-
 - Ergebnis (Lauf d7ef3f5; P1 → jetzt): Region Planlänge 5714 → 3200 px (Wettingen 1078 → 532), Plan 4439×4488 → 3389×3360 px,
   Ebenenwechsel 19 → 18. Konolfingen 918 → 883 px, Zwischengeraden 2 → 2; Solothurn 1828 → 1401 px, Zwischengeraden 3 → 2.
   **Offen**: Killwangen GS 6 statt 5, GT 2 (P1 1); Fenster FEASIBLE nach 180 s, 2 Paarbedingungen weich. Zwischenlauf f455d60 (nur Kreuzung) gleich.
+
+## Bilanz P0–P2 (12.12.2026, Pilot zurückgestellt)
+
+### Was funktioniert hat
+- **Topologie aus harten Bedingungen**: Weichenäste, Kreuzungen (Schere/durch) und Reihenfolge sind Bedingungen des Lösers, nicht
+  Nachbearbeitung. Im Trio (Konolfingen, Solothurn, Champ-du-Moulin) ab P1 durchgehend 0 Kreuzungen/Gleissprünge/fehlende Weichen;
+  Region besser als der alte Kern bei fehlenden Weichen (HT1) und Treppen, sobald der Löser optimal wird.
+- **Ohne Override und ohne Ortsschalter**: jedes Fenster (Bahnhofplan und Region) mit demselben Modell; keine Handlinie.
+- **Perrons als harte Bedingung** (P2 Teil A): alle Perrons aus OSM/SBB gezeichnet, Perronseite frei, nie ein Perron auf einem Gleis;
+  Gleisnummern SBB vor OSM, nur Perrongleise. Übertragbar.
+- **Region aus Korridoren** (P1 Teil B): Achsen je Linie, Fenster auf der Achse gedreht, gerade Strecken zwischen Fenstern derselben Achse,
+  Gleisfolge vom Nachbarn, Stauchung der Strecken nach einer Formel (60 + 90 · km^0,75 px) – gleichmässige Abstände ohne Einzelwerte.
+- **Gestapelte Schrägen** (P2 Teil B): Schrägen dürfen übereinander statt nur hintereinander liegen – Bahnhöfe deutlich kürzer.
+- **Spurwechsel als eine Schräge** (Nachtrag 11.12.): durch Kreuzungen und als Weichenverbindung Ast–Ast; Treppe in Wettingen weg,
+  Region Planlänge 5714 → 3200 px, Solothurn 1828 → 1401 px.
+- **Zwei Durchgänge mit Startwert**: neues Modell startet von der Lösung des alten und wird nie schlechter – gutes Muster, um Modelle
+  schrittweise zu ändern.
+- **Messung Planlänge je Bahnhof** (`vergleich.planlaengen`) und Vorher/Nachher-Seite mit drei Ständen (P1, Teil A, Teil B).
+
+### Was nicht funktioniert hat
+- **Zwischengeraden sind im Modell angelegt**: nur waagrechte Ebenen, Schrägen in festem Winkel, Mindestgerade zwischen zwei Schrägen.
+  Drücken Perrons die Gleise auseinander, wird jeder Ebenenwechsel «Schräge – Gerade – Schräge» (Solothurn Gl. 1/2, Mägenwil). Jede
+  Korrektur war eine neue Sonderform im Modell – genau das Muster «Einzelkorrekturen», das Daniel vermeiden will.
+- **Grosse Fenster sind löserabhängig**: Killwangen (55 Knoten) wird in 3 min nicht optimal, 2 Bedingungen nur als Kosten; jede neue
+  Freiheit im Modell machte es schwerer (GS 5 → 6, GT 1 → 2).
+- **Messung blind in gedrehten Plänen**: `vergleich.ruhe` zählt Zwischengeraden nur waagrecht – in den schrägen Regionsfenstern immer 0.
+  Berichte sahen darum besser aus als der Plan.
+- **Strecke und Bahnhof im selben Modell**: eine Bahnhofsfrage verbiegt die Strecke und umgekehrt (Wettingen–Killwangen).
