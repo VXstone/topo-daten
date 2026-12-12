@@ -158,3 +158,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - 11.12. 15:50 Nachtrag (Daniel 15:09 «Solche Zwischengeraden lassen mich noch zögern», Wettingen): Weichenverbindung Ast–Ast und Schräge durch
   Kreuzung dürfen eine Schräge sein (REGELN 1.9; `pilot/README.md` Nachtrag 11.12.). Region Planlänge 5714 → 3200 px, Trio erfüllt P2
   (Zwischengeraden ≤ P1, kürzer). Offen: Killwangen GS 6 statt 5, GT 2 – Prüfung schlechter als P1, Daniel gefragt.
+
+### 12.12.2026 21:25 – Pilot SAT (P0–P2) zurückgestellt (hold), nicht übernommen
+- Daniel 21:08: Code noch nicht vielversprechend genug (Wettingen–Killwangen, Mägenwil, Zwischengeraden Solothurn Gl. 1/2), Sorge vor Labyrinth aus Einzelkorrekturen.
+- Bilanz (was funktioniert hat / was nicht): `pilot/README.md` auf Branch `pilot-sat` (dff1cbc). Übertragbare Ideen und Daniels Konzept
+  «Netzskelett + Bahnhofblöcke» (21:11/21:15): `IDEEN_REVIEW.md` «Aus dem Pilot SAT». Nächster Schritt legt Daniel an (Vorschlag: Konzepttest von Hand).

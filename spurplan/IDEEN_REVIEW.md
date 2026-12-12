@@ -23,6 +23,24 @@ was verbunden ist; darum wirkt eine Regel je Bahnhof anders und braucht Schalter
 - **Muster erkennen statt zuweisen:** Überholgleis, Schere, Stumpfgleis-Bündel, Abzweig im Graphen erkennen; heute 125 Typvorlagen von
   Hand (`typ_vorschlag.py` schlägt nur vor). Gehört zu N2 (unten).
 
+## Aus dem Pilot SAT (Branch `pilot-sat`, zurückgestellt 12.12.2026, Daniel 21:08/21:18)
+Der SAT-Kern wird zurzeit nicht übernommen. Bilanz (was funktioniert hat, was nicht) im README des Branches. Übertragbar:
+- **Konzept Netzskelett + Bahnhofblöcke** (Daniel 12.12. 21:11/21:15): Netz zuerst als durchgehende Ein-/Doppelspur-Stränge mit Bahnhöfen
+  als Punkten in gleichmässigem Haltepunkt-Abstand; Bahnhöfe als gerade Blöcke wie ihr Bahnhofplan darübergelegt, nach aussen nur geordnete
+  Anschlüsse; fehlt Platz, wird die rechte oder linke Planhälfte quer zum Bahnhof verschoben («Raum einfügen»). Eine Linie darf den Block nach
+  der letzten Weiche in 0°, ±30° oder ±45° verlassen (Bsp. Konolfingen: Hasle/Thun schräg nach oben/unten), damit kein S-Knick entsteht
+  (passt zu REGELN 4.12). Drei getrennte Prüfstellen: Skelett (Reihenfolge/Seiten), Block (Bahnhofplan), Anschluss (Gleisfolge am Blockrand).
+  Offene Frage: Schnitt, den eine Strecke schräg kreuzt (Schleife Baden–Wettingen–Killwangen–Mägenwil). Vorschlag: zuerst von Hand
+  durchspielen (Wettingen–Würenlos–Killwangen, Konolfingen mit Hasle/Thun) – Daniel 21:15 «klingt gut», Schritt noch nicht angelegt.
+- **Zwischengeraden und Treppen in jeder Drehung messen**: `pilot/vergleich.ruhe` zählt nur waagrechte Stücke, in gedrehten Fenstern immer 0.
+- **Planlänge je Bahnhof** als Mass (`pilot/vergleich.planlaengen`: erste bis letzte Weiche/Prellbock längs der Achse), Vorher/Nachher je Bahnhof.
+- **Perrons als harte Bedingung** (`pilot/perrons.py`): Perron aus OSM/SBB finden (≥ 15 m ≤ 3,5 m neben dem Rand), Perronseite frei, Balken
+  ≥ 84 px auf dem geraden Stück, Nummer SBB vor OSM – nie ein Perron auf einem Gleis, alle Perrons gezeichnet.
+- **Spurwechsel als eine Schräge**: Weichenverbindung zwischen zwei Weichenästen und Gleis durch Kreuzungen als durchgehende Schräge statt
+  Treppe (Wettingen); kürzte Bahnhöfe stark.
+- **Region aus Korridoren**: Achse je Linie, Fenster auf der Achse, Strecken nach einer Stauchformel (60 + 90 · km^0,75 px), Gleisfolge vom Nachbarn.
+- **Modell schrittweise ändern mit Startwert**: neues Modell startet von der Lösung des alten und wird nie schlechter.
+
 ## Reserve: erst umsetzen, wenn nochmals Stolperer kommen (Daniel 24.11.2026)
 Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem weiteren Ort auftaucht.
 - **Falsch getaggte Nebengleise erkennen** (V4g, Olten Hammer – Bornlinie, Hinweis lld9): OSM-Weg `service=siding/yard` mit Personenverkehr,
