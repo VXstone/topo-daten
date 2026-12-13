@@ -47,8 +47,9 @@ def blk_killwangen():
               {"Neuenhof": (-150, 0, "L", "mitte", 2), "Würenlos": (-150, -21, "L", "oben", 1), "Langacher (Spw)": (-150, 42, "L", "unten", 2),
                "Dietikon →": (150, 0, "R", "mitte", 2)})
 def blk_wuerenlos():
-    return B_("Würenlos", 120, [(-60, 0, 60, 0, "h"), (-45, 14, 60, 14, "h")], [(-45, 14, -31, 0), (26, 0, 40, 14)], [(-25, 50, 7)],
-              {"Wettingen": (-60, 0, "L", "mitte", 1), "Otelfingen": (60, 0, "R", "mitte", 1), "Killwangen": (60, 14, "R", "unten", 1)})
+    # Linie nach Killwangen zweigt am Westkopf (Seite Wettingen) aus Gl. 2 ab – wie OSM
+    return B_("Würenlos", 120, [(-60, 0, 60, 0, "h"), (-60, 14, 40, 14, "h")], [(-45, 14, -31, 0), (26, 0, 40, 14)], [(-25, 50, 7)],
+              {"Wettingen": (-60, 0, "L", "mitte", 1), "Otelfingen": (60, 0, "R", "mitte", 1), "Killwangen": (-60, 14, "L", "unten", 1)})
 def blk_klein(name, ports, L=90, zwei=True):
     g = [(-L / 2, 0, L / 2, 0, "h")] + ([(-L / 2 + 14, 14, L / 2 - 14, 14, "h")] if zwei else [])
     d = [(-L / 2 + 14, 14, -L / 2 + 28, 0), (L / 2 - 14, 14, L / 2 - 28, 0)] if zwei else []
@@ -118,24 +119,34 @@ def strang_zeichnen(B, pts, gleise, farbe=GR):
         for o in (-DS / 2, DS / 2): B.linie(versatz(pts, o), farbe, 2.6)
 
 
+def drehen(x, y, w):
+    c, s_ = math.cos(math.radians(w)), math.sin(math.radians(w)); return x * c - y * s_, x * s_ + y * c
 def block_zeichnen(B, blk, X, Y, rot_=False):
-    T = lambda x, y: (X + x, Y + y)
+    w = blk.get("w", 0)
+    T = lambda x, y: (X + drehen(x, y, w)[0], Y + drehen(x, y, w)[1])
     ys = [y for g in blk["g"] for y in (g[1], g[3])] + [p[2] for p in blk["p"]]
     L = blk["L"]
-    B.rect(X - L / 2 - 4, Y + min(ys) - 10, L + 8, max(ys) - min(ys) + 20, ROT if rot_ else OR, 0.16 if rot_ else 0.12, ROT if rot_ else None)
+    if w:
+        ecken_ = [T(-L / 2 - 4, min(ys) - 10), T(L / 2 + 4, min(ys) - 10), T(L / 2 + 4, max(ys) + 10), T(-L / 2 - 4, max(ys) + 10)]
+        B._bb(*ecken_)
+        B.el.insert(0, f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in ecken_)}" fill="{ROT if rot_ else OR}" fill-opacity="0.12"/>')
+    else:
+        B.rect(X - L / 2 - 4, Y + min(ys) - 10, L + 8, max(ys) - min(ys) + 20, ROT if rot_ else OR, 0.16 if rot_ else 0.12, ROT if rot_ else None)
     for x0, y0, x1, y1, t in blk["g"]: B.linie([T(x0, y0), T(x1, y1)], GR if t == "h" else SW, 2.6 if t == "h" else 1.5)
     for x0, y0, x1, y1 in blk["d"]: B.linie([T(x0, y0), T(x1, y1)], GR, 2.0)
     for x0, l, y in blk["p"]: B.linie([T(x0, y), T(x0 + l, y)], GR, 6)
-    B.text(X, Y + min(ys) - 16, blk["name"], 12, "#111", "middle", True)
+    if w: B.text(X - 30, Y + 4, blk["name"], 12, "#111", "end", True)
+    else: B.text(X, Y + min(ys) - 16, blk["name"], 12, "#111", "middle", True)
 
 
 def port_welt(blk, X, Y, name):
     x, y, seite, lage, gl = blk["ports"][name]
-    return (X + x, Y + y), seite, lage, gl
+    w = blk.get("w", 0); dx, dy = drehen(x, y, w)
+    return (X + dx, Y + dy), seite, lage, gl, w
 def abgang(port, ziel, winkel):
     """Abgangsrichtung (Grad, SVG: 0 = rechts, y nach unten), aus den erlaubten Winkeln möglichst nah zur Richtung zum Ziel."""
-    (px_, py_), seite, lage, gl = port
-    basis = 0 if seite == "R" else 180
+    (px_, py_), seite, lage, gl = port[:4]
+    basis = (0 if seite == "R" else 180) + (port[4] if len(port) > 4 else 0)
     kand = []
     for w in winkel:
         if w and lage == "mitte": continue
@@ -157,8 +168,11 @@ def ecken(pts, tol=1.5):
 
 # ------------------------------------------------------------------ ein Netz: Punkte, Blöcke, Stränge
 class Netz:
-    def __init__(s, punkte, straenge, bloecke):
-        s.P, s.ST, s.BLK = dict(punkte), straenge, bloecke
+    def __init__(s, punkte, straenge, bloecke, bindung=None):
+        s.P, s.ST, s.BLK, s.BIND = dict(punkte), straenge, bloecke, bindung or {}
+    def binden(s):
+        for kind, (vater, dx) in s.BIND.items():                     # Reihenfolge zählt: Vater vor Kind
+            x, y, t = s.P[kind]; s.P[kind] = (s.P[vater][0] + dx, y, t)
     def _ende(s, u, v):
         if u in s.BLK and v in s.BLK[u]["ports"]: return port_welt(s.BLK[u], s.P[u][0], s.P[u][1], v)
         return None
@@ -169,6 +183,7 @@ class Netz:
         for a, b, gl in s.ST:
             pa, pb = s._ende(a, b), s._ende(b, a)
             if not pa and not pb: continue
+            if (pa and pa[4]) or (pb and pb[4]): continue                       # gedrehter Block: nicht waagrecht messen
             if (pa and pa[1] == "L") or (pb and pb[1] == "R"): a, b, pa, pb = b, a, pb, pa
             if (pa and pa[1] != "R") or (pb and pb[1] != "L"): continue
             if pa and pa[2] != "mitte" and not pb and len(winkel) > 1: continue        # schräger Abgang zu einem Halt: Halt gleitet
@@ -181,6 +196,7 @@ class Netz:
     def verschieben(s, winkel=(0, 30, 45), nur_rechts=True):
         naehte = []
         for _ in range(20):
+            s.binden()
             k = s.konflikte(winkel)
             if not k: break
             k = [x for x in k if s.P[x[0]][0] < x[4] < s.P[x[1]][0] or (x[0] not in s.BLK and x[1] not in s.BLK)]
@@ -282,15 +298,16 @@ SA = [("← Turgi", "Baden", 2), ("Baden", "Wettingen", 2), ("Wettingen", "Neuen
 def bloecke_A():
     return {"Baden": blk_baden(), "Wettingen": blk_wettingen(), "Killwangen": blk_killwangen(), "Würenlos": blk_wuerenlos(),
             # Nationalbahn kehrt in Achsrichtung um: Wettingen und Dättwil liegen beide rechts von Baden Oberstadt
-            "Baden Oberstadt": B_("Baden Oberstadt", 70, [(-35, 0, 35, 0, "h"), (-20, 14, 35, 14, "h")], [(-20, 14, -6, 0)], [(-10, 40, -7)],
-                                  {"Wettingen": (35, 0, "R", "mitte", 1), "Dättwil": (35, 14, "R", "unten", 1)}),
+            # Nationalbahn führt durch Baden Oberstadt (keine Spitzkehre): Block liegt in der Linie, Wettingen oben, Dättwil unten
+            "Baden Oberstadt": dict(B_("Baden Oberstadt", 80, [(-40, 0, 40, 0, "h"), (-26, 14, 26, 14, "h")], [(-26, 14, -12, 0), (26, 14, 12, 0)],
+                                       [(-12, 24, 7)], {"Dättwil": (-40, 0, "L", "mitte", 1), "Wettingen": (40, 0, "R", "mitte", 1)}), w=-70),
             "Mellingen": blk_klein("Mellingen", {"Dättwil": (-55, 0, "L", "mitte", 1), "Mägenwil": (-55, 14, "L", "unten", 2),
                                                   "Langacher (Spw)": (55, 7, "R", "mitte", 2)}, 110),
             "Mägenwil": blk_klein("Mägenwil", {"Mellingen": (50, 7, "R", "mitte", 2), "← Othmarsingen": (-50, 7, "L", "mitte", 2)}, 100)}
 def winkeltext(w): return "nur 0°" if w == (0,) else " / ".join(("0°",) + tuple(f"±{x}°" for x in w[1:]))
 
 
-def lauf(PUNKTE, STR, BLK, kz, titel_ort, unter1, fuss_x):
+def lauf(PUNKTE, STR, BLK, kz, titel_ort, unter1, fuss_x, bindung=None):
     erg = {}
     N = Netz(PUNKTE, STR, BLK)
     B, *_ = N.zeichnen(f"{kz}1 · Skelett allein – {titel_ort}", unter1, mit_bloecken=False)
@@ -303,7 +320,7 @@ def lauf(PUNKTE, STR, BLK, kz, titel_ort, unter1, fuss_x):
     open(os.path.join(AUS, f"{kz}2_bloecke.svg"), "w").write(B.svg())
     erg["konflikte"] = [dict(zwischen=f"{a}–{b}", ist=round(g), noetig=round(n)) for a, b, g, n, x in kf]
     for w in ((0,), (0, 30), (0, 30, 45)):
-        N = Netz(PUNKTE, STR, BLK); alt = dict(N.P)
+        N = Netz(PUNKTE, STR, BLK, bindung); alt = dict(N.P)
         naehte = N.verschieben(w); N.gleiten(w)
         aus = sorted({x for n in naehte for x in n["ausweichen"]})
         B, e, sk = N.zeichnen(f"{kz}3 · verschoben, Abgang nach der letzten Weiche {winkeltext(w)}",
@@ -321,7 +338,9 @@ def lauf(PUNKTE, STR, BLK, kz, titel_ort, unter1, fuss_x):
 
 def teil_A():
     return lauf(PA, SA, bloecke_A(), "A", "Wettingen–Würenlos–Killwangen, mit der Schleife über Baden Oberstadt–Mellingen",
-                f"Doppelspur = zwei Striche, Einspur = einer; Bahnhöfe als Punkte, Haltepunkt-Abstand gleich (S = {S:.0f} px); Lage von Hand, Reihenfolge wie Karte", 0)
+                f"Doppelspur = zwei Striche, Einspur = einer; Bahnhöfe als Punkte, Haltepunkt-Abstand gleich (S = {S:.0f} px); Lage von Hand, Reihenfolge wie Karte", 0,
+                # Würenlos-Westkopf über Killwangen-Westkopf: die Verbindung Würenlos–Killwangen läuft an beiden Westköpfen (C-Bogen wie OSM)
+                bindung={"Würenlos": ("Killwangen", -150 + 60 + 20), "Otelfingen": ("Würenlos", 0.9 * S), "Buchs-Dällikon →": ("Würenlos", 1.8 * S)})
 
 
 # ================================================================== K: Konolfingen mit Linie 430 Hasle / Thun

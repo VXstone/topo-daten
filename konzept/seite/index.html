@@ -31,9 +31,9 @@ nav.scroll{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--li
 <main>
 <div class="kopf">SK1 · Konzepttest von Hand · Branch <code>konzept-skelett</code> · kein Plan auf main geändert – Overrides unverändert: Handlinien 147 · Override-Schlüssel 372 · nur-hier-Schalter 62 · Schalter ohne Regel 19</div>
 <h1>Netzskelett + Bahnhofblöcke: hält das Konzept?</h1>
-<p><b>Kurz:</b> Ja, in den beiden Testfällen. Mit schrägen Abgängen (±45°) nach der letzten Weiche verschwinden die S-Knicke: Wettingen–Würenlos–Killwangen von 4 auf 0, Konolfingen ohne eine einzige Ecke in der Linie 430. Raum für zu lange Bahnhöfe entsteht durch Nähte, die nur durch ruhige Stränge laufen – auch quer durch die Schleife über Mellingen. Und die Hälfte der heutigen Topologiefehler entsteht schon <i>vor</i> dem Zeichnen, im alten Graph.</p>
+<p><b>Kurz:</b> Ja, in den beiden Testfällen. In Konolfingen hat die Linie 430 mit schrägen Abgängen (±30°/±45°) nach der letzten Weiche keine einzige Ecke mehr (vorher 4). In Wettingen–Würenlos–Killwangen bringen die schrägen Abgänge wenig (S-Knicke 2 → 1, Ecken 17 → 16): dort liegt die Unruhe im C-Bogen Würenlos–Killwangen zwischen den beiden Westköpfen, nicht am Abgangswinkel. Raum für zu lange Bahnhöfe entsteht durch Nähte, die nur durch ruhige Stränge laufen – auch quer durch die Schleife über Mellingen. Und die Hälfte der heutigen Topologiefehler entsteht schon <i>vor</i> dem Zeichnen, im alten Graph.</p>
 <div class="zahlen">
-<div class="zahl"><b>4 → 0</b>S-Knicke Wettingen–Killwangen (nur 0° → ±45°)</div>
+<div class="zahl"><b>2 → 1</b>S-Knicke Wettingen–Killwangen (nur 0° → ±45°)</div>
 <div class="zahl"><b>4 → 0</b>Ecken der Linie 430 in Konolfingen</div>
 <div class="zahl"><b>97 / 184</b>Inventurstellen entstehen schon im alten Graph (mit ID-Schicht)</div>
 <div class="zahl"><b>10 = 10</b>Blöcke nach Ruhe = heutige Fenster Baden–Limmattal (1 Abweichung)</div>
@@ -67,7 +67,8 @@ nav.scroll{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--li
 <ul>
 <li><b>Strang kreuzt schräg</b> (Dättwil–Mellingen, Langacher–Killwangen): seine Enden rücken auseinander, er <b>kippt</b> und wird länger – kein zusätzlicher Knick, weil der Winkel im Strang frei ist (REGELN 4.12, «kein starres Winkelraster im Regionalplan»). Zu sehen in A3: graue Kreise = Lage vorher.</li>
 <li><b>Naht träfe einen Block</b> (z. B. Würenlos, Mägenwil): sie weicht aus; der Block bleibt ganz auf der Seite seiner Mitte. Im Bild ist die Naht dort unterbrochen.</li>
-<li><b>Nicht lösbar mit einer Naht</b> sind nur Paare, die auf derselben Seite liegen (eine Spitzkehre in Achsrichtung). Das kam einmal vor – Baden Oberstadt, wo die Nationalbahn in Achsrichtung umkehrt – und ist gelöst, indem beide Ports auf derselben Blockseite liegen, wie in OSM.</li>
+<li><b>Linie kehrt in Achsrichtung um</b> (Nationalbahn: Wettingen → Baden Oberstadt → Dättwil): der Block liegt <i>in seiner Linie</i> (gedreht), Wettingen oben, Dättwil unten – die Umkehr passiert in den Strängen, nie im Bahnhof. Ein gedrehter Block wird von den Nähten nicht waagrecht gemessen.</li>
+<li><b>Verbindung zwischen zwei Westköpfen</b> (Würenlos–Killwangen): Würenlos sitzt mit dem Westkopf über dem Westkopf von Killwangen, die Linie läuft als C-Bogen wie in OSM; Otelfingen rückt mit Würenlos.</li>
 </ul>
 </section>
 
