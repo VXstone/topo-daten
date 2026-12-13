@@ -80,6 +80,7 @@ class Bild:
     def text(s, x, y, t, gr=12, farbe="#222", anker="start", fett=False):
         s._bb((x - (len(t) * gr * 0.28 if anker == "middle" else 0), y - gr), (x + len(t) * gr * (0.55 if anker == "start" else 0.28), y + 2))
         fw = ' font-weight="700"' if fett else ""
+        t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         s.el.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{gr}" fill="{farbe}" text-anchor="{anker}"{fw}>{t}</text>')
     def kreis(s, x, y, r, farbe="#222", voll=True):
         s._bb((x - r, y - r), (x + r, y + r))
@@ -90,8 +91,9 @@ class Bild:
         s.el.insert(0, f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="{farbe}" fill-opacity="{op}"{st} rx="4"/>')
     def svg(s, pad=26):
         x0, y0, x1, y1 = s.bb; x0 -= pad; y0 -= pad + 40; x1 += pad; y1 += pad
-        k = f'<text x="{x0 + pad:.0f}" y="{y0 + 22:.0f}" font-size="15" font-weight="700" fill="#111">{s.titel}</text>'
-        if s.unter: k += f'<text x="{x0 + pad:.0f}" y="{y0 + 40:.0f}" font-size="11.5" fill="#555">{s.unter}</text>'
+        e = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+        k = f'<text x="{x0 + pad:.0f}" y="{y0 + 22:.0f}" font-size="15" font-weight="700" fill="#111">{e(s.titel)}</text>'
+        if s.unter: k += f'<text x="{x0 + pad:.0f}" y="{y0 + 40:.0f}" font-size="11.5" fill="#555">{e(s.unter)}</text>'
         return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.0f} {y0:.0f} {x1 - x0:.0f} {y1 - y0:.0f}" '
                 f'font-family="Fira Sans, Helvetica, Arial, sans-serif"><rect x="{x0:.0f}" y="{y0:.0f}" width="100%" height="100%" fill="#fff"/>'
                 + "".join(s.el) + k + "</svg>")
