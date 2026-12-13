@@ -1,0 +1,327 @@
+{
+ "region": "konolfingen",
+ "massstab_px_km": 74,
+ "bloecke": {
+  "Grosshöchstetten": {
+   "achse_grad": 75,
+   "laenge_px": 107,
+   "gleise": 2,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": -2,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Konolfingen"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 10,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Biglen"
+    }
+   ]
+  },
+  "Konolfingen": {
+   "achse_grad": 39,
+   "laenge_px": 151,
+   "gleise": 5,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "oben",
+     "gleise": 1,
+     "winkel_osm": 29,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Strangwechsel"
+    },
+    {
+     "seite": "L",
+     "lage": "unten",
+     "gleise": 1,
+     "winkel_osm": -72,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Oberdiessbach"
+    },
+    {
+     "seite": "R",
+     "lage": "oben",
+     "gleise": 1,
+     "winkel_osm": 25,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Grosshöchstetten"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": -7,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Strangwechsel"
+    }
+   ]
+  },
+  "Biglen": {
+   "achse_grad": -14,
+   "laenge_px": 101,
+   "gleise": 3,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": -9,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "unten",
+     "gleise": 1,
+     "winkel_osm": -22,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Grosshöchstetten"
+    }
+   ]
+  },
+  "Bowil": {
+   "achse_grad": -15,
+   "laenge_px": 70,
+   "gleise": 2,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 0,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Strangwechsel"
+    }
+   ]
+  },
+  "Oberdiessbach": {
+   "achse_grad": 63,
+   "laenge_px": 115,
+   "gleise": 2,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": -4,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": -6,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Konolfingen"
+    }
+   ]
+  }
+ },
+ "varianten": {
+  "0": {
+   "ecken": 11,
+   "s_knicke": 2,
+   "rueckwaerts": 1,
+   "stränge": [
+    {
+     "strang": "Grosshöchstetten–Biglen",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      14,
+      77
+     ]
+    },
+    {
+     "strang": "Konolfingen–Grosshöchstetten",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      47,
+      -12
+     ]
+    },
+    {
+     "strang": "Konolfingen–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -58
+     ]
+    },
+    {
+     "strang": "Konolfingen–Oberdiessbach",
+     "ecken": 3,
+     "s": 1,
+     "rueck": 1,
+     "drehung": [
+      138,
+      -86,
+      -29
+     ]
+    },
+    {
+     "strang": "Konolfingen–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -1,
+      14
+     ]
+    },
+    {
+     "strang": "Strangwechsel–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -40
+     ]
+    },
+    {
+     "strang": "Bowil–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      16
+     ]
+    }
+   ]
+  },
+  "0_30": {
+   "ecken": 9,
+   "s_knicke": 1,
+   "rueckwaerts": 1,
+   "stränge": [
+    {
+     "strang": "Grosshöchstetten–Biglen",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      17,
+      44
+     ]
+    },
+    {
+     "strang": "Konolfingen–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -25
+     ]
+    },
+    {
+     "strang": "Konolfingen–Oberdiessbach",
+     "ecken": 3,
+     "s": 1,
+     "rueck": 1,
+     "drehung": [
+      113,
+      -91,
+      -29
+     ]
+    },
+    {
+     "strang": "Konolfingen–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -1,
+      14
+     ]
+    },
+    {
+     "strang": "Strangwechsel–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -40
+     ]
+    },
+    {
+     "strang": "Bowil–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      16
+     ]
+    }
+   ]
+  },
+  "0_30_45": {
+   "ecken": 8,
+   "s_knicke": 1,
+   "rueckwaerts": 0,
+   "stränge": [
+    {
+     "strang": "Grosshöchstetten–Biglen",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      19,
+      27
+     ]
+    },
+    {
+     "strang": "Konolfingen–Oberdiessbach",
+     "ecken": 3,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      99,
+      -92,
+      -29
+     ]
+    },
+    {
+     "strang": "Konolfingen–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -1,
+      14
+     ]
+    },
+    {
+     "strang": "Strangwechsel–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -40
+     ]
+    },
+    {
+     "strang": "Bowil–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      16
+     ]
+    }
+   ]
+  }
+ }
+}

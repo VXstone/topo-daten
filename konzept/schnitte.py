@@ -37,10 +37,15 @@ os.makedirs(AUS, exist_ok=True)
 if REGION == "baden_limmattal":
     U = json.load(open(arg("--umfang")))
 else:                                          # Olten: alle Normalspur-Gleise im Rechteck der Bahnhofplan-Ports + Rand
-    WS = arg("--werkstatt"); NAMEN = [f[:-11] for f in sorted(os.listdir(WS)) if f.endswith("_ports.json") and f[:-11] != "olten_ost"]
-    if os.path.exists(os.path.join(WS, "olten_ost_ports.json")): NAMEN.append("olten_ost")
+    WS = arg("--werkstatt")
+    NAMEN = [] if arg("--bbox") else None
+    if NAMEN is None:
+      NAMEN = [f[:-11] for f in sorted(os.listdir(WS)) if f.endswith("_ports.json") and f[:-11] != "olten_ost"]
+      if os.path.exists(os.path.join(WS, "olten_ost_ports.json")): NAMEN.append("olten_ost")
     pts = []
     HEUTE = {}
+    if arg("--bbox"):                          # Rechteck lat0,lat1,lon0,lon1 (z. B. Konolfingen), keine heutigen Fenster
+        b_ = [float(v) for v in arg("--bbox").split(",")]; NAMEN = []; pts = [(b_[0] + 0.004, b_[2] + 0.006), (b_[1] - 0.004, b_[3] - 0.006)]
     for nm in NAMEN:
         P = json.load(open(os.path.join(WS, nm + "_ports.json")))
         ll = [tuple(p.get("ll") or (p["lat"], p["lon"])) for p in P.get("ports", []) if p.get("ll") or p.get("lat")]
@@ -64,7 +69,7 @@ proj = lambda g: ((g[1] - lon0) * KX, (g[0] - lat0) * 110540)
 BPU = {}
 for b in BPL:
     p = proj((b["lat"], b["lon"]))
-    BPU[b["abk"]] = dict(p=p, name=b["name"], pv=bool(b.get("personenverkehr")), abk=b["abk"])
+    BPU[b["abk"] or b["name"]] = dict(p=p, name=b["name"], pv=bool(b.get("personenverkehr")), abk=b["abk"] or b["name"])
 if not U.get("bahnhoefe"): U["bahnhoefe"] = {k: dict(p=v["p"]) for k, v in BPU.items()}
 else: U["bahnhoefe"] = {k: dict(p=proj(v["ll"]) if "ll" in v else tuple(v["p"])) for k, v in U["bahnhoefe"].items()} if isinstance(next(iter(U["bahnhoefe"].values())), dict) and "p" not in next(iter(U["bahnhoefe"].values())) else U["bahnhoefe"]
 
@@ -271,6 +276,11 @@ erg = dict(region=REGION, parameter=dict(ruhe_px=RUHE_PX, ruhe_m=round(1000 * ((
            heute=len(HEUTEF), zusammengelegt=zusammen, geteilt=geteilt, neu=neu, halte=[h["name"] for h in HALTE],
            verdacht=[dict(v, p=[round(v["p"][0]), round(v["p"][1])]) for v in VERDACHT], schnitte=len(SCHNITTE), schnitt_liste=SCHNITTE, vergleich=vgl)
 json.dump(erg, open(os.path.join(AUS, f"{REGION}_schnitte.json"), "w"), ensure_ascii=False, indent=1, default=str)
+import pickle
+pickle.dump(dict(P=P, ketten=R.ketten, typ=R.typ, bloecke={str(g): sorted(ns) for g, ns in BLOECKE.items()}, art={str(g): art[g] for g in BLOECKE},
+                 name={str(g): NAME[g] for g in BLOECKE}, strangwechsel=[n for g in BL if art[g] == "strangwechsel" for n in BL[g] if kern(n)],
+                 halte=HALTE, bp={k: v for k, v in BPU.items()}, mitte=U["mitte"]),
+            open(os.path.join(AUS, f"{REGION}_skelett.pkl"), "wb"))
 print(json.dumps({k: v for k, v in erg.items() if k not in ("vergleich",)}, ensure_ascii=False, default=str)[:3000])
 
 # ------------------------------------------------------------ Karte
@@ -282,7 +292,7 @@ surf = cairo.ImageSurface(cairo.FORMAT_RGB24, Wd, Hd); c = cairo.Context(surf)
 c.set_source_rgb(1, 1, 1); c.paint()
 T = lambda p: (40 + (p[0] - BB[0]) * s, 80 + (BB[3] - p[1]) * s)
 c.select_font_face("DejaVu Sans"); c.set_font_size(15); c.set_source_rgb(0.1, 0.1, 0.1)
-c.move_to(40, 30); c.show_text(f"{'Region Olten' if REGION == 'olten' else 'Baden–Limmattal'}: Schnitte nach Ruhe (Blöcke farbig, Schnitte rot) – heutige Fenster gestrichelt")
+c.move_to(40, 30); c.show_text(f"{dict(olten='Region Olten', baden_limmattal='Baden–Limmattal').get(REGION, REGION.capitalize())}: Schnitte nach Ruhe (Blöcke farbig, Schnitte rot) – heutige Fenster gestrichelt")
 c.set_font_size(12); c.move_to(40, 52)
 c.show_text(f"ruhig = gestaucht ≥ {RUHE_PX:.0f} px (≈ {erg['parameter']['ruhe_m']} m); Halte ohne Weiche als Punkte; ? = OSM-Verdacht")
 # heutige Fenster

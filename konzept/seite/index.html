@@ -31,44 +31,32 @@ nav.scroll{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--li
 <main>
 <div class="kopf">SK1 · Konzepttest von Hand · Branch <code>konzept-skelett</code> · kein Plan auf main geändert – Overrides unverändert: Handlinien 147 · Override-Schlüssel 372 · nur-hier-Schalter 62 · Schalter ohne Regel 19</div>
 <h1>Netzskelett + Bahnhofblöcke: hält das Konzept?</h1>
-<p><b>Kurz:</b> Ja, in den beiden Testfällen. In Konolfingen hat die Linie 430 mit schrägen Abgängen (±30°/±45°) nach der letzten Weiche keine einzige Ecke mehr (vorher 4). In Wettingen–Würenlos–Killwangen bringen die schrägen Abgänge wenig (S-Knicke 2 → 1, Ecken 17 → 16): dort liegt die Unruhe im C-Bogen Würenlos–Killwangen zwischen den beiden Westköpfen, nicht am Abgangswinkel. Raum für zu lange Bahnhöfe entsteht durch Nähte, die nur durch ruhige Stränge laufen – auch quer durch die Schleife über Mellingen. Und die Hälfte der heutigen Topologiefehler entsteht schon <i>vor</i> dem Zeichnen, im alten Graph.</p>
+<p><b>Kurz:</b> Ohne Handarbeit, alles aus OSM: Blöcke nach Ruhe und Ports aus dem Gleisgraph stimmen an allen Stellen, die von Hand falsch waren. Schräge Abgänge (±30°/±45°) sparen rund ein Viertel der Ecken, beseitigen die S-Knicke aber nur teilweise – die übrigen kommen aus echten Kurven der Linien. Und gut die Hälfte der heutigen Topologiefehler entsteht schon <i>vor</i> dem Zeichnen, im alten Graph.</p>
 <div class="zahlen">
-<div class="zahl"><b>2 → 1</b>S-Knicke Wettingen–Killwangen (nur 0° → ±45°)</div>
-<div class="zahl"><b>4 → 0</b>Ecken der Linie 430 in Konolfingen</div>
+<div class="zahl"><b>19 → 14</b>Ecken Baden–Limmattal (nur 0° → ±45°), S-Knicke 4 → 3</div>
+<div class="zahl"><b>11 → 8</b>Ecken Konolfingen, S-Knicke 2 → 1</div>
 <div class="zahl"><b>97 / 184</b>Inventurstellen entstehen schon im alten Graph (mit ID-Schicht)</div>
 <div class="zahl"><b>10 = 10</b>Blöcke nach Ruhe = heutige Fenster Baden–Limmattal (1 Abweichung)</div>
 </div>
-<nav class="scroll"><a href="#c">Bilder Skelett + Blöcke</a><a href="#frage">Schräger Schnitt</a><a href="#b">Schnitte nach Ruhe</a><a href="#a">Topologie alt / Pilot</a><a href="#weiter">Was daraus folgt</a></nav>
+<nav class="scroll"><a href="#c">Skelett + Blöcke aus OSM</a><a href="#b">Schnitte nach Ruhe</a><a href="#a">Topologie alt / Pilot</a><a href="#weiter">Was daraus folgt</a></nav>
 
 <style>.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--gr);background:var(--bg);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--gr);color:#fff}.tabs button:focus-visible{outline:3px solid #f0a020}</style>
 <section id="c">
-<h2>(c) Von Hand: Skelett, Blöcke, Verschieben, Abgangswinkel</h2>
-<p>Lage, Blöcke und Ports sind von Hand gesetzt (kein Löser, kein Kern-Code): Haltepunkte im gleichen Abstand S = 170 px, Bahnhöfe als gerade Blöcke – vereinfacht, aber mit Gleiszahl, Perrons und Anschlussseiten wie in OSM. Fehlt Platz, läuft eine Naht quer durch das ruhige Stück und die rechte Planhälfte rückt. Ports oben/unten am Block dürfen schräg hinaus, Durchgangsgleise bleiben 0°.</p>
-
-<h3>Wettingen–Würenlos–Killwangen, mit der Schleife über Baden Oberstadt–Mellingen</h3>
-<div class="paar"><img class="bild" src="bilder/A1_skelett.svg" alt="Skelett allein"><img class="bild" src="bilder/A2_bloecke.svg" alt="Blöcke eingesetzt"></div>
-<p class="mut" id="a2liste"></p>
-<p><b>Verschoben, je nach erlaubtem Abgangswinkel</b> – Ecken und S-Knicke über alle Stränge des Bilds gezählt:</p>
+<h2>(c) Skelett + Blöcke aus OSM – ohne Handarbeit</h2>
+<p>Die erste Fassung war von Hand gesetzt und hatte Fehler (Würenlos, Baden Oberstadt, Mellingen, Langacher); sie ist zurückgezogen. Jetzt kommt alles aus OSM: <b>Blöcke</b> aus den Schnitten nach Ruhe, <b>Blockachse</b> aus den Richtungen, in denen die Gleise den Bahnhof verlassen, <b>Ports</b> (Seite, oben/mitte/unten, Reihenfolge, Gleiszahl) dort, wo das Gleis den Block verlässt, <b>Lage</b> = Geografie mit dem kleinsten Massstab ohne Konflikt. Nichts ist gedreht oder geschoben. Gezählt sind Ecken über 10°, S-Knicke (zwei gegenläufige Ecken in einem Strang) und Stränge, die hinter den Block zurücklaufen; Stücke bis zum Planrand nicht.</p>
 <div class="tabs" id="tA"></div>
-<img class="bild" id="iA" alt="verschobenes Netz Wettingen–Killwangen">
+<img class="bild" id="iA" alt="Baden–Limmattal aus OSM">
 <p class="mut" id="mA"></p>
-
-<h3>Konolfingen mit Linie 430 nach Hasle (oben) und Thun (unten)</h3>
-<div class="paar"><img class="bild" src="bilder/K1_skelett.svg" alt="Skelett Konolfingen"><img class="bild" src="bilder/K2_bloecke.svg" alt="Block Konolfingen eingesetzt"></div>
 <div class="tabs" id="tK"></div>
-<img class="bild" id="iK" alt="verschobenes Netz Konolfingen">
+<img class="bild" id="iK" alt="Konolfingen aus OSM">
 <p class="mut" id="mK"></p>
-<p>Bei <b>0°</b> muss die 430 erst ein Stück neben der 460 laufen und dann abbiegen – sie liest sich wie ein drittes Gleis der 460, und jeder Halt danach knickt. Bei <b>±30°/±45°</b> gleiten Grosshöchstetten und Stalden i.E. auf den Strahl (gleiche Seite wie in der Karte): eine gerade Linie ohne Ecke. Die Reihenfolge der Abgänge um Konolfingen (Bern W, Hasle N, Luzern E, Thun S) bleibt.</p>
-</section>
-
-<section id="frage">
-<h2>Offene Frage beantwortet: Schnitt, den eine Strecke schräg kreuzt</h2>
-<p><b>Die Naht ist keine gerade Schere, sondern eine Linie, die nur durch ruhige Stränge läuft.</b> In der Schleife Baden–Wettingen–Killwangen–Mellingen–Baden Oberstadt kreuzt jede senkrechte Naht die Schleife zweimal: oben im Strang der 710, unten in Dättwil–Mellingen oder Langacher–Killwangen. Dort passiert Folgendes:</p>
+<h3>Ports aus OSM an den Stellen, die von Hand falsch waren</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Bahnhof</th><th>Linie</th><th>Port aus OSM</th><th>von Hand (zurückgezogen)</th></tr></thead><tbody id="ports"></tbody></table></div>
+<h3>Was belastbar ist</h3>
 <ul>
-<li><b>Strang kreuzt schräg</b> (Dättwil–Mellingen, Langacher–Killwangen): seine Enden rücken auseinander, er <b>kippt</b> und wird länger – kein zusätzlicher Knick, weil der Winkel im Strang frei ist (REGELN 4.12, «kein starres Winkelraster im Regionalplan»). Zu sehen in A3: graue Kreise = Lage vorher.</li>
-<li><b>Naht träfe einen Block</b> (z. B. Würenlos, Mägenwil): sie weicht aus; der Block bleibt ganz auf der Seite seiner Mitte. Im Bild ist die Naht dort unterbrochen.</li>
-<li><b>Linie kehrt in Achsrichtung um</b> (Nationalbahn: Wettingen → Baden Oberstadt → Dättwil): der Block liegt <i>in seiner Linie</i> (gedreht), Wettingen oben, Dättwil unten – die Umkehr passiert in den Strängen, nie im Bahnhof. Ein gedrehter Block wird von den Nähten nicht waagrecht gemessen.</li>
-<li><b>Verbindung zwischen zwei Westköpfen</b> (Würenlos–Killwangen): Würenlos sitzt mit dem Westkopf über dem Westkopf von Killwangen, die Linie läuft als C-Bogen wie in OSM; Otelfingen rückt mit Würenlos.</li>
+<li><b>Schräge Abgänge helfen, lösen aber nicht alles:</b> Baden–Limmattal Ecken 19 → 14, S-Knicke 4 → 3; Konolfingen Ecken 11 → 8, S-Knicke 2 → 1, Rückläufer 1 → 0.</li>
+<li><b>Die übrigen S-Knicke kommen aus echten Kurven</b>, nicht aus dem Abgang: Wettingen–Baden und Killwangen–Wettingen (Bahnhöfe im Bogen), Baden Oberstadt–Mellingen (Nationalbahn kehrt um), Konolfingen–Oberdiessbach – die Linie nach Thun verlässt Konolfingen in OSM mit 72°, steiler als 45°.</li>
+<li><b>Nicht getestet:</b> Nähte (Raum einfügen) und gleicher Haltepunkt-Abstand – hier ersetzt ein gemeinsamer Massstab die Nähte. Die Blöcke sind Rahmen mit Gleiszahl, nicht die Bahnhofpläne.</li>
 </ul>
 </section>
 
@@ -96,27 +84,35 @@ nav.scroll{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--li
 <ol>
 <li><b>Topologie-Holung des Piloten übernehmen</b> (Knoten-Graph, Weichenrolle, Perrons): trifft die 97 Stellen, die schon im alten Graph falsch sind.</li>
 <li><b>Schnitte nach Ruhe</b> statt Fenster aus Betriebspunkten: stimmt in Baden–Limmattal mit heute überein, legt in Olten Olten + Olten Hammer zusammen (wie du es erwartet hast) und zeigt Spurwechsel auf offener Strecke als Mini-Blöcke.</li>
-<li><b>Skelett + Blöcke + Nähte + Abgang 0°/±30°/±45°</b>: zuerst an einer Region im Code, ohne Löser – die Bilder oben sind das Zielbild.</li>
+<li><b>Ports und Blockachsen aus OSM</b> (wie in (c)) als Grundlage; schräge Abgänge bis ±45° erlauben – sie sparen Ecken, wo die Linie wirklich abbiegt. Offen bleiben Nähte und gleicher Haltepunkt-Abstand: dafür braucht es den Layout-Schritt im Code.</li>
 </ol>
-<p class="mut">Nicht geprüft: Blöcke sind vereinfacht (nicht die echten Bahnhofpläne); die Lage im Skelett ist von Hand gesetzt; Konflikte nur waagrecht (längs der Hauptachse) gemessen.</p>
+<p class="mut">Nicht geprüft: Blöcke sind Rahmen mit Gleiszahl (nicht die Bahnhofpläne); Nähte und gleicher Haltepunkt-Abstand.</p>
 </section>
 </main>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const V=[['0','nur 0°'],['0_30','0° / ±30°'],['0_30_45','0° / ±30° / ±45°']];
-function tabs(k,box,img,mut,daten){
+function tabs(r,box,img,mut,d){
   const b=document.getElementById(box),i=document.getElementById(img),m=document.getElementById(mut);
-  const zeig=v=>{i.src=`bilder/${k}3_${v}.svg`;const d=daten[`${k}3_${v}`];
-    m.textContent=d?`Ecken ${d.ecken} · S-Knicke ${d.s_knicke} · eingefügt ${d.eingefuegt} px in ${d.naehte.length} Nähten (${d.naehte.map(n=>n.zwischen+' +'+n.d).join(', ')})`:'';
-    for(const x of b.children)x.setAttribute('aria-pressed',x.dataset.v===v)};
-  b.innerHTML=V.map(([v,t])=>{const d=daten[`${k}3_${v}`];return `<button data-v="${v}">${t}${d?` · ${d.s_knicke} S / ${d.ecken} Ecken`:''}</button>`}).join('');
-  b.addEventListener('click',e=>{const x=e.target.closest('button');if(x)zeig(x.dataset.v)});
+  const zeig=v=>{i.src=`osm/${r}_${v}.svg`;const x=d.varianten[v];
+    m.textContent=`Massstab ${d.massstab_px_km} px/km · Ecken ${x.ecken} · S-Knicke ${x.s_knicke} · rückwärts ${x.rueckwaerts}`+(x['stränge'].filter(y=>y.s).length?' · S-Knicke in: '+x['stränge'].filter(y=>y.s).map(y=>y.strang).join(', '):'');
+    for(const y of b.children)y.setAttribute('aria-pressed',y.dataset.v===v)};
+  b.innerHTML=V.map(([v,t])=>{const x=d.varianten[v];return `<button data-v="${v}">${r==='konolfingen'?'Konolfingen':'Baden–Limmattal'} · ${t} · ${x.s_knicke} S / ${x.ecken} Ecken</button>`}).join('');
+  b.addEventListener('click',e=>{const y=e.target.closest('button');if(y)zeig(y.dataset.v)});
   zeig('0_30_45');
 }
-fetch('bilder/bilder.json').then(r=>r.json()).then(d=>{
-  tabs('A','tA','iA','mA',d.A);tabs('K','tK','iK','mK',d.K);
-  document.getElementById('a2liste').textContent='Zu wenig Platz in A2: '+d.A.konflikte.map(k=>`${k.zwischen} ${k.ist} statt ${k.noetig} px`).join(' · ');
+Promise.all(['baden_limmattal','konolfingen'].map(r=>fetch(`osm/${r}_osm_test.json`).then(x=>x.json()))).then(([a,k])=>{
+  tabs('baden_limmattal','tA','iA','mA',a);tabs('konolfingen','tK','iK','mK',k);
+  const P=[['Würenlos','nach Killwangen',a,'Würenlos','Killwangen-Spreitenbach','rechts unten (Ostkopf)'],
+           ['Mellingen','Nationalbahn (Baden Oberstadt)',a,'Mellingen','Baden Oberstadt','links (Seite Mägenwil)'],
+           ['Baden Oberstadt','nach Wettingen',a,'Baden Oberstadt','Wettingen','beide Linien rechts (Spitzkehre)'],
+           ['Langacher (Spw)','Heitersberg nach Killwangen',a,'Langacher (Spw)','Killwangen-Spreitenbach','Punkt mit Knick'],
+           ['Konolfingen','Linie 430 Hasle',k,'Konolfingen','Grosshöchstetten','rechts oben'],
+           ['Konolfingen','Linie 430 Thun',k,'Konolfingen','Oberdiessbach','links unten']];
+  const sx={L:'links',R:'rechts'};
+  document.getElementById('ports').innerHTML=P.map(([b,l,d,blk,z,h])=>{const p=(d.bloecke[blk]?.ports||[]).find(x=>x.ziel===z);
+    return `<tr><td>${esc(b)}</td><td>${esc(l)}</td><td>${p?esc(`${sx[p.seite]} ${p.lage}, ${p.winkel_osm}° in OSM`):'–'}</td><td>${esc(h)}</td></tr>`}).join('');
 }).catch(()=>{});
 const ABW=[
  ['Baden–Limmattal','Mägenwil','zwei Blöcke: die einzelne Weiche West liegt 1,2 km vor dem Bahnhof','ein Fenster Mägenwil'],

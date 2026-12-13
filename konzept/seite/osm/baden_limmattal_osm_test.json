@@ -1,0 +1,631 @@
+{
+ "region": "baden_limmattal",
+ "massstab_px_km": 274,
+ "bloecke": {
+  "Langacher (Spw)": {
+   "achse_grad": 13,
+   "laenge_px": 91,
+   "gleise": 2,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": -1,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Mellingen"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": -4,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Killwangen-Spreitenbach"
+    }
+   ]
+  },
+  "Würenlos": {
+   "achse_grad": 5,
+   "laenge_px": 130,
+   "gleise": 2,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "unten",
+     "gleise": 1,
+     "winkel_osm": -22,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Killwangen-Spreitenbach"
+    },
+    {
+     "seite": "L",
+     "lage": "oben",
+     "gleise": 1,
+     "winkel_osm": 29,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Wettingen"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": -5,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Strangwechsel"
+    }
+   ]
+  },
+  "Baden": {
+   "achse_grad": -71,
+   "laenge_px": 145,
+   "gleise": 5,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "unten",
+     "gleise": 2,
+     "winkel_osm": -53,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Turgi"
+    },
+    {
+     "seite": "R",
+     "lage": "unten",
+     "gleise": 2,
+     "winkel_osm": -38,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Wettingen"
+    }
+   ]
+  },
+  "Turgi": {
+   "achse_grad": -25,
+   "laenge_px": 168,
+   "gleise": 6,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "oben",
+     "gleise": 1,
+     "winkel_osm": 34,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "L",
+     "lage": "unten",
+     "gleise": 1,
+     "winkel_osm": -25,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "L",
+     "lage": "unten",
+     "gleise": 1,
+     "winkel_osm": -25,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "L",
+     "lage": "unten",
+     "gleise": 1,
+     "winkel_osm": -27,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": -4,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Baden"
+    }
+   ]
+  },
+  "Wettingen": {
+   "achse_grad": -40,
+   "laenge_px": 155,
+   "gleise": 8,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 1,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Baden Oberstadt"
+    },
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": 1,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Baden"
+    },
+    {
+     "seite": "R",
+     "lage": "oben",
+     "gleise": 1,
+     "winkel_osm": 47,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Würenlos"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": -1,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Killwangen-Spreitenbach"
+    }
+   ]
+  },
+  "Mellingen": {
+   "achse_grad": 10,
+   "laenge_px": 157,
+   "gleise": 3,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": 13,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Mägenwil"
+    },
+    {
+     "seite": "R",
+     "lage": "oben",
+     "gleise": 1,
+     "winkel_osm": 45,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Baden Oberstadt"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": 4,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Langacher (Spw)"
+    }
+   ]
+  },
+  "Killwangen-Spreitenbach": {
+   "achse_grad": -31,
+   "laenge_px": 182,
+   "gleise": 8,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 16,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Würenlos"
+    },
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 2,
+     "winkel_osm": 17,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Wettingen"
+    },
+    {
+     "seite": "L",
+     "lage": "unten",
+     "gleise": 2,
+     "winkel_osm": -27,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Langacher (Spw)"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 5,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 3,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 2,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 3,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 4,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    }
+   ]
+  },
+  "Mägenwil": {
+   "achse_grad": 23,
+   "laenge_px": 70,
+   "gleise": 2,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 1,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": -2,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Rand"
+    },
+    {
+     "seite": "R",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": 0,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Mägenwil"
+    }
+   ]
+  },
+  "Baden Oberstadt": {
+   "achse_grad": -25,
+   "laenge_px": 95,
+   "gleise": 2,
+   "ports": [
+    {
+     "seite": "L",
+     "lage": "mitte",
+     "gleise": 1,
+     "winkel_osm": -12,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Mellingen"
+    },
+    {
+     "seite": "R",
+     "lage": "unten",
+     "gleise": 1,
+     "winkel_osm": -26,
+     "rueckwaerts_in_osm": false,
+     "ziel": "Wettingen"
+    }
+   ]
+  }
+ },
+ "varianten": {
+  "0": {
+   "ecken": 19,
+   "s_knicke": 4,
+   "rueckwaerts": 0,
+   "stränge": [
+    {
+     "strang": "Wettingen–Baden",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      -44,
+      14
+     ]
+    },
+    {
+     "strang": "Turgi–Baden",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      7,
+      -52
+     ]
+    },
+    {
+     "strang": "Mägenwil–Mellingen",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -20,
+      -20
+     ]
+    },
+    {
+     "strang": "Baden Oberstadt–Mellingen",
+     "ecken": 3,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      97,
+      -10,
+      -52
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Langacher (Spw)",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      11,
+      33
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Wettingen",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      -24,
+      21,
+      -6
+     ]
+    },
+    {
+     "strang": "Mägenwil–Mägenwil",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -34,
+      7
+     ]
+    },
+    {
+     "strang": "Würenlos–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      19
+     ]
+    },
+    {
+     "strang": "Würenlos–Wettingen",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -38,
+      -8
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Würenlos",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -85,
+      -58
+     ]
+    },
+    {
+     "strang": "Baden Oberstadt–Wettingen",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      -29,
+      14
+     ]
+    }
+   ]
+  },
+  "0_30": {
+   "ecken": 16,
+   "s_knicke": 3,
+   "rueckwaerts": 0,
+   "stränge": [
+    {
+     "strang": "Wettingen–Baden",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      -44,
+      14
+     ]
+    },
+    {
+     "strang": "Turgi–Baden",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      6,
+      -22
+     ]
+    },
+    {
+     "strang": "Mägenwil–Mellingen",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -20,
+      -20
+     ]
+    },
+    {
+     "strang": "Baden Oberstadt–Mellingen",
+     "ecken": 3,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      97,
+      -11,
+      -21
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Langacher (Spw)",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      11,
+      33
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Wettingen",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      -24,
+      21,
+      -6
+     ]
+    },
+    {
+     "strang": "Würenlos–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      19
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Würenlos",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -86,
+      -27
+     ]
+    },
+    {
+     "strang": "Baden Oberstadt–Wettingen",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      3,
+      12
+     ]
+    }
+   ]
+  },
+  "0_30_45": {
+   "ecken": 14,
+   "s_knicke": 3,
+   "rueckwaerts": 0,
+   "stränge": [
+    {
+     "strang": "Wettingen–Baden",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      -44,
+      14
+     ]
+    },
+    {
+     "strang": "Mägenwil–Mellingen",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -20,
+      -20
+     ]
+    },
+    {
+     "strang": "Baden Oberstadt–Mellingen",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      97,
+      -11,
+      -6
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Langacher (Spw)",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      11,
+      33
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Wettingen",
+     "ecken": 2,
+     "s": 1,
+     "rueck": 0,
+     "drehung": [
+      -24,
+      21,
+      -6
+     ]
+    },
+    {
+     "strang": "Würenlos–Strangwechsel",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      19
+     ]
+    },
+    {
+     "strang": "Killwangen-Spreitenbach–Würenlos",
+     "ecken": 2,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      -87,
+      -11
+     ]
+    },
+    {
+     "strang": "Baden Oberstadt–Wettingen",
+     "ecken": 1,
+     "s": 0,
+     "rueck": 0,
+     "drehung": [
+      3,
+      12
+     ]
+    }
+   ]
+  }
+ }
+}

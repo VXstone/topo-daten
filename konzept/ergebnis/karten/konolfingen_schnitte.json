@@ -1,0 +1,240 @@
+{
+ "region": "konolfingen",
+ "parameter": {
+  "ruhe_px": 120.0,
+  "ruhe_m": 582,
+  "quer_m": 60.0,
+  "anschluss_m": 1500.0
+ },
+ "bloecke": 5,
+ "je_art": {
+  "bahnhof": 5
+ },
+ "strangwechsel": 3,
+ "angehaengt": [],
+ "heute": 0,
+ "zusammengelegt": [],
+ "geteilt": {},
+ "neu": [
+  {
+   "block": "254419390",
+   "art": "bahnhof",
+   "name": "Grosshöchstetten",
+   "weichen": 2,
+   "heute": {},
+   "ohne_fenster": 2
+  },
+  {
+   "block": "1866974722",
+   "art": "bahnhof",
+   "name": "Konolfingen",
+   "weichen": 29,
+   "heute": {},
+   "ohne_fenster": 29
+  },
+  {
+   "block": "3226428875",
+   "art": "bahnhof",
+   "name": "Biglen",
+   "weichen": 3,
+   "heute": {},
+   "ohne_fenster": 3
+  },
+  {
+   "block": "305462295",
+   "art": "bahnhof",
+   "name": "Bowil",
+   "weichen": 1,
+   "heute": {},
+   "ohne_fenster": 1
+  },
+  {
+   "block": "4692970099",
+   "art": "bahnhof",
+   "name": "Oberdiessbach",
+   "weichen": 2,
+   "heute": {},
+   "ohne_fenster": 2
+  }
+ ],
+ "halte": [
+  "Tägertschi",
+  "Zäziwil",
+  "Stalden i.E."
+ ],
+ "verdacht": [
+  {
+   "abk": "BACH",
+   "name": "Bachtele (Trimstein)",
+   "p": [
+    -4696,
+    2000
+   ],
+   "text": "Betriebspunkt ohne Personenverkehr mitten im Strang (kein Block ≤ 350 m)"
+  }
+ ],
+ "schnitte": 7,
+ "schnitt_liste": [
+  {
+   "p": [
+    -491,
+    3768
+   ],
+   "gleise": 1,
+   "laenge_m": 2287,
+   "px": 227,
+   "enden": [
+    "254419390",
+    "3226428875"
+   ],
+   "von_bis": [
+    "Grosshöchstetten",
+    "Biglen"
+   ]
+  },
+  {
+   "p": [
+    240,
+    1115
+   ],
+   "gleise": 1,
+   "laenge_m": 3495,
+   "px": 290,
+   "enden": [
+    "1866974722",
+    "254419390"
+   ],
+   "von_bis": [
+    "Konolfingen",
+    "Grosshöchstetten"
+   ]
+  },
+  {
+   "p": [
+    -2951,
+    -417
+   ],
+   "gleise": 1,
+   "laenge_m": 2671,
+   "px": 248,
+   "enden": [
+    "('x', 254425241)",
+    "1866974722"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Konolfingen"
+   ]
+  },
+  {
+   "p": [
+    -1274,
+    -2202
+   ],
+   "gleise": 1,
+   "laenge_m": 4392,
+   "px": 333,
+   "enden": [
+    "1866974722",
+    "4692970099"
+   ],
+   "von_bis": [
+    "Konolfingen",
+    "Oberdiessbach"
+   ]
+  },
+  {
+   "p": [
+    519,
+    1103
+   ],
+   "gleise": 2,
+   "laenge_m": 3785,
+   "px": 304,
+   "enden": [
+    "('x', 223403435)",
+    "1866974722"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Konolfingen"
+   ]
+  },
+  {
+   "p": [
+    -4626,
+    916
+   ],
+   "gleise": 2,
+   "laenge_m": 2138,
+   "px": 219,
+   "enden": [
+    "('x', 254425241)",
+    "('x', 254426167)"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Strangwechsel"
+   ]
+  },
+  {
+   "p": [
+    3059,
+    1974
+   ],
+   "gleise": 1,
+   "laenge_m": 2376,
+   "px": 232,
+   "enden": [
+    "('x', 223403435)",
+    "305462295"
+   ],
+   "von_bis": [
+    "Strangwechsel",
+    "Bowil"
+   ]
+  }
+ ],
+ "vergleich": [
+  {
+   "block": "254419390",
+   "art": "bahnhof",
+   "name": "Grosshöchstetten",
+   "weichen": 2,
+   "heute": {},
+   "ohne_fenster": 2
+  },
+  {
+   "block": "1866974722",
+   "art": "bahnhof",
+   "name": "Konolfingen",
+   "weichen": 29,
+   "heute": {},
+   "ohne_fenster": 29
+  },
+  {
+   "block": "3226428875",
+   "art": "bahnhof",
+   "name": "Biglen",
+   "weichen": 3,
+   "heute": {},
+   "ohne_fenster": 3
+  },
+  {
+   "block": "305462295",
+   "art": "bahnhof",
+   "name": "Bowil",
+   "weichen": 1,
+   "heute": {},
+   "ohne_fenster": 1
+  },
+  {
+   "block": "4692970099",
+   "art": "bahnhof",
+   "name": "Oberdiessbach",
+   "weichen": 2,
+   "heute": {},
+   "ohne_fenster": 2
+  }
+ ]
+}
