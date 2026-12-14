@@ -1,0 +1,503 @@
+{
+ "region": "baden_limmattal",
+ "haltepunkte": [
+  "Baden",
+  "Baden Oberstadt",
+  "Dättwil",
+  "Killwangen-Spreitenbach",
+  "Mellingen",
+  "Mägenwil",
+  "Neuenhof",
+  "Otelfingen",
+  "Turgi",
+  "Wettingen",
+  "Würenlos"
+ ],
+ "abschnitte": 11,
+ "g_min": 40.0,
+ "je_D": {
+  "200": {
+   "skelett_fest": {
+    "abstand_min": 0.73,
+    "abstand_max": 1.52,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 18,
+    "richtung_mittel": 3.0,
+    "zu_kurz": [
+     "Mägenwil–Mellingen",
+     "Killwangen-Spreitenbach–Langacher (Spw)",
+     "Killwangen-Spreitenbach–Würenlos",
+     "Baden Oberstadt–Wettingen"
+    ],
+    "bloecke_beruehren": [
+     "Langacher (Spw) / Killwangen-Spreitenbach",
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Mellingen–Langacher (Spw) durch Killwangen-Spreitenbach",
+     "Wettingen–Baden durch Baden Oberstadt",
+     "Baden Oberstadt–Dättwil durch Baden",
+     "Baden Oberstadt–Dättwil durch Wettingen",
+     "Baden Oberstadt–Wettingen durch Baden"
+    ],
+    "reihenfolge_falsch": []
+   },
+   "skelett": {
+    "abstand_min": 0.82,
+    "abstand_max": 1.09,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 30,
+    "richtung_mittel": 4.2,
+    "zu_kurz": [
+     "Mägenwil–Mellingen",
+     "Killwangen-Spreitenbach–Langacher (Spw)"
+    ],
+    "bloecke_beruehren": [
+     "Langacher (Spw) / Killwangen-Spreitenbach",
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Mellingen–Langacher (Spw) durch Killwangen-Spreitenbach",
+     "Wettingen–Baden durch Baden Oberstadt",
+     "Baden Oberstadt–Dättwil durch Baden",
+     "Baden Oberstadt–Dättwil durch Wettingen",
+     "Killwangen-Spreitenbach–Neuenhof durch Langacher (Spw)",
+     "Killwangen-Spreitenbach–Würenlos durch Langacher (Spw)",
+     "Baden Oberstadt–Wettingen durch Baden"
+    ],
+    "reihenfolge_falsch": [
+     "Mellingen / Baden Oberstadt (O/W)"
+    ],
+    "ecken": 23,
+    "s_knicke": 8,
+    "rueckwaerts": 3
+   },
+   "naht": {
+    "abstand_min": 0.82,
+    "abstand_max": 1.74,
+    "abstand_gleich": 4,
+    "abschnitte": 11,
+    "richtung_max": 28,
+    "richtung_mittel": 3.6,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Wettingen–Baden durch Baden Oberstadt",
+     "Baden Oberstadt–Dättwil durch Wettingen"
+    ],
+    "reihenfolge_falsch": [],
+    "naehte": 3,
+    "naehte_durch_block": 0,
+    "gekippt": 2,
+    "kippen_max": 34,
+    "ecken": 24,
+    "s_knicke": 9,
+    "rueckwaerts": 2
+   },
+   "ohne_naht": {
+    "abstand_min": 0.86,
+    "abstand_max": 1.81,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 19,
+    "richtung_mittel": 3.1,
+    "zu_kurz": [],
+    "bloecke_beruehren": [
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Wettingen–Baden durch Baden Oberstadt",
+     "Baden Oberstadt–Wettingen durch Baden"
+    ],
+    "reihenfolge_falsch": [],
+    "ecken": 22,
+    "s_knicke": 8,
+    "rueckwaerts": 1
+   },
+   "naht_liste": [
+    {
+     "strang": "Killwangen-Spreitenbach–Langacher (Spw)",
+     "px": 133,
+     "schraeg": 60,
+     "durch_block": [],
+     "gekippt": [
+      {
+       "strang": "Dättwil–Mellingen",
+       "grad": 34.3,
+       "rand": false
+      }
+     ]
+    },
+    {
+     "strang": "Baden–Baden Oberstadt (Blöcke berühren sich)",
+     "px": 64,
+     "schraeg": 15,
+     "durch_block": [],
+     "gekippt": [
+      {
+       "strang": "Wettingen–Baden",
+       "grad": 7.3,
+       "rand": false
+      }
+     ]
+    },
+    {
+     "strang": "Mägenwil–Mellingen",
+     "px": 3,
+     "schraeg": 0,
+     "durch_block": [],
+     "gekippt": []
+    }
+   ]
+  },
+  "280": {
+   "skelett_fest": {
+    "abstand_min": 0.73,
+    "abstand_max": 1.52,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 18,
+    "richtung_mittel": 3.0,
+    "zu_kurz": [
+     "Killwangen-Spreitenbach–Langacher (Spw)"
+    ],
+    "bloecke_beruehren": [
+     "Langacher (Spw) / Killwangen-Spreitenbach",
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Wettingen–Baden durch Baden Oberstadt"
+    ],
+    "reihenfolge_falsch": []
+   },
+   "skelett": {
+    "abstand_min": 0.82,
+    "abstand_max": 1.09,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 30,
+    "richtung_mittel": 4.2,
+    "zu_kurz": [
+     "Killwangen-Spreitenbach–Langacher (Spw)"
+    ],
+    "bloecke_beruehren": [
+     "Langacher (Spw) / Killwangen-Spreitenbach",
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Mellingen–Langacher (Spw) durch Killwangen-Spreitenbach",
+     "Wettingen–Baden durch Baden Oberstadt",
+     "Baden Oberstadt–Dättwil durch Baden",
+     "Baden Oberstadt–Dättwil durch Wettingen",
+     "Baden Oberstadt–Wettingen durch Baden"
+    ],
+    "reihenfolge_falsch": [
+     "Mellingen / Baden Oberstadt (O/W)"
+    ],
+    "ecken": 22,
+    "s_knicke": 7,
+    "rueckwaerts": 3
+   },
+   "naht": {
+    "abstand_min": 0.82,
+    "abstand_max": 1.49,
+    "abstand_gleich": 4,
+    "abschnitte": 11,
+    "richtung_max": 28,
+    "richtung_mittel": 3.7,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Wettingen–Baden durch Baden Oberstadt",
+     "Baden Oberstadt–Dättwil durch Wettingen"
+    ],
+    "reihenfolge_falsch": [],
+    "naehte": 2,
+    "naehte_durch_block": 0,
+    "gekippt": 2,
+    "kippen_max": 22,
+    "ecken": 23,
+    "s_knicke": 8,
+    "rueckwaerts": 2
+   },
+   "ohne_naht": {
+    "abstand_min": 0.85,
+    "abstand_max": 1.54,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 22,
+    "richtung_mittel": 3.5,
+    "zu_kurz": [],
+    "bloecke_beruehren": [
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Wettingen–Baden durch Baden Oberstadt"
+    ],
+    "reihenfolge_falsch": [],
+    "ecken": 21,
+    "s_knicke": 7,
+    "rueckwaerts": 1
+   },
+   "naht_liste": [
+    {
+     "strang": "Killwangen-Spreitenbach–Langacher (Spw)",
+     "px": 115,
+     "schraeg": 60,
+     "durch_block": [],
+     "gekippt": [
+      {
+       "strang": "Dättwil–Mellingen",
+       "grad": 22.0,
+       "rand": false
+      }
+     ]
+    },
+    {
+     "strang": "Baden–Baden Oberstadt (Blöcke berühren sich)",
+     "px": 52,
+     "schraeg": 0,
+     "durch_block": [],
+     "gekippt": [
+      {
+       "strang": "Wettingen–Baden",
+       "grad": 4.7,
+       "rand": false
+      }
+     ]
+    }
+   ]
+  },
+  "360": {
+   "skelett_fest": {
+    "abstand_min": 0.73,
+    "abstand_max": 1.52,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 18,
+    "richtung_mittel": 3.0,
+    "zu_kurz": [
+     "Killwangen-Spreitenbach–Langacher (Spw)"
+    ],
+    "bloecke_beruehren": [
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Wettingen–Baden durch Baden Oberstadt"
+    ],
+    "reihenfolge_falsch": []
+   },
+   "skelett": {
+    "abstand_min": 0.82,
+    "abstand_max": 1.09,
+    "abstand_gleich": 5,
+    "abschnitte": 11,
+    "richtung_max": 30,
+    "richtung_mittel": 4.2,
+    "zu_kurz": [
+     "Killwangen-Spreitenbach–Langacher (Spw)"
+    ],
+    "bloecke_beruehren": [
+     "Langacher (Spw) / Killwangen-Spreitenbach",
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Mellingen–Langacher (Spw) durch Killwangen-Spreitenbach",
+     "Wettingen–Baden durch Baden Oberstadt",
+     "Baden Oberstadt–Dättwil durch Baden",
+     "Baden Oberstadt–Wettingen durch Baden"
+    ],
+    "reihenfolge_falsch": [
+     "Mellingen / Baden Oberstadt (O/W)"
+    ],
+    "ecken": 19,
+    "s_knicke": 5,
+    "rueckwaerts": 3
+   },
+   "naht": {
+    "abstand_min": 0.82,
+    "abstand_max": 1.35,
+    "abstand_gleich": 4,
+    "abschnitte": 11,
+    "richtung_max": 28,
+    "richtung_mittel": 3.8,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [
+     "Wettingen–Baden durch Baden Oberstadt"
+    ],
+    "reihenfolge_falsch": [],
+    "naehte": 2,
+    "naehte_durch_block": 0,
+    "gekippt": 2,
+    "kippen_max": 15,
+    "ecken": 20,
+    "s_knicke": 6,
+    "rueckwaerts": 2
+   },
+   "ohne_naht": {
+    "abstand_min": 0.84,
+    "abstand_max": 1.39,
+    "abstand_gleich": 4,
+    "abschnitte": 11,
+    "richtung_max": 25,
+    "richtung_mittel": 3.8,
+    "zu_kurz": [],
+    "bloecke_beruehren": [
+     "Baden / Baden Oberstadt"
+    ],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "ecken": 19,
+    "s_knicke": 6,
+    "rueckwaerts": 1
+   },
+   "naht_liste": [
+    {
+     "strang": "Killwangen-Spreitenbach–Langacher (Spw)",
+     "px": 98,
+     "schraeg": 60,
+     "durch_block": [],
+     "gekippt": [
+      {
+       "strang": "Dättwil–Mellingen",
+       "grad": 14.6,
+       "rand": false
+      }
+     ]
+    },
+    {
+     "strang": "Baden–Baden Oberstadt (Blöcke berühren sich)",
+     "px": 40,
+     "schraeg": 0,
+     "durch_block": [],
+     "gekippt": [
+      {
+       "strang": "Wettingen–Baden",
+       "grad": 3.0,
+       "rand": false
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "gewicht_richtung": 2.0,
+ "abwaegung": {
+  "8.0": {
+   "abstand_min": 0.49,
+   "abstand_max": 1.52,
+   "abstand_gleich": 4,
+   "abschnitte": 11,
+   "richtung_max": 10,
+   "richtung_mittel": 1.5,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  },
+  "4.0": {
+   "abstand_min": 0.7,
+   "abstand_max": 1.24,
+   "abstand_gleich": 4,
+   "abschnitte": 11,
+   "richtung_max": 23,
+   "richtung_mittel": 3.3,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  },
+  "2.0": {
+   "abstand_min": 0.82,
+   "abstand_max": 1.09,
+   "abstand_gleich": 5,
+   "abschnitte": 11,
+   "richtung_max": 30,
+   "richtung_mittel": 4.2,
+   "reihenfolge_falsch": [
+    "Mellingen / Baden Oberstadt (O/W)"
+   ],
+   "halt_im_block": []
+  },
+  "1.0": {
+   "abstand_min": 0.94,
+   "abstand_max": 1.04,
+   "abstand_gleich": 10,
+   "abschnitte": 11,
+   "richtung_max": 46,
+   "richtung_mittel": 5.3,
+   "reihenfolge_falsch": [
+    "Baden / Mellingen (O/W)",
+    "Mellingen / Baden Oberstadt (O/W)"
+   ],
+   "halt_im_block": [
+    "Neuenhof in Würenlos"
+   ]
+  },
+  "0.5": {
+   "abstand_min": 0.99,
+   "abstand_max": 1.01,
+   "abstand_gleich": 11,
+   "abschnitte": 11,
+   "richtung_max": 53,
+   "richtung_mittel": 5.8,
+   "reihenfolge_falsch": [
+    "Baden / Mellingen (O/W)",
+    "Mellingen / Baden Oberstadt (O/W)"
+   ],
+   "halt_im_block": [
+    "Neuenhof in Würenlos"
+   ]
+  },
+  "fest": {
+   "abstand_min": 0.73,
+   "abstand_max": 1.52,
+   "abstand_gleich": 5,
+   "abschnitte": 11,
+   "richtung_max": 18,
+   "richtung_mittel": 3.0,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  }
+ },
+ "vorher_osm_test": {
+  "0": {
+   "ecken": 19,
+   "s_knicke": 4,
+   "rueckwaerts": 0
+  },
+  "0_30": {
+   "ecken": 16,
+   "s_knicke": 3,
+   "rueckwaerts": 0
+  },
+  "0_30_45": {
+   "ecken": 14,
+   "s_knicke": 3,
+   "rueckwaerts": 0
+  }
+ }
+}

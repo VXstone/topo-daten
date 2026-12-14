@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Konzept Netzskelett</title>
-<meta name="claude:search" content="Konzepttest für schematische Spurpläne: Netzskelett mit durchgehenden Ein- und Doppelspursträngen, Bahnhöfe als gerade Blöcke darüber, Planhälften verschieben und schräge Abgänge. Bildfolgen für Wettingen–Würenlos–Killwangen und Konolfingen, Karten der Schnitte nach Ruhe und eine Tabelle, wo Topologiefehler entstehen.">
+<meta name="claude:search" content="Konzepttest für schematische Spurpläne: Netzskelett mit durchgehenden Ein- und Doppelspursträngen, Bahnhöfe als gerade Blöcke darüber, gleicher Haltepunkt-Abstand, Nähte (Planhälften verschieben) und schräge Abgänge. Bildfolgen für Wettingen–Würenlos–Killwangen und Konolfingen, Karten der Schnitte nach Ruhe und eine Tabelle, wo Topologiefehler entstehen.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1311);--ink:light-dark(#141816,#e8ece9);--mut:light-dark(#5b625e,#9aa39e);--gr:#00862f;--band:light-dark(#eaf6ee,#13241a);--rot:#d11;--line:light-dark(#dde3df,#2a312d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -29,16 +29,51 @@ nav.scroll{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--li
 @media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
 </style>
 <main>
-<div class="kopf">SK1 · Konzepttest von Hand · Branch <code>konzept-skelett</code> · kein Plan auf main geändert – Overrides unverändert: Handlinien 147 · Override-Schlüssel 372 · nur-hier-Schalter 62 · Schalter ohne Regel 19</div>
+<div class="kopf">SK1 · Konzepttest im Code (ohne Kern) · Branch <code>konzept-skelett</code> · kein Plan auf main geändert – Overrides unverändert: Handlinien 147 · Override-Schlüssel 372 · nur-hier-Schalter 62 · Schalter ohne Regel 19</div>
 <h1>Netzskelett + Bahnhofblöcke: hält das Konzept?</h1>
-<p><b>Kurz:</b> Ohne Handarbeit, alles aus OSM: Blöcke nach Ruhe und Ports aus dem Gleisgraph stimmen an allen Stellen, die von Hand falsch waren. Schräge Abgänge (±30°/±45°) sparen rund ein Viertel der Ecken, beseitigen die S-Knicke aber nur teilweise – die übrigen kommen aus echten Kurven der Linien. Und gut die Hälfte der heutigen Topologiefehler entsteht schon <i>vor</i> dem Zeichnen, im alten Graph.</p>
+<p><b>Neu 14.12. – Nähte und gleicher Haltepunkt-Abstand, im Code getestet:</b> Wo das Netz ein Baum ist (Konolfingen), geht Daniels Bild auf: alle Haltepunkte im gleichen Abstand, zwei kleine Nähte, nichts kippt. In der Schleife Baden–Wettingen–Killwangen–Mellingen geht es nicht auf: gleicher Abstand und Geografie widersprechen sich, und die Nähte lösen nur Längen, nicht Stränge, die durch fremde Bahnhöfe laufen.</p>
+<p><b>Kurz (13.12.):</b> Ohne Handarbeit, alles aus OSM: Blöcke nach Ruhe und Ports aus dem Gleisgraph stimmen an allen Stellen, die von Hand falsch waren. Schräge Abgänge (±30°/±45°) sparen rund ein Viertel der Ecken, beseitigen die S-Knicke aber nur teilweise – die übrigen kommen aus echten Kurven der Linien. Und gut die Hälfte der heutigen Topologiefehler entsteht schon <i>vor</i> dem Zeichnen, im alten Graph.</p>
 <div class="zahlen">
+<div class="zahl"><b>7 / 7</b>Abschnitte Konolfingen im gleichen Abstand, nach Nähten 5 / 7 (max. +7 %)</div>
+<div class="zahl"><b>5 / 11</b>Abschnitte Baden–Limmattal gleich, wenn die Richtungen wie OSM bleiben (0,73–1,52)</div>
+<div class="zahl"><b>+115 px</b>grösste Naht (Killwangen–Langacher), kippt Dättwil–Mellingen um 22°</div>
 <div class="zahl"><b>19 → 14</b>Ecken Baden–Limmattal (nur 0° → ±45°), S-Knicke 4 → 3</div>
 <div class="zahl"><b>11 → 8</b>Ecken Konolfingen, S-Knicke 2 → 1</div>
 <div class="zahl"><b>97 / 184</b>Inventurstellen entstehen schon im alten Graph (mit ID-Schicht)</div>
 <div class="zahl"><b>10 = 10</b>Blöcke nach Ruhe = heutige Fenster Baden–Limmattal (1 Abweichung)</div>
 </div>
-<nav class="scroll"><a href="#c">Skelett + Blöcke aus OSM</a><a href="#b">Schnitte nach Ruhe</a><a href="#a">Topologie alt / Pilot</a><a href="#weiter">Was daraus folgt</a></nav>
+<nav class="scroll"><a href="#d">Nähte + gleicher Abstand</a><a href="#c">Skelett + Blöcke aus OSM</a><a href="#b">Schnitte nach Ruhe</a><a href="#a">Topologie alt / Pilot</a><a href="#weiter">Was daraus folgt</a></nav>
+
+<style>.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--gr);background:var(--bg);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--gr);color:#fff}.tabs button:focus-visible{outline:3px solid #f0a020}#d .bilder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}#d figure{margin:0}#d figcaption{font-size:14px;color:var(--mut);margin-top:4px}.bar{display:flex;align-items:center;gap:8px;font-size:14px}.bar i{display:block;height:12px;background:var(--gr);border-radius:3px}</style>
+<section id="d">
+<h2>(d) Nähte und gleicher Haltepunkt-Abstand – im Code</h2>
+<p>Aufgebaut auf (c): Blöcke, Achsen und Ports aus OSM bleiben. Neu (<code>konzept/naehte.py</code>): <b>1</b> Skelett – jeder Abschnitt von Haltepunkt zu Haltepunkt (Bahnhof oder Halt) soll gleich lang sein (D), die Richtung kommt aus OSM. <b>2</b> Blöcke einsetzen – jedes Stück braucht Platz für die halben Blöcke + 40 px Strecke. <b>3</b> Fehlt Platz: eine gerade <b>Naht</b> quer durch das Stück, alles jenseits rückt um den Fehlbetrag weiter («Planhälfte verschieben»); die Naht darf bis 60° schräg liegen und wird so gewählt, dass sie keinen Block schneidet und andere Stränge möglichst wenig kippt. Zum Vergleich ohne Naht: der Verzug verteilt sich über das ganze Netz. Keine Lage von Hand.</p>
+
+<h3>Gleicher Abstand gegen Geografie (Skelett allein, Baden–Limmattal, D = 280 px)</h3>
+<p>In der Schleife lässt sich nicht beides halten. Je mehr gleich sein soll, desto stärker verbiegen sich die Richtungen – bis Haltepunkte die Seite wechseln.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Richtung</th><th>Abschnitte gleich (±5 %)</th><th>Spanne</th><th>Richtung verbogen bis</th><th>Folgen</th></tr></thead><tbody id="abw_d"></tbody></table></div>
+<div class="bilder">
+<figure><img class="bild" src="naehte/baden_limmattal_skelett_fest.svg" alt="Skelett Richtung fest"><figcaption>Richtung wie OSM: 5 von 11 Abschnitten gleich (rot = weicht ab).</figcaption></figure>
+<figure><img class="bild" src="naehte/baden_limmattal_skelett_gleich.svg" alt="Skelett alle gleich"><figcaption>Alle gleich: Würenlos fällt auf Neuenhof, Baden/Baden Oberstadt und Mellingen tauschen Ost–West.</figcaption></figure>
+</div>
+
+<h3>Blöcke eingesetzt, Nähte gezogen</h3>
+<div class="tabs" id="tD"></div>
+<img class="bild" id="iD" alt="Nähte Baden–Limmattal und Konolfingen">
+<p class="mut" id="mD"></p>
+<div class="scroll"><table class="stack"><thead><tr><th>Region · Stufe</th><th>gleich</th><th>Spanne</th><th>Nähte</th><th>gekippt</th><th>Strang durch fremden Bahnhof</th><th>Ecken / S-Knicke</th></tr></thead><tbody id="stufen"></tbody></table></div>
+
+<h3>Was belastbar ist</h3>
+<ul>
+<li><b>Ohne Schleife geht das Konzept auf</b> (Konolfingen): alle 7 Abschnitte gleich, Blöcke passen bis auf zwei kleine Nähte (+14/+11 px beim Doppelspurende Tägertschi und Zäziwil), nichts kippt, Ecken 9, S-Knick 1 – so gut wie die geografische Fassung (c).</li>
+<li><b>In der Schleife widersprechen sich gleicher Abstand und Geografie.</b> Mit Richtung wie OSM sind nur 5 von 11 Abschnitten gleich; Baden–Wettingen ist kurz, Mellingen–Killwangen lang, und die Schleife muss sich schliessen. Alle 11 gleich geht nur, wenn sich Richtungen bis 53° verbiegen – dann stimmt die Reihenfolge nicht mehr (REGELN: Geografie gibt Reihenfolge und Seite).</li>
+<li><b>Die Naht als «Planhälfte verschieben» funktioniert mechanisch:</b> 2 Nähte, keine schneidet einen Bahnhof, die schräge Naht wird gefunden. Aber jede Naht in der Schleife macht dort den gleichen Abstand wieder ungleich (bis 1,49) und kippt den Strang auf der anderen Seite (Dättwil–Mellingen 22°). Ohne Naht (Verzug verteilt) ist das Ergebnis ähnlich – die Naht bringt in der Schleife keinen Vorteil.</li>
+<li><b>Was Nähte nicht lösen:</b> Stränge, die durch einen fremden Bahnhof laufen (Wettingen–Baden durch Baden Oberstadt, Nationalbahn Baden Oberstadt–Dättwil durch Wettingen). Das ist eine Frage der Reihenfolge und Blockdrehung, nicht der Länge.</li>
+<li><b>Ecken:</b> Mit gleichem Abstand mehr Ecken als mit reiner Geografie (Baden–Limmattal 23 statt 14, S-Knicke 8 statt 3) – der verzerrte Grundriss passt schlechter zu den Blockachsen aus OSM.</li>
+<li><b>Grösseres D hilft wenig:</b> D = 200 / 280 / 360 px: Nähte 3 / 2 / 2, Kippen 34° / 22° / 15°, Ungleichheit bleibt (die Schleife, nicht der Platz ist das Problem).</li>
+</ul>
+<p class="mut">Angenommen, nicht geprüft: Blöcke sind Rahmen mit Gleiszahl aus OSM (nicht die Bahnhofpläne); Strecken zum Planrand nicht gezählt; zwei Blöcke «Mägenwil» als ein Bahnhof gezählt.</p>
+</section>
 
 <style>.paar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:14px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tabs button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--gr);background:var(--bg);color:var(--ink);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--gr);color:#fff}.tabs button:focus-visible{outline:3px solid #f0a020}</style>
 <section id="c">
@@ -84,14 +119,29 @@ nav.scroll{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--li
 <ol>
 <li><b>Topologie-Holung des Piloten übernehmen</b> (Knoten-Graph, Weichenrolle, Perrons): trifft die 97 Stellen, die schon im alten Graph falsch sind.</li>
 <li><b>Schnitte nach Ruhe</b> statt Fenster aus Betriebspunkten: stimmt in Baden–Limmattal mit heute überein, legt in Olten Olten + Olten Hammer zusammen (wie du es erwartet hast) und zeigt Spurwechsel auf offener Strecke als Mini-Blöcke.</li>
-<li><b>Ports und Blockachsen aus OSM</b> (wie in (c)) als Grundlage; schräge Abgänge bis ±45° erlauben – sie sparen Ecken, wo die Linie wirklich abbiegt. Offen bleiben Nähte und gleicher Haltepunkt-Abstand: dafür braucht es den Layout-Schritt im Code.</li>
+<li><b>Ports und Blockachsen aus OSM</b> (wie in (c)) als Grundlage; schräge Abgänge bis ±45° erlauben – sie sparen Ecken, wo die Linie wirklich abbiegt.</li>
+<li><b>Gleicher Haltepunkt-Abstand nur entlang einer Linie, nicht als harte Regel im Netz</b> (aus (d)): auf Ästen ohne Schleife (Konolfingen) trägt er, in Schleifen nur als Wunsch neben der Geografie – sonst kippt die Reihenfolge. Nähte bringen dort keinen Vorteil gegenüber verteiltem Verzug.</li>
+<li><b>Offen für den Entscheid:</b> Stränge durch fremde Bahnhöfe (Wettingen–Baden durch Baden Oberstadt) lösen weder Nähte noch Abstand – das braucht Reihenfolge und Blockdrehung aus dem Skelett.</li>
 </ol>
-<p class="mut">Nicht geprüft: Blöcke sind Rahmen mit Gleiszahl (nicht die Bahnhofpläne); Nähte und gleicher Haltepunkt-Abstand.</p>
+<p class="mut">Nicht geprüft: Blöcke sind Rahmen mit Gleiszahl (nicht die Bahnhofpläne).</p>
 </section>
 </main>
 <script>
 {
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const DD=[['baden_limmattal_naht','Baden–Limmattal · mit Nähten'],['baden_limmattal_ohne_naht','Baden–Limmattal · ohne Naht'],['baden_limmattal_bloecke','Baden–Limmattal · Blöcke ohne Platz'],['konolfingen_naht','Konolfingen · mit Nähten'],['konolfingen_skelett','Konolfingen · Skelett']];
+const MD={baden_limmattal_naht:'D = 280 px. Blau gestrichelt = Naht, Zahl = eingefügter Platz. Rot = Strang läuft hinter den Block zurück.',baden_limmattal_ohne_naht:'Ohne Naht: zu kurze Stücke bekommen ihre Mindestlänge, der Verzug verteilt sich; Baden und Baden Oberstadt berühren sich weiter.',baden_limmattal_bloecke:'Vorher: Blöcke auf dem Skelett ohne Platz – Killwangen/Langacher und Baden/Baden Oberstadt überlappen.',konolfingen_naht:'D = 200 px. Zwei kleine Nähte am Doppelspurende (Tägertschi, Zäziwil), nichts kippt.',konolfingen_skelett:'Skelett allein: alle 7 Abschnitte 1,00.'};
+const tD=document.getElementById('tD'),iD=document.getElementById('iD'),mD=document.getElementById('mD');
+const zeigD=k=>{iD.src='naehte/'+k+'.svg';mD.textContent=MD[k];for(const b of tD.children)b.setAttribute('aria-pressed',b.dataset.k===k)};
+tD.innerHTML=DD.map(([k,t])=>`<button data-k="${k}">${esc(t)}</button>`).join('');tD.addEventListener('click',e=>{const b=e.target.closest('button');if(b)zeigD(b.dataset.k)});zeigD(DD[0][0]);
+Promise.all(['baden_limmattal','konolfingen'].map(r=>fetch('naehte/'+r+'_naehte.json').then(x=>x.json()))).then(([B,K])=>{
+ const A=B.abwaegung,nm={fest:'wie OSM (fest)','8.0':'fast fest','4.0':'stark','2.0':'Mittelweg','1.0':'weich','0.5':'sehr weich'};
+ document.getElementById('abw_d').innerHTML=['fest','8.0','4.0','2.0','1.0','0.5'].map(w=>{const m=A[w];const f=[...m.reihenfolge_falsch,...m.halt_im_block.map(x=>'Halt '+x)];return `<tr><td>${esc(nm[w])}</td><td><span class="bar"><i style="width:${m.abstand_gleich/m.abschnitte*120}px"></i>${m.abstand_gleich} / ${m.abschnitte}</span></td><td>${m.abstand_min.toFixed(2)}–${m.abstand_max.toFixed(2)}</td><td>${m.richtung_max}°</td><td>${f.length?esc(f.join(', ')):'Reihenfolge ok'}</td></tr>`}).join('');
+ const st=[['skelett','Skelett'],['naht','mit Nähten'],['ohne_naht','ohne Naht']];
+ const zeile=(R,r,D)=>st.map(([k,t])=>{const m=r.je_D[D][k];return `<tr><td>${esc(R+' · '+t)}</td><td>${m.abstand_gleich} / ${m.abschnitte}</td><td>${m.abstand_min.toFixed(2)}–${m.abstand_max.toFixed(2)}</td><td>${k==='naht'?m.naehte:'–'}</td><td>${k==='naht'?(m.gekippt?m.gekippt+' (bis '+m.kippen_max+'°)':'0'):'–'}</td><td>${m.strang_durch_block.length?esc(m.strang_durch_block.join('; ')):'keiner'}</td><td>${m.ecken} / ${m.s_knicke}</td></tr>`}).join('');
+ document.getElementById('stufen').innerHTML=zeile('Baden–Limmattal',B,'280')+zeile('Konolfingen',K,'200');
+}).catch(()=>{document.getElementById('stufen').innerHTML='<tr><td colspan="7">Zahlen nicht geladen</td></tr>'});
 const V=[['0','nur 0°'],['0_30','0° / ±30°'],['0_30_45','0° / ±30° / ±45°']];
 function tabs(r,box,img,mut,d){
   const b=document.getElementById(box),i=document.getElementById(img),m=document.getElementById(mut);

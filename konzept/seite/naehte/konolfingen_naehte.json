@@ -1,0 +1,367 @@
+{
+ "region": "konolfingen",
+ "haltepunkte": [
+  "Biglen",
+  "Bowil",
+  "Grosshöchstetten",
+  "Konolfingen",
+  "Oberdiessbach",
+  "Stalden i.E.",
+  "Tägertschi",
+  "Zäziwil"
+ ],
+ "abschnitte": 7,
+ "g_min": 40.0,
+ "je_D": {
+  "200": {
+   "skelett_fest": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.0,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [
+     "Zäziwil–Strangwechsel",
+     "Strangwechsel–Tägertschi"
+    ],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": []
+   },
+   "skelett": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.0,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [
+     "Zäziwil–Strangwechsel",
+     "Strangwechsel–Tägertschi"
+    ],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "ecken": 9,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "naht": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.07,
+    "abstand_gleich": 5,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "naehte": 2,
+    "naehte_durch_block": 0,
+    "gekippt": 0,
+    "kippen_max": 0,
+    "ecken": 9,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "ohne_naht": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.08,
+    "abstand_gleich": 5,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "ecken": 9,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "naht_liste": [
+    {
+     "strang": "Strangwechsel–Tägertschi",
+     "px": 14,
+     "schraeg": 30,
+     "durch_block": [],
+     "gekippt": []
+    },
+    {
+     "strang": "Zäziwil–Strangwechsel",
+     "px": 11,
+     "schraeg": -45,
+     "durch_block": [],
+     "gekippt": []
+    }
+   ]
+  },
+  "280": {
+   "skelett_fest": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.0,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [
+     "Zäziwil–Strangwechsel",
+     "Strangwechsel–Tägertschi"
+    ],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": []
+   },
+   "skelett": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.0,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [
+     "Zäziwil–Strangwechsel",
+     "Strangwechsel–Tägertschi"
+    ],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "ecken": 8,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "naht": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.03,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "naehte": 2,
+    "naehte_durch_block": 0,
+    "gekippt": 0,
+    "kippen_max": 0,
+    "ecken": 8,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "ohne_naht": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.03,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "ecken": 8,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "naht_liste": [
+    {
+     "strang": "Strangwechsel–Tägertschi",
+     "px": 8,
+     "schraeg": 30,
+     "durch_block": [],
+     "gekippt": []
+    },
+    {
+     "strang": "Zäziwil–Strangwechsel",
+     "px": 4,
+     "schraeg": -30,
+     "durch_block": [],
+     "gekippt": []
+    }
+   ]
+  },
+  "360": {
+   "skelett_fest": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.0,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [
+     "Strangwechsel–Tägertschi"
+    ],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": []
+   },
+   "skelett": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.0,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [
+     "Strangwechsel–Tägertschi"
+    ],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "ecken": 8,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "naht": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.0,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "naehte": 1,
+    "naehte_durch_block": 0,
+    "gekippt": 0,
+    "kippen_max": 0,
+    "ecken": 8,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "ohne_naht": {
+    "abstand_min": 1.0,
+    "abstand_max": 1.01,
+    "abstand_gleich": 7,
+    "abschnitte": 7,
+    "richtung_max": 0,
+    "richtung_mittel": 0.0,
+    "zu_kurz": [],
+    "bloecke_beruehren": [],
+    "straenge_kreuzen": [],
+    "halt_im_block": [],
+    "strang_durch_block": [],
+    "reihenfolge_falsch": [],
+    "ecken": 8,
+    "s_knicke": 1,
+    "rueckwaerts": 0
+   },
+   "naht_liste": [
+    {
+     "strang": "Strangwechsel–Tägertschi",
+     "px": 2,
+     "schraeg": 15,
+     "durch_block": [],
+     "gekippt": []
+    }
+   ]
+  }
+ },
+ "gewicht_richtung": 2.0,
+ "abwaegung": {
+  "8.0": {
+   "abstand_min": 1.0,
+   "abstand_max": 1.0,
+   "abstand_gleich": 7,
+   "abschnitte": 7,
+   "richtung_max": 0,
+   "richtung_mittel": 0.0,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  },
+  "4.0": {
+   "abstand_min": 1.0,
+   "abstand_max": 1.0,
+   "abstand_gleich": 7,
+   "abschnitte": 7,
+   "richtung_max": 0,
+   "richtung_mittel": 0.0,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  },
+  "2.0": {
+   "abstand_min": 1.0,
+   "abstand_max": 1.0,
+   "abstand_gleich": 7,
+   "abschnitte": 7,
+   "richtung_max": 0,
+   "richtung_mittel": 0.0,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  },
+  "1.0": {
+   "abstand_min": 1.0,
+   "abstand_max": 1.0,
+   "abstand_gleich": 7,
+   "abschnitte": 7,
+   "richtung_max": 0,
+   "richtung_mittel": 0.0,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  },
+  "0.5": {
+   "abstand_min": 1.0,
+   "abstand_max": 1.0,
+   "abstand_gleich": 7,
+   "abschnitte": 7,
+   "richtung_max": 0,
+   "richtung_mittel": 0.0,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  },
+  "fest": {
+   "abstand_min": 1.0,
+   "abstand_max": 1.0,
+   "abstand_gleich": 7,
+   "abschnitte": 7,
+   "richtung_max": 0,
+   "richtung_mittel": 0.0,
+   "reihenfolge_falsch": [],
+   "halt_im_block": []
+  }
+ },
+ "vorher_osm_test": {
+  "0": {
+   "ecken": 11,
+   "s_knicke": 2,
+   "rueckwaerts": 1
+  },
+  "0_30": {
+   "ecken": 9,
+   "s_knicke": 1,
+   "rueckwaerts": 1
+  },
+  "0_30_45": {
+   "ecken": 8,
+   "s_knicke": 1,
+   "rueckwaerts": 0
+  }
+ }
+}
