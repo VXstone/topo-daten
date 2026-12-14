@@ -113,9 +113,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 8.12.2026 ~22:50 – P0 erledigt, P0T2 angelegt (Daniel 22:43)
-- Daniel will vor dem Entscheid an einer neuen Region testen: Baden–Limmattal (Umfang und Entscheide in `schritte.json` P0T2).
-
 ### 9.12.2026 ~13:00 – P0T2 Region Baden–Limmattal gerechnet, wartet auf Daniels Entscheid (Branch pilot-sat 4a4c487, main nur Doku)
 - Umfang aus OSM (`pilot/region_umfang.py`, Daniel 9.12. «So rechnen»): 16 Betriebspunkte nach SBB-Kürzel, Ränder Turgi/Mägenwil/Killwangen Ost/Otelfingen, RBL aus.
 - `pilot/region.py`: 10 Fenster je mit dem SAT-Kern, Anordnung CP-SAT (45°-Drehung, oktilineare Strecken, Reihenfolge nach Geografie hart ab 800 m).
@@ -175,3 +172,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - (b) Schnitte nach Ruhe (gestaucht ≥ 120 px, quer ≤ 60 m): Baden–Limmattal = heutige Fenster bis auf Mägenwil West; Olten 21 Blöcke (Olten + Hammer eins, Mini-Blöcke Spw).
 - (c) Von Hand: S-Knicke Wettingen–Killwangen 4 → 0 mit ±45°, Konolfingen 430 Ecken 4 → 0; schräger Schnitt: Naht nur durch ruhige Stränge, gekreuzte Stränge kippen (REGELN 4.12).
 - 13.12. ~20:25: Teil (c) war von Hand und hatte falsche Ports (Würenlos, Baden Oberstadt, Mellingen, Langacher, Hinweis Daniel «Bastelkurs») – zurückgezogen. Neu aus OSM (Branch konzept-skelett 947ba59, `konzept/osm_test.py`): Ports und Blockachsen aus dem Gleisgraph stimmen an diesen Stellen; schräge Abgänge bis ±45° sparen Ecken (Baden–Limmattal 19 → 14, Konolfingen 11 → 8), S-Knicke nur 4 → 3 bzw. 2 → 1 (Rest aus echten Kurven). Nähte und gleicher Haltepunkt-Abstand nicht getestet.
+- 14.12. ~15:40: Nähte und gleicher Haltepunkt-Abstand im Code getestet (Branch konzept-skelett 010f42f, `konzept/naehte.py`, Artefakt Abschnitt (d)).
+  Konolfingen (keine Schleife): alle 7 Abschnitte gleich, 2 kleine Nähte, nichts kippt. Baden–Limmattal (Schleife): mit Richtung wie OSM nur 5/11 gleich;
+  alle gleich nur mit bis 53° verbogenen Richtungen und falscher Reihenfolge O/W. Nähte (2, keine durch Block) kippen Dättwil–Mellingen 22°, ohne Naht ähnlich.
+  Ungelöst: Stränge durch fremde Bahnhöfe (Wettingen–Baden durch Baden Oberstadt). Fertig-Bedingung SK1 erfüllt bis auf Daniels Entscheid.
