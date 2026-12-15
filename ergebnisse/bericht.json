@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-12-07 19:52 UTC",
- "lauf": "https://github.com/VXstone/topo-daten/actions/runs/47904427892",
- "code_commit": "644c8b27c49b35cc3768ad5c657e0eae2dffb964",
+ "erzeugt": "2026-12-15 07:56 UTC",
+ "lauf": "https://github.com/VXstone/topo-daten/actions/runs/49492369663",
+ "code_commit": "554faa5351276b450036d9f3d060c407ebe7165c",
  "bahnhoefe": {
   "neuchatel": {
    "ok": true,
@@ -127,10 +127,10 @@
    "qualitaet": {
     "status": "schlechter",
     "schlechter": {
+     "boegen_alle": 1,
      "topo_F": 2
     },
     "besser": {
-     "boegen_alle": -2,
      "netz_W2": -1,
      "regel_G2": -1,
      "regel_G7": -1,
