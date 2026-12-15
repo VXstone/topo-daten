@@ -187,3 +187,10 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Daniel: **Fenster aus Topologie** (REGELN 3.2) und **OSM-Lücken als Ortswissen** (REGELN Abschnitt 6, R27/R27b entfallen).
 - Alter Kern protokolliert jede R27/R27b-Schliessung (`TG1-LUECKE`, Dateien `tg1_luecken.jsonl` auf `ergebnisse`) – Grundlage der Liste `netz/osm_luecken.json`.
 - Chat 2: Reihenfolge in `schritte.json` TG1 «stand»; Messen an den 97 Stellen aus SK1 (a) (`konzept/ergebnis/topo_vergleich.json`, Branch konzept-skelett).
+
+### 15.12.2026 ~14:00 – TG1 Chat 2: Teil (1) erledigt (main 8f6e209), Teil (2) angehalten (Branch tg1-fenster 1900929)
+- (1) OSM-Lücken als Ortswissen (REGELN 6): `netz/osm_luecken.json` 10 Lücken, Schliessung nur aus der Liste, neue = Befund **OZ** (Karte OSM-Verdacht).
+  Lokal Olten/NE/MOB/Vereina/SZU byte-gleich, Gegenprobe ohne Sagliains: offen + OZ. Seite-Lauf 8f6e209: Urteil «veröffentlichbar», keine Planänderung.
+- Messskript `code/tg1_messen.py` (Inventur vorher/nachher ±10 px, 97 Stellen SK1).
+- (2) Fenster aus Topologie (REGELN 3.2) im alten Kern: hilft Solothurn, macht Rothrist (abgenommen) und Onnens schlechter – Stand in `schritte.json`, Bild an Daniel. Nicht auf main.
+
