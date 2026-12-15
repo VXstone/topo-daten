@@ -999,7 +999,6 @@ def _par_run(p):          # längster Abschnitt parallel zur Achse [m] (Gleis st
 # Override "kreuzung": Nebengleise, die an den beiden kreuzenden Strecken hängen, fallen weg (die Kreuzung wird schematisch gezeichnet)
 WEG_SEGS = [sg for sg in segs if sg["way"] in OVR.get("weglassen", [])]
 segs = [sg for sg in segs if sg["way"] not in OVR.get("weglassen", [])]     # Override "weglassen": Ways nicht zeichnen
-_tg1_vor = list(segs)
 if OVR.get("kreuzung") and OVR["kreuzung"].get("ohne_nebengleise", True):
     _kxn = set(ways[OVR["kreuzung"]["a"]["way"]]["nodes"]) | set(ways[OVR["kreuzung"]["b"]["way"]]["nodes"])
     _pax_ = lambda sg: passenger(sg["tags"]) or sg["tags"].get("railway:track_ref") in OVR.get("pax", [])
@@ -1008,32 +1007,6 @@ if OVR.get("kreuzung") and OVR["kreuzung"].get("ohne_nebengleise", True):
         if not _rm: break
         for sg in _rm: _kxn |= {sg["nodes"][0], sg["nodes"][-1]}
         segs = [sg for sg in segs if sg not in _rm]
-# TG1 (Daniel 15.12.2026, Topologie-Holung wie Pilot SAT, REGELN 0.1/1.30): Gleisende-Typ aus dem Graph über OSM-Knoten.
-# Ein gezeichnetes Ende, an dem kein anderes gezeichnetes Stück anschliesst, ist Prellbock (Gleisende in OSM) oder offen
-# (das Gleis läuft in OSM weiter, wurde aber vom Fenster, vom Querabstand oder einer Ausschnitt-Regel abgeschnitten) –
-# offen heisst Abgang (Pfeil/Stummel), nie loses Ende. Ausgenommen: Weglassen von Hand (Override «weglassen»/«kreuzung»).
-_tg1_inz = collections.Counter()
-_tg1_kante = set()
-for sg in segs:
-    _ns = sg["nodes"]; _tg1_inz[_ns[0]] += 1; _tg1_inz[_ns[-1]] += 1
-    for _n in _ns[1:-1]: _tg1_inz[_n] += 2
-    for _a, _b in zip(_ns, _ns[1:]): _tg1_kante.add(frozenset((_a, _b)))
-_tg1_weg = {frozenset((_a, _b)) for sg in WEG_SEGS + [x for x in _tg1_vor if x not in segs] for _a, _b in zip(sg["nodes"], sg["nodes"][1:])}
-if OVR.get("kreuzung"): _tg1_weg |= {frozenset((_a, _b)) for _w in (OVR["kreuzung"]["a"]["way"], OVR["kreuzung"]["b"]["way"]) if _w in ways
-                                     for _a, _b in zip(ways[_w]["nodes"], ways[_w]["nodes"][1:])}
-_tg1_nb = collections.defaultdict(set)
-for _w in ways.values():
-    for _a, _b in zip(_w["nodes"], _w["nodes"][1:]): _tg1_nb[_a].add(_b); _tg1_nb[_b].add(_a)
-TG1_OFFEN = []
-for sg in segs:
-    for _e, _n in ((0, sg["nodes"][0]), (1, sg["nodes"][-1])):
-        if sg["cut%d" % _e] or _tg1_inz[_n] != 1 or ntag.get(_n, {}).get("railway") == "buffer_stop": continue
-        _weiter = [_m for _m in _tg1_nb[_n] if frozenset((_n, _m)) not in _tg1_kante]
-        if not _weiter or any(frozenset((_n, _m)) in _tg1_weg for _m in _weiter): continue
-        TG1_OFFEN.append((sg["way"], _n))
-# Erst beim Zeichnen als Abgang setzen (Lage/Ebenen bleiben unverändert, TG1 «Zeichnen unverändert»), siehe vor der Zeichenschleife
-TG1_N = {_n for _, _n in TG1_OFFEN}
-if TG1_OFFEN: print(f"TG1 Gleisende offen (läuft in OSM weiter): {len(TG1_OFFEN)}", TG1_OFFEN[:12])
 for i, sg in enumerate(segs):
     sg["id"] = i
     p = np.array([SD[n] for n in sg["nodes"]])
@@ -3338,11 +3311,6 @@ arrows = []
 def _xpos_sg(n, s_def, sg):
     if n in LAT_OWN and LAT_OWN[n] != sg["id"] and xs_over.get(n) == LAT_CUT.get(n): return X(SD[n][0])
     return xpos(n, s_def)
-# TG1: offene Gleisenden aus dem Graph (oben) werden hier Abgang – nach der Lage, damit Ebenen und Fenster gleich bleiben
-_tg1_deg = collections.Counter(n_ for sg in segs for n_ in (sg["nodes"][0], sg["nodes"][-1]))
-for sg in segs:
-    for _e, _n in ((0, sg["nodes"][0]), (1, sg["nodes"][-1])):
-        if _n in TG1_N and _tg1_deg[_n] == 1 and not sg["cut%d" % _e]: sg["cut%d" % _e] = True
 for sg in segs:
     n0, n1 = sg["nodes"][0], sg["nodes"][-1]
     x0, x1 = _xpos_sg(n0, sg["s0"], sg), _xpos_sg(n1, sg["s1"], sg)
