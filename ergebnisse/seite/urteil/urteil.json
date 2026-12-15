@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 282 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 13 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9; Sperre SP: 15 (SP1 mob__montbovon, SP1 mob__montreux, SP1 region, SP1 region_mob, SP1 region_szu, SP1 region_vereina, SP1 solothurn, SP1 szu__zurich_giesshubel, SP2 mob__montreux, SP2 region, SP2 region_mob, SP2 region_szu, SP2 solothurn, SP2 szu__zurich_giesshubel)",
+ "zusammenfassung": "Topologie offen 278 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 9 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9; Sperre SP: 11 (SP1 mob__montbovon, SP1 mob__montreux, SP1 region_mob, SP1 region_szu, SP1 region_vereina, SP1 szu__zurich_giesshubel, SP2 mob__montreux, SP2 region_mob, SP2 region_szu, SP2 szu__zurich_giesshubel)",
  "seit": "a19fbbc",
  "geeicht": [
   "GE",
@@ -71,9 +71,9 @@
    "falsch": 0
   },
   "solothurn": {
-   "offen": 34,
+   "offen": 30,
    "ungeeicht": 0,
-   "falsch": 4
+   "falsch": 0
   },
   "szu__zurich_giesshubel": {
    "offen": 13,
@@ -197,7 +197,6 @@
  "plan_geaendert": {
   "region_szu": true,
   "szu__zurich_giesshubel": true,
-  "solothurn": true,
   "mob__montbovon": true,
   "region_mob": true,
   "aarau": false,
@@ -213,10 +212,11 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
+  "region": false,
   "region_ne": false,
   "region_vereina": true,
   "rothrist": false,
+  "solothurn": false,
   "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
@@ -336,16 +336,6 @@
    "bahnhof": "zurich_giesshubel"
   },
   {
-   "schluessel": "solothurn:GS:1449:344",
-   "plan": "solothurn",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 251195474 × 251195487 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1449.4,
-   "y": 343.7,
-   "bahnhof": "solothurn"
-  },
-  {
    "schluessel": "szu__zurich_giesshubel:GS:351:160",
    "plan": "szu__zurich_giesshubel",
    "regel": "GS",
@@ -394,36 +384,6 @@
    "x": 505.2,
    "y": 76.0,
    "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "solothurn:GGk:1115:405",
-   "plan": "solothurn",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1115.0,
-   "y": 405.2,
-   "bahnhof": "solothurn"
-  },
-  {
-   "schluessel": "solothurn:GGk:1384:458",
-   "plan": "solothurn",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1384.1,
-   "y": 458.0,
-   "bahnhof": "solothurn"
-  },
-  {
-   "schluessel": "solothurn:GGk:1363:458",
-   "plan": "solothurn",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1363.2,
-   "y": 458.0,
-   "bahnhof": "solothurn"
   },
   {
    "schluessel": "szu__zurich_giesshubel:GGk:255:200",
@@ -549,16 +509,6 @@
   },
   {
    "sperre": "SP1",
-   "plan": "region",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region",
-   "text": "G0 schlechter als veröffentlicht: GS 4→5, GP 3→4"
-  },
-  {
-   "sperre": "SP1",
    "plan": "region_mob",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
@@ -581,16 +531,6 @@
    "sperre": "SP1",
    "plan": "region_vereina",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "solothurn",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "solothurn",
-   "text": "G0 schlechter als veröffentlicht: GP 0→1"
   },
   {
    "sperre": "SP1",
