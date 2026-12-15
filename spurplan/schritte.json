@@ -147,7 +147,8 @@
     "14./15.12.: Daniel fragt nach dem Weg mit am wenigsten Rabbit Hole und Bastelei; Empfehlung «nur den Unterbau tauschen, kein neues Layout» – Daniel 15.12. 08:46 «ja»",
     "Nicht aus dem Piloten: SAT-Anordnung, Nähte, gleicher Haltepunkt-Abstand, Netzskelett-Kern, Schnitte nach Ruhe (Reserveliste IDEEN_REVIEW)",
     "15.12. ~10:10 (Chat 1): Daniel wählt «Fenster aus Topologie» (zusammenhängende Anlage ganz zeichnen bis zu einer ruhigen Stelle statt d_lim-Schnitt; Pläne dürfen grösser werden) – ersetzt «Fenster bleiben unverändert»; REGELN 3.2",
-    "15.12. ~10:10 (Chat 1): Daniel wählt «Lücken als Ortswissen»: R27/R27b (Lücken nach Geometrie) entfallen, echte Lücken als Liste spurplan/netz/osm_luecken.json, neue Lücken als OSM-Befund; REGELN Abschnitt 6"
+    "15.12. ~10:10 (Chat 1): Daniel wählt «Lücken als Ortswissen»: R27/R27b (Lücken nach Geometrie) entfallen, echte Lücken als Liste spurplan/netz/osm_luecken.json, neue Lücken als OSM-Befund; REGELN Abschnitt 6",
+    "15.12. 14:38 (Chat 2): Daniel – Teil 2 vollständig weiterführen (Fenster aus Topologie, Branch tg1-fenster, + Gleisende-Typ aus dem Graph zusammen); auf main nur ohne neue Inventurzeile in Rothrist/Onnens, sonst Weg A (Fenster zurückstellen, weiter mit Teil 3). Chat 3 erlaubt."
    ],
    "fertig_wenn": "Neuer Graph liefert dem alten Kern alles, was der heutige liefert; Inventur zuerst an den 97 Stellen aus SK1 (a) gemessen, dann für alle Pläne mit ID-Schicht: weniger Stellen, keine neue; Overrides/Handlinien, die nur Holungsfehler flickten, gelöscht; kein abgenommener Plan in der Topologie schlechter (sonst anhalten und Daniel fragen); Basel/Bern/Thun (ohne ID-Schicht) bleiben draussen; jeder Bericht nennt oben die Kennzahlen wie T0; höchstens zwei Chats, danach T0 nach Fehlerart auf dem neuen Graph",
    "plaene": [
