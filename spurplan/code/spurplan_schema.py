@@ -892,8 +892,44 @@ _linie_abgang()
 # seitlich weiter reichen als die Hauptgleise, damit kurze Anlagen ganz gezeichnet werden statt als Pfeil
 _NEBEN_N = {n for w in ways.values() if w["tags"].get("service") in ("spur", "siding", "yard") for n in w["nodes"]} \
     if CFG.get("d_lim_neben") else set()
+# REGELN 3.2 «Fenster aus Topologie» (TG1, Daniel 15.12.2026): eine zusammenhängende Anlage wird ganz gezeichnet statt nach
+# Querabstand (d_lim) mitten in der Anlage abgeschnitten. Anlage = alle Knoten ausserhalb des Querabstands, die über Gleise
+# zusammenhängen und an das Fenster anschliessen, solange keiner das Fenster längs verlässt (s_min…s_max), keiner am
+# Datenrand liegt, keiner hinter einem Linienabgang (2.15) und kein Streckengleis (ohne service) darin liegt – eine Anlage
+# besteht aus Nebengleisen – und keiner weiter als den doppelten Querabstand von der Achse liegt (eine abgesetzte Industrieanlage wie
+# Rothrist Nord, 386 m, bleibt Abgang). Was weiterführt (Strecke zu einem anderen Ort, Solothurn Linie 421), bleibt Abgang.
+def _anlagen_fenster():
+    def _in0(n_):
+        if n_ in _LINIE_WEG or n_ not in SD: return False
+        s_, d_ = SD[n_]
+        if n_ in _NEBEN_N: return CFG["s_min"] <= s_ <= CFG["s_max"] and abs(d_) <= max(d_lim_at(s_), CFG["d_lim_neben"])
+        return CFG["s_min"] <= s_ <= CFG["s_max"] and abs(d_) <= d_lim_at(s_)
+    nb_ = collections.defaultdict(set); strecke_ = set()
+    for w_ in ways.values():
+        for a_, b_ in zip(w_["nodes"], w_["nodes"][1:]): nb_[a_].add(b_); nb_[b_].add(a_)
+        if passenger(w_["tags"]): strecke_.update(w_["nodes"])
+    innen = {n_ for n_ in nb_ if _in0(n_)}
+    gesehen, aus = set(), set()
+    for st_ in [m_ for n_ in innen for m_ in nb_[n_] if m_ not in innen]:
+        if st_ in gesehen: continue
+        comp, todo, ok = {st_}, [st_], True
+        while todo:
+            q_ = todo.pop()
+            if q_ not in SD or q_ in _LINIE_WEG or q_ in strecke_ or at_data_edge(q_) or not (CFG["s_min"] <= SD[q_][0] <= CFG["s_max"]) \
+                    or abs(SD[q_][1]) > 2 * d_lim_at(SD[q_][0]): ok = False
+            for m_ in nb_[q_]:
+                if m_ not in innen and m_ not in comp: comp.add(m_); todo.append(m_)
+        gesehen |= comp
+        if ok:
+            aus |= comp
+            if os.environ.get("ANLDBG"):
+                print("ANLAGE", len(comp), "Knoten, quer bis", round(max(abs(SD[q_][1]) for q_ in comp)), "m, s", round(min(SD[q_][0] for q_ in comp)), "…", round(max(SD[q_][0] for q_ in comp)))
+    if aus: print(f"REGELN 3.2 Fenster aus Topologie: {len(aus)} Knoten geschlossener Anlagen ganz im Plan")
+    return aus
+_ANLAGE_N = _anlagen_fenster()
 def inside(n):
     if n in _LINIE_WEG: return False
+    if n in _ANLAGE_N: return True
     s, d = SD[n]
     if n in _NEBEN_N: return CFG["s_min"] <= s <= CFG["s_max"] and abs(d) <= max(d_lim_at(s), CFG["d_lim_neben"])
     return CFG["s_min"] <= s <= CFG["s_max"] and abs(d) <= d_lim_at(s)
@@ -4128,7 +4164,9 @@ if RU.get("r45", True):
                     yt = min((ya, yb), key=lambda v: abs(v - y_n)) if not _gab else max((ya, yb), key=lambda v: (ly - y_n) * (v - y_n))
                     if abs(yt - y_n) < 0.25 * CFG["lane_px"] or _gab:
                         # Gabel am Ende der Schrägen: Ast läuft als Gerade vom End-Gleis weiter (Thun Ost: "als Gerade vom Gleis 4 her")
-                        ux, uy = lx - ex, ly - ey; Lu = math.hypot(ux, uy); ux, uy = ux / Lu, uy / Lu
+                        ux, uy = lx - ex, ly - ey; Lu = math.hypot(ux, uy)
+                        if Lu < 1e-9: continue          # Schräge ohne Länge (TG1: grösseres Fenster, Solothurn)
+                        ux, uy = ux / Lu, uy / Lu
                         xc = ex + (yt - ey) * ux / uy; r_ = 7.0; x0_ = min(xline(yt), xc - r_)
                         rest_ = d0[m_.end(7):]
                         _dup = [g_ for g_ in _GABEL if abs(g_[1] - yt) < 1 and abs(g_[0] - xc) < 10 and g_[2] == (uy > 0)]
@@ -4147,7 +4185,9 @@ if RU.get("r45", True):
                         y_s = y_n
                         for yd_ in _yd:
                             if abs(y_s - yd_) < _dmin: y_s = yd_ + (1 if y_s >= yd_ else -1) * _dmin
-                        ux, uy = lx - ex, ly - ey; Lu = math.hypot(ux, uy); ux, uy = ux / Lu, uy / Lu
+                        ux, uy = lx - ex, ly - ey; Lu = math.hypot(ux, uy)
+                        if Lu < 1e-9: continue
+                        ux, uy = ux / Lu, uy / Lu
                         xn_ = xline(y_s); xd_ = ex + (y_s - ey) * ux / uy if abs(uy) > 0.1 else ex
                         dxs_ = 1 if xd_ >= xn_ else -1
                         r_ = max(1.0, min(5.0, abs(xd_ - xn_)))
