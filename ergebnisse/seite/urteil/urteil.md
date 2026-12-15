@@ -1,6 +1,13 @@
-# Urteil AS – veröffentlichbar
+# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9
+Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9; Sperre SP: 2 (SP1 region, SP2 region)
+
+## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
+
+| Sperre | Plan | Text |
+|---|---|---|
+| SP1 | region | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP2 | region | G0 schlechter als veröffentlicht: GS 4→5, GP 3→4 |
 
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (9) – Prüfung anpassen, nicht Daniel fragen (7.12.)

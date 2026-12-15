@@ -20,7 +20,7 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 4 ↓8 | 13 ↓22 | 2 | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
+| region | 5 ↓8 | 13 ↓22 | 2 | **4** (Basis 3) | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
@@ -37,6 +37,11 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
+- **region** GP: 3 → 4
+  - 40.6/747.5: Pfeil zeigt innert 15 px auf ein Gleis
+  - 32.7/142.7: Pfeil zeigt innert 15 px auf ein Gleis
+  - 3411.3/-519.2: Pfeilspitze 4.4 px neben einem Gleis (< ½ Ebene)
+  - 3469.0/-522.4: Pfeil zeigt innert 15 px auf ein Gleis
 - **region_mob** GT: 0 → 1
   - -3462.1/836.0: Treppe, Versatz 97.3 px
 - **region_vereina** GS: 1 → 2

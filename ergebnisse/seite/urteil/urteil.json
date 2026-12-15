@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9; Sperre SP: 2 (SP1 region, SP2 region)",
  "seit": "a19fbbc",
  "geeicht": [
   "GE",
@@ -209,7 +209,7 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
+  "region": true,
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
@@ -319,7 +319,18 @@
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [],
- "sperre_sp": [],
+ "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region",
+   "text": "G0 schlechter als veröffentlicht: GS 4→5, GP 3→4"
+  }
+ ],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }

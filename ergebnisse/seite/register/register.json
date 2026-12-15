@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "bfee62372bc818e09693012f56201e1f058216bc",
- "seite_commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+ "code_stand": "554faa5351276b450036d9f3d060c407ebe7165c",
+ "seite_commit": "554faa5351276b450036d9f3d060c407ebe7165c",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1922,10 +1922,10 @@
    "name": "Region Olten",
    "gruppe": "Region",
    "region": "olten",
-   "fingerabdruck": "537ffb8afe5a",
+   "fingerabdruck": "66be53d699b0",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1938,7 +1938,7 @@
    "fingerabdruck": "c08fedb3a22a",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2059,7 +2059,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "solothurn": {
    "key": "solothurn",
@@ -2082,7 +2082,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "olten": {
    "key": "olten",
@@ -2092,7 +2092,7 @@
    "fingerabdruck": "9f1c7f365961",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
    "art": "code",
    "abk": [
     "OL",
@@ -2112,7 +2112,7 @@
    "fingerabdruck": "61556ba67c69",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
    "art": "code",
    "abk": [
     "OLH"
@@ -2131,7 +2131,7 @@
    "fingerabdruck": "9061f14aee6c",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
    "art": "code",
    "abk": [
     "RTR"
@@ -2150,7 +2150,7 @@
    "fingerabdruck": "90d5bdf38476",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
    "art": "code",
    "abk": [
     "ZF",
@@ -2170,7 +2170,7 @@
    "fingerabdruck": "8c870a1e053c",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "d7a76a65bf369fdfe870d477fba344eb4dd475fb",
+   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
    "art": "code",
    "abk": [
     "AA",
@@ -2245,7 +2245,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "murten": {
    "key": "murten",
