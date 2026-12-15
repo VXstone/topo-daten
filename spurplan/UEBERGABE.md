@@ -92,6 +92,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - [x] **SK1 Konzepttest Netzskelett + Bahnhofblöcke** (Daniel 12.12.) – erledigt 15.12.; Ergebnis Artefakt «Konzept Netzskelett», Branch
   `konzept-skelett`, Entscheid → TG1.
 - [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
+  **Seit 15.12. Chat 1: auch das Fenster kommt aus der Topologie (REGELN 3.2), OSM-Lücken als Ortswissen (REGELN Abschnitt 6) – Reihenfolge für Chat 2 in `schritte.json` «stand».**
   Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
   Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
   (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
@@ -179,3 +180,10 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Ungelöst: Stränge durch fremde Bahnhöfe (Wettingen–Baden durch Baden Oberstadt). Fertig-Bedingung SK1 erfüllt bis auf Daniels Entscheid.
 - 15.12. 08:46: SK1 abgeschlossen. Daniel entscheidet für Schritt **TG1** vor T0 (nur Topologie-Holung tauschen, Zeichnen unverändert);
   gleicher Haltepunkt-Abstand, Nähte, Netzskelett-Kern, Schnitte nach Ruhe auf die Reserveliste (IDEEN_REVIEW «Aus dem Pilot SAT»).
+
+### 15.12.2026 ~10:15 – TG1 Chat 1: erster Versuch zurückgenommen, zwei Entscheide (main 8e3a55d + Protokoll, Versuch Branch tg1-versuch)
+- Versuch «Gleisende-Typ aus dem Graph» allein (offenes Ende → Abgang nach der Lage): Inventur 8 weg, 13 neu; Giesshübel-Depot GP 0→8, GS 3→10
+  (alte Stummel mitten in der Anlage zeigen ins Nachbargleis). Sperre AS/SP → zurückgenommen, nicht veröffentlicht (Seite bleibt v205).
+- Daniel: **Fenster aus Topologie** (REGELN 3.2) und **OSM-Lücken als Ortswissen** (REGELN Abschnitt 6, R27/R27b entfallen).
+- Alter Kern protokolliert jede R27/R27b-Schliessung (`TG1-LUECKE`, Dateien `tg1_luecken.jsonl` auf `ergebnisse`) – Grundlage der Liste `netz/osm_luecken.json`.
+- Chat 2: Reihenfolge in `schritte.json` TG1 «stand»; Messen an den 97 Stellen aus SK1 (a) (`konzept/ergebnis/topo_vergleich.json`, Branch konzept-skelett).

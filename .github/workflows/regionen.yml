@@ -40,7 +40,7 @@ jobs:
         run: |
           R="${{ github.event.inputs.region }}"
           if [ -z "$R" ]; then R=$(ls spurplan/regionen); fi
-          for r in $R; do python3 spurplan/code/region_lauf.py "$r" --daten schweiz_bahn.json.gz; mkdir -p ergebnisse/region_$r; { lscpu | grep "Model name"; python3 -c "import numpy; numpy.show_runtime()" 2>&1 | grep -iE "architecture|internal_api"; } > ergebnisse/region_$r/umgebung.txt 2>&1 || true; done
+          for r in $R; do mkdir -p ergebnisse/region_$r; TG1_LUECKEN="$PWD/ergebnisse/region_$r/tg1_luecken.jsonl" python3 spurplan/code/region_lauf.py "$r" --daten schweiz_bahn.json.gz; { lscpu | grep "Model name"; python3 -c "import numpy; numpy.show_runtime()" 2>&1 | grep -iE "architecture|internal_api"; } > ergebnisse/region_$r/umgebung.txt 2>&1 || true; done
       - name: Ergebnisse auf Branch «ergebnisse» (nur die Regionsordner ersetzen)
         if: always()
         run: |

@@ -145,13 +145,16 @@
    "ziel": "Den Gleisgraph für den alten Kern so holen wie der Pilot SAT (Branch pilot-sat): Verbindungen über OSM-Knoten statt Geometrie, Weichen mit Anfang/Ästen und Gleisenden vollständig, Kreuzungen/DKW, OSM-ID je Linie; dazu Ports und Blockachsen aus OSM (SK1 Teil c). Ziel: die Inventurstellen, die schon beim Holen der Topologie entstehen (SK1 Teil a: 97 von 184 mit ID-Schicht), verschwinden ohne Override. Zeichnen (Lage, Ebenen, Rundungen, Perrons, Gleisnummern) und Fenster bleiben unverändert.",
    "entscheide": [
     "14./15.12.: Daniel fragt nach dem Weg mit am wenigsten Rabbit Hole und Bastelei; Empfehlung «nur den Unterbau tauschen, kein neues Layout» – Daniel 15.12. 08:46 «ja»",
-    "Nicht aus dem Piloten: SAT-Anordnung, Nähte, gleicher Haltepunkt-Abstand, Netzskelett-Kern, Schnitte nach Ruhe (Reserveliste IDEEN_REVIEW)"
+    "Nicht aus dem Piloten: SAT-Anordnung, Nähte, gleicher Haltepunkt-Abstand, Netzskelett-Kern, Schnitte nach Ruhe (Reserveliste IDEEN_REVIEW)",
+    "15.12. ~10:10 (Chat 1): Daniel wählt «Fenster aus Topologie» (zusammenhängende Anlage ganz zeichnen bis zu einer ruhigen Stelle statt d_lim-Schnitt; Pläne dürfen grösser werden) – ersetzt «Fenster bleiben unverändert»; REGELN 3.2",
+    "15.12. ~10:10 (Chat 1): Daniel wählt «Lücken als Ortswissen»: R27/R27b (Lücken nach Geometrie) entfallen, echte Lücken als Liste spurplan/netz/osm_luecken.json, neue Lücken als OSM-Befund; REGELN Abschnitt 6"
    ],
    "fertig_wenn": "Neuer Graph liefert dem alten Kern alles, was der heutige liefert; Inventur zuerst an den 97 Stellen aus SK1 (a) gemessen, dann für alle Pläne mit ID-Schicht: weniger Stellen, keine neue; Overrides/Handlinien, die nur Holungsfehler flickten, gelöscht; kein abgenommener Plan in der Topologie schlechter (sonst anhalten und Daniel fragen); Basel/Bern/Thun (ohne ID-Schicht) bleiben draussen; jeder Bericht nennt oben die Kennzahlen wie T0; höchstens zwei Chats, danach T0 nach Fehlerart auf dem neuen Graph",
    "plaene": [
     "*"
    ],
-   "leitplanken": "Kein neuer Schalter, keine Ausnahme, keine Ortsregel; Code-Übernahme aus pilot/ nur der Holung (nicht pilot/sat_layout.py); ändert sich ein Plan sichtbar ausserhalb einer Topologie-Verbesserung, anhalten und Daniel fragen (CLAUDE.md 7)"
+   "leitplanken": "Kein neuer Schalter, keine Ausnahme, keine Ortsregel; Code-Übernahme aus pilot/ nur der Holung (nicht pilot/sat_layout.py); ändert sich ein Plan sichtbar ausserhalb einer Topologie-Verbesserung, anhalten und Daniel fragen (CLAUDE.md 7)",
+   "stand": "15.12. Chat 1: Versuch «Gleisende-Typ aus dem Graph» allein (Branch tg1-versuch 554faa5) – 8 Stellen weg, 13 neu (Giesshübel GP 0→8, GS 3→10: Abgang mitten in der Anlage zeigt ins Nachbargleis), auf main zurückgenommen (8e3a55d). Daniel entscheidet Fenster aus Topologie und Lücken als Ortswissen. Alter Kern protokolliert jede R27/R27b-Schliessung (TG1-LUECKE → ergebnisse/tg1_luecken.jsonl, seite/tg1_luecken.jsonl, region_*/tg1_luecken.jsonl). Chat 2: (1) Liste osm_luecken.json aus dem Protokoll, R27/R27b nur noch aus der Liste (Pläne byte-gleich); (2) Fenster aus Topologie + Gleisende-Typ aus dem Graph; (3) Weichenrolle/Verbindung nach OSM-Knoten (HT2/HT3/HT5, 12 Stellen); (4) HT8b Weiche an keinem Ort (8). Messung je Teil an den 97 Stellen (Skript-Idee: Inventur vorher/nachher je Plan+Regel+Lage ±10 px)."
   },
   {
    "nr": "T0",

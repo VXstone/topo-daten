@@ -20,6 +20,7 @@ env:
   OMP_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
   PYTHONHASHSEED: "0"
+  TG1_LUECKEN: "${{ github.workspace }}/ergebnisse/tg1_luecken.jsonl"
 jobs:
   bauen:
     runs-on: ubuntu-24.04

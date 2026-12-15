@@ -355,6 +355,14 @@ if CFG.get("hauptgleis_funktion", False):
         t_ = dict(ways[wid]["tags"]); t_["_service"] = t_.pop("service"); ways[wid] = dict(ways[wid], tags=t_)
     if _neu_h: print("Hauptgleis aus Funktion:", sorted(_neu_h))
 
+def _tg1_luecke(d_):         # TG1 (15.12.): Protokoll der geometrischen Lückenschliessungen, Grundlage der Ortswissen-Liste
+    d_ = dict(d_, plan=key, hauptgleise=bool(getattr(ARGS, "hauptgleise", False)), ll=list(LL.get(d_["ende"], ())) if "LL" in globals() else None)
+    print("TG1-LUECKE", json.dumps(d_))
+    if os.environ.get("TG1_LUECKEN"):
+        try:
+            os.makedirs(os.path.dirname(os.environ["TG1_LUECKEN"]) or ".", exist_ok=True)
+            with open(os.environ["TG1_LUECKEN"], "a") as f_: f_.write(json.dumps(d_) + "\n")
+        except OSError as e_: print("TG1-LUECKE nicht geschrieben:", e_)
 # Regel 27: OSM-Lücken schliessen - offenes Gleisende ohne Prellbock, das < 6 m neben einem Knoten
 # eines anderen Gleises liegt, wird mit diesem verbunden (Rothrist Gl. 1 endete 4,6 m vor der Weiche)
 _deg = collections.Counter(n for w in ways.values() for n in w["nodes"])
@@ -377,6 +385,8 @@ if _ends and CFG["rules"].get("r27", True):
             _pv = w["nodes"][k - 1] if k == -1 else w["nodes"][1]
             _u = np.subtract(P[n], P[_pv]); _v = np.subtract(P[m], P[n])
             if np.linalg.norm(_u) < 1e-6 or np.dot(_u, _v) < 0.9 * np.linalg.norm(_u) * np.linalg.norm(_v): continue
+            # TG1 (Daniel 15.12.: OSM-Lücken als Ortswissen statt Geometrie): jede Schliessung protokollieren – Grundlage der Liste
+            _tg1_luecke(dict(regel="r27", way=w["id"], ende=n, an=m, way_an=sorted(_own[m]), m=round(float(dist_), 2)))
             w["nodes"][k] = m; _deg[m] += 1; break
 _bx = [p[0] for p in P.values()]; _by = [p[1] for p in P.values()]
 _Rdata = max(math.hypot(*p) for p in P.values())
@@ -481,6 +491,7 @@ if CFG["rules"].get("r27b", True):
                 else: w["nodes"].insert(0, nid)
                 _deg[nid] += 3; _deg[n] += 1
                 if ARGS.dbg: print("R27b", w["id"], "Ende", n, "-> neue Weiche auf", w2["id"], f"Seitenabstand {lat_:.1f} m")
+                _tg1_luecke(dict(regel="r27b", way=w["id"], ende=n, auf_way=w2["id"], zwischen=[_a, _b], f=round(float(f_), 4), seitenabstand_m=round(float(lat_), 2)))
 
 # ------------------------------------------------------ 1. Referenzachse
 G = collections.defaultdict(list)
