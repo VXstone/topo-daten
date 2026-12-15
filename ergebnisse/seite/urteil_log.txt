@@ -1,3 +1,29 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9; Sperre SP: 2 (SP1 region, SP2 region)
+Urteil AS: NICHT veröffentlichbar – Topologie offen 282 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 13 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9; Sperre SP: 15 (SP1 mob__montbovon, SP1 mob__montreux, SP1 region, SP1 region_mob, SP1 region_szu, SP1 region_vereina, SP1 solothurn, SP1 szu__zurich_giesshubel, SP2 mob__montreux, SP2 region, SP2 region_mob, SP2 region_szu, SP2 solothurn, SP2 szu__zurich_giesshubel)
+SPERRE SP1 mob__montbovon Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP1 mob__montreux Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 mob__montreux G0 schlechter als veröffentlicht: GP 1→2
 SPERRE SP1 region Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP2 region G0 schlechter als veröffentlicht: GS 4→5, GP 3→4
+SPERRE SP1 region_mob Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 region_mob G0 schlechter als veröffentlicht: GP 2→3
+SPERRE SP1 region_szu Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 region_szu G0 schlechter als veröffentlicht: GS 3→7, GP 0→8, GW 0→1
+SPERRE SP1 region_vereina Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP1 solothurn Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 solothurn G0 schlechter als veröffentlicht: GP 0→1
+SPERRE SP1 szu__zurich_giesshubel Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 szu__zurich_giesshubel G0 schlechter als veröffentlicht: GS 3→10, GP 0→8
+SPERRE SP2 szu__zurich_giesshubel HT schlechter als veröffentlicht: HT2 2→4
+FALSCH region_szu GE zurich_giesshubel 554.7 28.8 loses Gleisende, Stück 13 px
+FALSCH szu__zurich_giesshubel GE zurich_giesshubel 346.5 186.8 Gleisende 3.5 px neben einem Gleis (Stoss), Stück 31 px
+FALSCH solothurn GS solothurn 1449.4 343.7 Kreuzung ohne OSM-Grund (IDs): Way 251195474 × 251195487 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH szu__zurich_giesshubel GS zurich_giesshubel 351.3 160.0 Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676824 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH mob__montbovon GGk montbovon 322.8 -10.0 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet
+FALSCH mob__montbovon GGk montbovon 328.8 -10.0 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet
+FALSCH region_mob GGk montbovon -2545.5 -515.5 Knubbel: Gleisende sticht 0.4 px² neben dem Gleis heraus, in das es mündet
+FALSCH region_szu GGk zurich_giesshubel 505.2 76.0 Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
+FALSCH solothurn GGk solothurn 1115.0 405.2 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet
+FALSCH solothurn GGk solothurn 1384.1 458.0 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet
+FALSCH solothurn GGk solothurn 1363.2 458.0 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet
+FALSCH szu__zurich_giesshubel GGk zurich_giesshubel 255.3 200.0 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet
+FALSCH szu__zurich_giesshubel GGk zurich_giesshubel 261.3 200.0 Knubbel: Gleisende sticht 0.8 px² neben dem Gleis heraus, in das es mündet

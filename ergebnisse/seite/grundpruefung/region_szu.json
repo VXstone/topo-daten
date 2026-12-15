@@ -1,13 +1,13 @@
 {
  "ebene": 10.08,
  "zaehl": {
-  "GS": 3,
+  "GS": 7,
   "GG": 3,
   "GQ": 5,
-  "GP": 0,
-  "GW": 0,
+  "GP": 8,
+  "GW": 1,
   "GT": 0,
-  "GE": 6
+  "GE": 4
  },
  "befunde": [
   {
@@ -18,15 +18,39 @@
   },
   {
    "regel": "GS",
+   "x": 561.9,
+   "y": 53.8,
+   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 548.9,
+   "y": 58.9,
+   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
    "x": 552.4,
    "y": 64.9,
    "text": "Gleise kreuzen sich (58°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 549.8,
-   "y": 60.4,
-   "text": "Gleise kreuzen sich (23°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 543.1,
+   "y": 59.4,
+   "text": "Gleise kreuzen sich (54°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 564.0,
+   "y": 50.2,
+   "text": "Gleise kreuzen sich (88°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 537.6,
+   "y": 72.2,
+   "text": "Gleise kreuzen sich (70°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GG",
@@ -77,28 +101,70 @@
    "text": "Querabstand nach dem Knick 10.1 px statt 5.1 px wie davor"
   },
   {
-   "regel": "GE",
-   "x": 519.7,
-   "y": 76.0,
-   "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 58 px"
+   "regel": "GP",
+   "x": 514.8,
+   "y": 84.5,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 544.5,
+   "y": 66.5,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 539.0,
+   "y": 52.2,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 557.8,
+   "y": 61.0,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 498.6,
+   "y": 94.6,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 497.8,
+   "y": 84.5,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 514.0,
+   "y": 73.4,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 531.2,
+   "y": 83.2,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 546.4,
+   "y": 63.3,
+   "text": "Gleis stösst unter 81° auf ein anderes Gleis"
   },
   {
    "regel": "GE",
-   "x": 546.3,
-   "y": 64.9,
-   "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 25 px"
+   "x": 567.7,
+   "y": 48.3,
+   "text": "Gleisende 4.1 px neben einem Gleis (Stoss), Stück 13 px"
   },
   {
    "regel": "GE",
    "x": 554.7,
    "y": 28.8,
    "text": "loses Gleisende, Stück 13 px"
-  },
-  {
-   "regel": "GE",
-   "x": 502.7,
-   "y": 76.0,
-   "text": "loses Gleisende, Stück 18 px"
   },
   {
    "regel": "GE",

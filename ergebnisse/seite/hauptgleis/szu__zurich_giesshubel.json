@@ -1,7 +1,7 @@
 {
  "zaehl": {
   "HT1": 0,
-  "HT2": 2,
+  "HT2": 4,
   "HT3": 0,
   "HT4": 0,
   "HT5": 2,
@@ -11,9 +11,41 @@
  "befunde": [
   {
    "regel": "HT2",
+   "x": 378.3,
+   "y": 147.2,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    110676789,
+    110676795,
+    110676809,
+    110676813,
+    110676826,
+    302539327,
+    302539359,
+    302539360
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 396.3,
+   "y": 147.2,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    110676789,
+    110676795,
+    110676809,
+    110676813,
+    110676826,
+    302539327,
+    302539359,
+    302539360
+   ]
+  },
+  {
+   "regel": "HT2",
    "x": 257.2,
    "y": 224.0,
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "text": "Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
     110676788,
     110678986,
@@ -61,11 +93,12 @@
    "ohne_lage": []
   }
  ],
- "auf_plan": 2,
+ "auf_plan": 3,
  "osm_abgleich": {
   "VA2": 1,
   "VB1": 1,
-  "VB2": 5,
+  "VB2": 9,
+  "VC1": 1,
   "VD1": 5
  }
 }
