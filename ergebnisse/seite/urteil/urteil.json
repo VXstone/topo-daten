@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 278 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 9 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9; Sperre SP: 11 (SP1 mob__montbovon, SP1 mob__montreux, SP1 region_mob, SP1 region_szu, SP1 region_vereina, SP1 szu__zurich_giesshubel, SP2 mob__montreux, SP2 region_mob, SP2 region_szu, SP2 szu__zurich_giesshubel)",
+ "veroeffentlichbar": true,
+ "zusammenfassung": "Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9",
  "seit": "a19fbbc",
  "geeicht": [
   "GE",
@@ -45,6 +45,11 @@
    "ungeeicht": 0,
    "falsch": 0
   },
+  "mob__montbovon": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
   "region": {
    "offen": 40,
    "ungeeicht": 2,
@@ -53,7 +58,7 @@
   "region_mob": {
    "offen": 23,
    "ungeeicht": 0,
-   "falsch": 1
+   "falsch": 0
   },
   "region_ne": {
    "offen": 11,
@@ -61,9 +66,9 @@
    "falsch": 0
   },
   "region_szu": {
-   "offen": 10,
+   "offen": 12,
    "ungeeicht": 0,
-   "falsch": 2
+   "falsch": 0
   },
   "region_vereina": {
    "offen": 3,
@@ -76,9 +81,9 @@
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 13,
+   "offen": 11,
    "ungeeicht": 0,
-   "falsch": 4
+   "falsch": 0
   },
   "thun": {
    "offen": 2,
@@ -104,11 +109,6 @@
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
-  },
-  "mob__montbovon": {
-   "offen": 2,
-   "ungeeicht": 0,
-   "falsch": 2
   },
   "olten_hammer": {
    "offen": 1,
@@ -195,10 +195,6 @@
   }
  },
  "plan_geaendert": {
-  "region_szu": true,
-  "szu__zurich_giesshubel": true,
-  "mob__montbovon": true,
-  "region_mob": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -206,17 +202,21 @@
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
-  "mob__montreux": true,
+  "mob__montbovon": false,
+  "mob__montreux": false,
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": false,
+  "region_mob": false,
   "region_ne": false,
-  "region_vereina": true,
+  "region_szu": false,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
+  "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
@@ -314,240 +314,12 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [
-  {
-   "schluessel": "region_szu:GE:555:29",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 13 px",
-   "x": 554.7,
-   "y": 28.8,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GE:346:187",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 3.5 px neben einem Gleis (Stoss), Stück 31 px",
-   "x": 346.5,
-   "y": 186.8,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GS:351:160",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676824 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 351.3,
-   "y": 160.0,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "mob__montbovon:GGk:323:-10",
-   "plan": "mob__montbovon",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 322.8,
-   "y": -10.0,
-   "bahnhof": "montbovon"
-  },
-  {
-   "schluessel": "mob__montbovon:GGk:329:-10",
-   "plan": "mob__montbovon",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 328.8,
-   "y": -10.0,
-   "bahnhof": "montbovon"
-  },
-  {
-   "schluessel": "region_mob:GGk:-2546:-516",
-   "plan": "region_mob",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.4 px² neben dem Gleis heraus, in das es mündet",
-   "x": -2545.5,
-   "y": -515.5,
-   "bahnhof": "montbovon"
-  },
-  {
-   "schluessel": "region_szu:GGk:505:76",
-   "plan": "region_szu",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 505.2,
-   "y": 76.0,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GGk:255:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 255.3,
-   "y": 200.0,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GGk:261:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.8 px² neben dem Gleis heraus, in das es mündet",
-   "x": 261.3,
-   "y": 200.0,
-   "bahnhof": "zurich_giesshubel"
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "mob__montbovon:GE:323:-10",
-   "plan": "mob__montbovon",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 150 px",
-   "x": 322.8,
-   "y": -10.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GE:-2546:-516",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 63 px",
-   "x": -2545.5,
-   "y": -515.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:520:76",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 58 px",
-   "x": 519.7,
-   "y": 76.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:546:65",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 25 px",
-   "x": 546.3,
-   "y": 64.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:503:76",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 18 px",
-   "x": 502.7,
-   "y": 76.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GE:296:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 139 px",
-   "x": 295.7,
-   "y": 200.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GE:255:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 42 px",
-   "x": 255.3,
-   "y": 200.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GS:526:76",
-   "plan": "region_szu",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676793 × 302542005 – kein gemeinsamer Knoten, gleiche Ebene (zurich_giesshubel / zurich_giesshubel)",
-   "x": 525.8,
-   "y": 76.0,
-   "bahnhof": null
-  }
- ],
- "sperre_sp": [
-  {
-   "sperre": "SP1",
-   "plan": "mob__montbovon",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "mob__montreux",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "mob__montreux",
-   "text": "G0 schlechter als veröffentlicht: GP 1→2"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_mob",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_mob",
-   "text": "G0 schlechter als veröffentlicht: GP 2→3"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_szu",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_szu",
-   "text": "G0 schlechter als veröffentlicht: GS 3→7, GP 0→8, GW 0→1"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_vereina",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "szu__zurich_giesshubel",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "szu__zurich_giesshubel",
-   "text": "G0 schlechter als veröffentlicht: GS 3→10, GP 0→8"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "szu__zurich_giesshubel",
-   "text": "HT schlechter als veröffentlicht: HT2 2→4"
-  }
- ],
+ "behoben": [],
+ "sperre_sp": [],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }

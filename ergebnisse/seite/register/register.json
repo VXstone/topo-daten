@@ -1948,39 +1948,39 @@
    "name": "Region MOB / Rochers-de-Naye",
    "gruppe": "Region",
    "region": "mob",
-   "fingerabdruck": "72cd70c8ed42",
+   "fingerabdruck": "b5c76d42f4b6",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_vereina": {
    "key": "region_vereina",
    "name": "Region Vereina (Klosters – Sagliains – Susch)",
    "gruppe": "Region",
    "region": "vereina",
-   "fingerabdruck": "ae73cbd878e2",
+   "fingerabdruck": "e89665a5dc01",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_szu": {
    "key": "region_szu",
    "name": "Region SZU (Zürich HB – Giesshübel – Saalsporthalle / Uetliberg)",
    "gruppe": "Region",
    "region": "szu",
-   "fingerabdruck": "37e6c7699f1a",
+   "fingerabdruck": "aad544249f48",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "basel": {
    "key": "basel",
@@ -2275,7 +2275,7 @@
    "fingerabdruck": "3b0374d4be9d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "abk": [
     "CABY",
@@ -2285,17 +2285,17 @@
     46.449657,
     6.913466
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
    "name": "Montbovon",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "623933cab2a4",
+   "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "abk": [
     "MTB"
@@ -2304,17 +2304,17 @@
     46.485351,
     7.042027
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montreux": {
    "key": "mob__montreux",
    "name": "Montreux",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "609eb017f2e9",
+   "fingerabdruck": "435e93ee31b0",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "abk": [
     "MX",
@@ -2326,7 +2326,7 @@
     46.435555,
     6.911483
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
@@ -2336,7 +2336,7 @@
    "fingerabdruck": "cb69cfe34228",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "abk": [
     "ZW"
@@ -2345,7 +2345,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2355,7 +2355,7 @@
    "fingerabdruck": "2403bc0ae7e9",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "abk": [
     "KLO"
@@ -2364,7 +2364,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2374,7 +2374,7 @@
    "fingerabdruck": "43bcddd43eb1",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "abk": [
     "SAGL",
@@ -2384,17 +2384,17 @@
     46.764204,
     10.099995
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
    "name": "Zürich Giesshübel",
    "gruppe": "SZU · Bahnhöfe",
    "region": "szu",
-   "fingerabdruck": "51cae7119d36",
+   "fingerabdruck": "231c6d321d35",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "554faa5351276b450036d9f3d060c407ebe7165c",
+   "commit": "8e3a55d40164e5df22ef0613bdbff09d2fdf2935",
    "art": "code",
    "abk": [
     "ZGH"
@@ -2403,7 +2403,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": true
+   "veraltet": false
   }
  },
  "ohne_dienststelle": [],

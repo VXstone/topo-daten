@@ -4,10 +4,10 @@
   "GS": 3,
   "GG": 3,
   "GQ": 1,
-  "GP": 3,
+  "GP": 2,
   "GW": 0,
   "GT": 1,
-  "GE": 3
+  "GE": 4
  },
  "befunde": [
   {
@@ -54,12 +54,6 @@
   },
   {
    "regel": "GP",
-   "x": -4423.7,
-   "y": 2577.0,
-   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
-  },
-  {
-   "regel": "GP",
    "x": -4385.2,
    "y": 2527.7,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
@@ -81,6 +75,12 @@
    "x": -3237.5,
    "y": 582.1,
    "text": "loses Gleisende, Stück 12 px"
+  },
+  {
+   "regel": "GE",
+   "x": -2545.5,
+   "y": -515.5,
+   "text": "loses Gleisende, Stück 63 px"
   },
   {
    "regel": "GE",

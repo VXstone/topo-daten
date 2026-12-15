@@ -9,8 +9,8 @@
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | konolfingen | · | 2 | · | · | 6 | · | · | 8 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
-| szu__zurich_giesshubel | · | **4** (Basis 2) | · | · | 2 | · | · | 6 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
+| szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | mob__zweisimmen | · | 3 | · | · | · | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
@@ -34,8 +34,3 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan
-- **szu__zurich_giesshubel** HT2: 2 → 4
-  - 378.3/147.2: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 396.3/147.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 257.2/224.0: Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 398.0/110.0: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung

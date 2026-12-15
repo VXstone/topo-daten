@@ -17,30 +17,10 @@
 },
 {
 "regel": "VB2",
-"x": 378.3,
-"y": 147.2,
-"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"x": 373.7,
+"y": 173.6,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
-110676789,
-110676795,
-110676809,
-110676813,
-110676826,
-302539327,
-302539359,
-302539360
-],
-"farben": [
-"schwarz"
-]
-},
-{
-"regel": "VB2",
-"x": 365.4,
-"y": 159.2,
-"text": "Gleise kreuzen sich (6 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-110676782,
 110676785,
 110676786,
 110676787,
@@ -52,9 +32,7 @@
 110676807,
 110676808,
 110676813,
-110676818,
 110676824,
-302539328,
 302540028,
 302540033,
 302540038,
@@ -67,22 +45,10 @@
 ]
 },
 {
-"regel": "VC1",
-"x": 365.1,
-"y": 173.6,
-"text": "Gleis (Way 110676787) im Plan an Knoten 1263316961 angebunden, in OSM nicht",
-"osm": 1263316961,
-"ways": [
-110676787,
-110676802,
-302540028
-]
-},
-{
 "regel": "VB2",
-"x": 373.7,
-"y": 173.6,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"x": 367.5,
+"y": 162.9,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 110676785,
 110676786,
@@ -127,28 +93,9 @@
 },
 {
 "regel": "VB2",
-"x": 396.3,
-"y": 147.2,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-110676789,
-110676795,
-110676809,
-110676813,
-110676826,
-302539327,
-302539359,
-302539360
-],
-"farben": [
-"schwarz"
-]
-},
-{
-"regel": "VB2",
 "x": 257.2,
 "y": 224.0,
-"text": "Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 110676788,
 110678986,
@@ -211,11 +158,11 @@
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 77,
-"knoten_plan": 33,
+"gleise": 69,
+"knoten_plan": 27,
 "dkw_plan": 1,
 "knoten_osm": 28,
 "versatz_y": 0.0,
-"netz_auf_plan": 0.95
+"netz_auf_plan": 0.97
 }
 }
