@@ -121,7 +121,7 @@
   {
    "nr": "SK1",
    "titel": "Konzepttest Netzskelett + Bahnhofblöcke (von Hand, ohne Kern-Code)",
-   "status": "offen",
+   "status": "erledigt",
    "daniel": "12.12.2026 21:25",
    "ziel": "Testen, was nach dem Pilot SAT besprochen wurde (IDEEN_REVIEW «Aus dem Pilot SAT»), bevor gebaut wird: (1) Topologie-Graph des Piloten (Weichen mit Anfang/Ästen, Kreuzungen/DKW, durchgehende Strecke, Querlinie, Perron-Zuordnung) neben den des alten Kerns legen – je Stelle der T0-Inventur: entsteht der Fehler beim Holen der Topologie oder erst beim Zeichnen? (2) Schnitte nach Ruhe aus dem Skelett statt Betriebspunkte blind aus OSM: ruhige Abschnitte (gleiche Gleiszahl, keine Weiche/Kreuzung/Abgang) sind Stränge, alles dazwischen ein Block, Schnitt in der Mitte des ruhigen Stücks, «ruhig» nach gezeichneter Länge nach Stauchung (zu kurz → ein Block); Betriebspunkte nur für Namen und OSM-Prüfung; Regeln für Spurwechsel auf offener Strecke (Mini-Block), Ein-/Doppelspurwechsel (Strangart), Halt ohne Weiche (Punkt mit Perron), Anschlussgleise bis 4–5 Gleise zum nächsten Block. (3) Netzskelett mit Bahnhöfen als Punkten in gleichmässigem Haltepunkt-Abstand, Bahnhöfe als gerade Blöcke wie ihr Bahnhofplan, fehlt Platz: rechte oder linke Planhälfte quer verschieben; Abgang aus dem Block nach der letzten Weiche 0°/±30°/±45° ohne S-Knick (REGELN 4.12).",
    "entscheide": [
@@ -135,7 +135,23 @@
    "abkapselung": "Keine Änderung an spurplan/code (Kern) und an Plänen auf main; Skripte und Bilder nur unter konzept/ auf Branch konzept-skelett, Seite als eigenes Artefakt «Konzept Netzskelett».",
    "umfang": "ein bis zwei Chats",
    "begonnen": "12.12.2026 21:27",
-   "stand": "12.12. ~21:55 Teile (a)–(c) gezeigt, wartet auf Daniels Entscheid (was gebaut wird); Branch konzept-skelett 19d9053, Artefakt «Konzept Netzskelett» https://claude.ai/artifact/18DCn6uV7Ls6Bhr9MUZCev 13.12. ~20:25: Teil (c) aus OSM statt von Hand (947ba59). 14.12. ~15:40: Nähte und gleicher Haltepunkt-Abstand im Code (konzept-skelett 010f42f, Artefakt v Abschnitt (d)): Konolfingen geht auf (7/7 gleich, 2 kleine Nähte); Baden–Limmattal Schleife: gleicher Abstand vs. Geografie (5/11 gleich mit OSM-Richtung, alle gleich nur mit 53° Verbiegung und falscher Reihenfolge), Nähte ohne Vorteil gegenüber verteiltem Verzug, Stränge durch fremde Bahnhöfe ungelöst. Wartet auf Daniels Entscheid, was gebaut wird."
+   "stand": "12.12. ~21:55 Teile (a)–(c) gezeigt, wartet auf Daniels Entscheid (was gebaut wird); Branch konzept-skelett 19d9053, Artefakt «Konzept Netzskelett» https://claude.ai/artifact/18DCn6uV7Ls6Bhr9MUZCev 13.12. ~20:25: Teil (c) aus OSM statt von Hand (947ba59). 14.12. ~15:40: Nähte und gleicher Haltepunkt-Abstand im Code (konzept-skelett 010f42f, Artefakt v Abschnitt (d)): Konolfingen geht auf (7/7 gleich, 2 kleine Nähte); Baden–Limmattal Schleife: gleicher Abstand vs. Geografie (5/11 gleich mit OSM-Richtung, alle gleich nur mit 53° Verbiegung und falscher Reihenfolge), Nähte ohne Vorteil gegenüber verteiltem Verzug, Stränge durch fremde Bahnhöfe ungelöst. Wartet auf Daniels Entscheid, was gebaut wird. 15.12. 08:46: abgeschlossen; Daniel entscheidet: Topologie-Holung des Piloten unter den alten Kern (Schritt TG1), Zeichnen unverändert; gleicher Haltepunkt-Abstand, Nähte, Netzskelett-Kern und Schnitte nach Ruhe auf die Reserveliste (IDEEN_REVIEW «Aus dem Pilot SAT»)."
+  },
+  {
+   "nr": "TG1",
+   "titel": "Topologie-Holung des Piloten unter den alten Kern (nur Graph, Zeichnen unverändert)",
+   "status": "offen",
+   "daniel": "15.12.2026 08:46",
+   "ziel": "Den Gleisgraph für den alten Kern so holen wie der Pilot SAT (Branch pilot-sat): Verbindungen über OSM-Knoten statt Geometrie, Weichen mit Anfang/Ästen und Gleisenden vollständig, Kreuzungen/DKW, OSM-ID je Linie; dazu Ports und Blockachsen aus OSM (SK1 Teil c). Ziel: die Inventurstellen, die schon beim Holen der Topologie entstehen (SK1 Teil a: 97 von 184 mit ID-Schicht), verschwinden ohne Override. Zeichnen (Lage, Ebenen, Rundungen, Perrons, Gleisnummern) und Fenster bleiben unverändert.",
+   "entscheide": [
+    "14./15.12.: Daniel fragt nach dem Weg mit am wenigsten Rabbit Hole und Bastelei; Empfehlung «nur den Unterbau tauschen, kein neues Layout» – Daniel 15.12. 08:46 «ja»",
+    "Nicht aus dem Piloten: SAT-Anordnung, Nähte, gleicher Haltepunkt-Abstand, Netzskelett-Kern, Schnitte nach Ruhe (Reserveliste IDEEN_REVIEW)"
+   ],
+   "fertig_wenn": "Neuer Graph liefert dem alten Kern alles, was der heutige liefert; Inventur zuerst an den 97 Stellen aus SK1 (a) gemessen, dann für alle Pläne mit ID-Schicht: weniger Stellen, keine neue; Overrides/Handlinien, die nur Holungsfehler flickten, gelöscht; kein abgenommener Plan in der Topologie schlechter (sonst anhalten und Daniel fragen); Basel/Bern/Thun (ohne ID-Schicht) bleiben draussen; jeder Bericht nennt oben die Kennzahlen wie T0; höchstens zwei Chats, danach T0 nach Fehlerart auf dem neuen Graph",
+   "plaene": [
+    "*"
+   ],
+   "leitplanken": "Kein neuer Schalter, keine Ausnahme, keine Ortsregel; Code-Übernahme aus pilot/ nur der Holung (nicht pilot/sat_layout.py); ändert sich ein Plan sichtbar ausserhalb einer Topologie-Verbesserung, anhalten und Daniel fragen (CLAUDE.md 7)"
   },
   {
    "nr": "T0",

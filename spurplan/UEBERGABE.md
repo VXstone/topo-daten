@@ -89,11 +89,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Daniels Entscheid «T0 auf dem neuen Kern» oder «T0 mit dem alten Kern» (Artefakt «Pilot SAT-Layout» v7, Abschnitt «Entscheid»).
 - [–] **P2 Pilot: Perrons und gestauchte Bahnhöfe** – zurückgestellt (hold), nicht übernommen (Daniel 12.12. 21:08); Bilanz `pilot/README.md`
   auf Branch pilot-sat, Ideen in IDEEN_REVIEW «Aus dem Pilot SAT».
-- [ ] **SK1 Konzepttest Netzskelett + Bahnhofblöcke** (Daniel 12.12. 21:25; Ziel, Fertig-Bedingung in `schritte.json`). Von Hand, ohne
-  Kern-Code, Branch `konzept-skelett`, eigenes Artefakt «Konzept Netzskelett». (1) Topologie-Graph Pilot vs. alter Kern je T0-Stelle;
-  (2) Schnitte nach Ruhe aus dem Skelett (Baden–Limmattal, Olten) neben heutigen Fenstern; (3) Skelett + Blöcke + Planhälfte verschieben +
-  Abgang 0°/±30°/±45° für Wettingen–Würenlos–Killwangen und Konolfingen mit Hasle/Thun. Lesen: IDEEN_REVIEW «Aus dem Pilot SAT»,
-  `pilot/README.md` «Bilanz P0–P2». Einstieg: «Weiter mit UEBERGABE.md – Schritt SK1, mit Artefakt und Repo schreibend».
+- [x] **SK1 Konzepttest Netzskelett + Bahnhofblöcke** (Daniel 12.12.) – erledigt 15.12.; Ergebnis Artefakt «Konzept Netzskelett», Branch
+  `konzept-skelett`, Entscheid → TG1.
+- [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
+  Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
+  Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
+  (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
 - [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
@@ -176,3 +177,5 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Konolfingen (keine Schleife): alle 7 Abschnitte gleich, 2 kleine Nähte, nichts kippt. Baden–Limmattal (Schleife): mit Richtung wie OSM nur 5/11 gleich;
   alle gleich nur mit bis 53° verbogenen Richtungen und falscher Reihenfolge O/W. Nähte (2, keine durch Block) kippen Dättwil–Mellingen 22°, ohne Naht ähnlich.
   Ungelöst: Stränge durch fremde Bahnhöfe (Wettingen–Baden durch Baden Oberstadt). Fertig-Bedingung SK1 erfüllt bis auf Daniels Entscheid.
+- 15.12. 08:46: SK1 abgeschlossen. Daniel entscheidet für Schritt **TG1** vor T0 (nur Topologie-Holung tauschen, Zeichnen unverändert);
+  gleicher Haltepunkt-Abstand, Nähte, Netzskelett-Kern, Schnitte nach Ruhe auf die Reserveliste (IDEEN_REVIEW «Aus dem Pilot SAT»).

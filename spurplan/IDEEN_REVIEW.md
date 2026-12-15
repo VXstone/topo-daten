@@ -48,6 +48,9 @@ Der SAT-Kern wird zurzeit nicht übernommen. Bilanz (was funktioniert hat, was n
   Treppe (Wettingen); kürzte Bahnhöfe stark.
 - **Region aus Korridoren**: Achse je Linie, Fenster auf der Achse, Strecken nach einer Stauchformel (60 + 90 · km^0,75 px), Gleisfolge vom Nachbarn.
 - **Modell schrittweise ändern mit Startwert**: neues Modell startet von der Lösung des alten und wird nie schlechter.
+- Reserveliste nach SK1 (15.12.2026, nicht umsetzen ohne Daniel): gleicher Haltepunkt-Abstand nur als Wunsch entlang einer Linie
+  ohne Schleife (in Schleifen widerspricht er der Geografie, SK1 d); Nähte/Planhälfte verschieben (kein Vorteil gegenüber verteiltem Verzug);
+  Netzskelett mit Blöcken als neuer Kern (Stränge durch fremde Bahnhöfe ungelöst); Schnitte nach Ruhe (ändert Fenster abgenommener Pläne, erst nach T0).
 
 ## Reserve: erst umsetzen, wenn nochmals Stolperer kommen (Daniel 24.11.2026)
 Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem weiteren Ort auftaucht.
