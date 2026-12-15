@@ -50,6 +50,7 @@ jobs:
             # Bahnhofspläne der Linien-Region als eigene Karten (9.11.2026)
             rr=${k#region_}; mkdir -p spurplan/werkstatt/olten/feedback/regionen/$rr
             for f in $(git ls-tree --name-only origin/ergebnisse $r/ | grep '_spurplan.svg$' || true); do git show origin/ergebnisse:$f > spurplan/werkstatt/olten/feedback/regionen/$rr/$(basename $f); done
+            git show origin/ergebnisse:$r/tg1_luecken.jsonl >> /tmp/tg1_luecken_regionen.jsonl 2>/dev/null || true   # TG1: OSM-Befund OZ (REGELN 6)
           done
           # Bahnhöfe aus dem Workflow «plaene» (26.10.2026): Plan + Gesamtbericht für bauen.py
           git show origin/ergebnisse:ergebnisse/bericht.json > spurplan/werkstatt/olten/feedback/repo_bericht.json 2>/dev/null || true
@@ -111,7 +112,7 @@ jobs:
           st=${PIPESTATUS[0]}
           python3 spurplan/code/bahnhofregister.py --seite /tmp/seite/index.html --plaene /tmp/seite/plaene --netz-dir /tmp/vrnetz/netz \
             --daten /tmp/vb --osm /tmp/schweiz_bahn.json.gz --out /tmp/seite/register --stabil /tmp/bahnhoefe_register.json \
-            --sha ${{ github.sha }} --basis spurplan/netz/veraltet_basis.json --laufend "$L" 2>&1 | tee /tmp/seite/register_log.txt
+            --sha ${{ github.sha }} --basis spurplan/netz/veraltet_basis.json --laufend "$L" --luecken /tmp/seite/tg1_luecken.jsonl,/tmp/tg1_luecken_regionen.jsonl 2>&1 | tee /tmp/seite/register_log.txt
           rc=${PIPESTATUS[0]}
           echo "rc=$rc" >> "$GITHUB_OUTPUT"; echo "st=$st" >> "$GITHUB_OUTPUT"
           rm -rf /tmp/vrnetz

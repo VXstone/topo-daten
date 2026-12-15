@@ -280,6 +280,20 @@ def verdacht(REG, plaene, ohne, D, BP, PLANS):
             add("OG", a, f"{e['name']}: Gleis mit Perron laut SBB {'/'.join(fehlt)} ohne Perron-ref in OSM (SBB {'/'.join(s)} · OSM {'/'.join(os_)})")
         if e.get("plan_weit_weg_m"): add("OP", a, f"{e['name']}: Plan liegt {e['plan_weit_weg_m']} m vom atlas-Punkt (Zuordnung prüfen)")
     for k in ohne: add("OX", None, f"Plan {k} ({plaene[k]['name']}): keine Dienststelle mit Abkürzung gefunden")
+    # OZ (TG1, Daniel 15.12. «Lücken als Ortswissen», REGELN 6): offenes Gleisende, das der alte Kern nach Geometrie geschlossen
+    # hätte, steht nicht in spurplan/netz/osm_luecken.json – bleibt im Plan offen; in OSM prüfen (Lücke beheben oder Liste ergänzen)
+    oz = {}
+    for f_ in filter(None, (arg("--luecken", "") or "").split(",")):
+        if not os.path.exists(f_): continue
+        for l_ in open(f_):
+            try: d_ = json.loads(l_)
+            except ValueError: continue
+            if d_.get("geschlossen", True): continue
+            oz.setdefault((d_["regel"], d_["way"], d_["ende"]), d_)
+    for (rg_, w_, n_), d_ in sorted(oz.items()):
+        add("OZ", d_.get("plan"), f"Plan {d_.get('plan')}: Gleis {w_} endet offen an Knoten {n_} ({rg_}, "
+            + (f"{d_.get('m')} m vor Knoten {d_.get('an')}" if rg_ == "r27" else f"{d_.get('seitenabstand_m')} m neben Gleis {d_.get('auf_way')}")
+            + ") – OSM-Lücke? nicht in osm_luecken.json, bleibt offen", ll=d_.get("ll"), way=w_, knoten=n_)
     # Betriebspunkt im Perimeter ohne Plan
     reg_abk = set(REG)
     from shapely.geometry import MultiPoint, Point
@@ -325,7 +339,7 @@ def veraltet(plaene, stand, laufend):
 TITEL = {"OA": "OSM-Station > 150 m vom atlas-Punkt", "ON": "Name atlas ≠ OSM", "OR": "Abkürzung atlas ≠ OSM railway:ref",
          "OU": "BPUIC atlas ≠ OSM uic_ref", "OL": "Linie SBB nicht unter den OSM-Linien im Plan",
          "OG": "Gleise mit Perron SBB ≠ OSM", "OK": "Keine OSM-Station gefunden", "OP": "Plan weit weg vom atlas-Punkt",
-         "OX": "Plan ohne Dienststelle", "OB": "Betriebspunkt im Perimeter ohne Plan", "VV": "Plan veraltet (Code neuer als Bau)",
+         "OX": "Plan ohne Dienststelle", "OZ": "OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1)", "OB": "Betriebspunkt im Perimeter ohne Plan", "VV": "Plan veraltet (Code neuer als Bau)",
          "VF": "Plan fest / Datei – älter als der Code (bis V4/N2/P2b)",
          "MF": "Bahnhof an mehreren Orten geführt (Werkstatt Olten / NE / Repo)"}
 
@@ -339,7 +353,7 @@ def karte(V, VA, stand, n_reg, n_pl, mehrfach=None):
         if x["art"] == "code": g["VV"].append(f"{x['key']} – {x['quelle']}, gebaut mit {x['commit']}" + (" (Lauf läuft noch)" if x.get("wartet") else ""))
         else: g["VF"].append(f"{x['key']} – {x['quelle']}" + (f", Stand {x['datum']}" if x.get("datum") else ""))
     for k, o in sorted((mehrfach or {}).items()): g["MF"].append(f"{k}: Dateien in {', '.join(o)}")
-    for c in ("VV", "MF", "OA", "ON", "OR", "OU", "OL", "OG", "OK", "OP", "OX", "OB", "VF"):
+    for c in ("VV", "MF", "OZ", "OA", "ON", "OR", "OU", "OL", "OG", "OK", "OP", "OX", "OB", "VF"):
         if not g.get(c): continue
         zeilen.append(("g", f"{c} · {TITEL[c]} ({len(g[c])})"))
         for t in (g[c] if c != "VF" else [", ".join(s.split(" – ")[0] for s in g[c])]): zeilen.append(("z", t))

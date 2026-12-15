@@ -1,0 +1,210 @@
+{
+ "_zweck": "OSM-Lücken als Ortswissen (REGELN 6, Daniel 15.12.2026 «Lücken als Ortswissen», Schritt TG1). Der Graph verbindet nur über gemeinsame OSM-Knoten; nur die Lücken in dieser Liste werden geschlossen (spurplan_schema.py, Regeln r27 «verbinden» und r27b «weiche»). Eine Lücke, die der alte Kern nach Geometrie geschlossen hätte und die hier fehlt, bleibt offen und wird als OSM-Befund «OZ» gemeldet (Karte «OSM-Verdacht»). Schlüssel je Eintrag: regel + way + ende (+ an bzw. auf_way). Einträge nur weniger: wird die Lücke in OSM behoben, fällt der Eintrag weg.",
+ "stand": "15.12.2026, Liste aus ergebnisse/seite, region_mob, region_vereina (tg1_luecken.jsonl, Seite-Lauf b77fa6f)",
+ "luecken": [
+  {
+   "regel": "r27",
+   "way": 773837149,
+   "ende": 7223201602,
+   "art": "verbinden",
+   "an": 13858549620,
+   "way_an": [
+    773837151
+   ],
+   "abstand_m": 0.0,
+   "plaene": [
+    "rothrist"
+   ],
+   "ll": [
+    47.3080911,
+    7.8751293
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27",
+   "way": 773837151,
+   "ende": 13858549620,
+   "art": "verbinden",
+   "an": 7223201602,
+   "way_an": [
+    773837149
+   ],
+   "abstand_m": 0.0,
+   "plaene": [
+    "rothrist"
+   ],
+   "ll": [
+    47.3080911,
+    7.8751293
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27b",
+   "way": 176851504,
+   "ende": 1873340866,
+   "art": "weiche",
+   "auf_way": 586391657,
+   "zwischen": [
+    9597729995,
+    6469561388
+   ],
+   "f": 0.7061,
+   "seitenabstand_m": 6.18,
+   "plaene": [
+    "riedbach"
+   ],
+   "ll": [
+    46.9411455,
+    7.3338553
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27b",
+   "way": 184190244,
+   "ende": 1946460576,
+   "art": "weiche",
+   "auf_way": 255557403,
+   "zwischen": [
+    308682623,
+    9683184478
+   ],
+   "f": 0.0936,
+   "seitenabstand_m": 5.92,
+   "plaene": [
+    "tuscherz"
+   ],
+   "ll": [
+    47.1140399,
+    7.1959969
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27b",
+   "way": 959305842,
+   "ende": 1681787691,
+   "art": "weiche",
+   "auf_way": 184785953,
+   "zwischen": [
+    8946991176,
+    11063798183
+   ],
+   "f": 0.7042,
+   "seitenabstand_m": 4.45,
+   "plaene": [
+    "grandson"
+   ],
+   "ll": [
+    46.8064936,
+    6.6425294
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27",
+   "way": 1104398030,
+   "ende": 10106244102,
+   "art": "verbinden",
+   "an": 10106244101,
+   "way_an": [
+    49447813
+   ],
+   "abstand_m": 3.59,
+   "plaene": [
+    "bole"
+   ],
+   "ll": [
+    46.9698105,
+    6.8549736
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27b",
+   "way": 532529613,
+   "ende": 361187530,
+   "art": "weiche",
+   "auf_way": 97681168,
+   "zwischen": [
+    1130904143,
+    8914570395
+   ],
+   "f": 0.8102,
+   "seitenabstand_m": 6.52,
+   "plaene": [
+    "region_mob:chamby"
+   ],
+   "ll": [
+    46.448948,
+    6.9138327
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27b",
+   "way": 230346928,
+   "ende": 2388599614,
+   "art": "weiche",
+   "auf_way": 675509488,
+   "zwischen": [
+    2074222659,
+    306507987
+   ],
+   "f": 0.6811,
+   "seitenabstand_m": 4.54,
+   "plaene": [
+    "region_mob:saanen"
+   ],
+   "ll": [
+    46.4881799,
+    7.2630225
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27b",
+   "way": 230610188,
+   "ende": 2390971342,
+   "art": "weiche",
+   "auf_way": 96700327,
+   "zwischen": [
+    1119860936,
+    9936150313
+   ],
+   "f": 0.7046,
+   "seitenabstand_m": 4.61,
+   "plaene": [
+    "region_mob:rossiniere"
+   ],
+   "ll": [
+    46.4648258,
+    7.0819826
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  },
+  {
+   "regel": "r27b",
+   "way": 1545501210,
+   "ende": 14057057671,
+   "art": "weiche",
+   "auf_way": 1350666078,
+   "zwischen": [
+    12495863538,
+    8863709879
+   ],
+   "f": 0.8375,
+   "seitenabstand_m": 8.22,
+   "plaene": [
+    "region_vereina:sagliains"
+   ],
+   "ll": [
+    46.764939,
+    10.10295
+   ],
+   "grund": "aus dem Protokoll TG1-LUECKE (alter Kern, Läufe 15.12.2026); angenommen, nicht einzeln geprüft"
+  }
+ ]
+}

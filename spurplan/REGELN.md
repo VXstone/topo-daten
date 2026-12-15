@@ -295,7 +295,7 @@ welche Muster erkannt wurden (V0).
 | 2.8 | Gleisdreieck | kein fester Standard: Darstellung mit der meisten Ruhe nahe der Geografie (eine Achse, Zulaufstrecke teilt sich auf zwei Schenkel ≤ 90°, ausgerundet) | 3.11. | knoten.json | Sicht | alle |
 | 2.9 | Kreuzungsbahnhof zweier Linien | im Regionalplan X: je Linie eine gerade Achse, Kreuzung unter 60° in der Mitte | N2, W7 | Override «seitlich» | W1 | O (Kerzers) |
 | 2.10 | Anschluss-/Abstellgleise | jede Weiche nach OSM, zusammengedrängt, ohne Längenmassstab. **Seit 21.11. (Daniel, Avenches):** ein Stumpfgleis, dessen gerades Ende ein anderes Gleis ohne Weiche schneidet, endet kurz vor dem Schnitt (in OSM liegt das Ende davor, erst die Stauchung schiebt es darüber) | E6, D2, (B16 widerspricht – entschieden: E6) | `spurplan_schema` `_stumpf_vor_schnitt`, cfg `stumpf_vor_schnitt` (`stumpf_schnitt_px` 8, `stumpf_min_px` 6) | GS (G0) | alle |
-| 2.11 | Kopfgleise / Stumpfgleise | endet daneben (< 30 m) ein weiteres Gleis: Kopfbahnhof, keine fehlende Weiche; nie bei Gleis mit Nummer oder auf anderer Ebene | R27b | spurplan_schema | – | alle |
+| 2.11 | Kopfgleise / Stumpfgleise | endet daneben (< 30 m) ein weiteres Gleis: Kopfbahnhof, keine fehlende Weiche; nie bei Gleis mit Nummer oder auf anderer Ebene. **Seit 15.12. (TG1):** R27b schliesst nur noch Lücken aus `netz/osm_luecken.json` (REGELN 6) | R27b | spurplan_schema | – | alle |
 | 2.12 | Meterspur neben Normalspur | Meterspur wird gezeichnet wie Normalspur (eigene Pläne, Regionen); bis ~40 m neben Normalspur in deren Plan mitgenommen. «Im Regionalplan nur als Stummel mit Ziel» aufgehoben 13.11. Am gemeinsamen Knoten (Rollbock Ins) setzt die Meterspur genau am Ende des gezeichneten Normalspurgleises an (0.1; seit 19.11., K0, Hinweis Ins 1470). | E8, D9 | `meterspur_cfg.d_max`, `ms_anschluss_fang` | – | alle |
 | 2.13 | Schiebebühne | Depotgleise mit gemeinsamem Anfang ≥ 40 px, Bühne gestrichelt | 4.11. | `schiebebuehne` | – | **LR** |
 | 2.14 | Tunnelportal | Klammer nur, wo alle Gleise gerade und parallel (±18 px); ausnahmsweise 90° | 4.11., R4 | netz_lage | – | alle |
@@ -379,7 +379,10 @@ Galmiz Perron südlich / Kreuzungsgleis grün, Rothrist Detailvariante (E11), Ke
 geometrische Lückenschliessung (alt R27: Ende < 6 m vor einem Knoten in Verlängerung, Rothrist Gl. 1; R27b: erfundene Weiche an einem
 Perrongleis-Ende neben dem Streckengleis, Susch Gl. 1) entfällt. Echte Lücken stehen als Ortswissen je Knoten in `spurplan/netz/osm_luecken.json`
 (Liste aus dem Protokoll `TG1-LUECKE` aller Läufe, damit kein abgenommener Plan kippt); eine neue Lücke wird nicht geschlossen, sondern als
-OSM-Befund gemeldet. Umsetzung: Schritt TG1 (Protokoll seit 15.12., Liste fehlt).
+OSM-Befund gemeldet. Umsetzung (TG1 Chat 2, 15.12.): Liste mit 10 Lücken aus dem Protokoll (Rothrist 2, Bôle, Riedbach, Tüscherz,
+Grandson, Chamby, Saanen, Rossinière, Sagliains); `spurplan_schema.py` schliesst nur noch, was in der Liste steht (die alte Geometrie
+findet nur Kandidaten), ein Kandidat ausserhalb der Liste bleibt offen und erscheint als **OZ** auf der Karte «OSM-Verdacht»
+(`bahnhofregister.py --luecken`); Pläne bleiben dabei byte-gleich.
 **Liste (17.11.):** `spurplan/code/overrides_liste.py` → `ergebnisse/seite/overrides.md` (jeder Lauf `seite`), je Eintrag Art
 (Ortswissen / Schalter / Typvorlage / Geometrie) und Grund. Stand 17.11.: 910 Einträge an 125 Orten – 245 Ortswissen,
 351 Schalter, 126 Typvorlage (NE, fällt mit N2), 188 Geometrie (abbauen in V2/N1/N2). Herkunft je Plan steht im Kartenlabel

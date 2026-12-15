@@ -355,7 +355,24 @@ if CFG.get("hauptgleis_funktion", False):
         t_ = dict(ways[wid]["tags"]); t_["_service"] = t_.pop("service"); ways[wid] = dict(ways[wid], tags=t_)
     if _neu_h: print("Hauptgleis aus Funktion:", sorted(_neu_h))
 
-def _tg1_luecke(d_):         # TG1 (15.12.): Protokoll der geometrischen Lückenschliessungen, Grundlage der Ortswissen-Liste
+# TG1 (Daniel 15.12. «Lücken als Ortswissen», REGELN 6): nur Lücken aus spurplan/netz/osm_luecken.json werden geschlossen.
+# Die Geometrie (alt R27/R27b) findet nur noch Kandidaten; fehlt einer in der Liste, bleibt das Gleis offen (OSM-Befund «OZ»).
+def _osm_luecken_datei():    # Schema läuft oft als Kopie in /tmp: Umgebung OSM_LUECKEN, sonst Repo über GITHUB_WORKSPACE oder aufwärts suchen
+    if os.environ.get("OSM_LUECKEN"): return os.environ["OSM_LUECKEN"]
+    for d_ in (os.path.dirname(os.path.abspath(__file__)), os.getcwd(), os.environ.get("GITHUB_WORKSPACE", "")):
+        while d_ and d_ != os.path.dirname(d_):
+            for r_ in (("spurplan", "netz"), ("netz",)):
+                if os.path.exists(os.path.join(d_, *r_, "osm_luecken.json")): return os.path.join(d_, *r_, "osm_luecken.json")
+            d_ = os.path.dirname(d_)
+    return None
+_OSM_LUECKEN = set()
+try:
+    for e_ in json.load(open(_osm_luecken_datei() or "osm_luecken.json"))["luecken"]:
+        _OSM_LUECKEN.add((e_["regel"], e_["way"], e_["ende"], e_.get("an", e_.get("auf_way"))))
+except (OSError, KeyError, ValueError) as e_: print("WARNUNG osm_luecken.json nicht gelesen (keine Lücke wird geschlossen):", e_)
+def _tg1_luecke(d_):         # TG1 (15.12.): Protokoll jeder gefundenen Lücke (geschlossen = in der Liste, sonst OSM-Befund)
+    d_ = dict(d_, geschlossen=(d_["regel"], d_["way"], d_["ende"], d_.get("an", d_.get("auf_way"))) in _OSM_LUECKEN)
+    if not d_["geschlossen"]: print("OSM-BEFUND Lücke nicht in osm_luecken.json, bleibt offen:", d_["regel"], d_["way"], d_["ende"])
     d_ = dict(d_, plan=key, hauptgleise=bool(getattr(ARGS, "hauptgleise", False)), ll=list(LL.get(d_["ende"], ())) if "LL" in globals() else None)
     print("TG1-LUECKE", json.dumps(d_))
     if os.environ.get("TG1_LUECKEN"):
@@ -363,6 +380,7 @@ def _tg1_luecke(d_):         # TG1 (15.12.): Protokoll der geometrischen Lücken
             os.makedirs(os.path.dirname(os.environ["TG1_LUECKEN"]) or ".", exist_ok=True)
             with open(os.environ["TG1_LUECKEN"], "a") as f_: f_.write(json.dumps(d_) + "\n")
         except OSError as e_: print("TG1-LUECKE nicht geschrieben:", e_)
+    return d_["geschlossen"]
 # Regel 27: OSM-Lücken schliessen - offenes Gleisende ohne Prellbock, das < 6 m neben einem Knoten
 # eines anderen Gleises liegt, wird mit diesem verbunden (Rothrist Gl. 1 endete 4,6 m vor der Weiche)
 _deg = collections.Counter(n for w in ways.values() for n in w["nodes"])
@@ -386,8 +404,9 @@ if _ends and CFG["rules"].get("r27", True):
             _u = np.subtract(P[n], P[_pv]); _v = np.subtract(P[m], P[n])
             if np.linalg.norm(_u) < 1e-6 or np.dot(_u, _v) < 0.9 * np.linalg.norm(_u) * np.linalg.norm(_v): continue
             # TG1 (Daniel 15.12.: OSM-Lücken als Ortswissen statt Geometrie): jede Schliessung protokollieren – Grundlage der Liste
-            _tg1_luecke(dict(regel="r27", way=w["id"], ende=n, an=m, way_an=sorted(_own[m]), m=round(float(dist_), 2)))
-            w["nodes"][k] = m; _deg[m] += 1; break
+            if _tg1_luecke(dict(regel="r27", way=w["id"], ende=n, an=m, way_an=sorted(_own[m]), m=round(float(dist_), 2))):
+                w["nodes"][k] = m; _deg[m] += 1
+            break
 _bx = [p[0] for p in P.values()]; _by = [p[1] for p in P.values()]
 _Rdata = max(math.hypot(*p) for p in P.values())
 _circ = sum(math.hypot(*p) > 0.93 * _Rdata for p in P.values()) > 6     # Daten kreisförmig ausgeschnitten (cut.py)
@@ -480,6 +499,10 @@ if CFG["rules"].get("r27b", True):
                 _sch = _LS27([P[n], tuple(best[3])])
                 if any(_LS27([P[m_] for m_ in w3["nodes"] if m_ in P]).distance(_sch) < 1.0 for w3 in ways.values()
                        if w3["id"] not in _own[n] and w3["id"] != best[1]["id"] and len(w3["nodes"]) > 1): best = None
+            if best and not _tg1_luecke(dict(regel="r27b", way=w["id"], ende=n, auf_way=best[1]["id"],
+                                              zwischen=[best[1]["nodes"][best[2]], best[1]["nodes"][best[2] + 1]],
+                                              f=round(float(best[4]), 4), seitenabstand_m=round(float(best[0]), 2))):
+                best = None             # nicht in der Liste: offen lassen (OSM-Befund)
             if best:
                 lat_, w2, i2, pt_, f_ = best
                 nid = -(len(P) + 1000)
@@ -491,7 +514,6 @@ if CFG["rules"].get("r27b", True):
                 else: w["nodes"].insert(0, nid)
                 _deg[nid] += 3; _deg[n] += 1
                 if ARGS.dbg: print("R27b", w["id"], "Ende", n, "-> neue Weiche auf", w2["id"], f"Seitenabstand {lat_:.1f} m")
-                _tg1_luecke(dict(regel="r27b", way=w["id"], ende=n, auf_way=w2["id"], zwischen=[_a, _b], f=round(float(f_), 4), seitenabstand_m=round(float(lat_), 2)))
 
 # ------------------------------------------------------ 1. Referenzachse
 G = collections.defaultdict(list)
