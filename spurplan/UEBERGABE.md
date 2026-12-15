@@ -93,6 +93,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   `konzept-skelett`, Entscheid → TG1.
 - [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
   **Seit 15.12. Chat 1: auch das Fenster kommt aus der Topologie (REGELN 3.2), OSM-Lücken als Ortswissen (REGELN Abschnitt 6) – Reihenfolge für Chat 2 in `schritte.json` «stand».**
+  **Seit 15.12. Chat 3: Teil (1) auf main, Teil (2) zurückgestellt (Weg A) – als Nächstes Teil (3) Weichenrolle/Verbindung nach OSM-Knoten (12 Stellen HT2/HT3/HT5), dann (4) HT8b.**
   Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
   Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
   (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
@@ -194,3 +195,10 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Messskript `code/tg1_messen.py` (Inventur vorher/nachher ±10 px, 97 Stellen SK1).
 - (2) Fenster aus Topologie (REGELN 3.2) im alten Kern: hilft Solothurn, macht Rothrist (abgenommen) und Onnens schlechter – Stand in `schritte.json`, Bild an Daniel. Nicht auf main.
 - 14:38 Daniel: Teil 2 vollständig in Chat 3 (Fenster + Gleisende-Typ zusammen, Start auf Branch tg1-fenster); main nur ohne neue Inventurzeile Rothrist/Onnens, sonst Weg A.
+
+### 15.12.2026 ~16:15 – TG1 Chat 3: Teil (2) vollständig gerechnet, zurückgestellt (Weg A) (Branch tg1-teil2 fc2b09e, main nur Doku)
+- Fenster aus Topologie (REGELN 3.2) + Gleisende-Typ aus dem Graph zusammen, alle Pläne lokal wie `regionen`+`plaene`+`seite` (Basis lokal = CI, 289 Zeilen genau).
+- Inventur 289 → 297; besser Solothurn, Montbovon, Region SZU/NE/MOB (GE), schlechter u. a. **Rothrist (abgenommen) GE 0→1**, Region Olten bei Rothrist/Aarburg HT2 2→4, HT7 2→3; Onnens ohne neue Zeile.
+- Daniels Vorgabe 14:38 → Weg A: nichts davon auf main; Zahlen und Bilder in `schritte.json` TG1 «stand». 97 Holungs-Stellen: weg 24, bleibt 73.
+- Lokaler Nachbau der Workflows: ~19 min je Lauf (Skript im Chat, Ablauf wie `seite.yml` bis Inventur); Kennzahlen Overrides unverändert.
+
