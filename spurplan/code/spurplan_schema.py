@@ -6540,7 +6540,11 @@ if not ARGS.bare and ARGS.out in (None, f"{key}_spurplan.svg"):
         knoten={str(n_): v for n_, v in _kn.items()},
         weichen_osm=[dict(id=int(n_), lat=LL[n_][0], lon=LL[n_][1], im_plan=n_ in _kn)
                      for n_, t in ntag.items() if t.get("railway") == "switch" and n_ in LL and n_ in SD
-                     and CFG["s_min"] <= SD[n_][0] <= CFG["s_max"] and abs(SD[n_][1]) <= CFG["d_lim"]],
+                     and CFG["s_min"] <= SD[n_][0] <= CFG["s_max"] and abs(SD[n_][1]) <= CFG["d_lim"]]
+        # TG1 (16.12.2026, HT8b Montreux 8914141694/697): die vier OSM-Weichen einer DKW nach E3 (DKW_AUTO) zeigt das
+        # DKW-Symbol am Kreuzungsknoten – sie sind gezeichnet, wenn der Knoten gezeichnet ist (ID-Schicht, Zeichnung gleich)
+        + [dict(id=int(n_), lat=LL[n_][0], lon=LL[n_][1], im_plan=X_ in _kn) for X_, d_ in DKW_AUTO.items() for n_ in d_["weichen"]
+           if n_ in LL and X_ in SD and CFG["s_min"] <= SD[X_][0] <= CFG["s_max"] and abs(SD[X_][1]) <= CFG["d_lim"]],
         perrons=[dict(x0=_f(m.group(1)), y=_f(float(m.group(2)) + 4), x1=_f(float(m.group(1)) + float(m.group(3))))
                  for m in re.finditer(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8" rx="1.5"', _svg)],
         nummern=[dict(text=m.group(3), x=_f(m.group(1)), y=_f(float(m.group(2)) - 6.5))

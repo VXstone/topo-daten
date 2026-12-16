@@ -111,6 +111,10 @@ def _bahnhof(n):
     r = sh(["python3", py("spurplan_schema.py")] + src)
     c = sh(["python3", py("spurplan_check.py")] + src + ["--out", f"/tmp/_chk_{b}.svg"])
     sh(["python3", py("spurplan_schema.py")] + src + ["--bare", "--out", f"{b}_bare.svg"])
+    # TG1 (16.12.2026, HT8b): Planfenster wie lauf.py (SPUR_FENSTER=1) – ohne <b>_fenster.json zeichnete netz_lage.py in
+    # Linien-Regionen keine Nebengleise/Spurwechsel der freien Strecke (Weichen an keinem Ort, REGELN Kopf «HT8»)
+    subprocess.run(["python3", py("spurplan_schema.py")] + src + ["--nowarp"], cwd=WORK, capture_output=True, text=True,
+                   timeout=900, env=dict(os.environ, SPUR_FENSTER="1"))
     befund = next((l for l in c.stdout.splitlines() if l.startswith("Befunde")), "?")
     ok = os.path.exists(os.path.join(WORK, f"{b}_ports.json")) and r.returncode == 0
     bericht["bahnhoefe"][b] = dict(name=n["name"], ok=ok, befunde=befund, optionen=opt)

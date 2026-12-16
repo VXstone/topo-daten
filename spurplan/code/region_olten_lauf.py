@@ -52,13 +52,15 @@ if OSM and K.get("osm_bbox"):
 # Bahnhöfe aus dem Workflow «plaene» (27.10.2026, Vauseyon in Region NE): bare.svg und ports.json aus ergebnisse/<b>/
 # (lokal) bzw. vom Branch «ergebnisse»; werden auch in die Werkstatt geschrieben
 for b in K.get("repo_bahnhoefe", []):
-    for f, ziel in (("bare.svg", f"{b}_bare.svg"), ("ports.json", f"{b}_ports.json")):
+    # TG1 (16.12.2026, HT8b Neuchâtel): auch das Netzmodell – ohne <b>_netz.json zählten Register und netz_lage.py die
+    # Weichen des Plans nur über die Ways der Abgänge (Neuchâtel 1947953719/11296350764 «an keinem Ort»); nur im Arbeitsordner
+    for f, ziel in (("bare.svg", f"{b}_bare.svg"), ("ports.json", f"{b}_ports.json"), ("netz.json", f"{b}_netz.json")):
         q = os.path.join(os.path.dirname(SP), "ergebnisse", b, f); inh = lesen(q)
         if inh is None:
             r_ = subprocess.run(["git", "show", f"origin/ergebnisse:ergebnisse/{b}/{f}"], capture_output=True, cwd=SP)
             inh = r_.stdout if r_.returncode == 0 else None
         if inh:
-            for d_ in (TMP, WS): open(os.path.join(d_, ziel), "wb").write(inh)
+            for d_ in ((TMP,) if f == "netz.json" else (TMP, WS)): open(os.path.join(d_, ziel), "wb").write(inh)
     bericht.setdefault("repo", {})[b] = os.path.exists(os.path.join(TMP, f"{b}_ports.json"))
 def kette(b, opt, cwd=None):
     """ganze Kette wie run.sh; gibt (rc, letzte Ausgabe) zurück"""
@@ -110,6 +112,11 @@ for v in K.get("varianten", []):
                 shutil.copy(os.path.join(d_, f), os.path.join(WS, v["ordner"], f))
         for f, ziel in list(v["nach_oben"].items()) + list(v.get("override_oben", {}).items()):
             shutil.copy(os.path.join(d_, f), os.path.join(TMP, ziel)); shutil.copy(os.path.join(d_, f), os.path.join(WS, ziel))
+        # TG1 (16.12.2026, HT8b Kerzers 569100757): Netzmodell der Variante in den Arbeitsordner (Register, netz_lage),
+        # Ziel wie ports.json aus «nach_oben»; nur im Arbeitsordner, nicht in die Werkstatt
+        for f, ziel in v["nach_oben"].items():
+            if f.endswith("_ports.json") and os.path.exists(os.path.join(d_, f"{b}_netz.json")):
+                shutil.copy(os.path.join(d_, f"{b}_netz.json"), os.path.join(TMP, ziel[:-len("_ports.json")] + "_netz.json"))
     bericht["varianten"][v["ordner"]] = e
     print("Variante", json.dumps(e, ensure_ascii=False))
 

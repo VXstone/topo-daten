@@ -1176,9 +1176,14 @@ if os.path.exists(_OSM_F):
     _KX = 111320 * math.cos(math.radians(_LAT0))
     _OV = L0.get("osm_versatz", [0, 0])          # Bezugspunkt der Topologie weicht vom OSM-Ausschnitt ab (NE: Topologie aus kleinerem Ausschnitt)
     _xy = lambda la, lo: ((lo - _LON0) * _KX - _OV[0], (la - _LAT0) * 110540 - _OV[1])
-    _R = [e for e in _D if e["type"] == "way" and e["tags"].get("railway") == "rail" and e["tags"].get("gauge", "1435") == "1435"]
+    # TG1 (16.12.2026, HT8b): auch Meterspur (railway=narrow_gauge, MOB/RhB) – vorher fehlten dort Nebengleise und
+    # Spurwechsel der freien Strecke ganz; eine Strecke nimmt nur Gleise ihrer Spur (_spur, in _nebengleise)
+    _R = [e for e in _D if e["type"] == "way" and e["tags"].get("railway") in ("rail", "narrow_gauge")]
     _P = {n: _xy(g["lat"], g["lon"]) for w_ in _R for n, g in zip(w_["nodes"], w_["geometry"])}
     _main = [w_ for w_ in _R if not w_["tags"].get("service")]
+    _inc_R = collections.defaultdict(set)
+    for w_ in _R:
+        for n_ in w_["nodes"]: _inc_R[n_].add(w_["id"])
     _thru = collections.defaultdict(set)
     for w_ in _main:
         for n_ in w_["nodes"]: _thru[n_].add(w_["id"])
@@ -2096,6 +2101,10 @@ if "_R" in globals():
     if _fen: FEN_U = _uu5(_fen)
 def in_plan(p):
     return FEN_U is not None and FEN_U.contains(p)
+def _spur(w_):
+    """Spurweiten eines Ways (gauge «1000;1435» = beide); ohne Tag: narrow_gauge 1000, sonst 1435"""
+    g_ = w_["tags"].get("gauge") or ("1000" if w_["tags"].get("railway") == "narrow_gauge" else "1435")
+    return set(x_.strip() for x_ in g_.split(";") if x_.strip())
 def _nebengleise():
     if "_R" not in globals() or FEN_U is None: return
     NEBEN_DONE.update(x_["way"] for v_ in XO.values() for x_ in v_ if x_.get("gez"))     # schon als Spurwechsel gezeichnet
@@ -2119,6 +2128,10 @@ def _nebengleise():
             if ln is None or ln.length < 50 or ln.distance(G) > 40: continue
             pp = [_P[n_] for n_ in w_["nodes"]]
             if sum(1 for q_ in pp if G.distance(_P5(q_)) < 40) >= 0.5 * len(pp): mains.append(w_)
+        _rs = collections.Counter(g_ for w_ in mains for g_ in _spur(w_))
+        if _rs:                                   # Spur der Strecke (Meterspur/Normalspur): nur deren Gleise
+            _sp = {_rs.most_common(1)[0][0]}; mains = [w_ for w_ in mains if _spur(w_) & _sp]
+        else: _sp = None
         main_n = {}
         for w_ in mains:
             for n_ in w_["nodes"]: main_n.setdefault(n_, w_["id"])
@@ -2135,7 +2148,7 @@ def _nebengleise():
             return float(d_[0] * v_[1] - d_[1] * v_[0])          # >0 links (Karte, y nach Norden)
         # Komponenten aus Nebengleisen (service), die an Hauptgleise dieser Strecke anschliessen
         svc = [w_ for w_ in _R if w_["tags"].get("service") and w_["id"] not in NEBEN_DONE and wl.get(w_["id"]) is not None
-               and wl[w_["id"]].distance(G) < 120]
+               and wl[w_["id"]].distance(G) < 120 and (_sp is None or _spur(w_) & _sp)]
         adj = collections.defaultdict(set)
         for w_ in svc:
             for n_ in w_["nodes"]: adj[n_].add(w_["id"])
@@ -2159,6 +2172,21 @@ def _nebengleise():
                     NEBEN_N[0] += 1; _zfs("hand_nebengleis", comp, r)
                 continue
             att = [n_ for x_ in comp for n_ in wby[x_]["nodes"] if n_ in main_n]
+            # TG1 (16.12.2026, Zweisimmen–Oeschseite): auch eine Weiche an einem Hauptgleis gleicher Spur, das nicht als Gleis
+            # dieser Strecke erkannt ist (Ausweichgleis neben dem Streckengleis) – sonst wird die Schleife zum Stumpen
+            for x_ in comp:
+                for n_ in wby[x_]["nodes"]:
+                    if n_ not in main_n and n_ in _SWN and any((_sp is None or _spur(wby[y_]) & _sp) for y_ in _thru.get(n_, ())):
+                        main_n[n_] = min(y_ for y_ in _thru[n_] if _sp is None or _spur(wby[y_]) & _sp); att.append(n_)
+            # TG1 (16.12.2026, Selnau 259699992): endet die Anlage an einer Weiche, deren weitere Gleise nicht in den Daten der
+            # Region liegen, führt sie aus dem Plan hinaus – kein Prellbock; bleibt «unsicher» (Befund HT8b), statt falsch gezeichnet
+            # ... und eine Anlage, die an einem Hauptgleis einer anderen Strecke hängt (Weiche > 40 m neben dieser Strecke,
+            # Verbindungskurve wie Zweisimmen–Oeschseite 655293896 zur Linie nach Lenk), ist kein Nebengleis dieser Strecke
+            # (Les Deurres 49801712: auf Serrières–Vauseyon weit weg, die Nachbarstrecke Les Deurres–Vauseyon zeichnet ihn)
+            if any(G.distance(_P5(_P[n_])) > 40 for n_ in att if n_ in _P): continue      # die Nachbarstrecke zeichnet sie, sonst keine
+            _deg = collections.Counter(n_ for x_ in comp for n_ in (wby[x_]["nodes"][0], wby[x_]["nodes"][-1]))
+            if any(c_ == 1 and n_ in _SWN and n_ not in main_n and not (_inc_R.get(n_, set()) - comp) for n_, c_ in _deg.items()):
+                NEBEN_DONE.update(comp); _zfs("unsicher", comp, r); continue
             if not att: continue
             pts_all = [_P[n_] for x_ in comp for n_ in wby[x_]["nodes"]]
             if any(in_plan(_P5(_P[n_])) for n_ in att): continue           # Anschluss liegt im Spurplan: dort gezeichnet
@@ -2331,10 +2359,13 @@ def _nebengleise():
                     _zfs("weggelassen", comp, r); continue
             if os.environ.get("NBDBG"): print("NBSEQ", np.round(seq[0],1), np.round(seq[-1],1), [round(_L5(l_).distance(_sq), 1) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and _L5(l_).distance(_sq) < 10])
             if os.environ.get("NBDBG2"): print("NB2", nodes[r["a"]]["name"], nodes[r["b"]]["name"], sorted(comp), sorted(tracks_att), [list(np.round(q_, 1)) for q_ in seq], "j_out", j_out, len(lines), "sd", sd, a_att, b_att, round(ta, 3), round(tb, 3))
-            path(seq, BK, 1.3)
+            # TG1 (16.12.2026): Farbe der Strecke (REGELN 1.22, Meterspur braun – Lage «linienfarbe» nach Liniennummer)
+            _nbc = next((L0.get("linienfarbe", {})[wby[y_]["tags"]["ref"]] for y_ in sorted(tracks_att) if y_ in wby
+                         and wby[y_]["tags"].get("ref") in L0.get("linienfarbe", {})), BK)
+            path(seq, _nbc, 1.3)
             if not (a_att and b_att):          # Stumpengleis: Endpunkt
                 q_ = seq[-1] if a_att else seq[0]
-                out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="2.4" fill="{BK}"/>')
+                out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="2.4" fill="{_nbc}"/>')
             NEBEN_N[0] += 1; _zfs("nebengleis", comp, r, xy=[round(float(v_), 1) for v_ in seq[len(seq) // 2]])
     print(f"  Nebengleise/Spurwechsel freie Strecke gezeichnet: {NEBEN_N[0]}")
 if not L0.get("ohne_nebengleise"): _nebengleise()
