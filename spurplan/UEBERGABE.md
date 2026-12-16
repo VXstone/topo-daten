@@ -161,3 +161,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Bleiben 4 (Fragen an Daniel im Bericht): Olten–Hammer 635800748 (REGELN 4.7, Ausnahme?), Zweisimmen–Oeschseite (kein Gleisdreieck, Daniel 21:46: Ausweichgleis in der Kehre, Streckengeometrie der Region schneidet die Kehre ab),
   Selnau 259699992 (Spurwechsel zwischen den Tunnelgleisen; Gl. 2 trägt in OSM ref 720, Region SZU nimmt nur 727/712/713/717), Giesshübel 81968385/1262541542 (Stumpen an 717, Fenster – Teil 2).
 - `schritte.json` TG1 «in Arbeit» (SP1). Lokaler Lauf voll ~27 min (MOB allein 9 min).
+- 21:51 Daniel: Olten–Hammer Ausnahme (eingetragen); Zweisimmen und Selnau beheben, 720 nicht aufnehmen. Ursache beider in `straenge.py`
+  (Strecke Giesshübel|Selnau nimmt den 717-Strang nach Wiedikon als Gleis und als Geometrie; Anker Zweisimmen 802 m schliesst das Ausweichgleis
+  in der Kehre ein) – Plan für Chat 7 in `schritte.json` TG1 «stand».

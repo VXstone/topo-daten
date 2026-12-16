@@ -1,7 +1,15 @@
 {
  "_zweck": "Basis der Sperren gegen Ausufern (V2a, Daniel 4.12.2026, CLAUDE.md Punkt 7, REGELN Kopf «SP»): Stand 4.12.2026 = Altlast. regeln_lint.py ist rot, wenn etwas dazukommt (neuer Schalter ohne Regel, neuer nur-hier-Schalter ohne Ausnahmezeile in REGELN 6 «Schalter je Ort», mehr Handlinien, Override-Schlüssel oder Ausnahmen je Plan); urteil.py sperrt die Veröffentlichung bei mehr gezeichneten Handlinien (data-hand). Sinkt eine Zahl, wird die Basis im selben Commit gesenkt (Lint-Hinweis). Erhöhen nur mit Daniels Datum im Feld «erhoeht».",
  "stand": "4.12.2026 (Commit nach 2892e2d; gezeichnet: ergebnisse Seite v203)",
- "erhoeht": [],
+ "erhoeht": [
+  {
+   "feld": "ausnahmen.topologie",
+   "von": 0,
+   "auf": 1,
+   "daniel": "16.12.2026 21:51",
+   "anlass": "Olten–Olten Hammer 635800748 als Ausnahme (TG1 Chat 6)"
+  }
+ ],
  "schalter_ohne_regel": [
   "axis_snap",
   "buendel_ausrichten",
@@ -206,7 +214,7 @@
  },
  "ausnahmen": {
   "hauptgleis": 1,
-  "topologie": 0,
+  "topologie": 1,
   "osm": 0
  },
  "handlinien_gezeichnet": {

@@ -1,4 +1,12 @@
 {
  "_zweck": "Von Daniel bestätigte Ausnahmen der Topologie-Inventur (T0, REGELN Kopf «HT8»). Nur auf seine Aussage eintragen (Pin «A» auf der Karte «Topologie-Inventur» oder im Chat). Schlüssel = Spalte «schluessel» aus ergebnisse/seite/topologie_inventur/inventur.json.",
- "ausnahmen": []
+ "ausnahmen": [
+  {
+   "schluessel": "region:HT8b:635800748",
+   "id": 635800748,
+   "region": "region",
+   "grund": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)",
+   "daniel": "16.12.2026 21:51 («1 ausnahme»)"
+  }
+ ]
 }
