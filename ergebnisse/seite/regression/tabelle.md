@@ -3,7 +3,7 @@
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 23 | Fehler? Topologie | G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8) | GT 1 | HT1 1 · HT2 1 · HT5 5 | 2026-12-03T05:38 |
-| region_mob | Region | veröffentlicht | 1 | Topologie offen: 21 | Zahlen: schlechter?; G2 17→18 | GS 3 · GG 3 · GQ 1 · GP 2 · **GT 1 (Basis 0)** · GE 4 | 0 | 2026-12-16T11:09 |
+| region_mob | Region | veröffentlicht | 1 | Topologie offen: 21 | Zahlen: schlechter?; G2 17→18 | GS 3 · GG 3 · GQ 1 · GP 2 · **GT 1 (Basis 0)** · GE 4 | 0 | 2026-12-16T19:55 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 5 | gleichwertig |  | GQ 1 | **HT5 2 (Basis 0)** | 2026-11-30T20:23 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 5 | gleichwertig |  | GG 2 | – | 2026-11-30T20:23 |
 | murten | NE 3 · Lyss – Kerzers – Murten – Payerne | bestätigt 2026-11-07 | 3 | vermutlich besser | T7 3→2 (Wunsch-Summe -8) | 0 | 0 | 2026-11-30T20:23 |
