@@ -24,6 +24,7 @@ D = json.load(open(SRC))["elements"]; BP = json.load(open(BPF)); K = json.load(o
 ORTE = json.load(open("orte.json")) if os.path.exists("orte.json") else {}
 LINE_TOWNS = {k: v for k, v in (json.load(open("region_lines.json")).items() if os.path.exists("region_lines.json") else []) if not k.startswith("_")}
 FERN_E = json.load(open("fern_enden.json")) if os.path.exists("fern_enden.json") else {}
+FREMD_E = set(json.load(open("fremd_enden.json"))) if os.path.exists("fremd_enden.json") else set()   # Ende an fremder Linie (Wiedikon)
 # Koordinaten wie topologie_linien.py (Mitte der Daten), damit netz_lage dieselben Lagen bekommt
 lats = [g["lat"] for e in D if e["type"] == "way" for g in e["geometry"]]
 lons = [g["lon"] for e in D if e["type"] == "way" for g in e["geometry"]]
@@ -61,6 +62,7 @@ def kreuzung(n):
 ANKER = {}                                                           # Knoten -> Betriebspunkt
 for n in GM:
     if kreuzung(n): continue
+    if n in FREMD_E and GM.degree(n) == 1: continue                 # mündet in eine fremde Linie: kein Betriebspunkt, kein Strang
     # Weiche auf ein beliebiges Gleis (auch Neben-/Verbindungsgleis) oder Ende des Streckengleises an einem Nebengleis
     # (Selfranga, Sagliains Nord: zweites Streckengleis nur über Weichenverbindungen angeschlossen)
     if not (GA.degree(n) >= 3 or (GM.degree(n) == 1 and GA.degree(n) >= 2)): continue
@@ -98,6 +100,27 @@ for (a_, b_), Ls in _kst.items():
     kand_ = [(math.dist(m_, c), k) for k, c in BPX.items() if all(math.dist(P[n], c) <= BP[k].get("radius", 700) for n in (a_, b_))]
     if not kand_: continue
     k_ = min(kand_)[1]; print("Kreuzungsstelle", a_, b_, "ganz zu", BP[k_]["name"]); ANKER[a_] = ANKER[b_] = k_
+# Ausweichgleis auf freier Strecke (TG1 Chat 7, 16.12.2026, Daniel 21:46: Zweisimmen – Oeschseite, 340-m-Ausweichgleis in
+# der Kehre, «kein Gleisdreieck»): ein Nebengleis, dessen beide Enden Weichen auf demselben Streckengleis sind (dazwischen nur
+# Streckengleis ohne weitere Weiche), und dessen Weichen nicht an einem der Betriebspunkte liegen, sondern mindestens
+# «ausweich_frei_m» (300 m) von jeder anderen Weiche dieses Betriebspunkts – gehört zur freien Strecke, nicht zum Bahnhof
+# (sonst endete der Strang an der fernen Weiche und die Kante lief als Sehne an der Kehre vorbei).
+_AFM = K.get("ausweich_frei_m", 300)
+for w in RAIL:
+    if not w["tags"].get("service"): continue
+    a_, b_ = w["nodes"][0], w["nodes"][-1]
+    if a_ == b_ or not (_MAINW[a_] and _MAINW[b_]) or GA.degree(a_) < 3 or GA.degree(b_) < 3: continue
+    if any(GA.degree(n) != 2 for n in w["nodes"][1:-1]): continue
+    try: pth = nx.shortest_path(GM, a_, b_)
+    except Exception: continue
+    if any(GA.degree(n) != 2 for n in pth[1:-1]): continue          # dazwischen nur Streckengleis
+    ks = {ANKER.get(n) for n in (a_, b_)} - {None}
+    if not ks or any(str(k_).startswith("_") or k_ not in BP for k_ in ks): continue
+    if len(ks) == 2: continue                                         # zwei Betriebspunkte: Kreuzungsgleis-Regel oben
+    k_ = ks.pop(); andere = [n for n, k2 in ANKER.items() if k2 == k_ and n not in (a_, b_) and GA.degree(n) >= 3]
+    if not andere or min(math.dist(P[n], P[m]) for n in (a_, b_) if ANKER.get(n) == k_ for m in andere) < _AFM: continue
+    for n in (a_, b_): ANKER.pop(n, None)
+    print("Ausweichgleis", w["id"], "auf freier Strecke (nicht", BP[k_]["name"] + ")")
 # Perrongleis ohne Weiche im Bahnhof (Sagliains: die 960 läuft am Perron 4 vorbei, ihre Weichen liegen im Autoverlad):
 # ein Streckengleis, das bis 15 m an einem Perron des Betriebspunkts liegt, berührt ihn dort
 from shapely.geometry import LineString as _LS, Point as _Pt
@@ -137,7 +160,7 @@ def _am_rand(n):
     la, lo = LAT0 + P[n][1] / KY, LON0 + P[n][0] / KX
     return min(la - _bb[0], _bb[2] - la) * KY < 300 or min(lo - _bb[1], _bb[3] - lo) * KX < 300 or not (_bb[0] <= la <= _bb[2] and _bb[1] <= lo <= _bb[3])
 for n in GM:
-    if GM.degree(n) == 1 and n not in ANKER and ntag.get(n, {}).get("railway") != "buffer_stop" and _am_rand(n): ENDE[n] = True
+    if GM.degree(n) == 1 and n not in ANKER and n not in FREMD_E and ntag.get(n, {}).get("railway") != "buffer_stop" and _am_rand(n): ENDE[n] = True
 # Kein eigener Abgang (4.11. spät, Zweisimmen Gl. 86/87 Richtung Umspuranlage, «Linie None / Spiez» mit 2 Gleisen):
 # ein offenes Ende eines Gleises ohne Liniennummer, dessen Fortsetzung nach weniger als 300 m endet (Stumpen) oder dessen
 # Fernpunkt höchstens 1 km neben dem Fernpunkt eines Abgangs mit Liniennummer liegt (mündet ausserhalb in diese Strecke).
@@ -415,7 +438,12 @@ if "--topologie" in sys.argv:
     edges = []
     for (a, b), ix in STRECKE.items():
         if a not in idx or b not in idx: continue
-        s0 = STR[ix[0]]; pts = s0["knoten"] if str(s0["a"]) == a else s0["knoten"][::-1]
+        # Kantengeometrie aus dem Strang mit den kürzesten Endstücken zu den Knotenpunkten (TG1 Chat 7: vorher ix[0], ein
+        # Strang mit fernem Ende ergab eine Sehne am Ende der Kante)
+        def _endstueck(i):
+            s_ = STR[i]; k_ = s_["knoten"] if str(s_["a"]) == a else s_["knoten"][::-1]
+            return (math.dist(P[k_[0]], (nodes[idx[a]]["x"], nodes[idx[a]]["y"])) + math.dist(P[k_[-1]], (nodes[idx[b]]["x"], nodes[idx[b]]["y"])), i)
+        s0 = STR[min(_endstueck(i) for i in ix)[1]]; pts = s0["knoten"] if str(s0["a"]) == a else s0["knoten"][::-1]
         rs = sorted({r for i in ix for r in STR[i]["refs"]})
         geom = [list(P[n]) for n in pts]; geom[0] = [nodes[idx[a]]["x"], nodes[idx[a]]["y"]] + geom[0][2:]
         geom = [[nodes[idx[a]]["x"], nodes[idx[a]]["y"]]] + [list(P[n]) for n in pts] + [[nodes[idx[b]]["x"], nodes[idx[b]]["y"]]]

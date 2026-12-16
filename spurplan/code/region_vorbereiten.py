@@ -141,6 +141,30 @@ for w in keep:
     elif t.get("railway") == "rail" and t.get("gauge", "1435") != "1435":
         t["spur"] = t["gauge"]; t["gauge"] = "1435"          # 1000;1435 (Dreischienengleis) zählt als Normalspur
     w["tags"] = t; out_w.append(w)
+# Streckengleis endet an der Weiche einer anderen Linie (TG1 Chat 7, 16.12.2026, Daniel 21:51: die 717 Giesshübel – Wiedikon
+# mündet in Wiedikon in die 720, «720 nicht aufnehmen»): in den vollständigen Daten läuft dort eine Strecke mit fremder Linie
+# weiter. Das Ende ist kein Betriebspunkt und kein Abgang der Region (straenge: kein Strang; die Linie zeichnet der Bahnhofplan
+# als seitlichen Abgang, REGELN 2.15). Nebengleise, die nur dort an der Region hängen (Spurwechsel der 720), fallen weg.
+_kept_main = {w["id"] for w in out_w if w["tags"].get("railway") == "rail" and not w["tags"].get("service")}
+_deg_m = collections.Counter(n for w in out_w if w["id"] in _kept_main for n in (w["nodes"][0], w["nodes"][-1]))
+_mid_m = {n for w in out_w if w["id"] in _kept_main for n in w["nodes"][1:-1]}
+_kand = {n for n, c in _deg_m.items() if c == 1 and n not in _mid_m}
+_kept_ids0 = {w["id"] for w in out_w}
+FREMD = set()
+for e in D:
+    if e["type"] != "way" or e["id"] in _kept_ids0 or e.get("tags", {}).get("service") or e.get("tags", {}).get("railway") not in SCHMAL | {"rail"}: continue
+    r_ = e["tags"].get("ref")
+    if r_ and r_ not in LIN and _kand & set(e.get("nodes", [])):
+        for n in _kand & set(e["nodes"]):
+            if n not in FREMD: print("Streckenende an fremder Linie", r_, "Knoten", n)
+            FREMD.add(n)
+if FREMD:
+    _HMN = {n for w in out_w if w["id"] in _kept_main for n in w["nodes"]} - FREMD
+    _weg = [w for w in out_w if w["tags"].get("railway") == "rail" and w["tags"].get("service") and set(w["nodes"]) & FREMD
+            and not set(w["nodes"]) & _HMN]
+    for w in _weg: print("Nebengleis nur an fremder Linie, weg:", w["id"])
+    _wid = {w["id"] for w in _weg}; out_w = [w for w in out_w if w["id"] not in _wid]
+json.dump(sorted(FREMD), open(os.path.join(OUT, "fremd_enden.json"), "w"))
 used = {n for w in out_w for n in w["nodes"]}
 weg = K.get("weg_namen", [])
 # Betriebspunkte (29.10.2026, Vereina): nicht nur station/halt, sondern jede benannte Betriebsstelle aus OSM
