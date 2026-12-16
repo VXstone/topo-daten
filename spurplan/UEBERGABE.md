@@ -93,7 +93,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   `konzept-skelett`, Entscheid → TG1.
 - [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
   **Seit 15.12. Chat 1: auch das Fenster kommt aus der Topologie (REGELN 3.2), OSM-Lücken als Ortswissen (REGELN Abschnitt 6) – Reihenfolge für Chat 2 in `schritte.json` «stand».**
-  **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206); Teil (2) auf neuem Stand gleich schlechter – als Nächstes Teil (2) seine eine Runde (REGELN Ebene 5 «Vergleich», Abbruch), dann (4) HT8b.**
+  **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206). Chat 5: Teil (2) nach seiner einen Runde zurückgestellt (IDEEN_REVIEW, Branch tg1-teil2) – als Nächstes Teil (4) HT8b (Weiche an keinem Ort, 8 Stellen).**
   Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
   Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
   (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
@@ -115,12 +115,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
-
-### 12.12.2026 21:25 – Pilot SAT (P0–P2) zurückgestellt (hold), nicht übernommen
-- Daniel 21:08: Code noch nicht vielversprechend genug (Wettingen–Killwangen, Mägenwil, Zwischengeraden Solothurn Gl. 1/2), Sorge vor Labyrinth aus Einzelkorrekturen.
-- Bilanz (was funktioniert hat / was nicht): `pilot/README.md` auf Branch `pilot-sat` (dff1cbc). Übertragbare Ideen und Daniels Konzept
-  «Netzskelett + Bahnhofblöcke» (21:11/21:15): `IDEEN_REVIEW.md` «Aus dem Pilot SAT». Nächster Schritt legt Daniel an (Vorschlag: Konzepttest von Hand).
-- 12.12. 21:30: Schritt **SK1** angelegt (Daniel 21:25 «Trag ein und mach einen neuen Schritt um das zu testen»), vor T0; P0/P0T2/P1 bleiben erledigt, P2 zurückgestellt.
 
 ### 12.12.2026 ~21:55 – SK1 gezeigt, wartet auf Daniels Entscheid (Branch konzept-skelett 19d9053, main nur Doku)
 - Artefakt «Konzept Netzskelett» https://claude.ai/artifact/18DCn6uV7Ls6Bhr9MUZCev; Skripte und Zahlen `konzept/README.md` auf dem Branch.
@@ -162,3 +156,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Zurückgestellt (IDEEN_REVIEW «ID-Schicht an Weichen»): ID-Folge nach OSM in Bahnhofplänen – +7/−1 Zeilen, Prüfung an Weichen muss mitwechseln.
 - Teil (2) (tg1-teil2 + Teil 3): 286 → 296, neue Topologiefehler genau wie 15.12. → nächster Chat: seine eine Runde.
 - Lokaler Nachbau: `code/lokal_seite.sh REPO OUT voll|schnell` ( ~21 min voll / ~9 min schnell), Basis lokal = CI 289 genau.
+
+### 16.12.2026 ~15:30 – TG1 Chat 5: Teil (2) eine Runde, zurückgestellt (Branch tg1-teil2 e06c7bf, main nur Doku, Seite bleibt v206)
+- Branch tg1-teil2 auf main a7f0d4e gehoben; lokaler Nachbau 286 (= CI) → 296, neue Zeilen genau wie 15.12.
+- Eine Runde Ursache (REGELN Ebene 5 «Vergleich», Abbruch), für alle Pläne: Anlage nur an genau einer Weiche und ≤ 30° zur Achse
+  (Rothrist Nord/Giesshübel-Depot liefen 35–88° quer und schrumpften zu Stummeln); vom Code weggelassene Gleise (Regel 23) sind kein Abgang.
+- Ergebnis 296 → 288: Rothrist GE, Region Olten HT2/HT7/GGk, Region SZU GGk, Giesshübel GE/GGk/HT2 weg. Bleiben neu: Montreux/Region MOB GS,
+  Region NE GE 3→5 (Onnens-Bonvillars), Giesshübel GS 3→4, Solothurn GGk 1→2 → zurückgestellt, keine zweite Runde (IDEEN_REVIEW).
+- Lokal parallel rechnen nur mit eigenem /tmp je Lauf (`unshare -m` + `mount --bind`), sonst überschreiben sich `/tmp/spurplan_lauf` u. a.
+- Als Nächstes: TG1 Teil (4) HT8b.

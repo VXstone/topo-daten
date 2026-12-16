@@ -3,6 +3,16 @@
 Nur Backlog (CLAUDE.md Punkt 2). Was Daniel entscheidet, wandert nach `REGELN.md`; ein Schritt daraus entsteht nur, wenn Daniel ihn in
 `schritte.json` anlegt (CLAUDE.md Punkt 7). Erledigtes wird hier gelöscht, nicht abgehakt. Ältere Fassung: `git show 3531393:spurplan/IDEEN_REVIEW.md`.
 
+## Fenster aus Topologie + Gleisende-Typ aus dem Graph (TG1 Teil 2, 15./16.12.2026) – zurückgestellt
+Branch `tg1-teil2` (e06c7bf, auf main a7f0d4e gehoben). Geschlossene Nebengleis-Anlagen ganz im Plan (REGELN 3.2) und offenes Ende → Abgang,
+wenn das Gleis in OSM weiterläuft. Lokal 286 → 296 (15./16.12.). Eine Runde Ursache (Chat 5, REGELN Ebene 5 «Vergleich»): Anlage nur an
+einer Weiche und ≤ 30° zur Achse (Rothrist Nord, Giesshübel-Depot liefen 35–88° weg und schrumpften zu Stummeln), vom Code selbst
+weggelassene Gleise (Regel 23, beidseitig abgeschnitten) sind kein Abgang → 288; Rothrist GE, Region Olten HT2/HT7/GGk, Region SZU GGk,
+Giesshübel GE/GGk/HT2 weg. Bleiben neu: Montreux Ost + Region MOB GS (Anlage an einer Weiche quert Gleis, OSM-Verbindung an Knoten
+1126122358), Region NE GE 3→5 (Onnens-Bonvillars Stücke lösen sich), Giesshübel GS 3→4 (zwei Pfeile mitten im Depot zeigen aufeinander),
+Solothurn GGk 1→2. Gewinn: Solothurn GE 11→9, GS 10→9, Montbovon GE 1→0, Region MOB GE 4→3. Wieder aufnehmen erst mit einer Lage für
+Anlagen in der Gleisfolge (kein Kreuzen) und einem Abgang-Test «Pfeil zeigt nach aussen».
+
 ## ID-Schicht an Weichen nach OSM-Durchgang (TG1 Teil 3, 16.12.2026) – zurückgestellt
 Bahnhofpläne: die ersten 2–5 px einer Ausrundung tragen die ID des Streckengleises (Zuordnung ≤ 7 px nach Nähe), darum meldet HT5
 «Fahrweg falsch» an Stellen, die richtig gezeichnet sind (Zofingen 2055879903, Neuchâtel 631669669 mit 7-m-Way 1222936424, Tecknau
