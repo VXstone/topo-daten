@@ -3,9 +3,10 @@
  "plan": "region.svg",
  "weichen": 128,
  "orte": {
-  "plan": 123
+  "plan": 125,
+  "strecke": 1
  },
- "offen": 3,
+ "offen": 1,
  "stellen": [
   {
    "schluessel": "region_mob:HT8b:2478231993",
@@ -32,68 +33,6 @@
    ],
    "osm": [
     "https://www.openstreetmap.org/node/2478231993"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region_mob:HT8b:6326059659",
-   "region": "region_mob",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    6326059659
-   ],
-   "orte": [],
-   "strecke": "Rougemont–Saanen",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    -460.3,
-    -134.2
-   ],
-   "lagen": [
-    [
-     -460.3,
-     -134.2
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/6326059659"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region_mob:HT8b:8914141694",
-   "region": "region_mob",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    8914141694,
-    8914141697
-   ],
-   "orte": [],
-   "strecke": "Montreux–Vuarennes",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    -5241.1,
-    1767.6
-   ],
-   "lagen": [
-    [
-     -5241.1,
-     1767.6
-    ],
-    [
-     -5241.1,
-     1767.6
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/8914141694",
-    "https://www.openstreetmap.org/node/8914141697"
    ],
    "status": "offen"
   }
@@ -1994,7 +1933,9 @@
    "id": 6326059659,
    "lat": 46.4878889,
    "lon": 7.2498898,
-   "orte": [],
+   "orte": [
+    "strecke:Rougemont–Saanen"
+   ],
    "gleise": [
     27922701,
     675509484,
@@ -2003,11 +1944,7 @@
    "hauptgleis": true,
    "strecke": "Rougemont–Saanen",
    "_si": 9,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 0
   },
   {
    "id": 6734556938,
@@ -2079,7 +2016,9 @@
    "id": 8914141694,
    "lat": 46.4358621,
    "lon": 6.9111505,
-   "orte": [],
+   "orte": [
+    "plan:montreux"
+   ],
    "gleise": [
     963691444,
     1112528291
@@ -2087,17 +2026,15 @@
    "hauptgleis": true,
    "strecke": "Montreux–Vuarennes",
    "_si": 21,
-   "abstand_strecke_m": 8,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 8
   },
   {
    "id": 8914141697,
    "lat": 46.4357763,
    "lon": 6.9112724,
-   "orte": [],
+   "orte": [
+    "plan:montreux"
+   ],
    "gleise": [
     963691445,
     1112528291
@@ -2105,11 +2042,7 @@
    "hauptgleis": true,
    "strecke": "Montreux–Vuarennes",
    "_si": 21,
-   "abstand_strecke_m": 19,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 19
   },
   {
    "id": 8914150962,

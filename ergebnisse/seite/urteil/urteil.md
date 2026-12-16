@@ -1,10 +1,18 @@
-# Urteil AS – veröffentlichbar
+# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 274 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 2; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 272 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP1 region_mob)
+
+## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
+
+| Sperre | Plan | Text |
+|---|---|---|
+| SP1 | region_mob | Plan geändert, nicht in der Liste von Schritt – (keine) |
 
 
-## Behoben gegen veröffentlicht: 2
+## Behoben gegen veröffentlicht: 4
 
+- region_mob HT8b (-460.3, -134.2) Weiche fehlt im Plan: Rougemont–Saanen  an keinem Ort gezeichnet (OSM 6326059659)
+- region_mob HT8b (-5241.1, 1767.6) Weiche fehlt im Plan: Montreux–Vuarennes  an keinem Ort gezeichnet (OSM 8914141694, 8914141697)
 - region_ne HT8b (2139.6, -400.5) Weiche fehlt im Plan: Gümmenen–Kerzers  an keinem Ort gezeichnet (OSM 569100757)
 - region_ne HT8b (-437.6, -694.2) Weiche fehlt im Plan: Neuchâtel–Neuchâtel Vauseyon  an keinem Ort gezeichnet (OSM 1947953719, 11296350764)
 
@@ -38,7 +46,7 @@ Topologie offen 274 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | region | 40 | 2 | 0 |
 | solothurn | 30 | 0 | 0 |
 | bern | 24 | 0 | 0 |
-| region_mob | 23 | 0 | 0 |
+| region_mob | 21 | 0 | 0 |
 | aarau | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
 | szu__zurich_giesshubel | 11 | 0 | 0 |

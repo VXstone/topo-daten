@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 274 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 2; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 272 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP1 region_mob)",
  "seit": "5f4b72c",
  "geeicht": [
   "GE",
@@ -56,7 +56,7 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 23,
+   "offen": 21,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -202,7 +202,7 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": false,
+  "region_mob": true,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -292,6 +292,26 @@
  "neu_pins": [],
  "behoben": [
   {
+   "schluessel": "region_mob:HT8b:6326059659",
+   "plan": "region_mob",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Rougemont–Saanen  an keinem Ort gezeichnet (OSM 6326059659)",
+   "x": -460.3,
+   "y": -134.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:HT8b:8914141694",
+   "plan": "region_mob",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Montreux–Vuarennes  an keinem Ort gezeichnet (OSM 8914141694, 8914141697)",
+   "x": -5241.1,
+   "y": 1767.6,
+   "bahnhof": null
+  },
+  {
    "schluessel": "region_ne:HT8b:569100757",
    "plan": "region_ne",
    "regel": "HT8b",
@@ -312,7 +332,13 @@
    "bahnhof": null
   }
  ],
- "sperre_sp": [],
+ "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "region_mob",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  }
+ ],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }
