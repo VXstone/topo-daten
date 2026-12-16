@@ -94,6 +94,36 @@ def stamm(aeste):
     return best[1]
 
 
+def _osm_weiter(O, ws):
+    """ws und die Ways, auf die man in OSM von ws aus geradeaus weiterfährt (osm_ids.osm_durchgang): das Gleis hinter dem
+    Linienende, das unter einer Brücke/durch eine gezeichnete Lücke weiterläuft."""
+    erg = set(ws)
+    for w in ws:
+        for n in O["W"].get(w, []):
+            for c, _ in O["an"].get(n, []):
+                if c in erg: continue
+                wn = {x: O["W"][x] for x in (w, c)}
+                ll = {m: g for x in (w, c) for m, g in zip(O["W"][x], O["WG"].get(x) or []) if g}
+                if OI.osm_durchgang(wn, ll, w, c) is True: erg.add(c)
+    return erg
+
+
+def _osm_kreuzen(O, wa, wb):
+    """TG1 Teil 3 (16.12.2026, Rothrist 453-Unterführung 45838707 unter der 450): kreuzen sich Ways von wa und wb in OSM ohne
+    gemeinsamen Knoten (Brücke/Tunnel oder Kreuzung)? Dann ist eine Berührung im Plan die gezeichnete Kreuzung (Lücke mit
+    Brückenflügeln, REGELN 2.5), keine Einmündung – Kreuzungen prüfen GS/OK."""
+    from shapely.geometry import LineString as _L
+    ls = lambda w: _L([(p[1], p[0]) for p in (O["WG"].get(w) or []) if p]) if len([p for p in (O["WG"].get(w) or []) if p]) > 1 else None
+    for a in wa:
+        la = ls(a)
+        if la is None: continue
+        for b in wb:
+            if set(O["W"].get(a, [])) & set(O["W"].get(b, [])): continue
+            lb = ls(b)
+            if lb is not None and la.crosses(lb): return True
+    return False
+
+
 def _osm_abstand(O, wa, wb, grenze=60.0):
     """Kürzester Weg im OSM-Gleisnetz (m) von einem Knoten der Ways wa zu einem der Ways wb, bis `grenze`."""
     import heapq
@@ -447,6 +477,8 @@ def pruefen(svg, O):
                 la_ = _ways_linie(P, i, ta) or wa; lb_ = _ways_linie(P, j, b["t"]) or wb
                 if fahrbar(O, la_, lb_ - la_ or wb) is not None: continue
             if b["stoss"] and _geradeaus(O, wa, wb): continue   # zwei Stücke desselben Gleises (Bahnhofplan → Strecke)
+            if not b["stoss"] and _osm_kreuzen(O, _osm_weiter(O, wa | (_ways_linie(P, i, P.G[i].project(Point(b["e"]))) or set())), wb):
+                continue                                # gezeichnete Kreuzung (Niveautrennung), keine Einmündung (TG1 Teil 3)
             art = "Stoss" if b["stoss"] else "Einmündung"
             add("GF" if b["stoss"] else "HT2", b["p"], f"{art} ohne OSM-Verbindung: Way {'/'.join(map(str, sorted(wa)))} × {'/'.join(map(str, sorted(wb)))}"
                                f" ({'nicht verbunden' if ab > 2000 else f'in OSM erst über {ab:.0f} m verbunden'})",
@@ -460,7 +492,12 @@ def pruefen(svg, O):
                 add("HT3", b["p"], f"Gleis an falscher Weiche: Way {'/'.join(map(str, sorted(wa)))} hängt im Plan an Weiche {fremd[0]['n']}, "
                                    f"in OSM an {gem[0]}", ways=sorted(wa | wb), weichen=[gem[0], fremd[0]["n"]])
                 continue
-        n = gem[0]; paare.add(n)
+        # TG1 Teil 3 (16.12.2026, Läufelfingen 181150964 × 57042500 mit zwei gemeinsamen Knoten): Weiche = der gemeinsame Knoten,
+        # der im Plan am Berührpunkt gezeichnet ist (nicht der erste aus der Liste)
+        def _d_kn(n_):
+            ks_ = [k for k in P.kn.get(n_, []) if (k["st"] or None) == (sta or None)]
+            return min((math.hypot(k["x"] - b["p"][0], k["y"] - b["p"][1]) for k in ks_), default=1e9)
+        n = min(dict.fromkeys(gem), key=_d_kn) if len(set(gem)) > 1 else gem[0]; paare.add(n)
         if b["stoss"]: continue
         # Seitenways neu ab der gezeichneten Weiche n: liegt sie auf B neben dem Berührpunkt (Ausrundung), zählt erst, was
         # hinter ihr liegt (Olten 635800808: Einmündung 18 px vor der Ellipse)

@@ -135,7 +135,12 @@ ohne Spitzkehre (≤ 45° je Knoten) innert 300 m auf die Linie kommt, in die si
 Weichen (`fahrbar`); bei HT2 zählen alle Ways der beiden gezeichneten Linien ±60 px. Die einmündende Linie wird über 4–18 px gelesen
 (an der Weiche ist die ID-Schicht unscharf). Laufen an einem Punkt mehrere Linienenden zusammen, führt A auf die geradeste weiter
 (`_anderer_partner`). HT5 liest dazu beide Linien als Ganzes (A 60 px zurück, B 60 px auf der Weiter-Seite) und gilt als verschmierte ID-Schicht,
-wenn B an der Weiche endet, im Plan aber beidseits steht. Wirkung auf v204: HT1–5 57 → 19. **Messlatte (Daniel 7.12., «wieso soll ich
+wenn B an der Weiche endet, im Plan aber beidseits steht. Wirkung auf v204: HT1–5 57 → 19. **Seit 16.12. (TG1 Teil 3, Verbindung nach
+OSM-Knoten):** Streckengleise im Regionalplan, die zwei Bahnhofsabgänge verbinden, tragen die Ways des OSM-Fahrwegs zwischen den beiden
+Abgangs-Ways (`netz_lage.py`, Durchgang `osm_ids.osm_durchgang`: gemeinsamer Knoten, Arme ≥ 120°; ohne Ways der Bahnhofpläne); ohne
+solchen Fahrweg bleibt die Zuordnung quer zur Strecke (ID1b). HT wählt bei mehreren gemeinsamen Knoten die im Plan gezeichnete Weiche
+(Läufelfingen); eine Einmündung, deren Linie in OSM geradeaus weiter die andere Linie ohne gemeinsamen Knoten kreuzt (Brücke/Tunnel,
+Rothrist 453), ist die gezeichnete Kreuzung, kein HT2. Zeichnung unverändert. **Messlatte (Daniel 7.12., «wieso soll ich
 abgenommene Bahnhöfe nochmals begutachten»):** Was Daniel abgenommen hat, gilt. HT1/2/3/5 aus `id_topologie` zählen in Inventur und
 Urteil (`topologie_inventur.py --idtopo`, `urteil.py` HT_ID); eine solche Zeile in einem abgenommenen Bahnhof ist ein
 Messfehler-Kandidat für Claude (`urteil.json` «messlatte», Prüfung anpassen, Daniel nicht fragen) – ausser sie ist neu in einem

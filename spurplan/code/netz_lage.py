@@ -15,7 +15,7 @@ Netzplan mit eingebetteten Spurplänen (Prinzip Dreieck Kerzers–Ins–Murten, 
    Abgänge.
 Aufruf: python3 netz_plan.py olten_region "Region Olten" ausgabe.svg
 """
-import json, math, sys, os, re, unicodedata, collections
+import json, math, sys, os, re, unicodedata, collections, heapq
 import numpy as np
 def _cr(a, b): return float(a[0] * b[1] - a[1] * b[0])
 
@@ -253,7 +253,7 @@ for i in [i for i in ids if nodes[i]["inset"]]:
                     grp = grp + [k]; _zu.append(dict(pt=vp_, sp=sp_, vs=vs_))
                 print(f"  {nodes[i]['name']}: seitliche Abgänge {[P[k]['ref'] for k in zu_]} laufen ins Bündel ({len(pts)} Gleise)")
             anchor[(id(e), i)] = dict(off=np.mean(pts, axis=0), v=v0, pts=pts, pax=all(P[k]["pax"] for k in grp), ext=pp, refs=[P[k]["ref"] for k in grp], side=all(P[k]["kind"] == "side" for k in grp),
-                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], zu=_zu)
+                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], port_way=[P[k].get("way") for k in grp], zu=_zu)
         elif [k for k in range(len(P)) if k not in taken and P[k]["ref"] in e["refs"]]:
             # Fallback: freier Anschluss derselben Linie
             k0 = [k for k in range(len(P)) if k not in taken and P[k]["ref"] in e["refs"]][0]; v0 = port_vec(P[k0])
@@ -265,7 +265,7 @@ for i in [i for i in ids if nodes[i]["inset"]]:
                 pp = [(a + vn * (fr - float(a @ vn)), b) for a, b in pp]
             pts = [a for a, b in pp]
             anchor[(id(e), i)] = dict(off=np.mean(pts, axis=0), v=v0, pts=pts, pax=all(P[k]["pax"] for k in grp), ext=pp, refs=[P[k]["ref"] for k in grp], side=all(P[k]["kind"] == "side" for k in grp),
-                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp])
+                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], port_way=[P[k].get("way") for k in grp])
         else:     # kein passender Anschluss: Kastenende in Streckenrichtung
             right = math.cos(math.radians(br)) >= 0
             off = np.array([((PORTS[i]["x_hi"] - cx) if right else (PORTS[i]["x_lo"] - cx)) * S, 0.0])
@@ -2540,11 +2540,60 @@ try:
                     i_ = es_[j]; _, t0, t1 = dq[i_]
                     uw = [w_ for w_ in wg if gq[w_][1] <= t1 + 0.05 and gq[w_][2] >= t0 - 0.05]
                     _GLW[i_] = sorted(uw or wg)
+    # TG1 Teil 3 (16.12.2026, Daniel: Verbindung nach OSM-Knoten statt Geometrie): ein Streckengleis, das zwei Bahnhofsabgänge
+    # verbindet, bekommt die Ways des OSM-Fahrwegs zwischen den beiden Abgangs-Ways (über gemeinsame Knoten, Durchgang wie
+    # osm_ids.osm_durchgang, ohne Ways, die ein Bahnhofplan zeichnet). Gibt es diesen Fahrweg nicht, bleibt die Zuordnung nach
+    # Geometrie (ID1b) – die Prüfung meldet dann die Verbindung, die es in OSM nicht gibt. Zeichnung unverändert.
+    _OSMW = {}
+    if "_R" in globals():
+        _wn_ = {w_["id"]: w_["nodes"] for w_ in _R}
+        _ll_ = {n_: (g_["lat"], g_["lon"]) for w_ in _R for n_, g_ in zip(w_["nodes"], w_["geometry"])}
+        _kw_ = collections.defaultdict(set)
+        for w_ in _R:
+            for n_ in w_["nodes"]: _kw_[n_].add(w_["id"])
+        _lw_ = {w_["id"]: sum(math.dist(_P[a_], _P[b_]) for a_, b_ in zip(w_["nodes"], w_["nodes"][1:]) if a_ in _P and b_ in _P) for w_ in _R}
+        def _osm_weg(wa_, wb_, grenze_):
+            if wa_ == wb_: return [wa_]
+            if wa_ not in _wn_ or wb_ not in _wn_: return None
+            dist_ = {wa_: 0.0}; prev_ = {}; hq_ = [(0.0, wa_)]
+            while hq_:
+                d_, w_ = heapq.heappop(hq_)
+                if w_ == wb_: break
+                if d_ > dist_.get(w_, 1e18) or d_ > grenze_: continue
+                for n_ in _wn_[w_]:
+                    for c_ in _kw_[n_]:
+                        if c_ == w_ or (c_ != wb_ and c_ in _BHF_WAYS): continue
+                        if _OI.osm_durchgang(_wn_, _ll_, w_, c_) is not True: continue
+                        nd_ = d_ + _lw_.get(c_, 0.0)
+                        if nd_ < dist_.get(c_, 1e18): dist_[c_] = nd_; prev_[c_] = w_; heapq.heappush(hq_, (nd_, c_))
+            if wb_ not in prev_: return None
+            weg_ = [wb_]
+            while weg_[-1] != wa_: weg_.append(prev_[weg_[-1]])
+            return weg_[::-1]
+        def _port_way(n_, e_, q_):
+            a_ = anchor.get((id(e_), n_))
+            if not a_ or not a_.get("port_way"): return None
+            kand_ = [(min(math.dist(q_, tuple(pos[n_] + np.asarray(p_))) for p_ in (a_["pts"][k_], a_["ext"][k_][0] if a_.get("ext") and k_ < len(a_["ext"]) else a_["pts"][k_])), w_)
+                     for k_, w_ in enumerate(a_["port_way"]) if w_ and k_ < len(a_["pts"])]
+            kand_ = [c_ for c_ in kand_ if c_[0] <= 15]
+            return min(kand_)[1] if kand_ else None
+        for i_, e_ in enumerate(_ID_LIN):
+            r_ = e_.get("r")
+            if r_ is None or e_.get("w") or len(e_["pts"]) < 2: continue
+            q0_, q1_ = e_["pts"][0], e_["pts"][-1]
+            pa_, pb_ = pos[r_["a"]], pos[r_["b"]]
+            if math.dist(q0_, pa_) > math.dist(q1_, pa_): q0_, q1_ = q1_, q0_
+            wa_ = _port_way(r_["a"], r_["first"], q0_); wb_ = _port_way(r_["b"], r_["last"], q1_)
+            if not wa_ or not wb_: continue
+            weg_ = _osm_weg(wa_, wb_, 3.0 * float(np.linalg.norm(np.subtract(_P.get(_wn_.get(wa_, [None])[0], (0, 0)), _P.get(_wn_.get(wb_, [None])[0], (0, 0))))) + 2000.0)
+            if weg_ is None: continue
+            _OSMW[i_] = sorted(set(weg_))      # mit den beiden Abgangs-Ways: die Linie beginnt am Abgang (Weichen dort auf der Strecke)
     _ab_ = []
     for i_, e_ in enumerate(_ID_LIN):
         r_ = e_.get("r"); at_ = {}
         if r_ is not None: at_["data-r"] = nodes[r_["a"]]["name"] + "|" + nodes[r_["b"]]["name"]
         if e_.get("w"): at_["data-w"] = " ".join(map(str, e_["w"])); at_["data-ebene"] = e_.get("art")
+        elif _OSMW.get(i_): at_["data-w"] = " ".join(map(str, _OSMW[i_])); at_["data-ebene"] = "streckengleis"
         elif _GLW.get(i_): at_["data-w"] = " ".join(map(str, _GLW[i_])); at_["data-ebene"] = "streckengleis"
         elif r_ is not None and _RW.get(id(r_)): at_["data-w"] = "S"; at_["data-ebene"] = "strecke"   # Ways je Strecke: freie_strecke.json «ways»
         _ab_.append((at_ or None, e_["pts"]))

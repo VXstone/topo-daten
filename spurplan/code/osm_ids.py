@@ -47,6 +47,38 @@ def _vereinfachen(q, eps=0.8):
     return _vereinfachen(q[:i + 1], eps)[:-1] + _vereinfachen(q[i:], eps) if dd[i - 1] > eps else [a, b]
 
 
+def _osm_arme(wn, ll, w, n, min_m=8.0):
+    """Richtungen (Grad) der Arme von Way w am Knoten n (je Seite ein Arm, Punkt ≥ min_m Meter entfernt)."""
+    nd = wn.get(w) or []; r = []
+    for i, x in enumerate(nd):
+        if x != n or x not in ll: continue
+        for d in (-1, 1):
+            j = i + d
+            while 0 <= j < len(nd) and nd[j] in ll:
+                a, b = ll[n], ll[nd[j]]
+                dx = (b[1] - a[1]) * 111320 * math.cos(math.radians(a[0])); dy = (b[0] - a[0]) * 110540
+                if math.hypot(dx, dy) >= min_m or j in (0, len(nd) - 1):
+                    if math.hypot(dx, dy) > 0.01: r.append(math.degrees(math.atan2(dy, dx)))
+                    break
+                j += d
+    return r
+
+
+def osm_durchgang(wn, ll, wa, wb):
+    """Kann ein Zug in OSM von Way wa direkt auf Way wb fahren? (TG1 Teil 3, Daniel 16.12.2026: Verbindung und Weichenrolle nach
+    OSM-Knoten.) Gemeinsamer Knoten, an dem ein Arm von wa und ein Arm von wb ≥ 120° auseinander liegen (Fahrt geradeaus oder
+    Weichenanfang → Ast). Ast → Ast an derselben Weiche (Arme spitz) und Ways ohne gemeinsamen Knoten: nein. None = unbekannt."""
+    if wa == wb: return True
+    if wa not in wn or wb not in wn: return None
+    gem = set(wn[wa]) & set(wn[wb])
+    if not gem: return False
+    for n in gem:
+        A, B = _osm_arme(wn, ll, wa, n), _osm_arme(wn, ll, wb, n)
+        if not A or not B: return None
+        if any(abs((a - b + 180) % 360 - 180) >= 120 for a in A for b in B): return True
+    return False
+
+
 def zuordnen(gezeichnet, referenz, toleranz=7.0, ende_fortsetzen=False, ende_max=400.0, luecke_max=30.0):
     """gezeichnet: Liste SVG-d-Strings der fertigen Gleislinien.
     referenz: Liste (attrs, d[, malus]) – attrs = {"data-w": …, …}, d = Zeichnung des Gleisstücks beim Entstehen.
