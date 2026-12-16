@@ -158,6 +158,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Netzmodell zählte gezeichnete Weichen nicht (DKW nach E3 Montreux; `netz.json` der repo-Pläne/Varianten fehlte im Arbeitsordner: Neuchâtel, Kerzers).
 - Code für alle (REGELN 4.7, Kopf «HT8»): weg Rougemont–Saanen (Anschluss neu, braun – einzige Zeichnungsänderung), Montreux, Neuchâtel, Kerzers.
 - Anlage, die an einer Weiche ohne weitere Gleise in den Daten endet, wird «unsicher» statt Prellbock; Anlage am Hauptgleis einer anderen Strecke kein Stumpen.
-- Bleiben 4 (Fragen an Daniel im Bericht): Olten–Hammer 635800748 (REGELN 4.7, Ausnahme?), Zweisimmen–Oeschseite (Verbindungskurve Lenk),
-  Selnau 259699992 (Spurwechsel zur 720, nicht in Region SZU), Giesshübel 81968385/1262541542 (Stumpen an 717, Fenster – Teil 2).
+- Bleiben 4 (Fragen an Daniel im Bericht): Olten–Hammer 635800748 (REGELN 4.7, Ausnahme?), Zweisimmen–Oeschseite (kein Gleisdreieck, Daniel 21:46: Ausweichgleis in der Kehre, Streckengeometrie der Region schneidet die Kehre ab),
+  Selnau 259699992 (Spurwechsel zwischen den Tunnelgleisen; Gl. 2 trägt in OSM ref 720, Region SZU nimmt nur 727/712/713/717), Giesshübel 81968385/1262541542 (Stumpen an 717, Fenster – Teil 2).
 - `schritte.json` TG1 «in Arbeit» (SP1). Lokaler Lauf voll ~27 min (MOB allein 9 min).
