@@ -93,7 +93,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   `konzept-skelett`, Entscheid → TG1.
 - [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
   **Seit 15.12. Chat 1: auch das Fenster kommt aus der Topologie (REGELN 3.2), OSM-Lücken als Ortswissen (REGELN Abschnitt 6) – Reihenfolge für Chat 2 in `schritte.json` «stand».**
-  **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206). Chat 5: Teil (2) nach seiner einen Runde zurückgestellt (IDEEN_REVIEW, Branch tg1-teil2) – als Nächstes Teil (4) HT8b (Weiche an keinem Ort, 8 Stellen).**
+  **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206). Chat 5: Teil (2) nach seiner einen Runde zurückgestellt (IDEEN_REVIEW, Branch tg1-teil2). Chat 6: Teil (4) HT8b 8 → 4 (main 4ae1266); Rest wartet auf Daniel (Nachtrag 16.12. Chat 6).**
   Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
   Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
   (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
@@ -115,19 +115,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
-
-### 12.12.2026 ~21:55 – SK1 gezeigt, wartet auf Daniels Entscheid (Branch konzept-skelett 19d9053, main nur Doku)
-- Artefakt «Konzept Netzskelett» https://claude.ai/artifact/18DCn6uV7Ls6Bhr9MUZCev; Skripte und Zahlen `konzept/README.md` auf dem Branch.
-- (a) 289 Inventurstellen: 97 schon im alten Graph (70 Graph, 23 Striche ohne OSM-ID, 4 Handlinien), 85 erst beim Zeichnen, 2 OSM, 105 ohne ID-Schicht (Basel/Bern/Thun).
-- (b) Schnitte nach Ruhe (gestaucht ≥ 120 px, quer ≤ 60 m): Baden–Limmattal = heutige Fenster bis auf Mägenwil West; Olten 21 Blöcke (Olten + Hammer eins, Mini-Blöcke Spw).
-- (c) Von Hand: S-Knicke Wettingen–Killwangen 4 → 0 mit ±45°, Konolfingen 430 Ecken 4 → 0; schräger Schnitt: Naht nur durch ruhige Stränge, gekreuzte Stränge kippen (REGELN 4.12).
-- 13.12. ~20:25: Teil (c) war von Hand und hatte falsche Ports (Würenlos, Baden Oberstadt, Mellingen, Langacher, Hinweis Daniel «Bastelkurs») – zurückgezogen. Neu aus OSM (Branch konzept-skelett 947ba59, `konzept/osm_test.py`): Ports und Blockachsen aus dem Gleisgraph stimmen an diesen Stellen; schräge Abgänge bis ±45° sparen Ecken (Baden–Limmattal 19 → 14, Konolfingen 11 → 8), S-Knicke nur 4 → 3 bzw. 2 → 1 (Rest aus echten Kurven). Nähte und gleicher Haltepunkt-Abstand nicht getestet.
-- 14.12. ~15:40: Nähte und gleicher Haltepunkt-Abstand im Code getestet (Branch konzept-skelett 010f42f, `konzept/naehte.py`, Artefakt Abschnitt (d)).
-  Konolfingen (keine Schleife): alle 7 Abschnitte gleich, 2 kleine Nähte, nichts kippt. Baden–Limmattal (Schleife): mit Richtung wie OSM nur 5/11 gleich;
-  alle gleich nur mit bis 53° verbogenen Richtungen und falscher Reihenfolge O/W. Nähte (2, keine durch Block) kippen Dättwil–Mellingen 22°, ohne Naht ähnlich.
-  Ungelöst: Stränge durch fremde Bahnhöfe (Wettingen–Baden durch Baden Oberstadt). Fertig-Bedingung SK1 erfüllt bis auf Daniels Entscheid.
-- 15.12. 08:46: SK1 abgeschlossen. Daniel entscheidet für Schritt **TG1** vor T0 (nur Topologie-Holung tauschen, Zeichnen unverändert);
-  gleicher Haltepunkt-Abstand, Nähte, Netzskelett-Kern, Schnitte nach Ruhe auf die Reserveliste (IDEEN_REVIEW «Aus dem Pilot SAT»).
 
 ### 15.12.2026 ~10:15 – TG1 Chat 1: erster Versuch zurückgenommen, zwei Entscheide (main 8e3a55d + Protokoll, Versuch Branch tg1-versuch)
 - Versuch «Gleisende-Typ aus dem Graph» allein (offenes Ende → Abgang nach der Lage): Inventur 8 weg, 13 neu; Giesshübel-Depot GP 0→8, GS 3→10
@@ -165,3 +152,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Region NE GE 3→5 (Onnens-Bonvillars), Giesshübel GS 3→4, Solothurn GGk 1→2 → zurückgestellt, keine zweite Runde (IDEEN_REVIEW).
 - Lokal parallel rechnen nur mit eigenem /tmp je Lauf (`unshare -m` + `mount --bind`), sonst überschreiben sich `/tmp/spurplan_lauf` u. a.
 - Als Nächstes: TG1 Teil (4) HT8b.
+
+### 16.12.2026 ~21:00 – TG1 Chat 6: Teil (4) HT8b 8 → 4 (main 4ae1266, Inventur 286 → 282, neu 0)
+- Ursachen: Linien-Regionen ohne Planfenster → keine Nebengleise/Spurwechsel der freien Strecke, Meterspur fehlte in `netz_lage` `_R`;
+  Netzmodell zählte gezeichnete Weichen nicht (DKW nach E3 Montreux; `netz.json` der repo-Pläne/Varianten fehlte im Arbeitsordner: Neuchâtel, Kerzers).
+- Code für alle (REGELN 4.7, Kopf «HT8»): weg Rougemont–Saanen (Anschluss neu, braun – einzige Zeichnungsänderung), Montreux, Neuchâtel, Kerzers.
+- Anlage, die an einer Weiche ohne weitere Gleise in den Daten endet, wird «unsicher» statt Prellbock; Anlage am Hauptgleis einer anderen Strecke kein Stumpen.
+- Bleiben 4 (Fragen an Daniel im Bericht): Olten–Hammer 635800748 (REGELN 4.7, Ausnahme?), Zweisimmen–Oeschseite (Verbindungskurve Lenk),
+  Selnau 259699992 (Spurwechsel zur 720, nicht in Region SZU), Giesshübel 81968385/1262541542 (Stumpen an 717, Fenster – Teil 2).
+- `schritte.json` TG1 «in Arbeit» (SP1). Lokaler Lauf voll ~27 min (MOB allein 9 min).
