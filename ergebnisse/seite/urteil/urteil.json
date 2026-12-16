@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9",
+ "zusammenfassung": "Topologie offen 276 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
  "seit": "a19fbbc",
  "geeicht": [
   "GE",
@@ -61,7 +61,7 @@
    "falsch": 0
   },
   "region_ne": {
-   "offen": 11,
+   "offen": 10,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -234,16 +234,6 @@
    "bahnhof": "neuchatel"
   },
   {
-   "schluessel": "region:HT5:-249:-640",
-   "plan": "region",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg falsch an Weiche 1915868109: im Plan führt Way 181150964 auf Way 57042500 weiter, in OSM ist der Weichenanfang Way 678980186",
-   "x": -249.2,
-   "y": -640.1,
-   "bahnhof": "laufelfingen"
-  },
-  {
    "schluessel": "region:HT5:-15:-796",
    "plan": "region",
    "regel": "HT5",
@@ -262,16 +252,6 @@
    "x": -2430.5,
    "y": 1552.7,
    "bahnhof": "gorgier_saint_aubin"
-  },
-  {
-   "schluessel": "region_ne:HT2:-3008:745",
-   "plan": "region_ne",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 184057390/507897181 × 27994979/40109672/61695181/696950944 (in OSM erst über 815 m verbunden)",
-   "x": -3008.3,
-   "y": 744.6,
-   "bahnhof": "travers"
   },
   {
    "schluessel": "region_ne:HT5:-2201:1264",
@@ -318,7 +298,38 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "region:HT5:-249:-640",
+   "plan": "region",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 1915868109: im Plan führt Way 181150964 auf Way 57042500 weiter, in OSM ist der Weichenanfang Way 678980186",
+   "x": -249.2,
+   "y": -640.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT2:-3008:745",
+   "plan": "region_ne",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 184057390/507897181 × 27994979/40109672/61695181/696950944 (in OSM erst über 815 m verbunden)",
+   "x": -3008.3,
+   "y": 744.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT2:-2583:1728",
+   "plan": "region_ne",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 184772122 × 37884920/42761855/184772124 (in OSM erst über 870 m verbunden)",
+   "x": -2583.2,
+   "y": 1728.2,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []

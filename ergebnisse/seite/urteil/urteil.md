@@ -1,15 +1,19 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 9
+Topologie offen 276 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
 
-## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (9) – Prüfung anpassen, nicht Daniel fragen (7.12.)
+## Behoben gegen veröffentlicht: 3
+
+- region HT5 (-249.2, -640.1) Fahrweg falsch an Weiche 1915868109: im Plan führt Way 181150964 auf Way 57042500 weiter, in OSM ist der Weich
+- region_ne HT2 (-3008.3, 744.6) Einmündung ohne OSM-Verbindung: Way 184057390/507897181 × 27994979/40109672/61695181/696950944 (in OSM erst üb
+- region_ne HT2 (-2583.2, 1728.2) Einmündung ohne OSM-Verbindung: Way 184772122 × 37884920/42761855/184772124 (in OSM erst über 870 m verbunden)
+
+## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
 - neuchatel neuchatel HT5 (1089.7, 253.9) Fahrweg falsch an Weiche 631669669: im Plan führt Way 579953619 auf Way 49695773 weiter, in OSM ist der Weiche
-- region laufelfingen HT5 (-249.2, -640.1) Fahrweg falsch an Weiche 1915868109: im Plan führt Way 181150964 auf Way 57042500 weiter, in OSM ist der Weich
 - region tecknau HT5 (-15.4, -796.5) Fahrweg falsch an Weiche 12328327452: im Plan führt Way 1332575178 auf Way 181147015 weiter, in OSM ist der We
 - region_ne gorgier_saint_aubin HT3 (-2430.5, 1552.7) Gleis an falscher Weiche: Way 684645116 hängt im Plan an Weiche 1951569819, in OSM an 1951569814
-- region_ne travers HT2 (-3008.3, 744.6) Einmündung ohne OSM-Verbindung: Way 184057390/507897181 × 27994979/40109672/61695181/696950944 (in OSM erst üb
 - region_ne bevaix HT5 (-2200.6, 1264.3) Fahrweg falsch an Weiche 434342847: im Plan führt Way 49168394 auf Way 37277980 weiter, in OSM ist der Weichen
 - region_ne muntschemier HT5 (1866.1, -874.5) Fahrweg falsch an Weiche 29383771: im Plan führt Way 380268817 auf Way 413135398 weiter, in OSM ist der Weiche
 - zofingen zofingen HT2 (395.8, 157.1) Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)
@@ -39,8 +43,8 @@ Topologie offen 277 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | region_mob | 23 | 0 | 0 |
 | aarau | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
-| region_ne | 11 | 0 | 0 |
 | szu__zurich_giesshubel | 11 | 0 | 0 |
+| region_ne | 10 | 0 | 0 |
 | konolfingen | 7 | 0 | 0 |
 | mob__zweisimmen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
