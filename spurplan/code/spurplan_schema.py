@@ -920,6 +920,15 @@ def _anlagen_fenster():
             for m_ in nb_[q_]:
                 if m_ not in innen and m_ not in comp: comp.add(m_); todo.append(m_)
         gesehen |= comp
+        # TG1 Chat 5 (eine Runde Ursache, REGELN Ebene 5 «Vergleich»): eine Anlage hängt an genau einer Weiche im Fenster
+        # (sonst verbindet sie zwei gezeichnete Gleise und braucht eine eigene, kreuzungsfreie Lage – Montreux Ost) und läuft
+        # höchstens 30° von der Achse weg (REGELN 1.x: Linie > 30° = seitlicher Abgang – Rothrist Nord, Giesshübel Depot)
+        _att = {m_ for q_ in comp for m_ in nb_[q_] if m_ in innen}
+        if ok and len(_att) == 1:
+            _ds = max(SD[q_][0] for q_ in comp | _att) - min(SD[q_][0] for q_ in comp | _att)
+            _dq = max(abs(SD[q_][1]) for q_ in comp) - abs(SD[next(iter(_att))][1])
+            if _dq > math.tan(math.radians(30)) * _ds: ok = False
+        elif ok: ok = False
         if ok:
             aus |= comp
             if os.environ.get("ANLDBG"):
@@ -1044,6 +1053,7 @@ def _lateral_cut(sg):
     return False
 # Regel 35 (nur --hauptgleise): auch übrige Nebengleise, die seitlich aus dem Ausschnitt laufen, weglassen -
 # im Hauptgleis-Plan sind sie Stummel mit Abgangspfeilen ins Nichts (Rothrist West: Zufahrt Rangieranlage)
+_tg1_vor_r23 = list(clipped)
 clipped = [sg for sg in clipped if not ((sg["tags"].get("service") == "yard" or (ARGS.hauptgleise and RU.get("r35", True)
            and not passenger(sg["tags"]) and sg["tags"].get("railway:track_ref") not in OVR.get("pax", []) and _side_cut(sg))) and _lateral_cut(sg))
            and not (ARGS.hauptgleise and RU.get("r35", True) and not passenger(sg["tags"])
@@ -1087,7 +1097,10 @@ for sg in segs:
     _ns = sg["nodes"]; _tg1_inz[_ns[0]] += 1; _tg1_inz[_ns[-1]] += 1
     for _n in _ns[1:-1]: _tg1_inz[_n] += 2
     for _a, _b in zip(_ns, _ns[1:]): _tg1_kante.add(frozenset((_a, _b)))
-_tg1_weg = {frozenset((_a, _b)) for sg in WEG_SEGS + [x for x in _tg1_vor if x not in segs] for _a, _b in zip(sg["nodes"], sg["nodes"][1:])}
+# TG1 Chat 5: was der Code selbst weglässt (Regel 23 seitlich auslaufende Abstellgleise, beidseitig abgeschnittene Stücke),
+# ist kein Weiterlauf nach aussen – das Ende dort wird kein Abgang (Giesshübel Depot: Pfeile zeigten ins Nachbargleis)
+_tg1_ids = {id(x) for x in segs}
+_tg1_weg = {frozenset((_a, _b)) for sg in WEG_SEGS + [x for x in _tg1_vor if x not in segs] + [x for x in _tg1_vor_r23 if id(x) not in _tg1_ids] for _a, _b in zip(sg["nodes"], sg["nodes"][1:])}
 if OVR.get("kreuzung"): _tg1_weg |= {frozenset((_a, _b)) for _w in (OVR["kreuzung"]["a"]["way"], OVR["kreuzung"]["b"]["way"]) if _w in ways
                                      for _a, _b in zip(ways[_w]["nodes"], ways[_w]["nodes"][1:])}
 _tg1_nb = collections.defaultdict(set)
