@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "5f4b72c",
- "version": 206,
+ "ergebnisse": "021bff1",
+ "version": 207,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -49,5 +49,6 @@
  "notiz_203": "3.12.2026: R5b – Rothrist beide Köpfe aus Code (Schrägen im Ebenenabstand, Lücke/Flügel wie OSM-layer), Tests anker; ergebnisse 4f85f80 (Commit bfb32b2). Nur rothrist und region geändert",
  "notiz_204": "4.12.2026 spät: V2a – Karte «Schalter-Inventur» (62 Stellen, 29 mit Bild so heute / wie überall), Sperren SP im Urteil; Rothrist + Regionalplan Olten mit Tunnelportalen an beiden Köpfen (R5d-Code 35e519b, von Daniel freigegeben 4.12. 23:40, REGELN 2.5); ergebnisse a4edc05 (Commit 4559851)",
  "notiz_205": "7.12.2026 abends: ID1c – GG/HT1/2/3/5 aus id_topologie in Inventur und Urteil (logische Verbindung, Messlatte abgenommene Bahnhöfe, REGELN Kopf «ID»), 6 Claude-Pins; keine Planänderung; ergebnisse a19fbbc (Commit bfee623)",
- "notiz_206": "16.12.2026: TG1 Teil 3 – ID-Schicht/Prüfung nach OSM-Knoten (Streckengleise mit OSM-Fahrweg, HT-Weiche am gezeichneten Knoten, Kreuzung keine Einmündung; REGELN Kopf ID); Zeichnung unverändert, Inventur 289 → 286 (Läufelfingen HT5, Travers HT2, Concise HT2); ergebnisse 5f4b72c (Commit 7c13264)"
+ "notiz_206": "16.12.2026: TG1 Teil 3 – ID-Schicht/Prüfung nach OSM-Knoten (Streckengleise mit OSM-Fahrweg, HT-Weiche am gezeichneten Knoten, Kreuzung keine Einmündung; REGELN Kopf ID); Zeichnung unverändert, Inventur 289 → 286 (Läufelfingen HT5, Travers HT2, Concise HT2); ergebnisse 5f4b72c (Commit 7c13264)",
+ "notiz_207": "16.12.2026: TG1 Teil 4 HT8b – Nebengleise der freien Strecke auch in Linien-Regionen/Meterspur, DKW-Weichen im Netzmodell, Netzmodell repo-Pläne/Varianten (REGELN 4.7, Kopf HT8); Inventur 286 → 282, neu 0; Zeichnung geändert nur region_mob (Anschluss Rougemont–Saanen); ergebnisse 021bff1 (Commits 4ae1266, 89934dc)"
 }
