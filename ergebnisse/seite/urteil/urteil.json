@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 276 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
- "seit": "a19fbbc",
+ "zusammenfassung": "Topologie offen 274 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 2; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "seit": "5f4b72c",
  "geeicht": [
   "GE",
   "GGk",
@@ -61,7 +61,7 @@
    "falsch": 0
   },
   "region_ne": {
-   "offen": 10,
+   "offen": 8,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -148,14 +148,6 @@
    "offen": 3,
    "je_plan": {
     "region_ne": 3
-   },
-   "falsch": []
-  },
-  "kerzers": {
-   "am": "2026-10-14T07:28:32.305Z",
-   "offen": 1,
-   "je_plan": {
-    "region_ne": 1
    },
    "falsch": []
   },
@@ -300,33 +292,23 @@
  "neu_pins": [],
  "behoben": [
   {
-   "schluessel": "region:HT5:-249:-640",
-   "plan": "region",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg falsch an Weiche 1915868109: im Plan führt Way 181150964 auf Way 57042500 weiter, in OSM ist der Weichenanfang Way 678980186",
-   "x": -249.2,
-   "y": -640.1,
+   "schluessel": "region_ne:HT8b:569100757",
+   "plan": "region_ne",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Gümmenen–Kerzers  an keinem Ort gezeichnet (OSM 569100757)",
+   "x": 2139.6,
+   "y": -400.5,
    "bahnhof": null
   },
   {
-   "schluessel": "region_ne:HT2:-3008:745",
+   "schluessel": "region_ne:HT8b:1947953719",
    "plan": "region_ne",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 184057390/507897181 × 27994979/40109672/61695181/696950944 (in OSM erst über 815 m verbunden)",
-   "x": -3008.3,
-   "y": 744.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:HT2:-2583:1728",
-   "plan": "region_ne",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 184772122 × 37884920/42761855/184772124 (in OSM erst über 870 m verbunden)",
-   "x": -2583.2,
-   "y": 1728.2,
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Neuchâtel–Neuchâtel Vauseyon  an keinem Ort gezeichnet (OSM 1947953719, 11296350764)",
+   "x": -437.6,
+   "y": -694.2,
    "bahnhof": null
   }
  ],

@@ -3,74 +3,11 @@
  "plan": "region_ne.svg",
  "weichen": 562,
  "orte": {
-  "plan": 215,
+  "plan": 224,
   "strecke": 5
  },
- "offen": 2,
- "stellen": [
-  {
-   "schluessel": "region_ne:HT8b:569100757",
-   "region": "region_ne",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    569100757
-   ],
-   "orte": [],
-   "strecke": "Gümmenen–Kerzers",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    2139.6,
-    -400.5
-   ],
-   "lagen": [
-    [
-     2139.6,
-     -400.5
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/569100757"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region_ne:HT8b:1947953719",
-   "region": "region_ne",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    1947953719,
-    11296350764
-   ],
-   "orte": [],
-   "strecke": "Neuchâtel–Neuchâtel Vauseyon",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    -437.6,
-    -694.2
-   ],
-   "lagen": [
-    [
-     -437.6,
-     -694.2
-    ],
-    [
-     -445.5,
-     -686.3
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1947953719",
-    "https://www.openstreetmap.org/node/11296350764"
-   ],
-   "status": "offen"
-  }
- ],
+ "offen": 0,
+ "stellen": [],
  "register": [
   {
    "id": 29383735,
@@ -1286,7 +1223,9 @@
    "id": 416783522,
    "lat": 47.0009187,
    "lon": 6.9469855,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     35567630,
     1199938588
@@ -2343,7 +2282,9 @@
    "id": 569100757,
    "lat": 46.9732529,
    "lon": 7.1926095,
-   "orte": [],
+   "orte": [
+    "plan:kerzers"
+   ],
    "gleise": [
     146406262,
     380966237
@@ -2351,11 +2292,7 @@
    "hauptgleis": true,
    "strecke": "Gümmenen–Kerzers",
    "_si": 42,
-   "abstand_strecke_m": 6,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 6
   },
   {
    "id": 569101885,
@@ -6053,7 +5990,9 @@
    "id": 1947953719,
    "lat": 46.9958911,
    "lon": 6.9326673,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     35567918,
     184331535
@@ -6061,11 +6000,7 @@
    "hauptgleis": true,
    "strecke": "Neuchâtel–Neuchâtel Vauseyon",
    "_si": 51,
-   "abstand_strecke_m": 7,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 7
   },
   {
    "id": 1949893280,
@@ -8569,7 +8504,9 @@
    "id": 11296350764,
    "lat": 46.9956184,
    "lon": 6.931743,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     1219093737,
     1271585758
@@ -8577,11 +8514,7 @@
    "hauptgleis": true,
    "strecke": "Neuchâtel–Neuchâtel Vauseyon",
    "_si": 51,
-   "abstand_strecke_m": 3,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 3
   },
   {
    "id": 11296350767,
@@ -8604,7 +8537,9 @@
    "id": 11343288453,
    "lat": 47.0006194,
    "lon": 6.9461362,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     35567625,
     1222936423
@@ -8618,7 +8553,9 @@
    "id": 11343288465,
    "lat": 46.9992348,
    "lon": 6.9414689,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     1222936426,
     1222936428
@@ -8632,7 +8569,9 @@
    "id": 11343288468,
    "lat": 46.9991569,
    "lon": 6.9412482,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     579953621,
     1222936427
@@ -8646,7 +8585,9 @@
    "id": 11343328180,
    "lat": 46.9984397,
    "lon": 6.9394466,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     579953621,
     1222936430
@@ -8660,7 +8601,9 @@
    "id": 11343328181,
    "lat": 46.9983455,
    "lon": 6.9392355,
-   "orte": [],
+   "orte": [
+    "plan:neuchatel"
+   ],
    "gleise": [
     230328438,
     1222936429

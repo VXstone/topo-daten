@@ -1,13 +1,12 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 276 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 274 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 2; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
 
-## Behoben gegen veröffentlicht: 3
+## Behoben gegen veröffentlicht: 2
 
-- region HT5 (-249.2, -640.1) Fahrweg falsch an Weiche 1915868109: im Plan führt Way 181150964 auf Way 57042500 weiter, in OSM ist der Weich
-- region_ne HT2 (-3008.3, 744.6) Einmündung ohne OSM-Verbindung: Way 184057390/507897181 × 27994979/40109672/61695181/696950944 (in OSM erst üb
-- region_ne HT2 (-2583.2, 1728.2) Einmündung ohne OSM-Verbindung: Way 184772122 × 37884920/42761855/184772124 (in OSM erst über 870 m verbunden)
+- region_ne HT8b (2139.6, -400.5) Weiche fehlt im Plan: Gümmenen–Kerzers  an keinem Ort gezeichnet (OSM 569100757)
+- region_ne HT8b (-437.6, -694.2) Weiche fehlt im Plan: Neuchâtel–Neuchâtel Vauseyon  an keinem Ort gezeichnet (OSM 1947953719, 11296350764)
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -26,7 +25,6 @@ Topologie offen 276 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | aarburg_oftringen | 2026-10-14 | 1 | region 1 | 0 |
 | concise | 2026-10-20 | 1 | region_ne 1 | 0 |
 | cornaux | 2026-10-15 | 3 | region_ne 3 | 0 |
-| kerzers | 2026-10-14 | 1 | region_ne 1 | 0 |
 | olten_hammer | 2026-10-13 | 2 | olten_hammer 1, region 1 | 0 |
 | rothrist | 2026-10-29 | 6 | region 4, rothrist 2 | 0 |
 | thun | 2026-10-15 | 2 | thun 2 | 0 |
@@ -44,7 +42,7 @@ Topologie offen 276 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | aarau | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
 | szu__zurich_giesshubel | 11 | 0 | 0 |
-| region_ne | 10 | 0 | 0 |
+| region_ne | 8 | 0 | 0 |
 | konolfingen | 7 | 0 | 0 |
 | mob__zweisimmen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
