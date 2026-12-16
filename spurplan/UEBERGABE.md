@@ -93,7 +93,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   `konzept-skelett`, Entscheid → TG1.
 - [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
   **Seit 15.12. Chat 1: auch das Fenster kommt aus der Topologie (REGELN 3.2), OSM-Lücken als Ortswissen (REGELN Abschnitt 6) – Reihenfolge für Chat 2 in `schritte.json` «stand».**
-  **Seit 15.12. Chat 3: Teil (1) auf main, Teil (2) zurückgestellt (Weg A) – als Nächstes Teil (3) Weichenrolle/Verbindung nach OSM-Knoten (12 Stellen HT2/HT3/HT5), dann (4) HT8b.**
+  **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206); Teil (2) auf neuem Stand gleich schlechter – als Nächstes Teil (2) seine eine Runde (REGELN Ebene 5 «Vergleich», Abbruch), dann (4) HT8b.**
   Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
   Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
   (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
@@ -115,53 +115,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
-
-### 9.12.2026 ~13:00 – P0T2 Region Baden–Limmattal gerechnet, wartet auf Daniels Entscheid (Branch pilot-sat 4a4c487, main nur Doku)
-- Umfang aus OSM (`pilot/region_umfang.py`, Daniel 9.12. «So rechnen»): 16 Betriebspunkte nach SBB-Kürzel, Ränder Turgi/Mägenwil/Killwangen Ost/Otelfingen, RBL aus.
-- `pilot/region.py`: 10 Fenster je mit dem SAT-Kern, Anordnung CP-SAT (45°-Drehung, oktilineare Strecken, Reihenfolge nach Geografie hart ab 800 m).
-- Artefakt «Pilot SAT-Layout» v3, Abschnitt «Test 2»: GS 11, GW 5, HT1 1, GF 1, sonst 0; 9 Fenster optimal, Killwangen 1 Bedingung verletzt.
-- Sichtbar offen: schiefe Schrägen in gedrehten Fenstern, Doppelspur Wettingen–Killwangen getrennt (Abzweig Heitersberg teilt das Bündel), zwei Bündel mit vertauschter Gleisfolge.
-- Kennzahlen Overrides unverändert (Pilot ohne Override). Inventur, Seite, Sperren unberührt.
-
-### 9.12.2026 ~19:45 – P0T2 erledigt, P1 angelegt (Daniel 19:38/19:41)
-- Daniel: Region «vielversprechend», aber viele Zwischengeraden und Ebenenwechsel, die der alte Kern mit der ruhigen Hauptachse abfängt (REGELN 0.6, 1.9, 2.15).
-- Ursache im Piloten: Gewicht Reihenfolge quer zur Achse 1000 je Paar gegen Knick im Hauptgleis 30 – Hauptgleise weichen Nebengleisen aus.
-- Neu P1 «Synthese» (Ziel und Fertig-Bedingung in `schritte.json`); T0 wartet auf Daniels Entscheid nach P1.
-
-### 9.12.2026 ~23:00 – P1 Teil A (Fenster) umgesetzt (Branch pilot-sat da65537/1067139, Artefakt «Pilot SAT-Layout» v5, main nur Doku)
-- Daniel 22:05: Regeltabelle ok. Im SAT-Kern für jedes Fenster: Strecke als Fixpunkt hart (REGELN 2.15/4.14), Querlinie > 30° oder über eine
-  Kreuzung kein Fixpunkt, Reihenfolge hart nur Hauptgleise (0.2), Weichenseite schwach (2.1), Weichenstrasse/Zwischengeraden (1.9/2.3), Doppelspur (1.4).
-  Unlösbar hart → nochmals als Kosten, Befund `strecke_verletzt`. Einzelheiten `pilot/README.md` «P1 Teil A».
-- Neue Zählung «Ebenenwechsel in Hauptgleisen» (`pilot/vergleich.py`, orange Ringe auf der Seite). P0T2 → P1 (heute): Konolfingen 5 → 4 (1),
-  Solothurn 8 → 1 (2), Champ-du-Moulin 0 → 0, Region 38 → 26. Topologie unverändert; GT +1 Solothurn und Region; Solothurn breiter (1828 px).
-- Basis «vorher» liegt auf `ergebnisse-pilot/vorher_p0t2`. Seite: `python3 pilot/seite.py <ergebnisse-pilot> <out.html> <…/vorher_p0t2>`.
-- Kennzahlen Overrides unverändert (Pilot ohne Override). Inventur, Seite, Sperren unberührt.
-
-### 10.12.2026 ~07:15 – P1 Teil B (Region) umgesetzt (Branch pilot-sat 472aa16…ef1e9f8, Artefakt «Pilot SAT-Layout» v7, main nur Doku)
-- Region nach Achsen (REGELN 4.15/1.27): Fenster in Achsrichtung im 15°-Raster (4.4/1.3), gerade Strecke auf der Achse (4.5), freier Abgang ≤ 75°
-  (4.12), seitlicher Abgang (2.15), Gleisfolge vom Nachbarn hart (4.1, Topologie vor Ruhe), Seite der Achse, Reihenfolge ab 1,5 km (4.3),
-  Stauchung 60 + 90·km^0,75 px (4.9/5.5), 4 Spalten Gerade vor Pfeil (1.11). Einzelheiten `pilot/README.md` «P1 Teil B».
-- Region Teil A → B: GS 11 → 6, GW 5 → 1, Ebenenwechsel 26 → 23, Zwischengeraden 3 → 0, GT/HT1/GF je 1 unverändert; Trio unverändert.
-- Offen: 4 GS an echten OSM-Kreuzungen (Baden Oberstadt, Killwangen 698) an falscher Stelle gezeichnet; Mellingen Strecke 13 statt 3 Stellen nur
-  als Kosten gerade (Preis der Gleisfolge); Langacher–Mellingen lang; Killwangen löserabhängig (4.16 teils).
-- Zwischengerade in `pilot/vergleich.py` erst ab 3 px. Basis «vorher» = `ergebnisse-pilot/vorher_teil_a`. Overrides unverändert (Pilot ohne).
-
-### 10.12.2026 ~21:20 – P2 Teil A (Perrons) umgesetzt, wartet auf Daniel (pilot-sat d229cdc/f87d4f1, Artefakt «Pilot SAT-Layout» v11, main nur Doku)
-- `pilot/perrons.py`: Perrons aus OSM (sonst SBB-Kante), Balken 80 px auf dem geraden Stück, Perronseite hart frei, Mittelperron zwischen zwei
-  Gleisen, Nummern SBB > OSM (REGELN 1.17/1.18/1.20, 1.7); Einzelheiten `pilot/README.md` «P2 Teil A». Perron auf Gleis überall 0.
-- Schlechter als P1 (Prüfung schlechter → Daniel fragen, CLAUDE.md 7): Konolfingen Ebenenwechsel 4 → 6, Region 19 → 25, GS 5 → 6, GT 1 → 3 (Killwangen).
-- Basis «vorher» = `ergebnisse-pilot/vorher_p1`. Teil B (Stauchen) erst nach Daniels Antwort. Overrides unverändert (Pilot ohne).
-- 10.12. 22:12 Daniel: Ebenenwechsel durch Perronplatz ok (REGELN 5.10); stören ihn Zwischengeraden und Längenentwicklung → Teil B (Stauchen) zielt darauf, Messlatte Zwischengeraden ≤ P1, Planlänge je Bahnhof vor/nach.
-
-### 11.12.2026 ~00:05 – P2 Teil B (Stauchen) umgesetzt, wartet auf Daniel (pilot-sat b250aa1…3bfe6e6, Artefakt «Pilot SAT-Layout» v13, main nur Doku)
-- SAT-Kern: Schrägen übereinander statt nur hintereinander, Schräge durch zwei Kreuzungen, Zwischengerade < 40 px kostet, Breite schwerer (REGELN 1.9/5.6);
-  zweiter Durchgang mit Teil-A-Lösung als Startwert. Einzelheiten `pilot/README.md` «P2 Teil B».
-- Region P1 → Teil B: Planlänge 5714 → 5615 px (Wettingen 1078 → 895), HT1 1 → 0, GT 1 → 0, GS 5 = 5, GQ 0 → 1. Trio: Zwischengeraden Konolfingen 2 → 1,
-  Solothurn 3 → 4 (offen, Prüfung schlechter → Daniel fragen); mit Gewicht 200 Solothurn 3, aber Region schlechter (`ergebnisse-pilot/versuch_zw200`).
-- Basis Teil A = `ergebnisse-pilot/vorher_p2a`; Seite: `python3 pilot/seite.py <ergebnisse-pilot> <out> <…/vorher_p1> <…/vorher_p2a>`. Overrides unverändert (Pilot ohne).
-- 11.12. 15:50 Nachtrag (Daniel 15:09 «Solche Zwischengeraden lassen mich noch zögern», Wettingen): Weichenverbindung Ast–Ast und Schräge durch
-  Kreuzung dürfen eine Schräge sein (REGELN 1.9; `pilot/README.md` Nachtrag 11.12.). Region Planlänge 5714 → 3200 px, Trio erfüllt P2
-  (Zwischengeraden ≤ P1, kürzer). Offen: Killwangen GS 6 statt 5, GT 2 – Prüfung schlechter als P1, Daniel gefragt.
 
 ### 12.12.2026 21:25 – Pilot SAT (P0–P2) zurückgestellt (hold), nicht übernommen
 - Daniel 21:08: Code noch nicht vielversprechend genug (Wettingen–Killwangen, Mägenwil, Zwischengeraden Solothurn Gl. 1/2), Sorge vor Labyrinth aus Einzelkorrekturen.
@@ -202,3 +155,10 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Daniels Vorgabe 14:38 → Weg A: nichts davon auf main; Zahlen und Bilder in `schritte.json` TG1 «stand». 97 Holungs-Stellen: weg 24, bleibt 73.
 - Lokaler Nachbau der Workflows: ~19 min je Lauf (Skript im Chat, Ablauf wie `seite.yml` bis Inventur); Kennzahlen Overrides unverändert.
 
+### 16.12.2026 ~12:15 – TG1 Chat 4: Teil (3) auf main (7c13264, Seite v206), Teil (2) neu gerechnet (lokal, nicht auf main)
+- Die 12 Stellen HT2/HT3/HT5 aus SK1 sind fast alle keine Holungsfehler: Zeichnung richtig, ID-Schicht bzw. Prüfung falsch (Bilder/Details `schritte.json` TG1 «stand»).
+- Umgesetzt (REGELN Kopf «ID», Seit 16.12.): Streckengleise im Regionalplan = OSM-Fahrweg zwischen den Abgangs-Ways; HT nimmt die gezeichnete Weiche bei zwei
+  gemeinsamen Knoten; Einmündung an gezeichneter Kreuzung (Brücke) ist kein HT2. Zeichnung aller 31 Pläne byte-gleich; Inventur 289 → 286, neu 0; Urteil «veröffentlichbar».
+- Zurückgestellt (IDEEN_REVIEW «ID-Schicht an Weichen»): ID-Folge nach OSM in Bahnhofplänen – +7/−1 Zeilen, Prüfung an Weichen muss mitwechseln.
+- Teil (2) (tg1-teil2 + Teil 3): 286 → 296, neue Topologiefehler genau wie 15.12. → nächster Chat: seine eine Runde.
+- Lokaler Nachbau: `code/lokal_seite.sh REPO OUT voll|schnell` ( ~21 min voll / ~9 min schnell), Basis lokal = CI 289 genau.

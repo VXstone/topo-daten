@@ -3,6 +3,14 @@
 Nur Backlog (CLAUDE.md Punkt 2). Was Daniel entscheidet, wandert nach `REGELN.md`; ein Schritt daraus entsteht nur, wenn Daniel ihn in
 `schritte.json` anlegt (CLAUDE.md Punkt 7). Erledigtes wird hier gelöscht, nicht abgehakt. Ältere Fassung: `git show 3531393:spurplan/IDEEN_REVIEW.md`.
 
+## ID-Schicht an Weichen nach OSM-Durchgang (TG1 Teil 3, 16.12.2026) – zurückgestellt
+Bahnhofpläne: die ersten 2–5 px einer Ausrundung tragen die ID des Streckengleises (Zuordnung ≤ 7 px nach Nähe), darum meldet HT5
+«Fahrweg falsch» an Stellen, die richtig gezeichnet sind (Zofingen 2055879903, Neuchâtel 631669669 mit 7-m-Way 1222936424, Tecknau
+12328327452, Bevaix 434342847). Versuch: kurze Abschnitte an einem in OSM unmöglichen Übergang (Ast → Ast, kein gemeinsamer Knoten) bekommen
+den Way des Nachbarn bzw. den verbindenden Way. Ergebnis lokal: Zeichnung gleich, aber Inventur +7/−1 (Zweisimmen/Solothurn GS: die
+richtig beschrifteten Ausrundungen kreuzen sich jetzt «nicht am Linienende»), Zofingen bleibt (60-m-Way auf 9 px gestaucht, Ausrundung
+3 px neben Gl. 2). Erst wieder aufnehmen zusammen mit der Prüfung an Weichen (4–18 px Lesefenster) – beides muss gleichzeitig wechseln.
+
 ## Umbau des Kerns (Review 6.12.2026, Hebel 2–4) – Entscheid Daniel nach Pilot P0
 Befund 6.12.: die Overrides sind zu drei Vierteln Layout (`overrides_liste.py`: Geometrie 177, Schalter 325, Typvorlage 125 – nur
 Ortswissen 230 soll bleiben), dazu 69 Achsen- und 77 Warp-Dateien. Ursache: Erzeugung mit Wenn-dann-Regeln, Geometrie entscheidet mit,
