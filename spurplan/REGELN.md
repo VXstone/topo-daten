@@ -359,6 +359,7 @@ Pläne verändern, um diese Zahlen zu senken – auch abgenommene –, und der V
 
 **Vergleich (Regression) – neue Einordnung:** ein geänderter Plan ist
 - **Fehler**, wenn eine Regel neu verletzt ist (Topologie, V-, T-, G-Befunde) – egal was sonst besser wird;
+  **Abbruch eines Code-Versuchs (seit 16.12., Daniel: «nicht sofort, ja»):** nur ein **neuer Topologiefehler** bricht ab (loses oder nicht angebundenes Gleis, Einmündung ohne OSM-Verbindung, Kreuzung ohne Grund, Weiche/Spurwechsel zu viel oder fehlend) – auch in abgenommenen Plänen. Vorher **eine Runde** Ursache im Code suchen; die Korrektur gilt für alle Pläne (kein Override, kein Schalter, keine Ortsausnahme), danach Messung über alle Pläne. Bleibt ein neuer Topologiefehler, wird der Versuch zurückgestellt (Reserveliste `IDEEN_REVIEW.md`), keine zweite Runde. «Anders gezeichnet» allein (Verlauf, Ebene, Länge) ist kein Abbruchgrund: Vorher/Nachher an Daniel, er sagt «besser» oder «nein»;
 - **besser**, wenn keine Regel neu verletzt ist und die Wunsch-Summe sinkt → Differenzbild an Daniel als «Vorschlag: wurde
   besser», er bestätigt kurz (Vorgabe 6.11.); bei abgenommenen Plänen nimmt er neu ab;
 - **gleichwertig**, wenn Regeln und Wünsche gleich bleiben → Differenzbild ansehen (Fallstrick: neu erfundene Weiche);
