@@ -1,17 +1,15 @@
 # Grundprüfung G0 (REGELN «Grundprüfung als Sperre») – nur gezeichnete Geometrie
 
-28 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
+26 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
-| aarau | 3 | 6 | · | 2 | · | 1 | 5 | 24.0 |
-| basel | 66 | 21 | 17 | 20 | · | 4 | 13 | 24.0 |
-| bern | 15 | 25 | 9 | 22 | 1 | 12 | 9 | 24.0 |
+| aarau | 3 | 6 | · | 2 | · | 1 | 3 ↓5 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
 | kerzers | · | 2 | · | · | · | · | · | 24.0 |
-| konolfingen | 3 | 2 | · | · | · | · | 1 | 24.0 |
+| konolfingen | 3 | 2 | · | · | · | · | 0 ↓1 | 24.0 |
 | mob__chamby | · | 1 | · | · | · | · | · | 24.0 |
 | mob__montbovon | · | 1 | · | · | · | · | 1 | 24.0 |
 | mob__montreux | 1 | 2 | 1 | 1 | · | · | · | 24.0 |
@@ -23,7 +21,7 @@
 | region | 4 ↓8 | 13 ↓22 | 2 | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
 | region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
-| region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
+| region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 7 ↓12 | 10.08 |
 | region_vereina | **2** (Basis 1) | 5 | 1 ↓2 | · | · | 2 | 1 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
 | solothurn | 12 | 4 | · | · | · | 1 | 11 | 24.0 |

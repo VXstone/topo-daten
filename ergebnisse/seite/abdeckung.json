@@ -77,7 +77,7 @@
    "regeln": [
     "MQ"
    ],
-   "naechster": 15.6,
+   "naechster": 15.5,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -101,13 +101,14 @@
    "text": "Abstellgleise über Streckengleise",
    "abgedeckt": true,
    "regeln": [
-    "G7",
+    "G6",
     "MX",
+    "VB1",
     "VB2",
     "VC1"
    ],
-   "naechster": 18.1,
-   "naechste_regel": "G7",
+   "naechster": 16.1,
+   "naechste_regel": "VB1",
    "plan_da": true
   },
   {
@@ -456,8 +457,8 @@
    "text": "was ist das für ein Gleis",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 122.6,
-   "naechste_regel": "G7",
+   "naechster": 141.0,
+   "naechste_regel": "VB2",
    "plan_da": true
   },
   {
@@ -635,13 +636,14 @@
    "text": "Knubbel kurz gerade",
    "abgedeckt": true,
    "regeln": [
-    "G7",
+    "G6",
     "MX",
+    "VB1",
     "VB2",
     "VC1"
    ],
-   "naechster": 2.7,
-   "naechste_regel": "G7",
+   "naechster": 5.9,
+   "naechste_regel": "VB1",
    "plan_da": true
   },
   {
@@ -769,8 +771,7 @@
    "abgedeckt": true,
    "regeln": [
     "G7",
-    "MX",
-    "VB2"
+    "MX"
    ],
    "naechster": 18.0,
    "naechste_regel": "G7",

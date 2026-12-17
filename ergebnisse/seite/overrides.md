@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 857 Einträge an 123 Orten: 325 Schalter, 230 Ortswissen, 177 Geometrie, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 860 Einträge an 124 Orten: 325 Schalter, 232 Ortswissen, 178 Geometrie, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -41,6 +41,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | muntschemier | 5 | 1 | 1 | 2 |
 | Werkstatt Olten | olten_hammer | 1 | 4 |  | 2 |
 | Werkstatt Olten | saint_blaise_cff | 1 | 1 | 1 | 2 |
+| Repo | bern | 2 |  |  | 1 |
 | Repo | solothurn | 2 |  |  | 1 |
 | Werkstatt NE | auvernier | 4 | 3 |  | 1 |
 | Werkstatt NE | bole |  | 3 |  | 1 |
@@ -136,6 +137,9 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 |---|---|---|---|---|---|---|
 | Region mob | Montreux | --hauptgleise | Schalter | 1 | Region MOB (21.10.2026, Wunsch D. Eckenstein): Meterspur Mon | regionen/mob/region.json |
 | Region mob | Zweisimmen | --hauptgleise | Schalter | 1 | Region MOB (21.10.2026, Wunsch D. Eckenstein): Meterspur Mon | regionen/mob/region.json |
+| Repo | bern | _meterspur | Geometrie | 1 | T0 (Daniel 17.12.2026 08:23: «Basel und Bern neu aus dem Code erzeugen: ja»), ersetzt den festen Entwurf 2 vom 15.10.; ohne Overrides, Aussc | bahnhoefe/bern/bern_override.json |
+| Repo | bern | meterspur | Ortswissen | 1 | T0 (Daniel 17.12.2026 08:23: «Basel und Bern neu aus dem Code erzeugen: ja»), ersetzt den festen Entwurf 2 vom 15.10.; ohne Overrides, Aussc | bahnhoefe/bern/bern_override.json |
+| Repo | bern | meterspur_cfg | Ortswissen | 1 | T0 (Daniel 17.12.2026 08:23: «Basel und Bern neu aus dem Code erzeugen: ja»), ersetzt den festen Entwurf 2 vom 15.10.; ohne Overrides, Aussc | bahnhoefe/bern/bern_override.json |
 | Repo | neuchatel | abgang | Geometrie | 1 | Entwurf 14.10.2026 (Claude), Neuchâtel, OSM-Stand 12.10. | bahnhoefe/neuchatel/neuchatel_override.json |
 | Repo | neuchatel | dkw_px | Geometrie | 5 | Entwurf 14.10.2026 (Claude), Neuchâtel, OSM-Stand 12.10. | bahnhoefe/neuchatel/neuchatel_override.json |
 | Repo | neuchatel | kein_pax | Geometrie | 1 | Entwurf 14.10.2026 (Claude), Neuchâtel, OSM-Stand 12.10. | bahnhoefe/neuchatel/neuchatel_override.json |

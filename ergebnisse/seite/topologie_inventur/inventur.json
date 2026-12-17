@@ -1,45 +1,42 @@
 {
- "offen": 250,
+ "offen": 137,
  "ausnahmen": 1,
  "je_art": {
-  "lose Enden": 75,
-  "Kreuzungen": 123,
-  "Gleis auf Gleis": 19,
+  "lose Enden": 51,
+  "Kreuzungen": 42,
   "Fahrwege wie OSM": 30,
+  "Gleis auf Gleis": 11,
   "Weichen-Orte": 3
  },
  "je_regel": {
-  "GE": 68,
-  "GS": 109,
+  "GE": 44,
   "HT7": 2,
-  "GGk": 12,
+  "GS": 28,
   "HT5": 5,
   "HT1": 4,
+  "GGk": 4,
   "HT4": 3,
   "HT2": 3,
   "HT3": 1,
   "Pin": 43
  },
  "je_plan": {
-  "aarau": 13,
-  "basel": 79,
-  "bern": 24,
-  "konolfingen": 7,
+  "aarau": 8,
   "mob__montbovon": 1,
   "region": 31,
   "region_mob": 15,
   "region_ne": 8,
-  "region_szu": 10,
+  "region_szu": 11,
   "region_vereina": 1,
-  "solothurn": 30,
+  "solothurn": 29,
   "szu__zurich_giesshubel": 10,
   "thun": 2,
+  "konolfingen": 4,
   "mob__montreux": 4,
   "mob__zweisimmen": 2,
   "olten": 6,
   "neuchatel": 1,
-  "olten_hammer": 1,
-  "zofingen": 4,
+  "zofingen": 3,
   "rothrist": 1
  },
  "zeilen": [
@@ -52,29 +49,7 @@
    "x": 2998.1,
    "y": 142.5,
    "status": "offen",
-   "nr": 188
-  },
-  {
-   "schluessel": "aarau:GE:2724:136",
-   "plan": "aarau",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px",
-   "x": 2723.5,
-   "y": 136.4,
-   "status": "offen",
-   "nr": 187
-  },
-  {
-   "schluessel": "aarau:GE:2712:163",
-   "plan": "aarau",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px",
-   "x": 2712.4,
-   "y": 162.8,
-   "status": "offen",
-   "nr": 186
+   "nr": 97
   },
   {
    "schluessel": "aarau:GE:800:307",
@@ -85,7 +60,7 @@
    "x": 800.2,
    "y": 306.8,
    "status": "offen",
-   "nr": 184
+   "nr": 95
   },
   {
    "schluessel": "aarau:GE:846:307",
@@ -96,1151 +71,7 @@
    "x": 846.1,
    "y": 306.8,
    "status": "offen",
-   "nr": 185
-  },
-  {
-   "schluessel": "basel:GS:1615:398",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (42°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1614.8,
-   "y": 398.0,
-   "status": "offen",
-   "nr": 44
-  },
-  {
-   "schluessel": "basel:GS:1530:323",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1530.4,
-   "y": 323.0,
-   "status": "offen",
-   "nr": 39
-  },
-  {
-   "schluessel": "basel:GS:1618:401",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1618.2,
-   "y": 401.1,
-   "status": "offen",
-   "nr": 45
-  },
-  {
-   "schluessel": "basel:GS:1650:430",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (15°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1650.3,
-   "y": 430.3,
-   "status": "offen",
-   "nr": 46
-  },
-  {
-   "schluessel": "basel:GS:1468:379",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (47°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1467.8,
-   "y": 378.6,
-   "status": "offen",
-   "nr": 36
-  },
-  {
-   "schluessel": "basel:GS:1509:422",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (41°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1508.7,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 38
-  },
-  {
-   "schluessel": "basel:GS:848:390",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (50°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 848.4,
-   "y": 390.2,
-   "status": "offen",
-   "nr": 26
-  },
-  {
-   "schluessel": "basel:GS:857:278",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 857.2,
-   "y": 278.0,
-   "status": "offen",
-   "nr": 28
-  },
-  {
-   "schluessel": "basel:GS:2403:614",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2403.0,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 70
-  },
-  {
-   "schluessel": "basel:GS:2429:614",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2429.4,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 73
-  },
-  {
-   "schluessel": "basel:GS:2442:614",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2442.4,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 75
-  },
-  {
-   "schluessel": "basel:GS:2447:490",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (54°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2446.9,
-   "y": 489.5,
-   "status": "offen",
-   "nr": 77
-  },
-  {
-   "schluessel": "basel:GS:1764:590",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (26°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1763.6,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 53
-  },
-  {
-   "schluessel": "basel:GS:1789:578",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (86°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1788.7,
-   "y": 577.9,
-   "status": "offen",
-   "nr": 55
-  },
-  {
-   "schluessel": "basel:GS:1795:575",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (86°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1794.9,
-   "y": 574.9,
-   "status": "offen",
-   "nr": 57
-  },
-  {
-   "schluessel": "basel:GS:1804:571",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (26°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1803.9,
-   "y": 570.6,
-   "status": "offen",
-   "nr": 59
-  },
-  {
-   "schluessel": "basel:GS:1723:609",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (86°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1723.4,
-   "y": 609.3,
-   "status": "offen",
-   "nr": 50
-  },
-  {
-   "schluessel": "basel:GS:1341:408",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (15°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1341.1,
-   "y": 407.7,
-   "status": "offen",
-   "nr": 35
-  },
-  {
-   "schluessel": "basel:GS:1322:374",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1321.6,
-   "y": 374.0,
-   "status": "offen",
-   "nr": 34
-  },
-  {
-   "schluessel": "basel:GS:802:374",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 801.8,
-   "y": 374.0,
-   "status": "offen",
-   "nr": 21
-  },
-  {
-   "schluessel": "basel:GS:811:374",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (74°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 811.4,
-   "y": 374.0,
-   "status": "offen",
-   "nr": 22
-  },
-  {
-   "schluessel": "basel:GS:854:374",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (71°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 854.1,
-   "y": 374.0,
-   "status": "offen",
-   "nr": 27
-  },
-  {
-   "schluessel": "basel:GS:527:470",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 526.7,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 16
-  },
-  {
-   "schluessel": "basel:GS:823:182",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 823.1,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 24
-  },
-  {
-   "schluessel": "basel:GS:840:182",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 840.5,
-   "y": 182.0,
-   "status": "offen",
-   "nr": 25
-  },
-  {
-   "schluessel": "basel:GS:899:206",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 898.8,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 32
-  },
-  {
-   "schluessel": "basel:GS:910:206",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (59°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 909.5,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 33
-  },
-  {
-   "schluessel": "basel:GS:1726:614",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1726.1,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 51
-  },
-  {
-   "schluessel": "basel:GS:1927:422",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1927.1,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 63
-  },
-  {
-   "schluessel": "basel:GS:1941:446",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1941.0,
-   "y": 446.0,
-   "status": "offen",
-   "nr": 64
-  },
-  {
-   "schluessel": "basel:GS:1955:470",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1954.8,
-   "y": 470.0,
-   "status": "offen",
-   "nr": 65
-  },
-  {
-   "schluessel": "basel:GS:1969:494",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1968.7,
-   "y": 494.0,
-   "status": "offen",
-   "nr": 66
-  },
-  {
-   "schluessel": "basel:GS:2038:614",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2038.0,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 69
-  },
-  {
-   "schluessel": "basel:GS:1611:422",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1610.9,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 43
-  },
-  {
-   "schluessel": "basel:GS:1477:230",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1476.7,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 37
-  },
-  {
-   "schluessel": "basel:GS:1712:590",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1712.3,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 49
-  },
-  {
-   "schluessel": "basel:GS:818:345",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (16°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 818.5,
-   "y": 345.0,
-   "status": "offen",
-   "nr": 23
-  },
-  {
-   "schluessel": "basel:GS:885:230",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 884.9,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 29
-  },
-  {
-   "schluessel": "basel:GS:897:230",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (71°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 896.9,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 31
-  },
-  {
-   "schluessel": "basel:GS:666:204",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (36°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 666.3,
-   "y": 204.4,
-   "status": "offen",
-   "nr": 20
-  },
-  {
-   "schluessel": "basel:GS:603:313",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (13°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 603.4,
-   "y": 313.4,
-   "status": "offen",
-   "nr": 19
-  },
-  {
-   "schluessel": "basel:GS:557:441",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (57°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 557.1,
-   "y": 440.9,
-   "status": "offen",
-   "nr": 18
-  },
-  {
-   "schluessel": "basel:GS:529:466",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (36°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 529.1,
-   "y": 465.9,
-   "status": "offen",
-   "nr": 17
-  },
-  {
-   "schluessel": "basel:GS:2451:494",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (79°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2450.9,
-   "y": 494.0,
-   "status": "offen",
-   "nr": 79
-  },
-  {
-   "schluessel": "basel:GS:2472:494",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2472.3,
-   "y": 494.0,
-   "status": "offen",
-   "nr": 81
-  },
-  {
-   "schluessel": "basel:GS:1753:542",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (31°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1753.2,
-   "y": 542.0,
-   "status": "offen",
-   "nr": 52
-  },
-  {
-   "schluessel": "basel:GS:1788:562",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (29°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1787.6,
-   "y": 562.4,
-   "status": "offen",
-   "nr": 54
-  },
-  {
-   "schluessel": "basel:GS:2417:590",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2416.8,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 71
-  },
-  {
-   "schluessel": "basel:GS:2443:590",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2443.2,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 76
-  },
-  {
-   "schluessel": "basel:GS:2424:590",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2424.0,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 72
-  },
-  {
-   "schluessel": "basel:GS:2456:590",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2456.3,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 80
-  },
-  {
-   "schluessel": "basel:GS:1790:566",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1789.7,
-   "y": 566.0,
-   "status": "offen",
-   "nr": 56
-  },
-  {
-   "schluessel": "basel:GS:1698:566",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1698.4,
-   "y": 566.0,
-   "status": "offen",
-   "nr": 48
-  },
-  {
-   "schluessel": "basel:GS:2448:536",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (27°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2448.2,
-   "y": 535.7,
-   "status": "offen",
-   "nr": 78
-  },
-  {
-   "schluessel": "basel:GS:1798:580",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1798.1,
-   "y": 580.5,
-   "status": "offen",
-   "nr": 58
-  },
-  {
-   "schluessel": "basel:GS:1841:614",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1841.1,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 61
-  },
-  {
-   "schluessel": "basel:GS:1831:614",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1831.2,
-   "y": 614.0,
-   "status": "offen",
-   "nr": 60
-  },
-  {
-   "schluessel": "basel:GS:2431:566",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2430.7,
-   "y": 566.0,
-   "status": "offen",
-   "nr": 74
-  },
-  {
-   "schluessel": "basel:GS:1597:398",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1597.0,
-   "y": 398.0,
-   "status": "offen",
-   "nr": 42
-  },
-  {
-   "schluessel": "basel:GS:1562:379",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1562.5,
-   "y": 378.6,
-   "status": "offen",
-   "nr": 41
-  },
-  {
-   "schluessel": "basel:GS:1684:542",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (48°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1684.4,
-   "y": 541.7,
-   "status": "offen",
-   "nr": 47
-  },
-  {
-   "schluessel": "basel:GS:1554:290",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1554.1,
-   "y": 290.0,
-   "status": "offen",
-   "nr": 40
-  },
-  {
-   "schluessel": "basel:GS:889:254",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (71°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 888.6,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 30
-  },
-  {
-   "schluessel": "basel:GS:2031:422",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2030.7,
-   "y": 422.0,
-   "status": "offen",
-   "nr": 68
-  },
-  {
-   "schluessel": "basel:GS:2017:446",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2016.8,
-   "y": 446.0,
-   "status": "offen",
-   "nr": 67
-  },
-  {
-   "schluessel": "basel:GS:1873:686",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1872.9,
-   "y": 686.0,
-   "status": "offen",
-   "nr": 62
-  },
-  {
-   "schluessel": "basel:GE:1390:302",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 258 px",
-   "x": 1389.7,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 193
-  },
-  {
-   "schluessel": "basel:GE:451:494",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.5 px neben einem Gleis (Stoss), Stück 74 px",
-   "x": 450.7,
-   "y": 494.0,
-   "status": "offen",
-   "nr": 190
-  },
-  {
-   "schluessel": "basel:GE:2395:490",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 121 px",
-   "x": 2395.4,
-   "y": 489.5,
-   "status": "offen",
-   "nr": 200
-  },
-  {
-   "schluessel": "basel:GE:782:374",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 115 px",
-   "x": 782.1,
-   "y": 374.0,
-   "status": "offen",
-   "nr": 192
-  },
-  {
-   "schluessel": "basel:GE:1498:619",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.2 px neben einem Gleis (Stoss), Stück 31 px",
-   "x": 1498.1,
-   "y": 619.2,
-   "status": "offen",
-   "nr": 195
-  },
-  {
-   "schluessel": "basel:GE:1485:584",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 312 px",
-   "x": 1484.8,
-   "y": 583.9,
-   "status": "offen",
-   "nr": 194
-  },
-  {
-   "schluessel": "basel:GE:2561:465",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.6 px neben einem Gleis (Stoss), Stück 60 px",
-   "x": 2561.1,
-   "y": 464.8,
-   "status": "offen",
-   "nr": 201
-  },
-  {
-   "schluessel": "basel:GE:704:170",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 27 px",
-   "x": 704.5,
-   "y": 169.6,
-   "status": "offen",
-   "nr": 191
-  },
-  {
-   "schluessel": "basel:GE:1888:323",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 27 px",
-   "x": 1888.0,
-   "y": 323.1,
-   "status": "offen",
-   "nr": 198
-  },
-  {
-   "schluessel": "basel:GE:1979:1046",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 513 px",
-   "x": 1979.3,
-   "y": 1045.5,
-   "status": "offen",
-   "nr": 199
-  },
-  {
-   "schluessel": "basel:GE:276:518",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.1 px neben einem Gleis (Stoss), Stück 33 px",
-   "x": 276.3,
-   "y": 518.0,
-   "status": "offen",
-   "nr": 189
-  },
-  {
-   "schluessel": "basel:GE:1866:657",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 105 px",
-   "x": 1865.9,
-   "y": 656.9,
-   "status": "offen",
-   "nr": 197
-  },
-  {
-   "schluessel": "basel:GE:1855:1046",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 105 px",
-   "x": 1855.1,
-   "y": 1045.5,
-   "status": "offen",
-   "nr": 196
-  },
-  {
-   "schluessel": "bern:GS:1185:590",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1184.9,
-   "y": 590.0,
-   "status": "offen",
-   "nr": 87
-  },
-  {
-   "schluessel": "bern:GS:1172:567",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (82°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1171.5,
-   "y": 566.8,
-   "status": "offen",
-   "nr": 85
-  },
-  {
-   "schluessel": "bern:GS:1838:350",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1837.8,
-   "y": 350.0,
-   "status": "offen",
-   "nr": 94
-  },
-  {
-   "schluessel": "bern:GS:1225:86",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1225.1,
-   "y": 86.0,
-   "status": "offen",
-   "nr": 88
-  },
-  {
-   "schluessel": "bern:GS:1288:86",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1287.8,
-   "y": 86.0,
-   "status": "offen",
-   "nr": 89
-  },
-  {
-   "schluessel": "bern:GS:1316:134",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1315.5,
-   "y": 134.0,
-   "status": "offen",
-   "nr": 90
-  },
-  {
-   "schluessel": "bern:GS:886:254",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 885.5,
-   "y": 254.0,
-   "status": "offen",
-   "nr": 82
-  },
-  {
-   "schluessel": "bern:GS:970:230",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 969.6,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 83
-  },
-  {
-   "schluessel": "bern:GS:1150:542",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (57°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1149.9,
-   "y": 542.0,
-   "status": "offen",
-   "nr": 84
-  },
-  {
-   "schluessel": "bern:GS:1329:158",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1329.3,
-   "y": 158.0,
-   "status": "offen",
-   "nr": 91
-  },
-  {
-   "schluessel": "bern:GS:1980:374",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (57°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1979.8,
-   "y": 374.0,
-   "status": "offen",
-   "nr": 95
-  },
-  {
-   "schluessel": "bern:GS:1723:114",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (22°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1723.2,
-   "y": 113.7,
-   "status": "offen",
-   "nr": 92
-  },
-  {
-   "schluessel": "bern:GS:2010:422",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 2010.5,
-   "y": 422.1,
-   "status": "offen",
    "nr": 96
-  },
-  {
-   "schluessel": "bern:GS:1775:268",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (14°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1775.0,
-   "y": 267.5,
-   "status": "offen",
-   "nr": 93
-  },
-  {
-   "schluessel": "bern:GS:1174:14",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": 1173.9,
-   "y": 14.0,
-   "status": "offen",
-   "nr": 86
-  },
-  {
-   "schluessel": "bern:GE:1250:62",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 58 px",
-   "x": 1250.5,
-   "y": 62.0,
-   "status": "offen",
-   "nr": 207
-  },
-  {
-   "schluessel": "bern:GE:1247:27",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 218 px",
-   "x": 1247.0,
-   "y": 27.4,
-   "status": "offen",
-   "nr": 206
-  },
-  {
-   "schluessel": "bern:GE:1990:368",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 56 px",
-   "x": 1990.3,
-   "y": 367.9,
-   "status": "offen",
-   "nr": 210
-  },
-  {
-   "schluessel": "bern:GE:955:230",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px",
-   "x": 955.0,
-   "y": 230.0,
-   "status": "offen",
-   "nr": 203
-  },
-  {
-   "schluessel": "bern:GE:1180:350",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px",
-   "x": 1179.9,
-   "y": 350.0,
-   "status": "offen",
-   "nr": 205
-  },
-  {
-   "schluessel": "bern:GE:860:302",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 3.0 px neben einem Gleis (Stoss), Stück 27 px",
-   "x": 860.0,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 202
-  },
-  {
-   "schluessel": "bern:GE:1777:302",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 27 px",
-   "x": 1777.0,
-   "y": 302.0,
-   "status": "offen",
-   "nr": 209
-  },
-  {
-   "schluessel": "bern:GE:1006:206",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.4 px neben einem Gleis (Stoss), Stück 17 px",
-   "x": 1005.9,
-   "y": 206.0,
-   "status": "offen",
-   "nr": 204
-  },
-  {
-   "schluessel": "bern:GE:1318:108",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 27 px",
-   "x": 1318.2,
-   "y": 107.5,
-   "status": "offen",
-   "nr": 208
-  },
-  {
-   "schluessel": "konolfingen:GE:372:283",
-   "plan": "konolfingen",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 249 px",
-   "x": 372.1,
-   "y": 282.8,
-   "status": "offen",
-   "nr": 211
   },
   {
    "schluessel": "mob__montbovon:GE:323:-10",
@@ -1251,7 +82,7 @@
    "x": 322.8,
    "y": -10.0,
    "status": "offen",
-   "nr": 212
+   "nr": 98
   },
   {
    "schluessel": "region:GE:24:753",
@@ -1262,7 +93,7 @@
    "x": 24.3,
    "y": 752.7,
    "status": "offen",
-   "nr": 216
+   "nr": 102
   },
   {
    "schluessel": "region:GE:3522:-516",
@@ -1273,7 +104,7 @@
    "x": 3522.3,
    "y": -516.4,
    "status": "offen",
-   "nr": 220
+   "nr": 106
   },
   {
    "schluessel": "region:GE:3402:-508",
@@ -1284,7 +115,7 @@
    "x": 3402.3,
    "y": -507.9,
    "status": "offen",
-   "nr": 219
+   "nr": 105
   },
   {
    "schluessel": "region:GE:2599:-447",
@@ -1295,7 +126,7 @@
    "x": 2599.2,
    "y": -447.4,
    "status": "offen",
-   "nr": 217
+   "nr": 103
   },
   {
    "schluessel": "region:GE:2618:-447",
@@ -1306,7 +137,7 @@
    "x": 2618.5,
    "y": -447.4,
    "status": "offen",
-   "nr": 218
+   "nr": 104
   },
   {
    "schluessel": "region:GE:-249:-1285",
@@ -1317,7 +148,7 @@
    "x": -249.0,
    "y": -1285.0,
    "status": "offen",
-   "nr": 213
+   "nr": 99
   },
   {
    "schluessel": "region:GE:-16:-1297",
@@ -1328,7 +159,7 @@
    "x": -15.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 214
+   "nr": 100
   },
   {
    "schluessel": "region:GE:-6:-1297",
@@ -1339,7 +170,7 @@
    "x": -5.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 215
+   "nr": 101
   },
   {
    "schluessel": "region_mob:GE:-3011:1001",
@@ -1350,7 +181,7 @@
    "x": -3010.7,
    "y": 1000.6,
    "status": "offen",
-   "nr": 223
+   "nr": 109
   },
   {
    "schluessel": "region_mob:GE:-2318:-96",
@@ -1361,7 +192,7 @@
    "x": -2318.5,
    "y": -96.5,
    "status": "offen",
-   "nr": 224
+   "nr": 110
   },
   {
    "schluessel": "region_mob:GE:-4009:3184",
@@ -1372,7 +203,7 @@
    "x": -4009.2,
    "y": 3184.1,
    "status": "offen",
-   "nr": 221
+   "nr": 107
   },
   {
    "schluessel": "region_mob:GE:-3261:1184",
@@ -1383,7 +214,7 @@
    "x": -3260.6,
    "y": 1184.1,
    "status": "offen",
-   "nr": 222
+   "nr": 108
   },
   {
    "schluessel": "region_ne:GE:479:-1520",
@@ -1394,7 +225,7 @@
    "x": 479.2,
    "y": -1519.8,
    "status": "offen",
-   "nr": 226
+   "nr": 112
   },
   {
    "schluessel": "region_ne:GE:2970:1028",
@@ -1405,7 +236,7 @@
    "x": 2969.9,
    "y": 1027.5,
    "status": "offen",
-   "nr": 227
+   "nr": 113
   },
   {
    "schluessel": "region_ne:GE:-3331:2674",
@@ -1416,7 +247,7 @@
    "x": -3330.9,
    "y": 2673.8,
    "status": "offen",
-   "nr": 225
+   "nr": 111
   },
   {
    "schluessel": "region_szu:GE:520:76",
@@ -1427,7 +258,7 @@
    "x": 519.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 229
+   "nr": 115
   },
   {
    "schluessel": "region_szu:GE:546:65",
@@ -1438,7 +269,18 @@
    "x": 546.3,
    "y": 64.9,
    "status": "offen",
-   "nr": 232
+   "nr": 118
+  },
+  {
+   "schluessel": "region_szu:GE:560:48",
+   "plan": "region_szu",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": 560.1,
+   "y": 48.3,
+   "status": "offen",
+   "nr": 120
   },
   {
    "schluessel": "region_szu:GE:555:29",
@@ -1449,7 +291,7 @@
    "x": 554.7,
    "y": 28.8,
    "status": "offen",
-   "nr": 233
+   "nr": 119
   },
   {
    "schluessel": "region_szu:GE:503:76",
@@ -1460,7 +302,7 @@
    "x": 502.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 228
+   "nr": 114
   },
   {
    "schluessel": "region_szu:GE:534:68",
@@ -1471,7 +313,7 @@
    "x": 533.5,
    "y": 67.6,
    "status": "offen",
-   "nr": 230
+   "nr": 116
   },
   {
    "schluessel": "region_szu:GE:534:70",
@@ -1482,7 +324,7 @@
    "x": 533.5,
    "y": 70.5,
    "status": "offen",
-   "nr": 231
+   "nr": 117
   },
   {
    "schluessel": "region_vereina:GE:-430:-444",
@@ -1493,7 +335,7 @@
    "x": -429.8,
    "y": -444.4,
    "status": "offen",
-   "nr": 234
+   "nr": 121
   },
   {
    "schluessel": "solothurn:GE:1384:458",
@@ -1504,7 +346,7 @@
    "x": 1384.1,
    "y": 458.0,
    "status": "offen",
-   "nr": 245
+   "nr": 132
   },
   {
    "schluessel": "solothurn:GE:1363:458",
@@ -1515,7 +357,7 @@
    "x": 1363.2,
    "y": 458.0,
    "status": "offen",
-   "nr": 244
+   "nr": 131
   },
   {
    "schluessel": "solothurn:GE:1121:392",
@@ -1526,7 +368,7 @@
    "x": 1120.6,
    "y": 392.0,
    "status": "offen",
-   "nr": 241
+   "nr": 128
   },
   {
    "schluessel": "solothurn:GE:841:270",
@@ -1537,7 +379,7 @@
    "x": 840.7,
    "y": 269.6,
    "status": "offen",
-   "nr": 236
+   "nr": 123
   },
   {
    "schluessel": "solothurn:GE:941:506",
@@ -1548,7 +390,7 @@
    "x": 941.2,
    "y": 506.0,
    "status": "offen",
-   "nr": 238
+   "nr": 125
   },
   {
    "schluessel": "solothurn:GE:1031:482",
@@ -1559,7 +401,7 @@
    "x": 1031.4,
    "y": 482.0,
    "status": "offen",
-   "nr": 239
+   "nr": 126
   },
   {
    "schluessel": "solothurn:GE:1154:482",
@@ -1570,29 +412,29 @@
    "x": 1154.5,
    "y": 482.0,
    "status": "offen",
-   "nr": 242
+   "nr": 129
   },
   {
    "schluessel": "solothurn:GE:1160:86",
    "plan": "solothurn",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 40 px",
+   "text": "loses Gleisende, Stück 43 px",
    "x": 1159.8,
    "y": 86.0,
    "status": "offen",
-   "nr": 243
+   "nr": 130
   },
   {
    "schluessel": "solothurn:GE:1112:86",
    "plan": "solothurn",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 52 px",
+   "text": "Gleisende 5.0 px neben einem Gleis (Stoss), Stück 52 px",
    "x": 1111.6,
    "y": 86.0,
    "status": "offen",
-   "nr": 240
+   "nr": 127
   },
   {
    "schluessel": "solothurn:GE:825:243",
@@ -1603,7 +445,7 @@
    "x": 824.6,
    "y": 243.4,
    "status": "offen",
-   "nr": 235
+   "nr": 122
   },
   {
    "schluessel": "solothurn:GE:905:243",
@@ -1614,7 +456,7 @@
    "x": 905.0,
    "y": 243.4,
    "status": "offen",
-   "nr": 237
+   "nr": 124
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:296:200",
@@ -1625,7 +467,7 @@
    "x": 295.7,
    "y": 200.0,
    "status": "offen",
-   "nr": 247
+   "nr": 134
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:255:200",
@@ -1636,7 +478,7 @@
    "x": 255.3,
    "y": 200.0,
    "status": "offen",
-   "nr": 246
+   "nr": 133
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:180",
@@ -1647,7 +489,7 @@
    "x": 328.5,
    "y": 180.1,
    "status": "offen",
-   "nr": 248
+   "nr": 135
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:187",
@@ -1658,7 +500,7 @@
    "x": 328.5,
    "y": 186.8,
    "status": "offen",
-   "nr": 249
+   "nr": 136
   },
   {
    "schluessel": "thun:GE:825:434",
@@ -1669,7 +511,7 @@
    "x": 824.9,
    "y": 434.0,
    "status": "offen",
-   "nr": 251
+   "nr": 138
   },
   {
    "schluessel": "thun:GE:778:408",
@@ -1680,7 +522,7 @@
    "x": 777.6,
    "y": 407.6,
    "status": "offen",
-   "nr": 250
+   "nr": 137
   },
   {
    "schluessel": "region:HT7:2614:-478",
@@ -1691,7 +533,7 @@
    "x": 2614.4,
    "y": -477.7,
    "status": "offen",
-   "nr": 105
+   "nr": 24
   },
   {
    "schluessel": "region:HT7:2626:-458",
@@ -1702,7 +544,7 @@
    "x": 2626.1,
    "y": -457.5,
    "status": "offen",
-   "nr": 106
+   "nr": 25
   },
   {
    "schluessel": "aarau:GS:3148:331",
@@ -1754,7 +596,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 97
+   "nr": 16
   },
   {
    "schluessel": "konolfingen:GS:396:283",
@@ -1767,7 +609,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 98
+   "nr": 17
   },
   {
    "schluessel": "mob__montreux:GS:519:260",
@@ -1780,7 +622,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 100
+   "nr": 19
   },
   {
    "schluessel": "mob__montreux:GS:445:194",
@@ -1793,7 +635,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 99
+   "nr": 18
   },
   {
    "schluessel": "mob__zweisimmen:GS:386:230",
@@ -1806,7 +648,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 101
+   "nr": 20
   },
   {
    "schluessel": "olten:GS:1697:207",
@@ -1819,7 +661,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 102
+   "nr": 21
   },
   {
    "schluessel": "region:GS:2615:-478",
@@ -1832,7 +674,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 103
+   "nr": 22
   },
   {
    "schluessel": "region:GS:2626:-457",
@@ -1845,7 +687,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 104
+   "nr": 23
   },
   {
    "schluessel": "region_mob:GS:113:-2230",
@@ -1858,7 +700,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 108
+   "nr": 27
   },
   {
    "schluessel": "region_mob:GS:-4198:2938",
@@ -1871,7 +713,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 107
+   "nr": 26
   },
   {
    "schluessel": "region_szu:GS:526:76",
@@ -1884,7 +726,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 109
+   "nr": 28
   },
   {
    "schluessel": "region_szu:GS:552:65",
@@ -1897,7 +739,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 110
+   "nr": 29
   },
   {
    "schluessel": "solothurn:GS:1379:392",
@@ -1910,7 +752,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 114
+   "nr": 33
   },
   {
    "schluessel": "solothurn:GS:1412:392",
@@ -1923,7 +765,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 118
+   "nr": 37
   },
   {
    "schluessel": "solothurn:GS:1382:379",
@@ -1936,7 +778,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 115
+   "nr": 34
   },
   {
    "schluessel": "solothurn:GS:1415:379",
@@ -1949,7 +791,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 119
+   "nr": 38
   },
   {
    "schluessel": "solothurn:GS:1376:405",
@@ -1962,7 +804,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 113
+   "nr": 32
   },
   {
    "schluessel": "solothurn:GS:1372:418",
@@ -1975,7 +817,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 112
+   "nr": 31
   },
   {
    "schluessel": "solothurn:GS:1385:366",
@@ -1988,7 +830,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 116
+   "nr": 35
   },
   {
    "schluessel": "solothurn:GS:1419:366",
@@ -2001,7 +843,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 120
+   "nr": 39
   },
   {
    "schluessel": "solothurn:GS:1411:398",
@@ -2014,7 +856,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 117
+   "nr": 36
   },
   {
    "schluessel": "solothurn:GS:834:270",
@@ -2027,7 +869,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 111
+   "nr": 30
   },
   {
    "schluessel": "szu__zurich_giesshubel:GS:310:200",
@@ -2040,7 +882,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 121
+   "nr": 40
   },
   {
    "schluessel": "szu__zurich_giesshubel:GS:374:174",
@@ -2053,7 +895,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 123
+   "nr": 42
   },
   {
    "schluessel": "szu__zurich_giesshubel:GS:366:160",
@@ -2066,72 +908,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 122
-  },
-  {
-   "schluessel": "aarau:GGk:2718:163",
-   "plan": "aarau",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 2718.4,
-   "y": 162.8,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 133
-  },
-  {
-   "schluessel": "aarau:GGk:2718:136",
-   "plan": "aarau",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 2717.5,
-   "y": 136.4,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 132
-  },
-  {
-   "schluessel": "aarau:GGk:878:307",
-   "plan": "aarau",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 4.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 878.1,
-   "y": 306.8,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 131
-  },
-  {
-   "schluessel": "konolfingen:GGk:609:235",
-   "plan": "konolfingen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": 608.7,
-   "y": 234.8,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 135
-  },
-  {
-   "schluessel": "konolfingen:GGk:372:283",
-   "plan": "konolfingen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
-   "x": 372.1,
-   "y": 282.8,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 134
+   "nr": 41
   },
   {
    "schluessel": "neuchatel:HT5:1090:254",
@@ -2147,7 +924,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 161
+   "nr": 72
   },
   {
    "schluessel": "olten:HT1:431:350",
@@ -2160,7 +937,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 162
+   "nr": 73
   },
   {
    "schluessel": "olten:HT1:888:206",
@@ -2173,7 +950,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 164
+   "nr": 75
   },
   {
    "schluessel": "olten:HT1:884:206",
@@ -2186,7 +963,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 163
+   "nr": 74
   },
   {
    "schluessel": "olten:HT1:1117:206",
@@ -2199,20 +976,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 165
-  },
-  {
-   "schluessel": "olten_hammer:GGk:929:158",
-   "plan": "olten_hammer",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 929.1,
-   "y": 158.0,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 136
+   "nr": 76
   },
   {
    "schluessel": "region:GGk:3405:-508",
@@ -2225,7 +989,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 138
+   "nr": 51
   },
   {
    "schluessel": "region:GGk:2632:-447",
@@ -2238,7 +1002,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 137
+   "nr": 50
   },
   {
    "schluessel": "region:HT4:24:150",
@@ -2255,7 +1019,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 169
+   "nr": 80
   },
   {
    "schluessel": "region:HT4:-16:-191",
@@ -2271,7 +1035,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 168
+   "nr": 79
   },
   {
    "schluessel": "region:HT2:14:416",
@@ -2288,7 +1052,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 166
+   "nr": 77
   },
   {
    "schluessel": "region:HT5:-15:-796",
@@ -2304,7 +1068,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 170
+   "nr": 81
   },
   {
    "schluessel": "region:HT2:161:-258",
@@ -2345,7 +1109,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 167
+   "nr": 78
   },
   {
    "schluessel": "region_ne:GGk:404:-1468",
@@ -2358,7 +1122,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 139
+   "nr": 52
   },
   {
    "schluessel": "region_ne:HT3:-2430:1553",
@@ -2375,7 +1139,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 171
+   "nr": 82
   },
   {
    "schluessel": "region_ne:HT5:-2201:1264",
@@ -2392,7 +1156,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 172
+   "nr": 83
   },
   {
    "schluessel": "region_ne:HT5:1866:-874",
@@ -2409,20 +1173,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 173
-  },
-  {
-   "schluessel": "solothurn:GGk:863:270",
-   "plan": "solothurn",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 3.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": 863.1,
-   "y": 269.6,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 140
+   "nr": 84
   },
   {
    "schluessel": "szu__zurich_giesshubel:GGk:345:193",
@@ -2435,20 +1186,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 141
-  },
-  {
-   "schluessel": "zofingen:GGk:343:134",
-   "plan": "zofingen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
-   "x": 342.9,
-   "y": 134.0,
-   "ways": null,
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 142
+   "nr": 53
   },
   {
    "schluessel": "zofingen:HT4:344:132",
@@ -2464,7 +1202,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 175
+   "nr": 86
   },
   {
    "schluessel": "zofingen:HT2:396:157",
@@ -2480,7 +1218,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 174
+   "nr": 85
   },
   {
    "schluessel": "zofingen:HT5:396:157",
@@ -2496,7 +1234,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 176
+   "nr": 87
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -2517,7 +1255,7 @@
    ],
    "status": "ausnahme",
    "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)",
-   "nr": 146
+   "nr": 57
   },
   {
    "schluessel": "pin:lhm4v13k2f7vl5lbeq5n",
@@ -2529,7 +1267,7 @@
    "y": -419.9,
    "pin": "lhm4v13k2f7vl5lbeq5n",
    "status": "offen",
-   "nr": 153
+   "nr": 64
   },
   {
    "schluessel": "pin:r9xva9h38qq0t8tavmi0",
@@ -2541,7 +1279,7 @@
    "y": -470.6,
    "pin": "r9xva9h38qq0t8tavmi0",
    "status": "offen",
-   "nr": 154
+   "nr": 65
   },
   {
    "schluessel": "pin:dmr7iutmnhu3tb3dp0nr",
@@ -2553,7 +1291,7 @@
    "y": -295.1,
    "pin": "dmr7iutmnhu3tb3dp0nr",
    "status": "offen",
-   "nr": 152
+   "nr": 63
   },
   {
    "schluessel": "pin:wvrp8v21eugz9uefje0v",
@@ -2577,7 +1315,7 @@
    "y": -998.1,
    "pin": "q31m0fj39c6p1jm54tpc",
    "status": "offen",
-   "nr": 179
+   "nr": 90
   },
   {
    "schluessel": "pin:b3j5iaapufv3ki8xrzqx",
@@ -2589,7 +1327,7 @@
    "y": -915.7,
    "pin": "b3j5iaapufv3ki8xrzqx",
    "status": "offen",
-   "nr": 158
+   "nr": 69
   },
   {
    "schluessel": "pin:6gk4wv90y3k15001yh4l",
@@ -2601,7 +1339,7 @@
    "y": -946.3,
    "pin": "6gk4wv90y3k15001yh4l",
    "status": "offen",
-   "nr": 156
+   "nr": 67
   },
   {
    "schluessel": "pin:u13hvm3y403lpjp18hvb",
@@ -2613,7 +1351,7 @@
    "y": -990,
    "pin": "u13hvm3y403lpjp18hvb",
    "status": "offen",
-   "nr": 157
+   "nr": 68
   },
   {
    "schluessel": "pin:lotw7vnqxq7t51c29rj2",
@@ -2625,7 +1363,7 @@
    "y": 587.3,
    "pin": "lotw7vnqxq7t51c29rj2",
    "status": "offen",
-   "nr": 178
+   "nr": 89
   },
   {
    "schluessel": "pin:k4qi1w5enz2zcmznepym",
@@ -2637,7 +1375,7 @@
    "y": -8.5,
    "pin": "k4qi1w5enz2zcmznepym",
    "status": "offen",
-   "nr": 155
+   "nr": 66
   },
   {
    "schluessel": "pin:afktn50f0mufp2165915",
@@ -2649,7 +1387,7 @@
    "y": 2224.3,
    "pin": "afktn50f0mufp2165915",
    "status": "offen",
-   "nr": 127
+   "nr": 46
   },
   {
    "schluessel": "pin:opsf1rdvb9pzac3onwk8",
@@ -2661,7 +1399,7 @@
    "y": 258.7,
    "pin": "opsf1rdvb9pzac3onwk8",
    "status": "offen",
-   "nr": 124
+   "nr": 43
   },
   {
    "schluessel": "pin:t8hd913yw4u0ig2z9z2h",
@@ -2673,7 +1411,7 @@
    "y": 144.8,
    "pin": "t8hd913yw4u0ig2z9z2h",
    "status": "offen",
-   "nr": 125
+   "nr": 44
   },
   {
    "schluessel": "pin:qdtvtpn18155vhxfs0el",
@@ -2685,7 +1423,7 @@
    "y": -17.5,
    "pin": "qdtvtpn18155vhxfs0el",
    "status": "offen",
-   "nr": 128
+   "nr": 47
   },
   {
    "schluessel": "pin:c3s3xulyl7f9oemo97hc",
@@ -2697,7 +1435,7 @@
    "y": 6.8,
    "pin": "c3s3xulyl7f9oemo97hc",
    "status": "offen",
-   "nr": 129
+   "nr": 48
   },
   {
    "schluessel": "pin:8pv2o71a3m48k9cmf5jk",
@@ -2721,7 +1459,7 @@
    "y": -183.5,
    "pin": "gd0vivn7y4m21oa2pi34",
    "status": "offen",
-   "nr": 183
+   "nr": 94
   },
   {
    "schluessel": "pin:0bw9nnym5m5luilotwzk",
@@ -2757,7 +1495,7 @@
    "y": 375.8,
    "pin": "0fpodu3uvthbowtib2di",
    "status": "offen",
-   "nr": 182
+   "nr": 93
   },
   {
    "schluessel": "pin:zcz3v5yhncmbd21obybz",
@@ -2769,7 +1507,7 @@
    "y": 294.4,
    "pin": "zcz3v5yhncmbd21obybz",
    "status": "offen",
-   "nr": 180
+   "nr": 91
   },
   {
    "schluessel": "pin:1z5axlhjfc7zbwujd6l9",
@@ -2781,7 +1519,7 @@
    "y": 88.8,
    "pin": "1z5axlhjfc7zbwujd6l9",
    "status": "offen",
-   "nr": 159
+   "nr": 70
   },
   {
    "schluessel": "pin:3d6h8ove5to3gkvyapj0",
@@ -2805,7 +1543,7 @@
    "y": -458.0,
    "pin": "e003",
    "status": "offen",
-   "nr": 126
+   "nr": 45
   },
   {
    "schluessel": "pin:e006",
@@ -2829,7 +1567,7 @@
    "y": 1756.0,
    "pin": "e011",
    "status": "offen",
-   "nr": 145
+   "nr": 56
   },
   {
    "schluessel": "pin:e013",
@@ -2877,7 +1615,7 @@
    "y": null,
    "pin": "e045",
    "status": "offen",
-   "nr": 177
+   "nr": 88
   },
   {
    "schluessel": "pin:e049",
@@ -2889,7 +1627,7 @@
    "y": null,
    "pin": "e049",
    "status": "offen",
-   "nr": 144
+   "nr": 55
   },
   {
    "schluessel": "pin:e058",
@@ -2901,7 +1639,7 @@
    "y": 214.0,
    "pin": "e058",
    "status": "offen",
-   "nr": 160
+   "nr": 71
   },
   {
    "schluessel": "pin:e065",
@@ -2913,7 +1651,7 @@
    "y": 302.0,
    "pin": "e065",
    "status": "offen",
-   "nr": 148
+   "nr": 59
   },
   {
    "schluessel": "pin:e068",
@@ -2937,7 +1675,7 @@
    "y": 379.0,
    "pin": "e070",
    "status": "offen",
-   "nr": 147
+   "nr": 58
   },
   {
    "schluessel": "pin:e080",
@@ -2949,7 +1687,7 @@
    "y": 86.0,
    "pin": "e080",
    "status": "offen",
-   "nr": 181
+   "nr": 92
   },
   {
    "schluessel": "pin:chat01dez-a",
@@ -2973,7 +1711,7 @@
    "y": 730.0,
    "pin": "chat01dez-b",
    "status": "offen",
-   "nr": 151
+   "nr": 62
   },
   {
    "schluessel": "pin:chat01dez-c",
@@ -2985,7 +1723,7 @@
    "y": 490.0,
    "pin": "chat01dez-c",
    "status": "offen",
-   "nr": 149
+   "nr": 60
   },
   {
    "schluessel": "pin:64hbofpddqlnvoczomqn",
@@ -3009,7 +1747,7 @@
    "y": -490,
    "pin": "a6108dnnblv61k1zgg2n",
    "status": "offen",
-   "nr": 143
+   "nr": 54
   },
   {
    "schluessel": "pin:chat02dez-a",
@@ -3021,7 +1759,7 @@
    "y": 985.0,
    "pin": "chat02dez-a",
    "status": "offen",
-   "nr": 150
+   "nr": 61
   },
   {
    "schluessel": "pin:uyuegakpencttc2e6isq",
@@ -3033,7 +1771,7 @@
    "y": 504.9,
    "pin": "uyuegakpencttc2e6isq",
    "status": "offen",
-   "nr": 130
+   "nr": 49
   }
  ]
 }

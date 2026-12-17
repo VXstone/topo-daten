@@ -1,5 +1,32 @@
 [
  {
+  "datei": "bahnhoefe/bern/bern_override.json",
+  "weg": "Repo",
+  "ort": "bern",
+  "schluessel": "meterspur",
+  "art": "Ortswissen",
+  "grund": "T0 (Daniel 17.12.2026 08:23: «Basel und Bern neu aus dem Code erzeugen: ja»), ersetzt den festen Entwurf 2 vom 15.10.; ohne Overrides, Ausschnitt 46.942,7.416,46.956,7.458 aus schweiz_bahn.json.gz, SBB-Perrons automatisch",
+  "umfang": 1
+ },
+ {
+  "datei": "bahnhoefe/bern/bern_override.json",
+  "weg": "Repo",
+  "ort": "bern",
+  "schluessel": "meterspur_cfg",
+  "art": "Ortswissen",
+  "grund": "T0 (Daniel 17.12.2026 08:23: «Basel und Bern neu aus dem Code erzeugen: ja»), ersetzt den festen Entwurf 2 vom 15.10.; ohne Overrides, Ausschnitt 46.942,7.416,46.956,7.458 aus schweiz_bahn.json.gz, SBB-Perrons automatisch",
+  "umfang": 1
+ },
+ {
+  "datei": "bahnhoefe/bern/bern_override.json",
+  "weg": "Repo",
+  "ort": "bern",
+  "schluessel": "_meterspur",
+  "art": "Geometrie",
+  "grund": "T0 (Daniel 17.12.2026 08:23: «Basel und Bern neu aus dem Code erzeugen: ja»), ersetzt den festen Entwurf 2 vom 15.10.; ohne Overrides, Ausschnitt 46.942,7.416,46.956,7.458 aus schweiz_bahn.json.gz, SBB-Perrons automatisch",
+  "umfang": 1
+ },
+ {
   "datei": "bahnhoefe/neuchatel/neuchatel_override.json",
   "weg": "Repo",
   "ort": "neuchatel",

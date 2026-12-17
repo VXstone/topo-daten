@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 372
+Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374
 
 ## Schalter ohne Regel
 
@@ -134,6 +134,7 @@ Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | saint_blaise_cff@ne | 2 | 3 |
 | aarau@olten | 0 | 3 |
 | daniken@olten | 0 | 3 |
+| bern@repo | 0 | 2 |
 | solothurn@repo | 0 | 2 |
 | bern_brunnen_westside@ne | 0 | 2 |
 | ligerz@ne | 1 | 2 |
@@ -176,5 +177,6 @@ Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | dulliken@olten | 0 | 1 |
 | laufelfingen@olten | 0 | 1 |
 | safenwil@olten | 0 | 1 |
+| basel@repo | 0 | 0 |
 | konolfingen@repo | 0 | 0 |
 | zihlbrucke@ne | 0 | 0 |
