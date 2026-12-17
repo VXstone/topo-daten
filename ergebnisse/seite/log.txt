@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 119 nur im Regionalplan
 kappen (REGELN 1.6): 18 Enden ausgerichtet, 8 Enden gekürzt
-index.html 3673 KB, 32 Pläne
+index.html 3672 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    G6,MX,VB1,VB2,W1,W2       19.2  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -31,7 +31,7 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ f3mp olten                        VB1                       36.9  nicht ausgerundeter Knick
 · fmlk aarau                        -                         79.0  Zwischengeraden
 · foiy solothurn                    -                        125.7  Gleis nicht mehr lang (Pfeil)
-· fuyq region_vereina               -                        222.7  fettes Gleis endet an Perron/Autoverlad
+· fuyq region_vereina               -                        222.9  fettes Gleis endet an Perron/Autoverlad
 · i06s region_mob                   -                        341.9  Symbol Schiebebühne
 · j57v region                       -                         52.7  Knubbel vom geraden Strang
 · jbs1 region                       -                         58.4  fehlen Weichen
@@ -62,11 +62,12 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 3680 KB, 33 Pläne
+index.html 3677 KB, 33 Pläne
 Topologie-Inventur: offen 218 (Kreuzungen 70, Gleis auf Gleis 21, Weichen-Orte 3, Fahrwege wie OSM 39, lose Enden 85), Ausnahmen 1
-index.html 3734 KB, 34 Pläne
+index.html 3731 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
+region_vereina               veröffentlicht                     12 Stellen  Fehler? Topologie  GQ 1→0, GS 2→3, W53 4→2 (Wunsch-Summe -12)
 basel                        veröffentlicht                      1 Stellen  falsch: 5 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 4→5, GE 10→12, GG 26→27, GQ 3→4, GS 27→19, VA1 13→12, VB1 7→9, VB2 20→14, VC1 4→5, VD1 25→26, VD2 5→6, W53 3→4 (Wunsch-Summe +6)
 bern                         veröffentlicht                      1 Stellen  Fehler? Topologie  G2 12→11, GG 22→21, GP 14→13, VB1 6→7, VD1 23→22
 olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
@@ -77,6 +78,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-Regression: 30 Pläne, 8 geändert {'falsch': 1, 'Fehler? Topologie': 2, 'vermutlich besser': 2, 'gleichwertig': 3}
+Regression: 30 Pläne, 9 geändert {'Fehler? Topologie': 3, 'falsch': 1, 'vermutlich besser': 2, 'gleichwertig': 3}
 Ausnahmen: 860 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 178, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374

@@ -7,7 +7,7 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | region_mob | Region | 6 | 7 |  | 57 |
 | bern | Grosse Knoten | 8 |  | 2 | 54 |
 | region_ne | Region | 6 | 5 |  | 51 |
-| region_vereina | Region | 4 | 9 |  | 51 |
+| region_vereina | Region | 2 | 9 |  | 39 |
 | basel | Grosse Knoten | 4 |  | 1 | 27 |
 | olten | Olten 1 · Knoten Olten | 3 |  | 3 | 27 |
 | region_szu | Region | 3 |  |  | 18 |
