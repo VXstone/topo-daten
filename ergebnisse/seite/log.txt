@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 119 nur im Regionalplan
 kappen (REGELN 1.6): 19 Enden ausgerichtet, 7 Enden gekürzt
-index.html 3672 KB, 32 Pläne
+index.html 3671 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    G6,MX,VB1,VB2,W1,W2       19.2  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -64,9 +64,9 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
 index.html 3678 KB, 33 Pläne
 Topologie-Inventur: offen 232 (Kreuzungen 82, Gleis auf Gleis 21, Weichen-Orte 3, Fahrwege wie OSM 43, lose Enden 83), Ausnahmen 1
-index.html 3736 KB, 34 Pläne
-Regelprüfung basel [Errno 2] No such file or directory: '/tmp/tmpo3us6txw/r.json'
-Regelprüfung bern [Errno 2] No such file or directory: '/tmp/tmp9jc61gtd/r.json'
+index.html 3735 KB, 34 Pläne
+Regelprüfung basel [Errno 2] No such file or directory: '/tmp/tmpk8f5756j/r.json'
+Regelprüfung bern [Errno 2] No such file or directory: '/tmp/tmpmzsm11zu/r.json'
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 wirkung                      veröffentlicht                      0 Stellen  gleichwertig  
