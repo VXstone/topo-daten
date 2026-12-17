@@ -187,11 +187,11 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - `kappen.ausrichten` (REGELN 1.6): Ende > 1 px neben dem Gleis → verlängern bis zum Tangentenpunkt oder auf die Mittellinie legen. Kürzen/Kippen zurückgenommen: liess Fahrwege fehlen (HT5 Aarau 9→17, Solothurn 14→26) bzw. nahm in Region SZU einen geraden Schenkel weg. Behoben Aarau ×2, Konolfingen 609/235, Olten Hammer, Zofingen; offen Aarau 878/307, Solothurn 863/270, Konolfingen 372/283. Nebenbei Konolfingen HT5 6→3, Zofingen 2→0.
 - Overrides: Handlinien 147, Schlüssel 372 → 374 (nur Bern-Meterspur). G0-Altlast MOB/Vereina unverändert.
 
-### 17.12.2026 ~14:10 – T0 Chat 3: Kreuzungen, Versuch «Schrägen in der Reihenfolge» angehalten (Branch t0-kreuzungen-schraegen 7781abd, main nur Doku, Seite bleibt v211)
-- Ursache Basel West (31 GS): Gl. 30/31 und die Abstellgruppe A laufen ~250 m schräg zur Achse; als Schrägen zählen sie bei der Reihenfolge quer
-  (Kompaktierung, nur flache Ketten) nicht mit → A-Gruppe landet zwischen den Ebenen, die 30/31 überspringen. Fast alle GS: Schräge × Kette.
-- Versuch (REGELN 2.5, kein Schalter): Schräge ≥ 150 m, über die Überlappung ganz auf einer Seite einer Kette → Kette auf dieser Seite der
-  Endketten der Schräge (ohne Zyklus). Basel 31 → 19, Rothrist (abgenommen) gleich, Olten 1 → 2 (Ost, Linie 540 unter 500: Überwerfungslücke
-  kürzer, neue Kreuzung), Bern 9 → 10 nur mit Schwelle 0 gemessen (Kreuzung war vorher unter fremder Brückenlücke). Varianten 0/60/100 m: Rothrist ändert.
-- Nach einer Runde Ursachensuche (Zyklus-Schutz, Längenschwelle) bleibt Olten +1 → angehalten (Daniel 16.12.). Frage an Daniel im Bericht.
-- Lokaler Nachbau: lokal_seite.sh voll ~45 min (region_mob ~12 min), Einzelbahnhof per schema→warp→schema→warp→schema in Kopie von /tmp/region_olten.
+### 17.12.2026 ~16:00 – T0 Chat 3: Kreuzungen, Regel «Schrägen in der Reihenfolge» (Branch t0-kreuzungen-schraegen c0f32ea, auf main zurückgenommen, Seite bleibt v211)
+- Ursache Basel West (31 GS): Gl. 30/31 und Abstellgruppe A laufen ~250 m schräg zur Achse; Schrägen zählten bei der Reihenfolge quer nicht mit.
+- Regel (REGELN 2.5-Ergänzung, nur auf dem Branch): Schräge ≥ 150 m, Endkette ≤ 200 m von der Kette, nur als Reparatur nach der Schichtung,
+  ohne Zyklus. Daniel 14:11 «A – Basel nicht so wichtig, aber Olten»: Olten/Rothrist und alle NE-/Olten-Bahnhöfe lokal byte-gleich.
+- CI (Seite-Lauf c0f32ea, Inventur 232 → 218, Basel GS 31 → 19): Urteil AS nicht veröffentlichbar – Basel GE +2 (705/424, 818/304, …),
+  Bern HT5 79 → 92, region_vereina GS 2 → 3 (Regel greift in Klosters Selfranga). Nach der Ursachenrunde (Olten-Fall gelöst) → zurückgenommen.
+- Lokaler Nachbau: lokal_seite.sh voll ~45 min; Prüfen, wo die Regel greift: Schema mit Debug-Zeile in Kopien von /tmp/region_olten,
+  /tmp/region_ne, /tmp/spurplan_lauf/<b>, /tmp/spurplan_region/<r> (Regionen nicht vergessen).
