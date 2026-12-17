@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 220 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 206 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern, SP2 region_vereina)",
  "seit": "ed47eb2",
  "geeicht": [
   "GE",
@@ -31,12 +31,12 @@
    "falsch": 0
   },
   "basel": {
-   "offen": 46,
+   "offen": 33,
    "ungeeicht": 0,
-   "falsch": 0
+   "falsch": 5
   },
   "bern": {
-   "offen": 44,
+   "offen": 43,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -160,9 +160,9 @@
   }
  },
  "plan_geaendert": {
+  "basel": true,
   "aarau": false,
-  "basel": false,
-  "bern": false,
+  "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
@@ -178,7 +178,7 @@
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
-  "region_vereina": false,
+  "region_vereina": true,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -259,12 +259,275 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "basel:GE:706:424",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 244 px",
+   "x": 705.9,
+   "y": 424.4,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:818:304",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 52 px",
+   "x": 818.5,
+   "y": 304.4,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:841:280",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 27 px",
+   "x": 840.8,
+   "y": 280.4,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:710:558",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.7 px neben einem Gleis (Stoss), Stück 17 px",
+   "x": 710.2,
+   "y": 557.6,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:1692:315",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 684919344 × 180565334 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1692.2,
+   "y": 314.9,
+   "bahnhof": "basel"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [],
- "sperre_sp": [],
+ "behoben": [
+  {
+   "schluessel": "basel:GE:742:374",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 139 px",
+   "x": 742.4,
+   "y": 374.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:788:278",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.9 px neben einem Gleis (Stoss), Stück 82 px",
+   "x": 788.5,
+   "y": 278.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:796:398",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290881 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 795.9,
+   "y": 398.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:786:382",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290881 × 179690531 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 786.5,
+   "y": 382.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:817:278",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 179690531 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 816.8,
+   "y": 278.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:810:374",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354588 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 810.1,
+   "y": 374.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:884:206",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354621 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 883.6,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1642:207",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179629680 × 319060420 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1642.2,
+   "y": 206.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:827:255",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179690531 × 1195941506 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 826.9,
+   "y": 254.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:870:230",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 869.6,
+   "y": 230.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:894:230",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 893.5,
+   "y": 230.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:510:460",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 378441265 × 638286113 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 509.5,
+   "y": 460.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:438:507",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 378447013 × 638286115 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 437.8,
+   "y": 507.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:736:460",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 638286113 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 736.0,
+   "y": 460.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:880:254",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290878 × 182403083 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 879.6,
+   "y": 254.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:HT2:737:460",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 179690531 × 179666244 (in OSM erst über 205 m verbunden)",
+   "x": 736.6,
+   "y": 460.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:HT2:855:255",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 1195941506 × 179666244 (in OSM erst über 335 m verbunden)",
+   "x": 855.2,
+   "y": 254.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:HT2:856:252",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 182403083 × 179666244 (in OSM erst über 417 m verbunden)",
+   "x": 856.5,
+   "y": 252.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:309:291",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 65599817 × 194068971 (in OSM erst über 121 m verbunden)",
+   "x": 308.7,
+   "y": 290.6,
+   "bahnhof": null
+  }
+ ],
+ "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "G0 schlechter als veröffentlicht: GG 26→27, GQ 3→4, GE 10→12"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "HT schlechter als veröffentlicht: HT1 6→7, HT3 4→5, HT5 167→168"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "bern",
+   "text": "HT schlechter als veröffentlicht: HT5 79→92"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GS 2→3"
+  }
+ ],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }

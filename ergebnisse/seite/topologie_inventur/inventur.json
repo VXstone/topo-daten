@@ -1,19 +1,19 @@
 {
- "offen": 232,
+ "offen": 218,
  "ausnahmen": 1,
  "je_art": {
-  "lose Enden": 83,
-  "Kreuzungen": 82,
+  "lose Enden": 85,
+  "Kreuzungen": 70,
   "Gleis auf Gleis": 21,
-  "Fahrwege wie OSM": 43,
+  "Fahrwege wie OSM": 39,
   "Weichen-Orte": 3
  },
  "je_regel": {
-  "GE": 76,
+  "GE": 78,
   "HT7": 2,
-  "GS": 68,
+  "GS": 56,
   "GGk": 14,
-  "HT2": 14,
+  "HT2": 10,
   "HT4": 5,
   "HT5": 5,
   "HT1": 4,
@@ -22,8 +22,8 @@
  },
  "je_plan": {
   "aarau": 9,
-  "basel": 46,
-  "bern": 46,
+  "basel": 33,
+  "bern": 45,
   "konolfingen": 6,
   "mob__montbovon": 1,
   "region": 31,
@@ -51,7 +51,7 @@
    "x": 2998.1,
    "y": 142.5,
    "status": "offen",
-   "nr": 160
+   "nr": 144
   },
   {
    "schluessel": "aarau:GE:800:307",
@@ -62,7 +62,7 @@
    "x": 800.2,
    "y": 306.8,
    "status": "offen",
-   "nr": 158
+   "nr": 142
   },
   {
    "schluessel": "aarau:GE:846:307",
@@ -73,117 +73,139 @@
    "x": 846.1,
    "y": 306.8,
    "status": "offen",
-   "nr": 159
+   "nr": 143
   },
   {
-   "schluessel": "basel:GE:742:374",
+   "schluessel": "basel:GE:706:424",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 139 px",
-   "x": 742.4,
-   "y": 374.0,
+   "text": "loses Gleisende, Stück 244 px",
+   "x": 705.9,
+   "y": 424.4,
    "status": "offen",
-   "nr": 162
+   "nr": 146
   },
   {
-   "schluessel": "basel:GE:1540:261",
+   "schluessel": "basel:GE:1542:288",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "Gleisende 4.8 px neben einem Gleis (Stoss), Stück 143 px",
-   "x": 1539.7,
-   "y": 261.1,
+   "x": 1542.1,
+   "y": 287.5,
    "status": "offen",
-   "nr": 164
+   "nr": 150
   },
   {
-   "schluessel": "basel:GE:408:536",
+   "schluessel": "basel:GE:408:563",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px",
    "x": 407.6,
-   "y": 536.4,
+   "y": 562.8,
    "status": "offen",
-   "nr": 161
+   "nr": 145
   },
   {
-   "schluessel": "basel:GE:1546:230",
+   "schluessel": "basel:GE:1548:256",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 49 px",
-   "x": 1546.0,
-   "y": 230.0,
+   "x": 1548.4,
+   "y": 256.4,
    "status": "offen",
-   "nr": 165
+   "nr": 151
   },
   {
-   "schluessel": "basel:GE:788:278",
+   "schluessel": "basel:GE:818:304",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "Gleisende 3.9 px neben einem Gleis (Stoss), Stück 82 px",
-   "x": 788.5,
-   "y": 278.0,
+   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 52 px",
+   "x": 818.5,
+   "y": 304.4,
    "status": "offen",
-   "nr": 163
+   "nr": 148
   },
   {
-   "schluessel": "basel:GE:1896:230",
+   "schluessel": "basel:GE:841:280",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 27 px",
+   "x": 840.8,
+   "y": 280.4,
+   "status": "offen",
+   "nr": 149
+  },
+  {
+   "schluessel": "basel:GE:710:558",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.7 px neben einem Gleis (Stoss), Stück 17 px",
+   "x": 710.2,
+   "y": 557.6,
+   "status": "offen",
+   "nr": 147
+  },
+  {
+   "schluessel": "basel:GE:1898:256",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 172 px",
-   "x": 1895.9,
-   "y": 230.0,
+   "x": 1898.2,
+   "y": 256.4,
    "status": "offen",
-   "nr": 168
+   "nr": 154
   },
   {
-   "schluessel": "basel:GE:1848:206",
+   "schluessel": "basel:GE:1850:232",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 33 px",
-   "x": 1848.1,
-   "y": 206.0,
+   "x": 1850.4,
+   "y": 232.4,
    "status": "offen",
-   "nr": 167
+   "nr": 153
   },
   {
-   "schluessel": "basel:GE:1716:350",
+   "schluessel": "basel:GE:1718:376",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 16 px",
-   "x": 1715.9,
-   "y": 349.6,
+   "x": 1718.2,
+   "y": 376.0,
    "status": "offen",
-   "nr": 166
+   "nr": 152
   },
   {
-   "schluessel": "basel:GE:1930:507",
+   "schluessel": "basel:GE:1932:534",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 112 px",
-   "x": 1929.8,
-   "y": 507.2,
+   "x": 1932.1,
+   "y": 533.6,
    "status": "offen",
-   "nr": 170
+   "nr": 156
   },
   {
-   "schluessel": "basel:GE:1927:350",
+   "schluessel": "basel:GE:1929:376",
    "plan": "basel",
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 202 px",
-   "x": 1926.7,
-   "y": 349.6,
+   "x": 1929.1,
+   "y": 376.0,
    "status": "offen",
-   "nr": 169
+   "nr": 155
   },
   {
    "schluessel": "bern:GE:531:51",
@@ -194,7 +216,7 @@
    "x": 531.4,
    "y": 50.6,
    "status": "offen",
-   "nr": 179
+   "nr": 165
   },
   {
    "schluessel": "bern:GE:831:469",
@@ -205,7 +227,7 @@
    "x": 830.7,
    "y": 468.7,
    "status": "offen",
-   "nr": 188
+   "nr": 174
   },
   {
    "schluessel": "bern:GE:1244:261",
@@ -216,7 +238,7 @@
    "x": 1244.1,
    "y": 261.1,
    "status": "offen",
-   "nr": 192
+   "nr": 178
   },
   {
    "schluessel": "bern:GE:315:451",
@@ -227,18 +249,18 @@
    "x": 314.6,
    "y": 450.8,
    "status": "offen",
-   "nr": 174
+   "nr": 160
   },
   {
-   "schluessel": "bern:GE:292:291",
+   "schluessel": "bern:GE:304:291",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 27 px",
-   "x": 291.7,
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px",
+   "x": 303.7,
    "y": 291.2,
    "status": "offen",
-   "nr": 172
+   "nr": 159
   },
   {
    "schluessel": "bern:GE:892:142",
@@ -249,7 +271,7 @@
    "x": 892.5,
    "y": 141.6,
    "status": "offen",
-   "nr": 191
+   "nr": 177
   },
   {
    "schluessel": "bern:GE:598:79",
@@ -260,7 +282,7 @@
    "x": 598.1,
    "y": 78.8,
    "status": "offen",
-   "nr": 183
+   "nr": 169
   },
   {
    "schluessel": "bern:GE:660:170",
@@ -271,7 +293,7 @@
    "x": 660.5,
    "y": 170.5,
    "status": "offen",
-   "nr": 184
+   "nr": 170
   },
   {
    "schluessel": "bern:GE:848:451",
@@ -282,7 +304,7 @@
    "x": 848.1,
    "y": 450.8,
    "status": "offen",
-   "nr": 190
+   "nr": 176
   },
   {
    "schluessel": "bern:GE:525:2",
@@ -293,7 +315,7 @@
    "x": 525.4,
    "y": 1.6,
    "status": "offen",
-   "nr": 176
+   "nr": 162
   },
   {
    "schluessel": "bern:GE:805:591",
@@ -304,7 +326,7 @@
    "x": 804.9,
    "y": 590.6,
    "status": "offen",
-   "nr": 185
+   "nr": 171
   },
   {
    "schluessel": "bern:GE:806:595",
@@ -315,7 +337,7 @@
    "x": 805.8,
    "y": 594.8,
    "status": "offen",
-   "nr": 186
+   "nr": 172
   },
   {
    "schluessel": "bern:GE:821:580",
@@ -326,7 +348,7 @@
    "x": 821.1,
    "y": 580.4,
    "status": "offen",
-   "nr": 187
+   "nr": 173
   },
   {
    "schluessel": "bern:GE:839:580",
@@ -337,7 +359,7 @@
    "x": 838.7,
    "y": 580.4,
    "status": "offen",
-   "nr": 189
+   "nr": 175
   },
   {
    "schluessel": "bern:GE:294:11",
@@ -348,7 +370,7 @@
    "x": 294.2,
    "y": 11.3,
    "status": "offen",
-   "nr": 173
+   "nr": 158
   },
   {
    "schluessel": "bern:GE:281:-5",
@@ -359,7 +381,7 @@
    "x": 281.0,
    "y": -4.9,
    "status": "offen",
-   "nr": 171
+   "nr": 157
   },
   {
    "schluessel": "bern:GE:581:2",
@@ -370,7 +392,7 @@
    "x": 581.0,
    "y": 1.6,
    "status": "offen",
-   "nr": 182
+   "nr": 168
   },
   {
    "schluessel": "bern:GE:528:-89",
@@ -381,7 +403,7 @@
    "x": 528.5,
    "y": -89.3,
    "status": "offen",
-   "nr": 178
+   "nr": 164
   },
   {
    "schluessel": "bern:GE:559:12",
@@ -392,7 +414,7 @@
    "x": 559.3,
    "y": 11.9,
    "status": "offen",
-   "nr": 181
+   "nr": 167
   },
   {
    "schluessel": "bern:GE:507:-79",
@@ -403,7 +425,7 @@
    "x": 506.8,
    "y": -79.0,
    "status": "offen",
-   "nr": 175
+   "nr": 161
   },
   {
    "schluessel": "bern:GE:527:8",
@@ -414,7 +436,7 @@
    "x": 527.0,
    "y": 8.0,
    "status": "offen",
-   "nr": 177
+   "nr": 163
   },
   {
    "schluessel": "bern:GE:550:16",
@@ -425,7 +447,7 @@
    "x": 549.6,
    "y": 16.1,
    "status": "offen",
-   "nr": 180
+   "nr": 166
   },
   {
    "schluessel": "konolfingen:GE:372:283",
@@ -436,7 +458,7 @@
    "x": 372.1,
    "y": 282.8,
    "status": "offen",
-   "nr": 193
+   "nr": 179
   },
   {
    "schluessel": "mob__montbovon:GE:323:-10",
@@ -447,7 +469,7 @@
    "x": 322.8,
    "y": -10.0,
    "status": "offen",
-   "nr": 194
+   "nr": 180
   },
   {
    "schluessel": "region:GE:24:753",
@@ -458,7 +480,7 @@
    "x": 24.3,
    "y": 752.7,
    "status": "offen",
-   "nr": 198
+   "nr": 184
   },
   {
    "schluessel": "region:GE:3522:-516",
@@ -469,7 +491,7 @@
    "x": 3522.3,
    "y": -516.4,
    "status": "offen",
-   "nr": 202
+   "nr": 188
   },
   {
    "schluessel": "region:GE:3402:-508",
@@ -480,7 +502,7 @@
    "x": 3402.3,
    "y": -507.9,
    "status": "offen",
-   "nr": 201
+   "nr": 187
   },
   {
    "schluessel": "region:GE:2599:-447",
@@ -491,7 +513,7 @@
    "x": 2599.2,
    "y": -447.4,
    "status": "offen",
-   "nr": 199
+   "nr": 185
   },
   {
    "schluessel": "region:GE:2618:-447",
@@ -502,7 +524,7 @@
    "x": 2618.5,
    "y": -447.4,
    "status": "offen",
-   "nr": 200
+   "nr": 186
   },
   {
    "schluessel": "region:GE:-249:-1285",
@@ -513,7 +535,7 @@
    "x": -249.0,
    "y": -1285.0,
    "status": "offen",
-   "nr": 195
+   "nr": 181
   },
   {
    "schluessel": "region:GE:-16:-1297",
@@ -524,7 +546,7 @@
    "x": -15.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 196
+   "nr": 182
   },
   {
    "schluessel": "region:GE:-6:-1297",
@@ -535,7 +557,7 @@
    "x": -5.7,
    "y": -1297.0,
    "status": "offen",
-   "nr": 197
+   "nr": 183
   },
   {
    "schluessel": "region_mob:GE:-3011:1001",
@@ -546,7 +568,7 @@
    "x": -3010.7,
    "y": 1000.6,
    "status": "offen",
-   "nr": 205
+   "nr": 191
   },
   {
    "schluessel": "region_mob:GE:-2318:-96",
@@ -557,7 +579,7 @@
    "x": -2318.5,
    "y": -96.5,
    "status": "offen",
-   "nr": 206
+   "nr": 192
   },
   {
    "schluessel": "region_mob:GE:-4009:3184",
@@ -568,7 +590,7 @@
    "x": -4009.2,
    "y": 3184.1,
    "status": "offen",
-   "nr": 203
+   "nr": 189
   },
   {
    "schluessel": "region_mob:GE:-3261:1184",
@@ -579,7 +601,7 @@
    "x": -3260.6,
    "y": 1184.1,
    "status": "offen",
-   "nr": 204
+   "nr": 190
   },
   {
    "schluessel": "region_ne:GE:479:-1520",
@@ -590,7 +612,7 @@
    "x": 479.2,
    "y": -1519.8,
    "status": "offen",
-   "nr": 208
+   "nr": 194
   },
   {
    "schluessel": "region_ne:GE:2970:1028",
@@ -601,7 +623,7 @@
    "x": 2969.9,
    "y": 1027.5,
    "status": "offen",
-   "nr": 209
+   "nr": 195
   },
   {
    "schluessel": "region_ne:GE:-3331:2674",
@@ -612,7 +634,7 @@
    "x": -3330.9,
    "y": 2673.8,
    "status": "offen",
-   "nr": 207
+   "nr": 193
   },
   {
    "schluessel": "region_szu:GE:520:76",
@@ -623,7 +645,7 @@
    "x": 519.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 211
+   "nr": 197
   },
   {
    "schluessel": "region_szu:GE:546:65",
@@ -634,7 +656,7 @@
    "x": 546.3,
    "y": 64.9,
    "status": "offen",
-   "nr": 214
+   "nr": 200
   },
   {
    "schluessel": "region_szu:GE:555:29",
@@ -645,7 +667,7 @@
    "x": 554.7,
    "y": 28.8,
    "status": "offen",
-   "nr": 215
+   "nr": 201
   },
   {
    "schluessel": "region_szu:GE:503:76",
@@ -656,7 +678,7 @@
    "x": 502.7,
    "y": 76.0,
    "status": "offen",
-   "nr": 210
+   "nr": 196
   },
   {
    "schluessel": "region_szu:GE:534:68",
@@ -667,7 +689,7 @@
    "x": 533.5,
    "y": 67.6,
    "status": "offen",
-   "nr": 212
+   "nr": 198
   },
   {
    "schluessel": "region_szu:GE:534:70",
@@ -678,18 +700,18 @@
    "x": 533.5,
    "y": 70.5,
    "status": "offen",
-   "nr": 213
+   "nr": 199
   },
   {
-   "schluessel": "region_vereina:GE:-430:-444",
+   "schluessel": "region_vereina:GE:-433:-439",
    "plan": "region_vereina",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 32 px",
-   "x": -429.8,
-   "y": -444.4,
+   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
+   "x": -433.3,
+   "y": -439.0,
    "status": "offen",
-   "nr": 216
+   "nr": 202
   },
   {
    "schluessel": "solothurn:GE:1384:458",
@@ -700,7 +722,7 @@
    "x": 1384.1,
    "y": 458.0,
    "status": "offen",
-   "nr": 227
+   "nr": 213
   },
   {
    "schluessel": "solothurn:GE:1363:458",
@@ -711,7 +733,7 @@
    "x": 1363.2,
    "y": 458.0,
    "status": "offen",
-   "nr": 226
+   "nr": 212
   },
   {
    "schluessel": "solothurn:GE:1121:392",
@@ -722,7 +744,7 @@
    "x": 1120.6,
    "y": 392.0,
    "status": "offen",
-   "nr": 223
+   "nr": 209
   },
   {
    "schluessel": "solothurn:GE:841:270",
@@ -733,7 +755,7 @@
    "x": 840.7,
    "y": 269.6,
    "status": "offen",
-   "nr": 218
+   "nr": 204
   },
   {
    "schluessel": "solothurn:GE:941:506",
@@ -744,7 +766,7 @@
    "x": 941.2,
    "y": 506.0,
    "status": "offen",
-   "nr": 220
+   "nr": 206
   },
   {
    "schluessel": "solothurn:GE:1031:482",
@@ -755,7 +777,7 @@
    "x": 1031.4,
    "y": 482.0,
    "status": "offen",
-   "nr": 221
+   "nr": 207
   },
   {
    "schluessel": "solothurn:GE:1154:482",
@@ -766,7 +788,7 @@
    "x": 1154.5,
    "y": 482.0,
    "status": "offen",
-   "nr": 224
+   "nr": 210
   },
   {
    "schluessel": "solothurn:GE:1160:86",
@@ -777,7 +799,7 @@
    "x": 1159.8,
    "y": 86.0,
    "status": "offen",
-   "nr": 225
+   "nr": 211
   },
   {
    "schluessel": "solothurn:GE:1112:86",
@@ -788,7 +810,7 @@
    "x": 1111.6,
    "y": 86.0,
    "status": "offen",
-   "nr": 222
+   "nr": 208
   },
   {
    "schluessel": "solothurn:GE:825:243",
@@ -799,7 +821,7 @@
    "x": 824.6,
    "y": 243.4,
    "status": "offen",
-   "nr": 217
+   "nr": 203
   },
   {
    "schluessel": "solothurn:GE:905:243",
@@ -810,7 +832,7 @@
    "x": 905.0,
    "y": 243.4,
    "status": "offen",
-   "nr": 219
+   "nr": 205
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:296:200",
@@ -821,7 +843,7 @@
    "x": 295.7,
    "y": 200.0,
    "status": "offen",
-   "nr": 229
+   "nr": 215
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:255:200",
@@ -832,7 +854,7 @@
    "x": 255.3,
    "y": 200.0,
    "status": "offen",
-   "nr": 228
+   "nr": 214
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:180",
@@ -843,7 +865,7 @@
    "x": 328.5,
    "y": 180.1,
    "status": "offen",
-   "nr": 230
+   "nr": 216
   },
   {
    "schluessel": "szu__zurich_giesshubel:GE:328:187",
@@ -854,7 +876,7 @@
    "x": 328.5,
    "y": 186.8,
    "status": "offen",
-   "nr": 231
+   "nr": 217
   },
   {
    "schluessel": "thun:GE:825:434",
@@ -865,7 +887,7 @@
    "x": 824.9,
    "y": 434.0,
    "status": "offen",
-   "nr": 233
+   "nr": 219
   },
   {
    "schluessel": "thun:GE:778:408",
@@ -876,7 +898,7 @@
    "x": 777.6,
    "y": 407.6,
    "status": "offen",
-   "nr": 232
+   "nr": 218
   },
   {
    "schluessel": "region:HT7:2614:-478",
@@ -887,7 +909,7 @@
    "x": 2614.4,
    "y": -477.7,
    "status": "offen",
-   "nr": 64
+   "nr": 52
   },
   {
    "schluessel": "region:HT7:2626:-458",
@@ -898,7 +920,7 @@
    "x": 2626.1,
    "y": -457.5,
    "status": "offen",
-   "nr": 65
+   "nr": 53
   },
   {
    "schluessel": "aarau:GS:3148:331",
@@ -940,407 +962,251 @@
    "nr": 14
   },
   {
-   "schluessel": "basel:GS:783:379",
+   "schluessel": "basel:GS:847:304",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290881 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 783.3,
-   "y": 378.6,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 23
-  },
-  {
-   "schluessel": "basel:GS:796:398",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290881 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 795.9,
-   "y": 398.5,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 26
-  },
-  {
-   "schluessel": "basel:GS:786:382",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290881 × 179690531 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 786.5,
-   "y": 382.5,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 25
-  },
-  {
-   "schluessel": "basel:GS:842:278",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 841.7,
-   "y": 278.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 30
-  },
-  {
-   "schluessel": "basel:GS:817:278",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 179690531 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 816.8,
-   "y": 278.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 28
-  },
-  {
-   "schluessel": "basel:GS:786:374",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354588 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 786.0,
-   "y": 374.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 24
-  },
-  {
-   "schluessel": "basel:GS:810:374",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354588 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 810.1,
-   "y": 374.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 27
-  },
-  {
-   "schluessel": "basel:GS:396:577",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354599 × 638286115 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 395.6,
-   "y": 576.6,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 16
-  },
-  {
-   "schluessel": "basel:GS:884:206",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354621 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 883.6,
-   "y": 206.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 33
-  },
-  {
-   "schluessel": "basel:GS:907:206",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354621 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 907.4,
-   "y": 206.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 35
-  },
-  {
-   "schluessel": "basel:GS:1752:302",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1304230209 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1752.2,
-   "y": 302.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 42
-  },
-  {
-   "schluessel": "basel:GS:1642:207",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179629680 × 319060420 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1642.2,
-   "y": 206.8,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 36
-  },
-  {
-   "schluessel": "basel:GS:827:255",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179690531 × 1195941506 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 826.9,
-   "y": 254.8,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 29
-  },
-  {
-   "schluessel": "basel:GS:722:475",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179690531 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 721.8,
-   "y": 474.7,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 21
-  },
-  {
-   "schluessel": "basel:GS:870:230",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 869.6,
-   "y": 230.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 31
-  },
-  {
-   "schluessel": "basel:GS:894:230",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 893.5,
-   "y": 230.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 34
-  },
-  {
-   "schluessel": "basel:GS:1656:230",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 197058190 × 319060420 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1655.6,
-   "y": 230.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 37
-  },
-  {
-   "schluessel": "basel:GS:1674:262",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060421 × 319060420 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1673.9,
-   "y": 261.7,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 39
-  },
-  {
-   "schluessel": "basel:GS:1780:206",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 1304230211 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1780.2,
-   "y": 206.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 46
-  },
-  {
-   "schluessel": "basel:GS:510:460",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 378441265 × 638286113 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 509.5,
-   "y": 460.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 20
-  },
-  {
-   "schluessel": "basel:GS:502:475",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 378441265 × 1537790492 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 502.0,
-   "y": 475.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 19
-  },
-  {
-   "schluessel": "basel:GS:438:507",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 378447013 × 638286115 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 437.8,
-   "y": 507.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 18
-  },
-  {
-   "schluessel": "basel:GS:1670:254",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 380724651 × 319060420 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1669.5,
-   "y": 254.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 38
-  },
-  {
-   "schluessel": "basel:GS:1724:348",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060420 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1723.8,
-   "y": 348.1,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 41
-  },
-  {
-   "schluessel": "basel:GS:1690:289",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060420 × 180565334 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1689.9,
-   "y": 289.4,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 40
-  },
-  {
-   "schluessel": "basel:GS:409:555",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 638286115 × 125155621 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 409.4,
-   "y": 555.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 17
-  },
-  {
-   "schluessel": "basel:GS:736:460",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 638286113 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 736.0,
-   "y": 460.0,
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 847.4,
+   "y": 304.0,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
    "nr": 22
   },
   {
-   "schluessel": "basel:GS:880:254",
+   "schluessel": "basel:GS:776:424",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290878 × 182403083 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 879.6,
-   "y": 254.0,
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354588 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 776.0,
+   "y": 424.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 21
+  },
+  {
+   "schluessel": "basel:GS:396:604",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354599 × 1005887479 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 395.6,
+   "y": 603.6,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 16
+  },
+  {
+   "schluessel": "basel:GS:890:232",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354621 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 889.5,
+   "y": 232.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 23
+  },
+  {
+   "schluessel": "basel:GS:1755:328",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1304230209 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1755.0,
+   "y": 328.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 30
+  },
+  {
+   "schluessel": "basel:GS:1645:233",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1644.9,
+   "y": 232.8,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 24
+  },
+  {
+   "schluessel": "basel:GS:1658:256",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179629689 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1658.2,
+   "y": 256.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 25
+  },
+  {
+   "schluessel": "basel:GS:775:371",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179690531 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 774.6,
+   "y": 371.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 20
+  },
+  {
+   "schluessel": "basel:GS:726:501",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179690531 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 725.7,
+   "y": 501.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 19
+  },
+  {
+   "schluessel": "basel:GS:1676:287",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060421 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1676.2,
+   "y": 287.1,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 27
+  },
+  {
+   "schluessel": "basel:GS:1783:232",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 1304230211 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1782.7,
+   "y": 232.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 34
+  },
+  {
+   "schluessel": "basel:GS:474:501",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 378441265 × 1537790492 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 473.6,
+   "y": 501.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 18
+  },
+  {
+   "schluessel": "basel:GS:1672:280",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 380724651 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1672.1,
+   "y": 280.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 26
+  },
+  {
+   "schluessel": "basel:GS:1726:374",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 684919344 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1726.2,
+   "y": 373.8,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 29
+  },
+  {
+   "schluessel": "basel:GS:1692:315",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 684919344 × 180565334 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1692.2,
+   "y": 314.9,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 28
+  },
+  {
+   "schluessel": "basel:GS:409:582",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1005887479 × 125155621 – Verbindung in OSM an Knoten 288260642, nicht hier",
+   "x": 409.3,
+   "y": 582.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 17
+  },
+  {
+   "schluessel": "basel:GS:1769:304",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180565335 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1768.8,
+   "y": 304.0,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
    "nr": 32
   },
   {
-   "schluessel": "basel:GS:1766:278",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180565335 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1766.1,
-   "y": 278.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 44
-  },
-  {
-   "schluessel": "basel:GS:1753:254",
+   "schluessel": "basel:GS:1755:280",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 180565931 × 1304230211 – Verbindung in OSM an Knoten 1181348394, nicht hier",
-   "x": 1752.9,
-   "y": 254.0,
+   "x": 1755.1,
+   "y": 280.0,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 43
+   "nr": 31
   },
   {
-   "schluessel": "basel:GS:1767:230",
+   "schluessel": "basel:GS:1769:256",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 380726877 × 1304230211 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1766.6,
-   "y": 230.0,
+   "x": 1768.9,
+   "y": 256.0,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 45
+   "nr": 33
   },
   {
    "schluessel": "bern:GS:393:523",
@@ -1353,7 +1219,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 47
+   "nr": 35
   },
   {
    "schluessel": "bern:GS:983:166",
@@ -1366,7 +1232,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 51
+   "nr": 39
   },
   {
    "schluessel": "bern:GS:949:341",
@@ -1379,7 +1245,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 49
+   "nr": 37
   },
   {
    "schluessel": "bern:GS:1255:267",
@@ -1392,7 +1258,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 52
+   "nr": 40
   },
   {
    "schluessel": "bern:GS:872:475",
@@ -1405,7 +1271,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 48
+   "nr": 36
   },
   {
    "schluessel": "bern:GS:1346:291",
@@ -1418,7 +1284,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 54
+   "nr": 42
   },
   {
    "schluessel": "bern:GS:1308:358",
@@ -1431,7 +1297,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 53
+   "nr": 41
   },
   {
    "schluessel": "bern:GS:1528:344",
@@ -1444,7 +1310,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 55
+   "nr": 43
   },
   {
    "schluessel": "bern:GS:952:547",
@@ -1457,7 +1323,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 50
+   "nr": 38
   },
   {
    "schluessel": "konolfingen:GS:361:307",
@@ -1470,7 +1336,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 56
+   "nr": 44
   },
   {
    "schluessel": "konolfingen:GS:396:283",
@@ -1483,7 +1349,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 57
+   "nr": 45
   },
   {
    "schluessel": "mob__montreux:GS:519:260",
@@ -1496,7 +1362,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 59
+   "nr": 47
   },
   {
    "schluessel": "mob__montreux:GS:445:194",
@@ -1509,7 +1375,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 58
+   "nr": 46
   },
   {
    "schluessel": "mob__zweisimmen:GS:386:230",
@@ -1522,7 +1388,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 60
+   "nr": 48
   },
   {
    "schluessel": "olten:GS:1697:207",
@@ -1535,7 +1401,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 61
+   "nr": 49
   },
   {
    "schluessel": "region:GS:2615:-478",
@@ -1548,7 +1414,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 62
+   "nr": 50
   },
   {
    "schluessel": "region:GS:2626:-457",
@@ -1561,7 +1427,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 63
+   "nr": 51
   },
   {
    "schluessel": "region_mob:GS:113:-2230",
@@ -1574,7 +1440,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 67
+   "nr": 55
   },
   {
    "schluessel": "region_mob:GS:-4198:2938",
@@ -1587,7 +1453,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 66
+   "nr": 54
   },
   {
    "schluessel": "region_szu:GS:526:76",
@@ -1600,7 +1466,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 68
+   "nr": 56
   },
   {
    "schluessel": "region_szu:GS:552:65",
@@ -1613,7 +1479,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 69
+   "nr": 57
   },
   {
    "schluessel": "solothurn:GS:1379:392",
@@ -1626,7 +1492,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 73
+   "nr": 61
   },
   {
    "schluessel": "solothurn:GS:1412:392",
@@ -1639,7 +1505,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 77
+   "nr": 65
   },
   {
    "schluessel": "solothurn:GS:1382:379",
@@ -1652,7 +1518,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 74
+   "nr": 62
   },
   {
    "schluessel": "solothurn:GS:1415:379",
@@ -1665,7 +1531,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 78
+   "nr": 66
   },
   {
    "schluessel": "solothurn:GS:1376:405",
@@ -1678,7 +1544,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 72
+   "nr": 60
   },
   {
    "schluessel": "solothurn:GS:1372:418",
@@ -1691,7 +1557,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 71
+   "nr": 59
   },
   {
    "schluessel": "solothurn:GS:1385:366",
@@ -1704,7 +1570,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 75
+   "nr": 63
   },
   {
    "schluessel": "solothurn:GS:1419:366",
@@ -1717,7 +1583,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 79
+   "nr": 67
   },
   {
    "schluessel": "solothurn:GS:1411:398",
@@ -1730,7 +1596,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 76
+   "nr": 64
   },
   {
    "schluessel": "solothurn:GS:834:270",
@@ -1743,7 +1609,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 70
+   "nr": 58
   },
   {
    "schluessel": "szu__zurich_giesshubel:GS:310:200",
@@ -1756,7 +1622,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 80
+   "nr": 68
   },
   {
    "schluessel": "szu__zurich_giesshubel:GS:374:174",
@@ -1769,7 +1635,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 82
+   "nr": 70
   },
   {
    "schluessel": "szu__zurich_giesshubel:GS:366:160",
@@ -1782,7 +1648,7 @@
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
-   "nr": 81
+   "nr": 69
   },
   {
    "schluessel": "aarau:GGk:878:307",
@@ -1795,84 +1661,36 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 90
+   "nr": 78
   },
   {
-   "schluessel": "basel:GGk:1900:278",
+   "schluessel": "basel:GGk:1902:304",
    "plan": "basel",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
    "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1899.6,
-   "y": 278.0,
+   "x": 1901.9,
+   "y": 304.4,
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 91
+   "nr": 79
   },
   {
-   "schluessel": "basel:HT2:866:277",
+   "schluessel": "basel:HT2:861:282",
    "plan": "basel",
    "regel": "HT2",
    "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 90122995 × 27290878 (in OSM erst über 235 m verbunden)",
-   "x": 866.1,
-   "y": 277.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 1195941506 × 27290878 (in OSM erst über 198 m verbunden)",
+   "x": 860.9,
+   "y": 281.6,
    "ways": [
     27290878,
-    90122995
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 125
-  },
-  {
-   "schluessel": "basel:HT2:737:460",
-   "plan": "basel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 179690531 × 179666244 (in OSM erst über 205 m verbunden)",
-   "x": 736.6,
-   "y": 460.1,
-   "ways": [
-    179666244,
-    179690531
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 122
-  },
-  {
-   "schluessel": "basel:HT2:855:255",
-   "plan": "basel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 1195941506 × 179666244 (in OSM erst über 335 m verbunden)",
-   "x": 855.2,
-   "y": 254.7,
-   "ways": [
-    179666244,
     1195941506
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 123
-  },
-  {
-   "schluessel": "basel:HT2:856:252",
-   "plan": "basel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 182403083 × 179666244 (in OSM erst über 417 m verbunden)",
-   "x": 856.5,
-   "y": 252.4,
-   "ways": [
-    179666244,
-    182403083
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 124
+   "nr": 110
   },
   {
    "schluessel": "bern:GGk:534:12",
@@ -1885,7 +1703,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 93
+   "nr": 81
   },
   {
    "schluessel": "bern:GGk:805:591",
@@ -1898,7 +1716,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 96
+   "nr": 84
   },
   {
    "schluessel": "bern:GGk:804:584",
@@ -1911,7 +1729,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 95
+   "nr": 83
   },
   {
    "schluessel": "bern:GGk:839:580",
@@ -1924,7 +1742,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 97
+   "nr": 85
   },
   {
    "schluessel": "bern:GGk:656:208",
@@ -1937,7 +1755,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 94
+   "nr": 82
   },
   {
    "schluessel": "bern:GGk:530:0",
@@ -1950,7 +1768,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 92
+   "nr": 80
   },
   {
    "schluessel": "bern:HT2:372:498",
@@ -1966,7 +1784,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 129
+   "nr": 113
   },
   {
    "schluessel": "bern:HT4:843:110",
@@ -1982,23 +1800,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 134
-  },
-  {
-   "schluessel": "bern:HT2:309:291",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 65599817 × 194068971 (in OSM erst über 121 m verbunden)",
-   "x": 308.7,
-   "y": 290.6,
-   "ways": [
-    65599817,
-    194068971
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 127
+   "nr": 118
   },
   {
    "schluessel": "bern:HT4:497:501",
@@ -2015,7 +1817,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 133
+   "nr": 117
   },
   {
    "schluessel": "bern:HT2:371:497",
@@ -2031,7 +1833,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 128
+   "nr": 112
   },
   {
    "schluessel": "bern:HT2:994:571",
@@ -2047,7 +1849,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 132
+   "nr": 116
   },
   {
    "schluessel": "bern:HT2:251:86",
@@ -2063,7 +1865,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 126
+   "nr": 111
   },
   {
    "schluessel": "bern:HT2:662:206",
@@ -2079,7 +1881,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 131
+   "nr": 115
   },
   {
    "schluessel": "bern:HT2:546:25",
@@ -2095,7 +1897,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 130
+   "nr": 114
   },
   {
    "schluessel": "konolfingen:GGk:372:283",
@@ -2108,7 +1910,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 98
+   "nr": 86
   },
   {
    "schluessel": "neuchatel:HT5:1090:254",
@@ -2124,7 +1926,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 135
+   "nr": 119
   },
   {
    "schluessel": "olten:HT1:431:350",
@@ -2137,7 +1939,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 136
+   "nr": 120
   },
   {
    "schluessel": "olten:HT1:888:206",
@@ -2150,7 +1952,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 138
+   "nr": 122
   },
   {
    "schluessel": "olten:HT1:884:206",
@@ -2163,7 +1965,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 137
+   "nr": 121
   },
   {
    "schluessel": "olten:HT1:1117:206",
@@ -2176,7 +1978,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 139
+   "nr": 123
   },
   {
    "schluessel": "region:GGk:3405:-508",
@@ -2189,7 +1991,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 100
+   "nr": 88
   },
   {
    "schluessel": "region:GGk:2632:-447",
@@ -2202,7 +2004,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 99
+   "nr": 87
   },
   {
    "schluessel": "region:HT4:24:150",
@@ -2219,7 +2021,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 143
+   "nr": 127
   },
   {
    "schluessel": "region:HT4:-16:-191",
@@ -2235,7 +2037,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 142
+   "nr": 126
   },
   {
    "schluessel": "region:HT2:14:416",
@@ -2252,7 +2054,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 140
+   "nr": 124
   },
   {
    "schluessel": "region:HT5:-15:-796",
@@ -2268,7 +2070,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 144
+   "nr": 128
   },
   {
    "schluessel": "region:HT2:161:-258",
@@ -2309,7 +2111,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 141
+   "nr": 125
   },
   {
    "schluessel": "region_ne:GGk:404:-1468",
@@ -2322,7 +2124,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 101
+   "nr": 89
   },
   {
    "schluessel": "region_ne:HT3:-2430:1553",
@@ -2339,7 +2141,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 145
+   "nr": 129
   },
   {
    "schluessel": "region_ne:HT5:-2201:1264",
@@ -2356,7 +2158,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 146
+   "nr": 130
   },
   {
    "schluessel": "region_ne:HT5:1866:-874",
@@ -2373,7 +2175,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 147
+   "nr": 131
   },
   {
    "schluessel": "solothurn:GGk:863:270",
@@ -2386,7 +2188,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 102
+   "nr": 90
   },
   {
    "schluessel": "szu__zurich_giesshubel:GGk:345:193",
@@ -2399,7 +2201,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 103
+   "nr": 91
   },
   {
    "schluessel": "zofingen:HT4:344:132",
@@ -2415,7 +2217,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 149
+   "nr": 133
   },
   {
    "schluessel": "zofingen:HT2:396:157",
@@ -2431,7 +2233,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 148
+   "nr": 132
   },
   {
    "schluessel": "zofingen:HT5:396:157",
@@ -2447,7 +2249,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 150
+   "nr": 134
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -2468,7 +2270,7 @@
    ],
    "status": "ausnahme",
    "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)",
-   "nr": 107
+   "nr": 95
   },
   {
    "schluessel": "pin:lhm4v13k2f7vl5lbeq5n",
@@ -2480,7 +2282,7 @@
    "y": -419.9,
    "pin": "lhm4v13k2f7vl5lbeq5n",
    "status": "offen",
-   "nr": 114
+   "nr": 102
   },
   {
    "schluessel": "pin:r9xva9h38qq0t8tavmi0",
@@ -2492,7 +2294,7 @@
    "y": -470.6,
    "pin": "r9xva9h38qq0t8tavmi0",
    "status": "offen",
-   "nr": 115
+   "nr": 103
   },
   {
    "schluessel": "pin:dmr7iutmnhu3tb3dp0nr",
@@ -2504,7 +2306,7 @@
    "y": -295.1,
    "pin": "dmr7iutmnhu3tb3dp0nr",
    "status": "offen",
-   "nr": 113
+   "nr": 101
   },
   {
    "schluessel": "pin:wvrp8v21eugz9uefje0v",
@@ -2528,7 +2330,7 @@
    "y": -998.1,
    "pin": "q31m0fj39c6p1jm54tpc",
    "status": "offen",
-   "nr": 153
+   "nr": 137
   },
   {
    "schluessel": "pin:b3j5iaapufv3ki8xrzqx",
@@ -2540,7 +2342,7 @@
    "y": -915.7,
    "pin": "b3j5iaapufv3ki8xrzqx",
    "status": "offen",
-   "nr": 119
+   "nr": 107
   },
   {
    "schluessel": "pin:6gk4wv90y3k15001yh4l",
@@ -2552,7 +2354,7 @@
    "y": -946.3,
    "pin": "6gk4wv90y3k15001yh4l",
    "status": "offen",
-   "nr": 117
+   "nr": 105
   },
   {
    "schluessel": "pin:u13hvm3y403lpjp18hvb",
@@ -2564,7 +2366,7 @@
    "y": -990,
    "pin": "u13hvm3y403lpjp18hvb",
    "status": "offen",
-   "nr": 118
+   "nr": 106
   },
   {
    "schluessel": "pin:lotw7vnqxq7t51c29rj2",
@@ -2576,7 +2378,7 @@
    "y": 587.3,
    "pin": "lotw7vnqxq7t51c29rj2",
    "status": "offen",
-   "nr": 152
+   "nr": 136
   },
   {
    "schluessel": "pin:k4qi1w5enz2zcmznepym",
@@ -2588,7 +2390,7 @@
    "y": -8.5,
    "pin": "k4qi1w5enz2zcmznepym",
    "status": "offen",
-   "nr": 116
+   "nr": 104
   },
   {
    "schluessel": "pin:afktn50f0mufp2165915",
@@ -2600,7 +2402,7 @@
    "y": 2224.3,
    "pin": "afktn50f0mufp2165915",
    "status": "offen",
-   "nr": 86
+   "nr": 74
   },
   {
    "schluessel": "pin:opsf1rdvb9pzac3onwk8",
@@ -2612,7 +2414,7 @@
    "y": 258.7,
    "pin": "opsf1rdvb9pzac3onwk8",
    "status": "offen",
-   "nr": 83
+   "nr": 71
   },
   {
    "schluessel": "pin:t8hd913yw4u0ig2z9z2h",
@@ -2624,7 +2426,7 @@
    "y": 144.8,
    "pin": "t8hd913yw4u0ig2z9z2h",
    "status": "offen",
-   "nr": 84
+   "nr": 72
   },
   {
    "schluessel": "pin:qdtvtpn18155vhxfs0el",
@@ -2636,7 +2438,7 @@
    "y": -17.5,
    "pin": "qdtvtpn18155vhxfs0el",
    "status": "offen",
-   "nr": 87
+   "nr": 75
   },
   {
    "schluessel": "pin:c3s3xulyl7f9oemo97hc",
@@ -2648,7 +2450,7 @@
    "y": 6.8,
    "pin": "c3s3xulyl7f9oemo97hc",
    "status": "offen",
-   "nr": 88
+   "nr": 76
   },
   {
    "schluessel": "pin:8pv2o71a3m48k9cmf5jk",
@@ -2672,7 +2474,7 @@
    "y": -183.5,
    "pin": "gd0vivn7y4m21oa2pi34",
    "status": "offen",
-   "nr": 157
+   "nr": 141
   },
   {
    "schluessel": "pin:0bw9nnym5m5luilotwzk",
@@ -2708,7 +2510,7 @@
    "y": 375.8,
    "pin": "0fpodu3uvthbowtib2di",
    "status": "offen",
-   "nr": 156
+   "nr": 140
   },
   {
    "schluessel": "pin:zcz3v5yhncmbd21obybz",
@@ -2720,7 +2522,7 @@
    "y": 294.4,
    "pin": "zcz3v5yhncmbd21obybz",
    "status": "offen",
-   "nr": 154
+   "nr": 138
   },
   {
    "schluessel": "pin:1z5axlhjfc7zbwujd6l9",
@@ -2732,7 +2534,7 @@
    "y": 88.8,
    "pin": "1z5axlhjfc7zbwujd6l9",
    "status": "offen",
-   "nr": 120
+   "nr": 108
   },
   {
    "schluessel": "pin:3d6h8ove5to3gkvyapj0",
@@ -2756,7 +2558,7 @@
    "y": -458.0,
    "pin": "e003",
    "status": "offen",
-   "nr": 85
+   "nr": 73
   },
   {
    "schluessel": "pin:e006",
@@ -2780,7 +2582,7 @@
    "y": 1756.0,
    "pin": "e011",
    "status": "offen",
-   "nr": 106
+   "nr": 94
   },
   {
    "schluessel": "pin:e013",
@@ -2828,7 +2630,7 @@
    "y": null,
    "pin": "e045",
    "status": "offen",
-   "nr": 151
+   "nr": 135
   },
   {
    "schluessel": "pin:e049",
@@ -2840,7 +2642,7 @@
    "y": null,
    "pin": "e049",
    "status": "offen",
-   "nr": 105
+   "nr": 93
   },
   {
    "schluessel": "pin:e058",
@@ -2852,7 +2654,7 @@
    "y": 214.0,
    "pin": "e058",
    "status": "offen",
-   "nr": 121
+   "nr": 109
   },
   {
    "schluessel": "pin:e065",
@@ -2864,7 +2666,7 @@
    "y": 302.0,
    "pin": "e065",
    "status": "offen",
-   "nr": 109
+   "nr": 97
   },
   {
    "schluessel": "pin:e068",
@@ -2888,7 +2690,7 @@
    "y": 379.0,
    "pin": "e070",
    "status": "offen",
-   "nr": 108
+   "nr": 96
   },
   {
    "schluessel": "pin:e080",
@@ -2900,7 +2702,7 @@
    "y": 86.0,
    "pin": "e080",
    "status": "offen",
-   "nr": 155
+   "nr": 139
   },
   {
    "schluessel": "pin:chat01dez-a",
@@ -2924,7 +2726,7 @@
    "y": 730.0,
    "pin": "chat01dez-b",
    "status": "offen",
-   "nr": 112
+   "nr": 100
   },
   {
    "schluessel": "pin:chat01dez-c",
@@ -2936,7 +2738,7 @@
    "y": 490.0,
    "pin": "chat01dez-c",
    "status": "offen",
-   "nr": 110
+   "nr": 98
   },
   {
    "schluessel": "pin:64hbofpddqlnvoczomqn",
@@ -2960,7 +2762,7 @@
    "y": -490,
    "pin": "a6108dnnblv61k1zgg2n",
    "status": "offen",
-   "nr": 104
+   "nr": 92
   },
   {
    "schluessel": "pin:chat02dez-a",
@@ -2972,7 +2774,7 @@
    "y": 985.0,
    "pin": "chat02dez-a",
    "status": "offen",
-   "nr": 111
+   "nr": 99
   },
   {
    "schluessel": "pin:uyuegakpencttc2e6isq",
@@ -2984,7 +2786,7 @@
    "y": 504.9,
    "pin": "uyuegakpencttc2e6isq",
    "status": "offen",
-   "nr": 89
+   "nr": 77
   }
  ]
 }

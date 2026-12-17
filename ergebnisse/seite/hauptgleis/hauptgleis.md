@@ -5,8 +5,8 @@
 | Plan | HT1 | HT2 | HT3 | HT4 | HT5 | HT6 | HT7 | Summe |
 |---|---|---|---|---|---|---|---|---|
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
-| basel | **6** (Basis 0) | **19** (Basis 0) | **4** (Basis 0) | **2** (Basis 0) | **167** (Basis 0) | · | · | 198 |
-| bern | **5** (Basis 0) | **10** (Basis 0) | · | **1** (Basis 0) | **79** (Basis 0) | · | · | 95 |
+| basel | **7** (Basis 0) | **13** (Basis 0) | **5** (Basis 0) | **2** (Basis 0) | **168** (Basis 0) | · | · | 195 |
+| bern | **5** (Basis 0) | **10** (Basis 0) | · | **1** (Basis 0) | **92** (Basis 0) | · | · | 108 |
 | aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
@@ -33,209 +33,206 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 
 ## NEUE Befunde
 
-- **basel** HT1: 0 → 6
-  - 1420.2/206.0: OSM-Weiche 1900449557 ohne Abzweig im Plan
-  - 1476.1/507.2: OSM-Weiche 1900275908 ohne Abzweig im Plan
-  - 1328.3/302.0: OSM-Weiche 299145983 ohne Abzweig im Plan
-  - 625.7/208.1: OSM-Weiche 299590170 ohne Abzweig im Plan
-  - 331.4/579.2: OSM-Weiche 1390731825 ohne Abzweig im Plan
-  - 1160.0/555.2: OSM-Weiche 298822550 ohne Abzweig im Plan
-- **basel** HT2: 0 → 19
-  - 795.8/398.7: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 817.2/278.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1305.2/344.1: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 881.5/374.0: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 883.3/206.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 907.1/206.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 790.7/366.5: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 721.0/475.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 869.4/230.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 893.2/230.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 500.3/475.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 853.9/254.0: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1342.2/375.4: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1734.9/211.8: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 879.4/254.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1752.4/254.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1780.1/254.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1766.2/230.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 756.2/460.3: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-- **basel** HT3: 0 → 4
-  - 1642.0/206.0: Gleis (Way 102333997) im Plan an Knoten 299179741 angebunden, in OSM nicht
-  - 1614.3/158.0: Gleis (Way 102333997) im Plan an Knoten 1900275958 angebunden, in OSM nicht
-  - 1780.1/206.0: Gleis (Way 102315425) im Plan an Knoten 1900400004 angebunden, in OSM nicht
-  - 507.3/460.3: Gleis (Way 27290871) im Plan an Knoten 299590162 angebunden, in OSM nicht
+- **basel** HT1: 0 → 7
+  - 1422.5/232.4: OSM-Weiche 1900449557 ohne Abzweig im Plan
+  - 1478.4/533.6: OSM-Weiche 1900275908 ohne Abzweig im Plan
+  - 1330.6/328.4: OSM-Weiche 299145983 ohne Abzweig im Plan
+  - 625.2/250.3: OSM-Weiche 299590170 ohne Abzweig im Plan
+  - 331.4/605.6: OSM-Weiche 1390731825 ohne Abzweig im Plan
+  - 625.3/581.6: OSM-Weiche 10836697403 ohne Abzweig im Plan
+  - 1162.4/581.6: OSM-Weiche 298822550 ohne Abzweig im Plan
+- **basel** HT2: 0 → 13
+  - 1307.5/370.5: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
+  - 776.8/424.4: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 889.4/232.4: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 775.6/370.9: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 756.9/370.9: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
+  - 725.4/500.7: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1344.5/401.8: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1737.2/238.2: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
+  - 808.5/369.4: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1754.8/280.4: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1782.4/280.4: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1768.6/256.4: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 454.2/505.9: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
+- **basel** HT3: 0 → 5
+  - 847.8/304.4: Gleis (Way 27290878) im Plan an Knoten 1506798114 angebunden, in OSM nicht
+  - 1644.3/232.4: Gleis (Way 102333997) im Plan an Knoten 299179741 angebunden, in OSM nicht
+  - 1616.6/184.4: Gleis (Way 102333997) im Plan an Knoten 1900275958 angebunden, in OSM nicht
+  - 1782.5/232.4: Gleis (Way 102315425) im Plan an Knoten 1900400004 angebunden, in OSM nicht
+  - 548.6/370.9: Gleis (Way 27290871) im Plan an Knoten 299590162 angebunden, in OSM nicht
 - **basel** HT4: 0 → 2
-  - 628.1/475.0: Weiche 1506798023: Äste (Ways 137354593, 1537790492) im Plan auf der anderen Seite als in OSM
-  - 463.8/475.0: Weiche 299590172: Äste (Ways 180850413, 1537790492) im Plan auf der anderen Seite als in OSM
-- **basel** HT5: 0 → 167
-  - 1890.9/412.7: Fahrweg Abgang 230 Delémont (1390742496) ↔ Abgang 500 Sissach (11911106198) im Plan, nicht in OSM
-  - 1895.7/440.6: Fahrweg Abgang 230 Delémont (1390742496) ↔ Abgang 500 Sissach (1900469889) im Plan, nicht in OSM
-  - 1942.3/404.6: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. B65 im Plan, nicht in OSM
-  - 1888.6/416.6: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. B66 im Plan, nicht in OSM
-  - 1950.5/404.6: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1890.9/400.7: Fahrweg Abgang 230 Delémont (265582333) ↔ Abgang 500 Sissach (11911106198) im Plan, nicht in OSM
-  - 1895.7/428.6: Fahrweg Abgang 230 Delémont (265582333) ↔ Abgang 500 Sissach (1900469889) im Plan, nicht in OSM
-  - 1942.3/392.6: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. B65 im Plan, nicht in OSM
-  - 1888.6/404.6: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. B66 im Plan, nicht in OSM
-  - 1950.5/392.6: Fahrweg Abgang 230 Delémont (265582333) ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1733.7/250.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 500 Sissach (1900469889) im Plan, nicht in OSM
-  - 1729.1/282.0: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 511 Pratteln (1181242007) im Plan, nicht in OSM
-  - 1775.3/360.8: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 511 Pratteln (6417965065) im Plan, nicht in OSM
-  - 1859.8/412.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 521 im Plan, nicht in OSM
-  - 1851.5/400.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 621 im Plan, nicht in OSM
-  - 1773.1/364.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 65 im Plan, nicht in OSM
-  - 1780.3/214.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. B65 im Plan, nicht in OSM
-  - 1733.7/250.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. B78 im Plan, nicht in OSM
-  - 1726.9/285.9: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L74 im Plan, nicht in OSM
-  - 1773.1/364.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L75 im Plan, nicht in OSM
-  - 1726.9/285.9: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L84 im Plan, nicht in OSM
-  - 1773.1/364.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L85 im Plan, nicht in OSM
-  - 1788.5/214.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1733.7/250.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 6417967603 im Plan, nicht in OSM
-  - 1734.0/309.9: Fahrweg Abgang 500 Sissach (1900469889) ↔ Abgang 511 Pratteln (1181242007) im Plan, nicht in OSM
-  - 1780.2/388.7: Fahrweg Abgang 500 Sissach (1900469889) ↔ Abgang 511 Pratteln (6417965065) im Plan, nicht in OSM
-  - 1864.6/440.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 521 im Plan, nicht in OSM
-  - 1856.4/428.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 621 im Plan, nicht in OSM
-  - 1777.9/392.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 65 im Plan, nicht in OSM
-  - 1785.2/242.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. B65 im Plan, nicht in OSM
-  - 1731.5/254.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. B66 im Plan, nicht in OSM
-  - 1731.7/313.8: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. L74 im Plan, nicht in OSM
-  - 1777.9/392.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. L75 im Plan, nicht in OSM
-  - 1731.7/313.8: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. L84 im Plan, nicht in OSM
-  - 1777.9/392.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. L85 im Plan, nicht in OSM
-  - 1793.3/242.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1738.5/278.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 6417967603 im Plan, nicht in OSM
-  - 1780.6/273.9: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. B65 im Plan, nicht in OSM
-  - 1726.9/285.9: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. B66 im Plan, nicht in OSM
-  - 1788.8/273.9: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1826.8/352.7: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. B65 im Plan, nicht in OSM
-  - 1773.1/364.7: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. B66 im Plan, nicht in OSM
-  - 1834.9/352.7: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 961.6/368.6: Fahrweg Gl. 18 ↔ Gleisende 299523968 im Plan, nicht in OSM
-  - 980.8/356.6: Fahrweg Gl. 18 ↔ Gleisende 299590078 im Plan, nicht in OSM
-  - 1919.4/404.6: Fahrweg Gl. 521 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1077.2/206.0: Fahrweg Gl. 6 ↔ Gleisende 299146084 im Plan, nicht in OSM
-  - 1077.3/194.0: Fahrweg Gl. 6 ↔ Gleisende 299177281 im Plan, nicht in OSM
-  - 1078.0/182.0: Fahrweg Gl. 6 ↔ Gleisende 299177283 im Plan, nicht in OSM
-  - 1017.6/230.0: Fahrweg Gl. 6 ↔ Gleisende 299177290 im Plan, nicht in OSM
-  - 1911.2/392.6: Fahrweg Gl. 621 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1832.7/356.6: Fahrweg Gl. 65 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1459.3/332.6: Fahrweg Gl. 65 ↔ Gleisende 299146084 im Plan, nicht in OSM
-  - 1459.4/320.6: Fahrweg Gl. 65 ↔ Gleisende 299177281 im Plan, nicht in OSM
-  - 1460.1/308.6: Fahrweg Gl. 65 ↔ Gleisende 299177283 im Plan, nicht in OSM
-  - 1399.8/356.6: Fahrweg Gl. 65 ↔ Gleisende 299177290 im Plan, nicht in OSM
-  - 1106.2/218.0: Fahrweg Gl. 7 ↔ Gleisende 299146084 im Plan, nicht in OSM
-  - 1106.3/206.0: Fahrweg Gl. 7 ↔ Gleisende 299177281 im Plan, nicht in OSM
-  - 1107.0/194.0: Fahrweg Gl. 7 ↔ Gleisende 299177283 im Plan, nicht in OSM
-  - 1046.7/242.0: Fahrweg Gl. 7 ↔ Gleisende 299177290 im Plan, nicht in OSM
-  - 1106.2/230.0: Fahrweg Gl. 8 ↔ Gleisende 299146084 im Plan, nicht in OSM
-  - 1106.3/218.0: Fahrweg Gl. 8 ↔ Gleisende 299177281 im Plan, nicht in OSM
-  - 1107.0/206.0: Fahrweg Gl. 8 ↔ Gleisende 299177283 im Plan, nicht in OSM
-  - 1046.7/254.0: Fahrweg Gl. 8 ↔ Gleisende 299177290 im Plan, nicht in OSM
-  - 1083.5/242.0: Fahrweg Gl. 9 ↔ Gleisende 299146084 im Plan, nicht in OSM
-  - 1083.7/230.0: Fahrweg Gl. 9 ↔ Gleisende 299177281 im Plan, nicht in OSM
-  - 1084.3/218.0: Fahrweg Gl. 9 ↔ Gleisende 299177283 im Plan, nicht in OSM
-  - 1024.0/266.0: Fahrweg Gl. 9 ↔ Gleisende 299177290 im Plan, nicht in OSM
-  - 1785.2/242.0: Fahrweg Gl. B65 ↔ Gleisende 6417967603 im Plan, nicht in OSM
-  - 1786.2/218.0: Fahrweg Gl. B66 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1731.5/254.0: Fahrweg Gl. B66 ↔ Gleisende 6417967603 im Plan, nicht in OSM
-  - 1793.3/242.0: Fahrweg Gl. B78 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1738.5/278.0: Fahrweg Gl. B78 ↔ Gleisende 6417967603 im Plan, nicht in OSM
-  - 1786.5/277.8: Fahrweg Gl. L74 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1832.7/356.6: Fahrweg Gl. L75 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1786.5/277.8: Fahrweg Gl. L84 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1832.7/356.6: Fahrweg Gl. L85 ↔ Gleisende 1900400004 im Plan, nicht in OSM
-  - 1793.3/242.0: Fahrweg Gleisende 1900400004 ↔ Gleisende 6417967603 im Plan, nicht in OSM
-  - 1628.8/392.6: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 1935.1/555.2: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. 65 in OSM, fehlt im Plan
-  - 1517.6/392.6: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1628.8/380.6: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 1935.1/543.2: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. 65 in OSM, fehlt im Plan
-  - 1517.6/380.6: Fahrweg Abgang 230 Delémont (265582333) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 979.3/400.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 510 Basel St. Johann (1390731806) in OSM, fehlt im Plan
-  - 979.3/388.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 510 Basel St. Johann (42389999) in OSM, fehlt im Plan
-  - 1397.3/286.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 10 in OSM, fehlt im Plan
-  - 1377.1/298.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 11 in OSM, fehlt im Plan
-  - 1377.1/310.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 12 in OSM, fehlt im Plan
-  - 1369.0/334.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 14 in OSM, fehlt im Plan
-  - 1369.0/346.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 15 in OSM, fehlt im Plan
-  - 1391.0/364.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 16 in OSM, fehlt im Plan
-  - 1466.8/202.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 1355.6/202.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1301.7/364.7: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 287360074 in OSM, fehlt im Plan
-  - 1301.7/346.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 287360126 in OSM, fehlt im Plan
-  - 984.2/428.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Abgang 510 Basel St. Johann (1390731806) in OSM, fehlt im Plan
-  - 984.2/416.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Abgang 510 Basel St. Johann (42389999) in OSM, fehlt im Plan
-  - 1402.2/314.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 10 in OSM, fehlt im Plan
-  - 1381.9/326.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 11 in OSM, fehlt im Plan
-  - 1381.9/338.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 12 in OSM, fehlt im Plan
-  - 1373.9/362.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 14 in OSM, fehlt im Plan
-  - 1373.9/374.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 15 in OSM, fehlt im Plan
-  - 1395.8/392.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 16 in OSM, fehlt im Plan
-  - 1367.3/416.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 18 in OSM, fehlt im Plan
-  - 1372.3/428.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 19 in OSM, fehlt im Plan
-  - 1471.7/230.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 1449.3/416.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. G28 in OSM, fehlt im Plan
-  - 1360.4/230.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1306.5/392.6: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 287360074 in OSM, fehlt im Plan
-  - 1306.5/374.0: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 287360126 in OSM, fehlt im Plan
-  - 647.8/464.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 10 in OSM, fehlt im Plan
-  - 627.6/476.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 11 in OSM, fehlt im Plan
-  - 627.6/488.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 12 in OSM, fehlt im Plan
-  - 619.5/512.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 14 in OSM, fehlt im Plan
-  - 580.6/356.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 33 in OSM, fehlt im Plan
-  - 578.9/344.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 35 in OSM, fehlt im Plan
-  - 641.5/416.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 6 in OSM, fehlt im Plan
-  - 670.5/428.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 7 in OSM, fehlt im Plan
-  - 670.5/440.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 8 in OSM, fehlt im Plan
-  - 647.8/452.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 9 in OSM, fehlt im Plan
-  - 1030.8/392.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. B65 in OSM, fehlt im Plan
-  - 977.1/404.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. B66 in OSM, fehlt im Plan
-  - 1039.0/392.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 599.5/356.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 299590075 in OSM, fehlt im Plan
-  - 591.3/344.6: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 9282606997 in OSM, fehlt im Plan
-  - 647.8/452.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 10 in OSM, fehlt im Plan
-  - 627.6/464.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 11 in OSM, fehlt im Plan
-  - 627.6/476.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 12 in OSM, fehlt im Plan
-  - 619.5/500.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 14 in OSM, fehlt im Plan
-  - 641.5/404.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 6 in OSM, fehlt im Plan
-  - 670.5/416.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 7 in OSM, fehlt im Plan
-  - 670.5/428.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 8 in OSM, fehlt im Plan
-  - 647.8/440.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 9 in OSM, fehlt im Plan
-  - 1030.8/380.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. B65 in OSM, fehlt im Plan
-  - 977.1/392.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. B66 in OSM, fehlt im Plan
-  - 1039.0/380.6: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1467.1/261.9: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 1355.9/261.9: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1513.3/340.7: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. 4 in OSM, fehlt im Plan
-  - 1402.0/340.7: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1456.9/278.0: Fahrweg Gl. 10 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1436.7/290.0: Fahrweg Gl. 11 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1436.7/302.0: Fahrweg Gl. 12 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1428.7/326.0: Fahrweg Gl. 14 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1428.7/338.0: Fahrweg Gl. 15 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1450.6/356.6: Fahrweg Gl. 16 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1155.5/122.0: Fahrweg Gl. 2 ↔ Gleisende 299177283 in OSM, fehlt im Plan
-  - 1526.4/194.0: Fahrweg Gl. 4 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1471.7/230.0: Fahrweg Gl. 4 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
-  - 1486.5/392.6: Fahrweg Gl. 521 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1478.2/380.6: Fahrweg Gl. 621 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1407.0/194.0: Fahrweg Gl. B65 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1353.2/356.6: Fahrweg Gl. B65 ↔ Gleisende 287360074 in OSM, fehlt im Plan
-  - 1353.2/338.0: Fahrweg Gl. B65 ↔ Gleisende 287360126 in OSM, fehlt im Plan
-  - 1353.3/206.0: Fahrweg Gl. B66 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1299.5/368.6: Fahrweg Gl. B66 ↔ Gleisende 287360074 in OSM, fehlt im Plan
-  - 1299.5/350.0: Fahrweg Gl. B66 ↔ Gleisende 287360126 in OSM, fehlt im Plan
-  - 1360.4/230.0: Fahrweg Gl. B78 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1353.6/265.8: Fahrweg Gl. L74 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1399.8/344.6: Fahrweg Gl. L75 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1353.6/265.8: Fahrweg Gl. L84 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1399.8/344.6: Fahrweg Gl. L85 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
-  - 1415.2/194.0: Fahrweg Gleisende 12303088143 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
-  - 1360.4/230.0: Fahrweg Gleisende 12303088143 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
-  - 1361.3/356.6: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360074 in OSM, fehlt im Plan
-  - 1361.3/338.0: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360126 in OSM, fehlt im Plan
+  - 677.3/500.7: Weiche 1506798023: Äste (Ways 137354593, 1537790492) im Plan auf der anderen Seite als in OSM
+  - 464.2/500.7: Weiche 299590172: Äste (Ways 180850413, 1537790492) im Plan auf der anderen Seite als in OSM
+- **basel** HT5: 0 → 168
+  - 1893.2/439.1: Fahrweg Abgang 230 Delémont (1390742496) ↔ Abgang 500 Sissach (11911106198) im Plan, nicht in OSM
+  - 1944.6/431.0: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. B65 im Plan, nicht in OSM
+  - 1890.9/443.0: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. B66 im Plan, nicht in OSM
+  - 1952.8/431.0: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1898.0/467.0: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1893.2/427.1: Fahrweg Abgang 230 Delémont (265582333) ↔ Abgang 500 Sissach (11911106198) im Plan, nicht in OSM
+  - 1944.6/419.0: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. B65 im Plan, nicht in OSM
+  - 1890.9/431.0: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. B66 im Plan, nicht in OSM
+  - 1952.8/419.0: Fahrweg Abgang 230 Delémont (265582333) ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1898.0/455.0: Fahrweg Abgang 230 Delémont (265582333) ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1736.0/276.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 500 Sissach (1900469889) im Plan, nicht in OSM
+  - 1731.5/308.4: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 511 Pratteln (1181242007) im Plan, nicht in OSM
+  - 1777.6/387.2: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 511 Pratteln (6417965065) im Plan, nicht in OSM
+  - 1862.1/439.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 521 im Plan, nicht in OSM
+  - 1853.9/427.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 621 im Plan, nicht in OSM
+  - 1775.4/391.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 65 im Plan, nicht in OSM
+  - 1782.6/240.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. B65 im Plan, nicht in OSM
+  - 1736.0/276.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. B78 im Plan, nicht in OSM
+  - 1729.2/312.3: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L74 im Plan, nicht in OSM
+  - 1775.4/391.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L75 im Plan, nicht in OSM
+  - 1729.2/312.3: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L84 im Plan, nicht in OSM
+  - 1775.4/391.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. L85 im Plan, nicht in OSM
+  - 1790.8/240.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1736.0/276.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1787.5/268.4: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. B65 im Plan, nicht in OSM
+  - 1733.8/280.4: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. B66 im Plan, nicht in OSM
+  - 1795.6/268.4: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1740.9/304.4: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1782.9/300.3: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. B65 im Plan, nicht in OSM
+  - 1729.2/312.3: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. B66 im Plan, nicht in OSM
+  - 1791.1/300.3: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1736.3/336.3: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1829.1/379.1: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. B65 im Plan, nicht in OSM
+  - 1775.4/391.1: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. B66 im Plan, nicht in OSM
+  - 1837.2/379.1: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1782.5/415.1: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 965.9/395.0: Fahrweg Gl. 18 ↔ Gleisende 299523968 im Plan, nicht in OSM
+  - 980.5/383.0: Fahrweg Gl. 18 ↔ Gleisende 299590078 im Plan, nicht in OSM
+  - 1921.7/431.0: Fahrweg Gl. 521 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1867.0/467.0: Fahrweg Gl. 521 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1079.2/232.4: Fahrweg Gl. 6 ↔ Gleisende 299146084 im Plan, nicht in OSM
+  - 1079.4/220.4: Fahrweg Gl. 6 ↔ Gleisende 299177281 im Plan, nicht in OSM
+  - 1080.5/208.4: Fahrweg Gl. 6 ↔ Gleisende 299177283 im Plan, nicht in OSM
+  - 1023.6/256.4: Fahrweg Gl. 6 ↔ Gleisende 299177290 im Plan, nicht in OSM
+  - 1913.5/419.0: Fahrweg Gl. 621 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1858.7/455.0: Fahrweg Gl. 621 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1835.0/383.0: Fahrweg Gl. 65 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1461.2/359.0: Fahrweg Gl. 65 ↔ Gleisende 299146084 im Plan, nicht in OSM
+  - 1461.4/347.0: Fahrweg Gl. 65 ↔ Gleisende 299177281 im Plan, nicht in OSM
+  - 1462.5/335.0: Fahrweg Gl. 65 ↔ Gleisende 299177283 im Plan, nicht in OSM
+  - 1405.6/383.0: Fahrweg Gl. 65 ↔ Gleisende 299177290 im Plan, nicht in OSM
+  - 1780.2/419.0: Fahrweg Gl. 65 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1108.4/244.4: Fahrweg Gl. 7 ↔ Gleisende 299146084 im Plan, nicht in OSM
+  - 1108.6/232.4: Fahrweg Gl. 7 ↔ Gleisende 299177281 im Plan, nicht in OSM
+  - 1109.7/220.4: Fahrweg Gl. 7 ↔ Gleisende 299177283 im Plan, nicht in OSM
+  - 1052.8/268.4: Fahrweg Gl. 7 ↔ Gleisende 299177290 im Plan, nicht in OSM
+  - 1108.4/256.4: Fahrweg Gl. 8 ↔ Gleisende 299146084 im Plan, nicht in OSM
+  - 1108.6/244.4: Fahrweg Gl. 8 ↔ Gleisende 299177281 im Plan, nicht in OSM
+  - 1109.7/232.4: Fahrweg Gl. 8 ↔ Gleisende 299177283 im Plan, nicht in OSM
+  - 1052.8/280.4: Fahrweg Gl. 8 ↔ Gleisende 299177290 im Plan, nicht in OSM
+  - 1085.0/268.4: Fahrweg Gl. 9 ↔ Gleisende 299146084 im Plan, nicht in OSM
+  - 1085.1/256.4: Fahrweg Gl. 9 ↔ Gleisende 299177281 im Plan, nicht in OSM
+  - 1086.2/244.4: Fahrweg Gl. 9 ↔ Gleisende 299177283 im Plan, nicht in OSM
+  - 1029.3/292.4: Fahrweg Gl. 9 ↔ Gleisende 299177290 im Plan, nicht in OSM
+  - 1787.5/268.4: Fahrweg Gl. B65 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1788.6/244.4: Fahrweg Gl. B66 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1733.8/280.4: Fahrweg Gl. B66 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1795.7/268.4: Fahrweg Gl. B78 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1740.9/304.4: Fahrweg Gl. B78 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1788.8/304.2: Fahrweg Gl. L74 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1734.1/340.2: Fahrweg Gl. L74 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1835.0/383.0: Fahrweg Gl. L75 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1780.2/419.0: Fahrweg Gl. L75 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1788.8/304.2: Fahrweg Gl. L84 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1734.1/340.2: Fahrweg Gl. L84 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1835.0/383.0: Fahrweg Gl. L85 ↔ Gleisende 1900400004 im Plan, nicht in OSM
+  - 1780.2/419.0: Fahrweg Gl. L85 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1795.7/268.4: Fahrweg Gleisende 1900400004 ↔ Gleisende 6417967603 im Plan, nicht in OSM
+  - 1631.3/419.0: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. 4 in OSM, fehlt im Plan
+  - 1937.4/581.6: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. 65 in OSM, fehlt im Plan
+  - 1523.4/419.0: Fahrweg Abgang 230 Delémont (1390742496) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1631.3/407.0: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. 4 in OSM, fehlt im Plan
+  - 1937.4/569.6: Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. 65 in OSM, fehlt im Plan
+  - 1523.4/407.0: Fahrweg Abgang 230 Delémont (265582333) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 980.5/427.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 510 Basel St. Johann (1390731806) in OSM, fehlt im Plan
+  - 980.5/415.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 510 Basel St. Johann (42389999) in OSM, fehlt im Plan
+  - 1399.1/312.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 10 in OSM, fehlt im Plan
+  - 1380.6/324.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 11 in OSM, fehlt im Plan
+  - 1380.6/336.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 12 in OSM, fehlt im Plan
+  - 1372.6/360.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 14 in OSM, fehlt im Plan
+  - 1372.6/372.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 15 in OSM, fehlt im Plan
+  - 1393.4/391.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 16 in OSM, fehlt im Plan
+  - 1469.3/228.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 4 in OSM, fehlt im Plan
+  - 1361.4/228.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1303.0/391.1: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 287360074 in OSM, fehlt im Plan
+  - 1303.0/372.5: Fahrweg Abgang 500 Sissach (11911106198) ↔ Gleisende 287360126 in OSM, fehlt im Plan
+  - 1474.1/256.4: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 4 in OSM, fehlt im Plan
+  - 1366.2/256.4: Fahrweg Abgang 500 Sissach (1900469889) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 648.4/491.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 10 in OSM, fehlt im Plan
+  - 630.0/503.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 11 in OSM, fehlt im Plan
+  - 630.0/515.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 12 in OSM, fehlt im Plan
+  - 622.0/539.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 14 in OSM, fehlt im Plan
+  - 585.3/383.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 33 in OSM, fehlt im Plan
+  - 583.5/371.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 35 in OSM, fehlt im Plan
+  - 642.7/443.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 6 in OSM, fehlt im Plan
+  - 671.9/455.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 7 in OSM, fehlt im Plan
+  - 671.9/467.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 8 in OSM, fehlt im Plan
+  - 648.4/479.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 9 in OSM, fehlt im Plan
+  - 1032.0/419.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. B65 in OSM, fehlt im Plan
+  - 978.3/431.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. B66 in OSM, fehlt im Plan
+  - 1040.1/419.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 599.2/383.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 299590075 in OSM, fehlt im Plan
+  - 985.4/455.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 593.2/371.0: Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 9282606997 in OSM, fehlt im Plan
+  - 648.4/479.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 10 in OSM, fehlt im Plan
+  - 630.0/491.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 11 in OSM, fehlt im Plan
+  - 630.0/503.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 12 in OSM, fehlt im Plan
+  - 622.0/527.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 14 in OSM, fehlt im Plan
+  - 642.7/431.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 6 in OSM, fehlt im Plan
+  - 671.9/443.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 7 in OSM, fehlt im Plan
+  - 671.9/455.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 8 in OSM, fehlt im Plan
+  - 648.4/467.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. 9 in OSM, fehlt im Plan
+  - 1032.0/407.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. B65 in OSM, fehlt im Plan
+  - 978.3/419.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. B66 in OSM, fehlt im Plan
+  - 1040.1/407.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 985.4/443.0: Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1469.6/288.3: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. 4 in OSM, fehlt im Plan
+  - 1361.7/288.3: Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1515.7/367.1: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. 4 in OSM, fehlt im Plan
+  - 1407.8/367.1: Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1458.7/304.4: Fahrweg Gl. 10 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1404.0/340.4: Fahrweg Gl. 10 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1440.2/316.4: Fahrweg Gl. 11 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1385.5/352.4: Fahrweg Gl. 11 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1440.2/328.4: Fahrweg Gl. 12 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1385.5/364.4: Fahrweg Gl. 12 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1432.2/352.4: Fahrweg Gl. 14 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1377.5/388.4: Fahrweg Gl. 14 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1432.2/364.4: Fahrweg Gl. 15 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1377.5/400.4: Fahrweg Gl. 15 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1453.0/383.0: Fahrweg Gl. 16 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1398.2/419.0: Fahrweg Gl. 16 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1368.1/443.0: Fahrweg Gl. 18 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1372.7/455.0: Fahrweg Gl. 19 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1157.5/148.4: Fahrweg Gl. 2 ↔ Gleisende 299177283 in OSM, fehlt im Plan
+  - 1528.9/220.4: Fahrweg Gl. 4 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1474.2/256.4: Fahrweg Gl. 4 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1492.3/419.0: Fahrweg Gl. 521 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1484.1/407.0: Fahrweg Gl. 621 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1412.8/220.4: Fahrweg Gl. B65 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1354.4/383.0: Fahrweg Gl. B65 ↔ Gleisende 287360074 in OSM, fehlt im Plan
+  - 1354.5/364.4: Fahrweg Gl. B65 ↔ Gleisende 287360126 in OSM, fehlt im Plan
+  - 1359.2/232.4: Fahrweg Gl. B66 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1300.8/395.0: Fahrweg Gl. B66 ↔ Gleisende 287360074 in OSM, fehlt im Plan
+  - 1300.8/376.4: Fahrweg Gl. B66 ↔ Gleisende 287360126 in OSM, fehlt im Plan
+  - 1366.2/256.4: Fahrweg Gl. B78 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1451.7/443.0: Fahrweg Gl. G28 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1228.6/629.6: Fahrweg Gl. L49 ↔ Gleisende 11821830246 in OSM, fehlt im Plan
+  - 1359.4/292.2: Fahrweg Gl. L74 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1405.6/371.0: Fahrweg Gl. L75 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1359.4/292.2: Fahrweg Gl. L84 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1405.6/371.0: Fahrweg Gl. L85 ↔ Gleisende 12303088143 in OSM, fehlt im Plan
+  - 1421.0/220.4: Fahrweg Gleisende 12303088143 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
+  - 1366.2/256.4: Fahrweg Gleisende 12303088143 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1362.6/383.0: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360074 in OSM, fehlt im Plan
+  - 1362.7/364.4: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360126 in OSM, fehlt im Plan
+  - 1307.8/419.0: Fahrweg Gleisende 287360074 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
+  - 1307.9/400.4: Fahrweg Gleisende 287360126 ↔ Gleisende 6417967603 in OSM, fehlt im Plan
 - **bern** HT1: 0 → 5
   - 1037.9/570.8: OSM-Weiche 794609741 ohne Abzweig im Plan
   - 607.1/570.8: OSM-Weiche 794139824 ohne Abzweig im Plan
@@ -255,7 +252,8 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 609.8/114.9: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - **bern** HT4: 0 → 1
   - 1177.7/450.8: Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM
-- **bern** HT5: 0 → 79
+- **bern** HT5: 0 → 92
+  - 335.4/335.0: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 49 im Plan, nicht in OSM
   - 1526.7/328.4: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM
   - 271.3/200.6: Fahrweg Gl. 199 ↔ Gleisende 793916324 im Plan, nicht in OSM
   - 1228.4/115.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (254385461) in OSM, fehlt im Plan
@@ -301,7 +299,19 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1155.6/97.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 600 in OSM, fehlt im Plan
   - 969.3/219.4: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan
   - 479.3/438.8: Fahrweg Abgang 250 Düdingen (708527227) ↔ Gl. 5 in OSM, fehlt im Plan
+  - 437.0/474.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 1 in OSM, fehlt im Plan
+  - 437.0/462.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 2 in OSM, fehlt im Plan
+  - 468.7/450.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 3 in OSM, fehlt im Plan
+  - 468.7/438.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 4 in OSM, fehlt im Plan
+  - 596.9/462.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 402 in OSM, fehlt im Plan
+  - 574.9/414.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 405 in OSM, fehlt im Plan
+  - 621.9/414.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 425 in OSM, fehlt im Plan
   - 479.3/426.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 5 in OSM, fehlt im Plan
+  - 479.3/402.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 6 in OSM, fehlt im Plan
+  - 471.3/390.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 7 in OSM, fehlt im Plan
+  - 471.3/378.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 8 in OSM, fehlt im Plan
+  - 268.1/390.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 823 in OSM, fehlt im Plan
+  - 301.8/378.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 828 in OSM, fehlt im Plan
   - 1054.3/170.0: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 199 in OSM, fehlt im Plan
   - 1052.1/158.0: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 299 in OSM, fehlt im Plan
   - 1092.7/260.6: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gleisende 793916324 in OSM, fehlt im Plan
