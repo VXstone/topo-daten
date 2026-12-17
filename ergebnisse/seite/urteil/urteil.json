@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 217 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 81 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 104; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 8 (SP2 aarau, SP2 basel, SP2 bern, SP2 konolfingen, SP2 region_szu, SP2 solothurn)",
+ "zusammenfassung": "Topologie offen 218 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 102; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 basel, SP2 bern, SP2 solothurn)",
  "seit": "672049a",
  "geeicht": [
   "GE",
@@ -40,6 +40,11 @@
    "ungeeicht": 2,
    "falsch": 44
   },
+  "konolfingen": {
+   "offen": 6,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
   "mob__montbovon": {
    "offen": 1,
    "ungeeicht": 0,
@@ -61,9 +66,9 @@
    "falsch": 0
   },
   "region_szu": {
-   "offen": 11,
+   "offen": 10,
    "ungeeicht": 0,
-   "falsch": 1
+   "falsch": 0
   },
   "region_vereina": {
    "offen": 1,
@@ -82,11 +87,6 @@
   },
   "thun": {
    "offen": 2,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "konolfingen": {
-   "offen": 4,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -162,7 +162,6 @@
  "plan_geaendert": {
   "basel": true,
   "bern": true,
-  "region_szu": true,
   "aarau": true,
   "ins": false,
   "kerzers": false,
@@ -178,6 +177,7 @@
   "region": false,
   "region_mob": false,
   "region_ne": false,
+  "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
   "solothurn": true,
@@ -579,16 +579,6 @@
    "x": 549.6,
    "y": 16.1,
    "bahnhof": "bern"
-  },
-  {
-   "schluessel": "region_szu:GE:555:29",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 13 px",
-   "x": 554.7,
-   "y": 28.8,
-   "bahnhof": "zurich_giesshubel"
   },
   {
    "schluessel": "basel:GS:786:382",
@@ -2047,16 +2037,6 @@
    "bahnhof": null
   },
   {
-   "schluessel": "konolfingen:GE:372:283",
-   "plan": "konolfingen",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 249 px",
-   "x": 372.1,
-   "y": 282.8,
-   "bahnhof": null
-  },
-  {
    "schluessel": "aarau:GGk:2718:163",
    "plan": "aarau",
    "regel": "GGk",
@@ -2094,16 +2074,6 @@
    "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
    "x": 608.7,
    "y": 234.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "konolfingen:GGk:372:283",
-   "plan": "konolfingen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
-   "x": 372.1,
-   "y": 282.8,
    "bahnhof": null
   },
   {
@@ -2162,16 +2132,6 @@
    "sperre": "SP2",
    "plan": "bern",
    "text": "HT schlechter als veröffentlicht: HT1 0→5, HT2 0→10, HT4 0→1, HT5 0→79"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "konolfingen",
-   "text": "HT schlechter als veröffentlicht: HT1 0→1"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_szu",
-   "text": "G0 schlechter als veröffentlicht: GE 6→7"
   },
   {
    "sperre": "SP2",

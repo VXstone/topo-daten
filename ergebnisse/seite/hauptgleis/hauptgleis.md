@@ -10,7 +10,7 @@
 | solothurn | 2 | 0 ↓1 | · | · | **26** (Basis 14) | · | · | 28 |
 | aarau | 3 | 3 ↓4 | · | 1 | **17** (Basis 9) | · | · | 24 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
-| konolfingen | **1** (Basis 0) | 2 | · | · | 3 ↓6 | · | · | 6 |
+| konolfingen | · | 2 | · | · | 3 ↓6 | · | · | 5 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
@@ -356,8 +356,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan
-- **konolfingen** HT1: 0 → 1
-  - 375.4/282.8: OSM-Weiche 1689230957 ohne Abzweig im Plan
 - **solothurn** HT5: 14 → 26
   - 1236.1/213.9: Fahrweg Abgang 410 Oensingen (630418379) ↔ Abgang 415 Lyss (9237893722) in OSM, fehlt im Plan
   - 1240.2/230.9: Fahrweg Abgang 410 Oensingen (630418379) ↔ Abgang 421 Burgdorf (9237893759) in OSM, fehlt im Plan

@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 217 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 81 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 104; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 8 (SP2 aarau, SP2 basel, SP2 bern, SP2 konolfingen, SP2 region_szu, SP2 solothurn)
+Topologie offen 218 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 102; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 basel, SP2 bern, SP2 solothurn)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -11,8 +11,6 @@ Topologie offen 217 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 81 falsc
 | SP2 | basel | HT schlechter als veröffentlicht: HT1 0→6, HT2 0→19, HT3 0→4, HT4 0→2, HT5 0→167 |
 | SP2 | bern | G0 schlechter als veröffentlicht: GW 1→2, GE 9→22 |
 | SP2 | bern | HT schlechter als veröffentlicht: HT1 0→5, HT2 0→10, HT4 0→1, HT5 0→79 |
-| SP2 | konolfingen | HT schlechter als veröffentlicht: HT1 0→1 |
-| SP2 | region_szu | G0 schlechter als veröffentlicht: GE 6→7 |
 | SP2 | solothurn | HT schlechter als veröffentlicht: HT5 14→26 |
 
 ## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
@@ -51,7 +49,6 @@ Topologie offen 217 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 81 falsc
 | bern | bern | GE | 506.8, -79.0 | loses Gleisende, Stück 105 px |
 | bern | bern | GE | 527.0, 8.0 | loses Gleisende, Stück 24 px |
 | bern | bern | GE | 549.6, 16.1 | Gleisende 5.0 px neben einem Gleis (Stoss), Stück 24 px |
-| region_szu | zurich_giesshubel | GE | 554.7, 28.8 | loses Gleisende, Stück 13 px |
 | basel | basel | GS | 786.5, 382.5 | Kreuzung ohne OSM-Grund (IDs): Way 27290881 × 179690531 – kein gemeinsamer Knoten, gleiche Ebene |
 | basel | basel | GS | 816.8, 278.0 | Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 179690531 – kein gemeinsamer Knoten, gleiche Ebene |
 | basel | basel | GS | 786.0, 374.0 | Kreuzung ohne OSM-Grund (IDs): Way 137354588 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene |
@@ -106,7 +103,7 @@ Topologie offen 217 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 81 falsc
 - bern HT4 (842.8, 110.0) Abzweig zur falschen Seite an Weiche 794609871: Way 64778484 liegt im Plan auf der anderen Seite als in OSM
 - bern HT4 (497.0, 500.7) Abzweig zur falschen Seite an Weiche 794139835: Way 98445139 liegt im Plan auf der anderen Seite als in OSM
 
-## Behoben gegen veröffentlicht: 104
+## Behoben gegen veröffentlicht: 102
 
 - aarau GE (2723.5, 136.4) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px
 - aarau GE (2712.4, 162.8) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px
@@ -198,12 +195,12 @@ Topologie offen 217 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 81 falsc
 | solothurn | 29 | 0 | 0 |
 | region | 28 | 2 | 0 |
 | region_mob | 15 | 0 | 0 |
-| region_szu | 11 | 0 | 1 |
+| region_szu | 10 | 0 | 0 |
 | szu__zurich_giesshubel | 10 | 0 | 0 |
 | aarau | 8 | 0 | 0 |
+| konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
-| konolfingen | 4 | 0 | 0 |
 | mob__montreux | 4 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__zweisimmen | 2 | 0 | 0 |
