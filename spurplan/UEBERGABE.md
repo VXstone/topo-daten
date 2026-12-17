@@ -180,3 +180,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - 08:23 Daniel: Dickenwechsel (dickes Gleis endet an dünnerem) zulässig, GGk zählt ihn nicht mehr (REGELN 1.6, `id_topologie.py`) → GGk 22 → 12
   (Chamby war nur bei 10-fachem Zoom sichtbar). **Basel und Bern neu aus dem Code erzeugen: ja** – nächster T0-Chat (`schritte.json` T0 «stand»).
 - 08:48 Seite v210 (ergebnisse 672049a): Inventur 250, GGk 12, Urteil «veröffentlichbar», G0-Altlast unverändert.
+
+### 17.12.2026 ~12:30 – T0 Chat 2: Basel/Bern aus dem Code, Gleisenden > 1 px (main c770339, Seite v211, Inventur 250 → 232, ausserhalb Basel/Bern neu 0)
+- Basel und Bern im Workflow `plaene` (bahnhoefe/basel, bahnhoefe/bern; Ausschnitt aus Release `daten` über REST-API ladbar: `gh api -H 'Accept: application/octet-stream' repos/VXstone/topo-daten/releases/assets/<id>`), `--hauptgleise` (REGELN 3.1); fester Entwurf 2 aus `zusatz_plaene.json` entfernt, Label «aus Code». Override: Basel 0, Bern 2 Schlüssel (RBS-Meterspur) – `sperren_basis.json` mit Daniels Ja (Auto-Modus verlangte die Freigabe).
+- Basel/Bern zeigen jetzt echte Befunde (zusammen 92 Inventurzeilen, GS 40, GE 32, HT2 11): SP2 Basel/Bern im Urteil, Veröffentlichung v211 von Daniel freigegeben.
+- `kappen.ausrichten` (REGELN 1.6): Ende > 1 px neben dem Gleis → verlängern bis zum Tangentenpunkt oder auf die Mittellinie legen. Kürzen/Kippen zurückgenommen: liess Fahrwege fehlen (HT5 Aarau 9→17, Solothurn 14→26) bzw. nahm in Region SZU einen geraden Schenkel weg. Behoben Aarau ×2, Konolfingen 609/235, Olten Hammer, Zofingen; offen Aarau 878/307, Solothurn 863/270, Konolfingen 372/283. Nebenbei Konolfingen HT5 6→3, Zofingen 2→0.
+- Overrides: Handlinien 147, Schlüssel 372 → 374 (nur Bern-Meterspur). G0-Altlast MOB/Vereina unverändert.
