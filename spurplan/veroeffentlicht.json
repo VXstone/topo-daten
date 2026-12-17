@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "3df644b",
- "version": 208,
+ "ergebnisse": "1315020",
+ "version": 209,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -51,5 +51,6 @@
  "notiz_205": "7.12.2026 abends: ID1c – GG/HT1/2/3/5 aus id_topologie in Inventur und Urteil (logische Verbindung, Messlatte abgenommene Bahnhöfe, REGELN Kopf «ID»), 6 Claude-Pins; keine Planänderung; ergebnisse a19fbbc (Commit bfee623)",
  "notiz_206": "16.12.2026: TG1 Teil 3 – ID-Schicht/Prüfung nach OSM-Knoten (Streckengleise mit OSM-Fahrweg, HT-Weiche am gezeichneten Knoten, Kreuzung keine Einmündung; REGELN Kopf ID); Zeichnung unverändert, Inventur 289 → 286 (Läufelfingen HT5, Travers HT2, Concise HT2); ergebnisse 5f4b72c (Commit 7c13264)",
  "notiz_207": "16.12.2026: TG1 Teil 4 HT8b – Nebengleise der freien Strecke auch in Linien-Regionen/Meterspur, DKW-Weichen im Netzmodell, Netzmodell repo-Pläne/Varianten (REGELN 4.7, Kopf HT8); Inventur 286 → 282, neu 0; Zeichnung geändert nur region_mob (Anschluss Rougemont–Saanen); ergebnisse 021bff1 (Commits 4ae1266, 89934dc)",
- "notiz_208": "17.12.2026: TG1 Chat 7 – straenge: Strecke an fremder Linie kein Strang (Giesshübel 717 → Wiedikon, 720 weg), Ausweichgleis auf freier Strecke (Zweisimmen–Oeschseite), Kantengeometrie aus Strang mit kürzesten Endstücken (REGELN 3.5); Inventur 281 → 278, HT8b 3 → 0; Region MOB neu gelegt (Zweisimmen −45°, Unruhe 115 → 137, von Daniel freigegeben 16.12.); AS-Urteil «falsch» nur verschobene alte Zeilen region_mob; ergebnisse 3df644b (Commit 2f77d0a)"
+ "notiz_208": "17.12.2026: TG1 Chat 7 – straenge: Strecke an fremder Linie kein Strang (Giesshübel 717 → Wiedikon, 720 weg), Ausweichgleis auf freier Strecke (Zweisimmen–Oeschseite), Kantengeometrie aus Strang mit kürzesten Endstücken (REGELN 3.5); Inventur 281 → 278, HT8b 3 → 0; Region MOB neu gelegt (Zweisimmen −45°, Unruhe 115 → 137, von Daniel freigegeben 16.12.); AS-Urteil «falsch» nur verschobene alte Zeilen region_mob; ergebnisse 3df644b (Commit 2f77d0a)",
+ "notiz_209": "17.12.2026: T0 GGk – kappen.py (REGELN 1.6), 12 erledigte Pins aus der Inventur; ergebnisse 1315020 (Commit fb8beeb)"
 }

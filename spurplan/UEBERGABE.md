@@ -91,13 +91,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   auf Branch pilot-sat, Ideen in IDEEN_REVIEW «Aus dem Pilot SAT».
 - [x] **SK1 Konzepttest Netzskelett + Bahnhofblöcke** (Daniel 12.12.) – erledigt 15.12.; Ergebnis Artefakt «Konzept Netzskelett», Branch
   `konzept-skelett`, Entscheid → TG1.
-- [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
+- [x] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
   **Seit 15.12. Chat 1: auch das Fenster kommt aus der Topologie (REGELN 3.2), OSM-Lücken als Ortswissen (REGELN Abschnitt 6) – Reihenfolge für Chat 2 in `schritte.json` «stand».**
   **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206). Chat 5: Teil (2) nach seiner einen Runde zurückgestellt (IDEEN_REVIEW, Branch tg1-teil2). Chat 6: Teil (4) HT8b 8 → 4 (main 4ae1266). Chat 7: HT8b → 0 (straenge, REGELN 3.5; main 2f77d0a, Seite v208). Offen nur noch Teil (2) (zurückgestellt) – Daniel entscheidet: TG1 abschliessen und T0, oder Teil (2).**
   Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
   Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
   (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
-- [ ] **T0 Topologie-Inventur abbauen** (Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
+- [ ] **T0 Topologie-Inventur abbauen** (in Arbeit seit 17.12.; Daniel 29.11.; Bedingungen 6.12. in `schritte.json`). Grundlage steht: ein Topologie-Register
   (`topologie_register.py`/`topologie_orte.py`, jede Weiche hat genau einen Ort), Inventur als Karte auf der Seite, keine Sperre durch die
   Inventur (REGELN Kopf «HT8»), Weichen-Orte HT8a/c/d 0. **Abbau nach Fehlerart** (0a.1): je Fehlerart eine Code-Regel für alle Pläne;
   dabei bekommt jeder Layout-Eintrag (Geometrie/Schalter in Overrides) die Fehlerart als Grund, Schalter mit nur 1–3 Orten werden zuerst
@@ -165,3 +165,15 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Region SZU sichtbar gleich (Unruhe 312 → 112); Region MOB neu gelegt: Zweisimmen −45°, Ast Montbovon–Zweisimmen steiler, Unruhe 115 → 137 –
   Daniel 16.12.: «so auf main + veröffentlichen». Urteil AS: 9 «falsch» in region_mob sind dieselben alten Zeilen, nur verschoben (Abgleich nach Lage).
 - G0-Sperre (region_mob GT, region_vereina GS) Altlast seit v203, unverändert. Lokaler Nachbau parallel: `unshare -m` mit eigenem /tmp, Repo/Daten unter /home.
+
+### 17.12.2026 ~07:40 – T0 Chat 1: Pins geprüft, GGk als Zeichenregel (main fb8beeb, Seite v209, Inventur 278 → 260, neu 0)
+- TG1 abgeschlossen (Daniel), Teil (2) bleibt in IDEEN_REVIEW. Overrides unverändert (Handlinien 147, Schlüssel 372 – nichts gelöscht).
+- Pins: 12 hatte Daniel schon «erledigt» → aus `topologie_hinweise.json` (55 → 43). Vorschlag an Daniel: wohl erledigt gd0v, c3s3, chat02dez-a;
+  Lage veraltet (Pin auf leerer Stelle) e011, e013, e058, e045, e049, chat01dez-a/b; Rest offen. Ausschnitte lokal mit Pin-Lage aus `punkte[].osm`.
+- GGk 28 → 22 (REGELN 1.6, `code/kappen.py` in `feedback/bauen.py`, alle Pläne): Kappe nur kürzen, wo das Ende auf dem Gleis liegt (≤ 1 px) und
+  an einer OSM-Weiche (≤ 8 px). Erster Versuch ohne diese Grenze versteckte Topologiefehler (Aarau e066 → HT2, SP2 aarau/solothurn HT5) – zurückgenommen.
+  Rest 22: 10 «dick → dünn» (Meterspur-Streckengleis mündet in dünnes Gleis: Zweisimmen, region_mob, Vereina, Chamby, Giesshübel), 8 Ende > 1 px neben
+  dem Gleis (Aarau ×3, Konolfingen ×2, Olten Hammer, Solothurn, Zofingen), 4 auf dem Gleis, Kürzen hilft nicht. Fragen an Daniel im Bericht.
+- Basel/Bern 60°: Ursache = fester Entwurf 2 vom 15.10. (zusatz_plaene.json, nicht aus Code, alte Prüfmarken B/W eingebrannt, «</text<» kaputt);
+  47 von 81 GS sind 60°-Diagonalen über Gleise. Nicht im Code lösbar ohne Basel/Bern aus dem Code zu erzeugen – Frage an Daniel.
+- G0-Sperre Altlast unverändert (region_mob GT, region_vereina GS).
