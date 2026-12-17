@@ -237,10 +237,8 @@ def ausrichten(svg_text, max_m=15.0):
                         if quer > 0.35 or abs(laengs) > max_m: continue
                         ist_ende = (m == 0 and T is qj[0]) or (m == len(qj) - 2 and T is qj[-1])
                         if not ist_ende and float(r @ u) > -0.9: continue      # innen: j muss von T weg nach aussen weiterlaufen
-                        if laengs > 0.3 and any(G[j].distance(Point(e + u * t_)) > (l["w"] + lin[j]["w"]) / 2
-                                                for t_ in np.linspace(0, laengs, 7)):
-                            continue        # kürzen nur, wo das andere Gleis das weggenommene Stück ganz deckt (sonst ist es ein
-                                            # eigener gerader Schenkel, Region SZU 546/48 – er bleibt)
+                        if laengs > 0.3: continue   # nie kürzen: das Stück über T hinaus trägt die Verbindung (HT5 Fahrwege fehlten:
+                                                    # Aarau 540/878, Solothurn 421/863; gerader Schenkel Region SZU 546/48)
                         if laengs <= Lu - 0.5:
                             if best is None or abs(laengs) < abs(best[1]): best = (T, laengs)
                         elif ist_ende and (j, 0 if T is qj[0] else -1) not in belegt:
@@ -266,6 +264,10 @@ def ausrichten(svg_text, max_m=15.0):
             if min(np.linalg.norm(e - qj[0]), np.linalg.norm(e - qj[-1])) <= 1.5: continue     # Stoss
             if not _knubbel(e, i, l["w"], G, lin, baum, G[i]): continue                  # nur wo die Kappe sichtbar heraussticht (GGk)
             T = np.array(G[j].interpolate(G[j].project(E)).coords[0])
+            q_ = l["echt"]; stueck = LineString([q_[0], q_[1]] if k == 0 else [q_[-1], q_[-2]])
+            if any(min(stueck.distance(Point(lin[m]["echt"][0])), stueck.distance(Point(lin[m]["echt"][-1]))) <= 1.0
+                   for m in baum.query(stueck.buffer(2)) if int(m) != i): continue   # ein anderes Gleis endet auf dem Stück: es
+            # würde beim Kippen abgehängt (Solothurn 863/270: Fahrwege Burgdorf fehlten, HT5 14→26)
             el = l["el"]
             if el not in neu: neu[el] = [Path(*s_) for s_ in parse_path(el.get("d")).continuous_subpaths()]
             sub = neu[el][l["si"]]
