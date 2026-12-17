@@ -1,12 +1,14 @@
 """Einmündende Gleisenden ohne Knubbel (T0, Fehlerart Gleis auf Gleis «GGk», 17.12.2026, REGELN 1.6).
 
 Zeichenregel für alle Pläne (ein Codeweg, im letzten Schritt jedes Plans, `feedback/bauen.py` vor der Seite):
-ein Gleisende, das in ein anderes Gleis mündet (kein Prellbock, kein Pfeil, kein Stoss zweier Stücke), endet so weit im
+ein Gleisende, das in ein anderes Gleis mündet (kein Prellbock, kein Pfeil, kein Stoss zweier Stücke) und dort schon auf
+dessen Mittellinie liegt (≤ 1 px) und an einer OSM-Weiche der ID-Schicht (≤ 8 px), endet so weit im
 Strich des anderen Gleises, dass seine runde Endkappe nicht daneben heraussticht. Liegt die Kappe neben dem anderen
 Strich (gemessen wie GGk in `id_topologie.py`: Kappe minus eigener Strich minus alle Nachbarstriche), wird das letzte
 Stück des Gleises (gerade oder Ausrundung) um das kleinste Mass gekürzt (höchstens 2,5 Strichbreiten), bei dem die Kappe im Nachbarstrich
 liegt und das Ende das Gleis noch berührt. Topologie bleibt gleich (das Ende berührt dasselbe Gleis); nur das sichtbare
-Überstehen fällt weg. Geändert wird nur das Attribut d der betroffenen Pfade (Text sonst byte-gleich).
+Überstehen fällt weg. Ein Ende > 1 px neben dem Gleis oder ohne Weiche bleibt unverändert (Fehler nach REGELN 1.6, oft eine
+falsche Einmündung: Aarau Gl. links nicht eingebunden e066, Solothurn) – die Kürzung würde ihn nur verstecken. Geändert wird nur das Attribut d der betroffenen Pfade (Text sonst byte-gleich).
 
   python3 kappen.py <ein.svg> [<aus.svg>]      # Zahl der gekürzten Enden auf stderr
   import kappen; svg, n = kappen.kuerzen(svg)
@@ -40,7 +42,7 @@ def _mat(tr):
 
 def _lesen(root):
     """Gleisstriche wie grundpruefung.lesen (gleiche Auswahl), mit Element, Subpfad und Matrix; Prellböcke; Pfeilspitzen."""
-    lin, punkte, pfeile = [], [], []
+    lin, punkte, pfeile, weichen = [], [], [], []
 
     def walk(el, M, st):
         if el.get("class") == "befund": return
@@ -50,6 +52,8 @@ def _lesen(root):
             if el.get(k) is not None: st[k] = el.get(k)
         tp = lambda z: (M @ np.array([z.real, z.imag, 1.0]))[:2]
         if tag == "text": return
+        if tag == "ellipse" and el.get("data-t") == "switch":                       # OSM-Weiche aus der ID-Schicht
+            weichen.append(tp(complex(float(el.get("cx", 0)), float(el.get("cy", 0)))))
         if tag == "circle": punkte.append(tp(complex(float(el.get("cx", 0)), float(el.get("cy", 0)))))
         if tag == "path" and el.get("d") and el.get("data-perron") is None:
             try: P = parse_path(el.get("d"))
@@ -77,7 +81,7 @@ def _lesen(root):
         for ch in el: walk(ch, M, st)
 
     walk(root, np.eye(3), {})
-    return lin, punkte, pfeile
+    return lin, punkte, pfeile, weichen
 
 
 def _knubbel(e, i, wA, G, lin, baum, eigen):
@@ -95,7 +99,7 @@ def _knubbel(e, i, wA, G, lin, baum, eigen):
 def kuerzen(svg_text):
     try: root = ET.fromstring(svg_text)
     except ET.ParseError: return svg_text, 0
-    lin, punkte, pfeile = _lesen(root)
+    lin, punkte, pfeile, weichen = _lesen(root)
     if not lin: return svg_text, 0
     G = [LineString(l["echt"]) for l in lin]
     baum = STRtree(G)
@@ -116,6 +120,10 @@ def kuerzen(svg_text):
                 if min(np.linalg.norm(e - qb[0]), np.linalg.norm(e - qb[-1])) <= 1.5: stoss = True
                 ziel = j if ziel is None else ziel
             if ziel is None or stoss: continue
+            # nur die sichtbare Kappe: das Ende liegt schon auf dem Gleis (≤ 1 px, REGELN 1.6) und an einer OSM-Weiche (≤ 8 px).
+            # Liegt es weiter daneben oder ohne Weiche, ist es ein Gleisende neben dem Gleis (Topologie) – bleibt Befund.
+            if G[ziel].distance(E) > 1.0: continue
+            if not any(np.linalg.norm(e - w_) <= 8.0 for w_ in weichen): continue
             if not _knubbel(e, i, wA, G, lin, baum, G[i]): continue
             # letztes Segment des Subpfads am Ende k muss gerade sein
             el = l["el"]
