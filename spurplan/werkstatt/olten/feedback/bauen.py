@@ -310,6 +310,12 @@ for p_ in plans:
     if p_.get("gruppe") != "Region" and p_.get("key"):
         a_ = _anker(p_["key"])
         if a_: p_["anker"] = a_
+# REGELN 1.6 (17.12.2026, T0 GGk): einmündende Gleisenden ohne Knubbel – Abschluss für jeden Plan (ein Codeweg)
+sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "code")); import kappen as _kappen
+_kn = 0
+for p_ in plans:
+    if p_.get("svg"): p_["svg"], _k = _kappen.kuerzen(p_["svg"]); _kn += _k
+print("kappen (REGELN 1.6):", _kn, "Enden gekürzt")
 for p_ in plans: p_.pop("_zusatz", None)
 out = tpl.replace("/*PLANS*/[]", json.dumps(plans, ensure_ascii=False).replace("</", "<\\/")).replace("{{STAND}}", SEITE_STAND)
 open(os.path.join(HERE, "index.html"), "w").write(out)
