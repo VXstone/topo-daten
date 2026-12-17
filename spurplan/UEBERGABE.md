@@ -199,3 +199,10 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   0,5 px; dafür GQ −1, GT −2), Klosters Selfranga Bahnhofplan GS 1 → 0. Regel wieder auf main (5606027), Seite-Lauf ergebnisse 7ed9b49 = v212,
   Inventur 232 → 218, Urteil wie 14:23 (SP2 Basel/Bern von Daniel hingenommen, Vereina = Messverschiebung). 21:47 v212 veröffentlicht (Daniel «ja ersetzen»),
   veroeffentlicht.json → 7ed9b49 / 212.
+
+### 17.12.2026 ~23:30 – T0 Chat 4: Kreuzungen Solothurn/Aarau/Giesshübel/Olten (Branch t0-kreuzungen-weichenstrasse 0d1dfa1, main nur Doku, Seite bleibt v212)
+- Ursache Solothurn Ost (GS 10): Nebengleis-Weichenstrasse ohne Platz wurde vor ihren Anfang gezogen und stieg durch die Abstellgruppe 957–961, an der sie in OSM vorbeiläuft.
+- Regel REGELN 2.3 (nur Branch): Polygonzug durch die Zwischenknoten auf ihrer echten Ebene, nur als Reparatur (weniger Querungen ohne OSM-Grund), nicht am Planrand, nicht Hauptgleise, kein Schalter.
+- Lokal voll (lokal_seite.sh, Basis = CI 218): Inventur 218 → 206 (Solothurn GS 10→1, Bern GS 9→7, GE 22→21, HT2 6→5); **neu Solothurn GE +1** (Stummel ~9 px: Leiter kommt an Gl. 959 an, Weiche 278 liegt 9 px davor). Basel, Konolfingen, NE, Regionen gleich.
+- Eine Ursachenrunde zum Stummel (Weiche ans Ende des Zugs legen): Stummel wurde länger → zurückgenommen. Entscheid Daniel zu REGELN 2.3 offen (Bild Solothurn Ost vorher/nachher).
+- Übrige Kreuzungen gesichtet, nicht angefasst: Aarau West 540×650 (Tunnel unter Eppenberg, Kreuzung in OSM auf Nachbar-Ways), Aarau Ost Anschluss 146, Olten Spurwechsel 531, Giesshübel Depot D5–D7, Solothurn West 421 (Brückenstück 25115958 doppelt gezeichnet: Stummel neben 415).
