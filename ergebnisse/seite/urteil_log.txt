@@ -1,10 +1,4 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 268 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 9 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
-FALSCH region_mob GE les_avants -3010.7 1000.6 loses Gleisende, Stück 12 px
-FALSCH region_mob GE montbovon -2318.5 -96.5 loses Gleisende, Stück 63 px
-FALSCH region_mob GE  -4009.2 3184.1 loses Gleisende, Stück 194 px
-FALSCH region_mob GE  -3260.6 1184.1 loses Gleisende, Stück 212 px
-FALSCH region_mob GGk zweisimmen 237.5 -2339.7 Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
-FALSCH region_mob GGk zweisimmen 139.6 -2298.7 Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
-FALSCH region_mob GGk zweisimmen 146.8 -2291.7 Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
-FALSCH region_mob GGk zweisimmen 143.9 -2260.3 Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
-FALSCH region_mob GGk lenk_im_simmental 73.3 -1079.1 Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet
+Urteil AS: NICHT veröffentlichbar – Topologie offen 243 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 26; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 aarau, SP2 solothurn)
+SPERRE SP2 aarau HT schlechter als veröffentlicht: HT5 9→17
+SPERRE SP2 solothurn HT schlechter als veröffentlicht: HT5 14→26
+FALSCH aarau HT2 aarau 882.5 306.2 Einmündung ohne OSM-Verbindung: Way 313264481 × 302923818 (in OSM erst über 488 m verbunden)

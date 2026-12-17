@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "2f77d0a3823c349ab67d86b2384861538cc948a9",
- "seite_commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+ "code_stand": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
+ "seite_commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1922,10 +1922,10 @@
    "name": "Region Olten",
    "gruppe": "Region",
    "region": "olten",
-   "fingerabdruck": "e3a736d81603",
+   "fingerabdruck": "71fcf4179d70",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+   "commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1935,10 +1935,10 @@
    "name": "Region Neuchâtel",
    "gruppe": "Region",
    "region": "ne",
-   "fingerabdruck": "785d4f9e4e00",
+   "fingerabdruck": "427bf807c0a1",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+   "commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1948,13 +1948,13 @@
    "name": "Region MOB / Rochers-de-Naye",
    "gruppe": "Region",
    "region": "mob",
-   "fingerabdruck": "82802da31dea",
+   "fingerabdruck": "4f8ce1df0679",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -1967,7 +1967,7 @@
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_szu": {
    "key": "region_szu",
@@ -1980,7 +1980,7 @@
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "basel": {
    "key": "basel",
@@ -2027,7 +2027,7 @@
    "name": "Thun",
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "region": null,
-   "fingerabdruck": "274bef8eee82",
+   "fingerabdruck": "1e57ba2ec00b",
    "quelle": "Referenz (Werkstatt-Datei olten/reg)",
    "workflow": "seite (Datei)",
    "commit": "c401dc75882ffd6b36514f7046aba79d99322e3d",
@@ -2047,7 +2047,7 @@
    "name": "Konolfingen",
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "region": null,
-   "fingerabdruck": "c3e804ad62e2",
+   "fingerabdruck": "5713f109f393",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
@@ -2059,14 +2059,14 @@
     46.880065,
     7.619758
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "solothurn": {
    "key": "solothurn",
    "name": "Solothurn",
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "region": null,
-   "fingerabdruck": "6e6ea0d5febe",
+   "fingerabdruck": "923c5ab58c15",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
@@ -2082,7 +2082,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "olten": {
    "key": "olten",
@@ -2092,7 +2092,7 @@
    "fingerabdruck": "9f1c7f365961",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+   "commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
    "art": "code",
    "abk": [
     "OL",
@@ -2112,7 +2112,7 @@
    "fingerabdruck": "61556ba67c69",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+   "commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
    "art": "code",
    "abk": [
     "OLH"
@@ -2128,10 +2128,10 @@
    "name": "Rothrist",
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "region": "olten",
-   "fingerabdruck": "9061f14aee6c",
+   "fingerabdruck": "d400034aaeb2",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+   "commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
    "art": "code",
    "abk": [
     "RTR"
@@ -2147,10 +2147,10 @@
    "name": "Zofingen",
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "region": "olten",
-   "fingerabdruck": "90d5bdf38476",
+   "fingerabdruck": "9e7d53586837",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+   "commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
    "art": "code",
    "abk": [
     "ZF",
@@ -2167,10 +2167,10 @@
    "name": "Aarau",
    "gruppe": "Olten 3 · Olten – Aarau",
    "region": "olten",
-   "fingerabdruck": "8c870a1e053c",
+   "fingerabdruck": "4511d8a4cca7",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
+   "commit": "f0aedfe1d11d4f1c40876c3a27c2bda5c3ca0898",
    "art": "code",
    "abk": [
     "AA",
@@ -2245,7 +2245,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "murten": {
    "key": "murten",
@@ -2272,7 +2272,7 @@
    "name": "Chamby",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "3b0374d4be9d",
+   "fingerabdruck": "68a892a5a52e",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
@@ -2285,7 +2285,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -2304,7 +2304,7 @@
     46.485351,
     7.042027
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montreux": {
    "key": "mob__montreux",
@@ -2326,14 +2326,14 @@
     46.435555,
     6.911483
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
    "name": "Zweisimmen",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "cb69cfe34228",
+   "fingerabdruck": "5b9f69a581ef",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
@@ -2345,7 +2345,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2364,7 +2364,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2384,14 +2384,14 @@
     46.764204,
     10.099995
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
    "name": "Zürich Giesshübel",
    "gruppe": "SZU · Bahnhöfe",
    "region": "szu",
-   "fingerabdruck": "231c6d321d35",
+   "fingerabdruck": "e4289643d9da",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
    "commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
@@ -2403,7 +2403,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": false
+   "veraltet": true
   }
  },
  "ohne_dienststelle": [],

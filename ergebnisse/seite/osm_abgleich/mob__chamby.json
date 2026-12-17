@@ -9,38 +9,19 @@
 "osm": 1130904085
 },
 {
-"regel": "VB2",
-"x": 495.6,
-"y": 110.0,
-"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-275120411,
-532550009
-],
-"farben": [
-"braun"
-]
-},
-{
 "regel": "VD1",
 "x": 382.5,
 "y": 134.0,
 "text": "zwei Gleise 22 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 487.4,
-"y": 110.0,
-"text": "zwei Gleise 16 px aufeinander"
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 9,
-"knoten_plan": 5,
+"gleise": 8,
+"knoten_plan": 4,
 "dkw_plan": 0,
 "knoten_osm": 5,
 "versatz_y": 0.0,
-"netz_auf_plan": 1.0
+"netz_auf_plan": 0.91
 }
 }
