@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 218 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 102; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 basel, SP2 bern, SP2 solothurn)",
+ "zusammenfassung": "Topologie offen 220 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 100; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern)",
  "seit": "672049a",
  "geeicht": [
   "GE",
@@ -26,7 +26,7 @@
  ],
  "je_plan": {
   "aarau": {
-   "offen": 8,
+   "offen": 9,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -76,7 +76,7 @@
    "falsch": 0
   },
   "solothurn": {
-   "offen": 29,
+   "offen": 30,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -180,9 +180,9 @@
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": true,
+  "solothurn": false,
   "szu__zurich_giesshubel": false,
-  "thun": true,
+  "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
   "zofingen": true
@@ -2057,16 +2057,6 @@
    "bahnhof": null
   },
   {
-   "schluessel": "aarau:GGk:878:307",
-   "plan": "aarau",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 4.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 878.1,
-   "y": 306.8,
-   "bahnhof": null
-  },
-  {
    "schluessel": "konolfingen:GGk:609:235",
    "plan": "konolfingen",
    "regel": "GGk",
@@ -2087,16 +2077,6 @@
    "bahnhof": null
   },
   {
-   "schluessel": "solothurn:GGk:863:270",
-   "plan": "solothurn",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 3.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": 863.1,
-   "y": 269.6,
-   "bahnhof": null
-  },
-  {
    "schluessel": "zofingen:GGk:343:134",
    "plan": "zofingen",
    "regel": "GGk",
@@ -2108,11 +2088,6 @@
   }
  ],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "aarau",
-   "text": "HT schlechter als veröffentlicht: HT5 9→17"
-  },
   {
    "sperre": "SP2",
    "plan": "basel",
@@ -2132,11 +2107,6 @@
    "sperre": "SP2",
    "plan": "bern",
    "text": "HT schlechter als veröffentlicht: HT1 0→5, HT2 0→10, HT4 0→1, HT5 0→79"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "solothurn",
-   "text": "HT schlechter als veröffentlicht: HT5 14→26"
   }
  ],
  "sp_freigegeben": [],

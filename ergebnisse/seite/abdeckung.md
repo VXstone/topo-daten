@@ -37,7 +37,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | jxpf | region_vereina |  | 101.9 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 49.6 | Zwischengerade? |
 | · | k4qi | region_mob |  | 176.3 | Stumpen? |
-| · | ldor | aarau |  | 141.0 | was ist das für ein Gleis |
+| · | ldor | aarau |  | 122.6 | was ist das für ein Gleis |
 | · | ldwo | mob__zweisimmen |  | 86.2 | Versatz? |
 | ✓ | lhm4 | aarau | VB1 | 4.8 | Stummel richtige Seite? |
 | · | lld9 | olten |  | 119.8 | Anschlussgleise südlich Olten |
@@ -60,4 +60,4 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | wyu2 | region_mob |  | 260.5 | dieser Perron? |
 | ✓ | xke0 | solothurn | MZ | 25.3 | Zwischengerade, doppelter Abstand |
 | ✓ | z6f2 | konolfingen | MX | 21.0 | DKW? |
-| ✓ | zcz3 | solothurn | G7, MX | 18.0 | nicht verbunden |
+| ✓ | zcz3 | solothurn | G7, MX, VB2 | 18.0 | nicht verbunden |

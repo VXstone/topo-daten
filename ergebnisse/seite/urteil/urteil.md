@@ -1,17 +1,15 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 218 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 102; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 basel, SP2 bern, SP2 solothurn)
+Topologie offen 220 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 100; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | aarau | HT schlechter als veröffentlicht: HT5 9→17 |
 | SP2 | basel | G0 schlechter als veröffentlicht: GG 21→26 |
 | SP2 | basel | HT schlechter als veröffentlicht: HT1 0→6, HT2 0→19, HT3 0→4, HT4 0→2, HT5 0→167 |
 | SP2 | bern | G0 schlechter als veröffentlicht: GW 1→2, GE 9→22 |
 | SP2 | bern | HT schlechter als veröffentlicht: HT1 0→5, HT2 0→10, HT4 0→1, HT5 0→79 |
-| SP2 | solothurn | HT schlechter als veröffentlicht: HT5 14→26 |
 
 ## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
@@ -103,7 +101,7 @@ Topologie offen 218 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsc
 - bern HT4 (842.8, 110.0) Abzweig zur falschen Seite an Weiche 794609871: Way 64778484 liegt im Plan auf der anderen Seite als in OSM
 - bern HT4 (497.0, 500.7) Abzweig zur falschen Seite an Weiche 794139835: Way 98445139 liegt im Plan auf der anderen Seite als in OSM
 
-## Behoben gegen veröffentlicht: 102
+## Behoben gegen veröffentlicht: 100
 
 - aarau GE (2723.5, 136.4) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px
 - aarau GE (2712.4, 162.8) Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px
@@ -192,12 +190,12 @@ Topologie offen 218 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 80 falsc
 |---|---|---|---|
 | basel | 46 | 0 | 36 |
 | bern | 44 | 2 | 44 |
-| solothurn | 29 | 0 | 0 |
+| solothurn | 30 | 0 | 0 |
 | region | 28 | 2 | 0 |
 | region_mob | 15 | 0 | 0 |
 | region_szu | 10 | 0 | 0 |
 | szu__zurich_giesshubel | 10 | 0 | 0 |
-| aarau | 8 | 0 | 0 |
+| aarau | 9 | 0 | 0 |
 | konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
