@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-17 09:41 UTC",
- "code_commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
+ "erzeugt": "2026-12-17 10:17 UTC",
+ "code_commit": "58f2922095b71371341ebcc42b83bf47833bdbb8",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -103,12 +103,6 @@
    "befunde": "Befunde: {'B': 1, 'F': 1}",
    "optionen": []
   },
-  "allieres": {
-   "name": "Allières",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "chamby": {
    "name": "Chamby",
    "ok": true,
@@ -121,20 +115,26 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "allieres": {
+   "name": "Allières",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "saanen": {
    "name": "Saanen",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
