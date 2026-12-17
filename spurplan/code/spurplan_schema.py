@@ -1578,49 +1578,6 @@ for i, a in enumerate(C):
         diff = np.mean([d_at(a, s) - d_at(b, s) for s in sm])
         if diff > 0: below[i].add(j)
         else: below[j].add(i)
-# REGELN 2.5 (T0 Kreuzungen, 17.12.2026, Basel West): Schrägen zählen bei der Reihenfolge quer mit. Eine Schräge (steiles
-# Stück, im Plan Diagonale zwischen den Ebenen ihrer Endknoten) liegt in Wirklichkeit neben den Gleisen, an denen sie
-# entlangläuft. Liegt sie über ihre ganze Überlappung auf einer Seite einer Kette, liegt diese Kette im Plan auch auf
-# dieser Seite der Ketten an beiden Enden der Schräge – sonst schneidet die gezeichnete Diagonale die Kette ohne OSM-Grund
-# (Basel: Gl. 30/31 stiegen quer durch die Abstellgruppe A, die in Wirklichkeit nördlich daneben liegt). Nur wo die
-# Ketten-Reihenfolge nichts anderes sagt (kein Zyklus), damit Kreuzungen/Überwerfungen wie bisher entschieden werden. Nur Schrägen
-# ≥ 150 m (Fächer, keine Weichenverbindung), nur Endketten, deren Ende ≤ 200 m vor/nach der Kette liegt (Olten Ost 17.12.), und
-# nur als Reparatur: greift nur, wo die Schichtung ohne sie die Kette zwischen die Ebenen der Schräge legt (abgenommene Pläne gleich).
-_kn_c = collections.defaultdict(set)
-for i_, c_ in enumerate(C):
-    for sg_ in c_["segs"]: _kn_c[sg_["nodes"][0]].add(i_); _kn_c[sg_["nodes"][-1]].add(i_)
-_SCHR_RAND, _SCHR_DD = 10.0, 2.5
-_SCHR_KAND = []
-def _erreicht(a, b):                     # liegt b (über Kanten «darunter») unter a?
-    st_, ges_ = [a], {a}
-    while st_:
-        x_ = st_.pop()
-        for y_ in below[x_]:
-            if y_ == b: return True
-            if y_ not in ges_: ges_.add(y_); st_.append(y_)
-    return False
-for sg_ in segs:
-    if sg_["flat"] or sg_["s1"] - sg_["s0"] < 150: continue
-    _e0, _e1 = _kn_c.get(sg_["nodes"][0], set()), _kn_c.get(sg_["nodes"][-1], set())
-    ends_ = _e0 | _e1
-    if not ends_: continue
-    _s_e = {}                                                  # s des Schrägen-Endes, an dem die Endkette hängt
-    for e_ in _e0: _s_e.setdefault(e_, []).append(sg_["s0"] if sg_["p"][0, 0] <= sg_["p"][-1, 0] else sg_["s1"])
-    for e_ in _e1: _s_e.setdefault(e_, []).append(sg_["s1"] if sg_["p"][0, 0] <= sg_["p"][-1, 0] else sg_["s0"])
-    ps_ = sg_["p"][sg_["p"][:, 0].argsort()]
-    for k_, c_ in enumerate(C):
-        if k_ in ends_: continue
-        lo_, hi_ = max(c_["s0"], sg_["s0"] + _SCHR_RAND), min(c_["s1"], sg_["s1"] - _SCHR_RAND)
-        if hi_ - lo_ < 10: continue
-        df_ = np.array([float(np.interp(s, ps_[:, 0], ps_[:, 1])) - d_at(c_, s) for s in np.linspace(lo_, hi_, 9)])
-        if (df_ > _SCHR_DD).any() and (df_ < -_SCHR_DD).any(): continue          # echte Kreuzung/Überwerfung: offen
-        if not (abs(df_) > _SCHR_DD).any(): continue
-        oben_ = (df_ > _SCHR_DD).any()                                            # Schräge über der Kette
-        for e_ in ends_:
-            # nur das Ende, das die Kette in s erreicht (Olten Ost 17.12.: sonst rückt eine Kette über ein fernes Schrägen-Ende)
-            if not any(c_["s0"] - 200 <= se_ <= c_["s1"] + 200 for se_ in _s_e[e_]): continue
-            hi_, lo_ = (e_, k_) if oben_ else (k_, e_)
-            _SCHR_KAND.append((hi_, lo_, k_, frozenset(ends_)))
 lane = {}
 sys.setrecursionlimit(10000)
 def L_(i, stack=()):
@@ -1629,19 +1586,6 @@ def L_(i, stack=()):
     lane[i] = 1 + max((L_(j, stack + (i,)) for j in below[i]), default=-1)
     return lane[i]
 for i in range(len(C)): L_(i)
-# nur eingreifen, wo die Schräge eine Kette quert: liegt die Kette zwischen den Ebenen der Endketten der Schräge (oder auf der
-# falschen Seite), Kante setzen und neu schichten – sonst bleibt alles wie bisher
-_neu = False
-for hi_, lo_, k_, ends_ in _SCHR_KAND:
-    _el = sorted({lane[e] for e in ends_})
-    if len(_el) > 1:                                                         # Schräge zwischen zwei Ebenen: quert nur, was dazwischen liegt
-        if not (_el[0] < lane[k_] < _el[-1]): continue
-    elif lane[hi_] >= lane[lo_]: continue                                    # nur ein Ende mit Kette: liegt schon richtig
-    if lo_ in below[hi_] or _erreicht(lo_, hi_): continue                    # Widerspruch zur Ketten-Reihenfolge: Ketten entscheiden
-    below[hi_].add(lo_); _neu = True
-if _neu:
-    lane = {}
-    for i in range(len(C)): L_(i)
 # Stammgleis (d≈0) als Referenz, Lanes relativ dazu
 for i, c in enumerate(C): c["lane"] = lane[i]
 # Regel 21: Überlappung auf derselben Ebene auflösen (entsteht bei kreuzenden Gleisen / Überwerfungen,
