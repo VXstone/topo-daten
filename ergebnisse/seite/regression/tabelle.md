@@ -1,9 +1,7 @@
-30 Pläne, 8 geändert: 2 falsch, 2 vermutlich besser, 1 Fehler? Topologie, 3 gleichwertig
+30 Pläne, 6 geändert: 2 vermutlich besser, 1 Fehler? Topologie, 3 gleichwertig
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
-| basel | Grosse Knoten | veröffentlicht | -1 | falsch: 36 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G2 0→4, G6 0→3, G7 0→3, GE 13→10, GG 21→26, GP 20→8, GQ 17→3, GS 66→27, T7 5→3, W53 7→3, W56 2→1, W59 3→0, fehler_regel 1→0 (Wunsch-Summe -43) · OSM VA1 13, VA2 5, VB1 7, VB2 20, VC1 4, VD1 25, VD2 5 (kein Alt-Stand) | GS 26 · **GG 26 (Basis 21)** · GQ 3 · GP 8 · GT 3 · GE 10 | **HT1 6 (Basis 0)** · **HT2 19 (Basis 0)** · **HT3 4 (Basis 0)** · **HT4 2 (Basis 0)** · **HT5 167 (Basis 0)** | 2026-12-17T10:12 |
-| bern | Grosse Knoten | veröffentlicht | -1 | falsch: 44 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G2 0→12, G6 0→5, G7 0→4, GE 9→22, GG 25→22, GP 22→14, GQ 9→1, GS 15→14, GW 1→2, T7 7→3, W53 15→8, W56 7→2, W59 2→0, fehler_regel 1→0 (Wunsch-Summe -89) · OSM VA1 9, VA2 2, VB1 6, VB2 11, VD1 23 (kein Alt-Stand) | GS 11 · GG 22 · GQ 1 · GP 14 · **GW 2 (Basis 1)** · GT 2 · **GE 22 (Basis 9)** | **HT1 5 (Basis 0)** · **HT2 10 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 79 (Basis 0)** | 2026-12-17T10:29 |
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 23 | Fehler? Topologie | G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8) | GT 1 | HT1 1 · HT2 1 · HT5 5 | 2026-12-17T05:43 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 5 | gleichwertig |  | GQ 1 | **HT5 2 (Basis 0)** | 2026-11-30T20:23 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 5 | gleichwertig |  | GG 2 | – | 2026-11-30T20:23 |
