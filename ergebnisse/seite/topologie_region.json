@@ -7,7 +7,7 @@
   "strecke": 16,
   "knoten": 2
  },
- "offen": 1,
+ "offen": 0,
  "stellen": [
   {
    "schluessel": "region:HT8b:635800748",
@@ -35,7 +35,8 @@
    "osm": [
     "https://www.openstreetmap.org/node/635800748"
    ],
-   "status": "offen"
+   "status": "ausnahme",
+   "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)"
   }
  ],
  "register": [

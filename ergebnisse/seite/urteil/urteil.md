@@ -1,14 +1,11 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 272 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 271 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
 
-## Behoben gegen veröffentlicht: 4
+## Behoben gegen veröffentlicht: 1
 
-- region_mob HT8b (-460.3, -134.2) Weiche fehlt im Plan: Rougemont–Saanen  an keinem Ort gezeichnet (OSM 6326059659)
-- region_mob HT8b (-5241.1, 1767.6) Weiche fehlt im Plan: Montreux–Vuarennes  an keinem Ort gezeichnet (OSM 8914141694, 8914141697)
-- region_ne HT8b (2139.6, -400.5) Weiche fehlt im Plan: Gümmenen–Kerzers  an keinem Ort gezeichnet (OSM 569100757)
-- region_ne HT8b (-437.6, -694.2) Weiche fehlt im Plan: Neuchâtel–Neuchâtel Vauseyon  an keinem Ort gezeichnet (OSM 1947953719, 11296350764)
+- region HT8b (-16.0, 462.4) Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -37,7 +34,7 @@ Topologie offen 272 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 79 | 0 | 0 |
-| region | 40 | 2 | 0 |
+| region | 39 | 2 | 0 |
 | solothurn | 30 | 0 | 0 |
 | bern | 24 | 0 | 0 |
 | region_mob | 21 | 0 | 0 |

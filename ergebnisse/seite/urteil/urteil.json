@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 272 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
- "seit": "5f4b72c",
+ "zusammenfassung": "Topologie offen 271 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "seit": "021bff1",
  "geeicht": [
   "GE",
   "GGk",
@@ -51,7 +51,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 40,
+   "offen": 39,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -202,7 +202,7 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": true,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -292,43 +292,13 @@
  "neu_pins": [],
  "behoben": [
   {
-   "schluessel": "region_mob:HT8b:6326059659",
-   "plan": "region_mob",
+   "schluessel": "region:HT8b:635800748",
+   "plan": "region",
    "regel": "HT8b",
    "art": "Weichen-Orte",
-   "text": "Weiche fehlt im Plan: Rougemont–Saanen  an keinem Ort gezeichnet (OSM 6326059659)",
-   "x": -460.3,
-   "y": -134.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:HT8b:8914141694",
-   "plan": "region_mob",
-   "regel": "HT8b",
-   "art": "Weichen-Orte",
-   "text": "Weiche fehlt im Plan: Montreux–Vuarennes  an keinem Ort gezeichnet (OSM 8914141694, 8914141697)",
-   "x": -5241.1,
-   "y": 1767.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:HT8b:569100757",
-   "plan": "region_ne",
-   "regel": "HT8b",
-   "art": "Weichen-Orte",
-   "text": "Weiche fehlt im Plan: Gümmenen–Kerzers  an keinem Ort gezeichnet (OSM 569100757)",
-   "x": 2139.6,
-   "y": -400.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:HT8b:1947953719",
-   "plan": "region_ne",
-   "regel": "HT8b",
-   "art": "Weichen-Orte",
-   "text": "Weiche fehlt im Plan: Neuchâtel–Neuchâtel Vauseyon  an keinem Ort gezeichnet (OSM 1947953719, 11296350764)",
-   "x": -437.6,
-   "y": -694.2,
+   "text": "Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)",
+   "x": -16.0,
+   "y": 462.4,
    "bahnhof": null
   }
  ],

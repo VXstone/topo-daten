@@ -1,12 +1,12 @@
 {
- "offen": 282,
- "ausnahmen": 0,
+ "offen": 281,
+ "ausnahmen": 1,
  "je_art": {
   "lose Enden": 75,
   "Kreuzungen": 125,
   "Gleis auf Gleis": 35,
   "Fahrwege wie OSM": 33,
-  "Weichen-Orte": 14
+  "Weichen-Orte": 13
  },
  "je_regel": {
   "GE": 68,
@@ -18,7 +18,7 @@
   "HT4": 3,
   "HT2": 3,
   "HT3": 1,
-  "HT8b": 4,
+  "HT8b": 3,
   "Pin": 55
  },
  "je_plan": {
@@ -27,7 +27,7 @@
   "bern": 24,
   "konolfingen": 7,
   "mob__montbovon": 1,
-  "region": 43,
+  "region": 42,
   "region_mob": 21,
   "region_ne": 11,
   "region_szu": 12,
@@ -2725,8 +2725,9 @@
      462.4
     ]
    ],
-   "status": "offen",
-   "nr": 171
+   "status": "ausnahme",
+   "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)",
+   "nr": 174
   },
   {
    "schluessel": "region_mob:HT8b:2478231993",
@@ -2746,7 +2747,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 172
+   "nr": 171
   },
   {
    "schluessel": "region_szu:HT8b:81968385",
@@ -2771,7 +2772,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 173
+   "nr": 172
   },
   {
    "schluessel": "region_szu:HT8b:259699992",
@@ -2796,7 +2797,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 174
+   "nr": 173
   },
   {
    "schluessel": "pin:u8yddue4bn5noubh0xxi",
