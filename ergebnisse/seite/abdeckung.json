@@ -1,5 +1,5 @@
 {
- "abgedeckt": 24,
+ "abgedeckt": 25,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -101,13 +101,13 @@
    "text": "Abstellgleise über Streckengleise",
    "abgedeckt": true,
    "regeln": [
-    "G6",
+    "G7",
     "MX",
     "VB2",
     "VC1"
    ],
-   "naechster": 16.1,
-   "naechste_regel": "G6",
+   "naechster": 18.1,
+   "naechste_regel": "G7",
    "plan_da": true
   },
   {
@@ -456,7 +456,7 @@
    "text": "was ist das für ein Gleis",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 124.3,
+   "naechster": 122.6,
    "naechste_regel": "G7",
    "plan_da": true
   },
@@ -504,10 +504,13 @@
    "x": 508.9,
    "y": 94.9,
    "text": "Pfeil andere Seite, Stumpen am Perron",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 132.3,
-   "naechste_regel": "VD1",
+   "abgedeckt": true,
+   "regeln": [
+    "VB2",
+    "VD1"
+   ],
+   "naechster": 20.1,
+   "naechste_regel": "VB2",
    "plan_da": true
   },
   {
@@ -632,13 +635,13 @@
    "text": "Knubbel kurz gerade",
    "abgedeckt": true,
    "regeln": [
-    "G6",
+    "G7",
     "MX",
     "VB2",
     "VC1"
    ],
-   "naechster": 5.9,
-   "naechste_regel": "G6",
+   "naechster": 2.7,
+   "naechste_regel": "G7",
    "plan_da": true
   },
   {

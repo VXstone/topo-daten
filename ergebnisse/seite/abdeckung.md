@@ -1,4 +1,4 @@
-# Hinweis-Abdeckung 24/57
+# Hinweis-Abdeckung 25/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
@@ -10,7 +10,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | 2vxh | mob__chamby | VD1 | 23.2 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MQ | 15.6 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 260.5 | Knubbel, keine Gegen-S-Kurve |
-| ✓ | 3d6h | konolfingen | G6, MX, VB2, VC1 | 16.1 | Abstellgleise über Streckengleise |
+| ✓ | 3d6h | konolfingen | G7, MX, VB2, VC1 | 18.1 | Abstellgleise über Streckengleise |
 | ✓ | 3za5 | region | MZ | 36.9 | 90 Grad, statt 2 Weichen nur eine |
 | · | 4xdm | region |  | 63.8 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MQ | 27.1 | Perron zwischen 4 und 3 |
@@ -37,11 +37,11 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | jxpf | region_vereina |  | 101.9 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 49.6 | Zwischengerade? |
 | · | k4qi | region_mob |  | 176.3 | Stumpen? |
-| · | ldor | aarau |  | 124.3 | was ist das für ein Gleis |
+| · | ldor | aarau |  | 122.6 | was ist das für ein Gleis |
 | · | ldwo | mob__zweisimmen |  | 86.2 | Versatz? |
 | ✓ | lhm4 | aarau | VB1 | 4.8 | Stummel richtige Seite? |
 | · | lld9 | olten |  | 119.8 | Anschlussgleise südlich Olten |
-| · | lotw | mob__chamby |  | 132.3 | Pfeil andere Seite, Stumpen am Perron |
+| ✓ | lotw | mob__chamby | VB2, VD1 | 20.1 | Pfeil andere Seite, Stumpen am Perron |
 | ✓ | mkad | aarau | MF | 38.2 | Meterspur-Perron? |
 | ✓ | mp8h | mob__montreux | MX, VA2 | 13.0 | 90 Grad? |
 | ✓ | obvp | solothurn | G6, VB1, VD1, W1, W2 | 0.7 | 90 Grad Knick? |
@@ -50,7 +50,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | r9xv | aarau |  | 47.9 | Stummel korrekt? |
 | · | rap4 | region_mob |  | 646.3 | Nebengleis nicht fett |
 | ✓ | t6x0 | solothurn | G6, MP, MX, VA1, VB2, W2 | 5.3 | Kreuzung in OSM? |
-| ✓ | tnvp | konolfingen | G6, MX, VB2, VC1 | 5.9 | Knubbel kurz gerade |
+| ✓ | tnvp | konolfingen | G7, MX, VB2, VC1 | 2.7 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 55.3 | DKW? |
 | · | u13h | mob__zweisimmen |  | 84.0 | Stumpen Normalspur? |
 | ✓ | uyue | solothurn | G6, VB2, VD2 | 2.3 | Perron auf Gleis, gerader Knubbel |
