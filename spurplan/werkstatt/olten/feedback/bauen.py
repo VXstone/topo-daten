@@ -225,7 +225,7 @@ for p_ in plans:
     l_ = p_.get("label") or ""
     if l_.startswith(("aus Code", "fest seit")): continue
     m_ = _FEST.search(l_)
-    if p_["key"] in ("basel", "bern") or (p_.get("_zusatz") and m_):
+    if p_.get("_zusatz") and (m_ or p_["key"] in ("basel", "bern")):   # T0 17.12.2026: Basel/Bern aus dem Code (Workflow plaene) = «aus Code»
         p_["label"] = f"fest seit {m_.group(1) if m_ else '?'} · " + l_
     else:
         p_["label"] = "aus Code · " + l_
@@ -312,10 +312,12 @@ for p_ in plans:
         if a_: p_["anker"] = a_
 # REGELN 1.6 (17.12.2026, T0 GGk): einmündende Gleisenden ohne Knubbel – Abschluss für jeden Plan (ein Codeweg)
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "code")); import kappen as _kappen
-_kn = 0
+_kn = _ka = 0
 for p_ in plans:
-    if p_.get("svg"): p_["svg"], _k = _kappen.kuerzen(p_["svg"]); _kn += _k
-print("kappen (REGELN 1.6):", _kn, "Enden gekürzt")
+    if p_.get("svg"):
+        p_["svg"], _a = _kappen.ausrichten(p_["svg"]); _ka += _a        # 17.12. T0 Chat 2: Ende > 1 px neben dem Gleis an den Tangentenpunkt
+        p_["svg"], _k = _kappen.kuerzen(p_["svg"]); _kn += _k
+print("kappen (REGELN 1.6):", _ka, "Enden ausgerichtet,", _kn, "Enden gekürzt")
 for p_ in plans: p_.pop("_zusatz", None)
 out = tpl.replace("/*PLANS*/[]", json.dumps(plans, ensure_ascii=False).replace("</", "<\\/")).replace("{{STAND}}", SEITE_STAND)
 open(os.path.join(HERE, "index.html"), "w").write(out)

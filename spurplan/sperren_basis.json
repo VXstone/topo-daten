@@ -8,6 +8,16 @@
    "auf": 1,
    "daniel": "16.12.2026 21:51",
    "anlass": "Olten–Olten Hammer 635800748 als Ausnahme (TG1 Chat 6)"
+  },
+  {
+   "feld": "override_schluessel",
+   "von": null,
+   "auf": {
+    "basel@repo": 0,
+    "bern@repo": 2
+   },
+   "daniel": "17.12.2026 08:23 (Basel/Bern aus dem Code: ja), 17.12.2026 ~10:45 (Basis-Eintrag: ja)",
+   "anlass": "Basel und Bern neu aus dem Code (T0 Chat 2): Repo-Bahnhöfe ohne Layout-Overrides; Bern nur Meterspur-Datei RBS (meterspur, meterspur_cfg) wie Solothurn"
   }
  ],
  "schalter_ohne_regel": [
@@ -210,7 +220,9 @@
   "schonenwerd@olten": 2,
   "tecknau@olten": 10,
   "wangen_bei_olten@olten": 4,
-  "zofingen@olten": 14
+  "zofingen@olten": 14,
+  "basel@repo": 0,
+  "bern@repo": 2
  },
  "ausnahmen": {
   "hauptgleis": 1,

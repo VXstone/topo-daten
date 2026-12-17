@@ -172,6 +172,131 @@ def kuerzen(svg_text):
     return out, n
 
 
+def ausrichten(svg_text, max_m=15.0):
+    """Gerades Stück über den Anfang einer Ausrundung hinaus (REGELN 1.6, T0 17.12.2026, GGk > 1 px): ein Gleisende liegt 1–4 px
+    neben einem Gleis, dessen Ausrundung die Ecke abschneidet, an der das Ende ansetzt. Läuft das andere Gleis auf der Achse des
+    geraden letzten Stücks in dieselbe Richtung weiter (Tangentenpunkt: Ende des anderen Gleises oder Beginn seines geraden Stücks
+    nach der Ausrundung, Abweichung ≤ 0,35 px quer), wird das Ende auf diesen Punkt gelegt (kürzen oder verlängern, ≤ max_m px).
+    Ist das eigene gerade Stück dafür zu kurz, wird umgekehrt das gerade Ende des anderen Gleises auf dieses Ende gelegt.
+    Danach stossen die Gleise sauber aneinander; sie berühren sich wie vorher (Topologie gleich). Prellböcke, Pfeile, Enden, die
+    schon auf einem Gleis liegen (≤ 1 px), und Enden ohne solche Tangente bleiben unverändert (Befund GGk bleibt)."""
+    try: root = ET.fromstring(svg_text)
+    except ET.ParseError: return svg_text, 0
+    lin, punkte, pfeile, weichen = _lesen(root)
+    if not lin: return svg_text, 0
+    G = [LineString(l["echt"]) for l in lin]
+    baum = STRtree(G)
+    neu = {}; n = 0; belegt = set()
+    kreuz = lambda a_, b_: abs(a_[0] * b_[1] - a_[1] * b_[0])
+    einheit = lambda v_: v_ / np.linalg.norm(v_) if np.linalg.norm(v_) > 1e-9 else None
+    frei_ende = lambda e_: not (any(np.linalg.norm(e_ - p) < 4.5 for p in punkte) or any(np.linalg.norm(e_ - p) < 7 for p in pfeile))
+
+    def end_seg(i_, k_):
+        """letztes gerades Stück am Ende k (Line in Weltkoordinaten) oder None"""
+        l_ = lin[i_]; el = l_["el"]
+        subs = neu[el] if el in neu else [Path(*s_) for s_ in parse_path(el.get("d")).continuous_subpaths()]
+        segs = [s_ for s_ in subs[l_["si"]] if s_.length() >= 0.05]
+        seg = segs[0] if k_ == 0 else segs[-1]
+        if not isinstance(seg, Line): return None
+        M = l_["M"]; tp = lambda z: (M @ np.array([z.real, z.imag, 1.0]))[:2]
+        aussen, innen = (tp(seg.start), tp(seg.end)) if k_ == 0 else (tp(seg.end), tp(seg.start))
+        return aussen, innen
+
+    def setzen(i_, k_, T):
+        l_ = lin[i_]; el = l_["el"]
+        if el not in neu: neu[el] = [Path(*s_) for s_ in parse_path(el.get("d")).continuous_subpaths()]
+        sub = neu[el][l_["si"]]
+        segs = [s_ for s_ in sub if s_.length() >= 0.05]
+        seg = segs[0] if k_ == 0 else segs[-1]
+        Mi = np.linalg.inv(l_["M"]); t_ = Mi @ np.array([T[0], T[1], 1.0]); z = complex(t_[0], t_[1])
+        sub[sub.index(seg)] = Line(z, seg.end) if k_ == 0 else Line(seg.start, z)
+        belegt.add((i_, k_))
+
+    for i, l in enumerate(lin):
+        for k in (0, -1):
+            if (i, k) in belegt: continue
+            e = l["echt"][k]; E = Point(e)
+            if not frei_ende(e): continue
+            nah = [int(j) for j in baum.query(E.buffer(5)) if int(j) != i]
+            if any(G[j].distance(E) <= 1.0 for j in nah): continue
+            if all(lin[j]["w"] < l["w"] - 0.3 for j in nah if G[j].distance(E) <= 4.0): continue   # Dickenwechsel zulässig (REGELN 1.6, wie GGk)
+            es = end_seg(i, k)
+            if es is None: continue
+            u = einheit(es[1] - es[0]); Lu = float(np.linalg.norm(es[1] - es[0]))
+            if u is None or Lu < 1.0: continue
+            best = None; tausch = None
+            for j in nah:
+                if not 1.0 < G[j].distance(E) <= 4.0: continue
+                qj = lin[j]["echt"]
+                for m in range(len(qj) - 1):
+                    for T, R in ((qj[m], qj[m + 1]), (qj[m + 1], qj[m])):      # Punkt T, Richtung von T weiter ins Gleis j
+                        r = einheit(R - T)
+                        if r is None or kreuz(u, r) > 0.1: continue
+                        v = T - e; quer = kreuz(u, v); laengs = float(u @ v)
+                        if quer > 0.35 or abs(laengs) > max_m: continue
+                        ist_ende = (m == 0 and T is qj[0]) or (m == len(qj) - 2 and T is qj[-1])
+                        if not ist_ende and float(r @ u) > -0.9: continue      # innen: j muss von T weg nach aussen weiterlaufen
+                        if laengs <= Lu - 0.5:
+                            if best is None or abs(laengs) < abs(best[1]): best = (T, laengs)
+                        elif ist_ende and (j, 0 if T is qj[0] else -1) not in belegt:
+                            kj = 0 if T is qj[0] else -1
+                            esj = end_seg(j, kj)
+                            if esj is not None and frei_ende(T) and np.linalg.norm(esj[1] - esj[0]) > laengs + 0.5: tausch = (j, kj)
+            if best is not None: setzen(i, k, best[0]); n += 1
+            elif tausch is not None: setzen(tausch[0], tausch[1], e); n += 1
+    # Rest: Ende an einer OSM-Weiche (≤ 8 px), genau ein Gleis 1–2,5 px daneben, das es schon berührt (Striche überlappen):
+    # Ende auf die nächste Stelle der Mittellinie dieses Gleises legen (Ecke einer Ausrundung, an der die Weiche sitzt –
+    # Zofingen, Olten Hammer). Verschiebung ≤ 2,5 px, letztes Stück bleibt (gerade oder Bogen, nur sein Endpunkt wandert).
+    for i, l in enumerate(lin):
+        for k in (0, -1):
+            if (i, k) in belegt: continue
+            e = l["echt"][k]; E = Point(e)
+            if not frei_ende(e) or not any(np.linalg.norm(e - w_) <= 8.0 for w_ in weichen): continue
+            nah = [int(j) for j in baum.query(E.buffer(5)) if int(j) != i and G[int(j)].distance(E) <= 4.0]
+            if len(nah) != 1: continue
+            j = nah[0]; d_ = G[j].distance(E)
+            if l["w"] > lin[j]["w"] + 0.3: continue                                              # Dickenwechsel
+            if not 1.0 < d_ <= min(2.5, (l["w"] + lin[j]["w"]) / 2 + 0.3): continue
+            qj = lin[j]["echt"]
+            if min(np.linalg.norm(e - qj[0]), np.linalg.norm(e - qj[-1])) <= 1.5: continue     # Stoss
+            if not _knubbel(e, i, l["w"], G, lin, baum, G[i]): continue                  # nur wo die Kappe sichtbar heraussticht (GGk)
+            T = np.array(G[j].interpolate(G[j].project(E)).coords[0])
+            el = l["el"]
+            if el not in neu: neu[el] = [Path(*s_) for s_ in parse_path(el.get("d")).continuous_subpaths()]
+            sub = neu[el][l["si"]]
+            segs = [s_ for s_ in sub if s_.length() >= 0.05]
+            seg = segs[0] if k == 0 else segs[-1]
+            if seg.length() < 1.5 * d_: continue
+            Mi = np.linalg.inv(l["M"]); t_ = Mi @ np.array([T[0], T[1], 1.0]); z = complex(t_[0], t_[1])
+            innen = seg.end if k == 0 else seg.start; aussen = seg.start if k == 0 else seg.end
+            if ((innen - z) * (innen - aussen).conjugate()).real <= 0.5 * abs(innen - aussen) ** 2: continue   # Stück bleibt gleich gerichtet, ≥ halbe Länge
+            if isinstance(seg, Line): ns = Line(z, seg.end) if k == 0 else Line(seg.start, z)
+            else:
+                pk = list(seg.bpoints()); pk[0 if k == 0 else -1] = z
+                ns = type(seg)(*pk)
+            sub[sub.index(seg)] = ns; belegt.add((i, k)); n += 1
+    if not n: return svg_text, 0
+    return _ersetzen(svg_text, root, neu), n
+
+
+def _ersetzen(out, root, neu):
+    """nur d der geänderten Pfade ersetzen (k-tes Vorkommen eines d-Textes = k-tes Element mit diesem d in Dokumentreihenfolge)"""
+    reihen = {}
+    for el in root.iter():
+        d = el.get("d")
+        if d is not None: reihen.setdefault(d, []).append(el)
+    for d, els in reihen.items():
+        if not any(e in neu for e in els): continue
+        teile = out.split(f'd="{d}"')
+        if len(teile) - 1 != len(els): continue                                          # Text weicht ab: nicht anfassen
+        stuecke = [teile[0]]
+        for e, rest in zip(els, teile[1:]):
+            dn = d if e not in neu else " ".join(p.d() for p in neu[e])
+            stuecke.append(f'd="{dn}"' + rest)
+        out = "".join(stuecke)
+    return out
+
+
 if __name__ == "__main__":
     s = open(sys.argv[1]).read()
     o, n = kuerzen(s)
