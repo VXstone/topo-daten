@@ -1,0 +1,469 @@
+{
+"plan": "bern",
+"befunde": [
+{
+"regel": "VA1",
+"x": 274.9,
+"y": 354.8,
+"text": "OSM-DKW 2045814770 im Plan nicht als DKW gezeichnet",
+"osm": 2045814770
+},
+{
+"regel": "VA1",
+"x": 269.7,
+"y": 354.8,
+"text": "OSM-DKW 733561780 im Plan nicht als DKW gezeichnet",
+"osm": 733561780
+},
+{
+"regel": "VA1",
+"x": 861.5,
+"y": 158.0,
+"text": "OSM-DKW 794609644 im Plan nicht als DKW gezeichnet",
+"osm": 794609644
+},
+{
+"regel": "VA1",
+"x": 848.1,
+"y": 450.8,
+"text": "OSM-DKW 794609746 im Plan nicht als DKW gezeichnet",
+"osm": 794609746
+},
+{
+"regel": "VA1",
+"x": 893.8,
+"y": 522.8,
+"text": "OSM-DKW 794609901 im Plan nicht als DKW gezeichnet",
+"osm": 794609901
+},
+{
+"regel": "VA1",
+"x": 1036.0,
+"y": 450.8,
+"text": "OSM-DKW 794609912 im Plan nicht als DKW gezeichnet",
+"osm": 794609912
+},
+{
+"regel": "VA1",
+"x": 913.4,
+"y": 291.2,
+"text": "OSM-DKW 794609893 im Plan nicht als DKW gezeichnet",
+"osm": 794609893
+},
+{
+"regel": "VA1",
+"x": 228.5,
+"y": 378.8,
+"text": "OSM-DKW 733561804 im Plan nicht als DKW gezeichnet",
+"osm": 733561804
+},
+{
+"regel": "VA1",
+"x": 914.9,
+"y": 158.0,
+"text": "OSM-DKW 794609685 im Plan nicht als DKW gezeichnet",
+"osm": 794609685
+},
+{
+"regel": "VA2",
+"x": 885.8,
+"y": 450.2,
+"text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
+},
+{
+"regel": "VA2",
+"x": 937.4,
+"y": 523.4,
+"text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
+},
+{
+"regel": "VB1",
+"x": 1037.9,
+"y": 570.8,
+"text": "OSM-Weiche 794609741 ohne Abzweig im Plan",
+"osm": 794609741
+},
+{
+"regel": "VB1",
+"x": 607.1,
+"y": 570.8,
+"text": "OSM-Weiche 794139824 ohne Abzweig im Plan",
+"osm": 794139824
+},
+{
+"regel": "VB1",
+"x": 643.3,
+"y": 134.0,
+"text": "OSM-Weiche 794139644 ohne Abzweig im Plan",
+"osm": 794139644
+},
+{
+"regel": "VB1",
+"x": 1177.7,
+"y": 450.8,
+"text": "OSM-Weiche 794609850 ohne Abzweig im Plan",
+"osm": 794609850
+},
+{
+"regel": "VB1",
+"x": 975.2,
+"y": 254.0,
+"text": "OSM-Weiche 794609910 ohne Abzweig im Plan",
+"osm": 794609910
+},
+{
+"regel": "VB1",
+"x": 1379.3,
+"y": 426.8,
+"text": "OSM-Weiche 794609722 ohne Abzweig im Plan",
+"osm": 794609722
+},
+{
+"regel": "VB2",
+"x": 982.5,
+"y": 167.0,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+64778469,
+64778523,
+65596796,
+176625511,
+694975738,
+1294570030,
+1294570031
+],
+"farben": [
+"schwarz"
+]
+},
+{
+"regel": "VB2",
+"x": 846.6,
+"y": 522.8,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+64778454,
+64778512,
+65596797,
+65596821,
+65596823,
+176625510,
+183998871,
+183998873,
+380191359,
+396181880,
+884583189,
+884583190
+],
+"farben": [
+"gruen",
+"schwarz"
+]
+},
+{
+"regel": "VB2",
+"x": 1346.9,
+"y": 291.2,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+49138781,
+64778462,
+64778474,
+64778516,
+65596801,
+65596808,
+65596814,
+318715165,
+378143239,
+1115503299,
+1175258377
+],
+"farben": [
+"gruen",
+"schwarz"
+]
+},
+{
+"regel": "VB2",
+"x": 1528.4,
+"y": 344.1,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+49138782,
+64778462,
+64778474,
+65596808,
+1090311223,
+1115503297,
+1115503298
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
+"x": 1480.7,
+"y": 426.8,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+49138782,
+64778462,
+64778474,
+65596808,
+1090311223,
+1115503297,
+1115503298
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
+"x": 839.5,
+"y": 357.4,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+64648328,
+67736431,
+380191355,
+382914695,
+396181894,
+396181900,
+396181902
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
+"x": 827.1,
+"y": 378.8,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+64648328,
+67736431,
+380191355,
+382914695,
+396181894,
+396181900,
+396181902
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
+"x": 951.7,
+"y": 546.8,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+59716024,
+64778448,
+64778512,
+65596797,
+65596819,
+65596821,
+176625510,
+318715163,
+884583189,
+884583190
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
+"x": 835.3,
+"y": 580.4,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [],
+"farben": [
+"braun"
+]
+},
+{
+"regel": "VB2",
+"x": 250.5,
+"y": 86.0,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+56651949
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
+"x": 609.8,
+"y": 114.9,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+64686625,
+64686676,
+65596804,
+65596805,
+65596812,
+65596813,
+67736435,
+380132131,
+380132132,
+380132134,
+739839091,
+1006432430
+],
+"farben": [
+"schwarz"
+]
+},
+{
+"regel": "VD1",
+"x": 584.0,
+"y": 570.8,
+"text": "zwei Gleise 46 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 417.0,
+"y": 498.8,
+"text": "zwei Gleise 87 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 614.8,
+"y": 122.7,
+"text": "zwei Gleise 16 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 1022.5,
+"y": 291.2,
+"text": "zwei Gleise 28 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 956.7,
+"y": 254.0,
+"text": "zwei Gleise 37 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 906.3,
+"y": 230.0,
+"text": "zwei Gleise 13 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 933.3,
+"y": 227.5,
+"text": "zwei Gleise 33 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 854.8,
+"y": 254.0,
+"text": "zwei Gleise 15 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 815.6,
+"y": 402.8,
+"text": "zwei Gleise 19 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 814.2,
+"y": 546.8,
+"text": "zwei Gleise 17 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 386.4,
+"y": 182.0,
+"text": "zwei Gleise 23 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 486.5,
+"y": 498.8,
+"text": "zwei Gleise 15 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 368.0,
+"y": 206.0,
+"text": "zwei Gleise 14 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 987.7,
+"y": 291.3,
+"text": "zwei Gleise 12 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 1214.5,
+"y": 450.8,
+"text": "zwei Gleise 74 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 848.1,
+"y": 474.8,
+"text": "zwei Gleise 42 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 1387.5,
+"y": 426.8,
+"text": "zwei Gleise 75 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 897.2,
+"y": 291.2,
+"text": "zwei Gleise 32 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 981.5,
+"y": 570.8,
+"text": "zwei Gleise 25 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 244.6,
+"y": 426.8,
+"text": "zwei Gleise 13 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 814.7,
+"y": 498.8,
+"text": "zwei Gleise 17 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 880.1,
+"y": 461.3,
+"text": "zwei Gleise 24 px aufeinander"
+}
+],
+"info": {
+"dkw_osm_unvollstaendig": [
+794609722,
+794609899
+],
+"gleise": 231,
+"knoten_plan": 111,
+"dkw_plan": 15,
+"knoten_osm": 132,
+"versatz_y": 0.0,
+"netz_auf_plan": 0.97
+}
+}

@@ -124,6 +124,492 @@
     "wie": "uic_ref"
    }
   },
+  "BN": {
+   "abk": "BN",
+   "name": "Bern",
+   "bpuic": 8507000,
+   "atlas": [
+    46.948832,
+    7.439131
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "TRAIN",
+   "plaene": [
+    "bern"
+   ],
+   "regionen": [],
+   "linien": [
+    "220",
+    "250",
+    "450"
+   ],
+   "linie_sbb": "220",
+   "km": 0.10552,
+   "osm": {
+    "node": 3081154349,
+    "name": "Bern",
+    "ref": "BN",
+    "uic_ref": "8507000",
+    "railway": "station",
+    "ll": [
+     46.9489092,
+     7.4399554
+    ],
+    "abstand_m": 63,
+    "wie": "uic_ref"
+   },
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "49",
+    "50"
+   ],
+   "gleise_perron_osm": [
+    "1",
+    "10",
+    "12",
+    "13",
+    "2",
+    "21",
+    "22",
+    "23",
+    "24",
+    "3",
+    "4",
+    "49",
+    "5",
+    "50",
+    "6",
+    "7",
+    "8",
+    "9",
+    "A",
+    "B",
+    "BNKF",
+    "F"
+   ]
+  },
+  "BNHB": {
+   "abk": "BNHB",
+   "name": "Bern Henkerbrünnli",
+   "bpuic": 8516765,
+   "atlas": [
+    46.953522,
+    7.438849
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "bern"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "9220",
+   "km": -0.40001,
+   "osm": null,
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "49",
+    "50"
+   ]
+  },
+  "BNVB": {
+   "abk": "BNVB",
+   "name": "Bern Vorbahnhof (Dsta)",
+   "bpuic": 8510364,
+   "atlas": [
+    46.949467,
+    7.426645
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "bern"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "9250",
+   "km": 96.103,
+   "osm": null,
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "49",
+    "50"
+   ]
+  },
+  "BS": {
+   "abk": "BS",
+   "name": "Basel SBB",
+   "bpuic": 8500010,
+   "atlas": [
+    47.547412,
+    7.589563
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "TRAIN",
+   "plaene": [
+    "basel"
+   ],
+   "regionen": [],
+   "linien": [
+    "230",
+    "500",
+    "510",
+    "511",
+    "514"
+   ],
+   "linie_sbb": "510",
+   "km": 142.20294,
+   "osm": {
+    "node": 3080746011,
+    "name": "Basel SBB",
+    "ref": "BS",
+    "uic_ref": "8500010",
+    "railway": "station",
+    "ll": [
+     47.5476225,
+     7.5896417
+    ],
+    "abstand_m": 24,
+    "wie": "uic_ref"
+   },
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "30",
+    "31",
+    "33",
+    "35"
+   ],
+   "gleise_perron_osm": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "18",
+    "19",
+    "2",
+    "20",
+    "3",
+    "30",
+    "31",
+    "33",
+    "35",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "P",
+    "Q",
+    "R",
+    "S"
+   ]
+  },
+  "BSO": {
+   "abk": "BSO",
+   "name": "Basel SBB Ost (Abzw)",
+   "bpuic": 8515387,
+   "atlas": [
+    47.544936,
+    7.59562
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "basel"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "230",
+   "km": 122.46443,
+   "osm": null,
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "30",
+    "31",
+    "33",
+    "35"
+   ]
+  },
+  "BSSS": {
+   "abk": "BSSS",
+   "name": "Basel SBB Süd",
+   "bpuic": 8511070,
+   "atlas": [
+    47.546337,
+    7.58877
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "basel"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "514",
+   "km": 142.1386,
+   "osm": {
+    "node": 3080746011,
+    "name": "Basel SBB",
+    "ref": "BS",
+    "uic_ref": "8500010",
+    "railway": "station",
+    "ll": [
+     47.5476225,
+     7.5896417
+    ],
+    "abstand_m": 157,
+    "wie": "naehe"
+   },
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "30",
+    "31",
+    "33",
+    "35"
+   ]
+  },
+  "BST": {
+   "abk": "BST",
+   "name": "Basel SBB Tiefbahnhof",
+   "bpuic": 8510697,
+   "atlas": [
+    47.547073,
+    7.588753
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "basel"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "9498",
+   "km": 0.005,
+   "osm": {
+    "node": 3080746011,
+    "name": "Basel SBB",
+    "ref": "BS",
+    "uic_ref": "8500010",
+    "railway": "station",
+    "ll": [
+     47.5476225,
+     7.5896417
+    ],
+    "abstand_m": 90,
+    "wie": "naehe"
+   },
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "30",
+    "31",
+    "33",
+    "35"
+   ]
+  },
+  "BSTO": {
+   "abk": "BSTO",
+   "name": "Basel SBB Tiefbahnhof Ost(Vzw)",
+   "bpuic": 8510696,
+   "atlas": [
+    47.544301,
+    7.596874
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "basel"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "9499",
+   "km": 0.001,
+   "osm": null,
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "30",
+    "31",
+    "33",
+    "35"
+   ]
+  },
+  "BSW": {
+   "abk": "BSW",
+   "name": "Basel SBB West (Abzw)",
+   "bpuic": 8515389,
+   "atlas": [
+    47.54619,
+    7.579567
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "basel"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "510",
+   "km": 141.382,
+   "osm": null,
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "30",
+    "31",
+    "33",
+    "35"
+   ]
+  },
   "CABM": {
    "abk": "CABM",
    "name": "Chamby-Musée",
@@ -294,6 +780,42 @@
     "abstand_m": 27,
     "wie": "uic_ref"
    }
+  },
+  "JKLM": {
+   "abk": "JKLM",
+   "name": "Bern JKLM",
+   "bpuic": 8507012,
+   "atlas": [
+    46.948243,
+    7.428895
+   ],
+   "betreiber": "SBB",
+   "verkehrsmittel": "",
+   "plaene": [
+    "bern"
+   ],
+   "regionen": [],
+   "linien": [],
+   "zuordnung": "teil",
+   "linie_sbb": "250",
+   "km": 96.32138,
+   "osm": null,
+   "gleise_perron_sbb": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "12",
+    "13",
+    "49",
+    "50"
+   ]
   },
   "KF": {
    "abk": "KF",
@@ -1491,10 +2013,10 @@
    "fingerabdruck": "4f8ce1df0679",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -1504,10 +2026,10 @@
    "fingerabdruck": "37b7eb2d3988",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_szu": {
    "key": "region_szu",
@@ -1517,10 +2039,56 @@
    "fingerabdruck": "8546350608cc",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
+  },
+  "basel": {
+   "key": "basel",
+   "name": "Basel SBB",
+   "gruppe": "Grosse Knoten",
+   "region": null,
+   "fingerabdruck": "bc2978bf4eca",
+   "quelle": "Repo-Bahnhof",
+   "workflow": "plaene",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
+   "art": "code",
+   "abk": [
+    "BS",
+    "BSTO",
+    "BST",
+    "BSSS",
+    "BSO",
+    "BSW"
+   ],
+   "ort": [
+    47.546427,
+    7.589171
+   ],
+   "veraltet": false
+  },
+  "bern": {
+   "key": "bern",
+   "name": "Bern",
+   "gruppe": "Grosse Knoten",
+   "region": null,
+   "fingerabdruck": "efcbff0aba4c",
+   "quelle": "Repo-Bahnhof",
+   "workflow": "plaene",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
+   "art": "code",
+   "abk": [
+    "BN",
+    "JKLM",
+    "BNVB",
+    "BNHB"
+   ],
+   "ort": [
+    46.949327,
+    7.435644
+   ],
+   "veraltet": false
   },
   "thun": {
    "key": "thun",
@@ -1550,7 +2118,7 @@
    "fingerabdruck": "6a4cd44b8c81",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "KF"
@@ -1559,7 +2127,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "solothurn": {
    "key": "solothurn",
@@ -1569,7 +2137,7 @@
    "fingerabdruck": "b3524a995d89",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "SO",
@@ -1582,7 +2150,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "olten": {
    "key": "olten",
@@ -1733,7 +2301,7 @@
    "fingerabdruck": "94321c17d9e5",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "NE",
@@ -1745,7 +2313,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "murten": {
    "key": "murten",
@@ -1775,7 +2343,7 @@
    "fingerabdruck": "3b0374d4be9d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "CABY",
@@ -1785,7 +2353,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -1795,7 +2363,7 @@
    "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "MTB"
@@ -1804,7 +2372,7 @@
     46.485351,
     7.042027
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montreux": {
    "key": "mob__montreux",
@@ -1814,7 +2382,7 @@
    "fingerabdruck": "435e93ee31b0",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "MX",
@@ -1826,7 +2394,7 @@
     46.435555,
     6.911483
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
@@ -1836,7 +2404,7 @@
    "fingerabdruck": "40f91507287e",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "ZW"
@@ -1845,7 +2413,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -1855,7 +2423,7 @@
    "fingerabdruck": "2403bc0ae7e9",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "KLO"
@@ -1864,7 +2432,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -1874,7 +2442,7 @@
    "fingerabdruck": "43bcddd43eb1",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "SAGL",
@@ -1884,7 +2452,7 @@
     46.764204,
     10.099995
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
@@ -1894,7 +2462,7 @@
    "fingerabdruck": "231c6d321d35",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+   "commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
    "art": "code",
    "abk": [
     "ZGH"
@@ -1903,11 +2471,15 @@
     47.36277,
     8.521659
    ],
-   "veraltet": true
+   "veraltet": false
   }
  },
  "ohne_dienststelle": [],
  "mehrfach": {
+  "bern": [
+   "werkstatt/ne",
+   "bahnhoefe"
+  ],
   "neuchatel": [
    "werkstatt/ne",
    "bahnhoefe"

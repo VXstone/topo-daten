@@ -1,6 +1,6 @@
 # Mass «Doppelspur-Abstand» (REGELN 1.4) – HD
 
-52 Befunde in 10 von 137 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
+61 Befunde in 12 von 139 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
 
 - **aarau** (21)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
@@ -24,6 +24,17 @@
   - HD Doppelspur 1371903485/1515277114 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (92 m parallel)
   - HDz Doppelspur 1371903485/1515277114 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (75 m parallel), Gleis dazwischen [197751777]
   - HD Doppelspur 1419225676/1419225677 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
+- **basel** (2)
+  - HD Doppelspur 179893571/1005890339 (514): 3 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)
+  - HD Doppelspur 179893571/1459546426 (514): 3 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)
+- **bern** (7)
+  - HD Doppelspur 49138780/49138781 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
+  - HD Doppelspur 49138781/318715165 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (57 m parallel)
+  - HD Doppelspur 49138782/65596808 (450): 12 Ebenen auseinander statt 1, kein Perron dazwischen (63 m parallel)
+  - HD Doppelspur 64778469/64778506 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (60 m parallel)
+  - HD Doppelspur 65596801/448160778 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
+  - HD Doppelspur 65596801/1115503299 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
+  - HDz Doppelspur 378151864/1115503299 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel), Gleis dazwischen [448160780]
 - **gorgier_saint_aubin** (1)
   - HD Doppelspur 42761846/42761850 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (55 m parallel)
 - **konolfingen** (1)

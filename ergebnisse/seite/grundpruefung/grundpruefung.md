@@ -1,10 +1,12 @@
 # Grundprüfung G0 (REGELN «Grundprüfung als Sperre») – nur gezeichnete Geometrie
 
-26 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
+28 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 3 | 6 | · | 2 | · | 1 | 3 ↓5 | 24.0 |
+| basel | 26 ↓66 | **26** (Basis 21) | 3 ↓17 | 8 ↓20 | · | 3 ↓4 | 10 ↓13 | 24.0 |
+| bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 14 ↓22 | **2** (Basis 1) | 2 ↓12 | **22** (Basis 9) | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
@@ -35,6 +37,59 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
+- **basel** GG: 21 → 26
+  - 1370.1/302.0: zwei Gleise 84 px aufeinander
+  - 342.1/555.2: zwei Gleise 22 px aufeinander
+  - 404.7/579.2: zwei Gleise 14 px aufeinander
+  - 1395.4/350.0: zwei Gleise 91 px aufeinander
+  - 1786.6/302.0: zwei Gleise 143 px aufeinander
+  - 1612.2/206.0: zwei Gleise 97 px aufeinander
+  - 1601.3/206.0: zwei Gleise 75 px aufeinander
+  - 1627.7/230.0: zwei Gleise 65 px aufeinander
+  - 1450.3/206.0: zwei Gleise 60 px aufeinander
+  - 1828.3/555.2: zwei Gleise 35 px aufeinander
+  - 744.5/460.3: zwei Gleise 23 px aufeinander
+  - 1398.9/579.2: zwei Gleise 44 px aufeinander
+  - 1624.1/278.0: zwei Gleise 72 px aufeinander
+  - 1778.5/206.0: zwei Gleise 74 px aufeinander
+  - 1578.5/206.0: zwei Gleise 121 px aufeinander
+  - 1558.1/254.0: zwei Gleise 26 px aufeinander
+  - 1242.9/507.2: zwei Gleise 21 px aufeinander
+  - 510.1/579.2: zwei Gleise 173 px aufeinander
+  - 1773.1/579.2: zwei Gleise 35 px aufeinander
+  - 1740.5/375.9: zwei Gleise 386 px aufeinander
+  - 362.3/579.2: zwei Gleise 62 px aufeinander
+  - 1448.9/507.2: zwei Gleise 54 px aufeinander
+  - 708.9/208.1: zwei Gleise 166 px aufeinander
+  - 1179.0/555.2: zwei Gleise 38 px aufeinander
+  - 1885.0/278.0: zwei Gleise 27 px aufeinander
+  - 1764.8/232.6: zwei Gleise 105 px aufeinander
+- **bern** GW: 1 → 2
+  - 813.3/402.8: Knick 120° im Gleis
+  - 829.8/580.4: Knick 83° im Gleis
+- **bern** GE: 9 → 22
+  - 531.4/50.6: loses Gleisende, Stück 226 px
+  - 830.7/468.7: loses Gleisende, Stück 13 px
+  - 1244.1/261.1: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 89 px
+  - 314.6/450.8: loses Gleisende, Stück 150 px
+  - 291.7/291.2: loses Gleisende, Stück 27 px
+  - 892.5/141.6: Gleisende 5.1 px neben einem Gleis (Stoss), Stück 27 px
+  - 598.1/78.8: loses Gleisende, Stück 27 px
+  - 660.5/170.5: loses Gleisende, Stück 27 px
+  - 848.1/450.8: loses Gleisende, Stück 146 px
+  - 525.4/1.6: Gleisende 4.7 px neben einem Gleis (Stoss), Stück 210 px
+  - 804.9/590.6: Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
+  - 805.8/594.8: Gleisende 4.3 px neben einem Gleis (Stoss), Stück 22 px
+  - 821.1/580.4: loses Gleisende, Stück 14 px
+  - 838.7/580.4: Gleisende 3.4 px neben einem Gleis (Stoss), Stück 22 px
+  - 294.2/11.3: loses Gleisende, Stück 105 px
+  - 281.0/-4.9: loses Gleisende, Stück 105 px
+  - 581.0/1.6: loses Gleisende, Stück 105 px
+  - 528.5/-89.3: loses Gleisende, Stück 105 px
+  - 559.3/11.9: loses Gleisende, Stück 105 px
+  - 506.8/-79.0: loses Gleisende, Stück 105 px
+  - 527.0/8.0: loses Gleisende, Stück 24 px
+  - 549.6/16.1: Gleisende 5.0 px neben einem Gleis (Stoss), Stück 24 px
 - **region_mob** GT: 0 → 1
   - -3235.4/1254.2: Treppe, Versatz 97.3 px
 - **region_vereina** GS: 1 → 2

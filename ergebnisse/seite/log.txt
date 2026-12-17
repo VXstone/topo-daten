@@ -1,8 +1,8 @@
 44 Felder
 18 Einträge
-Karten: 19 Bahnhofpläne, 119 nur im Regionalplan · FEHLT: basel, bern
-kappen (REGELN 1.6): 18 Enden ausgerichtet, 6 Enden gekürzt
-index.html 3507 KB, 30 Pläne
+Karten: 21 Bahnhofpläne, 119 nur im Regionalplan
+kappen (REGELN 1.6): 26 Enden ausgerichtet, 7 Enden gekürzt
+index.html 3673 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    G6,MX,VB1,VB2,W1,W2       19.2  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,13 +62,17 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX                     18.0  nicht verbunden
-index.html 3513 KB, 31 Pläne
-Topologie-Inventur: offen 137 (Kreuzungen 42, Gleis auf Gleis 11, Weichen-Orte 3, Fahrwege wie OSM 30, lose Enden 51), Ausnahmen 1
-index.html 3549 KB, 32 Pläne
+index.html 3678 KB, 33 Pläne
+Topologie-Inventur: offen 229 (Kreuzungen 82, Gleis auf Gleis 18, Weichen-Orte 3, Fahrwege wie OSM 43, lose Enden 83), Ausnahmen 1
+index.html 3735 KB, 34 Pläne
+Regelprüfung basel [Errno 2] No such file or directory: '/tmp/tmpa6nt29o1/r.json'
+Regelprüfung bern [Errno 2] No such file or directory: '/tmp/tmpfg4gjw3x/r.json'
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region_szu                   veröffentlicht                      1 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: schlechter?; GE 6→7
 wirkung                      veröffentlicht                      0 Stellen  gleichwertig  
+basel                        veröffentlicht                     -1 Stellen  falsch: 36 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 0→4, G6 0→3, G7 0→3, GE 13→10, GG 21→26, GP 20→8, GQ 17→3, GS 66→27, T7 5→3, W53 7→3, W56 2→1, W59 3→0, fehler_regel 1→0 (Wunsch-Summe -43) · OSM VA1 13, VA2 5, VB1 7, VB2 20, VC1 4, VD1 25, VD2 5 (kein Alt-Stand)
+bern                         veröffentlicht                     -1 Stellen  falsch: 44 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 0→13, G6 0→5, G7 0→4, GE 9→22, GG 25→21, GP 22→14, GQ 9→1, GS 15→14, GW 1→2, T7 7→3, W53 15→8, W56 7→2, W59 2→0, fehler_regel 1→0 (Wunsch-Summe -89) · OSM VA1 9, VA2 2, VB1 6, VB2 11, VD1 22 (kein Alt-Stand)
 thun                         Archivbeginn (Abnahme 2026-10-15)    2 Stellen  Topologie offen: 2  Zahlen: gleichwertig
 konolfingen                  veröffentlicht                      1 Stellen  Fehler? Topologie  G2 2→3, G6 0→1, G7 1→0, GE 1→0, VB1 0→1
 solothurn                    veröffentlicht                      1 Stellen  Topologie offen: 29  Zahlen: vermutlich besser; G2 4→5, G7 2→1, VB2 13→12
@@ -81,6 +85,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-Regression: 28 Pläne, 11 geändert {'falsch': 1, 'Topologie offen': 2, 'Fehler? Topologie': 3, 'vermutlich besser': 2, 'gleichwertig': 3}
+Regression: 30 Pläne, 13 geändert {'falsch': 3, 'Topologie offen': 2, 'Fehler? Topologie': 3, 'vermutlich besser': 2, 'gleichwertig': 3}
 Ausnahmen: 860 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 178, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374

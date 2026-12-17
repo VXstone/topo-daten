@@ -1,0 +1,946 @@
+{
+ "zaehl": {
+  "HT1": 5,
+  "HT2": 10,
+  "HT3": 0,
+  "HT4": 1,
+  "HT5": 79,
+  "HT6": 0,
+  "HT7": 0
+ },
+ "befunde": [
+  {
+   "regel": "HT1",
+   "x": 1037.9,
+   "y": 570.8,
+   "text": "OSM-Weiche 794609741 ohne Abzweig im Plan",
+   "osm": 794609741
+  },
+  {
+   "regel": "HT1",
+   "x": 607.1,
+   "y": 570.8,
+   "text": "OSM-Weiche 794139824 ohne Abzweig im Plan",
+   "osm": 794139824
+  },
+  {
+   "regel": "HT1",
+   "x": 643.3,
+   "y": 134.0,
+   "text": "OSM-Weiche 794139644 ohne Abzweig im Plan",
+   "osm": 794139644
+  },
+  {
+   "regel": "HT1",
+   "x": 1177.7,
+   "y": 450.8,
+   "text": "OSM-Weiche 794609850 ohne Abzweig im Plan",
+   "osm": 794609850
+  },
+  {
+   "regel": "HT1",
+   "x": 1379.3,
+   "y": 426.8,
+   "text": "OSM-Weiche 794609722 ohne Abzweig im Plan",
+   "osm": 794609722
+  },
+  {
+   "regel": "HT2",
+   "x": 982.5,
+   "y": 167.0,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    64778469,
+    64778523,
+    65596796,
+    176625511,
+    694975738,
+    1294570030,
+    1294570031
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 846.6,
+   "y": 522.8,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    64778454,
+    64778512,
+    65596797,
+    65596821,
+    65596823,
+    176625510,
+    183998871,
+    183998873,
+    380191359,
+    396181880,
+    884583189,
+    884583190
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 1346.9,
+   "y": 291.2,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    49138781,
+    64778462,
+    64778474,
+    64778516,
+    65596801,
+    65596808,
+    65596814,
+    318715165,
+    378143239,
+    1115503299,
+    1175258377
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 1528.4,
+   "y": 344.1,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    49138782,
+    64778462,
+    64778474,
+    65596808,
+    1090311223,
+    1115503297,
+    1115503298
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 1480.7,
+   "y": 426.8,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    49138782,
+    64778462,
+    64778474,
+    65596808,
+    1090311223,
+    1115503297,
+    1115503298
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 839.5,
+   "y": 357.4,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    64648328,
+    67736431,
+    380191355,
+    382914695,
+    396181894,
+    396181900,
+    396181902
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 827.1,
+   "y": 378.8,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    64648328,
+    67736431,
+    380191355,
+    382914695,
+    396181894,
+    396181900,
+    396181902
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 951.7,
+   "y": 546.8,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    59716024,
+    64778448,
+    64778512,
+    65596797,
+    65596819,
+    65596821,
+    176625510,
+    318715163,
+    884583189,
+    884583190
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 250.5,
+   "y": 86.0,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    56651949
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 609.8,
+   "y": 114.9,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    64686625,
+    64686676,
+    65596804,
+    65596805,
+    65596812,
+    65596813,
+    67736435,
+    380132131,
+    380132132,
+    380132134,
+    739839091,
+    1006432430
+   ]
+  },
+  {
+   "regel": "HT4",
+   "x": 1177.7,
+   "y": 450.8,
+   "text": "Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM",
+   "osm": 794609850,
+   "ways": [
+    64778462,
+    65596808
+   ]
+  },
+  {
+   "regel": "HT5",
+   "x": 1526.7,
+   "y": 328.4,
+   "text": "Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM",
+   "von": "Abgang 450 Langenthal (622292650)",
+   "nach": "Gl. 240",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 271.3,
+   "y": 200.6,
+   "text": "Fahrweg Gl. 199 ↔ Gleisende 793916324 im Plan, nicht in OSM",
+   "von": "Gl. 199",
+   "nach": "Gleisende 793916324",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1228.4,
+   "y": 115.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (254385461) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Abgang 450 Langenthal (254385461)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1228.4,
+   "y": 79.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (487156005) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Abgang 450 Langenthal (487156005)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1228.4,
+   "y": 103.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (622292650) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Abgang 450 Langenthal (622292650)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1228.4,
+   "y": 91.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (622292652) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Abgang 450 Langenthal (622292652)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 655.5,
+   "y": 103.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 10 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 10",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 655.5,
+   "y": 79.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 12 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 12",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 697.3,
+   "y": 55.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 13 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 13",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1089.8,
+   "y": 103.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 130 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 130",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1096.8,
+   "y": 115.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 140 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 140",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1030.3,
+   "y": 79.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 150 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 150",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1053.5,
+   "y": 91.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 160 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 160",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 924.7,
+   "y": 146.4,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 260 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 260",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 404.8,
+   "y": 43.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 299 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 299",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1166.4,
+   "y": 103.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 300 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 300",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 613.4,
+   "y": 67.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 33 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 33",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 867.7,
+   "y": 79.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 350 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 350",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 878.8,
+   "y": 146.4,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 360 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 360",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1166.4,
+   "y": 115.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 400 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 400",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1166.4,
+   "y": 79.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 500 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 500",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1166.4,
+   "y": 91.8,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 600 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. 600",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 980.2,
+   "y": 214.2,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528178)",
+   "nach": "Gl. C30",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1217.5,
+   "y": 121.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (254385461) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Abgang 450 Langenthal (254385461)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1217.5,
+   "y": 85.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (487156005) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Abgang 450 Langenthal (487156005)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1217.5,
+   "y": 109.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (622292650) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Abgang 450 Langenthal (622292650)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1217.5,
+   "y": 97.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (622292652) in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Abgang 450 Langenthal (622292652)",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 644.6,
+   "y": 109.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 10 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 10",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 644.6,
+   "y": 85.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 12 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 12",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 686.4,
+   "y": 61.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 13 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 13",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1079.0,
+   "y": 109.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 130 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 130",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1086.0,
+   "y": 121.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 140 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 140",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1019.4,
+   "y": 85.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 150 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 150",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1042.6,
+   "y": 97.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 160 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 160",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 396.1,
+   "y": 61.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 199 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 199",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 913.8,
+   "y": 151.6,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 260 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 260",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1155.5,
+   "y": 109.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 300 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 300",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 602.5,
+   "y": 73.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 33 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 33",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 856.8,
+   "y": 85.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 350 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 350",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 867.9,
+   "y": 151.6,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 360 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 360",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1155.6,
+   "y": 121.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 400 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 400",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1155.6,
+   "y": 85.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 500 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 500",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1155.6,
+   "y": 97.0,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 600 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. 600",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 969.3,
+   "y": 219.4,
+   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan",
+   "von": "Abgang 220 Gümmenen (708528189)",
+   "nach": "Gl. C30",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 479.3,
+   "y": 438.8,
+   "text": "Fahrweg Abgang 250 Düdingen (708527227) ↔ Gl. 5 in OSM, fehlt im Plan",
+   "von": "Abgang 250 Düdingen (708527227)",
+   "nach": "Gl. 5",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 479.3,
+   "y": 426.8,
+   "text": "Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 5 in OSM, fehlt im Plan",
+   "von": "Abgang 250 Düdingen (733561804)",
+   "nach": "Gl. 5",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1054.3,
+   "y": 170.0,
+   "text": "Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 199 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (254385461)",
+   "nach": "Gl. 199",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1052.1,
+   "y": 158.0,
+   "text": "Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 299 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (254385461)",
+   "nach": "Gl. 299",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1092.7,
+   "y": 260.6,
+   "text": "Fahrweg Abgang 450 Langenthal (254385461) ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (254385461)",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1054.3,
+   "y": 134.0,
+   "text": "Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 199 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (487156005)",
+   "nach": "Gl. 199",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1052.1,
+   "y": 122.0,
+   "text": "Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 299 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (487156005)",
+   "nach": "Gl. 299",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1092.7,
+   "y": 224.6,
+   "text": "Fahrweg Abgang 450 Langenthal (487156005) ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (487156005)",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1054.3,
+   "y": 158.0,
+   "text": "Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 199 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (622292650)",
+   "nach": "Gl. 199",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1052.1,
+   "y": 146.0,
+   "text": "Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 299 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (622292650)",
+   "nach": "Gl. 299",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1092.7,
+   "y": 248.6,
+   "text": "Fahrweg Abgang 450 Langenthal (622292650) ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (622292650)",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1054.3,
+   "y": 146.0,
+   "text": "Fahrweg Abgang 450 Langenthal (622292652) ↔ Gl. 199 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (622292652)",
+   "nach": "Gl. 199",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1052.1,
+   "y": 134.0,
+   "text": "Fahrweg Abgang 450 Langenthal (622292652) ↔ Gl. 299 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (622292652)",
+   "nach": "Gl. 299",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1092.7,
+   "y": 236.6,
+   "text": "Fahrweg Abgang 450 Langenthal (622292652) ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Abgang 450 Langenthal (622292652)",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 479.3,
+   "y": 450.8,
+   "text": "Fahrweg Abgang Lyss (721019952) ↔ Gl. 5 in OSM, fehlt im Plan",
+   "von": "Abgang Lyss (721019952)",
+   "nach": "Gl. 5",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 954.2,
+   "y": 248.6,
+   "text": "Fahrweg Gl. 130 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 130",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 961.2,
+   "y": 260.6,
+   "text": "Fahrweg Gl. 140 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 140",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 894.6,
+   "y": 224.6,
+   "text": "Fahrweg Gl. 150 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 150",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 917.8,
+   "y": 236.6,
+   "text": "Fahrweg Gl. 160 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 160",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 816.8,
+   "y": 359.0,
+   "text": "Fahrweg Gl. 230 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 230",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 743.7,
+   "y": 371.0,
+   "text": "Fahrweg Gl. 240 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 240",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 789.1,
+   "y": 291.2,
+   "text": "Fahrweg Gl. 260 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 260",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1030.8,
+   "y": 248.6,
+   "text": "Fahrweg Gl. 300 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 300",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 754.6,
+   "y": 359.0,
+   "text": "Fahrweg Gl. 330 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 330",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 731.8,
+   "y": 371.0,
+   "text": "Fahrweg Gl. 340 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 340",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 732.0,
+   "y": 224.6,
+   "text": "Fahrweg Gl. 350 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 350",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 743.1,
+   "y": 291.2,
+   "text": "Fahrweg Gl. 360 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 360",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1030.8,
+   "y": 260.6,
+   "text": "Fahrweg Gl. 400 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 400",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 719.9,
+   "y": 359.0,
+   "text": "Fahrweg Gl. 430 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 430",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 376.0,
+   "y": 291.2,
+   "text": "Fahrweg Gl. 49 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 49",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1030.8,
+   "y": 224.6,
+   "text": "Fahrweg Gl. 500 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 500",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1030.8,
+   "y": 236.6,
+   "text": "Fahrweg Gl. 600 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 600",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 519.9,
+   "y": 291.2,
+   "text": "Fahrweg Gl. 9 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. 9",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 844.5,
+   "y": 359.0,
+   "text": "Fahrweg Gl. C30 ↔ Gleisende 793916324 in OSM, fehlt im Plan",
+   "von": "Gl. C30",
+   "nach": "Gleisende 793916324",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 870.1,
+   "y": 316.4,
+   "text": "Fahrweg Gl. C30 ↔ Gleisende 794139624 in OSM, fehlt im Plan",
+   "von": "Gl. C30",
+   "nach": "Gleisende 794139624",
+   "art": "fehlt"
+  },
+  {
+   "regel": "_info",
+   "x": 0,
+   "y": 0,
+   "text": "Fahrwege: 54/54 Ziele im Plan gefunden, OSM 328, Plan 253",
+   "ohne_lage": []
+  }
+ ],
+ "auf_plan": 4,
+ "osm_abgleich": {
+  "VA1": 9,
+  "VA2": 2,
+  "VB1": 6,
+  "VB2": 11,
+  "VD1": 22
+ }
+}

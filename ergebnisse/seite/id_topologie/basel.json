@@ -1,0 +1,107 @@
+{
+ "plan": "basel",
+ "befunde": [
+  {
+   "regel": "GGk",
+   "x": 1899.6,
+   "y": 278.0,
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet"
+  },
+  {
+   "regel": "HT2",
+   "x": 866.1,
+   "y": 277.0,
+   "text": "Einmündung ohne OSM-Verbindung: Way 90122995 × 27290878 (in OSM erst über 235 m verbunden)",
+   "ways": [
+    27290878,
+    90122995
+   ],
+   "stoss": false,
+   "osm_m": 235
+  },
+  {
+   "regel": "GF",
+   "x": 881.5,
+   "y": 374.0,
+   "text": "Stoss ohne OSM-Verbindung: Way 137354588 × 27256068 (in OSM erst über 158 m verbunden)",
+   "ways": [
+    27256068,
+    137354588
+   ],
+   "stoss": true,
+   "osm_m": 158
+  },
+  {
+   "regel": "HT2",
+   "x": 736.6,
+   "y": 460.1,
+   "text": "Einmündung ohne OSM-Verbindung: Way 179690531 × 179666244 (in OSM erst über 205 m verbunden)",
+   "ways": [
+    179666244,
+    179690531
+   ],
+   "stoss": false,
+   "osm_m": 205
+  },
+  {
+   "regel": "GF",
+   "x": 756.2,
+   "y": 460.3,
+   "text": "Stoss ohne OSM-Verbindung: Way 179690531 × 27290878 (in OSM erst über 71 m verbunden)",
+   "ways": [
+    27290878,
+    179690531
+   ],
+   "stoss": true,
+   "osm_m": 71
+  },
+  {
+   "regel": "HT2",
+   "x": 855.2,
+   "y": 254.7,
+   "text": "Einmündung ohne OSM-Verbindung: Way 1195941506 × 179666244 (in OSM erst über 335 m verbunden)",
+   "ways": [
+    179666244,
+    1195941506
+   ],
+   "stoss": false,
+   "osm_m": 335
+  },
+  {
+   "regel": "GF",
+   "x": 331.4,
+   "y": 579.2,
+   "text": "Stoss ohne OSM-Verbindung: Way 27290887 × 638286115 (in OSM erst über 96 m verbunden)",
+   "ways": [
+    27290887,
+    638286115
+   ],
+   "stoss": true,
+   "osm_m": 96
+  },
+  {
+   "regel": "GF",
+   "x": 359.2,
+   "y": 555.2,
+   "text": "Stoss ohne OSM-Verbindung: Way 125155621 × 137354590 (in OSM erst über 63 m verbunden)",
+   "ways": [
+    125155621,
+    137354590
+   ],
+   "stoss": true,
+   "osm_m": 63
+  },
+  {
+   "regel": "HT2",
+   "x": 856.5,
+   "y": 252.4,
+   "text": "Einmündung ohne OSM-Verbindung: Way 182403083 × 179666244 (in OSM erst über 417 m verbunden)",
+   "ways": [
+    179666244,
+    182403083
+   ],
+   "stoss": false,
+   "osm_m": 417
+  }
+ ]
+}

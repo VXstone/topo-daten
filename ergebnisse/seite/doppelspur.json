@@ -326,6 +326,147 @@
   "aarburg_oftringen": [],
   "auvernier": [],
   "avenches": [],
+  "basel": [
+   {
+    "ebenen": [
+     1,
+     4
+    ],
+    "parallel_m": 53,
+    "ref": "514",
+    "regel": "HD",
+    "text": "Doppelspur 179893571/1005890339 (514): 3 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)",
+    "ways": [
+     179893571,
+     1005890339
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     1,
+     4
+    ],
+    "parallel_m": 53,
+    "ref": "514",
+    "regel": "HD",
+    "text": "Doppelspur 179893571/1459546426 (514): 3 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)",
+    "ways": [
+     179893571,
+     1459546426
+    ],
+    "zwischen": []
+   }
+  ],
+  "bern": [
+   {
+    "ebenen": [
+     19,
+     13
+    ],
+    "parallel_m": 41,
+    "ref": "450",
+    "regel": "HD",
+    "text": "Doppelspur 49138780/49138781 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
+    "ways": [
+     49138780,
+     49138781
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     13,
+     6
+    ],
+    "parallel_m": 57,
+    "ref": "450",
+    "regel": "HD",
+    "text": "Doppelspur 49138781/318715165 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (57 m parallel)",
+    "ways": [
+     49138781,
+     318715165
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     17,
+     5
+    ],
+    "parallel_m": 63,
+    "ref": "450",
+    "regel": "HD",
+    "text": "Doppelspur 49138782/65596808 (450): 12 Ebenen auseinander statt 1, kein Perron dazwischen (63 m parallel)",
+    "ways": [
+     49138782,
+     65596808
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     19,
+     13
+    ],
+    "parallel_m": 60,
+    "ref": "450",
+    "regel": "HD",
+    "text": "Doppelspur 64778469/64778506 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (60 m parallel)",
+    "ways": [
+     64778469,
+     64778506
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     6,
+     13
+    ],
+    "parallel_m": 41,
+    "ref": "450",
+    "regel": "HD",
+    "text": "Doppelspur 65596801/448160778 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
+    "ways": [
+     65596801,
+     448160778
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     6,
+     13
+    ],
+    "parallel_m": 41,
+    "ref": "450",
+    "regel": "HD",
+    "text": "Doppelspur 65596801/1115503299 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
+    "ways": [
+     65596801,
+     1115503299
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     19,
+     13
+    ],
+    "parallel_m": 41,
+    "ref": "450",
+    "regel": "HDz",
+    "text": "Doppelspur 378151864/1115503299 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel), Gleis dazwischen [448160780]",
+    "ways": [
+     378151864,
+     1115503299
+    ],
+    "zwischen": [
+     448160780
+    ]
+   }
+  ],
   "bern_brunnen_westside": [],
   "bevaix": [],
   "bole": [],
@@ -965,6 +1106,14 @@
   "avenches": {
    "HD": 0,
    "HDz": 0
+  },
+  "basel": {
+   "HD": 2,
+   "HDz": 0
+  },
+  "bern": {
+   "HD": 6,
+   "HDz": 1
   },
   "bern_brunnen_westside": {
    "HD": 0,
