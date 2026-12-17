@@ -197,5 +197,5 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   /tmp/region_ne, /tmp/spurplan_lauf/<b>, /tmp/spurplan_region/<r> (Regionen nicht vergessen).
 - 20:10 Daniel: «Bern und Basel nicht beheben, aber A». Vereina GS 2 → 3 geprüft: Zeichnung gleich (Klosters Platz, Messverschiebung
   0,5 px; dafür GQ −1, GT −2), Klosters Selfranga Bahnhofplan GS 1 → 0. Regel wieder auf main (5606027), Seite-Lauf ergebnisse 7ed9b49 = v212,
-  Inventur 232 → 218, Urteil wie 14:23 (SP2 Basel/Bern von Daniel hingenommen, Vereina = Messverschiebung). Veröffentlichen v212 wartet auf
-  Daniels Klick (App-Sperre); danach veroeffentlicht.json → 7ed9b49 / 212 nachführen.
+  Inventur 232 → 218, Urteil wie 14:23 (SP2 Basel/Bern von Daniel hingenommen, Vereina = Messverschiebung). 21:47 v212 veröffentlicht (Daniel «ja ersetzen»),
+  veroeffentlicht.json → 7ed9b49 / 212.
