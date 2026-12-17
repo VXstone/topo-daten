@@ -397,6 +397,7 @@ def pruefen(svg, O):
     for (i, k), bs in enden_k.items():
         if any(b["stoss"] for b in bs): continue        # Gelenk zweier Stücke: Kappe liegt auf dem Folgestück
         e = bs[0]["e"]; wA = bs[0]["wA"]
+        if all(b["wB"] < wA - 0.3 for b in bs): continue   # Dickenwechsel (dickes Gleis endet an dünnerem) zulässig, REGELN 1.6 (Daniel 17.12.)
         disc = Point(e).buffer(wA / 2, 32)
         body = P.G[i].buffer(wA / 2, cap_style=2)
         andere = [P.G[j].buffer(P.lin[j]["w"] / 2, 16) for j in (int(x) for x in P.baum.query(Point(e).buffer(wA + 8))) if j != i]

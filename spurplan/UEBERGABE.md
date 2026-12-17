@@ -177,3 +177,5 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Basel/Bern 60°: Ursache = fester Entwurf 2 vom 15.10. (zusatz_plaene.json, nicht aus Code, alte Prüfmarken B/W eingebrannt, «</text<» kaputt);
   47 von 81 GS sind 60°-Diagonalen über Gleise. Nicht im Code lösbar ohne Basel/Bern aus dem Code zu erzeugen – Frage an Daniel.
 - G0-Sperre Altlast unverändert (region_mob GT, region_vereina GS).
+- 08:23 Daniel: Dickenwechsel (dickes Gleis endet an dünnerem) zulässig, GGk zählt ihn nicht mehr (REGELN 1.6, `id_topologie.py`) → GGk 22 → 12
+  (Chamby war nur bei 10-fachem Zoom sichtbar). **Basel und Bern neu aus dem Code erzeugen: ja** – nächster T0-Chat (`schritte.json` T0 «stand»).
