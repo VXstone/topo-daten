@@ -220,6 +220,7 @@ def ausrichten(svg_text, max_m=15.0):
             nah = [int(j) for j in baum.query(E.buffer(5)) if int(j) != i]
             if any(G[j].distance(E) <= 1.0 for j in nah): continue
             if all(lin[j]["w"] < l["w"] - 0.3 for j in nah if G[j].distance(E) <= 4.0): continue   # Dickenwechsel zulässig (REGELN 1.6, wie GGk)
+            if not _knubbel(e, i, l["w"], G, lin, baum, G[i]): continue      # nur sichtbare Kappe (GGk); sonst z. B. gerader Weichenschenkel (Region SZU 546/48)
             es = end_seg(i, k)
             if es is None: continue
             u = einheit(es[1] - es[0]); Lu = float(np.linalg.norm(es[1] - es[0]))
@@ -236,6 +237,10 @@ def ausrichten(svg_text, max_m=15.0):
                         if quer > 0.35 or abs(laengs) > max_m: continue
                         ist_ende = (m == 0 and T is qj[0]) or (m == len(qj) - 2 and T is qj[-1])
                         if not ist_ende and float(r @ u) > -0.9: continue      # innen: j muss von T weg nach aussen weiterlaufen
+                        if laengs > 0.3 and any(G[j].distance(Point(e + u * t_)) > (l["w"] + lin[j]["w"]) / 2
+                                                for t_ in np.linspace(0, laengs, 7)):
+                            continue        # kürzen nur, wo das andere Gleis das weggenommene Stück ganz deckt (sonst ist es ein
+                                            # eigener gerader Schenkel, Region SZU 546/48 – er bleibt)
                         if laengs <= Lu - 0.5:
                             if best is None or abs(laengs) < abs(best[1]): best = (T, laengs)
                         elif ist_ende and (j, 0 if T is qj[0] else -1) not in belegt:
