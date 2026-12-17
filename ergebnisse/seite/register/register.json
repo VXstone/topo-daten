@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
- "seite_commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+ "code_stand": "ebb5866ec2aa75badc59d97f13cd4edae01defe0",
+ "seite_commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1987,7 +1987,7 @@
    "fingerabdruck": "d4da51bed1aa",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2000,7 +2000,7 @@
    "fingerabdruck": "427bf807c0a1",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2013,7 +2013,7 @@
    "fingerabdruck": "4f8ce1df0679",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2023,10 +2023,10 @@
    "name": "Region Vereina (Klosters – Sagliains – Susch)",
    "gruppe": "Region",
    "region": "vereina",
-   "fingerabdruck": "9897c69ead28",
+   "fingerabdruck": "37b7eb2d3988",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2039,7 +2039,7 @@
    "fingerabdruck": "1c6f436e9577",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2066,7 +2066,7 @@
     47.546427,
     7.589171
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "bern": {
    "key": "bern",
@@ -2088,7 +2088,7 @@
     46.949327,
     7.435644
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "thun": {
    "key": "thun",
@@ -2127,7 +2127,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "solothurn": {
    "key": "solothurn",
@@ -2150,7 +2150,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "olten": {
    "key": "olten",
@@ -2160,7 +2160,7 @@
    "fingerabdruck": "9f1c7f365961",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "OL",
@@ -2180,7 +2180,7 @@
    "fingerabdruck": "aa9ba85ea48b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "OLH"
@@ -2199,7 +2199,7 @@
    "fingerabdruck": "d400034aaeb2",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "RTR"
@@ -2218,7 +2218,7 @@
    "fingerabdruck": "a139a603f3af",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "ZF",
@@ -2238,7 +2238,7 @@
    "fingerabdruck": "51e3168d9225",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "AA",
@@ -2313,7 +2313,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "murten": {
    "key": "murten",
@@ -2343,7 +2343,7 @@
    "fingerabdruck": "3b0374d4be9d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "CABY",
@@ -2363,7 +2363,7 @@
    "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "MTB"
@@ -2382,7 +2382,7 @@
    "fingerabdruck": "435e93ee31b0",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "MX",
@@ -2404,7 +2404,7 @@
    "fingerabdruck": "40f91507287e",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "ZW"
@@ -2423,7 +2423,7 @@
    "fingerabdruck": "2403bc0ae7e9",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "KLO"
@@ -2442,7 +2442,7 @@
    "fingerabdruck": "43bcddd43eb1",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "SAGL",
@@ -2462,7 +2462,7 @@
    "fingerabdruck": "231c6d321d35",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
+   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "abk": [
     "ZGH"

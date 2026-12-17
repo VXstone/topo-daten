@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 206 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern, SP2 region_vereina)",
+ "zusammenfassung": "Topologie offen 206 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 basel, SP2 bern)",
  "seit": "ed47eb2",
  "geeicht": [
   "GE",
@@ -178,7 +178,7 @@
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
-  "region_vereina": true,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -521,11 +521,6 @@
    "sperre": "SP2",
    "plan": "bern",
    "text": "HT schlechter als veröffentlicht: HT5 79→92"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_vereina",
-   "text": "G0 schlechter als veröffentlicht: GS 2→3"
   }
  ],
  "sp_freigegeben": [],

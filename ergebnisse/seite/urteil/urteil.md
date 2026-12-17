@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 206 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern, SP2 region_vereina)
+Topologie offen 206 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 basel, SP2 bern)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -9,7 +9,6 @@ Topologie offen 206 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 5 falsch
 | SP2 | basel | G0 schlechter als veröffentlicht: GG 26→27, GQ 3→4, GE 10→12 |
 | SP2 | basel | HT schlechter als veröffentlicht: HT1 6→7, HT3 4→5, HT5 167→168 |
 | SP2 | bern | HT schlechter als veröffentlicht: HT5 79→92 |
-| SP2 | region_vereina | G0 schlechter als veröffentlicht: GS 2→3 |
 
 ## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 

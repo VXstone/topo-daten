@@ -30,7 +30,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | · | fmlk | aarau |  | 79.0 | Zwischengeraden |
 | · | foiy | solothurn |  | 125.7 | Gleis nicht mehr lang (Pfeil) |
-| · | fuyq | region_vereina |  | 222.9 | fettes Gleis endet an Perron/Autoverlad |
+| · | fuyq | region_vereina |  | 222.7 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 341.9 | Symbol Schiebebühne |
 | · | j57v | region |  | 52.7 | Knubbel vom geraden Strang |
 | · | jbs1 | region |  | 58.4 | fehlen Weichen |
