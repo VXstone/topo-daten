@@ -11,7 +11,7 @@
   "9/10 Mittelperron 369.0 [2228, 2159] → 1952 2236 OSM-Perron",
   "geschrieben bern_override.json"
  ],
- "topologie": "{'A': 1, 'B': 18, 'C': 2, 'F': 2}",
+ "topologie": "{'A': 1, 'B': 17, 'C': 2, 'F': 2}",
  "verbindungen_abweichungen": 13,
  "verbindungen": [
   "Gleis 12 West OSM 3 / Plan 0  ABWEICHUNG",
@@ -89,13 +89,6 @@
    "regel": "G2",
    "x": 589.5,
    "y": 78.8,
-   "bahnhof": null,
-   "text": "Weiche ohne Ausrundung (60°)"
-  },
-  {
-   "regel": "G2",
-   "x": 309.7,
-   "y": 291.2,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
@@ -484,12 +477,12 @@
  ],
  "qualitaet": {
   "topo_A": 1,
-  "topo_B": 18,
+  "topo_B": 17,
   "topo_C": 2,
   "topo_D": 0,
   "topo_E": 0,
   "topo_F": 2,
-  "regel_G2": 11,
+  "regel_G2": 10,
   "regel_G6": 5,
   "regel_G7": 4,
   "netz_T10": 4,
@@ -501,7 +494,7 @@
   "netz_F10": 1,
   "netz_A1": 6,
   "boegen_pax": 54,
-  "boegen_alle": 183,
+  "boegen_alle": 184,
   "ruhe_treppen": 3,
   "ruhe_ecken": 0,
   "randabstand": 0
