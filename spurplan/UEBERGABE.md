@@ -179,3 +179,4 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - G0-Sperre Altlast unverändert (region_mob GT, region_vereina GS).
 - 08:23 Daniel: Dickenwechsel (dickes Gleis endet an dünnerem) zulässig, GGk zählt ihn nicht mehr (REGELN 1.6, `id_topologie.py`) → GGk 22 → 12
   (Chamby war nur bei 10-fachem Zoom sichtbar). **Basel und Bern neu aus dem Code erzeugen: ja** – nächster T0-Chat (`schritte.json` T0 «stand»).
+- 08:48 Seite v210 (ergebnisse 672049a): Inventur 250, GGk 12, Urteil «veröffentlichbar», G0-Altlast unverändert.
