@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-16 19:26 UTC",
- "code_commit": "4ae126636b6ed1dd26b07ca68c36a6b0354a07f5",
+ "erzeugt": "2026-12-17 04:22 UTC",
+ "code_commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -287,29 +287,30 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 283,
-  "ergebnis": 83,
+  "ausgang": 311,
+  "ergebnis": 105,
   "drehung": {
    "Lenk im Simmental": 90,
+   "Zweisimmen": -45,
    "Chamby": -60,
    "Montbovon": 30
   },
-  "varianten": 73
+  "varianten": 109
  },
  "netz_lage": 0,
  "topologie_region": {},
- "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 1}, Stellen offen 1 (Counter({'HT8b': 1}))",
+ "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 5,
-  "ecken": 0
+  "treppen": 4,
+  "ecken": 1
  },
  "regeln": {
-  "G2": 18,
+  "G2": 21,
   "G6": 3
  },
  "planrand": 0,
  "lage": {
-  "L2": 3,
+  "L2": 5,
   "L3a": 11
  },
  "kennzahlen": {
@@ -319,37 +320,38 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 18,
+  "regel_G2": 21,
   "regel_G6": 3,
-  "ruhe_treppen": 5,
-  "ruhe_ecken": 0,
+  "ruhe_treppen": 4,
+  "ruhe_ecken": 1,
   "planrand": 0,
-  "lage_L2": 3,
+  "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 115,
+ "unruhe": 137,
  "unruhe_teile": {
-  "regel_G2": 36,
+  "regel_G2": 42,
   "regel_G6": 9,
-  "ruhe_treppen": 40,
-  "lage_L2": 30
+  "ruhe_treppen": 32,
+  "ruhe_ecken": 4,
+  "lage_L2": 50
  },
  "vergleich": {
   "status": "besser",
   "schlechter": {},
   "besser": {
-   "lage_L2": -31,
+   "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -5,
-   "ruhe_ecken": -3,
-   "ruhe_treppen": -5,
+   "regel_G2": -2,
+   "ruhe_ecken": -2,
+   "ruhe_treppen": -6,
    "topo_T6": -3
   },
   "topologie_offen": {},
   "neu": {
    "lage_L3a": 11
   },
-  "unruhe": 115,
+  "unruhe": 137,
   "unruhe_basis": 777
  }
 }

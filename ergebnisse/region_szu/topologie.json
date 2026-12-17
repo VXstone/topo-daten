@@ -1,81 +1,12 @@
 {
  "region": "region_szu",
  "plan": "region.svg",
- "weichen": 35,
+ "weichen": 34,
  "orte": {
   "plan": 31
  },
- "offen": 2,
- "stellen": [
-  {
-   "schluessel": "region_szu:HT8b:81968385",
-   "region": "region_szu",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    81968385,
-    1262541542
-   ],
-   "orte": [],
-   "strecke": "Zürich Selnau–Zürich Giesshübel",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    854.1,
-    96.2
-   ],
-   "lagen": [
-    [
-     854.1,
-     96.2
-    ],
-    [
-     854.1,
-     96.2
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/81968385",
-    "https://www.openstreetmap.org/node/1262541542"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region_szu:HT8b:259699992",
-   "region": "region_szu",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    259699992,
-    370809442
-   ],
-   "orte": [],
-   "strecke": "Zürich Selnau–Zürich Giesshübel",
-   "grund": [
-    "unsicher auf Zürich Selnau–Zürich Giesshübel"
-   ],
-   "lage": [
-    934.7,
-    96.2
-   ],
-   "lagen": [
-    [
-     934.7,
-     96.2
-    ],
-    [
-     940.8,
-     96.2
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/259699992",
-    "https://www.openstreetmap.org/node/370809442"
-   ],
-   "status": "offen"
-  }
- ],
+ "offen": 0,
+ "stellen": [],
  "register": [
   {
    "id": 81966443,
@@ -92,7 +23,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
    "_si": 3,
-   "abstand_strecke_m": 14
+   "abstand_strecke_m": 0
   },
   {
    "id": 81966448,
@@ -109,7 +40,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Saalsporthalle–Abgang 712",
    "_si": 5,
-   "abstand_strecke_m": 3
+   "abstand_strecke_m": 0
   },
   {
    "id": 81967727,
@@ -126,7 +57,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Selnau–Zürich Giesshübel",
    "_si": 0,
-   "abstand_strecke_m": 158
+   "abstand_strecke_m": 4
   },
   {
    "id": 81968385,
@@ -139,13 +70,9 @@
     302411347
    ],
    "hauptgleis": true,
-   "strecke": "Zürich Selnau–Zürich Giesshübel",
-   "_si": 0,
-   "abstand_strecke_m": 5,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
   },
   {
    "id": 81971591,
@@ -264,24 +191,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Selnau–Zürich Giesshübel",
    "_si": 0,
-   "abstand_strecke_m": 8
-  },
-  {
-   "id": 259699992,
-   "lat": 47.3707064,
-   "lon": 8.5244227,
-   "orte": [],
-   "gleise": [
-    110588719
-   ],
-   "hauptgleis": false,
-   "strecke": "Zürich Selnau–Zürich Giesshübel",
-   "_si": 0,
-   "abstand_strecke_m": 7,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Zürich Selnau–Zürich Giesshübel"
-   ]
+   "abstand_strecke_m": 9
   },
   {
    "id": 370809442,
@@ -289,17 +199,12 @@
    "lon": 8.5238244,
    "orte": [],
    "gleise": [
-    9979948,
-    110588719
+    9979948
    ],
    "hauptgleis": true,
-   "strecke": "Zürich Selnau–Zürich Giesshübel",
-   "_si": 0,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Zürich Selnau–Zürich Giesshübel"
-   ]
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
   },
   {
    "id": 685205960,
@@ -384,7 +289,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Selnau–Zürich Giesshübel",
    "_si": 0,
-   "abstand_strecke_m": 61
+   "abstand_strecke_m": 11
   },
   {
    "id": 1260863599,
@@ -401,7 +306,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Selnau–Zürich Giesshübel",
    "_si": 0,
-   "abstand_strecke_m": 134
+   "abstand_strecke_m": 0
   },
   {
    "id": 1260863634,
@@ -435,7 +340,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Selnau–Zürich Giesshübel",
    "_si": 0,
-   "abstand_strecke_m": 37
+   "abstand_strecke_m": 10
   },
   {
    "id": 1260863767,
@@ -482,13 +387,9 @@
     302411348
    ],
    "hauptgleis": true,
-   "strecke": "Zürich Selnau–Zürich Giesshübel",
-   "_si": 0,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "strecke": null,
+   "_si": null,
+   "abstand_strecke_m": 1000000000
   },
   {
    "id": 1263316902,
@@ -505,7 +406,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
    "_si": 3,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 5
   },
   {
    "id": 1263316941,
@@ -522,7 +423,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
    "_si": 3,
-   "abstand_strecke_m": 6
+   "abstand_strecke_m": 5
   },
   {
    "id": 1263316956,
@@ -539,7 +440,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
    "_si": 3,
-   "abstand_strecke_m": 1
+   "abstand_strecke_m": 5
   },
   {
    "id": 1263316974,
@@ -556,7 +457,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
    "_si": 3,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 4
   },
   {
    "id": 1263316982,
@@ -573,7 +474,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Giesshübel–Zürich Saalsporthalle",
    "_si": 3,
-   "abstand_strecke_m": 2
+   "abstand_strecke_m": 0
   },
   {
    "id": 1263355821,
@@ -590,7 +491,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Saalsporthalle–Abgang 712",
    "_si": 5,
-   "abstand_strecke_m": 2
+   "abstand_strecke_m": 3
   },
   {
    "id": 1263355823,
@@ -607,7 +508,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Saalsporthalle–Abgang 712",
    "_si": 5,
-   "abstand_strecke_m": 3
+   "abstand_strecke_m": 0
   },
   {
    "id": 1263381301,
@@ -624,7 +525,7 @@
    "hauptgleis": true,
    "strecke": "Zürich Saalsporthalle–Abgang 712",
    "_si": 5,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 4
   },
   {
    "id": 2205210662,

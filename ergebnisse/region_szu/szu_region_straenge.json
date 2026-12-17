@@ -64,65 +64,6 @@
  },
  "straenge": [
   {
-   "a": "zurich_selnau",
-   "b": "zurich_giesshubel",
-   "knoten": [
-    370809442,
-    4956927785,
-    4956927786,
-    2210287845,
-    4956927789,
-    2210287843,
-    4956927788,
-    1262541537,
-    4956927787,
-    1263316950,
-    301192386,
-    1262541555,
-    301192387,
-    7606012472,
-    1262541561,
-    7606012471,
-    81968817,
-    7606012470,
-    2210287840,
-    7606012469,
-    2210287839,
-    81968819,
-    2210287838,
-    7606012468,
-    81968820,
-    5728001575,
-    7606012467,
-    258319376,
-    1262541535,
-    1262541557,
-    1262541553,
-    1262541572,
-    1262541565,
-    81968823,
-    1262541569,
-    1262541544,
-    2210337339,
-    81968383,
-    81968384,
-    11465303663,
-    11465303660,
-    1262541542
-   ],
-   "ways": [
-    9979948,
-    23838300,
-    302411348
-   ],
-   "laenge": 873.5,
-   "ref": "717",
-   "refs": [
-    "717"
-   ],
-   "spur": "1435"
-  },
-  {
    "a": "uetliberg",
    "b": "ringlikon",
    "knoten": [
@@ -1477,30 +1418,28 @@
   }
  ],
  "strecken": {
-  "zurich_giesshubel|zurich_selnau": {
-   "straenge": [
-    0,
-    2,
-    13
-   ],
-   "gleise": 3,
-   "refs": [
-    "712",
-    "717"
-   ]
-  },
   "ringlikon|uetliberg": {
    "straenge": [
-    1
+    0
    ],
    "gleise": 1,
    "refs": [
     "713"
    ]
   },
+  "zurich_giesshubel|zurich_selnau": {
+   "straenge": [
+    1,
+    12
+   ],
+   "gleise": 2,
+   "refs": [
+    "712"
+   ]
+  },
   "berghof|zurich_triemli": {
    "straenge": [
-    3
+    2
    ],
    "gleise": 1,
    "refs": [
@@ -1509,7 +1448,7 @@
   },
   "berghof|uitikon_waldegg": {
    "straenge": [
-    4
+    3
    ],
    "gleise": 1,
    "refs": [
@@ -1518,7 +1457,7 @@
   },
   "ringlikon|uitikon_waldegg": {
    "straenge": [
-    5
+    4
    ],
    "gleise": 1,
    "refs": [
@@ -1527,7 +1466,7 @@
   },
   "borrweg|zurich_binz": {
    "straenge": [
-    6
+    5
    ],
    "gleise": 1,
    "refs": [
@@ -1536,7 +1475,7 @@
   },
   "borrweg|zurich_friesenberg": {
    "straenge": [
-    7
+    6
    ],
    "gleise": 1,
    "refs": [
@@ -1545,8 +1484,8 @@
   },
   "zurich_giesshubel|zurich_saalsporthalle": {
    "straenge": [
-    8,
-    9
+    7,
+    8
    ],
    "gleise": 2,
    "refs": [
@@ -1555,8 +1494,8 @@
   },
   "_abgang_0|zurich_saalsporthalle": {
    "straenge": [
-    10,
-    11
+    9,
+    10
    ],
    "gleise": 2,
    "refs": [
@@ -1565,7 +1504,7 @@
   },
   "zurich_binz|zurich_giesshubel": {
    "straenge": [
-    12
+    11
    ],
    "gleise": 1,
    "refs": [
@@ -1574,7 +1513,7 @@
   },
   "zurich_schweighof|zurich_triemli": {
    "straenge": [
-    14
+    13
    ],
    "gleise": 1,
    "refs": [
@@ -1583,7 +1522,7 @@
   },
   "zurich_friesenberg|zurich_schweighof": {
    "straenge": [
-    15
+    14
    ],
    "gleise": 1,
    "refs": [

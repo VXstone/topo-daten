@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2026-12-16 19:33 UTC",
- "code_commit": "4ae126636b6ed1dd26b07ca68c36a6b0354a07f5",
+ "erzeugt": "2026-12-17 04:30 UTC",
+ "code_commit": "2f77d0a3823c349ab67d86b2384861538cc948a9",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -68,22 +68,21 @@
   "V1": 0,
   "V2": 0,
   "V3": 0,
-  "S1": 2,
+  "S1": 0,
   "S2": 0,
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 158,
-  "ergebnis": 158,
+  "ausgang": 58,
+  "ergebnis": 58,
   "drehung": {},
   "varianten": 1
  },
  "netz_lage": 0,
  "topologie_region": {
-  "T3": 2,
   "T6": 1
  },
- "topologie_register": "Topologie-Register region_szu: 35 Weichen, Orte {'plan': 31}, Stellen offen 2 (Counter({'HT8b': 2}))",
+ "topologie_register": "Topologie-Register region_szu: 34 Weichen, Orte {'plan': 31}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 3,
   "ecken": 0
@@ -99,12 +98,11 @@
   "L3a": 1
  },
  "kennzahlen": {
-  "topo_T3": 2,
   "topo_T6": 1,
   "verk_V1": 0,
   "verk_V2": 0,
   "verk_V3": 0,
-  "verk_S1": 2,
+  "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
   "perron_P1": 1,
@@ -114,11 +112,9 @@
   "planrand": 0,
   "lage_L3a": 1
  },
- "unruhe": 312,
+ "unruhe": 112,
  "unruhe_teile": {
-  "topo_T3": 100,
   "topo_T6": 50,
-  "verk_S1": 100,
   "perron_P1": 30,
   "regel_G2": 8,
   "ruhe_treppen": 24
