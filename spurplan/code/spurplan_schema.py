@@ -2592,6 +2592,21 @@ for sg in diag:
     g = [sg]
     while g[-1]["id"] in succ: g.append(succ[g[-1]["id"]])
     groups.append(g)
+_ws_eng_n = set()
+def _ws_quer(zug, pts_, a_):
+    """REGELN 2.3 (17.12.): flache Ketten, die ein Polygonzug (s, Ebene) quert, ohne dass die echte Linie sie kreuzt."""
+    zs_ = np.array([z[0] for z in zug], float); zl_ = np.array([z[1] for z in zug], float)
+    pq_ = pts_[pts_[:, 0].argsort()]; n_ = 0
+    for c_ in C:
+        o0_, o1_ = max(c_["s0"], zs_[0]), min(c_["s1"], zs_[-1])
+        if o1_ - o0_ < 1: continue
+        ss_ = np.linspace(o0_, o1_, 25)
+        lz_ = np.interp(ss_, zs_, zl_) - c_["lane"]
+        if not ((lz_ > 0.05).any() and (lz_ < -0.05).any()): continue          # Zug quert die Kette im Plan nicht
+        df_ = np.array([float(np.interp(v, pq_[:, 0], pq_[:, 1])) - d_at(c_, v) for v in ss_])
+        if (df_ > 0.5).any() and (df_ < -0.5).any(): continue                    # kreuzt auch in OSM
+        n_ += 1
+    return n_
 for g in groups:
     a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
     _ng = not any(x["pax"] for x in g)
@@ -2615,12 +2630,31 @@ for g in groups:
         # muss sie genau dort durch -> Polygonzug durch die echten Weichenpunkte
         anchors = [(sa, la)] + [(sg_["s0"], home[sg_["nodes"][0]]) for sg_ in g[1:]
                                 if thr(sg_["nodes"][0])] + [(sb, lb)]
+        # REGELN 2.3 (T0 Kreuzungen, 17.12.2026, Solothurn Ost): passt die Weichenstrasse nicht in ihren Abschnitt (die
+        # Standardfigur bräuchte mehr Platz als zwischen ihren Enden ist), wird sie nicht vor ihren Anfang gezogen – dort
+        # stiege sie durch Gleise, an denen sie in OSM vorbeiläuft. Sie läuft dann als Polygonzug durch ihre Zwischenknoten,
+        # jeder auf der Ebene, die seine echte Lage zwischen den Gleisen am Ort ergibt (gleiche Seite wie in OSM). Nicht an
+        # Gruppen, die am Planrand abgeschnitten sind (dort zählt die Lage am Rand nicht, Solothurn 421 West), und nur für
+        # Nebengleis-Weichenstrassen (Hauptgleis-Schrägen bleiben Standardfigur; Basel West wurde damit unruhiger).
+        if (len(anchors) == 2 and g[0]["anchor"] is None and la != lb and not (g[0]["cut0"] or g[-1]["cut1"]) and _ng
+                and abs(LY(lb) - LY(la)) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"] > Xm(sb) - Xm(sa) + 0.5):
+            _zw = [(sg_["s0"], lane_guess(*SD[sg_["nodes"][0]])) for sg_ in g[1:]]
+            _seq = [la] + [l_ for _, l_ in _zw] + [lb]
+            _auf = lb > la
+            _np_ = abs(LY(lb) - LY(la)) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"]
+            _e1 = Xm_inv(Xm(sb) - _np_) if Xm_inv(Xm(d0) + _np_) > sb else d0
+            _std = [(sa, la), (max(_e1, sa), la), (min(Xm_inv(Xm(_e1) + _np_), sb), lb), (sb, lb)]
+            _neu = [(sa, la)] + _zw + [(sb, lb)]
+            if (all((y_ >= x_ - 0.05) if _auf else (y_ <= x_ + 0.05) for x_, y_ in zip(_seq, _seq[1:]))
+                    and _ws_quer(_neu, pts, a) < _ws_quer(_std, pts, a)):          # nur als Reparatur: weniger Kreuzungen ohne OSM-Grund
+                anchors = _neu
+                for sg_, (_, l_) in zip(g[1:], _zw): home[sg_["nodes"][0]] = l_; _ws_eng_n.add(sg_["nodes"][0])
         if len(anchors) > 2:
             for sg_ in g: sg_["anchors"] = anchors
             A_s = [x[0] for x in anchors]; A_l = [x[1] for x in anchors]
             for sg_ in g[1:]:
                 m = sg_["nodes"][0]
-                if not thr(m): home[m] = float(np.interp(Xm(sg_["s0"]), [Xm(v) for v in A_s], A_l))
+                if not thr(m) and m not in _ws_eng_n: home[m] = float(np.interp(Xm(sg_["s0"]), [Xm(v) for v in A_s], A_l))
             for sg_ in g: sg_["diag"] = (sa, sb)
         for sg in g:
             if "anchors" not in sg:
