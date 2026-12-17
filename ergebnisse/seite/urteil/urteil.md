@@ -1,28 +1,20 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 250 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 18; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 240 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 10; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
 
-## Behoben gegen veröffentlicht: 18
+## Behoben gegen veröffentlicht: 10
 
-- mob__zweisimmen GGk (781.6, 254.0) Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet
-- region GGk (-756.4, 782.6) Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
-- region GGk (-160.2, 509.3) Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet
-- region_mob GGk (237.5, -2339.7) Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
-- region_ne GGk (353.5, -1507.4) Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
-- rothrist GGk (721.6, 256.4) Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet
-- region_ne Pin (-488.5, -635.7) Hinweis Daniel u8yd: Neuchâtel–Vauseyon: Weichenverbindung zu viel (3 statt 2)
-- region_ne Pin (-1888, 852.9) Hinweis Daniel 0uzf: Colombier–Boudry: nur eine Weichenverbindung
-- region Pin (2140, -436.5) Hinweis Daniel 0k4j: Eppenbergtunnel: Weichen und Stummel schiefgegangen
-- region Pin (-54, 763.7) Hinweis Daniel 3za5: Rothrist Ost: 90°, statt 2 Weichen nur eine
-- region Pin (-77.4, 762) Hinweis Daniel jbs1: Rothrist Ost: Weichen fehlen
-- region Pin (34.7, 924.7) Hinweis Daniel 4xdm: Aarburg: Anschlussgleis P21 zwischen Kriegsschlaufe und Strecke (Reihenfolge der Weichen)
-- region Pin (2610.5, -402.3) Hinweis Daniel ldor: Aarau: Was ist das für ein Gleis?
-- region Pin (2552.6, -535.3) Hinweis Daniel cw2j: Aarau Tunnel: ein Gleis, unter den anderen durch (Werfung)
-- region Pin (-1236.7, 1023.1) Hinweis Daniel ptmf: Überwerfung/Tunnel – Symbol
-- region Pin (-3.5, 472) Hinweis Daniel lld9: südlich Olten: Anschlussgleise, die es in OSM nicht gibt (v178 weg – bitte bestätigen)
-- region Pin (-834.2, 732.4) Hinweis Daniel 1u2n: Rothrist im Regionalplan: 90°, weniger Gleise als im Bahnhofplan (R4)
-- region_vereina Pin (-554.9, -661) Hinweis Daniel wt3y: Klosters Platz: die Doppelspur war mal korrekt vorhanden
+- mob__chamby GGk (501.6, 110.0) Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet
+- mob__zweisimmen GGk (547.8, 158.0) Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet
+- mob__zweisimmen GGk (548.0, 182.0) Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet
+- mob__zweisimmen GGk (490.2, 230.0) Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (139.6, -2298.7) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (146.8, -2291.7) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (143.9, -2260.3) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (73.3, -1079.1) Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet
+- region_vereina GGk (-275.4, -355.3) Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet
+- szu__zurich_giesshubel GGk (392.0, 110.0) Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -54,19 +46,18 @@ Topologie offen 250 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | solothurn | 30 | 0 | 0 |
 | region | 28 | 2 | 0 |
 | bern | 24 | 0 | 0 |
-| region_mob | 19 | 0 | 0 |
+| region_mob | 15 | 0 | 0 |
 | aarau | 13 | 0 | 0 |
-| szu__zurich_giesshubel | 11 | 0 | 0 |
 | region_szu | 10 | 0 | 0 |
+| szu__zurich_giesshubel | 10 | 0 | 0 |
 | konolfingen | 7 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
-| mob__zweisimmen | 5 | 0 | 0 |
 | mob__montreux | 4 | 0 | 0 |
-| region_vereina | 2 | 0 | 0 |
 | thun | 2 | 0 | 0 |
+| mob__zweisimmen | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
-| mob__chamby | 1 | 0 | 0 |
+| region_vereina | 1 | 0 | 0 |
 | olten_hammer | 1 | 0 | 0 |
 | zofingen | 1 | 1 | 0 |
 | rothrist | 1 | 0 | 0 |

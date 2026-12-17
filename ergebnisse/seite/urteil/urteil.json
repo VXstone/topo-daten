@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 250 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 18; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
- "seit": "3df644b",
+ "zusammenfassung": "Topologie offen 240 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 10; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "seit": "1315020",
  "geeicht": [
   "GE",
   "GGk",
@@ -56,7 +56,7 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 19,
+   "offen": 15,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -71,7 +71,7 @@
    "falsch": 0
   },
   "region_vereina": {
-   "offen": 2,
+   "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -81,7 +81,7 @@
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 11,
+   "offen": 10,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -96,17 +96,12 @@
    "falsch": 0
   },
   "mob__zweisimmen": {
-   "offen": 5,
+   "offen": 2,
    "ungeeicht": 0,
    "falsch": 0
   },
   "olten": {
    "offen": 6,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "mob__chamby": {
-   "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -195,17 +190,17 @@
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
-  "mob__zweisimmen": true,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
-  "region_ne": true,
+  "region": false,
+  "region_mob": false,
+  "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
-  "rothrist": true,
+  "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
@@ -291,183 +286,103 @@
  "neu_pins": [],
  "behoben": [
   {
-   "schluessel": "mob__zweisimmen:GGk:782:254",
+   "schluessel": "mob__chamby:GGk:502:110",
+   "plan": "mob__chamby",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 501.6,
+   "y": 110.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "mob__zweisimmen:GGk:548:158",
    "plan": "mob__zweisimmen",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
-   "x": 781.6,
-   "y": 254.0,
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 547.8,
+   "y": 158.0,
    "bahnhof": null
   },
   {
-   "schluessel": "region:GGk:-756:783",
-   "plan": "region",
+   "schluessel": "mob__zweisimmen:GGk:548:182",
+   "plan": "mob__zweisimmen",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": -756.4,
-   "y": 782.6,
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 548.0,
+   "y": 182.0,
    "bahnhof": null
   },
   {
-   "schluessel": "region:GGk:-160:509",
-   "plan": "region",
+   "schluessel": "mob__zweisimmen:GGk:490:230",
+   "plan": "mob__zweisimmen",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": -160.2,
-   "y": 509.3,
+   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 490.2,
+   "y": 230.0,
    "bahnhof": null
   },
   {
-   "schluessel": "region_mob:GGk:238:-2340",
+   "schluessel": "region_mob:GGk:140:-2299",
    "plan": "region_mob",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 237.5,
-   "y": -2339.7,
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 139.6,
+   "y": -2298.7,
    "bahnhof": null
   },
   {
-   "schluessel": "region_ne:GGk:354:-1507",
-   "plan": "region_ne",
+   "schluessel": "region_mob:GGk:147:-2292",
+   "plan": "region_mob",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 353.5,
-   "y": -1507.4,
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 146.8,
+   "y": -2291.7,
    "bahnhof": null
   },
   {
-   "schluessel": "rothrist:GGk:722:256",
-   "plan": "rothrist",
+   "schluessel": "region_mob:GGk:144:-2260",
+   "plan": "region_mob",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet",
-   "x": 721.6,
-   "y": 256.4,
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 143.9,
+   "y": -2260.3,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:u8yddue4bn5noubh0xxi",
-   "plan": "region_ne",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel u8yd: Neuchâtel–Vauseyon: Weichenverbindung zu viel (3 statt 2)",
-   "x": -488.5,
-   "y": -635.7,
+   "schluessel": "region_mob:GGk:73:-1079",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 73.3,
+   "y": -1079.1,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:0uzf2tx36q7rih7tekqo",
-   "plan": "region_ne",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel 0uzf: Colombier–Boudry: nur eine Weichenverbindung",
-   "x": -1888,
-   "y": 852.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:0k4jinypa0yqoixbgsqa",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel 0k4j: Eppenbergtunnel: Weichen und Stummel schiefgegangen",
-   "x": 2140,
-   "y": -436.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:3za5possrk2xb0k94bb1",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel 3za5: Rothrist Ost: 90°, statt 2 Weichen nur eine",
-   "x": -54,
-   "y": 763.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:jbs12ofny2vyq8mel03r",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel jbs1: Rothrist Ost: Weichen fehlen",
-   "x": -77.4,
-   "y": 762,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:4xdm1q0bw47yeso6zkbv",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel 4xdm: Aarburg: Anschlussgleis P21 zwischen Kriegsschlaufe und Strecke (Reihenfolge der Weichen)",
-   "x": 34.7,
-   "y": 924.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:ldork0s4anwq6igtf5f9",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel ldor: Aarau: Was ist das für ein Gleis?",
-   "x": 2610.5,
-   "y": -402.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:cw2juyevx8z26ipfyp3o",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel cw2j: Aarau Tunnel: ein Gleis, unter den anderen durch (Werfung)",
-   "x": 2552.6,
-   "y": -535.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:ptmfnrabcx5mrd7zx25b",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel ptmf: Überwerfung/Tunnel – Symbol",
-   "x": -1236.7,
-   "y": 1023.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:lld9ys5a6ksdz6xxwrcy",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel lld9: südlich Olten: Anschlussgleise, die es in OSM nicht gibt (v178 weg – bitte bestätigen)",
-   "x": -3.5,
-   "y": 472,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:1u2ndwu70jqc3ds85zz4",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel 1u2n: Rothrist im Regionalplan: 90°, weniger Gleise als im Bahnhofplan (R4)",
-   "x": -834.2,
-   "y": 732.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:wt3y6b4l1f74s8afjd4p",
+   "schluessel": "region_vereina:GGk:-275:-355",
    "plan": "region_vereina",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel wt3y: Klosters Platz: die Doppelspur war mal korrekt vorhanden",
-   "x": -554.9,
-   "y": -661,
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": -275.4,
+   "y": -355.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GGk:392:110",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 392.0,
+   "y": 110.0,
    "bahnhof": null
   }
  ],
