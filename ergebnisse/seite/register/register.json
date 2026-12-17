@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "ebb5866ec2aa75badc59d97f13cd4edae01defe0",
- "seite_commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+ "code_stand": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
+ "seite_commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1987,7 +1987,7 @@
    "fingerabdruck": "d4da51bed1aa",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+   "commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2000,7 +2000,7 @@
    "fingerabdruck": "427bf807c0a1",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+   "commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2016,7 +2016,7 @@
    "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -2029,7 +2029,7 @@
    "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_szu": {
    "key": "region_szu",
@@ -2042,7 +2042,7 @@
    "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "basel": {
    "key": "basel",
@@ -2160,7 +2160,7 @@
    "fingerabdruck": "9f1c7f365961",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+   "commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
    "art": "code",
    "abk": [
     "OL",
@@ -2180,7 +2180,7 @@
    "fingerabdruck": "aa9ba85ea48b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+   "commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
    "art": "code",
    "abk": [
     "OLH"
@@ -2199,7 +2199,7 @@
    "fingerabdruck": "d400034aaeb2",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+   "commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
    "art": "code",
    "abk": [
     "RTR"
@@ -2218,7 +2218,7 @@
    "fingerabdruck": "a139a603f3af",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+   "commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
    "art": "code",
    "abk": [
     "ZF",
@@ -2238,7 +2238,7 @@
    "fingerabdruck": "51e3168d9225",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "7521e7bb43881fd137843525646de88ab8b10ea9",
+   "commit": "56060274e201ea6b76e7fae3d8fb7cc1d5b79eb1",
    "art": "code",
    "abk": [
     "AA",
@@ -2353,7 +2353,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -2372,7 +2372,7 @@
     46.485351,
     7.042027
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montreux": {
    "key": "mob__montreux",
@@ -2394,7 +2394,7 @@
     46.435555,
     6.911483
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
@@ -2413,7 +2413,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2432,7 +2432,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2452,7 +2452,7 @@
     46.764204,
     10.099995
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
@@ -2471,7 +2471,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": false
+   "veraltet": true
   }
  },
  "ohne_dienststelle": [],
