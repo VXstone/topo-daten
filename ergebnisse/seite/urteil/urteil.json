@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 240 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 10; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
- "seit": "1315020",
+ "zusammenfassung": "Topologie offen 240 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "seit": "672049a",
  "geeicht": [
   "GE",
   "GGk",
@@ -284,108 +284,7 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "mob__chamby:GGk:502:110",
-   "plan": "mob__chamby",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
-   "x": 501.6,
-   "y": 110.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "mob__zweisimmen:GGk:548:158",
-   "plan": "mob__zweisimmen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
-   "x": 547.8,
-   "y": 158.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "mob__zweisimmen:GGk:548:182",
-   "plan": "mob__zweisimmen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
-   "x": 548.0,
-   "y": 182.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "mob__zweisimmen:GGk:490:230",
-   "plan": "mob__zweisimmen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet",
-   "x": 490.2,
-   "y": 230.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GGk:140:-2299",
-   "plan": "region_mob",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
-   "x": 139.6,
-   "y": -2298.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GGk:147:-2292",
-   "plan": "region_mob",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
-   "x": 146.8,
-   "y": -2291.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GGk:144:-2260",
-   "plan": "region_mob",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
-   "x": 143.9,
-   "y": -2260.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GGk:73:-1079",
-   "plan": "region_mob",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 73.3,
-   "y": -1079.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_vereina:GGk:-275:-355",
-   "plan": "region_vereina",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": -275.4,
-   "y": -355.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GGk:392:110",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet",
-   "x": 392.0,
-   "y": 110.0,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []

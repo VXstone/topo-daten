@@ -1,20 +1,7 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 240 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 10; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 240 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
-
-## Behoben gegen veröffentlicht: 10
-
-- mob__chamby GGk (501.6, 110.0) Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet
-- mob__zweisimmen GGk (547.8, 158.0) Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet
-- mob__zweisimmen GGk (548.0, 182.0) Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet
-- mob__zweisimmen GGk (490.2, 230.0) Knubbel: Gleisende sticht 3.9 px² neben dem Gleis heraus, in das es mündet
-- region_mob GGk (139.6, -2298.7) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
-- region_mob GGk (146.8, -2291.7) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
-- region_mob GGk (143.9, -2260.3) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
-- region_mob GGk (73.3, -1079.1) Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet
-- region_vereina GGk (-275.4, -355.3) Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet
-- szu__zurich_giesshubel GGk (392.0, 110.0) Knubbel: Gleisende sticht 4.6 px² neben dem Gleis heraus, in das es mündet
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
