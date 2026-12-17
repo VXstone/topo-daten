@@ -1,0 +1,285 @@
+{
+ "bahnhof": "basel",
+ "optionen": [
+  "--hauptgleise"
+ ],
+ "sbb_perrons": [
+  "31 Dienstperron 235.0 [1797] → 1468 1828 OSM-Perron",
+  "33/35 Mittelperron 425.0 [1795] → 1392 1817 SBB-Länge, um Bahnhofsmitte",
+  "5/6 Mittelperron 558.0 [1774, 1830, 2089] → 1770 2414 OSM-Perron",
+  "7/8 Mittelperron 556.0 [1795, 2081] → 1769 2305 OSM-Perron",
+  "9/10 Mittelperron 505.0 [2121, 1794, 1780, 2079] → 1770 2276 OSM-Perron",
+  "geschrieben basel_override.json"
+ ],
+ "topologie": "{'A': 1, 'B': 40, 'F': 3}",
+ "verbindungen_abweichungen": 5,
+ "verbindungen": [
+  "Abgang 510 Basel St. Johann (edge y555 x230): ABWEICHUNG",
+  "fehlt im Plan: 230 Delémont (edge y579 x2053)",
+  "fehlt im Plan: 511 Pratteln (side y342 x1729)",
+  "fehlt im Plan: 511 Pratteln (side y499 x1822)",
+  "Abgang 230 Delémont (edge y579 x2053): ABWEICHUNG",
+  "fehlt im Plan: 510 Basel St. Johann (edge y555 x230)",
+  "fehlt im Plan: 510 Basel St. Johann (edge y579 x230)",
+  "Abgang 510 Basel St. Johann (edge y579 x230): ABWEICHUNG",
+  "fehlt im Plan: 230 Delémont (edge y579 x2053)",
+  "fehlt im Plan: 511 Pratteln (side y499 x1822)",
+  "Abgang 511 Pratteln (side y342 x1729): ABWEICHUNG",
+  "fehlt im Plan: 510 Basel St. Johann (edge y555 x230)",
+  "Abgang 511 Pratteln (side y499 x1822): ABWEICHUNG",
+  "fehlt im Plan: 510 Basel St. Johann (edge y555 x230)",
+  "fehlt im Plan: 510 Basel St. Johann (edge y579 x230)"
+ ],
+ "regeln": [
+  {
+   "regel": "G2",
+   "x": 1308.5,
+   "y": 350.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 1738.5,
+   "y": 278.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 1738.5,
+   "y": 278.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G6",
+   "x": 1518.6,
+   "y": 326.0,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 136° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 1517.6,
+   "y": 326.0,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 136° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 1518.6,
+   "y": 350.0,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 44° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G7",
+   "x": 1899.6,
+   "y": 278.0,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 1.8 px"
+  },
+  {
+   "regel": "G7",
+   "x": 1816.9,
+   "y": 203.6,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 2.4 px"
+  },
+  {
+   "regel": "G7",
+   "x": 1814.1,
+   "y": 208.4,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 2.7 px"
+  }
+ ],
+ "planrand": [],
+ "netz": [
+  {
+   "regel": "T10",
+   "x": 1865.2,
+   "y": 549.2,
+   "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 305 m Nebengleis, service=siding) schwarz gezeichnet",
+   "way": 102333997,
+   "gleis": null
+  },
+  {
+   "regel": "D11",
+   "x": 1053.1,
+   "y": 254.0,
+   "text": "Gleisnummer 6 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
+  },
+  {
+   "regel": "D11",
+   "x": 1053.1,
+   "y": 507.2,
+   "text": "Gleisnummer 16 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
+  },
+  {
+   "regel": "D11",
+   "x": 1053.1,
+   "y": 206.0,
+   "text": "Gleisnummer 5 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 30 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 31 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 33 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 35 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref P hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref Q hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref R hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref S hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "W2",
+   "x": 1518.1,
+   "y": 338.0,
+   "text": "S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 1884.2,
+   "y": 555.2,
+   "text": "S-Kurve in der Mitte unter 77° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 796.6,
+   "y": 345.1,
+   "text": "S-Kurve in der Mitte unter 104° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 543.1,
+   "y": 357.6,
+   "text": "S-Kurve in der Mitte unter 105° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 1139.8,
+   "y": 452.6,
+   "text": "S-Kurve in der Mitte unter 79° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 1472.0,
+   "y": 327.0,
+   "text": "Gleisstück unter 144° (nur 0° und 60° erlaubt)"
+  },
+  {
+   "regel": "A1",
+   "x": 1522.9,
+   "y": 280.3,
+   "text": "zwei Gleise nur 2.4 px auseinander über 36 px (Grenze 9.6 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 1381.6,
+   "y": 440.2,
+   "text": "zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 881.2,
+   "y": 296.1,
+   "text": "zwei Gleise nur 12.2 px auseinander über 22 px (Grenze 20 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 823.6,
+   "y": 171.1,
+   "text": "zwei Gleise nur 6.0 px auseinander über 72 px (Grenze 20 px)"
+  }
+ ],
+ "ruhe": [
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 1214.0,
+   "y": 532.2,
+   "versatz": 50.8,
+   "plan": "basel",
+   "text": "basel: Treppe bei x=1214.0, y=532.2"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 1860.2,
+   "y": 265.4,
+   "versatz": 28.7,
+   "plan": "basel",
+   "text": "basel: Treppe bei x=1860.2, y=265.4"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 1139.8,
+   "y": 452.6,
+   "versatz": 76.9,
+   "plan": "basel",
+   "text": "basel: Treppe bei x=1139.8, y=452.6"
+  }
+ ],
+ "qualitaet": {
+  "topo_A": 1,
+  "topo_B": 40,
+  "topo_C": 0,
+  "topo_D": 0,
+  "topo_E": 0,
+  "topo_F": 3,
+  "regel_G2": 3,
+  "regel_G6": 3,
+  "regel_G7": 3,
+  "netz_T10": 1,
+  "netz_D11": 11,
+  "netz_W2": 6,
+  "netz_A1": 4,
+  "boegen_pax": 51,
+  "boegen_alle": 200,
+  "ruhe_treppen": 3,
+  "ruhe_ecken": 0,
+  "randabstand": 0
+ },
+ "ok": true
+}

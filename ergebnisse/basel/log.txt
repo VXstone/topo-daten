@@ -1,0 +1,161 @@
+$ sbb_perrons.py
+0 Dienstperron 197.0 [2231] → 2034 2231 SBB-Länge, um Bahnhofsmitte
+1/2 Mittelperron 230.0 [2272, 2298] → 2098 2312 OSM-Perron
+11/12 Mittelperron 444.0 [1841, 1813, 1766] → 1736 2182 OSM-Perron
+14/15 Mittelperron 413.0 [1988, 1684, 2068, 2070, 1803] → 1674 2082 OSM-Perron
+16/17 Aussenperron 331.0 [1847, 1674, 1801, 1938, 1675] → übersprungen: Gleis 16/17 in OSM bei 2078–2078, SBB-Punkte daneben
+18 Aussenperron 343.0 [1703] → 1662 2129 OSM-Perron
+19/20 Mittelperron 460.0 [1730] → 1671 2129 OSM-Perron
+3/4 Mittelperron 414.0 [1930, 2296, 2270] → 1888 2357 OSM-Perron
+30/31 Mittelperron 572.0 [1798, 1833, 1861] → 1468 1828 OSM-Perron
+31 Dienstperron 235.0 [1797] → 1468 1828 OSM-Perron
+33/35 Mittelperron 425.0 [1795] → 1392 1817 SBB-Länge, um Bahnhofsmitte
+5/6 Mittelperron 558.0 [1774, 1830, 2089] → 1770 2414 OSM-Perron
+7/8 Mittelperron 556.0 [1795, 2081] → 1769 2305 OSM-Perron
+9/10 Mittelperron 505.0 [2121, 1794, 1780, 2079] → 1770 2276 OSM-Perron
+geschrieben basel_override.json
+
+$ spurplan_schema.py --src basel.json --nowarp --hauptgleise
+Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perrons
+R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+G6: 1 Überstand(e) vor Ausrundung gekürzt
+chains 43 lanes 22 segs 246 W 2110 H 709
+
+$ spurplan_warp.py basel
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1735 px -> entzerrt 1784 px
+
+$ spurplan_schema.py --src basel.json --hauptgleise
+Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perrons
+R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+G6: 1 Überstand(e) vor Ausrundung gekürzt
+REGELN 2.10: 3 Stumpfgleis(e) vor dem Schnitt beendet
+chains 43 lanes 22 segs 246 W 2159 H 709
+
+$ spurplan_warp.py basel
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1735 px -> entzerrt 1823 px
+
+$ spurplan_schema.py --src basel.json --hauptgleise
+Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perrons
+R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+chains 43 lanes 22 segs 246 W 2198 H 709
+
+$ spurplan_check.py --src basel.json --out /tmp/spurplan_lauf/_check_basel.svg --hauptgleise
+rung 214px: 31 (way 27290877) / A66 (way 509569722)
+B x=   786 y=  374  Überlagerung 214px: 31 (way 179666244) / A66 (way 509569722)
+B x=   787 y=  374  Überlagerung 42px: siding (way 137354588) / 31 (way 179666244)
+B x=   787 y=  383  Überlagerung 15px: A74 (way 27290881) / A80 (way 396181903)
+B x=   791 y=  366  Überlagerung 115px: 31 (way 27290877) / A55 (way 179690531)
+B x=   791 y=  366  Überlagerung 115px: 31 (way 27290877) / A80 (way 396181903)
+B x=   791 y=  366  Überlagerung 115px: 31 (way 27290877) / A55 (way 1304654220)
+B x=   791 y=  366  Überlagerung 115px: 31 (way 179666244) / A55 (way 179690531)
+B x=   791 y=  366  Überlagerung 115px: 31 (way 179666244) / A80 (way 396181903)
+B x=   791 y=  366  Überlagerung 115px: 31 (way 179666244) / A55 (way 1304654220)
+B x=   796 y=  399  Überlagerung 75px: 30 (way 27290878) / A74 (way 27290881)
+B x=   810 y=  374  Überlagerung 103px: 30 (way 27290878) / siding (way 137354588)
+B x=   810 y=  374  Überlagerung 103px: 30 (way 27290878) / A66 (way 509569722)
+B x=   811 y=  182  Überlagerung 146px: 56 (way 137354615) / 35 (way 179690534)
+B x=   816 y=  278  Überlagerung 22px: A67 (way 90122995) / A55 (way 179690531)
+B x=   817 y=  182  Überlagerung 205px: 33 (way 27290871) / 56 (way 137354615)
+B x=   817 y=  182  Überlagerung 205px: 33 (way 27290876) / 56 (way 137354615)
+B x=   842 y=  278  Überlagerung 324px: 31 (way 27290877) / A67 (way 90122995)
+B x=   842 y=  278  Überlagerung 47px: A67 (way 90122995) / 31 (way 179666244)
+B x=   856 y=  254  Überlagerung 352px: 31 (way 27290877) / siding (way 1006100338)
+B x=   856 y=  254  Überlagerung 352px: 31 (way 27290877) / A67 (way 1195941506)
+B x=   856 y=  254  Überlagerung 352px: 31 (way 179666244) / siding (way 1006100338)
+B x=   856 y=  254  Überlagerung 352px: 31 (way 179666244) / A67 (way 1195941506)
+B x=   866 y=  278  Überlagerung 213px: 30 (way 27290878) / A67 (way 90122995)
+B x=   870 y=  229  Überlagerung 379px: 31 (way 27290877) / A79 (way 182403081)
+B x=   870 y=  229  Überlagerung 379px: 31 (way 179666244) / A79 (way 182403081)
+B x=   879 y=  254  Überlagerung 241px: 30 (way 27290878) / 6 (way 182403083)
+B x=   883 y=  206  Überlagerung 41px: A80 (way 137354621) / 31 (way 179666244)
+B x=   883 y=  206  Überlagerung 407px: 31 (way 27290877) / A80 (way 137354621)
+B x=  1884 y=  278  Überlagerung 159px: B78 (way 102315425) / Gleis (way 180565931)
+B x=  1884 y=  278  Überlagerung 159px: B78 (way 102315425) / Gleis (way 1304230211)
+B x=  1884 y=  278  Überlagerung 159px: Gleis (way 180565335) / Gleis (way 180565931)
+B x=  1884 y=  278  Überlagerung 159px: Gleis (way 180565335) / Gleis (way 1304230211)
+F x=   782 y=  374  Weiche falsch herum: Weichenanfang in OSM A55 (way 179690531), gezeichnet A55 (way 1304654220)
+F x=   831 y=  278  Weiche falsch herum: Weichenanfang in OSM A55 (way 1304654220), gezeichnet A80 (way 396181903)
+F x=  1502 y=  302  Weiche falsch herum: Weichenanfang in OSM siding (way 899275861), gezeichnet siding (way 179634230)
+
+$ spurplan_schema.py --src basel.json --bare --out basel_bare.svg --hauptgleise
+Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perrons
+R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+chains 43 lanes 22 segs 246 W 2198 H 708
+
+Verbindungsprüfung basel: 12 Perrongleise, 8 Abgänge (Personenverkehr)
+  Gleis  1 West OSM 0 / Plan 0  ok
+  Gleis  1 Ost  OSM 0 / Plan 0  ok
+  Gleis  2 West OSM 0 / Plan 0  ok
+  Gleis  2 Ost  OSM 0 / Plan 0  ok
+  Gleis  3 West OSM 0 / Plan 0  ok
+  Gleis  3 Ost  OSM 0 / Plan 0  ok
+  Gleis  4 West OSM 0 / Plan 0  ok
+  Gleis  4 Ost  OSM 0 / Plan 0  ok
+  Gleis  5 West OSM 0 / Plan 0  ok
+  Gleis  5 Ost  OSM 0 / Plan 0  ok
+  Gleis  6 West OSM 0 / Plan 0  ok
+  Gleis  6 Ost  OSM 0 / Plan 0  ok
+  Gleis  7 West OSM 0 / Plan 0  ok
+  Gleis  7 Ost  OSM 0 / Plan 0  ok
+  Gleis  8 West OSM 0 / Plan 0  ok
+  Gleis  8 Ost  OSM 0 / Plan 0  ok
+  Gleis  9 West OSM 0 / Plan 0  ok
+  Gleis  9 Ost  OSM 0 / Plan 0  ok
+  Gleis 10 West OSM 0 / Plan 0  ok
+  Gleis 10 Ost  OSM 0 / Plan 0  ok
+  Gleis 11 West OSM 0 / Plan 0  ok
+  Gleis 11 Ost  OSM 0 / Plan 0  ok
+  Gleis 14 West OSM 0 / Plan 0  ok
+  Gleis 14 Ost  OSM 0 / Plan 0  ok
+  Abgang 510 Basel St. Johann (edge y555 x230): ABWEICHUNG
+        fehlt im Plan: 230 Delémont (edge y579 x2053)
+        fehlt im Plan: 511 Pratteln (side y342 x1729)
+        fehlt im Plan: 511 Pratteln (side y499 x1822)
+  Abgang 230 Delémont (edge y579 x2053): ABWEICHUNG
+        fehlt im Plan: 510 Basel St. Johann (edge y555 x230)
+        fehlt im Plan: 510 Basel St. Johann (edge y579 x230)
+  Abgang 510 Basel St. Johann (edge y579 x230): ABWEICHUNG
+        fehlt im Plan: 230 Delémont (edge y579 x2053)
+        fehlt im Plan: 511 Pratteln (side y499 x1822)
+  Abgang 230 Delémont (edge y603 x2053): ok (2 Ziele)
+  Abgang 500 Sissach (side y278 x1739): ok (0 Ziele)
+  Abgang 511 Pratteln (side y342 x1729): ABWEICHUNG
+        fehlt im Plan: 510 Basel St. Johann (edge y555 x230)
+  Abgang 511 Pratteln (side y499 x1822): ABWEICHUNG
+        fehlt im Plan: 510 Basel St. Johann (edge y555 x230)
+        fehlt im Plan: 510 Basel St. Johann (edge y579 x230)
+  Abgang 500 Sissach (side y222 x1729): ok (0 Ziele)
+→ 5 Abweichungen
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 4
+   x1614 y158  37°
+   x1724 y230  37°
+   x1738 y278  60°
+   x1816 y206  36°
+
+Netzprüfung basel: {'A1': 4, 'D11': 11, 'T10': 1, 'W2': 6}; Durchfahrgleise 1
+  T10  x=1865.2 y=549.2  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 305 m Nebengleis, service=siding) schwarz gezeichnet  (way 102333997)
+  D11  x=1053.1 y=254.0  Gleisnummer 6 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
+  D11  x=1053.1 y=507.2  Gleisnummer 16 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
+  D11  x=1053.1 y=206.0  Gleisnummer 5 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
+  D11  x=None y=None  OSM-Perron ref 30 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref 31 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref 33 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref 35 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref P hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref Q hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref R hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref S hat keine gleichnamige Gleisnummer im Plan
+  W2   x=1518.1 y=338.0  S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)
+  W2   x=1884.2 y=555.2  S-Kurve in der Mitte unter 77° (steiler oder flacher als 60°)
+  W2   x=796.6 y=345.1  S-Kurve in der Mitte unter 104° (steiler oder flacher als 60°)
+  W2   x=543.1 y=357.6  S-Kurve in der Mitte unter 105° (steiler oder flacher als 60°)
+  W2   x=1139.8 y=452.6  S-Kurve in der Mitte unter 79° (steiler oder flacher als 60°)
+  W2   x=1472.0 y=327.0  Gleisstück unter 144° (nur 0° und 60° erlaubt)
+  A1   x=1522.9 y=280.3  zwei Gleise nur 2.4 px auseinander über 36 px (Grenze 9.6 px)
+  A1   x=1381.6 y=440.2  zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)
+  A1   x=881.2 y=296.1  zwei Gleise nur 12.2 px auseinander über 22 px (Grenze 20 px)
+  A1   x=823.6 y=171.1  zwei Gleise nur 6.0 px auseinander über 72 px (Grenze 20 px)

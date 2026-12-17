@@ -1,0 +1,510 @@
+{
+ "bahnhof": "bern",
+ "optionen": [
+  "--hauptgleise"
+ ],
+ "sbb_perrons": [
+  "3/4 Mittelperron 510.0 [2215, 1945] → 1741 2229 OSM-Perron",
+  "49/50 Mittelperron 368.0 [1826] → 1477 1853 OSM-Perron",
+  "5/6 Mittelperron 506.0 [2085, 2157, 1964, 1847] → 1738 2219 OSM-Perron",
+  "7/8 Mittelperron 521.0 [2158, 1932, 1937] → 1704 2226 OSM-Perron",
+  "9/10 Mittelperron 369.0 [2228, 2159] → 1952 2236 OSM-Perron",
+  "geschrieben bern_override.json"
+ ],
+ "topologie": "{'A': 1, 'B': 18, 'C': 2, 'F': 2}",
+ "verbindungen_abweichungen": 13,
+ "verbindungen": [
+  "Gleis 12 West OSM 3 / Plan 0  ABWEICHUNG",
+  "fehlt im Plan: 220 Gümmenen (edge y86 x229)",
+  "fehlt im Plan: 220 None (side y86 x229)",
+  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
+  "Gleis 13 West OSM 3 / Plan 0  ABWEICHUNG",
+  "fehlt im Plan: 220 Gümmenen (edge y110 x229)",
+  "fehlt im Plan: 220 None (side y102 x242)",
+  "fehlt im Plan: 220 Gümmenen (side y12 x559)",
+  "Abgang 220 Gümmenen (edge y110 x229): ABWEICHUNG",
+  "fehlt im Plan: 450 Langenthal (edge y158 x1876)",
+  "fehlt im Plan: 220 Gümmenen (side y12 x559)",
+  "Abgang 220 Gümmenen (edge y86 x229): ABWEICHUNG",
+  "fehlt im Plan: 450 Langenthal (edge y158 x1876)",
+  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
+  "Abgang 250 Düdingen (edge y379 x229): ABWEICHUNG",
+  "fehlt im Plan: 450 Langenthal (edge y206 x1876)",
+  "fehlt im Plan: 250 Düdingen (edge y403 x229)",
+  "Abgang 450 Langenthal (edge y158 x1876): ABWEICHUNG",
+  "fehlt im Plan: 220 Gümmenen (edge y110 x229)",
+  "fehlt im Plan: 220 Gümmenen (edge y86 x229)",
+  "fehlt im Plan: 220 None (side y102 x242)",
+  "fehlt im Plan: 220 None (side y86 x229)",
+  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
+  "fehlt im Plan: 220 Gümmenen (side y12 x559)",
+  "Abgang 450 Langenthal (edge y182 x1876): ABWEICHUNG",
+  "fehlt im Plan: 250 Düdingen (edge y403 x229)",
+  "Abgang 450 Langenthal (edge y206 x1876): ABWEICHUNG",
+  "fehlt im Plan: 250 Düdingen (edge y379 x229)",
+  "Abgang 250 Düdingen (edge y403 x229): ABWEICHUNG",
+  "fehlt im Plan: 250 Düdingen (edge y379 x229)",
+  "fehlt im Plan: 450 Langenthal (edge y182 x1876)",
+  "Abgang 220 None (side y102 x242): ABWEICHUNG",
+  "fehlt im Plan: 220 Gümmenen (side y12 x559)",
+  "Abgang 220 None (side y86 x229): ABWEICHUNG",
+  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
+  "Abgang 220 Gümmenen (side y2 x581): ABWEICHUNG",
+  "fehlt im Plan: 450 Langenthal (edge y158 x1876)",
+  "fehlt im Plan: 220 None (side y86 x229)",
+  "Abgang 220 Gümmenen (side y12 x559): ABWEICHUNG",
+  "fehlt im Plan: 450 Langenthal (edge y158 x1876)",
+  "fehlt im Plan: 220 None (side y102 x242)"
+ ],
+ "regeln": [
+  {
+   "regel": "G2",
+   "x": 589.5,
+   "y": 78.8,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 608.8,
+   "y": 134.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 797.6,
+   "y": 206.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (31°)"
+  },
+  {
+   "regel": "G2",
+   "x": 580.1,
+   "y": 78.8,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 589.5,
+   "y": 78.8,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 309.7,
+   "y": 291.2,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 503.7,
+   "y": 402.8,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 534.5,
+   "y": 11.9,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (20°)"
+  },
+  {
+   "regel": "G2",
+   "x": 835.3,
+   "y": 580.4,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (13°)"
+  },
+  {
+   "regel": "G2",
+   "x": 250.5,
+   "y": 86.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 595.2,
+   "y": 103.3,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (45°)"
+  },
+  {
+   "regel": "G6",
+   "x": 1331.1,
+   "y": 267.2,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 103° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 1330.1,
+   "y": 267.2,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 103° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 1331.1,
+   "y": 158.0,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 77° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 828.0,
+   "y": 594.8,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 97° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 228.5,
+   "y": 86.0,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 60° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G7",
+   "x": 606.0,
+   "y": 134.0,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 2.5 px"
+  },
+  {
+   "regel": "G7",
+   "x": 501.0,
+   "y": 402.8,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 2.7 px"
+  },
+  {
+   "regel": "G7",
+   "x": 527.0,
+   "y": 8.0,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 6.4 px"
+  },
+  {
+   "regel": "G7",
+   "x": 549.6,
+   "y": 16.1,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 5.0 px"
+  }
+ ],
+ "planrand": [
+  "bern\tlinks x229\tLinie 220/250: Abstand 268.8 px statt 48"
+ ],
+ "netz": [
+  {
+   "regel": "T10",
+   "x": 720.1,
+   "y": 110.0,
+   "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet",
+   "way": 52284742,
+   "gleis": "34"
+  },
+  {
+   "regel": "T10",
+   "x": 331.9,
+   "y": 402.8,
+   "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 248 m Nebengleis, service=siding) schwarz gezeichnet",
+   "way": 64778452,
+   "gleis": null
+  },
+  {
+   "regel": "T10",
+   "x": 622.4,
+   "y": 110.0,
+   "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet",
+   "way": 65596799,
+   "gleis": "34"
+  },
+  {
+   "regel": "T10",
+   "x": 430.2,
+   "y": 570.8,
+   "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 957 m Nebengleis, service=siding) schwarz gezeichnet",
+   "way": 194068988,
+   "gleis": null
+  },
+  {
+   "regel": "D11",
+   "x": 730.0,
+   "y": 158.0,
+   "text": "Gleisnummer 12 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
+  },
+  {
+   "regel": "D11",
+   "x": 730.0,
+   "y": 291.2,
+   "text": "Gleisnummer 9 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
+  },
+  {
+   "regel": "D11",
+   "x": 730.0,
+   "y": 206.0,
+   "text": "Gleisnummer 10 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 22 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 23 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 24 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 49 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref 50 hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref A hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref B hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref BNKF hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "D11",
+   "x": null,
+   "y": null,
+   "text": "OSM-Perron ref F hat keine gleichnamige Gleisnummer im Plan"
+  },
+  {
+   "regel": "Z2",
+   "x": 241.7,
+   "y": 102.2,
+   "text": "Abgang Linie 220 ohne Richtungsort",
+   "way": 52284741
+  },
+  {
+   "regel": "Z2",
+   "x": 228.5,
+   "y": 86.0,
+   "text": "Abgang Linie 220 ohne Richtungsort",
+   "way": 56651949
+  },
+  {
+   "regel": "W2",
+   "x": 1330.6,
+   "y": 212.6,
+   "text": "S-Kurve in der Mitte unter 90° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 423.5,
+   "y": 158.0,
+   "text": "S-Kurve in der Mitte unter 103° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 989.8,
+   "y": 194.0,
+   "text": "S-Kurve in der Mitte unter 78° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 960.0,
+   "y": 194.0,
+   "text": "S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 810.0,
+   "y": 230.0,
+   "text": "S-Kurve in der Mitte unter 75° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 844.4,
+   "y": 335.0,
+   "text": "S-Kurve in der Mitte unter 101° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 1533.3,
+   "y": 316.4,
+   "text": "S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 1108.1,
+   "y": 510.8,
+   "text": "S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)"
+  },
+  {
+   "regel": "W2",
+   "x": 805.0,
+   "y": 585.5,
+   "text": "Gleisstück unter 91° (nur 0° und 60° erlaubt)"
+  },
+  {
+   "regel": "W2",
+   "x": 828.6,
+   "y": 589.8,
+   "text": "Gleisstück unter 97° (nur 0° und 60° erlaubt)"
+  },
+  {
+   "regel": "W2",
+   "x": 538.3,
+   "y": 12.1,
+   "text": "Gleisstück unter 20° (nur 0° und 60° erlaubt)"
+  },
+  {
+   "regel": "F2",
+   "x": 829.2,
+   "y": 584.8,
+   "text": "Knick um 83° ohne Weiche (mehr als 60°)"
+  },
+  {
+   "regel": "W1",
+   "x": 805.0,
+   "y": 585.5,
+   "text": "Gleisstück unter 91° (steiler als 60°), 10 px"
+  },
+  {
+   "regel": "W1",
+   "x": 804.7,
+   "y": 584.2,
+   "text": "Gleisstück unter 91° (steiler als 60°), 8 px"
+  },
+  {
+   "regel": "W1",
+   "x": 828.6,
+   "y": 589.8,
+   "text": "Gleisstück unter 97° (steiler als 60°), 10 px"
+  },
+  {
+   "regel": "F10",
+   "x": 1024.9,
+   "y": 402.8,
+   "text": "Badewanne: Gleis geht eine Ebene hinunter/hinauf und gleich zurück (66 px waagrecht, ohne Weiche)"
+  },
+  {
+   "regel": "A1",
+   "x": 386.3,
+   "y": 511.2,
+   "text": "zwei Gleise nur 5.2 px auseinander über 15 px (Grenze 9.6 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 1378.8,
+   "y": 236.0,
+   "text": "zwei Gleise nur 9.5 px auseinander über 111 px (Grenze 9.6 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 828.2,
+   "y": 570.8,
+   "text": "zwei Gleise nur 9.6 px auseinander über 14 px (Grenze 20 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 347.5,
+   "y": 459.9,
+   "text": "zwei Gleise nur 5.9 px auseinander über 69 px (Grenze 20 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 538.8,
+   "y": 12.9,
+   "text": "zwei Gleise nur 18.2 px auseinander über 19 px (Grenze 20 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 269.8,
+   "y": 53.5,
+   "text": "zwei Gleise nur 19.5 px auseinander über 98 px (Grenze 20 px)"
+  }
+ ],
+ "ruhe": [
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 810.0,
+   "y": 230.0,
+   "versatz": 34.5,
+   "plan": "bern",
+   "text": "bern: Treppe bei x=810.0, y=230.0"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 844.4,
+   "y": 335.0,
+   "versatz": 61.8,
+   "plan": "bern",
+   "text": "bern: Treppe bei x=844.4, y=335.0"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 1108.1,
+   "y": 510.8,
+   "versatz": 84.4,
+   "plan": "bern",
+   "text": "bern: Treppe bei x=1108.1, y=510.8"
+  }
+ ],
+ "qualitaet": {
+  "topo_A": 1,
+  "topo_B": 18,
+  "topo_C": 2,
+  "topo_D": 0,
+  "topo_E": 0,
+  "topo_F": 2,
+  "regel_G2": 11,
+  "regel_G6": 5,
+  "regel_G7": 4,
+  "netz_T10": 4,
+  "netz_D11": 12,
+  "netz_Z2": 2,
+  "netz_W2": 11,
+  "netz_F2": 1,
+  "netz_W1": 3,
+  "netz_F10": 1,
+  "netz_A1": 6,
+  "boegen_pax": 54,
+  "boegen_alle": 183,
+  "ruhe_treppen": 3,
+  "ruhe_ecken": 0,
+  "randabstand": 0
+ },
+ "ok": true
+}

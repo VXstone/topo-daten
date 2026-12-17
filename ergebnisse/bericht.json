@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-12-17 07:26 UTC",
- "lauf": "https://github.com/VXstone/topo-daten/actions/runs/50000469968",
- "code_commit": "21673d9ed397fac54420ee0f4c1e02cfe3bdb21e",
+ "erzeugt": "2026-12-17 09:42 UTC",
+ "lauf": "https://github.com/VXstone/topo-daten/actions/runs/50022983323",
+ "code_commit": "866b7b0c54c947f7710b15639d66ac139918bbc8",
  "bahnhoefe": {
   "neuchatel": {
    "ok": true,
@@ -147,6 +147,54 @@
     },
     "unruhe": 1491,
     "unruhe_basis": 1426
+   }
+  },
+  "basel": {
+   "ok": true,
+   "fehler": null,
+   "topologie": "{'A': 1, 'B': 40, 'F': 3}",
+   "verbindungen_abweichungen": 5,
+   "gleich_wie_vergleich": null,
+   "regeln": {
+    "G2": 3,
+    "G6": 3,
+    "G7": 3
+   },
+   "netz": {
+    "T10": 1,
+    "D11": 11,
+    "W2": 6,
+    "A1": 4
+   },
+   "differenz_stellen": null,
+   "qualitaet": {
+    "status": "neu"
+   }
+  },
+  "bern": {
+   "ok": true,
+   "fehler": null,
+   "topologie": "{'A': 1, 'B': 18, 'C': 2, 'F': 2}",
+   "verbindungen_abweichungen": 13,
+   "gleich_wie_vergleich": null,
+   "regeln": {
+    "G2": 11,
+    "G6": 5,
+    "G7": 4
+   },
+   "netz": {
+    "T10": 4,
+    "D11": 12,
+    "Z2": 2,
+    "W2": 11,
+    "F2": 1,
+    "W1": 3,
+    "F10": 1,
+    "A1": 6
+   },
+   "differenz_stellen": null,
+   "qualitaet": {
+    "status": "neu"
    }
   }
  }

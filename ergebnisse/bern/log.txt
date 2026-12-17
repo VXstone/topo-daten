@@ -1,0 +1,195 @@
+$ sbb_perrons.py
+1/2 Mittelperron 539.0 [2255, 1944] → 1768 1948 OSM-Perron
+12/13 Mittelperron 362.0 [2188, 2222, 2126, 1911] → 1954 2230 OSM-Perron
+3/4 Mittelperron 510.0 [2215, 1945] → 1741 2229 OSM-Perron
+49/50 Mittelperron 368.0 [1826] → 1477 1853 OSM-Perron
+5/6 Mittelperron 506.0 [2085, 2157, 1964, 1847] → 1738 2219 OSM-Perron
+7/8 Mittelperron 521.0 [2158, 1932, 1937] → 1704 2226 OSM-Perron
+9/10 Mittelperron 369.0 [2228, 2159] → 1952 2236 OSM-Perron
+geschrieben bern_override.json
+
+$ spurplan_schema.py --src bern.json --nowarp --hauptgleise
+Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
+R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
+G6: 4 Überstand(e) vor Ausrundung gekürzt
+T4 automatisch: Way 64686676 über 2 Gleis(e) bei (774,-10)
+T4 automatisch: Way 64778516 über 1 Gleis(e) bei (1390,158)
+T4 automatisch: Way 65596813 über 4 Gleis(e) bei (774,-10)
+T4 automatisch: Way 380132131 über 2 Gleis(e) bei (779,-30)
+T4 automatisch: Way 380132132 über 2 Gleis(e) bei (774,-10)
+T4 automatisch: Way 1175258377 über 1 Gleis(e) bei (1390,158)
+chains 41 lanes 22 segs 244 W 2070 H 676
+
+$ spurplan_warp.py bern
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1636 px -> entzerrt 1647 px
+
+$ spurplan_schema.py --src bern.json --hauptgleise
+Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
+R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
+G6: 3 Überstand(e) vor Ausrundung gekürzt
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+T4 automatisch: Way 64686676 über 3 Gleis(e) bei (560,49)
+T4 automatisch: Way 64686676 über 6 Gleis(e) bei (607,110)
+T4 automatisch: Way 64686689 über 4 Gleis(e) bei (539,13)
+chains 41 lanes 22 segs 244 W 2082 H 676
+
+$ spurplan_warp.py bern
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1636 px -> entzerrt 1647 px
+
+$ spurplan_schema.py --src bern.json --hauptgleise
+Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
+R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
+G6: 4 Überstand(e) vor Ausrundung gekürzt
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
+T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
+T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
+chains 41 lanes 22 segs 244 W 2082 H 676
+
+$ spurplan_check.py --src bern.json --out /tmp/spurplan_lauf/_check_bern.svg --hauptgleise
+Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
+R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
+G6: 4 Überstand(e) vor Ausrundung gekürzt
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
+T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
+T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
+chains 41 lanes 22 segs 244 W 2082 H 676
+Befunde: {'A': 1, 'B': 18, 'C': 2, 'F': 2}
+eindeutig: {'A': 1, 'B': 14, 'C': 2, 'F': 2}
+A x=   408 y=  571  Verbindung nicht geschlossen (11px): siding (way 64686699), 821 (way 1208205263)
+B x=   310 y=  403  Überlagerung 64px: siding (way 26178301) / siding (way 64778452)
+B x=   310 y=  403  Überlagerung 64px: siding (way 26178301) / 823 (way 65600000)
+B x=   310 y=  291  Scheinverbindung: 49 (way 65599817) berührt 840 (way 194068971)
+B x=   371 y=  499  Scheinverbindung: siding (way 64686699) berührt 823 (way 65600000)
+B x=   607 y=  110  Überlagerung 12px: 34 (way 65596799) / siding (way 65596804)
+B x=   607 y=  110  Überlagerung 12px: 34 (way 65596799) / siding (way 65596813)
+B x=   607 y=  110  Überlagerung 12px: 34 (way 65596799) / M9 (way 380132131)
+B x=   607 y=  110  Überlagerung 12px: 34 (way 65596799) / siding (way 380132132)
+B x=   607 y=  110  Überlagerung 108px: siding (way 64686676) / 34 (way 65596799)
+B x=   621 y=  134  Überlagerung 11px: siding (way 65596803) / siding (way 65596804)
+B x=   621 y=  134  Überlagerung 11px: siding (way 65596803) / siding (way 65596813)
+B x=   622 y=  134  Überlagerung 135px: siding (way 64686676) / siding (way 65596803)
+B x=   649 y=  182  Überlagerung 190px: siding (way 64686676) / siding (way 65790686)
+B x=   649 y=  182  Überlagerung 190px: siding (way 65596813) / siding (way 65790686)
+C x=   649 y=  182  Kreuzung ohne OSM-Knoten: siding (way 65790686) × M9 (way 380132131)
+C x=   649 y=  182  Kreuzung ohne OSM-Knoten: siding (way 65790686) × siding (way 380132132)
+F x=   371 y=  499  Weiche falsch herum: Weichenanfang in OSM 822 (way 1208205264), gezeichnet siding (way 64686699)
+F x=   635 y=  158  Weiche falsch herum: Weichenanfang in OSM siding (way 65596813), gezeichnet siding (way 64686625)
+
+$ spurplan_schema.py --src bern.json --bare --out bern_bare.svg --hauptgleise
+Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
+R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
+G6: 4 Überstand(e) vor Ausrundung gekürzt
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
+T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
+T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
+chains 41 lanes 22 segs 244 W 2082 H 676
+
+Verbindungsprüfung bern: 3 Perrongleise, 13 Abgänge (Personenverkehr)
+  Gleis 10 West OSM 0 / Plan 0  ok
+  Gleis 10 Ost  OSM 0 / Plan 0  ok
+  Gleis 12 West OSM 3 / Plan 0  ABWEICHUNG
+        fehlt im Plan: 220 Gümmenen (edge y86 x229)
+        fehlt im Plan: 220 None (side y86 x229)
+        fehlt im Plan: 220 Gümmenen (side y2 x581)
+  Gleis 12 Ost  OSM 1 / Plan 1  ok
+  Gleis 13 West OSM 3 / Plan 0  ABWEICHUNG
+        fehlt im Plan: 220 Gümmenen (edge y110 x229)
+        fehlt im Plan: 220 None (side y102 x242)
+        fehlt im Plan: 220 Gümmenen (side y12 x559)
+  Gleis 13 Ost  OSM 1 / Plan 1  ok
+  Abgang 220 Gümmenen (edge y110 x229): ABWEICHUNG
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
+        fehlt im Plan: 220 Gümmenen (side y12 x559)
+  Abgang 220 Gümmenen (edge y86 x229): ABWEICHUNG
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
+        fehlt im Plan: 220 Gümmenen (side y2 x581)
+  Abgang 250 Düdingen (edge y379 x229): ABWEICHUNG
+        fehlt im Plan: 450 Langenthal (edge y206 x1876)
+        fehlt im Plan: 250 Düdingen (edge y403 x229)
+  Abgang 450 Langenthal (edge y158 x1876): ABWEICHUNG
+        fehlt im Plan: 220 Gümmenen (edge y110 x229)
+        fehlt im Plan: 220 Gümmenen (edge y86 x229)
+        fehlt im Plan: 220 None (side y102 x242)
+        fehlt im Plan: 220 None (side y86 x229)
+        fehlt im Plan: 220 Gümmenen (side y2 x581)
+        fehlt im Plan: 220 Gümmenen (side y12 x559)
+  Abgang 450 Langenthal (edge y182 x1876): ABWEICHUNG
+        fehlt im Plan: 250 Düdingen (edge y403 x229)
+  Abgang 450 Langenthal (edge y206 x1876) Hinweis: Plan grün nach None Lyss (edge y427 x229), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y206 x1876): ABWEICHUNG
+        fehlt im Plan: 250 Düdingen (edge y379 x229)
+  Abgang 450 Langenthal (edge y230 x1876) Hinweis: Plan grün nach 250 Düdingen (edge y403 x229), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y230 x1876): ok (1 Ziele)
+  Abgang 250 Düdingen (edge y403 x229) Hinweis: Plan grün nach 450 Langenthal (edge y230 x1876), in OSM nur über Nebengleis (siding)
+  Abgang 250 Düdingen (edge y403 x229): ABWEICHUNG
+        fehlt im Plan: 250 Düdingen (edge y379 x229)
+        fehlt im Plan: 450 Langenthal (edge y182 x1876)
+  Abgang None Lyss (edge y427 x229) Hinweis: Plan grün nach 450 Langenthal (edge y206 x1876), in OSM nur über Nebengleis (siding)
+  Abgang None Lyss (edge y427 x229): ok (1 Ziele)
+  Abgang 220 None (side y102 x242): ABWEICHUNG
+        fehlt im Plan: 220 Gümmenen (side y12 x559)
+  Abgang 220 None (side y86 x229): ABWEICHUNG
+        fehlt im Plan: 220 Gümmenen (side y2 x581)
+  Abgang 220 Gümmenen (side y2 x581): ABWEICHUNG
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
+        fehlt im Plan: 220 None (side y86 x229)
+  Abgang 220 Gümmenen (side y12 x559): ABWEICHUNG
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
+        fehlt im Plan: 220 None (side y102 x242)
+→ 13 Abweichungen
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
+   x228 y86  60°
+   x250 y86  60°
+   x289 y379  37°
+   x504 y403  37°
+   x563 y51  55°
+   x577 y79  55°
+   x827 y379  54°
+   x886 y451  36°
+   x938 y523  37°
+   x1222 y291  37°
+   x1268 y291  37°
+   x1269 y427  36°
+
+94068988)
+  D11  x=730.0 y=158.0  Gleisnummer 12 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
+  D11  x=730.0 y=291.2  Gleisnummer 9 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
+  D11  x=730.0 y=206.0  Gleisnummer 10 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
+  D11  x=None y=None  OSM-Perron ref 22 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref 23 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref 24 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref 49 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref 50 hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref A hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref B hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref BNKF hat keine gleichnamige Gleisnummer im Plan
+  D11  x=None y=None  OSM-Perron ref F hat keine gleichnamige Gleisnummer im Plan
+  Z2   x=241.7 y=102.2  Abgang Linie 220 ohne Richtungsort  (way 52284741)
+  Z2   x=228.5 y=86.0  Abgang Linie 220 ohne Richtungsort  (way 56651949)
+  W2   x=1330.6 y=212.6  S-Kurve in der Mitte unter 90° (steiler oder flacher als 60°)
+  W2   x=423.5 y=158.0  S-Kurve in der Mitte unter 103° (steiler oder flacher als 60°)
+  W2   x=989.8 y=194.0  S-Kurve in der Mitte unter 78° (steiler oder flacher als 60°)
+  W2   x=960.0 y=194.0  S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)
+  W2   x=810.0 y=230.0  S-Kurve in der Mitte unter 75° (steiler oder flacher als 60°)
+  W2   x=844.4 y=335.0  S-Kurve in der Mitte unter 101° (steiler oder flacher als 60°)
+  W2   x=1533.3 y=316.4  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)
+  W2   x=1108.1 y=510.8  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
+  W2   x=805.0 y=585.5  Gleisstück unter 91° (nur 0° und 60° erlaubt)
+  W2   x=828.6 y=589.8  Gleisstück unter 97° (nur 0° und 60° erlaubt)
+  W2   x=538.3 y=12.1  Gleisstück unter 20° (nur 0° und 60° erlaubt)
+  F2   x=829.2 y=584.8  Knick um 83° ohne Weiche (mehr als 60°)
+  W1   x=805.0 y=585.5  Gleisstück unter 91° (steiler als 60°), 10 px
+  W1   x=804.7 y=584.2  Gleisstück unter 91° (steiler als 60°), 8 px
+  W1   x=828.6 y=589.8  Gleisstück unter 97° (steiler als 60°), 10 px
+  F10  x=1024.9 y=402.8  Badewanne: Gleis geht eine Ebene hinunter/hinauf und gleich zurück (66 px waagrecht, ohne Weiche)
+  A1   x=386.3 y=511.2  zwei Gleise nur 5.2 px auseinander über 15 px (Grenze 9.6 px)
+  A1   x=1378.8 y=236.0  zwei Gleise nur 9.5 px auseinander über 111 px (Grenze 9.6 px)
+  A1   x=828.2 y=570.8  zwei Gleise nur 9.6 px auseinander über 14 px (Grenze 20 px)
+  A1   x=347.5 y=459.9  zwei Gleise nur 5.9 px auseinander über 69 px (Grenze 20 px)
+  A1   x=538.8 y=12.9  zwei Gleise nur 18.2 px auseinander über 19 px (Grenze 20 px)
+  A1   x=269.8 y=53.5  zwei Gleise nur 19.5 px auseinander über 98 px (Grenze 20 px)
