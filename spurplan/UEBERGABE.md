@@ -186,3 +186,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Basel/Bern zeigen jetzt echte Befunde (zusammen 92 Inventurzeilen, GS 40, GE 32, HT2 11): SP2 Basel/Bern im Urteil, Veröffentlichung v211 von Daniel freigegeben.
 - `kappen.ausrichten` (REGELN 1.6): Ende > 1 px neben dem Gleis → verlängern bis zum Tangentenpunkt oder auf die Mittellinie legen. Kürzen/Kippen zurückgenommen: liess Fahrwege fehlen (HT5 Aarau 9→17, Solothurn 14→26) bzw. nahm in Region SZU einen geraden Schenkel weg. Behoben Aarau ×2, Konolfingen 609/235, Olten Hammer, Zofingen; offen Aarau 878/307, Solothurn 863/270, Konolfingen 372/283. Nebenbei Konolfingen HT5 6→3, Zofingen 2→0.
 - Overrides: Handlinien 147, Schlüssel 372 → 374 (nur Bern-Meterspur). G0-Altlast MOB/Vereina unverändert.
+
+### 17.12.2026 ~14:10 – T0 Chat 3: Kreuzungen, Versuch «Schrägen in der Reihenfolge» angehalten (Branch t0-kreuzungen-schraegen 7781abd, main nur Doku, Seite bleibt v211)
+- Ursache Basel West (31 GS): Gl. 30/31 und die Abstellgruppe A laufen ~250 m schräg zur Achse; als Schrägen zählen sie bei der Reihenfolge quer
+  (Kompaktierung, nur flache Ketten) nicht mit → A-Gruppe landet zwischen den Ebenen, die 30/31 überspringen. Fast alle GS: Schräge × Kette.
+- Versuch (REGELN 2.5, kein Schalter): Schräge ≥ 150 m, über die Überlappung ganz auf einer Seite einer Kette → Kette auf dieser Seite der
+  Endketten der Schräge (ohne Zyklus). Basel 31 → 19, Rothrist (abgenommen) gleich, Olten 1 → 2 (Ost, Linie 540 unter 500: Überwerfungslücke
+  kürzer, neue Kreuzung), Bern 9 → 10 nur mit Schwelle 0 gemessen (Kreuzung war vorher unter fremder Brückenlücke). Varianten 0/60/100 m: Rothrist ändert.
+- Nach einer Runde Ursachensuche (Zyklus-Schutz, Längenschwelle) bleibt Olten +1 → angehalten (Daniel 16.12.). Frage an Daniel im Bericht.
+- Lokaler Nachbau: lokal_seite.sh voll ~45 min (region_mob ~12 min), Einzelbahnhof per schema→warp→schema→warp→schema in Kopie von /tmp/region_olten.
