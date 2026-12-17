@@ -1,11 +1,36 @@
-# Urteil AS – veröffentlichbar
+# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 271 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 268 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 9 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
+## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-## Behoben gegen veröffentlicht: 1
+| Plan | Bahnhof | Regel | Lage | Text |
+|---|---|---|---|---|
+| region_mob | les_avants | GE | -3010.7, 1000.6 | loses Gleisende, Stück 12 px |
+| region_mob | montbovon | GE | -2318.5, -96.5 | loses Gleisende, Stück 63 px |
+| region_mob |  | GE | -4009.2, 3184.1 | loses Gleisende, Stück 194 px |
+| region_mob |  | GE | -3260.6, 1184.1 | loses Gleisende, Stück 212 px |
+| region_mob | zweisimmen | GGk | 237.5, -2339.7 | Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet |
+| region_mob | zweisimmen | GGk | 139.6, -2298.7 | Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet |
+| region_mob | zweisimmen | GGk | 146.8, -2291.7 | Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet |
+| region_mob | zweisimmen | GGk | 143.9, -2260.3 | Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet |
+| region_mob | lenk_im_simmental | GGk | 73.3, -1079.1 | Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet |
 
+## Behoben gegen veröffentlicht: 13
+
+- region_mob GE (-3237.5, 582.1) loses Gleisende, Stück 12 px
+- region_mob GE (-2545.5, -515.5) loses Gleisende, Stück 63 px
+- region_mob GE (-4235.6, 2766.3) loses Gleisende, Stück 194 px
+- region_mob GE (-3487.2, 765.8) loses Gleisende, Stück 212 px
+- region_mob GGk (830.9, -1221.1) Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (725.6, -1234.6) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (728.3, -1224.9) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (710.1, -1199.2) Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet
+- region_mob GGk (606.3, -65.1) Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet
 - region HT8b (-16.0, 462.4) Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)
+- region_mob HT8b (1310.5, -503.8) Weiche fehlt im Plan: Zweisimmen–Oeschseite  an keinem Ort gezeichnet (OSM 2478231993)
+- region_szu HT8b (854.1, 96.2) Weiche fehlt im Plan: Zürich Selnau–Zürich Giesshübel  an keinem Ort gezeichnet (OSM 81968385, 1262541542)
+- region_szu HT8b (934.7, 96.2) Weiche fehlt im Plan: Zürich Selnau–Zürich Giesshübel  unsicher auf Zürich Selnau–Zürich Giesshübel (OSM 25969
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -37,10 +62,10 @@ Topologie offen 271 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | region | 39 | 2 | 0 |
 | solothurn | 30 | 0 | 0 |
 | bern | 24 | 0 | 0 |
-| region_mob | 21 | 0 | 0 |
+| region_mob | 20 | 0 | 9 |
 | aarau | 13 | 0 | 0 |
-| region_szu | 12 | 0 | 0 |
 | szu__zurich_giesshubel | 11 | 0 | 0 |
+| region_szu | 10 | 0 | 0 |
 | region_ne | 8 | 0 | 0 |
 | konolfingen | 7 | 0 | 0 |
 | mob__zweisimmen | 6 | 0 | 0 |

@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 271 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 268 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 9 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
  "seit": "021bff1",
  "geeicht": [
   "GE",
@@ -56,9 +56,9 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 21,
+   "offen": 20,
    "ungeeicht": 0,
-   "falsch": 0
+   "falsch": 9
   },
   "region_ne": {
    "offen": 8,
@@ -66,7 +66,7 @@
    "falsch": 0
   },
   "region_szu": {
-   "offen": 12,
+   "offen": 10,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -187,6 +187,7 @@
   }
  },
  "plan_geaendert": {
+  "region_mob": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -202,9 +203,8 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": false,
   "region_ne": false,
-  "region_szu": false,
+  "region_szu": true,
   "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
@@ -286,11 +286,192 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_mob:GE:-3011:1001",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 12 px",
+   "x": -3010.7,
+   "y": 1000.6,
+   "bahnhof": "les_avants"
+  },
+  {
+   "schluessel": "region_mob:GE:-2318:-96",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 63 px",
+   "x": -2318.5,
+   "y": -96.5,
+   "bahnhof": "montbovon"
+  },
+  {
+   "schluessel": "region_mob:GE:-4009:3184",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 194 px",
+   "x": -4009.2,
+   "y": 3184.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-3261:1184",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 212 px",
+   "x": -3260.6,
+   "y": 1184.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GGk:238:-2340",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 237.5,
+   "y": -2339.7,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:140:-2299",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 139.6,
+   "y": -2298.7,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:147:-2292",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 146.8,
+   "y": -2291.7,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:144:-2260",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 143.9,
+   "y": -2260.3,
+   "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "region_mob:GGk:73:-1079",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 73.3,
+   "y": -1079.1,
+   "bahnhof": "lenk_im_simmental"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [
+  {
+   "schluessel": "region_mob:GE:-3238:582",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 12 px",
+   "x": -3237.5,
+   "y": 582.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-2546:-516",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 63 px",
+   "x": -2545.5,
+   "y": -515.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-4236:2766",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 194 px",
+   "x": -4235.6,
+   "y": 2766.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-3487:766",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 212 px",
+   "x": -3487.2,
+   "y": 765.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GGk:831:-1221",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 830.9,
+   "y": -1221.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GGk:726:-1235",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 725.6,
+   "y": -1234.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GGk:728:-1225",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 728.3,
+   "y": -1224.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GGk:710:-1199",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 710.1,
+   "y": -1199.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GGk:606:-65",
+   "plan": "region_mob",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 606.3,
+   "y": -65.1,
+   "bahnhof": null
+  },
   {
    "schluessel": "region:HT8b:635800748",
    "plan": "region",
@@ -299,6 +480,36 @@
    "text": "Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)",
    "x": -16.0,
    "y": 462.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:HT8b:2478231993",
+   "plan": "region_mob",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Zweisimmen–Oeschseite  an keinem Ort gezeichnet (OSM 2478231993)",
+   "x": 1310.5,
+   "y": -503.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_szu:HT8b:81968385",
+   "plan": "region_szu",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Zürich Selnau–Zürich Giesshübel  an keinem Ort gezeichnet (OSM 81968385, 1262541542)",
+   "x": 854.1,
+   "y": 96.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_szu:HT8b:259699992",
+   "plan": "region_szu",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Zürich Selnau–Zürich Giesshübel  unsicher auf Zürich Selnau–Zürich Giesshübel (OSM 259699992, 370809442)",
+   "x": 934.7,
+   "y": 96.2,
    "bahnhof": null
   }
  ],

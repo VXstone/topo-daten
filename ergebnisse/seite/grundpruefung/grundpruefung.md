@@ -38,7 +38,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 ## NEUE Befunde
 
 - **region_mob** GT: 0 → 1
-  - -3462.1/836.0: Treppe, Versatz 97.3 px
+  - -3235.4/1254.2: Treppe, Versatz 97.3 px
 - **region_vereina** GS: 1 → 2
   - -706.9/-574.7: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
   - -572.5/-485.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
