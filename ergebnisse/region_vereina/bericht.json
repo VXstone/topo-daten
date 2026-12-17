@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-17 10:58 UTC",
- "code_commit": "c7703399a797d4a854fd6d92aeae58e959ae01d8",
+ "erzeugt": "2026-12-17 13:55 UTC",
+ "code_commit": "c0f32eacb93f3b697db8da164ac7f95b21e20f8a",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -73,8 +73,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 63,
-  "ergebnis": 51,
+  "ausgang": 47,
+  "ergebnis": 35,
   "drehung": {
    "Sagliains": 0
   },
@@ -84,7 +84,7 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_vereina: 35 Weichen, Orte {'plan': 35}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 4,
+  "treppen": 2,
   "ecken": 2
  },
  "regeln": {
@@ -104,16 +104,16 @@
   "verk_S3": 0,
   "regel_G2": 2,
   "regel_G8": 1,
-  "ruhe_treppen": 4,
+  "ruhe_treppen": 2,
   "ruhe_ecken": 2,
   "planrand": 0,
   "lage_L3": 1
  },
- "unruhe": 67,
+ "unruhe": 51,
  "unruhe_teile": {
   "regel_G2": 4,
   "regel_G8": 3,
-  "ruhe_treppen": 32,
+  "ruhe_treppen": 16,
   "ruhe_ecken": 8,
   "lage_L3": 20
  },
@@ -124,11 +124,11 @@
   },
   "besser": {
    "regel_G2": -2,
-   "ruhe_treppen": -2
+   "ruhe_treppen": -4
   },
   "topologie_offen": {},
   "neu": {},
-  "unruhe": 67,
+  "unruhe": 51,
   "unruhe_basis": 79
  }
 }
