@@ -93,7 +93,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   `konzept-skelett`, Entscheid → TG1.
 - [ ] **TG1 Topologie-Holung des Piloten unter den alten Kern** (Daniel 15.12. 08:46; Ziel, Fertig-Bedingung, Leitplanken in `schritte.json`).
   **Seit 15.12. Chat 1: auch das Fenster kommt aus der Topologie (REGELN 3.2), OSM-Lücken als Ortswissen (REGELN Abschnitt 6) – Reihenfolge für Chat 2 in `schritte.json` «stand».**
-  **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206). Chat 5: Teil (2) nach seiner einen Runde zurückgestellt (IDEEN_REVIEW, Branch tg1-teil2). Chat 6: Teil (4) HT8b 8 → 4 (main 4ae1266); Rest wartet auf Daniel (Nachtrag 16.12. Chat 6).**
+  **Seit 16.12. Chat 4: Teil (3) auf main (ID-Schicht/Prüfung nach OSM-Knoten, Seite v206). Chat 5: Teil (2) nach seiner einen Runde zurückgestellt (IDEEN_REVIEW, Branch tg1-teil2). Chat 6: Teil (4) HT8b 8 → 4 (main 4ae1266). Chat 7: HT8b → 0 (straenge, REGELN 3.5; main 2f77d0a, Seite v208). Offen nur noch Teil (2) (zurückgestellt) – Daniel entscheidet: TG1 abschliessen und T0, oder Teil (2).**
   Nur der Graph wird getauscht (OSM-Knoten statt Geometrie, Weichen/Gleisenden vollständig, OSM-ID je Linie, Ports/Blockachsen aus OSM);
   Zeichnen und Fenster bleiben. Zuerst an den 97 Holungs-Stellen aus SK1 (a) messen. Lesen: `pilot/README.md` (Holung), `konzept/README.md`
   (Branch konzept-skelett). Einstieg: «Weiter mit UEBERGABE.md – Schritt TG1, mit Artefakt und Repo schreibend».
@@ -115,13 +115,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
-
-### 15.12.2026 ~10:15 – TG1 Chat 1: erster Versuch zurückgenommen, zwei Entscheide (main 8e3a55d + Protokoll, Versuch Branch tg1-versuch)
-- Versuch «Gleisende-Typ aus dem Graph» allein (offenes Ende → Abgang nach der Lage): Inventur 8 weg, 13 neu; Giesshübel-Depot GP 0→8, GS 3→10
-  (alte Stummel mitten in der Anlage zeigen ins Nachbargleis). Sperre AS/SP → zurückgenommen, nicht veröffentlicht (Seite bleibt v205).
-- Daniel: **Fenster aus Topologie** (REGELN 3.2) und **OSM-Lücken als Ortswissen** (REGELN Abschnitt 6, R27/R27b entfallen).
-- Alter Kern protokolliert jede R27/R27b-Schliessung (`TG1-LUECKE`, Dateien `tg1_luecken.jsonl` auf `ergebnisse`) – Grundlage der Liste `netz/osm_luecken.json`.
-- Chat 2: Reihenfolge in `schritte.json` TG1 «stand»; Messen an den 97 Stellen aus SK1 (a) (`konzept/ergebnis/topo_vergleich.json`, Branch konzept-skelett).
 
 ### 15.12.2026 ~14:00 – TG1 Chat 2: Teil (1) erledigt (main 8f6e209), Teil (2) angehalten (Branch tg1-fenster 1900929)
 - (1) OSM-Lücken als Ortswissen (REGELN 6): `netz/osm_luecken.json` 10 Lücken, Schliessung nur aus der Liste, neue = Befund **OZ** (Karte OSM-Verdacht).
@@ -164,3 +157,11 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - 21:51 Daniel: Olten–Hammer Ausnahme (eingetragen); Zweisimmen und Selnau beheben, 720 nicht aufnehmen. Ursache beider in `straenge.py`
   (Strecke Giesshübel|Selnau nimmt den 717-Strang nach Wiedikon als Gleis und als Geometrie; Anker Zweisimmen 802 m schliesst das Ausweichgleis
   in der Kehre ein) – Plan für Chat 7 in `schritte.json` TG1 «stand».
+
+### 17.12.2026 ~06:00 – TG1 Chat 7: HT8b Zweisimmen/Selnau/Giesshübel behoben (main 2f77d0a, Seite v208, Inventur 281 → 278, neu 0)
+- `straenge.py`/`region_vorbereiten.py` für alle Linien-Regionen (REGELN 3.5): Streckengleis an der Weiche einer fremden Linie ist weder
+  Betriebspunkt noch Strang (`fremd_enden.json`; 717 → Wiedikon, Spurwechsel der 720 fällt weg); Ausweichgleis auf freier Strecke
+  (`ausweich_frei_m` 300) gehört zur Strecke; Kantengeometrie aus dem Strang mit den kürzesten Endstücken.
+- Region SZU sichtbar gleich (Unruhe 312 → 112); Region MOB neu gelegt: Zweisimmen −45°, Ast Montbovon–Zweisimmen steiler, Unruhe 115 → 137 –
+  Daniel 16.12.: «so auf main + veröffentlichen». Urteil AS: 9 «falsch» in region_mob sind dieselben alten Zeilen, nur verschoben (Abgleich nach Lage).
+- G0-Sperre (region_mob GT, region_vereina GS) Altlast seit v203, unverändert. Lokaler Nachbau parallel: `unshare -m` mit eigenem /tmp, Repo/Daten unter /home.
