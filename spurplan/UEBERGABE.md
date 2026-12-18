@@ -116,48 +116,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 15.12.2026 ~14:00 – TG1 Chat 2: Teil (1) erledigt (main 8f6e209), Teil (2) angehalten (Branch tg1-fenster 1900929)
-- (1) OSM-Lücken als Ortswissen (REGELN 6): `netz/osm_luecken.json` 10 Lücken, Schliessung nur aus der Liste, neue = Befund **OZ** (Karte OSM-Verdacht).
-  Lokal Olten/NE/MOB/Vereina/SZU byte-gleich, Gegenprobe ohne Sagliains: offen + OZ. Seite-Lauf 8f6e209: Urteil «veröffentlichbar», keine Planänderung.
-- Messskript `code/tg1_messen.py` (Inventur vorher/nachher ±10 px, 97 Stellen SK1).
-- (2) Fenster aus Topologie (REGELN 3.2) im alten Kern: hilft Solothurn, macht Rothrist (abgenommen) und Onnens schlechter – Stand in `schritte.json`, Bild an Daniel. Nicht auf main.
-- 14:38 Daniel: Teil 2 vollständig in Chat 3 (Fenster + Gleisende-Typ zusammen, Start auf Branch tg1-fenster); main nur ohne neue Inventurzeile Rothrist/Onnens, sonst Weg A.
-
-### 15.12.2026 ~16:15 – TG1 Chat 3: Teil (2) vollständig gerechnet, zurückgestellt (Weg A) (Branch tg1-teil2 fc2b09e, main nur Doku)
-- Fenster aus Topologie (REGELN 3.2) + Gleisende-Typ aus dem Graph zusammen, alle Pläne lokal wie `regionen`+`plaene`+`seite` (Basis lokal = CI, 289 Zeilen genau).
-- Inventur 289 → 297; besser Solothurn, Montbovon, Region SZU/NE/MOB (GE), schlechter u. a. **Rothrist (abgenommen) GE 0→1**, Region Olten bei Rothrist/Aarburg HT2 2→4, HT7 2→3; Onnens ohne neue Zeile.
-- Daniels Vorgabe 14:38 → Weg A: nichts davon auf main; Zahlen und Bilder in `schritte.json` TG1 «stand». 97 Holungs-Stellen: weg 24, bleibt 73.
-- Lokaler Nachbau der Workflows: ~19 min je Lauf (Skript im Chat, Ablauf wie `seite.yml` bis Inventur); Kennzahlen Overrides unverändert.
-
-### 16.12.2026 ~12:15 – TG1 Chat 4: Teil (3) auf main (7c13264, Seite v206), Teil (2) neu gerechnet (lokal, nicht auf main)
-- Die 12 Stellen HT2/HT3/HT5 aus SK1 sind fast alle keine Holungsfehler: Zeichnung richtig, ID-Schicht bzw. Prüfung falsch (Bilder/Details `schritte.json` TG1 «stand»).
-- Umgesetzt (REGELN Kopf «ID», Seit 16.12.): Streckengleise im Regionalplan = OSM-Fahrweg zwischen den Abgangs-Ways; HT nimmt die gezeichnete Weiche bei zwei
-  gemeinsamen Knoten; Einmündung an gezeichneter Kreuzung (Brücke) ist kein HT2. Zeichnung aller 31 Pläne byte-gleich; Inventur 289 → 286, neu 0; Urteil «veröffentlichbar».
-- Zurückgestellt (IDEEN_REVIEW «ID-Schicht an Weichen»): ID-Folge nach OSM in Bahnhofplänen – +7/−1 Zeilen, Prüfung an Weichen muss mitwechseln.
-- Teil (2) (tg1-teil2 + Teil 3): 286 → 296, neue Topologiefehler genau wie 15.12. → nächster Chat: seine eine Runde.
-- Lokaler Nachbau: `code/lokal_seite.sh REPO OUT voll|schnell` ( ~21 min voll / ~9 min schnell), Basis lokal = CI 289 genau.
-
-### 16.12.2026 ~15:30 – TG1 Chat 5: Teil (2) eine Runde, zurückgestellt (Branch tg1-teil2 e06c7bf, main nur Doku, Seite bleibt v206)
-- Branch tg1-teil2 auf main a7f0d4e gehoben; lokaler Nachbau 286 (= CI) → 296, neue Zeilen genau wie 15.12.
-- Eine Runde Ursache (REGELN Ebene 5 «Vergleich», Abbruch), für alle Pläne: Anlage nur an genau einer Weiche und ≤ 30° zur Achse
-  (Rothrist Nord/Giesshübel-Depot liefen 35–88° quer und schrumpften zu Stummeln); vom Code weggelassene Gleise (Regel 23) sind kein Abgang.
-- Ergebnis 296 → 288: Rothrist GE, Region Olten HT2/HT7/GGk, Region SZU GGk, Giesshübel GE/GGk/HT2 weg. Bleiben neu: Montreux/Region MOB GS,
-  Region NE GE 3→5 (Onnens-Bonvillars), Giesshübel GS 3→4, Solothurn GGk 1→2 → zurückgestellt, keine zweite Runde (IDEEN_REVIEW).
-- Lokal parallel rechnen nur mit eigenem /tmp je Lauf (`unshare -m` + `mount --bind`), sonst überschreiben sich `/tmp/spurplan_lauf` u. a.
-- Als Nächstes: TG1 Teil (4) HT8b.
-
-### 16.12.2026 ~21:00 – TG1 Chat 6: Teil (4) HT8b 8 → 4 (main 4ae1266, Inventur 286 → 282, neu 0)
-- Ursachen: Linien-Regionen ohne Planfenster → keine Nebengleise/Spurwechsel der freien Strecke, Meterspur fehlte in `netz_lage` `_R`;
-  Netzmodell zählte gezeichnete Weichen nicht (DKW nach E3 Montreux; `netz.json` der repo-Pläne/Varianten fehlte im Arbeitsordner: Neuchâtel, Kerzers).
-- Code für alle (REGELN 4.7, Kopf «HT8»): weg Rougemont–Saanen (Anschluss neu, braun – einzige Zeichnungsänderung), Montreux, Neuchâtel, Kerzers.
-- Anlage, die an einer Weiche ohne weitere Gleise in den Daten endet, wird «unsicher» statt Prellbock; Anlage am Hauptgleis einer anderen Strecke kein Stumpen.
-- Bleiben 4 (Fragen an Daniel im Bericht): Olten–Hammer 635800748 (REGELN 4.7, Ausnahme?), Zweisimmen–Oeschseite (kein Gleisdreieck, Daniel 21:46: Ausweichgleis in der Kehre, Streckengeometrie der Region schneidet die Kehre ab),
-  Selnau 259699992 (Spurwechsel zwischen den Tunnelgleisen; Gl. 2 trägt in OSM ref 720, Region SZU nimmt nur 727/712/713/717), Giesshübel 81968385/1262541542 (Stumpen an 717, Fenster – Teil 2).
-- `schritte.json` TG1 «in Arbeit» (SP1). Lokaler Lauf voll ~27 min (MOB allein 9 min).
-- 21:51 Daniel: Olten–Hammer Ausnahme (eingetragen); Zweisimmen und Selnau beheben, 720 nicht aufnehmen. Ursache beider in `straenge.py`
-  (Strecke Giesshübel|Selnau nimmt den 717-Strang nach Wiedikon als Gleis und als Geometrie; Anker Zweisimmen 802 m schliesst das Ausweichgleis
-  in der Kehre ein) – Plan für Chat 7 in `schritte.json` TG1 «stand».
-
 ### 17.12.2026 ~06:00 – TG1 Chat 7: HT8b Zweisimmen/Selnau/Giesshübel behoben (main 2f77d0a, Seite v208, Inventur 281 → 278, neu 0)
 - `straenge.py`/`region_vorbereiten.py` für alle Linien-Regionen (REGELN 3.5): Streckengleis an der Weiche einer fremden Linie ist weder
   Betriebspunkt noch Strang (`fremd_enden.json`; 717 → Wiedikon, Spurwechsel der 720 fällt weg); Ausweichgleis auf freier Strecke
@@ -212,3 +170,14 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Daniel 18.12.: Knubbel «Gleisende sticht heraus» (GGk 15 in 8 Plänen) und «Stoss 2–4 px» (GE 25 in 9 Plänen) als gemeinsame Ursache prüfen; Region Olten: beide Knubbel bei Aarau (West = gleiche Stelle wie Bahnhofplan Aarau 878/307).
 - 18.12. 07:13 Daniel: Verschlechterungen in nicht abgenommenen Plänen egal, wenn es sonst besser wird → REGELN 2.3-Zusatz wieder auf main (e122aa4).
   Seite-Lauf 50240823646: Inventur 218 → 206 (Urteil geeicht 194), Sperren nur SP2 Bern/Solothurn (nicht abgenommen) → v213 (ergebnisse f2bd1ef).
+
+### 18.12.2026 ~20:15 – T0 Chat 5: MOB-Pins, Kreuzung Zweisimmen, Einmündungen (main 3877ca1 + Doku, lokal Inventur 211 → 204, neu 0)
+- Pins ohne Inventurzeile aufgenommen: MOB 3ctb/u4i9/2hui/l2xy/nycu, dazu Aarau 72ah/v3ts, Giesshübel ji58/cq8y/595a, Vereina kru8/fuyq,
+  Konolfingen gojt/wvq1; Lage der region_mob-Pins nach OSM-ID auf die Region seit v208 nachgeführt (`topologie_hinweise.json`).
+- Zweisimmen GS (Station + Region): Ebene eines Knotens in einer Gleislücke aus den Nachbargleisen (REGELN 1.4); Übergang 120 → Lenk
+  mündet jetzt über die DKW-Stelle statt Gl. 321 zu kreuzen (DKW-Symbol fehlt weiter: Pin b3j5/VA1). Region MOB sonst nur Blockverschiebung.
+- Einmündung auf den Schnittpunkt (REGELN 1.6, `kappen.ausrichten` «Schnitt»): Bern GGk 6→3, Konolfingen GGk/GE 372/283 weg, HT unverändert.
+- Montreux GS 519/260 und 445/194 nicht behoben: Fächer im Bogen, Querlage quer zur Bahnhofachse falsch (lane_guess an 2797383002 = Ebene von 97211377);
+  Kreuzungsreihenfolge 97211375 × 1112528290/97211377. Braucht eine örtliche Querlage – nicht angefasst.
+- Perrons (Daniel 19:30): Ursachen Klosters/Montreux NS/Uetliberg/Uitikon im Code gefunden, kein Override – IDEEN_REVIEW «Perronlage», REGELN 1.17 Ist-Stand; Entscheid Daniel, ob als Fehlerart in T0.
+- Lokal: Hintergrundlauf mit `&` stirbt nach dem Tool-Aufruf – lokale Läufe mit run_in_background starten; `seite_nur`-Variante (ohne lauf/region_lauf) spart 30 min.

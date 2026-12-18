@@ -3,6 +3,15 @@
 Nur Backlog (CLAUDE.md Punkt 2). Was Daniel entscheidet, wandert nach `REGELN.md`; ein Schritt daraus entsteht nur, wenn Daniel ihn in
 `schritte.json` anlegt (CLAUDE.md Punkt 7). Erledigtes wird hier gelöscht, nicht abgehakt. Ältere Fassung: `git show 3531393:spurplan/IDEEN_REVIEW.md`.
 
+## Perronlage aus ref und örtlich statt Schwerpunkt quer zur Bahnhofachse (T0 Chat 5, 18.12.2026) – Entscheid Daniel
+Befund (kein Override an diesen Orten, alles Code): `spurplan_schema` setzt einen Perron zwischen das nächste Gleis oben/unten seines
+Schwerpunkts quer zur Bahnhofachse. In Bögen und bei Sonderperrons stimmt das nicht: Klosters Platz «2;3» landet unter Gl. 3 (f7fo, qotw),
+Montreux Normalspur «1» und «3;4;5» landen beide zwischen 214 und 3 (6rwy, dax4, zep8). Uetliberg: OSM hat Perronfläche + Kanten «1»/«2»,
+der Code zeichnet alle drei (e92h). Halte im Regionalplan (`netz_lage.py`, k == 1): Seite nach Beschriftungsplatz, nicht nach OSM –
+Uitikon Waldegg (txe3); diese Regel stand bisher nicht in REGELN.md. Vorschlag: (1) ref zuerst (Perron zwischen bzw. an den genannten
+Gleisen, Seite zum anderen genannten Gleis), (2) sonst Seite örtlich am nächsten Gleis messen, (3) Perronkanten am Rand einer Perronfläche
+nicht einzeln, (4) Halt: Seite aus OSM, Beschriftung weicht aus.
+
 ## Fenster aus Topologie + Gleisende-Typ aus dem Graph (TG1 Teil 2, 15./16.12.2026) – zurückgestellt
 Branch `tg1-teil2` (e06c7bf, auf main a7f0d4e gehoben). Geschlossene Nebengleis-Anlagen ganz im Plan (REGELN 3.2) und offenes Ende → Abgang,
 wenn das Gleis in OSM weiterläuft. Lokal 286 → 296 (15./16.12.). Eine Runde Ursache (Chat 5, REGELN Ebene 5 «Vergleich»): Anlage nur an
