@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | basel | **7** (Basis 0) | **13** (Basis 0) | **5** (Basis 0) | **2** (Basis 0) | **168** (Basis 0) | · | · | 195 |
-| bern | **5** (Basis 0) | **10** (Basis 0) | · | **1** (Basis 0) | **92** (Basis 0) | · | · | 108 |
+| bern | **5** (Basis 0) | **11** (Basis 0) | · | **1** (Basis 0) | **98** (Basis 0) | · | · | 115 |
 | aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
@@ -237,67 +237,68 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1037.9/570.8: OSM-Weiche 794609741 ohne Abzweig im Plan
   - 607.1/570.8: OSM-Weiche 794139824 ohne Abzweig im Plan
   - 643.3/134.0: OSM-Weiche 794139644 ohne Abzweig im Plan
-  - 1177.7/450.8: OSM-Weiche 794609850 ohne Abzweig im Plan
-  - 1379.3/426.8: OSM-Weiche 794609722 ohne Abzweig im Plan
-- **bern** HT2: 0 → 10
+  - 1187.2/450.8: OSM-Weiche 794609850 ohne Abzweig im Plan
+  - 1375.6/426.8: OSM-Weiche 794609722 ohne Abzweig im Plan
+- **bern** HT2: 0 → 11
   - 982.5/167.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 846.6/522.8: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1346.9/291.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1528.4/344.1: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1480.7/426.8: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1246.6/261.1: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1342.4/291.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1523.9/344.1: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1476.2/426.8: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 839.5/357.4: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 827.1/378.8: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 951.7/546.8: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 250.5/86.0: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
   - 609.8/114.9: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - **bern** HT4: 0 → 1
-  - 1177.7/450.8: Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM
-- **bern** HT5: 0 → 92
+  - 1187.2/450.8: Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM
+- **bern** HT5: 0 → 98
   - 335.4/335.0: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 49 im Plan, nicht in OSM
-  - 1526.7/328.4: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM
+  - 1529.2/328.4: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM
   - 271.3/200.6: Fahrweg Gl. 199 ↔ Gleisende 793916324 im Plan, nicht in OSM
-  - 1228.4/115.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (254385461) in OSM, fehlt im Plan
-  - 1228.4/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (487156005) in OSM, fehlt im Plan
-  - 1228.4/103.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (622292650) in OSM, fehlt im Plan
-  - 1228.4/91.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (622292652) in OSM, fehlt im Plan
+  - 1226.1/115.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (254385461) in OSM, fehlt im Plan
+  - 1226.1/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (487156005) in OSM, fehlt im Plan
+  - 1226.1/103.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (622292650) in OSM, fehlt im Plan
+  - 1226.1/91.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Abgang 450 Langenthal (622292652) in OSM, fehlt im Plan
   - 655.5/103.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 10 in OSM, fehlt im Plan
   - 655.5/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 12 in OSM, fehlt im Plan
   - 697.3/55.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 13 in OSM, fehlt im Plan
-  - 1089.8/103.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 130 in OSM, fehlt im Plan
-  - 1096.8/115.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 140 in OSM, fehlt im Plan
-  - 1030.3/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 150 in OSM, fehlt im Plan
-  - 1053.5/91.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 160 in OSM, fehlt im Plan
-  - 924.7/146.4: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 260 in OSM, fehlt im Plan
+  - 1087.6/103.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 130 in OSM, fehlt im Plan
+  - 1094.6/115.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 140 in OSM, fehlt im Plan
+  - 1029.2/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 150 in OSM, fehlt im Plan
+  - 1051.2/91.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 160 in OSM, fehlt im Plan
+  - 922.5/146.4: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 260 in OSM, fehlt im Plan
   - 404.8/43.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 299 in OSM, fehlt im Plan
-  - 1166.4/103.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 300 in OSM, fehlt im Plan
+  - 1164.2/103.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 300 in OSM, fehlt im Plan
   - 613.4/67.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 33 in OSM, fehlt im Plan
-  - 867.7/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 350 in OSM, fehlt im Plan
+  - 870.1/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 350 in OSM, fehlt im Plan
   - 878.8/146.4: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 360 in OSM, fehlt im Plan
-  - 1166.4/115.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 400 in OSM, fehlt im Plan
-  - 1166.4/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 500 in OSM, fehlt im Plan
-  - 1166.4/91.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 600 in OSM, fehlt im Plan
-  - 980.2/214.2: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan
-  - 1217.5/121.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (254385461) in OSM, fehlt im Plan
-  - 1217.5/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (487156005) in OSM, fehlt im Plan
-  - 1217.5/109.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (622292650) in OSM, fehlt im Plan
-  - 1217.5/97.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (622292652) in OSM, fehlt im Plan
+  - 1164.2/115.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 400 in OSM, fehlt im Plan
+  - 1164.2/79.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 500 in OSM, fehlt im Plan
+  - 1164.2/91.8: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 600 in OSM, fehlt im Plan
+  - 978.3/214.2: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan
+  - 1215.3/121.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (254385461) in OSM, fehlt im Plan
+  - 1215.3/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (487156005) in OSM, fehlt im Plan
+  - 1215.3/109.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (622292650) in OSM, fehlt im Plan
+  - 1215.3/97.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Abgang 450 Langenthal (622292652) in OSM, fehlt im Plan
   - 644.6/109.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 10 in OSM, fehlt im Plan
   - 644.6/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 12 in OSM, fehlt im Plan
   - 686.4/61.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 13 in OSM, fehlt im Plan
-  - 1079.0/109.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 130 in OSM, fehlt im Plan
-  - 1086.0/121.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 140 in OSM, fehlt im Plan
-  - 1019.4/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 150 in OSM, fehlt im Plan
-  - 1042.6/97.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 160 in OSM, fehlt im Plan
+  - 1076.7/109.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 130 in OSM, fehlt im Plan
+  - 1083.7/121.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 140 in OSM, fehlt im Plan
+  - 1018.3/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 150 in OSM, fehlt im Plan
+  - 1040.4/97.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 160 in OSM, fehlt im Plan
   - 396.1/61.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 199 in OSM, fehlt im Plan
-  - 913.8/151.6: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 260 in OSM, fehlt im Plan
-  - 1155.5/109.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 300 in OSM, fehlt im Plan
+  - 911.6/151.6: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 260 in OSM, fehlt im Plan
+  - 1153.3/109.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 300 in OSM, fehlt im Plan
   - 602.5/73.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 33 in OSM, fehlt im Plan
-  - 856.8/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 350 in OSM, fehlt im Plan
+  - 859.2/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 350 in OSM, fehlt im Plan
   - 867.9/151.6: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 360 in OSM, fehlt im Plan
-  - 1155.6/121.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 400 in OSM, fehlt im Plan
-  - 1155.6/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 500 in OSM, fehlt im Plan
-  - 1155.6/97.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 600 in OSM, fehlt im Plan
-  - 969.3/219.4: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan
+  - 1153.3/121.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 400 in OSM, fehlt im Plan
+  - 1153.3/85.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 500 in OSM, fehlt im Plan
+  - 1153.3/97.0: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. 600 in OSM, fehlt im Plan
+  - 967.4/219.4: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan
   - 479.3/438.8: Fahrweg Abgang 250 Düdingen (708527227) ↔ Gl. 5 in OSM, fehlt im Plan
   - 437.0/474.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 1 in OSM, fehlt im Plan
   - 437.0/462.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 2 in OSM, fehlt im Plan
@@ -312,39 +313,45 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 471.3/378.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 8 in OSM, fehlt im Plan
   - 268.1/390.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 823 in OSM, fehlt im Plan
   - 301.8/378.8: Fahrweg Abgang 250 Düdingen (733561804) ↔ Gl. 828 in OSM, fehlt im Plan
-  - 1054.3/170.0: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 199 in OSM, fehlt im Plan
-  - 1052.1/158.0: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 299 in OSM, fehlt im Plan
-  - 1092.7/260.6: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 1054.3/134.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 199 in OSM, fehlt im Plan
-  - 1052.1/122.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 299 in OSM, fehlt im Plan
-  - 1092.7/224.6: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 1054.3/158.0: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 199 in OSM, fehlt im Plan
-  - 1052.1/146.0: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 299 in OSM, fehlt im Plan
-  - 1092.7/248.6: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 1054.3/146.0: Fahrweg Abgang 450 Langenthal (622292652) ↔ Gl. 199 in OSM, fehlt im Plan
-  - 1052.1/134.0: Fahrweg Abgang 450 Langenthal (622292652) ↔ Gl. 299 in OSM, fehlt im Plan
-  - 1092.7/236.6: Fahrweg Abgang 450 Langenthal (622292652) ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1052.1/170.0: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 199 in OSM, fehlt im Plan
+  - 1049.9/158.0: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gl. 299 in OSM, fehlt im Plan
+  - 1090.5/260.6: Fahrweg Abgang 450 Langenthal (254385461) ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1052.1/134.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 199 in OSM, fehlt im Plan
+  - 1258.3/352.4: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 2 in OSM, fehlt im Plan
+  - 1049.9/122.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 299 in OSM, fehlt im Plan
+  - 1290.1/340.4: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 3 in OSM, fehlt im Plan
+  - 1523.9/224.6: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 360 in OSM, fehlt im Plan
+  - 1396.3/304.4: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 405 in OSM, fehlt im Plan
+  - 1443.2/304.4: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 425 in OSM, fehlt im Plan
+  - 1500.6/292.4: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 430 in OSM, fehlt im Plan
+  - 1090.5/224.6: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1052.1/158.0: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 199 in OSM, fehlt im Plan
+  - 1049.9/146.0: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 299 in OSM, fehlt im Plan
+  - 1090.5/248.6: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1052.1/146.0: Fahrweg Abgang 450 Langenthal (622292652) ↔ Gl. 199 in OSM, fehlt im Plan
+  - 1049.9/134.0: Fahrweg Abgang 450 Langenthal (622292652) ↔ Gl. 299 in OSM, fehlt im Plan
+  - 1090.5/236.6: Fahrweg Abgang 450 Langenthal (622292652) ↔ Gleisende 793916324 in OSM, fehlt im Plan
   - 479.3/450.8: Fahrweg Abgang Lyss (721019952) ↔ Gl. 5 in OSM, fehlt im Plan
-  - 954.2/248.6: Fahrweg Gl. 130 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 961.2/260.6: Fahrweg Gl. 140 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 894.6/224.6: Fahrweg Gl. 150 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 917.8/236.6: Fahrweg Gl. 160 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 816.8/359.0: Fahrweg Gl. 230 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 743.7/371.0: Fahrweg Gl. 240 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 789.1/291.2: Fahrweg Gl. 260 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 1030.8/248.6: Fahrweg Gl. 300 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 754.6/359.0: Fahrweg Gl. 330 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 731.8/371.0: Fahrweg Gl. 340 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 732.0/224.6: Fahrweg Gl. 350 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 951.9/248.6: Fahrweg Gl. 130 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 958.9/260.6: Fahrweg Gl. 140 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 893.5/224.6: Fahrweg Gl. 150 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 915.6/236.6: Fahrweg Gl. 160 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 814.8/359.0: Fahrweg Gl. 230 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 748.5/371.0: Fahrweg Gl. 240 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 786.9/291.2: Fahrweg Gl. 260 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1028.5/248.6: Fahrweg Gl. 300 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 753.5/359.0: Fahrweg Gl. 330 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 734.1/371.0: Fahrweg Gl. 340 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 734.4/224.6: Fahrweg Gl. 350 ↔ Gleisende 793916324 in OSM, fehlt im Plan
   - 743.1/291.2: Fahrweg Gl. 360 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 1030.8/260.6: Fahrweg Gl. 400 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1028.5/260.6: Fahrweg Gl. 400 ↔ Gleisende 793916324 in OSM, fehlt im Plan
   - 719.9/359.0: Fahrweg Gl. 430 ↔ Gleisende 793916324 in OSM, fehlt im Plan
   - 376.0/291.2: Fahrweg Gl. 49 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 1030.8/224.6: Fahrweg Gl. 500 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 1030.8/236.6: Fahrweg Gl. 600 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1028.5/224.6: Fahrweg Gl. 500 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 1028.5/236.6: Fahrweg Gl. 600 ↔ Gleisende 793916324 in OSM, fehlt im Plan
   - 519.9/291.2: Fahrweg Gl. 9 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 844.5/359.0: Fahrweg Gl. C30 ↔ Gleisende 793916324 in OSM, fehlt im Plan
-  - 870.1/316.4: Fahrweg Gl. C30 ↔ Gleisende 794139624 in OSM, fehlt im Plan
+  - 842.6/359.0: Fahrweg Gl. C30 ↔ Gleisende 793916324 in OSM, fehlt im Plan
+  - 868.3/316.4: Fahrweg Gl. C30 ↔ Gleisende 794139624 in OSM, fehlt im Plan
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan

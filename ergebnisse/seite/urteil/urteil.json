@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 206 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 194 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 bern, SP2 solothurn)",
  "seit": "7ed9b49",
  "geeicht": [
   "GE",
@@ -36,7 +36,7 @@
    "falsch": 0
   },
   "bern": {
-   "offen": 43,
+   "offen": 39,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -76,9 +76,9 @@
    "falsch": 0
   },
   "solothurn": {
-   "offen": 30,
+   "offen": 22,
    "ungeeicht": 0,
-   "falsch": 0
+   "falsch": 1
   },
   "szu__zurich_giesshubel": {
    "offen": 10,
@@ -160,9 +160,10 @@
   }
  },
  "plan_geaendert": {
+  "solothurn": true,
   "aarau": false,
   "basel": false,
-  "bern": false,
+  "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
@@ -180,7 +181,6 @@
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -259,12 +259,165 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "solothurn:GE:1429:392",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 89 px",
+   "x": 1429.3,
+   "y": 392.0,
+   "bahnhof": "solothurn"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [],
- "sperre_sp": [],
+ "behoben": [
+  {
+   "schluessel": "bern:GE:1244:261",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 89 px",
+   "x": 1244.1,
+   "y": 261.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GS:949:341",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 185262709 × 67736439 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 949.3,
+   "y": 341.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GS:1255:267",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 448160780 × 64778516 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1254.8,
+   "y": 267.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1379:392",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565840 × 251195478 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1379.2,
+   "y": 392.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1412:392",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565840 × 136053985 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1412.3,
+   "y": 392.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1382:379",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565841 × 251195478 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1382.3,
+   "y": 379.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1415:379",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565841 × 136053985 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1415.4,
+   "y": 379.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1376:405",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565842 × 251195478 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1376.1,
+   "y": 405.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1372:418",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565844 × 251195478 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1372.2,
+   "y": 418.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1385:366",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565846 × 251195478 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1385.4,
+   "y": 366.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1419:366",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 49565846 × 136053985 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1419.1,
+   "y": 366.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GS:1411:398",
+   "plan": "solothurn",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 136053985 × 251195472 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1410.8,
+   "y": 398.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:546:25",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 65599797 × 65596798 (in OSM erst über 73 m verbunden)",
+   "x": 545.6,
+   "y": 24.6,
+   "bahnhof": null
+  }
+ ],
+ "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "bern",
+   "text": "HT schlechter als veröffentlicht: HT2 10→11, HT5 92→98"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "solothurn",
+   "text": "G0 schlechter als veröffentlicht: GQ 0→1, GE 11→12"
+  }
+ ],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }

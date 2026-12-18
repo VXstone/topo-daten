@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | aarau | 3 | 6 | · | 2 | · | 1 | 3 ↓5 | 24.0 |
 | basel | 18 ↓66 | **27** (Basis 21) | 4 ↓17 | 8 ↓20 | · | 3 ↓4 | 12 ↓13 | 24.0 |
-| bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 13 ↓22 | **2** (Basis 1) | 2 ↓12 | **22** (Basis 9) | 24.0 |
+| bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 13 ↓22 | **2** (Basis 1) | 2 ↓12 | **21** (Basis 9) | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
@@ -26,7 +26,7 @@
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | **3** (Basis 1) | 5 | 0 ↓2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 12 | 4 | · | · | · | 1 | 11 | 24.0 |
+| solothurn | 2 ↓12 | 4 | **1** (Basis 0) | · | · | 0 ↓1 | **12** (Basis 11) | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 4 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -68,10 +68,9 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **bern** GW: 1 → 2
   - 813.3/402.8: Knick 120° im Gleis
   - 829.8/580.4: Knick 83° im Gleis
-- **bern** GE: 9 → 22
+- **bern** GE: 9 → 21
   - 531.4/50.6: loses Gleisende, Stück 226 px
   - 830.7/468.7: loses Gleisende, Stück 13 px
-  - 1244.1/261.1: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 89 px
   - 314.6/450.8: loses Gleisende, Stück 150 px
   - 303.7/291.2: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px
   - 892.5/141.6: Gleisende 5.1 px neben einem Gleis (Stoss), Stück 27 px
@@ -97,3 +96,18 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -707.5/-575.1: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
   - -739.4/-581.9: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
   - -573.1/-485.9: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+- **solothurn** GQ: 0 → 1
+  - 1428.0/378.8: Querabstand nach dem Knick 1.8 px statt 26.4 px wie davor
+- **solothurn** GE: 11 → 12
+  - 1360.4/458.0: loses Gleisende, Stück 36 px
+  - 1120.6/392.0: loses Gleisende, Stück 13 px
+  - 1377.1/458.0: loses Gleisende, Stück 89 px
+  - 1429.3/392.0: loses Gleisende, Stück 89 px
+  - 840.7/269.6: Gleisende 5.5 px neben einem Gleis (Stoss), Stück 14 px
+  - 941.2/506.0: loses Gleisende, Stück 90 px
+  - 1031.4/482.0: loses Gleisende, Stück 124 px
+  - 1155.6/482.0: loses Gleisende, Stück 124 px
+  - 1159.8/86.0: loses Gleisende, Stück 42 px
+  - 1109.7/86.0: loses Gleisende, Stück 52 px
+  - 824.6/243.4: loses Gleisende, Stück 80 px
+  - 905.0/243.4: loses Gleisende, Stück 80 px

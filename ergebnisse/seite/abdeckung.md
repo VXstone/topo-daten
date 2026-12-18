@@ -4,8 +4,8 @@ Befund < 40 px im selben Plan, ohne G2.
 
 | | Hinweis | Plan | Regeln | nächster px | Text |
 |---|---|---|---|---|---|
-| ✓ | 0bw9 | solothurn | G6, MX, VB1, VB2, W1, W2 | 19.2 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
-| ✓ | 0fpo | solothurn | MX, VA1, W2 | 18.8 | sauberes Gleis ins Nichts |
+| ✓ | 0bw9 | solothurn | F2, MZ | 24.0 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
+| ✓ | 0fpo | solothurn | G6 | 12.6 | sauberes Gleis ins Nichts |
 | · | 0k4j | region |  | 202.2 | Eppenbergtunnel Weichen/Stummel |
 | ✓ | 2vxh | mob__chamby | VD1 | 23.2 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MQ | 15.5 | Gleis unter Gleis, sehr steil |
@@ -22,14 +22,14 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | afkt | mob__montreux |  | 66.1 | Mindestabstand |
 | ✓ | b3j5 | mob__zweisimmen | VA1 | 4.8 | DKW? |
 | · | bhlv | aarau |  | 66.9 | 4/5 Hauptachsen gerade |
-| ✓ | ce8r | solothurn | G6, MP, MX, VB2, W2 | 5.0 | 90 Grad |
+| ✓ | ce8r | solothurn | G6 | 5.0 | 90 Grad |
 | · | cw2j | aarau |  | 195.6 | Tunnel nur ein Gleis unter den anderen durch |
 | · | dmr7 | region |  | 45.3 | Weichen sehen wie DKW aus |
 | ✓ | es9y | mob__montreux | MQK, MX, VA2, VB2 | 12.7 | Perronnummern braun Meterspur |
 | ✓ | ezxj | konolfingen | Z1 | 15.8 | grünes Perron? |
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | · | fmlk | aarau |  | 79.0 | Zwischengeraden |
-| · | foiy | solothurn |  | 125.7 | Gleis nicht mehr lang (Pfeil) |
+| · | foiy | solothurn |  | 126.2 | Gleis nicht mehr lang (Pfeil) |
 | · | fuyq | region_vereina |  | 222.9 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 341.9 | Symbol Schiebebühne |
 | · | j57v | region |  | 52.7 | Knubbel vom geraden Strang |
@@ -49,7 +49,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | qotw | vereina__klosters_platz |  | 83.3 | Mittelperron zwischen 2 und 3 |
 | · | r9xv | aarau |  | 47.9 | Stummel korrekt? |
 | · | rap4 | region_mob |  | 646.3 | Nebengleis nicht fett |
-| ✓ | t6x0 | solothurn | G6, MP, MX, VA1, VB2, W2 | 5.3 | Kreuzung in OSM? |
+| ✓ | t6x0 | solothurn | F2, G6, MZ | 23.8 | Kreuzung in OSM? |
 | ✓ | tnvp | konolfingen | G7, MX, VB2, VC1 | 2.7 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 55.3 | DKW? |
 | · | u13h | mob__zweisimmen |  | 84.0 | Stumpen Normalspur? |

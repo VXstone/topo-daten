@@ -9,36 +9,30 @@
   {
    "id": "0bw9nnym5m5luilotwzk",
    "plan": "solothurn",
-   "x": 1388.2,
+   "x": 1391.0,
    "y": 429.1,
    "text": "Gleis nach unten, Knick, über anderen Gleisen nach oben",
    "abgedeckt": true,
    "regeln": [
-    "G6",
-    "MX",
-    "VB1",
-    "VB2",
-    "W1",
-    "W2"
+    "F2",
+    "MZ"
    ],
-   "naechster": 19.2,
-   "naechste_regel": "MX",
+   "naechster": 24.0,
+   "naechste_regel": "F2",
    "plan_da": true
   },
   {
    "id": "0fpodu3uvthbowtib2di",
    "plan": "solothurn",
-   "x": 1467.2,
-   "y": 341.0,
+   "x": 1427.6,
+   "y": 391.4,
    "text": "sauberes Gleis ins Nichts",
    "abgedeckt": true,
    "regeln": [
-    "MX",
-    "VA1",
-    "W2"
+    "G6"
    ],
-   "naechster": 18.8,
-   "naechste_regel": "MX",
+   "naechster": 12.6,
+   "naechste_regel": "G6",
    "plan_da": true
   },
   {
@@ -177,7 +171,7 @@
   {
    "id": "7ma7j244xvt4xey2r2hg",
    "plan": "solothurn",
-   "x": 1624.2,
+   "x": 1623.5,
    "y": 192.8,
    "text": "Fenster bis Abzweig",
    "abgedeckt": true,
@@ -256,16 +250,12 @@
   {
    "id": "ce8rilwzf07i0nr6qe0x",
    "plan": "solothurn",
-   "x": 1422.3,
+   "x": 1421.6,
    "y": 379.3,
    "text": "90 Grad",
    "abgedeckt": true,
    "regeln": [
-    "G6",
-    "MP",
-    "MX",
-    "VB2",
-    "W2"
+    "G6"
    ],
    "naechster": 5.0,
    "naechste_regel": "G6",
@@ -360,7 +350,7 @@
    "text": "Gleis nicht mehr lang (Pfeil)",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 125.7,
+   "naechster": 126.2,
    "naechste_regel": "VB1",
    "plan_da": true
   },
@@ -611,20 +601,17 @@
   {
    "id": "t6x02b9nuadgwrwfht9z",
    "plan": "solothurn",
-   "x": 1453.3,
-   "y": 348.4,
+   "x": 1413.7,
+   "y": 398.8,
    "text": "Kreuzung in OSM?",
    "abgedeckt": true,
    "regeln": [
+    "F2",
     "G6",
-    "MP",
-    "MX",
-    "VA1",
-    "VB2",
-    "W2"
+    "MZ"
    ],
-   "naechster": 5.3,
-   "naechste_regel": "MX",
+   "naechster": 23.8,
+   "naechste_regel": "G6",
    "plan_da": true
   },
   {
