@@ -3366,7 +3366,7 @@ if RU.get("r44", False) and RU.get("r44v", True):
             if 0 < abs(xt - xo) < 25 and not (o in EDGE_NODES if "EDGE_NODES" in globals() else False):
                 xs_over[o] = _Xinv(xt)
 svg_paths = {True: [], False: []}
-D_TEIL = []         # T0 18.12.: Teilstücke gerader Ketten (R45) je Gleisstück, nur für die ID-Schicht (gewinnen bei Gleichstand)
+R45_TEIL = {}       # T0 18.12.: gerade Kette (R45) → Teilstücke je Gleisstück, nur für die ID-Schicht
 D_ID = []           # ID1: spät gezeichnete Gleisstücke (Abgänge, Stummel) mit OSM-Way für die ID-Schicht, (attrs, d)
 D_ERST = []         # erste Zeichnung je Gleisstück (für REGELN 1.21: Güterverkehr schwarz, auch wenn DBG später zusammenfasst)
 # Schiebebühne (4.11. spät, Glion: Depot der Rochers-de-Naye-Bahn, OSM-Way mit note «shifting – lateral movement from track
@@ -4217,11 +4217,17 @@ if RU.get("r45", True):
         d_ = " ".join(_newd)
         DBG[:] = [(i_, q) for i_, q in DBG if i_ not in _ids] + [(i_, d_) for i_ in _ids]
         # REGELN Kopf «ID» (T0 Kreuzungen 18.12., Montreux 2793859963): die gerade Linie läuft durch Stücke verschiedener Ways
-        # (1112528290 → Kreuzung 207308647 → 97211377) – die ID-Schicht bekommt jedes Teilstück mit seinem eigenen Way, sonst trug
-        # die ganze Linie einen Way und eine echte OSM-Kreuzung (railway_crossing) zählte als Kreuzung ohne OSM-Grund. Zeichnung gleich.
+        # (1112528290 → Kreuzung 207308647 → 97211377) – die ID-Schicht bekommt jedes Teilstück mit seinem eigenen Way (die
+        # Enden auf den Gleisen dem Stück am Endknoten), statt dass die ganze Linie allen Ways gehört und einer zufällig gewinnt:
+        # sonst zählte eine echte OSM-Kreuzung (railway_crossing) als Kreuzung ohne OSM-Grund. Zeichnung gleich.
+        _tl = []
         for i_, x in enumerate(g):
-            _q = sorted([(xline(_ys[i_]), _ys[i_]), (xline(_ys[i_ + 1]), _ys[i_ + 1])])      # nur die Schräge, nicht die Enden auf den Gleisen
-            if abs(_q[0][1] - _q[-1][1]) > 0.5: D_TEIL.append((x["id"], "M" + "L".join(f"{u_:.1f},{v_:.1f}" for u_, v_ in _q)))
+            _q = sorted([(xline(_ys[i_]), _ys[i_]), (xline(_ys[i_ + 1]), _ys[i_ + 1])])
+            for _ye in {_ys[0], _ys[-1]} if (i_ == 0 or i_ == len(g) - 1) else ():
+                if (i_ == 0 and abs(_ye - _ys[0]) < 0.5) or (i_ == len(g) - 1 and abs(_ye - _ys[-1]) < 0.5):
+                    _q = sorted(_q + [p_ for p_ in ((min(xa, xa2 - 7), ya), (max(xb, xb2 + 7), yb)) if abs(p_[1] - _ye) < 0.5])
+            _tl.append((x["id"], "M" + "L".join(f"{u_:.1f},{v_:.1f}" for u_, v_ in _q)))
+        R45_TEIL[d_] = _tl
         KX_WAYS = set(KX_WAYS) | {x["way"] for x in g}
         # Abzweige an Zwischenknoten der Kette (Weiche in der Schrägen, Thun Ost 14.10.): Ansatz auf die neue Gerade legen;
         # liegt die Weiche fast auf dem End-Gleis, wird der Abzweig dort als Gabel angesetzt
@@ -6630,12 +6636,16 @@ if RU.get("osm_ids", True):
         import osm_ids as _OI
         _sgw = {x["id"]: x for x in segs}
         _ref = []
+        _r45_da = set()
         for i_, d_ in DBG + D_ERST:
             sg_ = _sgw.get(i_)
             if sg_ is None or not d_: continue
+            if d_ in R45_TEIL:                  # gerade Kette: Teilstücke statt der ganzen Linie (einmal je Linie)
+                if d_ not in _r45_da:
+                    _r45_da.add(d_)
+                    _ref += [({"data-w": int(_sgw[j_]["way"]), "data-gl": _sgw[j_]["tags"].get("railway:track_ref")}, q_) for j_, q_ in R45_TEIL[d_] if j_ in _sgw]
+                continue
             _ref.append(({"data-w": int(sg_["way"]), "data-gl": sg_["tags"].get("railway:track_ref")}, d_))
-        _ref = [({"data-w": int(_sgw[i_]["way"]), "data-gl": _sgw[i_]["tags"].get("railway:track_ref")}, d_, -0.05)
-                for i_, d_ in D_TEIL if i_ in _sgw and d_] + _ref
         _ref += [(a_, d_, 1.0) for a_, d_ in D_ID if d_]
         _farb = {c_.lower() for c_ in (green, black, MS_BRAUN, MS_COL)}
         if os.environ.get("OSM_IDS_DUMP"): json.dump([[a_, d_] for a_, d_, *_ in _ref] + [[None, d_] for d_ in _OI.gleislinien(out, _farb)], open(os.environ["OSM_IDS_DUMP"], "w"))
