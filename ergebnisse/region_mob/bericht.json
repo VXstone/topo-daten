@@ -1,16 +1,16 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-18 20:36 UTC",
- "code_commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+ "erzeugt": "2026-12-18 20:54 UTC",
+ "code_commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
  "bahnhoefe": {
-  "schonried": {
-   "name": "Schönried",
+  "la_tine": {
+   "name": "La Tine",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "la_tine": {
-   "name": "La Tine",
+  "schonried": {
+   "name": "Schönried",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -127,14 +127,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 311,
-  "ergebnis": 103,
+  "ausgang": 313,
+  "ergebnis": 105,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -305,7 +305,7 @@
   "ecken": 1
  },
  "regeln": {
-  "G2": 20,
+  "G2": 21,
   "G6": 3
  },
  "planrand": 0,
@@ -320,7 +320,7 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 20,
+  "regel_G2": 21,
   "regel_G6": 3,
   "ruhe_treppen": 3,
   "ruhe_ecken": 1,
@@ -328,9 +328,9 @@
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 127,
+ "unruhe": 129,
  "unruhe_teile": {
-  "regel_G2": 40,
+  "regel_G2": 42,
   "regel_G6": 9,
   "ruhe_treppen": 24,
   "ruhe_ecken": 4,
@@ -342,7 +342,7 @@
   "besser": {
    "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -3,
+   "regel_G2": -2,
    "ruhe_ecken": -2,
    "ruhe_treppen": -7,
    "topo_T6": -3
@@ -351,7 +351,7 @@
   "neu": {
    "lage_L3a": 11
   },
-  "unruhe": 127,
+  "unruhe": 129,
   "unruhe_basis": 777
  }
 }
