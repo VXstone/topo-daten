@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 194 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 5 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "zusammenfassung": "Topologie offen 203 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 14 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
  "seit": "f2bd1ef",
  "geeicht": [
   "GE",
@@ -26,7 +26,7 @@
  ],
  "je_plan": {
   "aarau": {
-   "offen": 9,
+   "offen": 10,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -46,7 +46,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 28,
+   "offen": 29,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -66,7 +66,7 @@
    "falsch": 0
   },
   "region_vereina": {
-   "offen": 1,
+   "offen": 3,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -76,7 +76,7 @@
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 10,
+   "offen": 13,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -86,7 +86,7 @@
    "falsch": 0
   },
   "konolfingen": {
-   "offen": 4,
+   "offen": 6,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -312,6 +312,96 @@
    "x": 81.7,
    "y": -2222.5,
    "bahnhof": "zweisimmen"
+  },
+  {
+   "schluessel": "pin:595an2sq94l7bbe840b4",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel 595a: Giesshübel: schwarzer Pfeil nach Uetliberg?",
+   "x": 385.5,
+   "y": 99.1,
+   "bahnhof": "zurich_giesshubel"
+  },
+  {
+   "schluessel": "pin:72ahrbrtjn7a9nftsyze",
+   "plan": "aarau",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel 72ah: Aarau: Gleis im Nichts?",
+   "x": 824.6,
+   "y": 307.0,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "pin:cq8yrfm4ma2brd15q2m0",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel cq8y: Giesshübel: Chaos bei den Depotgleisen",
+   "x": 381.0,
+   "y": 187.1,
+   "bahnhof": "zurich_giesshubel"
+  },
+  {
+   "schluessel": "pin:fuyqocrigqz00qtkcehx",
+   "plan": "region_vereina",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel fuyq: Sagliains: dickes Gleis endet ohne Perron/Stumpen",
+   "x": 661.7,
+   "y": 209.6,
+   "bahnhof": "sagliains_sasslatsch"
+  },
+  {
+   "schluessel": "pin:gojth6lhm3xnx122bfj0",
+   "plan": "konolfingen",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel gojt: Konolfingen Gl. 1: Nebengleis am Perron, keine Nummer, nicht grün",
+   "x": 521.0,
+   "y": 163.0,
+   "bahnhof": "konolfingen"
+  },
+  {
+   "schluessel": "pin:ji58nr95s0l41i3r39x4",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel ji58: Giesshübel: schwarz über grün",
+   "x": 682.0,
+   "y": 224.0,
+   "bahnhof": "zurich_giesshubel"
+  },
+  {
+   "schluessel": "pin:kru8usw4jpweh9gb435z",
+   "plan": "region_vereina",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel kru8: Vereina: als Doppelspur bis ans gleiche Ende",
+   "x": -807.1,
+   "y": -606.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:v3tskwu9ecz1gcsqvggd",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel v3ts: Aarau: nicht verbundenes Gleis (wie 72ah)",
+   "x": 2607.6,
+   "y": -447.4,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "pin:wvq1jo68orf81bgw8z05",
+   "plan": "konolfingen",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel wvq1: Konolfingen Ost: Prellböcke fehlen",
+   "x": 718.0,
+   "y": 307.0,
+   "bahnhof": "konolfingen"
   }
  ],
  "behoben": [

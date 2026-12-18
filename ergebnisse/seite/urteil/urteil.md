@@ -1,6 +1,6 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 194 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 5 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 203 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 14 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
 
 ## Behoben gegen veröffentlicht: 5
@@ -37,19 +37,19 @@ Topologie offen 194 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch
 |---|---|---|---|
 | bern | 36 | 2 | 0 |
 | basel | 33 | 0 | 0 |
-| region | 28 | 2 | 0 |
+| region | 29 | 2 | 0 |
 | solothurn | 22 | 0 | 0 |
 | region_mob | 20 | 0 | 0 |
+| szu__zurich_giesshubel | 13 | 0 | 0 |
+| aarau | 10 | 0 | 0 |
 | region_szu | 10 | 0 | 0 |
-| szu__zurich_giesshubel | 10 | 0 | 0 |
-| aarau | 9 | 0 | 0 |
+| konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
-| konolfingen | 4 | 0 | 0 |
 | mob__montreux | 4 | 0 | 0 |
+| region_vereina | 3 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__zweisimmen | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
-| region_vereina | 1 | 0 | 0 |
 | rothrist | 1 | 0 | 0 |
 | zofingen | 0 | 1 | 0 |
