@@ -1,7 +1,15 @@
 # Urteil AS – veröffentlichbar
 
-Topologie offen 199 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 5 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 194 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 5 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
 
+
+## Behoben gegen veröffentlicht: 5
+
+- konolfingen GE (372.1, 282.8) Gleisende 2.9 px neben einem Gleis (Stoss), Stück 249 px
+- bern GGk (534.5, 11.9) Knubbel: Gleisende sticht 1.9 px² neben dem Gleis heraus, in das es mündet
+- bern GGk (655.8, 208.0) Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet
+- bern GGk (529.9, 0.2) Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
+- konolfingen GGk (372.1, 282.8) Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -27,7 +35,7 @@ Topologie offen 199 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch
 
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
-| bern | 39 | 2 | 0 |
+| bern | 36 | 2 | 0 |
 | basel | 33 | 0 | 0 |
 | region | 28 | 2 | 0 |
 | solothurn | 22 | 0 | 0 |
@@ -35,9 +43,9 @@ Topologie offen 199 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | region_szu | 10 | 0 | 0 |
 | szu__zurich_giesshubel | 10 | 0 | 0 |
 | aarau | 9 | 0 | 0 |
-| konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
+| konolfingen | 4 | 0 | 0 |
 | mob__montreux | 4 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__zweisimmen | 2 | 0 | 0 |

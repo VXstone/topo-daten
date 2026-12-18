@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 199 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 5 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "zusammenfassung": "Topologie offen 194 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 5 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
  "seit": "f2bd1ef",
  "geeicht": [
   "GE",
@@ -36,13 +36,8 @@
    "falsch": 0
   },
   "bern": {
-   "offen": 39,
+   "offen": 36,
    "ungeeicht": 2,
-   "falsch": 0
-  },
-  "konolfingen": {
-   "offen": 6,
-   "ungeeicht": 0,
    "falsch": 0
   },
   "mob__montbovon": {
@@ -87,6 +82,11 @@
   },
   "thun": {
    "offen": 2,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "konolfingen": {
+   "offen": 4,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -162,10 +162,10 @@
  "plan_geaendert": {
   "aarau": false,
   "basel": false,
-  "bern": false,
+  "bern": true,
   "ins": false,
   "kerzers": false,
-  "konolfingen": false,
+  "konolfingen": true,
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
@@ -314,7 +314,58 @@
    "bahnhof": "zweisimmen"
   }
  ],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "konolfingen:GE:372:283",
+   "plan": "konolfingen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 249 px",
+   "x": 372.1,
+   "y": 282.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:534:12",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": 534.5,
+   "y": 11.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:656:208",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet",
+   "x": 655.8,
+   "y": 208.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:530:0",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 529.9,
+   "y": 0.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "konolfingen:GGk:372:283",
+   "plan": "konolfingen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 372.1,
+   "y": 282.8,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []

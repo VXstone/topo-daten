@@ -11,7 +11,7 @@
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
 | kerzers | · | 2 | · | · | · | · | · | 24.0 |
-| konolfingen | 3 | 2 | · | · | · | · | 1 | 24.0 |
+| konolfingen | 3 | 2 | · | · | · | · | 0 ↓1 | 24.0 |
 | mob__chamby | · | 1 | · | · | · | · | · | 24.0 |
 | mob__montbovon | · | 1 | · | · | · | · | 1 | 24.0 |
 | mob__montreux | 1 | 2 | 1 | 1 | · | · | · | 24.0 |
@@ -77,7 +77,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 598.1/78.8: loses Gleisende, Stück 27 px
   - 660.5/170.5: loses Gleisende, Stück 27 px
   - 848.1/450.8: loses Gleisende, Stück 146 px
-  - 525.4/1.6: Gleisende 4.7 px neben einem Gleis (Stoss), Stück 210 px
+  - 525.4/1.6: Gleisende 5.3 px neben einem Gleis (Stoss), Stück 210 px
   - 804.9/590.6: Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
   - 805.8/594.8: Gleisende 4.3 px neben einem Gleis (Stoss), Stück 22 px
   - 821.1/580.4: loses Gleisende, Stück 14 px
