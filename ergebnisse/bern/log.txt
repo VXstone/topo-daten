@@ -11,7 +11,7 @@ geschrieben bern_override.json
 $ spurplan_schema.py --src bern.json --nowarp --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
-G6: 4 Überstand(e) vor Ausrundung gekürzt
+G6: 5 Überstand(e) vor Ausrundung gekürzt
 T4 automatisch: Way 64686676 über 2 Gleis(e) bei (774,-10)
 T4 automatisch: Way 64778516 über 1 Gleis(e) bei (1390,158)
 T4 automatisch: Way 65596813 über 4 Gleis(e) bei (774,-10)
@@ -27,7 +27,7 @@ Breite linear 1636 px -> entzerrt 1643 px
 $ spurplan_schema.py --src bern.json --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
-G6: 3 Überstand(e) vor Ausrundung gekürzt
+G6: 4 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (560,49)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (607,110)
@@ -41,7 +41,7 @@ Breite linear 1636 px -> entzerrt 1643 px
 $ spurplan_schema.py --src bern.json --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
-G6: 4 Überstand(e) vor Ausrundung gekürzt
+G6: 5 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
@@ -51,7 +51,7 @@ chains 41 lanes 22 segs 244 W 2077 H 676
 $ spurplan_check.py --src bern.json --out /tmp/spurplan_lauf/_check_bern.svg --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
-G6: 4 Überstand(e) vor Ausrundung gekürzt
+G6: 5 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
@@ -81,7 +81,7 @@ F x=   635 y=  158  Weiche falsch herum: Weichenanfang in OSM siding (way 655968
 $ spurplan_schema.py --src bern.json --bare --out bern_bare.svg --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
-G6: 4 Überstand(e) vor Ausrundung gekürzt
+G6: 5 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
