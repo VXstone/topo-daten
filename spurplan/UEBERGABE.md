@@ -210,3 +210,5 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Solothurn GQ 0→1, GE +1 (959) → Bedingung nicht erfüllt, Rücknahme 70e0887, Seite bleibt v212. REGELN 2.3-Zusatz liegt nur auf dem Branch.
 - Pins clid1c7reg257/reg416 (Region Olten, Umweg in OSM): Daniel 18.12. «korrekt gezeichnet» → erledigt, gelten als OSM-Befund (Ortswissen, REGELN Kopf «TG1»).
 - Daniel 18.12.: Knubbel «Gleisende sticht heraus» (GGk 15 in 8 Plänen) und «Stoss 2–4 px» (GE 25 in 9 Plänen) als gemeinsame Ursache prüfen; Region Olten: beide Knubbel bei Aarau (West = gleiche Stelle wie Bahnhofplan Aarau 878/307).
+- 18.12. 07:13 Daniel: Verschlechterungen in nicht abgenommenen Plänen egal, wenn es sonst besser wird → REGELN 2.3-Zusatz wieder auf main (e122aa4).
+  Seite-Lauf 50240823646: Inventur 218 → 206 (Urteil geeicht 194), Sperren nur SP2 Bern/Solothurn (nicht abgenommen) → v213 (ergebnisse f2bd1ef).
