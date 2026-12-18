@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 203 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 14 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 201 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 14 Pins; behoben 7; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 mob__zweisimmen, SP2 region_mob)",
  "seit": "f2bd1ef",
  "geeicht": [
   "GE",
@@ -51,7 +51,7 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 20,
+   "offen": 19,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -95,11 +95,6 @@
    "ungeeicht": 0,
    "falsch": 0
   },
-  "mob__zweisimmen": {
-   "offen": 2,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
   "olten": {
    "offen": 6,
    "ungeeicht": 0,
@@ -111,6 +106,11 @@
    "falsch": 0
   },
   "rothrist": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "mob__zweisimmen": {
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
@@ -169,13 +169,13 @@
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
-  "mob__zweisimmen": false,
+  "mob__zweisimmen": true,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": false,
+  "region_mob": true,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -454,9 +454,40 @@
    "x": 372.1,
    "y": 282.8,
    "bahnhof": null
+  },
+  {
+   "schluessel": "mob__zweisimmen:GS:386:230",
+   "plan": "mob__zweisimmen",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 400546215 × 154217577 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 386.5,
+   "y": 229.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GS:113:-2230",
+   "plan": "region_mob",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 400546215 × 154217577 – kein gemeinsamer Knoten, gleiche Ebene (zweisimmen / zweisimmen)",
+   "x": 113.0,
+   "y": -2229.5,
+   "bahnhof": null
   }
  ],
- "sperre_sp": [],
+ "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "mob__zweisimmen",
+   "text": "G0 schlechter als veröffentlicht: GQ 0→1"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_mob",
+   "text": "G0 schlechter als veröffentlicht: GQ 1→2"
+  }
+ ],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }

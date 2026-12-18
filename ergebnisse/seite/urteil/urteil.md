@@ -1,15 +1,24 @@
-# Urteil AS – veröffentlichbar
+# Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 203 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 14 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7
+Topologie offen 201 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 14 Pins; behoben 7; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 mob__zweisimmen, SP2 region_mob)
+
+## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
+
+| Sperre | Plan | Text |
+|---|---|---|
+| SP2 | mob__zweisimmen | G0 schlechter als veröffentlicht: GQ 0→1 |
+| SP2 | region_mob | G0 schlechter als veröffentlicht: GQ 1→2 |
 
 
-## Behoben gegen veröffentlicht: 5
+## Behoben gegen veröffentlicht: 7
 
 - konolfingen GE (372.1, 282.8) Gleisende 2.9 px neben einem Gleis (Stoss), Stück 249 px
 - bern GGk (534.5, 11.9) Knubbel: Gleisende sticht 1.9 px² neben dem Gleis heraus, in das es mündet
 - bern GGk (655.8, 208.0) Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet
 - bern GGk (529.9, 0.2) Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
 - konolfingen GGk (372.1, 282.8) Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
+- mob__zweisimmen GS (386.5, 229.8) Kreuzung ohne OSM-Grund (IDs): Way 400546215 × 154217577 – kein gemeinsamer Knoten, gleiche Ebene
+- region_mob GS (113.0, -2229.5) Kreuzung ohne OSM-Grund (IDs): Way 400546215 × 154217577 – kein gemeinsamer Knoten, gleiche Ebene (zweisimmen 
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -39,7 +48,7 @@ Topologie offen 203 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | basel | 33 | 0 | 0 |
 | region | 29 | 2 | 0 |
 | solothurn | 22 | 0 | 0 |
-| region_mob | 20 | 0 | 0 |
+| region_mob | 19 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | aarau | 10 | 0 | 0 |
 | region_szu | 10 | 0 | 0 |
@@ -49,7 +58,7 @@ Topologie offen 203 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | mob__montreux | 4 | 0 | 0 |
 | region_vereina | 3 | 0 | 0 |
 | thun | 2 | 0 | 0 |
-| mob__zweisimmen | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
 | rothrist | 1 | 0 | 0 |
+| mob__zweisimmen | 1 | 0 | 0 |
 | zofingen | 0 | 1 | 0 |

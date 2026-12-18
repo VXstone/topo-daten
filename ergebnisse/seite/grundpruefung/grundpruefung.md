@@ -15,13 +15,13 @@
 | mob__chamby | · | 1 | · | · | · | · | · | 24.0 |
 | mob__montbovon | · | 1 | · | · | · | · | 1 | 24.0 |
 | mob__montreux | 1 | 2 | 1 | 1 | · | · | · | 24.0 |
-| mob__zweisimmen | 2 | 1 | · | · | · | · | · | 24.0 |
+| mob__zweisimmen | 1 ↓2 | 1 | **1** (Basis 0) | · | · | · | · | 24.0 |
 | murten | · | · | · | · | · | · | · | 24.0 |
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | region | 4 ↓8 | 13 ↓22 | 2 | 3 | 3 | 5 ↓6 | 8 ↓27 | 10.08 |
-| region_mob | 3 | 3 | 1 | 2 ↓3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
+| region_mob | 2 ↓3 | 3 | **2** (Basis 1) | 2 ↓3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | **3** (Basis 1) | 5 | 0 ↓2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
@@ -90,8 +90,13 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 506.8/-79.0: loses Gleisende, Stück 105 px
   - 527.0/8.0: loses Gleisende, Stück 24 px
   - 549.6/16.1: Gleisende 5.0 px neben einem Gleis (Stoss), Stück 24 px
+- **mob__zweisimmen** GQ: 0 → 1
+  - 331.4/218.0: Querabstand nach dem Knick 45.9 px statt 24.0 px wie davor
+- **region_mob** GQ: 1 → 2
+  - 94.3/-2217.8: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
+  - -4174.2/2931.8: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
 - **region_mob** GT: 0 → 1
-  - -3235.4/1254.2: Treppe, Versatz 97.3 px
+  - -3234.3/1253.2: Treppe, Versatz 97.3 px
 - **region_vereina** GS: 1 → 3
   - -707.5/-575.1: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
   - -739.4/-581.9: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung

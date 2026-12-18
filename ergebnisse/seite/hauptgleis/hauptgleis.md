@@ -14,10 +14,10 @@
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
-| mob__zweisimmen | · | 3 | · | · | · | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | mob__montbovon | 2 | · | · | · | · | · | · | 2 |
+| mob__zweisimmen | · | 2 ↓3 | · | · | · | · | · | 2 |
 | region | · | · | · | · | · | 0 ↓5 | 2 ↓10 | 2 |
 | mob__montreux | · | 1 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |

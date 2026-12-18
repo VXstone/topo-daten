@@ -1,8 +1,8 @@
-# Topologie-Inventur – offen 215 (Ziel 0), Ausnahmen 1
+# Topologie-Inventur – offen 213 (Ziel 0), Ausnahmen 1
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
-| Kreuzungen | 60 | GS 45, HT7 2, Pin 13 |
+| Kreuzungen | 58 | GS 43, HT7 2, Pin 13 |
 | Gleis auf Gleis | 22 | GGk 10, GGv 0, GG 0, Pin 12 |
 | Weichen-Orte | 4 | HT8a 0, HT8b 0, HT8c 0, HT8d 0, HT9 0, Pin 4 |
 | Fahrwege wie OSM | 41 | HT1 4, HT2 9, HT3 1, HT4 5, HT5 5, HT6 0, Pin 17 |
@@ -14,7 +14,7 @@
 | basel | 33 |
 | region | 32 |
 | solothurn | 22 |
-| region_mob | 20 |
+| region_mob | 19 |
 | szu__zurich_giesshubel | 13 |
 | aarau | 10 |
 | region_szu | 10 |
@@ -25,7 +25,7 @@
 | region_vereina | 3 |
 | zofingen | 3 |
 | thun | 2 |
-| mob__zweisimmen | 2 |
 | mob__montbovon | 1 |
 | neuchatel | 1 |
 | rothrist | 1 |
+| mob__zweisimmen | 1 |

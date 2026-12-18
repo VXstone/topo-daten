@@ -1,9 +1,9 @@
 {
  "ebene": 24.0,
  "zaehl": {
-  "GS": 2,
+  "GS": 1,
   "GG": 1,
-  "GQ": 0,
+  "GQ": 1,
   "GP": 0,
   "GW": 0,
   "GT": 0,
@@ -12,13 +12,7 @@
  "befunde": [
   {
    "regel": "GS",
-   "x": 386.2,
-   "y": 230.0,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 448.4,
+   "x": 420.6,
    "y": 219.2,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
@@ -27,6 +21,12 @@
    "x": 241.6,
    "y": 206.0,
    "text": "zwei Gleise 15 px aufeinander"
+  },
+  {
+   "regel": "GQ",
+   "x": 331.4,
+   "y": 218.0,
+   "text": "Querabstand nach dem Knick 45.9 px statt 24.0 px wie davor"
   }
  ]
 }
