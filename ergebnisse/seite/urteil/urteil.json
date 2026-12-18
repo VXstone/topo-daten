@@ -1,6 +1,6 @@
 {
- "veroeffentlichbar": true,
- "zusammenfassung": "Topologie offen 210 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 9 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 205 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 5",
  "seit": "fe61eae",
  "geeicht": [
   "GE",
@@ -31,14 +31,14 @@
    "falsch": 0
   },
   "basel": {
-   "offen": 33,
-   "ungeeicht": 0,
+   "offen": 29,
+   "ungeeicht": 1,
    "falsch": 0
   },
   "bern": {
-   "offen": 36,
+   "offen": 35,
    "ungeeicht": 2,
-   "falsch": 0
+   "falsch": 1
   },
   "mob__montbovon": {
    "offen": 1,
@@ -165,9 +165,9 @@
   }
  },
  "plan_geaendert": {
+  "bern": true,
   "aarau": false,
-  "basel": false,
-  "bern": false,
+  "basel": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
@@ -242,31 +242,33 @@
    "x": 1866.1,
    "y": -874.5,
    "bahnhof": "muntschemier"
-  },
-  {
-   "schluessel": "zofingen:HT2:396:157",
-   "plan": "zofingen",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
-   "x": 395.8,
-   "y": 157.1,
-   "bahnhof": "zofingen"
-  },
-  {
-   "schluessel": "zofingen:HT5:396:157",
-   "plan": "zofingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weichenanfang Way 195098191",
-   "x": 395.8,
-   "y": 157.1,
-   "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "bern:HT1:1376:427",
+   "plan": "bern",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 794609722: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 1376.0,
+   "y": 427.0,
+   "bahnhof": "bern"
+  }
+ ],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "basel:HT4:454:506",
+   "plan": "basel",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 299590172: Way 1537790492 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 454.2,
+   "y": 505.9,
+   "bahnhof": "basel"
+  }
+ ],
  "neu_pins": [
   {
    "schluessel": "pin:f7foil4bz8lyqsuk92be",
@@ -359,7 +361,88 @@
    "bahnhof": "aarau"
   }
  ],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "bern:GE:660:170",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 27 px",
+   "x": 660.5,
+   "y": 170.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1645:233",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1644.9,
+   "y": 232.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1658:256",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179629689 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1658.2,
+   "y": 256.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1692:315",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 684919344 × 180565334 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1692.2,
+   "y": 314.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:409:582",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1005887479 × 125155621 – Verbindung in OSM an Knoten 288260642, nicht hier",
+   "x": 409.3,
+   "y": 582.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:994:571",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 884583190 × 64778512 (in OSM erst über 93 m verbunden)",
+   "x": 994.1,
+   "y": 570.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "zofingen:HT2:396:157",
+   "plan": "zofingen",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
+   "x": 395.8,
+   "y": 157.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "zofingen:HT5:396:157",
+   "plan": "zofingen",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weichenanfang Way 195098191",
+   "x": 395.8,
+   "y": 157.1,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []

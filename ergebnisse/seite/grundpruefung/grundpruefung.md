@@ -5,8 +5,8 @@
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 3 | 6 | · | 2 | · | 1 | 3 ↓5 | 24.0 |
-| basel | 18 ↓66 | **27** (Basis 21) | 4 ↓17 | 8 ↓20 | · | 3 ↓4 | 12 ↓13 | 24.0 |
-| bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 13 ↓22 | **2** (Basis 1) | 2 ↓12 | **21** (Basis 9) | 24.0 |
+| basel | 18 ↓66 | **27** (Basis 21) | 4 ↓17 | 7 ↓20 | · | 3 ↓4 | 12 ↓13 | 24.0 |
+| bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 11 ↓22 | **2** (Basis 1) | 2 ↓12 | **20** (Basis 9) | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
@@ -68,14 +68,13 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **bern** GW: 1 → 2
   - 813.3/402.8: Knick 120° im Gleis
   - 829.8/580.4: Knick 83° im Gleis
-- **bern** GE: 9 → 21
+- **bern** GE: 9 → 20
   - 531.4/50.6: loses Gleisende, Stück 226 px
   - 830.7/468.7: loses Gleisende, Stück 13 px
   - 314.6/450.8: loses Gleisende, Stück 150 px
   - 303.7/291.2: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px
   - 892.5/141.6: Gleisende 5.1 px neben einem Gleis (Stoss), Stück 27 px
   - 598.1/78.8: loses Gleisende, Stück 27 px
-  - 660.5/170.5: loses Gleisende, Stück 27 px
   - 848.1/450.8: loses Gleisende, Stück 146 px
   - 525.4/1.6: Gleisende 5.3 px neben einem Gleis (Stoss), Stück 210 px
   - 804.9/590.6: Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px

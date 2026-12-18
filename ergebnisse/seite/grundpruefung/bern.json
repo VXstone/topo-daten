@@ -4,10 +4,10 @@
   "GS": 11,
   "GG": 21,
   "GQ": 1,
-  "GP": 13,
+  "GP": 11,
   "GW": 2,
   "GT": 2,
-  "GE": 21
+  "GE": 20
  },
  "befunde": [
   {
@@ -18,15 +18,15 @@
   },
   {
    "regel": "GS",
-   "x": 955.1,
-   "y": 214.5,
-   "text": "Gleise kreuzen sich (14°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
    "x": 982.6,
    "y": 166.9,
    "text": "Gleise kreuzen sich (55°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 955.1,
+   "y": 214.5,
+   "text": "Gleise kreuzen sich (14°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
@@ -211,7 +211,7 @@
   {
    "regel": "GP",
    "x": 505.0,
-   "y": 336.5,
+   "y": 373.1,
    "text": "Pfeil zeigt innert 36 px auf ein Gleis"
   },
   {
@@ -246,20 +246,8 @@
   },
   {
    "regel": "GP",
-   "x": 498.1,
-   "y": 360.5,
-   "text": "Pfeil zeigt innert 36 px auf ein Gleis"
-  },
-  {
-   "regel": "GP",
    "x": 614.5,
    "y": 139.7,
-   "text": "Pfeil zeigt innert 36 px auf ein Gleis"
-  },
-  {
-   "regel": "GP",
-   "x": 605.3,
-   "y": 107.2,
    "text": "Pfeil zeigt innert 36 px auf ein Gleis"
   },
   {
@@ -276,8 +264,8 @@
   },
   {
    "regel": "GP",
-   "x": 639.0,
-   "y": 143.6,
+   "x": 627.0,
+   "y": 197.3,
    "text": "Pfeil zeigt innert 36 px auf ein Gleis"
   },
   {
@@ -344,12 +332,6 @@
    "regel": "GE",
    "x": 598.1,
    "y": 78.8,
-   "text": "loses Gleisende, Stück 27 px"
-  },
-  {
-   "regel": "GE",
-   "x": 660.5,
-   "y": 170.5,
    "text": "loses Gleisende, Stück 27 px"
   },
   {

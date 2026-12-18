@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
- "seite_commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+ "code_stand": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
+ "seite_commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1984,10 +1984,10 @@
    "name": "Region Olten",
    "gruppe": "Region",
    "region": "olten",
-   "fingerabdruck": "d4da51bed1aa",
+   "fingerabdruck": "3e3598d4ae5b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1997,10 +1997,10 @@
    "name": "Region Neuchâtel",
    "gruppe": "Region",
    "region": "ne",
-   "fingerabdruck": "427bf807c0a1",
+   "fingerabdruck": "b13916704e00",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2013,7 +2013,7 @@
    "fingerabdruck": "d69c01be66c7",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2026,7 +2026,7 @@
    "fingerabdruck": "9897c69ead28",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2039,7 +2039,7 @@
    "fingerabdruck": "1c6f436e9577",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2049,10 +2049,10 @@
    "name": "Basel SBB",
    "gruppe": "Grosse Knoten",
    "region": null,
-   "fingerabdruck": "0296ba4d5d99",
+   "fingerabdruck": "839a5a97e626",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "BS",
@@ -2073,10 +2073,10 @@
    "name": "Bern",
    "gruppe": "Grosse Knoten",
    "region": null,
-   "fingerabdruck": "7aeefab9e210",
+   "fingerabdruck": "fcd9982344ce",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "BN",
@@ -2115,10 +2115,10 @@
    "name": "Konolfingen",
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "region": null,
-   "fingerabdruck": "9aa620f5b8ff",
+   "fingerabdruck": "b3406fefc7aa",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "KF"
@@ -2134,10 +2134,10 @@
    "name": "Solothurn",
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "region": null,
-   "fingerabdruck": "817b3172bd84",
+   "fingerabdruck": "73a5c76afa60",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "SO",
@@ -2157,10 +2157,10 @@
    "name": "Olten",
    "gruppe": "Olten 1 · Knoten Olten",
    "region": "olten",
-   "fingerabdruck": "9f1c7f365961",
+   "fingerabdruck": "b633646b6fe2",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "OL",
@@ -2180,7 +2180,7 @@
    "fingerabdruck": "aa9ba85ea48b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "OLH"
@@ -2196,10 +2196,10 @@
    "name": "Rothrist",
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "region": "olten",
-   "fingerabdruck": "d400034aaeb2",
+   "fingerabdruck": "7651b55f9194",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "RTR"
@@ -2215,10 +2215,10 @@
    "name": "Zofingen",
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "region": "olten",
-   "fingerabdruck": "a139a603f3af",
+   "fingerabdruck": "6a8293d0ec80",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "ZF",
@@ -2235,10 +2235,10 @@
    "name": "Aarau",
    "gruppe": "Olten 3 · Olten – Aarau",
    "region": "olten",
-   "fingerabdruck": "51e3168d9225",
+   "fingerabdruck": "4a28c4945078",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "AA",
@@ -2255,7 +2255,7 @@
    "name": "Ins",
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "region": "ne",
-   "fingerabdruck": "6183ad1fa3a4",
+   "fingerabdruck": "4d6dff740aed",
    "quelle": "Referenz (Werkstatt-Datei olten/reg)",
    "workflow": "seite (Datei)",
    "commit": "c401dc75882ffd6b36514f7046aba79d99322e3d",
@@ -2301,7 +2301,7 @@
    "fingerabdruck": "94321c17d9e5",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
+   "commit": "44d7626c6c3d2731c8b538ff9f3fbeecf43cd7b0",
    "art": "code",
    "abk": [
     "NE",
@@ -2343,7 +2343,7 @@
    "fingerabdruck": "3b0374d4be9d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "abk": [
     "CABY",
@@ -2363,7 +2363,7 @@
    "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "abk": [
     "MTB"
@@ -2382,7 +2382,7 @@
    "fingerabdruck": "435e93ee31b0",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "abk": [
     "MX",
@@ -2404,7 +2404,7 @@
    "fingerabdruck": "6cef1ae2f7b7",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "abk": [
     "ZW"
@@ -2423,7 +2423,7 @@
    "fingerabdruck": "2403bc0ae7e9",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "abk": [
     "KLO"
@@ -2442,7 +2442,7 @@
    "fingerabdruck": "43bcddd43eb1",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "abk": [
     "SAGL",
@@ -2462,7 +2462,7 @@
    "fingerabdruck": "231c6d321d35",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "3877ca137665d549c5e0e321248b22603616e585",
+   "commit": "70e177ab06e7f9b03f82ce9d95d80beef3f5f1fe",
    "art": "code",
    "abk": [
     "ZGH"

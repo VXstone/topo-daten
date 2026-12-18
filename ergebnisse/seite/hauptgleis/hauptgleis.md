@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | basel | **7** (Basis 0) | **13** (Basis 0) | **5** (Basis 0) | **2** (Basis 0) | **168** (Basis 0) | · | · | 195 |
-| bern | **5** (Basis 0) | **11** (Basis 0) | · | **1** (Basis 0) | **98** (Basis 0) | · | · | 115 |
+| bern | **5** (Basis 0) | **10** (Basis 0) | · | **1** (Basis 0) | **98** (Basis 0) | · | · | 114 |
 | aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
@@ -239,7 +239,7 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 643.3/134.0: OSM-Weiche 794139644 ohne Abzweig im Plan
   - 1187.2/450.8: OSM-Weiche 794609850 ohne Abzweig im Plan
   - 1375.6/426.8: OSM-Weiche 794609722 ohne Abzweig im Plan
-- **bern** HT2: 0 → 11
+- **bern** HT2: 0 → 10
   - 982.5/167.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 846.6/522.8: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
   - 1246.6/261.1: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
@@ -250,7 +250,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 827.1/378.8: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 951.7/546.8: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 250.5/86.0: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 609.8/114.9: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - **bern** HT4: 0 → 1
   - 1187.2/450.8: Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM
 - **bern** HT5: 0 → 98
