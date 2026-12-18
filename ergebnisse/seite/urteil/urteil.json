@@ -1,7 +1,7 @@
 {
- "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 201 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 14 Pins; behoben 7; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 mob__zweisimmen, SP2 region_mob)",
- "seit": "f2bd1ef",
+ "veroeffentlichbar": true,
+ "zusammenfassung": "Topologie offen 210 (geeicht) + 5 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 9 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7",
+ "seit": "fe61eae",
  "geeicht": [
   "GE",
   "GGk",
@@ -46,12 +46,12 @@
    "falsch": 0
   },
   "region": {
-   "offen": 29,
+   "offen": 30,
    "ungeeicht": 2,
    "falsch": 0
   },
   "region_mob": {
-   "offen": 19,
+   "offen": 21,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -61,12 +61,12 @@
    "falsch": 0
   },
   "region_szu": {
-   "offen": 10,
+   "offen": 12,
    "ungeeicht": 0,
    "falsch": 0
   },
   "region_vereina": {
-   "offen": 3,
+   "offen": 4,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -91,7 +91,7 @@
    "falsch": 0
   },
   "mob__montreux": {
-   "offen": 4,
+   "offen": 6,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -111,6 +111,11 @@
    "falsch": 0
   },
   "mob__zweisimmen": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "vereina__klosters_platz": {
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
@@ -162,20 +167,20 @@
  "plan_geaendert": {
   "aarau": false,
   "basel": false,
-  "bern": true,
+  "bern": false,
   "ins": false,
   "kerzers": false,
-  "konolfingen": true,
+  "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
-  "mob__zweisimmen": true,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": true,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -264,230 +269,98 @@
  "neu_ungeeicht": [],
  "neu_pins": [
   {
-   "schluessel": "pin:3ctbr5ui9sy7up8oldd4",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel 3ctb: Montreux–Vuarennes: Knubbel am Abgang, Gegen-S-Kurve bis Vuarennes",
-   "x": -4106.0,
-   "y": 2952.9,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "pin:u4i9cov90qm42ckgcr6o",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel u4i9: Montreux–Vuarennes: Knubbel, Gegenwinkel nach Vuarennes (wie 3ctb)",
-   "x": -4106.0,
-   "y": 2952.9,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "pin:2hui6e9rdf0qgtm2abch",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel 2hui: Montreux–Vuarennes: direkt mit dem Winkel von Vuarennes weg (wie 3ctb)",
-   "x": -4106.2,
-   "y": 2948.5,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "pin:l2xynvi8o26xn72mss30",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel l2xy: Chamby: Knubbel-Fortsatz am Abgang Linie 114 (gleiche Stelle wie lotw)",
-   "x": -3237.2,
-   "y": 1390.0,
-   "bahnhof": "chamby"
-  },
-  {
-   "schluessel": "pin:nycupe19qyoimt9fh7wr",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel nycu: Zweisimmen Gl. 805: Abfolge dick–dünn–dick",
-   "x": 81.7,
-   "y": -2222.5,
-   "bahnhof": "zweisimmen"
-  },
-  {
-   "schluessel": "pin:595an2sq94l7bbe840b4",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel 595a: Giesshübel: schwarzer Pfeil nach Uetliberg?",
-   "x": 385.5,
-   "y": 99.1,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "pin:72ahrbrtjn7a9nftsyze",
-   "plan": "aarau",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel 72ah: Aarau: Gleis im Nichts?",
-   "x": 824.6,
-   "y": 307.0,
-   "bahnhof": "aarau"
-  },
-  {
-   "schluessel": "pin:cq8yrfm4ma2brd15q2m0",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel cq8y: Giesshübel: Chaos bei den Depotgleisen",
-   "x": 381.0,
-   "y": 187.1,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "pin:fuyqocrigqz00qtkcehx",
+   "schluessel": "pin:f7foil4bz8lyqsuk92be",
    "plan": "region_vereina",
    "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel fuyq: Sagliains: dickes Gleis endet ohne Perron/Stumpen",
-   "x": 661.7,
-   "y": 209.6,
-   "bahnhof": "sagliains_sasslatsch"
-  },
-  {
-   "schluessel": "pin:gojth6lhm3xnx122bfj0",
-   "plan": "konolfingen",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel gojt: Konolfingen Gl. 1: Nebengleis am Perron, keine Nummer, nicht grün",
-   "x": 521.0,
-   "y": 163.0,
-   "bahnhof": "konolfingen"
-  },
-  {
-   "schluessel": "pin:ji58nr95s0l41i3r39x4",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel ji58: Giesshübel: schwarz über grün",
-   "x": 682.0,
-   "y": 224.0,
-   "bahnhof": "zurich_giesshubel"
-  },
-  {
-   "schluessel": "pin:kru8usw4jpweh9gb435z",
-   "plan": "region_vereina",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel kru8: Vereina: als Doppelspur bis ans gleiche Ende",
-   "x": -807.1,
-   "y": -606.3,
+   "art": "Perrons",
+   "text": "Hinweis Daniel f7fo: Klosters Platz: Perron 2;3 nicht zwischen 2 und 3",
+   "x": -557.8,
+   "y": -557.8,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:v3tskwu9ecz1gcsqvggd",
+   "schluessel": "pin:qotw266rjaowjqktoj8c",
+   "plan": "vereina__klosters_platz",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel qotw: Klosters Platz: Mittelperron zwischen 2 und 3 (wie f7fo)",
+   "x": 489.2,
+   "y": 167.3,
+   "bahnhof": "klosters_platz"
+  },
+  {
+   "schluessel": "pin:6rwynvciruw8szug0pe2",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel 6rwy: Montreux Normalspur: kein Mittelperron, Perron 1 unter 214, 3 Richtung MOB",
+   "x": -4476.2,
+   "y": 2229.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:dax4w03bevhg8abxrull",
+   "plan": "mob__montreux",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel dax4: Montreux Normalspur: Mittelperron falsch (wie 6rwy)",
+   "x": 534.5,
+   "y": 306.3,
+   "bahnhof": "montreux"
+  },
+  {
+   "schluessel": "pin:zep863tu8ncm7hinpr5y",
+   "plan": "mob__montreux",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel zep8: Montreux Normalspur: Mittelperron falsch (wie 6rwy)",
+   "x": 342.6,
+   "y": 307.3,
+   "bahnhof": "montreux"
+  },
+  {
+   "schluessel": "pin:e92hvz4wzq72y0ys2qef",
+   "plan": "region_szu",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel e92h: Uetliberg: ein Mittelperron statt drei Balken (Kanten + Fläche)",
+   "x": -1274,
+   "y": 778.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:txe3rxq5szz9p3sqagbb",
+   "plan": "region_szu",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel txe3: Uitikon Waldegg: Perron auf der OSM-Seite",
+   "x": -917.6,
+   "y": 40.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:2vxh52qp9dvt8ftf9x4u",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel 2vxh: Chamby: Perron und Gleis verdreht?",
+   "x": -4014.1,
+   "y": 631.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:mkadt5lcknnodig435gz",
    "plan": "region",
    "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel v3ts: Aarau: nicht verbundenes Gleis (wie 72ah)",
-   "x": 2607.6,
-   "y": -447.4,
+   "art": "Perrons",
+   "text": "Hinweis Daniel mkad: Aarau: Meterspur-Perron?",
+   "x": 3489.7,
+   "y": -413.9,
    "bahnhof": "aarau"
-  },
-  {
-   "schluessel": "pin:wvq1jo68orf81bgw8z05",
-   "plan": "konolfingen",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel wvq1: Konolfingen Ost: Prellböcke fehlen",
-   "x": 718.0,
-   "y": 307.0,
-   "bahnhof": "konolfingen"
   }
  ],
- "behoben": [
-  {
-   "schluessel": "konolfingen:GE:372:283",
-   "plan": "konolfingen",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 249 px",
-   "x": 372.1,
-   "y": 282.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:GGk:534:12",
-   "plan": "bern",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.9 px² neben dem Gleis heraus, in das es mündet",
-   "x": 534.5,
-   "y": 11.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:GGk:656:208",
-   "plan": "bern",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.6 px² neben dem Gleis heraus, in das es mündet",
-   "x": 655.8,
-   "y": 208.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:GGk:530:0",
-   "plan": "bern",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 529.9,
-   "y": 0.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "konolfingen:GGk:372:283",
-   "plan": "konolfingen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
-   "x": 372.1,
-   "y": 282.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "mob__zweisimmen:GS:386:230",
-   "plan": "mob__zweisimmen",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 400546215 × 154217577 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 386.5,
-   "y": 229.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GS:113:-2230",
-   "plan": "region_mob",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 400546215 × 154217577 – kein gemeinsamer Knoten, gleiche Ebene (zweisimmen / zweisimmen)",
-   "x": 113.0,
-   "y": -2229.5,
-   "bahnhof": null
-  }
- ],
- "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "mob__zweisimmen",
-   "text": "G0 schlechter als veröffentlicht: GQ 0→1"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_mob",
-   "text": "G0 schlechter als veröffentlicht: GQ 1→2"
-  }
- ],
+ "behoben": [],
+ "sperre_sp": [],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }

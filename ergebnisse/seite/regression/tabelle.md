@@ -1,12 +1,8 @@
-30 Pläne, 10 geändert: 3 Topologie offen, 2 Fehler? Topologie, 2 vermutlich besser, 3 gleichwertig
+30 Pläne, 6 geändert: 2 vermutlich besser, 1 Fehler? Topologie, 3 gleichwertig
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 23 | Fehler? Topologie | G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8) | GT 1 | HT1 1 · HT2 1 · HT5 5 | 2026-12-17T05:43 |
-| konolfingen | Bahnhöfe ohne Regionalplan | veröffentlicht | 1 | Fehler? Topologie | G2 3→2, G6 0→1, G7 1→0, GE 1→0 | GS 3 · GG 2 | HT2 2 · HT5 3 | 2026-12-18T19:11 |
-| region_mob | Region | veröffentlicht | 42 | Topologie offen: 19 | Zahlen: vermutlich besser; G2 21→20, GQ 1→2, GS 3→2 | GS 2 · GG 3 · **GQ 2 (Basis 1)** · GP 2 · **GT 1 (Basis 0)** · GE 4 | 0 | 2026-12-17T05:43 |
-| mob__zweisimmen | MOB · Bahnhöfe | veröffentlicht | 13 | Topologie offen: 1 | Zahlen: vermutlich besser; GQ 0→1, GS 2→1, T7 1→0, VB2 3→2 (Wunsch-Summe -8) | GS 1 · GG 1 · **GQ 1 (Basis 0)** | HT2 2 | 2026-12-17T06:28 |
-| bern | Grosse Knoten | veröffentlicht | 2 | Topologie offen: 36 | Zahlen: schlechter?; G2 11→13 | GS 11 · GG 21 · GQ 1 · GP 13 · **GW 2 (Basis 1)** · GT 2 · **GE 21 (Basis 9)** | **HT1 5 (Basis 0)** · **HT2 11 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 98 (Basis 0)** | 2026-12-18T19:11 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 5 | gleichwertig |  | GQ 1 | **HT5 2 (Basis 0)** | 2026-11-30T20:23 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 5 | gleichwertig |  | GG 2 | – | 2026-11-30T20:23 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 1 | gleichwertig |  | GG 1 | HT1 1 | 2026-12-17T09:56 |
