@@ -22,7 +22,7 @@ chains 41 lanes 22 segs 244 W 2070 H 676
 
 $ spurplan_warp.py bern
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1636 px -> entzerrt 1643 px
+Breite linear 1636 px -> entzerrt 1647 px
 
 $ spurplan_schema.py --src bern.json --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
@@ -32,11 +32,11 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (560,49)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (607,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (539,13)
-chains 41 lanes 22 segs 244 W 2077 H 676
+chains 41 lanes 22 segs 244 W 2082 H 676
 
 $ spurplan_warp.py bern
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1636 px -> entzerrt 1643 px
+Breite linear 1636 px -> entzerrt 1647 px
 
 $ spurplan_schema.py --src bern.json --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
@@ -46,7 +46,7 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
-chains 41 lanes 22 segs 244 W 2077 H 676
+chains 41 lanes 22 segs 244 W 2082 H 676
 
 $ spurplan_check.py --src bern.json --out /tmp/spurplan_lauf/_check_bern.svg --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
@@ -56,7 +56,7 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
-chains 41 lanes 22 segs 244 W 2077 H 676
+chains 41 lanes 22 segs 244 W 2082 H 676
 Befunde: {'A': 1, 'B': 17, 'C': 2, 'F': 2}
 eindeutig: {'A': 1, 'B': 13, 'C': 2, 'F': 2}
 A x=   408 y=  571  Verbindung nicht geschlossen (11px): siding (way 64686699), 821 (way 1208205263)
@@ -86,7 +86,7 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
-chains 41 lanes 22 segs 244 W 2077 H 676
+chains 41 lanes 22 segs 244 W 2082 H 676
 
 Verbindungsprüfung bern: 3 Perrongleise, 13 Abgänge (Personenverkehr)
   Gleis 10 West OSM 0 / Plan 0  ok
@@ -102,43 +102,43 @@ Verbindungsprüfung bern: 3 Perrongleise, 13 Abgänge (Personenverkehr)
         fehlt im Plan: 220 Gümmenen (side y12 x559)
   Gleis 13 Ost  OSM 1 / Plan 1  ok
   Abgang 220 Gümmenen (edge y110 x229): ABWEICHUNG
-        fehlt im Plan: 450 Langenthal (edge y158 x1871)
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
         fehlt im Plan: 220 Gümmenen (side y12 x559)
   Abgang 220 Gümmenen (edge y86 x229): ABWEICHUNG
-        fehlt im Plan: 450 Langenthal (edge y158 x1871)
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
         fehlt im Plan: 220 Gümmenen (side y2 x581)
   Abgang 250 Düdingen (edge y379 x229): ABWEICHUNG
-        fehlt im Plan: 450 Langenthal (edge y206 x1871)
+        fehlt im Plan: 450 Langenthal (edge y206 x1876)
         fehlt im Plan: 250 Düdingen (edge y403 x229)
-  Abgang 450 Langenthal (edge y158 x1871): ABWEICHUNG
+  Abgang 450 Langenthal (edge y158 x1876): ABWEICHUNG
         fehlt im Plan: 220 Gümmenen (edge y110 x229)
         fehlt im Plan: 220 Gümmenen (edge y86 x229)
         fehlt im Plan: 220 None (side y102 x242)
         fehlt im Plan: 220 None (side y86 x229)
         fehlt im Plan: 220 Gümmenen (side y2 x581)
         fehlt im Plan: 220 Gümmenen (side y12 x559)
-  Abgang 450 Langenthal (edge y182 x1871): ABWEICHUNG
+  Abgang 450 Langenthal (edge y182 x1876): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y403 x229)
-  Abgang 450 Langenthal (edge y206 x1871) Hinweis: Plan grün nach None Lyss (edge y427 x229), in OSM nur über Nebengleis (siding)
-  Abgang 450 Langenthal (edge y206 x1871): ABWEICHUNG
+  Abgang 450 Langenthal (edge y206 x1876) Hinweis: Plan grün nach None Lyss (edge y427 x229), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y206 x1876): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y379 x229)
-  Abgang 450 Langenthal (edge y230 x1871) Hinweis: Plan grün nach 250 Düdingen (edge y403 x229), in OSM nur über Nebengleis (siding)
-  Abgang 450 Langenthal (edge y230 x1871): ok (1 Ziele)
-  Abgang 250 Düdingen (edge y403 x229) Hinweis: Plan grün nach 450 Langenthal (edge y230 x1871), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y230 x1876) Hinweis: Plan grün nach 250 Düdingen (edge y403 x229), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y230 x1876): ok (1 Ziele)
+  Abgang 250 Düdingen (edge y403 x229) Hinweis: Plan grün nach 450 Langenthal (edge y230 x1876), in OSM nur über Nebengleis (siding)
   Abgang 250 Düdingen (edge y403 x229): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y379 x229)
-        fehlt im Plan: 450 Langenthal (edge y182 x1871)
-  Abgang None Lyss (edge y427 x229) Hinweis: Plan grün nach 450 Langenthal (edge y206 x1871), in OSM nur über Nebengleis (siding)
+        fehlt im Plan: 450 Langenthal (edge y182 x1876)
+  Abgang None Lyss (edge y427 x229) Hinweis: Plan grün nach 450 Langenthal (edge y206 x1876), in OSM nur über Nebengleis (siding)
   Abgang None Lyss (edge y427 x229): ok (1 Ziele)
   Abgang 220 None (side y102 x242): ABWEICHUNG
         fehlt im Plan: 220 Gümmenen (side y12 x559)
   Abgang 220 None (side y86 x229): ABWEICHUNG
         fehlt im Plan: 220 Gümmenen (side y2 x581)
   Abgang 220 Gümmenen (side y2 x581): ABWEICHUNG
-        fehlt im Plan: 450 Langenthal (edge y158 x1871)
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
         fehlt im Plan: 220 None (side y86 x229)
   Abgang 220 Gümmenen (side y12 x559): ABWEICHUNG
-        fehlt im Plan: 450 Langenthal (edge y158 x1871)
+        fehlt im Plan: 450 Langenthal (edge y158 x1876)
         fehlt im Plan: 220 None (side y102 x242)
 → 13 Abweichungen
 Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
@@ -152,8 +152,8 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
    x886 y451  36°
    x938 y523  37°
    x1222 y291  37°
-   x1264 y291  37°
-   x1264 y427  36°
+   x1268 y291  37°
+   x1269 y427  36°
 
 94068988)
   D11  x=730.0 y=158.0  Gleisnummer 12 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
@@ -176,7 +176,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
   W2   x=960.0 y=194.0  S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)
   W2   x=810.0 y=230.0  S-Kurve in der Mitte unter 75° (steiler oder flacher als 60°)
   W2   x=844.4 y=335.0  S-Kurve in der Mitte unter 101° (steiler oder flacher als 60°)
-  W2   x=1528.8 y=316.4  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)
+  W2   x=1533.3 y=316.4  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)
   W2   x=1108.1 y=510.8  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
   W2   x=805.0 y=585.5  Gleisstück unter 91° (nur 0° und 60° erlaubt)
   W2   x=828.6 y=589.8  Gleisstück unter 97° (nur 0° und 60° erlaubt)
@@ -187,7 +187,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
   W1   x=828.6 y=589.8  Gleisstück unter 97° (steiler als 60°), 10 px
   F10  x=1024.9 y=402.8  Badewanne: Gleis geht eine Ebene hinunter/hinauf und gleich zurück (66 px waagrecht, ohne Weiche)
   A1   x=386.3 y=511.2  zwei Gleise nur 5.2 px auseinander über 15 px (Grenze 9.6 px)
-  A1   x=1374.3 y=236.0  zwei Gleise nur 9.5 px auseinander über 111 px (Grenze 9.6 px)
+  A1   x=1378.8 y=236.0  zwei Gleise nur 9.5 px auseinander über 111 px (Grenze 9.6 px)
   A1   x=828.2 y=570.8  zwei Gleise nur 9.6 px auseinander über 14 px (Grenze 20 px)
   A1   x=347.5 y=459.9  zwei Gleise nur 5.9 px auseinander über 69 px (Grenze 20 px)
   A1   x=538.8 y=12.9  zwei Gleise nur 18.2 px auseinander über 19 px (Grenze 20 px)
