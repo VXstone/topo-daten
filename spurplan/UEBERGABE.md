@@ -206,3 +206,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Lokal voll (lokal_seite.sh, Basis = CI 218): Inventur 218 → 206 (Solothurn GS 10→1, Bern GS 9→7, GE 22→21, HT2 6→5); **neu Solothurn GE +1** (Stummel ~9 px: Leiter kommt an Gl. 959 an, Weiche 278 liegt 9 px davor). Basel, Konolfingen, NE, Regionen gleich.
 - Eine Ursachenrunde zum Stummel (Weiche ans Ende des Zugs legen): Stummel wurde länger → zurückgenommen. Entscheid Daniel zu REGELN 2.3 offen (Bild Solothurn Ost vorher/nachher).
 - Übrige Kreuzungen gesichtet, nicht angefasst: Aarau West 540×650 (Tunnel unter Eppenberg, Kreuzung in OSM auf Nachbar-Ways), Aarau Ost Anschluss 146, Olten Spurwechsel 531, Giesshübel Depot D5–D7, Solothurn West 421 (Brückenstück 25115958 doppelt gezeichnet: Stummel neben 415).
+- 18.12. 06:25 Daniel «wenn sonst nichts verschlechtert wird ja umsetzen» → f39dbc2 auf main; Seite-Lauf 50233555878: SP2 Bern HT2 10→11, HT5 92→98,
+  Solothurn GQ 0→1, GE +1 (959) → Bedingung nicht erfüllt, Rücknahme 70e0887, Seite bleibt v212. REGELN 2.3-Zusatz liegt nur auf dem Branch.
+- Pins clid1c7reg257/reg416 (Region Olten, Umweg in OSM): Daniel 18.12. «korrekt gezeichnet» → erledigt, gelten als OSM-Befund (Ortswissen, REGELN Kopf «TG1»).
+- Daniel 18.12.: Knubbel «Gleisende sticht heraus» (GGk 15 in 8 Plänen) und «Stoss 2–4 px» (GE 25 in 9 Plänen) als gemeinsame Ursache prüfen; Region Olten: beide Knubbel bei Aarau (West = gleiche Stelle wie Bahnhofplan Aarau 878/307).
