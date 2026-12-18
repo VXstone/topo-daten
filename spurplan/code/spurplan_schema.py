@@ -3366,6 +3366,7 @@ if RU.get("r44", False) and RU.get("r44v", True):
             if 0 < abs(xt - xo) < 25 and not (o in EDGE_NODES if "EDGE_NODES" in globals() else False):
                 xs_over[o] = _Xinv(xt)
 svg_paths = {True: [], False: []}
+D_TEIL = []         # T0 18.12.: Teilstücke gerader Ketten (R45) je Gleisstück, nur für die ID-Schicht (gewinnen bei Gleichstand)
 D_ID = []           # ID1: spät gezeichnete Gleisstücke (Abgänge, Stummel) mit OSM-Way für die ID-Schicht, (attrs, d)
 D_ERST = []         # erste Zeichnung je Gleisstück (für REGELN 1.21: Güterverkehr schwarz, auch wenn DBG später zusammenfasst)
 # Schiebebühne (4.11. spät, Glion: Depot der Rochers-de-Naye-Bahn, OSM-Way mit note «shifting – lateral movement from track
@@ -3720,6 +3721,31 @@ if ARGS.hauptgleise and RU.get("r38", True):
             _done38.add(n_)
             dr_ = 1 if s_m >= SD[n_][0] else -1
             up_ = -1 if d_m > SD[n_][1] else 1
+            # REGELN 2.1 (T0 Kreuzungen 18.12., Montreux 97211390 im Bogen): die Seite des weggelassenen Abzweigs zählt gegen das
+            # gezeichnete Gleis, das an der Weiche in dieselbe Richtung weiterläuft (echte Lage, alle 5 m abgetastet), nicht gegen
+            # die Bahnhofachse – im Bogen läuft der ganze Fächer von der Achse weg, der Abzweig lag dann auf der falschen Seite
+            # seines Stammgleises und der Stumpen kreuzte es. Ohne weiterlaufendes Gleis wie bisher.
+            _par = [x for x in segs if (dr_ > 0 and x["nodes"][0] == n_) or (dr_ < 0 and x["nodes"][-1] == n_)]
+            if _par and acc_:
+                _pq = []
+                for x in _par:
+                    _kette = [x]                    # Stammgleis über weitere Stücke (gleicher Way zuerst) bis 150 m weiterverfolgen
+                    while abs(SD[_kette[-1]["nodes"][-1 if dr_ > 0 else 0]][0] - SD[n_][0]) < 150 and len(_kette) < 30:
+                        _e = _kette[-1]["nodes"][-1 if dr_ > 0 else 0]
+                        _nx = [y for y in segs if y not in _kette and y["nodes"][0 if dr_ > 0 else -1] == _e]
+                        if not _nx: break
+                        _kette.append(min(_nx, key=lambda y: (y["way"] != x["way"], not y["flat"])))
+                    _kn = [m_ for y in _kette for m_ in (y["nodes"] if dr_ > 0 else y["nodes"][::-1])]
+                    _xy = [np.array(P[m_]) for i__, m_ in enumerate(_kn) if m_ in P and (i__ == 0 or m_ != _kn[i__ - 1])]
+                    _pp = [project(u_ + (v_ - u_) * t_) for u_, v_ in zip(_xy, _xy[1:])
+                           for t_ in np.linspace(0, 1, max(2, int(np.hypot(*(v_ - u_)) / 5) + 1))[:-1]] + [project(_xy[-1])]
+                    _pp = np.array(sorted(_pp))
+                    _dn = [a_[1] - float(np.interp(a_[0], _pp[:, 0], _pp[:, 1])) for a_ in acc_
+                           if _pp[0, 0] <= a_[0] <= _pp[-1, 0] and abs(a_[0] - SD[n_][0]) <= 150]
+                    if _dn: _pq.append((abs(float(np.mean(_dn))), float(np.mean(_dn))))
+                if _pq:
+                    _rel = min(_pq)[1]              # das nächste weiterlaufende Gleis ist der andere Ast der Weiche
+                    if abs(_rel) >= 1.0: up_ = -1 if _rel > 0 else 1
             # Override "r38_seite" {way: "oben"|"unten"}: Seite des Pfeils von Hand (Neuchâtel 20.10.: Pfeile zeigten aufs Nachbargleis)
             # "gerade": die Anlage ist der gerade Strang der Weiche -> Pfeil "läuft weiter" am Gleisende (nur wo das topologisch stimmt,
             # Regel D. Eckenstein 20.10. abends: Pfeil nur drehen, wenn die Verzweigung so liegt)
@@ -4190,6 +4216,12 @@ if RU.get("r45", True):
             dd_ = _rund(pts_); svg_paths[px_].append(dd_); _newd.append(dd_)
         d_ = " ".join(_newd)
         DBG[:] = [(i_, q) for i_, q in DBG if i_ not in _ids] + [(i_, d_) for i_ in _ids]
+        # REGELN Kopf «ID» (T0 Kreuzungen 18.12., Montreux 2793859963): die gerade Linie läuft durch Stücke verschiedener Ways
+        # (1112528290 → Kreuzung 207308647 → 97211377) – die ID-Schicht bekommt jedes Teilstück mit seinem eigenen Way, sonst trug
+        # die ganze Linie einen Way und eine echte OSM-Kreuzung (railway_crossing) zählte als Kreuzung ohne OSM-Grund. Zeichnung gleich.
+        for i_, x in enumerate(g):
+            _q = sorted([(xline(_ys[i_]), _ys[i_]), (xline(_ys[i_ + 1]), _ys[i_ + 1])])      # nur die Schräge, nicht die Enden auf den Gleisen
+            if abs(_q[0][1] - _q[-1][1]) > 0.5: D_TEIL.append((x["id"], "M" + "L".join(f"{u_:.1f},{v_:.1f}" for u_, v_ in _q)))
         KX_WAYS = set(KX_WAYS) | {x["way"] for x in g}
         # Abzweige an Zwischenknoten der Kette (Weiche in der Schrägen, Thun Ost 14.10.): Ansatz auf die neue Gerade legen;
         # liegt die Weiche fast auf dem End-Gleis, wird der Abzweig dort als Gabel angesetzt
@@ -6602,6 +6634,8 @@ if RU.get("osm_ids", True):
             sg_ = _sgw.get(i_)
             if sg_ is None or not d_: continue
             _ref.append(({"data-w": int(sg_["way"]), "data-gl": sg_["tags"].get("railway:track_ref")}, d_))
+        _ref = [({"data-w": int(_sgw[i_]["way"]), "data-gl": _sgw[i_]["tags"].get("railway:track_ref")}, d_, -0.05)
+                for i_, d_ in D_TEIL if i_ in _sgw and d_] + _ref
         _ref += [(a_, d_, 1.0) for a_, d_ in D_ID if d_]
         _farb = {c_.lower() for c_ in (green, black, MS_BRAUN, MS_COL)}
         if os.environ.get("OSM_IDS_DUMP"): json.dump([[a_, d_] for a_, d_, *_ in _ref] + [[None, d_] for d_ in _OI.gleislinien(out, _farb)], open(os.environ["OSM_IDS_DUMP"], "w"))
