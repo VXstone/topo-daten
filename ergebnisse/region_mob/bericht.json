@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-18 06:17 UTC",
- "code_commit": "e122aa41dc31ec545ebc68805f548640f4744cd8",
+ "erzeugt": "2026-12-18 18:59 UTC",
+ "code_commit": "3877ca137665d549c5e0e321248b22603616e585",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -127,14 +127,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -288,7 +288,7 @@
  },
  "lage_suche": {
   "ausgang": 311,
-  "ergebnis": 105,
+  "ergebnis": 103,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -301,11 +301,11 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 4,
+  "treppen": 3,
   "ecken": 1
  },
  "regeln": {
-  "G2": 21,
+  "G2": 20,
   "G6": 3
  },
  "planrand": 0,
@@ -320,19 +320,19 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 21,
+  "regel_G2": 20,
   "regel_G6": 3,
-  "ruhe_treppen": 4,
+  "ruhe_treppen": 3,
   "ruhe_ecken": 1,
   "planrand": 0,
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 137,
+ "unruhe": 127,
  "unruhe_teile": {
-  "regel_G2": 42,
+  "regel_G2": 40,
   "regel_G6": 9,
-  "ruhe_treppen": 32,
+  "ruhe_treppen": 24,
   "ruhe_ecken": 4,
   "lage_L2": 50
  },
@@ -342,16 +342,16 @@
   "besser": {
    "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -2,
+   "regel_G2": -3,
    "ruhe_ecken": -2,
-   "ruhe_treppen": -6,
+   "ruhe_treppen": -7,
    "topo_T6": -3
   },
   "topologie_offen": {},
   "neu": {
    "lage_L3a": 11
   },
-  "unruhe": 137,
+  "unruhe": 127,
   "unruhe_basis": 777
  }
 }
