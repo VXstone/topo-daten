@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 202 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 11; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 5; Sperre SP: 3 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob)",
+ "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 9; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 5 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten, SP3 region)",
  "seit": "fe61eae",
  "geeicht": [
   "GE",
@@ -36,9 +36,9 @@
    "falsch": 0
   },
   "bern": {
-   "offen": 35,
+   "offen": 34,
    "ungeeicht": 2,
-   "falsch": 1
+   "falsch": 0
   },
   "mob__montbovon": {
    "offen": 1,
@@ -165,9 +165,9 @@
   }
  },
  "plan_geaendert": {
-  "bern": true,
   "aarau": false,
   "basel": true,
+  "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
@@ -242,20 +242,29 @@
    "x": 1866.1,
    "y": -874.5,
    "bahnhof": "muntschemier"
-  }
- ],
- "neu_falsch": [
+  },
   {
-   "schluessel": "bern:HT1:1376:427",
-   "plan": "bern",
-   "regel": "HT1",
+   "schluessel": "zofingen:HT2:396:157",
+   "plan": "zofingen",
+   "regel": "HT2",
    "art": "Fahrwege wie OSM",
-   "text": "OSM-Weiche 794609722: alle Äste gezeichnet, im Plan keine Abzweigung",
-   "x": 1376.0,
-   "y": 427.0,
-   "bahnhof": "bern"
+   "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
+   "x": 395.8,
+   "y": 157.1,
+   "bahnhof": "zofingen"
+  },
+  {
+   "schluessel": "zofingen:HT5:396:157",
+   "plan": "zofingen",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weichenanfang Way 195098191",
+   "x": 395.8,
+   "y": 157.1,
+   "bahnhof": "zofingen"
   }
  ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [
   {
@@ -451,26 +460,6 @@
    "x": 994.1,
    "y": 570.8,
    "bahnhof": null
-  },
-  {
-   "schluessel": "zofingen:HT2:396:157",
-   "plan": "zofingen",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
-   "x": 395.8,
-   "y": 157.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "zofingen:HT5:396:157",
-   "plan": "zofingen",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weichenanfang Way 195098191",
-   "x": 395.8,
-   "y": 157.1,
-   "bahnhof": null
   }
  ],
  "sperre_sp": [
@@ -488,6 +477,16 @@
    "sperre": "SP2",
    "plan": "region_mob",
    "text": "G0 schlechter als veröffentlicht: GP 2→3"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "olten",
+   "text": "Handlinien gezeichnet 97→98"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "region",
+   "text": "Handlinien gezeichnet 101→102"
   }
  ],
  "sp_freigegeben": [],
