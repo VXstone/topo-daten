@@ -1,7 +1,7 @@
 {
  "zaehl": {
   "HT1": 0,
-  "HT2": 2,
+  "HT2": 3,
   "HT3": 0,
   "HT4": 0,
   "HT5": 0,
@@ -9,6 +9,16 @@
   "HT7": 0
  },
  "befunde": [
+  {
+   "regel": "HT2",
+   "x": 511.6,
+   "y": 216.8,
+   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    548732850,
+    959792642
+   ]
+  },
   {
    "regel": "HT2",
    "x": 420.6,
@@ -66,7 +76,7 @@
  "auf_plan": 0,
  "osm_abgleich": {
   "VA1": 1,
-  "VB2": 2,
+  "VB2": 3,
   "VD1": 3
  }
 }

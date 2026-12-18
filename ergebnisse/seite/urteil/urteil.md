@@ -1,6 +1,14 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 205 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 5
+Topologie offen 202 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 11; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 5; Sperre SP: 3 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob)
+
+## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
+
+| Sperre | Plan | Text |
+|---|---|---|
+| SP2 | mob__montreux | G0 schlechter als veröffentlicht: GP 1→2 |
+| SP2 | mob__zweisimmen | HT schlechter als veröffentlicht: HT2 2→3 |
+| SP2 | region_mob | G0 schlechter als veröffentlicht: GP 2→3 |
 
 ## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
@@ -12,13 +20,16 @@ Topologie offen 205 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch
 
 - basel HT4 (454.2, 505.9) Abzweig zur falschen Seite an Weiche 299590172: Way 1537790492 liegt im Plan auf der anderen Seite als in OSM
 
-## Behoben gegen veröffentlicht: 8
+## Behoben gegen veröffentlicht: 11
 
 - bern GE (660.5, 170.5) loses Gleisende, Stück 27 px
 - basel GS (1644.9, 232.8) Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene
 - basel GS (1658.2, 256.0) Kreuzung ohne OSM-Grund (IDs): Way 179629689 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene
 - basel GS (1692.2, 314.9) Kreuzung ohne OSM-Grund (IDs): Way 684919344 × 180565334 – kein gemeinsamer Knoten, gleiche Ebene
 - basel GS (409.3, 582.0) Kreuzung ohne OSM-Grund (IDs): Way 1005887479 × 125155621 – Verbindung in OSM an Knoten 288260642, nicht hier
+- mob__montreux GS (518.6, 260.0) Kreuzung ohne OSM-Grund (IDs): Way 97211363 × 97211390 – Verbindung in OSM an Knoten 1126122329, nicht hier
+- mob__montreux GS (445.2, 194.0) Kreuzung ohne OSM-Grund (IDs): Way 97211375 × 97211377 – kein gemeinsamer Knoten, gleiche Ebene
+- region_mob GS (-4197.4, 2937.0) Kreuzung ohne OSM-Grund (IDs): Way 97211375 × 97211377 – kein gemeinsamer Knoten, gleiche Ebene (montreux / mo
 - bern HT2 (994.1, 570.8) Einmündung ohne OSM-Verbindung: Way 884583190 × 64778512 (in OSM erst über 93 m verbunden)
 - zofingen HT2 (395.8, 157.1) Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)
 - zofingen HT5 (395.8, 157.1) Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weic
@@ -49,15 +60,15 @@ Topologie offen 205 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch
 | region | 30 | 2 | 0 |
 | basel | 29 | 1 | 0 |
 | solothurn | 22 | 0 | 0 |
-| region_mob | 21 | 0 | 0 |
+| region_mob | 20 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
 | aarau | 10 | 0 | 0 |
 | konolfingen | 6 | 0 | 0 |
-| mob__montreux | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
 | region_vereina | 4 | 0 | 0 |
+| mob__montreux | 4 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
 | rothrist | 1 | 0 | 0 |

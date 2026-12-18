@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 205 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 5",
+ "zusammenfassung": "Topologie offen 202 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 11; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 5; Sperre SP: 3 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob)",
  "seit": "fe61eae",
  "geeicht": [
   "GE",
@@ -51,7 +51,7 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 21,
+   "offen": 20,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -90,11 +90,6 @@
    "ungeeicht": 0,
    "falsch": 0
   },
-  "mob__montreux": {
-   "offen": 6,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
   "olten": {
    "offen": 6,
    "ungeeicht": 0,
@@ -103,6 +98,11 @@
   "zofingen": {
    "offen": 0,
    "ungeeicht": 1,
+   "falsch": 0
+  },
+  "mob__montreux": {
+   "offen": 4,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "rothrist": {
@@ -173,14 +173,14 @@
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": false,
-  "mob__zweisimmen": false,
+  "mob__montreux": true,
+  "mob__zweisimmen": true,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": false,
+  "region_mob": true,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -413,6 +413,36 @@
    "bahnhof": null
   },
   {
+   "schluessel": "mob__montreux:GS:519:260",
+   "plan": "mob__montreux",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211363 × 97211390 – Verbindung in OSM an Knoten 1126122329, nicht hier",
+   "x": 518.6,
+   "y": 260.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "mob__montreux:GS:445:194",
+   "plan": "mob__montreux",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211375 × 97211377 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 445.2,
+   "y": 194.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GS:-4197:2937",
+   "plan": "region_mob",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211375 × 97211377 – kein gemeinsamer Knoten, gleiche Ebene (montreux / montreux)",
+   "x": -4197.4,
+   "y": 2937.0,
+   "bahnhof": null
+  },
+  {
    "schluessel": "bern:HT2:994:571",
    "plan": "bern",
    "regel": "HT2",
@@ -443,7 +473,23 @@
    "bahnhof": null
   }
  ],
- "sperre_sp": [],
+ "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "mob__montreux",
+   "text": "G0 schlechter als veröffentlicht: GP 1→2"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "mob__zweisimmen",
+   "text": "HT schlechter als veröffentlicht: HT2 2→3"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_mob",
+   "text": "G0 schlechter als veröffentlicht: GP 2→3"
+  }
+ ],
  "sp_freigegeben": [],
  "tests_nicht_bestanden": []
 }

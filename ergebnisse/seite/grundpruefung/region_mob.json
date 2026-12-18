@@ -1,10 +1,10 @@
 {
  "ebene": 10.08,
  "zaehl": {
-  "GS": 2,
-  "GG": 3,
+  "GS": 1,
+  "GG": 2,
   "GQ": 2,
-  "GP": 2,
+  "GP": 3,
   "GW": 0,
   "GT": 1,
   "GE": 4
@@ -12,21 +12,9 @@
  "befunde": [
   {
    "regel": "GS",
-   "x": -4195.1,
-   "y": 2978.5,
-   "text": "Gleise kreuzen sich (44°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
    "x": -3469.2,
    "y": 1728.2,
    "text": "Gleise kreuzen sich (72°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GG",
-   "x": -4197.3,
-   "y": 2975.9,
-   "text": "zwei Gleise 13 px aufeinander"
   },
   {
    "regel": "GG",
@@ -51,6 +39,12 @@
    "x": -4174.2,
    "y": 2931.8,
    "text": "Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor"
+  },
+  {
+   "regel": "GP",
+   "x": -4190.0,
+   "y": 2964.2,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GP",

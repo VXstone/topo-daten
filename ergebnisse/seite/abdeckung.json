@@ -1,5 +1,5 @@
 {
- "abgedeckt": 27,
+ "abgedeckt": 28,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -459,10 +459,12 @@
    "x": 529.4,
    "y": 249.3,
    "text": "Versatz?",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 112.4,
-   "naechste_regel": "MZ",
+   "abgedeckt": true,
+   "regeln": [
+    "VB2"
+   ],
+   "naechster": 37.1,
+   "naechste_regel": "VB2",
    "plan_da": true
   },
   {
@@ -561,8 +563,8 @@
    "text": "Meterspur an 6/7 nicht angebunden",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 100.9,
-   "naechste_regel": "VD1",
+   "naechster": 46.0,
+   "naechste_regel": "VB2",
    "plan_da": true
   },
   {
@@ -654,8 +656,8 @@
    "text": "Stumpen Normalspur?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 107.7,
-   "naechste_regel": "MZ",
+   "naechster": 48.2,
+   "naechste_regel": "VB2",
    "plan_da": true
   },
   {
