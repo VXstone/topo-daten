@@ -62,9 +62,9 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 3680 KB, 33 Pläne
+index.html 3678 KB, 33 Pläne
 Topologie-Inventur: offen 206 (Kreuzungen 59, Gleis auf Gleis 21, Weichen-Orte 3, Fahrwege wie OSM 38, lose Enden 85), Ausnahmen 1
-index.html 3731 KB, 34 Pläne
+index.html 3728 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
