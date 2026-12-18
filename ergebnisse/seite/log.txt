@@ -63,13 +63,10 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
 index.html 3678 KB, 33 Pläne
-Topologie-Inventur: offen 206 (Kreuzungen 59, Gleis auf Gleis 21, Weichen-Orte 3, Fahrwege wie OSM 38, lose Enden 85), Ausnahmen 1
-index.html 3728 KB, 34 Pläne
+Topologie-Inventur: offen 211 (Kreuzungen 59, Gleis auf Gleis 25, Weichen-Orte 3, Fahrwege wie OSM 39, lose Enden 85), Ausnahmen 1
+index.html 3730 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
-bern                         veröffentlicht                      4 Stellen  Fehler? Topologie  GE 22→21, VB2 11→12
-solothurn                    veröffentlicht                     20 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: vermutlich besser; G6 7→6, GE 11→12, GQ 0→1, GS 12→2, VA1 2→1, VB1 4→3, VB2 13→4, VD1 7→6
 olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
@@ -78,6 +75,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-Regression: 30 Pläne, 9 geändert {'gleichwertig': 4, 'Fehler? Topologie': 2, 'falsch': 1, 'vermutlich besser': 2}
+Regression: 30 Pläne, 6 geändert {'vermutlich besser': 2, 'Fehler? Topologie': 1, 'gleichwertig': 3}
 Ausnahmen: 860 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 178, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374
