@@ -33,7 +33,8 @@ if IDS and os.path.isdir(IDS):
 os.makedirs(OUT, exist_ok=True)
 ART = collections.OrderedDict([("Kreuzungen", ("GS", "HT7")), ("Gleis auf Gleis", ("GGk", "GGv", "GG")),
                                ("Weichen-Orte", ("HT8a", "HT8b", "HT8c", "HT8d", "HT9")),
-                               ("Fahrwege wie OSM", ("HT1", "HT2", "HT3", "HT4", "HT5", "HT6")), ("lose Enden", ("GE",))])
+                               ("Fahrwege wie OSM", ("HT1", "HT2", "HT3", "HT4", "HT5", "HT6")), ("lose Enden", ("GE",)),
+                               ("Perrons", ())])   # Daniel 18.12. 21:34: Perronlage als Fehlerart in T0 (vorerst nur Pins)
 ART_VON = {r: a for a, rs in ART.items() for r in rs}
 ART_VON["Pin"] = None                # Zeile aus einem Hinweis Daniels: Fehlerart steht im Hinweis
 AUSN = {}
@@ -96,7 +97,7 @@ W, ZH = 1500, 17
 o, y = [], 40
 o.append(f'<text x="20" y="{y}" font-size="26" font-weight="700" fill="#00862f">Topologie-Inventur – offen {len(offen)} · Ziel 0</text>'); y += 26
 o.append(f'<text x="20" y="{y}" font-size="13" fill="#444">Alle Pläne der Seite, absolut (keine Basis). Pin auf eine Zeile: «F» = Fehler, «A» = Ausnahme (mit Grund). '
-         f'Reihenfolge des Abbaus: Kreuzungen → Gleis auf Gleis → Weichen-Orte → Fahrwege wie OSM → lose Enden.</text>'); y += 26
+         f'Reihenfolge des Abbaus: Kreuzungen → Gleis auf Gleis → Weichen-Orte → Fahrwege wie OSM → lose Enden → Perrons.</text>'); y += 26
 for a, rs in ART.items():
     o.append(f'<text x="20" y="{y}" font-size="14" font-weight="700">{escape(a)}: {zaehl.get(a, 0)}</text>')
     o.append(f'<text x="260" y="{y}" font-size="13" fill="#444">' + escape(" · ".join(f"{r} {sum(1 for z in offen if z['regel'] == r and z['art'] == a)}" for r in rs + ("Pin",))) + '</text>'); y += 18

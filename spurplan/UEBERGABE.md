@@ -171,7 +171,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - 18.12. 07:13 Daniel: Verschlechterungen in nicht abgenommenen Plänen egal, wenn es sonst besser wird → REGELN 2.3-Zusatz wieder auf main (e122aa4).
   Seite-Lauf 50240823646: Inventur 218 → 206 (Urteil geeicht 194), Sperren nur SP2 Bern/Solothurn (nicht abgenommen) → v213 (ergebnisse f2bd1ef).
 
-### 18.12.2026 ~20:15 – T0 Chat 5: MOB-Pins, Kreuzung Zweisimmen, Einmündungen (main 3877ca1 + Doku, lokal Inventur 211 → 204, neu 0)
+### 18.12.2026 ~20:15 – T0 Chat 5: MOB-Pins, Kreuzung Zweisimmen, Einmündungen (main 3877ca1 + Doku, Seite v214, Inventur 206 → 213 → 222 mit Perrons, neu 0)
 - Pins ohne Inventurzeile aufgenommen: MOB 3ctb/u4i9/2hui/l2xy/nycu, dazu Aarau 72ah/v3ts, Giesshübel ji58/cq8y/595a, Vereina kru8/fuyq,
   Konolfingen gojt/wvq1; Lage der region_mob-Pins nach OSM-ID auf die Region seit v208 nachgeführt (`topologie_hinweise.json`).
 - Zweisimmen GS (Station + Region): Ebene eines Knotens in einer Gleislücke aus den Nachbargleisen (REGELN 1.4); Übergang 120 → Lenk
@@ -179,5 +179,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Einmündung auf den Schnittpunkt (REGELN 1.6, `kappen.ausrichten` «Schnitt»): Bern GGk 6→3, Konolfingen GGk/GE 372/283 weg, HT unverändert.
 - Montreux GS 519/260 und 445/194 nicht behoben: Fächer im Bogen, Querlage quer zur Bahnhofachse falsch (lane_guess an 2797383002 = Ebene von 97211377);
   Kreuzungsreihenfolge 97211375 × 1112528290/97211377. Braucht eine örtliche Querlage – nicht angefasst.
-- Perrons (Daniel 19:30): Ursachen Klosters/Montreux NS/Uetliberg/Uitikon im Code gefunden, kein Override – IDEEN_REVIEW «Perronlage», REGELN 1.17 Ist-Stand; Entscheid Daniel, ob als Fehlerart in T0.
+- Perrons (Daniel 19:30): Ursachen Klosters/Montreux NS/Uetliberg/Uitikon im Code gefunden, kein Override (IDEEN_REVIEW «Perronlage»). 21:34 Daniel: als Fehlerart «Perrons» in T0 (REGELN 1.17), 9 Pins → Inventur 222.
+- 21:34 Daniel «veröffentlichen»: v214 = ergebnisse fe61eae (SP2 GQ Zweisimmen/Region MOB hingenommen).
 - Lokal: Hintergrundlauf mit `&` stirbt nach dem Tool-Aufruf – lokale Läufe mit run_in_background starten; `seite_nur`-Variante (ohne lauf/region_lauf) spart 30 min.
