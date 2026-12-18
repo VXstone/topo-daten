@@ -2555,6 +2555,15 @@ def lane_guess(s, d, nah=False):
         # nur für Enden von Nebengleis-Schrägen (Aufruf mit nah=True) und wenn die Gleise am Ort fern sind
         cc += [(d_at(c, s), c["lane"]) for c in C if not (c["s0"] - 1 <= s <= c["s1"] + 1) and c["s0"] - _nah <= s <= c["s1"] + _nah
                and any(x["pax"] for x in c["segs"])]
+    if not cc:
+        # REGELN 1.4 (18.12., T0 Kreuzungen, Zweisimmen DKW 1135425225): liegt der Knoten in einer Lücke zwischen den Gleisen
+        # (kurzes Stück ohne flaches Gleis, z. B. zwischen Weiche und Brücke), zählen die nächsten Gleise davor und danach
+        # (≤ 30 m) – sonst fiel er auf Ebene 0, auch wenn er in OSM über dem Gleis liegt (Schräge kreuzte die DKW daneben)
+        _nb = {}
+        for c in C:
+            g_ = max(c["s0"] - s, s - c["s1"])
+            if 0 < g_ <= 30 and (c["lane"] not in _nb or g_ < _nb[c["lane"]][0]): _nb[c["lane"]] = (g_, d_at(c, s))
+        cc = [(dv, l_) for l_, (g_, dv) in _nb.items()]
     if not cc: return 0
     cc.sort()
     # Regel 22: ausserhalb der vorhandenen Gleise mit Gleisabstand weiterzählen statt am Rand kleben

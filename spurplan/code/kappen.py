@@ -282,6 +282,49 @@ def ausrichten(svg_text, max_m=15.0):
                 pk = list(seg.bpoints()); pk[0 if k == 0 else -1] = z
                 ns = type(seg)(*pk)
             sub[sub.index(seg)] = ns; belegt.add((i, k)); n += 1
+    # Schnitt (18.12., T0 Einmündungen GGk/Stoss, Konolfingen 372/283, Bern 805/591): das gerade letzte Stück endet 1–6 px vor
+    # oder hinter einem schräg (≥ 20°) laufenden Gleis, in das es mündet (jedes Ende ohne Prellbock/Pfeil mündet, REGELN 1.6). Das Ende wird auf den
+    # Schnittpunkt seiner Achse mit der Mittellinie dieses Gleises gelegt (kürzen oder verlängern ≤ 6 px). Danach liegt es genau
+    # auf dem Gleis (nur wo sich die Striche schon berühren; Topologie: berührt dasselbe Gleis wie vorher, jetzt ohne Kappe daneben und ohne Stoss). Gekürzt wird nur,
+    # wenn auf dem wegfallenden Stück kein anderes Gleis endet (sonst würde es abgehängt, Solothurn 863/270).
+    for i, l in enumerate(lin):
+        for k in (0, -1):
+            if (i, k) in belegt: continue
+            e = l["echt"][k]; E = Point(e)
+            if not frei_ende(e): continue
+            nah = [int(j) for j in baum.query(E.buffer(8)) if int(j) != i]
+            if any(G[j].distance(E) <= 1.0 for j in nah): continue
+            if not any(1.0 < G[j].distance(E) <= 6.5 for j in nah): continue
+            es = end_seg(i, k)
+            if es is None: continue
+            u = einheit(es[1] - es[0]); Lu = float(np.linalg.norm(es[1] - es[0]))
+            if u is None or Lu < 2.0: continue
+            best = None
+            for j in nah:
+                if not 1.0 < G[j].distance(E) <= 6.5: continue
+                if l["w"] > lin[j]["w"] + 0.3: continue                                    # Dickenwechsel zulässig, nicht anfassen
+                if G[j].distance(E) > (l["w"] + lin[j]["w"]) / 2 + 0.3: continue          # nur, wo sich die Striche schon berühren
+                qj = lin[j]["echt"]
+                if min(np.linalg.norm(e - qj[0]), np.linalg.norm(e - qj[-1])) <= 1.5: continue   # Stoss zweier Enden: nicht hier
+                for m in range(len(qj) - 1):
+                    A_, B_ = qj[m], qj[m + 1]; r = B_ - A_; Lr = float(np.linalg.norm(r))
+                    if Lr < 0.3: continue
+                    den = u[0] * r[1] - u[1] * r[0]
+                    if abs(den) / Lr < math.sin(math.radians(20)): continue                 # zu flach: kein Schnitt
+                    w_ = A_ - e
+                    t_ = (w_[0] * r[1] - w_[1] * r[0]) / den                              # e + t_·u = A_ + s_·r
+                    s_ = (w_[0] * u[1] - w_[1] * u[0]) / den
+                    if not -0.02 <= s_ <= 1.02 or abs(t_) > 6.0: continue
+                    if t_ < 0 and -t_ > Lu - 1.0: continue                                 # letztes Stück bliebe zu kurz
+                    T = e + t_ * u
+                    if best is None or abs(t_) < abs(best[1]): best = (T, t_)
+            if best is None: continue
+            T, t_ = best
+            if t_ < 0:
+                weg = LineString([e, T])
+                if any(min(weg.distance(Point(lin[m]["echt"][0])), weg.distance(Point(lin[m]["echt"][-1]))) <= 1.0
+                       for m in baum.query(weg.buffer(2)) if int(m) != i): continue
+            setzen(i, k, T); n += 1
     if not n: return svg_text, 0
     return _ersetzen(svg_text, root, neu), n
 
