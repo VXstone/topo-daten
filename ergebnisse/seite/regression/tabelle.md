@@ -4,9 +4,9 @@
 |---|---|---|---|---|---|---|---|---|
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 23 | Fehler? Topologie | G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8) | GT 1 | HT1 1 · HT2 1 · HT5 5 | 2026-12-18T22:01 |
 | bern | Grosse Knoten | veröffentlicht | 5 | Topologie offen: 34 | Zahlen: vermutlich besser; G2 13→12, GE 21→20, GP 13→11, VB2 12→11, VD1 22→21 | GS 11 · GG 21 · GQ 1 · GP 11 · **GW 2 (Basis 1)** · GT 2 · **GE 20 (Basis 9)** | **HT1 5 (Basis 0)** · **HT2 10 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 98 (Basis 0)** | 2026-12-18T22:01 |
-| region_mob | Region | veröffentlicht | 2 | Topologie offen: 20 | Zahlen: vermutlich besser; G2 20→19, GG 3→2, GP 2→3, GS 2→1 | GS 1 · GG 2 · **GQ 2 (Basis 1)** · GP 3 · **GT 1 (Basis 0)** · GE 4 | 0 | 2026-12-19T07:14 |
+| region_mob | Region | veröffentlicht | 2 | Topologie offen: 20 | Zahlen: vermutlich besser; G2 20→19, GG 3→2, GP 2→3, GS 2→1 | GS 1 · GG 2 · **GQ 2 (Basis 1)** · GP 3 · **GT 1 (Basis 0)** · GE 4 | 0 | 2026-12-19T08:23 |
 | basel | Grosse Knoten | veröffentlicht | 2 | Topologie offen: 29 | Zahlen: vermutlich besser; GP 8→7 | GS 18 · **GG 27 (Basis 21)** · GQ 4 · GP 7 · GT 3 · GE 12 | **HT1 7 (Basis 0)** · **HT2 13 (Basis 0)** · **HT3 5 (Basis 0)** · **HT4 2 (Basis 0)** · **HT5 168 (Basis 0)** | 2026-12-18T22:01 |
-| mob__montreux | MOB · Bahnhöfe | veröffentlicht | 2 | Topologie offen: 4 | Zahlen: vermutlich besser; G2 2→1, GG 2→0, GP 1→2, GS 1→0, VB2 2→0, VD1 2→0 | GQ 1 · **GP 2 (Basis 1)** | 0 | 2026-12-19T07:14 |
+| mob__montreux | MOB · Bahnhöfe | veröffentlicht | 2 | Topologie offen: 4 | Zahlen: vermutlich besser; G2 2→1, GG 2→0, GP 1→2, GS 1→0, VB2 2→0, VD1 2→0 | GQ 1 · **GP 2 (Basis 1)** | 0 | 2026-12-19T08:23 |
 | mob__zweisimmen | MOB · Bahnhöfe | veröffentlicht | 2 | Topologie offen: 1 | Zahlen: gleichwertig | GS 1 · GG 1 · **GQ 1 (Basis 0)** | HT2 2 | 2026-12-19T07:14 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 5 | gleichwertig |  | GQ 1 | **HT5 2 (Basis 0)** | 2026-12-18T22:01 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 5 | gleichwertig |  | GG 2 | – | 2026-11-30T20:23 |
