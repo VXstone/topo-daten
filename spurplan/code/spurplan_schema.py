@@ -3672,6 +3672,8 @@ CONT38 = {}
 R38_ST = {}
 R47_P = []
 _done38 = set()
+R38_STUMPF = []       # T0 18.12.: gezeichnete Stumpen (Höhe, x von, x bis)
+_R38_LIN = None       # T0 18.12.: gezeichnete Gleise für den Pfeil-Strahl (REGELN 1.14)
 R38_DOTS = []          # Prellböcke der Stumpen (statt Pfeil nach innen)
 if ARGS.hauptgleise and RU.get("r38", True):
     _kept_end = {}
@@ -3759,6 +3761,24 @@ if ARGS.hauptgleise and RU.get("r38", True):
             if CFG.get("pfeil_aussen", False):
                 _l0 = home.get(n_, seglane.get(_kept_end[n_]["id"]) if n_ in _kept_end else None)
                 _nb38 = [c["lane"] for c in C if c["s0"] - 5 <= SD[n_][0] <= c["s1"] + 5 and _l0 is not None and 0 < (c["lane"] - _l0) * (-up_) <= 1.5]
+                _gap_hit = None
+                if not _nb38 and n_ in home:
+                    # REGELN 1.14 (T0 18.12., Montreux 97211373): zeigt der Pfeil samt Strahl hinter der Spitze (1,5 Ebenen, wie
+                    # Prüfung GP) auf ein schon gezeichnetes Gleis, wird er Stumpen bis knapp vor die Mitte zu diesem Gleis
+                    if _R38_LIN is None:
+                        from shapely.geometry import LineString as _LSr
+                        import osm_ids as _OIr
+                        _R38_LIN = [_LSr(q) for k_ in (True, False) for d__ in svg_paths[k_] for q in _OIr._punkte(d__, 3.0)]
+                    from shapely.geometry import LineString as _LSr, Point as _Pr
+                    _xb, _yb = xpos(n_, SD[n_][0]), ypos(n_); _ux, _uy = dr_ * 0.5, up_ * 0.866
+                    _ray = _LSr([(_xb + _ux * 4, _yb + _uy * 4), (_xb + _ux * (22 + 1.5 * CFG["lane_px"]), _yb + _uy * (22 + 1.5 * CFG["lane_px"]))])
+                    _hits = []
+                    for g__ in _R38_LIN:
+                        if g__.distance(_Pr(_xb, _yb)) < 1.5 or not g__.intersects(_ray): continue
+                        x__ = g__.intersection(_ray)
+                        for p__ in ([x__] if x__.geom_type == "Point" else [q for q in getattr(x__, "geoms", []) if q.geom_type == "Point"]):
+                            _hits.append(abs(p__.y - _yb))
+                    if _hits and min(_hits) > 3: _gap_hit = min(_hits); _stumpf = _l0
                 if _nb38:
                     _stumpf = min(_nb38, key=lambda l_: abs(l_ - _l0))
                     if ARGS.dbg: print("R38 nach innen -> Stumpen", e["id"])
@@ -3768,10 +3788,15 @@ if ARGS.hauptgleise and RU.get("r38", True):
                 if ha_ is None or ha_ != hb_: continue
                 xe_, ye_ = X(SD[n_][0]), Y(ha_)
             if _stumpf is not None:
-                _gap = abs(Y(_stumpf) - ye_); _h = 0.45 * _gap; _run = _h / math.tan(math.radians(60))
+                _gap = _gap_hit if _gap_hit is not None else abs(Y(_stumpf) - ye_); _h = 0.45 * _gap; _run = _h / math.tan(math.radians(60))
                 _lm = max(abs(a_[0] - SD[n_][0]) for a_ in acc_) if acc_ else 20
                 _len = min(max(_lm * CFG["px_per_m"] * 0.5, 14), 40)
                 _p1 = (xe_ + dr_ * _run, ye_ + up_ * _h); _p2 = (_p1[0] + dr_ * _len, _p1[1])
+                # REGELN 1.14 (T0 18.12., Montreux 97211373/90/85, Zweisimmen 154217563): liegt schon ein Stumpen auf derselben Höhe
+                # und überdeckt sich längs mit diesem, zeigt der vorhandene die Anlage – kein zweiter Stumpen darüber oder hindurch
+                _xr = (min(xe_, _p2[0]), max(xe_, _p2[0]))
+                if any(abs(y__ - _p1[1]) < 1.5 and min(_xr[1], b__) - max(_xr[0], a__) > -2 for y__, a__, b__ in R38_STUMPF): continue
+                R38_STUMPF.append((_p1[1], _xr[0], _xr[1]))
                 # ausgerundet wie Weichen (G3): vom Gleis her, beide Knicke mit Radius 6
                 _q = [(xe_ - dr_ * 8, ye_), (xe_, ye_), _p1, _p2]; _d = f"M{_q[0][0]:.1f},{_q[0][1]:.1f}"
                 for _i in (1, 2):
