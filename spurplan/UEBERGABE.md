@@ -116,14 +116,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 17.12.2026 ~06:00 – TG1 Chat 7: HT8b Zweisimmen/Selnau/Giesshübel behoben (main 2f77d0a, Seite v208, Inventur 281 → 278, neu 0)
-- `straenge.py`/`region_vorbereiten.py` für alle Linien-Regionen (REGELN 3.5): Streckengleis an der Weiche einer fremden Linie ist weder
-  Betriebspunkt noch Strang (`fremd_enden.json`; 717 → Wiedikon, Spurwechsel der 720 fällt weg); Ausweichgleis auf freier Strecke
-  (`ausweich_frei_m` 300) gehört zur Strecke; Kantengeometrie aus dem Strang mit den kürzesten Endstücken.
-- Region SZU sichtbar gleich (Unruhe 312 → 112); Region MOB neu gelegt: Zweisimmen −45°, Ast Montbovon–Zweisimmen steiler, Unruhe 115 → 137 –
-  Daniel 16.12.: «so auf main + veröffentlichen». Urteil AS: 9 «falsch» in region_mob sind dieselben alten Zeilen, nur verschoben (Abgleich nach Lage).
-- G0-Sperre (region_mob GT, region_vereina GS) Altlast seit v203, unverändert. Lokaler Nachbau parallel: `unshare -m` mit eigenem /tmp, Repo/Daten unter /home.
-
 ### 17.12.2026 ~07:40 – T0 Chat 1: Pins geprüft, GGk als Zeichenregel (main fb8beeb, Seite v209, Inventur 278 → 260, neu 0)
 - TG1 abgeschlossen (Daniel), Teil (2) bleibt in IDEEN_REVIEW. Overrides unverändert (Handlinien 147, Schlüssel 372 – nichts gelöscht).
 - Pins: 12 hatte Daniel schon «erledigt» → aus `topologie_hinweise.json` (55 → 43). Vorschlag an Daniel: wohl erledigt gd0v, c3s3, chat02dez-a;
@@ -182,3 +174,15 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Perrons (Daniel 19:30): Ursachen Klosters/Montreux NS/Uetliberg/Uitikon im Code gefunden, kein Override (IDEEN_REVIEW «Perronlage»). 21:34 Daniel: als Fehlerart «Perrons» in T0 (REGELN 1.17), 9 Pins → Inventur 222.
 - 21:34 Daniel «veröffentlichen»: v214 = ergebnisse fe61eae (SP2 GQ Zweisimmen/Region MOB hingenommen).
 - Lokal: Hintergrundlauf mit `&` stirbt nach dem Tool-Aufruf – lokale Läufe mit run_in_background starten; `seite_nur`-Variante (ohne lauf/region_lauf) spart 30 min.
+
+### 19.12.2026 ~09:30 – T0 Chat 6: Kreuzungen Montreux (main 20bb4f1, Seite bleibt v214 – Sperre SP, Entscheid Daniel offen)
+- Montreux GS 445/194, 519/260 und Region MOB −4197/2937 behoben, kein Override/Schalter: Seite eines weggelassenen Abzweigs gegen das
+  weiterlaufende Stammgleis statt gegen die Bahnhofachse (REGELN 2.1); ID-Schicht gerader Ketten je Teilstück (REGELN Kopf «ID»);
+  ein Stumpen je Ort (REGELN 1.14). Wirkt auch Basel (2 Pfeile) und Bern (4), alle 6 gegen OSM nachgerechnet = richtige Seite.
+- Seite-Lauf 50462643442 (ergebnisse 3cafd4a): Inventur 222 → 214 (Kreuzungen 58 → 51), neu falsch 0, behoben 9; Sperren nur noch
+  SP2 Montreux/Region MOB GP +1 (Ostpfeil Abstellgleise zielt auf Gl. 5) und SP3 Olten/Region 97→98 (nur Zählung der ID-Teilstücke,
+  Zeichnung byte-gleich). Neu ungeeicht: Basel HT4 454/506 (Weiche 299590172) – ansehen.
+- Strahl-Prüfung Pfeil→Stumpen (2d26253) zurückgenommen: zusammen mit «ein Stumpen je Ort» kippte die Lagesuche Region MOB (IDEEN_REVIEW «Lagesuche»).
+- Daniel 18.12. 23:09 «erst beheben»: Zweisimmen HT2 behoben; GP Montreux bleibt (Strahl-Prüfung bräuchte stabile Lagesuche).
+- Einmündungen GGk Aarau/Solothurn: Muster gefunden, nicht umgesetzt (IDEEN_REVIEW «Einmündung … läuft über den Knoten»). Perrons nicht begonnen.
+

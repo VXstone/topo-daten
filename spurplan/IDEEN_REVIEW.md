@@ -3,6 +3,21 @@
 Nur Backlog (CLAUDE.md Punkt 2). Was Daniel entscheidet, wandert nach `REGELN.md`; ein Schritt daraus entsteht nur, wenn Daniel ihn in
 `schritte.json` anlegt (CLAUDE.md Punkt 7). Erledigtes wird hier gelöscht, nicht abgehakt. Ältere Fassung: `git show 3531393:spurplan/IDEEN_REVIEW.md`.
 
+## Lagesuche Region MOB kippt bei kleinen Planänderungen (T0 Chat 6, 19.12.2026) – Befund, Entscheid Daniel
+Mit «Pfeil → Stumpen über den ganzen Strahl» (REGELN 1.14, Prüfung GP) **und** «ein Stumpen je Ort» zusammen wählte die Lagesuche
+eine ganz andere Region MOB (Drehung Montreux 105°, Montbovon 60° statt Zweisimmen −45°, Chamby −60°, Montbovon 30°; Ergebnis 129 statt 103,
+7 neue Befunde GE/GS/HT7 bei Les Avants, Montbovon, Linie 120). Jede der beiden Änderungen allein: Lage wie v214 (lokal nachgerechnet:
+`region_lauf.py mob --nur-lage --suche`, nur Montreux neu). Strahl-Prüfung darum zurückgenommen (main 20bb4f1); Montreux behält dadurch
+GP +1 (Ostpfeil der Abstellgleise zielt auf Gl. 5). Idee: Lagesuche gegen kleine Planänderungen stabil machen (z. B. von der
+veröffentlichten Lage aus starten), dann die Strahl-Prüfung wieder einführen.
+
+## Einmündung «Schräge läuft über den Knoten aufs nächste Gleis aus» (GGk Aarau 878/307, Region Aarau 2631.9, Solothurn 863/270) – Befund
+Gleiches Muster an allen drei Stellen: ein Ebenenwechsel ohne gezeichnete Weiche (Aarau 302923818 → 313264481, Solothurn 421 an der
+Weiche zum stillgelegten 155781194), die Schräge braucht mehr Platz als bis zum Knoten und läuft bis zum Tangentenpunkt T aus; das
+anschliessende flache Gleis beginnt aber am Knoten P (vor T) mit runder Kappe → Knubbel. In Aarau ist die Schräge ein seitlicher
+Abgang (nicht die Weichenstrassen-Figur). Vorschlag: das flache Gleis beginnt an T, wenn am Knoten sonst nichts gezeichnet ist (Grad 2),
+Netzmodell-Knoten auf T (wie `netz_abzweig_gezeichnet`). Solothurn zusätzlich: Brückenstück 25115958 doppelt (Stummel 827–841 = GE/Stoss 840.7).
+
 ## Perronlage aus ref und örtlich statt Schwerpunkt quer zur Bahnhofachse (T0 Chat 5, 18.12.2026) – Entscheid Daniel
 Befund (kein Override an diesen Orten, alles Code): `spurplan_schema` setzt einen Perron zwischen das nächste Gleis oben/unten seines
 Schwerpunkts quer zur Bahnhofachse. In Bögen und bei Sonderperrons stimmt das nicht: Klosters Platz «2;3» landet unter Gl. 3 (f7fo, qotw),
