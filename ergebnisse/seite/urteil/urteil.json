@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 9; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 mob__montreux, SP2 region_mob, SP3 olten, SP3 region)",
- "seit": "fe61eae",
+ "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "3cafd4a",
  "geeicht": [
   "GE",
   "GGk",
@@ -166,21 +166,21 @@
  },
  "plan_geaendert": {
   "aarau": false,
-  "basel": true,
-  "bern": true,
+  "basel": false,
+  "bern": false,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
-  "mob__zweisimmen": true,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": true,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -266,213 +266,10 @@
  ],
  "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [
-  {
-   "schluessel": "basel:HT4:454:506",
-   "plan": "basel",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Abzweig zur falschen Seite an Weiche 299590172: Way 1537790492 liegt im Plan auf der anderen Seite als in OSM",
-   "x": 454.2,
-   "y": 505.9,
-   "bahnhof": "basel"
-  }
- ],
- "neu_pins": [
-  {
-   "schluessel": "pin:f7foil4bz8lyqsuk92be",
-   "plan": "region_vereina",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel f7fo: Klosters Platz: Perron 2;3 nicht zwischen 2 und 3",
-   "x": -557.8,
-   "y": -557.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:qotw266rjaowjqktoj8c",
-   "plan": "vereina__klosters_platz",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel qotw: Klosters Platz: Mittelperron zwischen 2 und 3 (wie f7fo)",
-   "x": 489.2,
-   "y": 167.3,
-   "bahnhof": "klosters_platz"
-  },
-  {
-   "schluessel": "pin:6rwynvciruw8szug0pe2",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel 6rwy: Montreux Normalspur: kein Mittelperron, Perron 1 unter 214, 3 Richtung MOB",
-   "x": -4476.2,
-   "y": 2229.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:dax4w03bevhg8abxrull",
-   "plan": "mob__montreux",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel dax4: Montreux Normalspur: Mittelperron falsch (wie 6rwy)",
-   "x": 534.5,
-   "y": 306.3,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "pin:zep863tu8ncm7hinpr5y",
-   "plan": "mob__montreux",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel zep8: Montreux Normalspur: Mittelperron falsch (wie 6rwy)",
-   "x": 342.6,
-   "y": 307.3,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "pin:e92hvz4wzq72y0ys2qef",
-   "plan": "region_szu",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel e92h: Uetliberg: ein Mittelperron statt drei Balken (Kanten + Fläche)",
-   "x": -1274,
-   "y": 778.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:txe3rxq5szz9p3sqagbb",
-   "plan": "region_szu",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel txe3: Uitikon Waldegg: Perron auf der OSM-Seite",
-   "x": -917.6,
-   "y": 40.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:2vxh52qp9dvt8ftf9x4u",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel 2vxh: Chamby: Perron und Gleis verdreht?",
-   "x": -4014.1,
-   "y": 631.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:mkadt5lcknnodig435gz",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel mkad: Aarau: Meterspur-Perron?",
-   "x": 3489.7,
-   "y": -413.9,
-   "bahnhof": "aarau"
-  }
- ],
- "behoben": [
-  {
-   "schluessel": "bern:GE:660:170",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 27 px",
-   "x": 660.5,
-   "y": 170.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GS:1645:233",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1644.9,
-   "y": 232.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GS:1658:256",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179629689 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1658.2,
-   "y": 256.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GS:1692:315",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 684919344 × 180565334 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1692.2,
-   "y": 314.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GS:409:582",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1005887479 × 125155621 – Verbindung in OSM an Knoten 288260642, nicht hier",
-   "x": 409.3,
-   "y": 582.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "mob__montreux:GS:519:260",
-   "plan": "mob__montreux",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211363 × 97211390 – Verbindung in OSM an Knoten 1126122329, nicht hier",
-   "x": 518.6,
-   "y": 260.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "mob__montreux:GS:445:194",
-   "plan": "mob__montreux",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211375 × 97211377 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 445.2,
-   "y": 194.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GS:-4197:2937",
-   "plan": "region_mob",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 97211375 × 97211377 – kein gemeinsamer Knoten, gleiche Ebene (montreux / montreux)",
-   "x": -4197.4,
-   "y": 2937.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:HT2:994:571",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 884583190 × 64778512 (in OSM erst über 93 m verbunden)",
-   "x": 994.1,
-   "y": 570.8,
-   "bahnhof": null
-  }
- ],
+ "neu_ungeeicht": [],
+ "neu_pins": [],
+ "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "mob__montreux",
-   "text": "G0 schlechter als veröffentlicht: GP 1→2"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_mob",
-   "text": "G0 schlechter als veröffentlicht: GP 2→3"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",

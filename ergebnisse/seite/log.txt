@@ -67,27 +67,14 @@ Topologie-Inventur: offen 214 (Kreuzungen 51, Gleis auf Gleis 22, Weichen-Orte 4
 index.html 3734 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      0 Stellen  Topologie offen: 30  Zahlen: gleichwertig
-region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 5  Zahlen: gleichwertig
-region_mob                   veröffentlicht                      2 Stellen  Topologie offen: 20  Zahlen: vermutlich besser; G2 20→19, GG 3→2, GP 2→3, GS 2→1
-region_vereina               veröffentlicht                      0 Stellen  Topologie offen: 4  Zahlen: gleichwertig
-wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
-basel                        veröffentlicht                      2 Stellen  Topologie offen: 29  Zahlen: vermutlich besser; GP 8→7
-bern                         veröffentlicht                      5 Stellen  Topologie offen: 34  Zahlen: vermutlich besser; G2 13→12, GE 21→20, GP 13→11, VB2 12→11, VD1 22→21
-konolfingen                  veröffentlicht                      0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
-solothurn                    veröffentlicht                      0 Stellen  Topologie offen: 22  Zahlen: gleichwertig
 olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
 zofingen                     bestätigt 2026-11-08                1 Stellen  gleichwertig  
-aarau                        veröffentlicht                      0 Stellen  Topologie offen: 10  Zahlen: gleichwertig
 ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gleichwertig  
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-mob__montreux                veröffentlicht                      2 Stellen  Topologie offen: 4  Zahlen: vermutlich besser; G2 2→1, GG 2→0, GP 1→2, GS 1→0, VB2 2→0, VD1 2→0
-mob__zweisimmen              veröffentlicht                      2 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-vereina__klosters_platz      veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-Regression: 30 Pläne, 12 geändert {'Topologie offen': 5, 'gleichwertig': 4, 'vermutlich besser': 2, 'Fehler? Topologie': 1}
+Regression: 30 Pläne, 6 geändert {'vermutlich besser': 2, 'Fehler? Topologie': 1, 'gleichwertig': 3}
 Ausnahmen: 860 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 178, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374
