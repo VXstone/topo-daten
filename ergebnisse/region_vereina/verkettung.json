@@ -32,6 +32,32 @@
     ]
    ]
   },
+  "klosters_dorf|klosters_platz": {
+   "klosters_platz": [
+    [
+     "ports",
+     true,
+     null
+    ],
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "klosters_dorf": [
+    [
+     "ports",
+     true,
+     "910"
+    ],
+    [
+     "ports",
+     true,
+     null
+    ]
+   ]
+  },
   "sagliains|sagliains_sasslatsch": {
    "sagliains": [
     [
@@ -211,5 +237,16 @@
    ]
   }
  },
- "befunde": []
+ "befunde": [
+  {
+   "regel": "S2",
+   "a": "klosters_dorf",
+   "text": "Klosters Dorf: Fahrbeziehung Abgang Landquart → Klosters Platz, im Plan fehlt der Abgang nach Abgang Landquart"
+  },
+  {
+   "regel": "S2",
+   "a": "klosters_dorf",
+   "text": "Klosters Dorf: Fahrbeziehung Klosters Platz → Abgang Landquart, im Plan fehlt der Abgang nach Abgang Landquart"
+  }
+ ]
 }

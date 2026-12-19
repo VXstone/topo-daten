@@ -1,9 +1,9 @@
 {
  "region": "region_vereina",
  "plan": "region.svg",
- "weichen": 35,
+ "weichen": 36,
  "orte": {
-  "plan": 35
+  "plan": 36
  },
  "offen": 0,
  "stellen": [],
@@ -21,9 +21,9 @@
     759370227
    ],
    "hauptgleis": true,
-   "strecke": "Klosters Platz–Abgang 910",
+   "strecke": "Klosters Platz–Klosters Dorf",
    "_si": 4,
-   "abstand_strecke_m": 3
+   "abstand_strecke_m": 0
   },
   {
    "id": 265654451,
@@ -89,7 +89,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Sagliains Sasslatsch–Sasslatsch",
-   "_si": 9,
+   "_si": 10,
    "abstand_strecke_m": 0
   },
   {
@@ -138,7 +138,7 @@
     827844318
    ],
    "hauptgleis": true,
-   "strecke": "Klosters Platz–Abgang 910",
+   "strecke": "Klosters Platz–Klosters Dorf",
    "_si": 4,
    "abstand_strecke_m": 1
   },
@@ -258,7 +258,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Vereina Süd–Sagliains Nord",
-   "_si": 13,
+   "_si": 14,
    "abstand_strecke_m": 0
   },
   {
@@ -275,7 +275,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Selfranga Süd–Vereina Nord",
-   "_si": 11,
+   "_si": 12,
    "abstand_strecke_m": 0
   },
   {
@@ -292,7 +292,7 @@
    ],
    "hauptgleis": false,
    "strecke": "Sagliains Sasslatsch–Sagliains Nord",
-   "_si": 10,
+   "_si": 11,
    "abstand_strecke_m": 1
   },
   {
@@ -309,7 +309,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Vereina Süd–Sagliains Nord",
-   "_si": 13,
+   "_si": 14,
    "abstand_strecke_m": 0
   },
   {
@@ -325,8 +325,8 @@
     267701861
    ],
    "hauptgleis": true,
-   "strecke": "Klosters Selfranga–Selfranga Süd",
-   "_si": 8,
+   "strecke": "Selfranga Süd–Vereina Nord",
+   "_si": 12,
    "abstand_strecke_m": 0
   },
   {
@@ -342,9 +342,9 @@
     827844319
    ],
    "hauptgleis": true,
-   "strecke": "Klosters Platz–Abgang 910",
+   "strecke": "Klosters Platz–Klosters Dorf",
    "_si": 4,
-   "abstand_strecke_m": 2
+   "abstand_strecke_m": 1
   },
   {
    "id": 5365767248,
@@ -360,7 +360,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Klosters Selfranga–Selfranga Süd",
-   "_si": 8,
+   "_si": 9,
    "abstand_strecke_m": 6
   },
   {
@@ -376,7 +376,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Klosters Selfranga–Selfranga Süd",
-   "_si": 8,
+   "_si": 9,
    "abstand_strecke_m": 0
   },
   {
@@ -393,7 +393,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Klosters Selfranga–Selfranga Süd",
-   "_si": 8,
+   "_si": 9,
    "abstand_strecke_m": 2
   },
   {
@@ -409,9 +409,9 @@
     760020474
    ],
    "hauptgleis": true,
-   "strecke": "Klosters Platz–Abgang 910",
+   "strecke": "Klosters Platz–Klosters Dorf",
    "_si": 4,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 4
   },
   {
    "id": 8859518609,
@@ -528,7 +528,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Vereina Nord–Vereina Süd",
-   "_si": 12,
+   "_si": 13,
    "abstand_strecke_m": 0
   },
   {
@@ -545,7 +545,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Sagliains Sasslatsch–Sagliains Nord",
-   "_si": 10,
+   "_si": 11,
    "abstand_strecke_m": 4
   },
   {
@@ -562,7 +562,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Sagliains Sasslatsch–Sagliains Nord",
-   "_si": 10,
+   "_si": 11,
    "abstand_strecke_m": 0
   },
   {
@@ -579,8 +579,25 @@
    ],
    "hauptgleis": true,
    "strecke": "Sagliains Sasslatsch–Sagliains Nord",
-   "_si": 10,
+   "_si": 11,
    "abstand_strecke_m": 1
+  },
+  {
+   "id": 13027118566,
+   "lat": 46.8850659,
+   "lon": 9.8701884,
+   "orte": [
+    "plan:klosters_dorf"
+   ],
+   "gleise": [
+    116881134,
+    1417601213,
+    1417601214
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Dorf–Abgang 910",
+   "_si": 8,
+   "abstand_strecke_m": 0
   },
   {
    "id": 14057057691,
