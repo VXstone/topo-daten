@@ -116,21 +116,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 17.12.2026 ~07:40 – T0 Chat 1: Pins geprüft, GGk als Zeichenregel (main fb8beeb, Seite v209, Inventur 278 → 260, neu 0)
-- TG1 abgeschlossen (Daniel), Teil (2) bleibt in IDEEN_REVIEW. Overrides unverändert (Handlinien 147, Schlüssel 372 – nichts gelöscht).
-- Pins: 12 hatte Daniel schon «erledigt» → aus `topologie_hinweise.json` (55 → 43). Vorschlag an Daniel: wohl erledigt gd0v, c3s3, chat02dez-a;
-  Lage veraltet (Pin auf leerer Stelle) e011, e013, e058, e045, e049, chat01dez-a/b; Rest offen. Ausschnitte lokal mit Pin-Lage aus `punkte[].osm`.
-- GGk 28 → 22 (REGELN 1.6, `code/kappen.py` in `feedback/bauen.py`, alle Pläne): Kappe nur kürzen, wo das Ende auf dem Gleis liegt (≤ 1 px) und
-  an einer OSM-Weiche (≤ 8 px). Erster Versuch ohne diese Grenze versteckte Topologiefehler (Aarau e066 → HT2, SP2 aarau/solothurn HT5) – zurückgenommen.
-  Rest 22: 10 «dick → dünn» (Meterspur-Streckengleis mündet in dünnes Gleis: Zweisimmen, region_mob, Vereina, Chamby, Giesshübel), 8 Ende > 1 px neben
-  dem Gleis (Aarau ×3, Konolfingen ×2, Olten Hammer, Solothurn, Zofingen), 4 auf dem Gleis, Kürzen hilft nicht. Fragen an Daniel im Bericht.
-- Basel/Bern 60°: Ursache = fester Entwurf 2 vom 15.10. (zusatz_plaene.json, nicht aus Code, alte Prüfmarken B/W eingebrannt, «</text<» kaputt);
-  47 von 81 GS sind 60°-Diagonalen über Gleise. Nicht im Code lösbar ohne Basel/Bern aus dem Code zu erzeugen – Frage an Daniel.
-- G0-Sperre Altlast unverändert (region_mob GT, region_vereina GS).
-- 08:23 Daniel: Dickenwechsel (dickes Gleis endet an dünnerem) zulässig, GGk zählt ihn nicht mehr (REGELN 1.6, `id_topologie.py`) → GGk 22 → 12
-  (Chamby war nur bei 10-fachem Zoom sichtbar). **Basel und Bern neu aus dem Code erzeugen: ja** – nächster T0-Chat (`schritte.json` T0 «stand»).
-- 08:48 Seite v210 (ergebnisse 672049a): Inventur 250, GGk 12, Urteil «veröffentlichbar», G0-Altlast unverändert.
-
 ### 17.12.2026 ~12:30 – T0 Chat 2: Basel/Bern aus dem Code, Gleisenden > 1 px (main c770339, Seite v211, Inventur 250 → 232, ausserhalb Basel/Bern neu 0)
 - Basel und Bern im Workflow `plaene` (bahnhoefe/basel, bahnhoefe/bern; Ausschnitt aus Release `daten` über REST-API ladbar: `gh api -H 'Accept: application/octet-stream' repos/VXstone/topo-daten/releases/assets/<id>`), `--hauptgleise` (REGELN 3.1); fester Entwurf 2 aus `zusatz_plaene.json` entfernt, Label «aus Code». Override: Basel 0, Bern 2 Schlüssel (RBS-Meterspur) – `sperren_basis.json` mit Daniels Ja (Auto-Modus verlangte die Freigabe).
 - Basel/Bern zeigen jetzt echte Befunde (zusammen 92 Inventurzeilen, GS 40, GE 32, HT2 11): SP2 Basel/Bern im Urteil, Veröffentlichung v211 von Daniel freigegeben.
@@ -188,3 +173,14 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - 23:42 Daniel «veröffentlichen, wird besser»: v215 = ergebnisse 3cafd4a. Seine Reihenfolge danach: (1) Perrons auf der richtigen Seite,
   (2) vor allem Unparallelitäten und Doppelspur Klosters (dafür Klosters Dorf in die Region Vereina aufnehmen), (3) zu gegebener Zeit
   Baden–Killwangen–Mellingen mit der Variante des Piloten zeichnen. Zweisimmen: Verbindung Meterspur–Normalspur fehlt (Inventur-Kandidat, nicht dringend).
+
+### 20.12.2026 ~01:30 – T0 Chat 7: Perrons, Klosters Dorf, Eppenberg (main d30e7df, Seite bleibt v215 – Veröffentlichen: Daniel)
+- Perrons (REGELN 1.17, kein Override/Schalter): ref zuerst, sonst örtlich je Umrisspunkt; Fläche mit Kante auf dem Rand nur einmal; Halt-Seite aus OSM (`netz_lage._halt_seite_osm`).
+  Wirkung (CI e5d9dcb, ergebnisse 3e1922c): Klosters Platz «2;3» zwischen 2/3, Montreux «1» aussen, Uetliberg ohne Mittelperron, Uitikon oben; Blankenburg Doppelperron → 1;
+  11 Halte Seite gewechselt (Olten: Walterswil-Striegel, Küngoldingen, Trimbach, Buckten, Rümlingen, Sommerau; MOB: La Chaudanne, Les Combes, Boden, Valmont, Sonzier) – 9 gegen OSM nachgeprüft,
+  Valmont/Sonzier angenommen. Alle anderen Pläne byte-gleich. Urteil: neu falsch 0, Sperren wie v215 (SP3 Olten-Zählung, Solothurn GE).
+- Klosters Dorf in Region Vereina (region.json bbox Nord 46.893; d30e7df, CI offen): Doppelspur Dorf–Platz durchgehend, Region liegt jetzt waagrecht; S2 ×2 (Abgang Landquart im Plan Klosters Dorf).
+- Eppenberg (64hb/8tuh): Tunnel-Ways wurden jeder Strecke mit Enden ≤ 60 m zugeordnet → Tunnel Aarau West (650) auch auf der 540, 540-Unterquerung verlängerte den Eppenberg.
+  Branch t0-tunnel-linie: nur Strecken mit der Liniennummer des Ways. Danach fehlt das (zufällige) Symbol an der Kreuzung 540 × 650; die 540-Portale stehen nach Geografie-Anteil
+  auf der Doppelspur statt an der Kreuzung – Frage an Daniel (Portale an die Plan-Kreuzung legen, REGELN 2.5).
+- Lokal: Region Vereina 1,5–2,5 min, SZU 1 min, MOB ~25 min; region_olten_lauf.py schreibt in die Werkstatt zurück → vor Commit `git checkout -- spurplan/werkstatt`.
