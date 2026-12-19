@@ -1269,12 +1269,21 @@ if os.path.exists(_OSM_F):
                 if i_ not in cl_ and math.dist(_PA[i_], _PA[j_]) < 60: cl_.add(i_); neu_.append(i_)
         return len(cl_)
     _RLT = {k_: _LSg(v_) for k_, v_ in _RPT.items() if len(v_) > 1}
+    # Tunnel gehört zu seiner Linie (REGELN 2.5, T0 19.12.2026, Eppenberg 64hb/8tuh): bisher reichte «beide Enden ≤ 60 m»;
+    # in Viergleiskorridoren bekamen so beide Strecken die Tunnel der anderen (Tunnel Aarau West der 650 auch auf der 540,
+    # Unterquerung der 540 auch am Eppenberg der 650). Trägt der Tunnel-Way eine Liniennummer (OSM ref) und kennt die Strecke
+    # Liniennummern, zählt er nur für Strecken mit dieser Nummer; ohne Nummer wie bisher.
+    _RREF = {id(r_): {str(f_) for e_ in r_["edges"] for f_ in (e_.get("refs") or [])} for r_ in routes}
+    def _tunnel_hier(w_, rid_):
+        ref_ = {x_.strip() for x_ in str(w_["tags"].get("ref", "")).split(";") if x_.strip()}
+        return not ref_ or not _RREF.get(rid_) or bool(ref_ & _RREF[rid_])
     for rid, ln in _RLT.items():
         iv = []
         for w_ in _R:
             if w_["tags"].get("tunnel") not in ("yes", "building_passage") or w_["tags"].get("service"): continue
             ps_ = [_P[n_] for n_ in w_["nodes"]]
             if len(ps_) < 2 or max(ln.distance(_Ptg(q)) for q in (ps_[0], ps_[-1])) > 60: continue
+            if not _tunnel_hier(w_, rid): continue
             a_, b_ = sorted((ln.project(_Ptg(ps_[0])), ln.project(_Ptg(ps_[-1]))))
             iv.append([a_, b_, w_["id"], w_["id"]])
             if os.environ.get("TUNDBG"): print("  tw", w_["id"], w_["tags"].get("name"), w_["tags"].get("tunnel:name"), round(b_ - a_), round(a_))
