@@ -268,6 +268,25 @@ def _bushalt(e):
     _pt = [xy(g) for g in e["geometry"]]
     return sum(min(l_.distance(_Pb(p_)) for l_ in _gl) for p_ in _pt) / len(_pt) > 6
 PLAT = [e for e in PLAT if not _bushalt(e)]
+# Perronfläche und Perronkanten (REGELN 1.17, T0 «Perrons», 19.12.2026, Uetliberg e92h: Fläche + Kanten «1»/«2» gaben drei
+# Perrons, einer davon als Mittelperron): liegt eine Perronkante (offener Way) auf dem Rand einer Perronfläche (≤ 4 m auf
+# mindestens 60 % ihrer Länge), gilt die Kante (sie trägt die Gleisnummer); die Fläche wird nicht zusätzlich gezeichnet.
+def _flaeche_mit_kanten(e):
+    g_ = e["geometry"]
+    if len(g_) < 4 or (g_[0]["lat"], g_[0]["lon"]) != (g_[-1]["lat"], g_[-1]["lon"]): return False
+    from shapely.geometry import LineString as _LSf, Point as _Pf
+    _rand = _LSf([xy(p_) for p_ in g_])
+    for k_ in PLAT:
+        gk_ = k_["geometry"]
+        if k_ is e or len(gk_) < 2 or (gk_[0]["lat"], gk_[0]["lon"]) == (gk_[-1]["lat"], gk_[-1]["lon"]): continue
+        _pk_ = [xy(p_) for p_ in gk_]; _lk = _LSf(_pk_)
+        if _lk.length < 3: continue
+        _n = max(2, int(_lk.length / 2)); _qs = [_lk.interpolate(i_ / (_n - 1), normalized=True) for i_ in range(_n)]
+        if sum(_rand.distance(q_) <= 4 for q_ in _qs) >= 0.6 * _n: return True
+    return False
+_fl_weg = [e for e in PLAT if _flaeche_mit_kanten(e)]
+if (ARGS.dbg or os.environ.get("PERDBG")) and _fl_weg: print("PERRON-FLAECHE weg (Kanten)", [e["id"] for e in _fl_weg])
+PLAT = [e for e in PLAT if e not in _fl_weg]
 # Perron auf anderer Ebene (K0d 24.11.2026, Selnau/Zürich HB SZU: Tramhaltekanten «Bahnhof Selnau», «Bahnhofplatz/HB» auf dem
 # Platz, die SZU-Gleise zwei Ebenen tiefer im Tunnel): liegt jedes Gleis bis 15 m neben dem Perron mindestens zwei Ebenen
 # (OSM layer, fehlt = 0) höher oder tiefer, gehört der Perron nicht zu diesen Gleisen. cfg «perron_ebene»: false = aus.
@@ -5654,6 +5673,45 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
         sm_ = (a_ + b_) / 2
         rows = sorted((d_at(c, sm_), c["lane"]) for c in C if c["s0"] <= sm_ <= c["s1"])
         up = [r for r in rows if r[0] > dm_]; dn = [r for r in rows if r[0] < dm_]
+        # Perronlage aus ref und örtlich (REGELN 1.17, T0 «Perrons», 19.12.2026): der Schwerpunkt quer zur Bahnhofachse
+        # stimmt in Bögen nicht (Klosters Platz «2;3» landete zwischen 4 und 3). Jeder Punkt des Perronumrisses wird mit
+        # den Gleisen an derselben Längsstelle verglichen (nächstes Gleis darüber/darunter); das häufigste Paar gilt.
+        # ref zuerst: zwei genannte Gleise → genau zwischen diese; ein genanntes Gleis → an dieses, Seite örtlich.
+        def _eindeutig(cnt_):           # häufigstes Paar nur bei klarer Mehrheit (Gleichstand: Lage wie bisher)
+            mc_ = cnt_.most_common(2)
+            if not mc_ or (len(mc_) == 2 and mc_[1][1] >= 0.8 * mc_[0][1]): return None
+            return mc_[0][0]
+        if _pk is None:
+            _geo_ = [xy(g) for g in e["geometry"]]; _pts_ = []
+            for (x1, y1), (x2, y2) in zip(_geo_, _geo_[1:] or _geo_):
+                k_ = max(1, int(math.hypot(x2 - x1, y2 - y1) / 4))
+                _pts_ += [project((x1 + (x2 - x1) * t_ / k_, y1 + (y2 - y1) * t_ / k_)) for t_ in range(k_)]
+            _vot = collections.Counter()
+            for s_, d_ in _pts_:
+                if not (a_ <= s_ <= b_): continue
+                _r = [(d_at(c, s_), c["lane"]) for c in C if c["s0"] <= s_ <= c["s1"]]
+                _u = sorted(r for r in _r if r[0] > d_ and r[0] - d_ < 25); _dn = sorted(r for r in _r if r[0] < d_ and d_ - r[0] < 25)
+                if _u or _dn: _vot[(_u[0][1] if _u else None, _dn[-1][1] if _dn else None)] += 1   # ohne Gleis in 25 m: keine Stimme
+            _rl = {}
+            for r_ in _rf:
+                _sp_ = ref_span(r_)
+                if _sp_ and _sp_[2] is not None and _sp_[1] > a_ - 30 and _sp_[0] < b_ + 30: _rl[r_] = _sp_[2]
+            _paar = None
+            if len(_rf) == 2 and len(_rl) == 2 and len(set(_rl.values())) == 2:
+                l1_, l2_ = _rl.values()
+                _zw_ = [c["lane"] for c in C if min(l1_, l2_) < c["lane"] < max(l1_, l2_) and c["s0"] <= sm_ <= c["s1"]]
+                if not _zw_:                                    # kein fremdes Gleis dazwischen
+                    _paar = (l2_, l1_) if Y(l2_) < Y(l1_) else (l1_, l2_)
+            elif _rl and len(set(_rl.values())) == 1 and len(_rl) == len(_rf):   # ein Gleis (auch eine Kette mit zwei Nummern, «8;9»)
+                L_ = next(iter(_rl.values()))
+                _mit = collections.Counter({k_: v_ for k_, v_ in _vot.items() if L_ in k_})
+                _paar = _eindeutig(_mit)
+            if _paar is None and _vot and not (len(_rf) >= 3) and not _rl:
+                _paar = _eindeutig(_vot)
+            if _paar is not None and _paar != (None, None):
+                if os.environ.get("PERDBG"): print("PERRON-OERTLICH", e["id"], _rf, _rl, dict(_vot), "->", _paar)
+                up = [(0.0, _paar[0])] if _paar[0] is not None else []
+                dn = [(0.0, _paar[1])] if _paar[1] is not None else []
         if os.environ.get("PERDBG"):
             print("PERRON", e["id"], round(a_), round(b_), round(sm_), round(dm_, 1), [(round(d, 1), l) for d, l in rows])
             for c in C: print("   KETTE", c["lane"], round(c["s0"]), round(c["s1"]), sorted({str(x["tags"].get("railway:track_ref")) for x in c["segs"]}), round(d_at(c, sm_), 1) if c["s0"] <= sm_ <= c["s1"] else None)

@@ -955,6 +955,7 @@ for (n, vk), lst in _grp.items():
         mid = c + ((i0 + (k_ - 1) / 2) - (Kt - 1) / 2) * TG
         STACK[key] = v * al + nrm * mid; i0 += k_
 HALT_AT = {}
+HALT_RT = {}        # Halt -> id(Strecke), für die Perronseite aus OSM (REGELN 1.17)
 ROUTE_X = {}
 LANE_REFS = collections.defaultdict(list)
 def route_geom(r):
@@ -1656,6 +1657,7 @@ for r in routes:
         t = 0.15 + 0.7 * acc / r["length"]
         if len(_hl) >= 2: t = 0.12 + 0.76 * (_hl.index(nid) + 0.5) / len(_hl)     # mehrere Halte: gleichmässig
         HALT_AT[nid] = (P0 + (P1 - P0) * t, u, k)
+        HALT_RT[nid] = id(r)
     # Mindestabstand zwischen Halten (Hinweis fw9u 17.10., D. Eckenstein 26.10.: Sommerau, Rümlingen, Buckten zu nah):
     # reicht das längste gerade Stück nicht, verteilen sich die Halte über die ganze gezeichnete Strecke
     _MINH = float(L0.get("halt_abstand_min", 60))
@@ -1668,6 +1670,7 @@ for r in routes:
             p_ = np.array(_PLh.interpolate(s_).coords[0]); q0_ = np.array(_PLh.interpolate(max(0, s_ - 6)).coords[0])
             q1_ = np.array(_PLh.interpolate(min(_PLh.length, s_ + 6)).coords[0]); u_ = (q1_ - q0_) / (np.linalg.norm(q1_ - q0_) or 1)
             HALT_AT[nid] = (p_, u_, k)
+            HALT_RT[nid] = id(r)
 print(f"  Spurwechsel gezeichnet: {XO_N[0]}")
 # Stösse zwischen Strecken an Abzweigen (Vauseyon 20.10.: "Doppelspur Achsabstand springt oder Winkel"): enden zwei Linien
 # verschiedener Strecken fast am selben Punkt in ähnlicher Richtung, werden beide Enden auf den Mittelpunkt gelegt und
@@ -2411,12 +2414,44 @@ def _lab_hits(lab, txt, anc, size=12):
     hits = sum(1 for q in POLYS if len(q) > 1 and _LS2(q).intersects(b_))
     hits += sum(3 for bb in boxes().values() if _box(*bb).intersects(b_))
     return hits + sum(2 for t_ in LABS if t_.intersects(b_)), b_
+def _halt_seite_osm(n):
+    """+1: OSM-Perron links der Strecke (Richtung a → b), -1: rechts, 0: unbekannt oder beidseits."""
+    if "_D" not in globals() or "_RPT" not in globals() or n not in HALT_RT: return 0
+    _pl = next((v_ for k_, v_ in _RPT.items() if k_ == HALT_RT[n]), None)
+    if _pl is None or len(_pl) < 2: return 0
+    q_ = np.array([float(nodes[n]["x"]), float(nodes[n]["y"])])
+    _ls = _LS2([tuple(map(float, x_)) for x_ in _pl])
+    if _ls.distance(_Pt2(*q_)) > 200: return 0
+    stimmen = collections.Counter()
+    for e_ in _D:
+        if e_["type"] != "way" or not e_.get("geometry"): continue
+        t_ = e_["tags"]
+        if not (t_.get("railway") == "platform" or t_.get("public_transport") == "platform"): continue
+        if t_.get("disused") == "yes" or "disused:public_transport" in t_: continue
+        pts_ = [np.array(_xy(g_["lat"], g_["lon"])) for g_ in e_["geometry"]]
+        if min(np.linalg.norm(x_ - q_) for x_ in pts_) > 120: continue
+        sw_ = 0.0
+        for x_ in pts_:
+            s0_ = _ls.project(_Pt2(*x_)); f_ = np.array(_ls.interpolate(s0_).coords[0])
+            g0_ = np.array(_ls.interpolate(max(0.0, s0_ - 5)).coords[0]); g1_ = np.array(_ls.interpolate(min(_ls.length, s0_ + 5)).coords[0])
+            tv_ = g1_ - g0_; dv_ = x_ - f_
+            if np.linalg.norm(dv_) > 25: continue
+            sw_ += np.sign(tv_[0] * dv_[1] - tv_[1] * dv_[0])
+        if sw_: stimmen[1 if sw_ > 0 else -1] += 1
+    if len(stimmen) != 1: return 0
+    return next(iter(stimmen))
+from shapely.geometry import Point as _Pt2
 LABS = []
 for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
     nv = np.array([-d[1], d[0]]); half = (k - 1) / 2 * TG
     # Perronfarbe nach Linie (3.11.2026, «Perrons in braun allgemein»: Halte der Schmalspur grün gezeichnet)
     _hc = next((_spur_col(r_) for r_ in routes if n in r_.get("seq", [])), None) or G
-    if k == 1:          # Seite mit weniger Überlagerung wählen
+    # Perronseite aus OSM (REGELN 1.17, T0 «Perrons», 19.12.2026, Uitikon Waldegg txe3): liegt der Perron in OSM links der
+    # Strecke (Richtung a → b), kommt er im Plan auf die linke Seite; sonst rechts. Nur ohne OSM-Perron (oder Perrons beidseits)
+    # wählt die Beschriftung die Seite. Plan-y zeigt nach unten: nv = rechts der Fahrrichtung.
+    _seite = _halt_seite_osm(n) if k == 1 else 0
+    if _seite: nv = -nv if _seite > 0 else nv
+    if k == 1 and not _seite:          # Seite mit weniger Überlagerung wählen
         def _cand(nv_):
             lab_ = p + nv_ * (half + 20); anc_ = "middle" if abs(nv_[0]) < 0.4 else ("start" if nv_[0] > 0 else "end")
             return _lab_hits(lab_ + np.array([0, 4]), nodes[n]["name"], anc_)[0]
