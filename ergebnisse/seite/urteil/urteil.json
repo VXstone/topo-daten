@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 204 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 7 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 region_mob, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 9; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 mob__montreux, SP2 region_mob, SP3 olten, SP3 region)",
  "seit": "fe61eae",
  "geeicht": [
   "GE",
@@ -51,9 +51,9 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 23,
+   "offen": 20,
    "ungeeicht": 0,
-   "falsch": 7
+   "falsch": 0
   },
   "region_ne": {
    "offen": 5,
@@ -165,7 +165,6 @@
   }
  },
  "plan_geaendert": {
-  "region_mob": true,
   "aarau": false,
   "basel": true,
   "bern": true,
@@ -181,6 +180,7 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
+  "region_mob": true,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -264,78 +264,7 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [
-  {
-   "schluessel": "region_mob:GE:-3136:680",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 12 px",
-   "x": -3136.0,
-   "y": 680.5,
-   "bahnhof": "les_avants"
-  },
-  {
-   "schluessel": "region_mob:GE:-1988:74",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 63 px",
-   "x": -1987.9,
-   "y": 74.0,
-   "bahnhof": "montbovon"
-  },
-  {
-   "schluessel": "region_mob:GE:-1960:-114",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 219 px",
-   "x": -1959.6,
-   "y": -114.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GE:-5044:1313",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 174 px",
-   "x": -5044.1,
-   "y": 1312.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GE:-5034:1313",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 177 px",
-   "x": -5033.7,
-   "y": 1312.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:HT7:-3470:891",
-   "plan": "region_mob",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (120) kreuzt einer anderen Linie ohne OSM-Kreuzung",
-   "x": -3469.7,
-   "y": 890.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GS:-3470:891",
-   "plan": "region_mob",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27921758/275116223/275116228/892825072/892825073/1362301445/1362301446 × 532550009 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
-   "x": -3470.3,
-   "y": 891.3,
-   "bahnhof": null
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [
   {
@@ -453,46 +382,6 @@
    "bahnhof": null
   },
   {
-   "schluessel": "region_mob:GE:-3010:1000",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 12 px",
-   "x": -3009.6,
-   "y": 999.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GE:-2317:-98",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 63 px",
-   "x": -2317.3,
-   "y": -97.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GE:-4008:3183",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 194 px",
-   "x": -4008.0,
-   "y": 3183.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GE:-3260:1183",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 212 px",
-   "x": -3259.5,
-   "y": 1183.0,
-   "bahnhof": null
-  },
-  {
    "schluessel": "basel:GS:1645:233",
    "plan": "basel",
    "regel": "GS",
@@ -576,13 +465,13 @@
  "sperre_sp": [
   {
    "sperre": "SP2",
-   "plan": "region_mob",
-   "text": "G0 schlechter als veröffentlicht: GE 4→5"
+   "plan": "mob__montreux",
+   "text": "G0 schlechter als veröffentlicht: GP 1→2"
   },
   {
    "sperre": "SP2",
    "plan": "region_mob",
-   "text": "HT schlechter als veröffentlicht: HT7 0→1"
+   "text": "G0 schlechter als veröffentlicht: GP 2→3"
   },
   {
    "sperre": "SP3",

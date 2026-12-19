@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 119 nur im Regionalplan
 kappen (REGELN 1.6): 34 Enden ausgerichtet, 9 Enden gekürzt
-index.html 3677 KB, 32 Pläne
+index.html 3676 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    F2,MZ                     24.0  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -32,12 +32,12 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 · fmlk aarau                        -                         79.0  Zwischengeraden
 · foiy solothurn                    -                        126.2  Gleis nicht mehr lang (Pfeil)
 · fuyq region_vereina               -                        222.9  fettes Gleis endet an Perron/Autoverlad
-· i06s region_mob                   -                        728.7  Symbol Schiebebühne
+· i06s region_mob                   -                        341.5  Symbol Schiebebühne
 · j57v region                       -                         52.7  Knubbel vom geraden Strang
 · jbs1 region                       -                         58.4  fehlen Weichen
 · jxpf region_vereina               -                        101.9  S-Kurve Klosters
 ✓ jy8r mob__zweisimmen              MQK                       36.4  Zwischengerade?
-· k4qi region_mob                   -                        126.8  Stumpen?
+· k4qi region_mob                   -                        175.9  Stumpen?
 · ldor aarau                        -                        122.6  was ist das für ein Gleis
 · ldwo mob__zweisimmen              -                        112.4  Versatz?
 ✓ lhm4 aarau                        VB1                        4.8  Stummel richtige Seite?
@@ -49,27 +49,27 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 · q31m mob__zweisimmen              -                        100.9  Meterspur an 6/7 nicht angebunden
 · qotw vereina__klosters_platz      -                         83.3  Mittelperron zwischen 2 und 3
 · r9xv aarau                        -                         47.9  Stummel korrekt?
-· rap4 region_mob                   -                        665.8  Nebengleis nicht fett
+· rap4 region_mob                   -                        646.7  Nebengleis nicht fett
 ✓ t6x0 solothurn                    F2,G6,MZ                  23.8  Kreuzung in OSM?
 ✓ tnvp konolfingen                  G6,MX,VB2,VC1              5.9  Knubbel kurz gerade
 · ttv8 konolfingen                  -                         55.3  DKW?
 · u13h mob__zweisimmen              -                        107.7  Stumpen Normalspur?
 ✓ uyue solothurn                    G6,VB2,VD2                 2.3  Perron auf Gleis, gerader Knubbel
-· v2w8 region_mob                   -                        695.2  Riesenabstand Schiebebühne
+· v2w8 region_mob                   -                        233.3  Riesenabstand Schiebebühne
 · vnyq aarau                        -                         99.4  Zwischengerade
 ✓ wvrp mob__zweisimmen              ME,MX,MZ,VB2              34.2  kreuzt das andere oder biegt von DKW falsch ab
-· wyu2 region_mob                   -                        728.8  dieser Perron?
+· wyu2 region_mob                   -                        260.2  dieser Perron?
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 3684 KB, 33 Pläne
-Topologie-Inventur: offen 217 (Kreuzungen 53, Gleis auf Gleis 22, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 88, Perrons 9), Ausnahmen 1
-index.html 3737 KB, 34 Pläne
+index.html 3681 KB, 33 Pläne
+Topologie-Inventur: offen 214 (Kreuzungen 51, Gleis auf Gleis 22, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 87, Perrons 9), Ausnahmen 1
+index.html 3734 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      0 Stellen  Topologie offen: 30  Zahlen: gleichwertig
 region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 5  Zahlen: gleichwertig
-region_mob                   veröffentlicht                     12 Stellen  falsch: 7 neue Topologie-Zeile(n)  Zahlen: vermutlich besser; G2 20→19, G6 3→1, GE 4→5, GG 3→2, W53 6→5, W55 7→6 (Wunsch-Summe -9)
+region_mob                   veröffentlicht                      2 Stellen  Topologie offen: 20  Zahlen: vermutlich besser; G2 20→19, GG 3→2, GP 2→3, GS 2→1
 region_vereina               veröffentlicht                      0 Stellen  Topologie offen: 4  Zahlen: gleichwertig
 wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
 basel                        veröffentlicht                      2 Stellen  Topologie offen: 29  Zahlen: vermutlich besser; GP 8→7
@@ -85,9 +85,9 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-mob__montreux                veröffentlicht                      2 Stellen  Topologie offen: 4  Zahlen: vermutlich besser; G2 2→1, GG 2→0, GS 1→0, VB2 2→0, VD1 2→0
+mob__montreux                veröffentlicht                      2 Stellen  Topologie offen: 4  Zahlen: vermutlich besser; G2 2→1, GG 2→0, GP 1→2, GS 1→0, VB2 2→0, VD1 2→0
 mob__zweisimmen              veröffentlicht                      2 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 vereina__klosters_platz      veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-Regression: 30 Pläne, 12 geändert {'falsch': 1, 'gleichwertig': 4, 'Topologie offen': 4, 'vermutlich besser': 2, 'Fehler? Topologie': 1}
+Regression: 30 Pläne, 12 geändert {'Topologie offen': 5, 'gleichwertig': 4, 'vermutlich besser': 2, 'Fehler? Topologie': 1}
 Ausnahmen: 860 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 178, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374
