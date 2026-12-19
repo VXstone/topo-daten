@@ -1,25 +1,39 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 9; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 5 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten, SP3 region)
+Topologie offen 204 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 7 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 region_mob, SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | mob__montreux | G0 schlechter als veröffentlicht: GP 1→2 |
-| SP2 | mob__zweisimmen | HT schlechter als veröffentlicht: HT2 2→3 |
-| SP2 | region_mob | G0 schlechter als veröffentlicht: GP 2→3 |
+| SP2 | region_mob | G0 schlechter als veröffentlicht: GE 4→5 |
+| SP2 | region_mob | HT schlechter als veröffentlicht: HT7 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
+## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
+
+| Plan | Bahnhof | Regel | Lage | Text |
+|---|---|---|---|---|
+| region_mob | les_avants | GE | -3136.0, 680.5 | loses Gleisende, Stück 12 px |
+| region_mob | montbovon | GE | -1987.9, 74.0 | loses Gleisende, Stück 63 px |
+| region_mob |  | GE | -1959.6, -114.1 | loses Gleisende, Stück 219 px |
+| region_mob |  | GE | -5044.1, 1312.7 | loses Gleisende, Stück 174 px |
+| region_mob |  | GE | -5033.7, 1312.7 | loses Gleisende, Stück 177 px |
+| region_mob |  | HT7 | -3469.7, 890.9 | Linie der Region (120) kreuzt einer anderen Linie ohne OSM-Kreuzung |
+| region_mob |  | GS | -3470.3, 891.3 | Kreuzung ohne OSM-Grund (IDs): Way 27921758/275116223/275116228/892825072/892825073/1362301445/1362301446 × 532550009 –  |
 
 ## Neu, ungeeicht (zum Ansehen): 1
 
 - basel HT4 (454.2, 505.9) Abzweig zur falschen Seite an Weiche 299590172: Way 1537790492 liegt im Plan auf der anderen Seite als in OSM
 
-## Behoben gegen veröffentlicht: 9
+## Behoben gegen veröffentlicht: 13
 
 - bern GE (660.5, 170.5) loses Gleisende, Stück 27 px
+- region_mob GE (-3009.6, 999.5) loses Gleisende, Stück 12 px
+- region_mob GE (-2317.3, -97.7) loses Gleisende, Stück 63 px
+- region_mob GE (-4008.0, 3183.0) loses Gleisende, Stück 194 px
+- region_mob GE (-3259.5, 1183.0) loses Gleisende, Stück 212 px
 - basel GS (1644.9, 232.8) Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene
 - basel GS (1658.2, 256.0) Kreuzung ohne OSM-Grund (IDs): Way 179629689 × 684919344 – kein gemeinsamer Knoten, gleiche Ebene
 - basel GS (1692.2, 314.9) Kreuzung ohne OSM-Grund (IDs): Way 684919344 × 180565334 – kein gemeinsamer Knoten, gleiche Ebene
@@ -56,8 +70,8 @@ Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | bern | 34 | 2 | 0 |
 | region | 30 | 2 | 0 |
 | basel | 29 | 1 | 0 |
+| region_mob | 23 | 0 | 7 |
 | solothurn | 22 | 0 | 0 |
-| region_mob | 20 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
 | aarau | 10 | 0 | 0 |

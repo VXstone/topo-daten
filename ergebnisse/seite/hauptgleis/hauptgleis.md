@@ -14,17 +14,17 @@
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
-| mob__zweisimmen | · | 3 | · | · | · | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | mob__montbovon | 2 | · | · | · | · | · | · | 2 |
+| mob__zweisimmen | · | 2 ↓3 | · | · | · | · | · | 2 |
 | region | · | · | · | · | · | 0 ↓5 | 2 ↓10 | 2 |
-| mob__montreux | · | 1 | · | · | · | · | · | 1 |
+| region_mob | · | · | · | · | · | · | **1** (Basis 0) | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
+| mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |
 | murten | · | · | · | · | · | · | · | 0 |
 | neuchatel | · | · | · | · | · | · | · | 0 |
 | olten_hammer | · | · | · | · | · | · | · | 0 |
-| region_mob | · | · | · | · | · | · | · | 0 |
 | region_ne | · | · | · | · | · | · | 0 ↓1 | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |
@@ -354,3 +354,5 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan
+- **region_mob** HT7: 0 → 1
+  - -3469.7/890.9: Linie der Region (120) kreuzt einer anderen Linie ohne OSM-Kreuzung

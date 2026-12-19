@@ -1,92 +1,92 @@
 {
  "ebene": 10.08,
  "zaehl": {
-  "GS": 1,
+  "GS": 2,
   "GG": 2,
   "GQ": 2,
-  "GP": 3,
+  "GP": 2,
   "GW": 0,
-  "GT": 1,
-  "GE": 4
+  "GT": 0,
+  "GE": 5
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": -3469.2,
-   "y": 1728.2,
+   "x": -3898.9,
+   "y": 1083.3,
    "text": "Gleise kreuzen sich (72°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
+   "regel": "GS",
+   "x": -3469.7,
+   "y": 890.9,
+   "text": "Gleise kreuzen sich (35°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
    "regel": "GG",
-   "x": -2359.8,
-   "y": -64.0,
+   "x": -2041.6,
+   "y": 81.9,
    "text": "zwei Gleise 18 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -1871.6,
-   "y": 2934.1,
+   "x": -2946.4,
+   "y": 1938.8,
    "text": "zwei Gleise 50 px aufeinander"
   },
   {
    "regel": "GQ",
-   "x": 94.3,
-   "y": -2217.8,
+   "x": 1152.0,
+   "y": -559.4,
    "text": "Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": -4174.2,
-   "y": 2931.8,
+   "x": -5087.8,
+   "y": 1750.4,
    "text": "Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor"
   },
   {
    "regel": "GP",
-   "x": -4190.0,
-   "y": 2964.2,
+   "x": -5090.6,
+   "y": 1771.0,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GP",
-   "x": -4157.7,
-   "y": 2944.5,
-   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
-  },
-  {
-   "regel": "GP",
-   "x": -4160.7,
-   "y": 2922.3,
+   "x": -5072.8,
+   "y": 1757.4,
    "text": "Pfeilspitze 5.0 px neben einem Gleis (< ½ Ebene)"
   },
   {
-   "regel": "GT",
-   "x": -3234.3,
-   "y": 1253.2,
-   "text": "Treppe, Versatz 97.3 px"
-  },
-  {
    "regel": "GE",
-   "x": -3009.6,
-   "y": 999.5,
+   "x": -3136.0,
+   "y": 680.5,
    "text": "loses Gleisende, Stück 12 px"
   },
   {
    "regel": "GE",
-   "x": -2317.3,
-   "y": -97.7,
+   "x": -1987.9,
+   "y": 74.0,
    "text": "loses Gleisende, Stück 63 px"
   },
   {
    "regel": "GE",
-   "x": -4008.0,
-   "y": 3183.0,
-   "text": "loses Gleisende, Stück 194 px"
+   "x": -1959.6,
+   "y": -114.1,
+   "text": "loses Gleisende, Stück 219 px"
   },
   {
    "regel": "GE",
-   "x": -3259.5,
-   "y": 1183.0,
-   "text": "loses Gleisende, Stück 212 px"
+   "x": -5044.1,
+   "y": 1312.7,
+   "text": "loses Gleisende, Stück 174 px"
+  },
+  {
+   "regel": "GE",
+   "x": -5033.7,
+   "y": 1312.7,
+   "text": "loses Gleisende, Stück 177 px"
   }
  ]
 }

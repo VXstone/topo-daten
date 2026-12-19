@@ -1,6 +1,12 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 9; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 5 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten, SP3 region)
-SPERRE SP2 mob__montreux G0 schlechter als veröffentlicht: GP 1→2
-SPERRE SP2 mob__zweisimmen HT schlechter als veröffentlicht: HT2 2→3
-SPERRE SP2 region_mob G0 schlechter als veröffentlicht: GP 2→3
+Urteil AS: NICHT veröffentlichbar – Topologie offen 204 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 7 falsch, 0 neu gemessen, 1 ungeeicht, 9 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 region_mob, SP3 olten, SP3 region)
+SPERRE SP2 region_mob G0 schlechter als veröffentlicht: GE 4→5
+SPERRE SP2 region_mob HT schlechter als veröffentlicht: HT7 0→1
 SPERRE SP3 olten Handlinien gezeichnet 97→98
 SPERRE SP3 region Handlinien gezeichnet 101→102
+FALSCH region_mob GE les_avants -3136.0 680.5 loses Gleisende, Stück 12 px
+FALSCH region_mob GE montbovon -1987.9 74.0 loses Gleisende, Stück 63 px
+FALSCH region_mob GE  -1959.6 -114.1 loses Gleisende, Stück 219 px
+FALSCH region_mob GE  -5044.1 1312.7 loses Gleisende, Stück 174 px
+FALSCH region_mob GE  -5033.7 1312.7 loses Gleisende, Stück 177 px
+FALSCH region_mob HT7  -3469.7 890.9 Linie der Region (120) kreuzt einer anderen Linie ohne OSM-Kreuzung
+FALSCH region_mob GS  -3470.3 891.3 Kreuzung ohne OSM-Grund (IDs): Way 27921758/275116223/275116228/892825072/892825073/1362301445/13623

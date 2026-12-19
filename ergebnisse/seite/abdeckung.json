@@ -1,5 +1,5 @@
 {
- "abgedeckt": 28,
+ "abgedeckt": 27,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -296,8 +296,7 @@
    "regeln": [
     "MQK",
     "MX",
-    "VA2",
-    "VB2"
+    "VA2"
    ],
    "naechster": 12.7,
    "naechste_regel": "MQK",
@@ -375,8 +374,8 @@
    "text": "Symbol Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 341.5,
-   "naechste_regel": "MQ",
+   "naechster": 728.7,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -437,8 +436,8 @@
    "text": "Stumpen?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 175.9,
-   "naechste_regel": "MQ",
+   "naechster": 126.8,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -459,12 +458,10 @@
    "x": 529.4,
    "y": 249.3,
    "text": "Versatz?",
-   "abgedeckt": true,
-   "regeln": [
-    "VB2"
-   ],
-   "naechster": 37.1,
-   "naechste_regel": "VB2",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 112.4,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -563,8 +560,8 @@
    "text": "Meterspur an 6/7 nicht angebunden",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 46.0,
-   "naechste_regel": "VB2",
+   "naechster": 100.9,
+   "naechste_regel": "VD1",
    "plan_da": true
   },
   {
@@ -599,8 +596,8 @@
    "text": "Nebengleis nicht fett",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 646.7,
-   "naechste_regel": "MX",
+   "naechster": 665.8,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -656,8 +653,8 @@
    "text": "Stumpen Normalspur?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 48.2,
-   "naechste_regel": "VB2",
+   "naechster": 107.7,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -684,8 +681,8 @@
    "text": "Riesenabstand Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 233.3,
-   "naechste_regel": "MQ",
+   "naechster": 695.2,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
@@ -725,8 +722,8 @@
    "text": "dieser Perron?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 260.2,
-   "naechste_regel": "MQ",
+   "naechster": 728.8,
+   "naechste_regel": "MZ",
    "plan_da": true
   },
   {
