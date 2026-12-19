@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-19 06:36 UTC",
- "code_commit": "2d26253bb98305ee9f8a3812a61e5169da49134b",
+ "erzeugt": "2026-12-19 07:49 UTC",
+ "code_commit": "20bb4f145e8768ee2b166509e5694bd2abe41208",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -15,16 +15,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "les_avants": {
-   "name": "Les Avants",
-   "ok": true,
-   "befunde": "Befunde: {'A': 1, 'F': 1}",
-   "optionen": []
-  },
   "chateau_d_oex": {
    "name": "Château-d'Oex",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "les_avants": {
+   "name": "Les Avants",
+   "ok": true,
+   "befunde": "Befunde: {'A': 1, 'F': 1}",
    "optionen": []
   },
   "flendruz": {
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,32 +287,31 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 311,
-  "ergebnis": 129,
+  "ausgang": 309,
+  "ergebnis": 101,
   "drehung": {
    "Lenk im Simmental": 90,
-   "Montreux": 105,
-   "Montbovon": 60
+   "Zweisimmen": -45,
+   "Chamby": -60,
+   "Montbovon": 30
   },
-  "varianten": 73
+  "varianten": 109
  },
  "netz_lage": 0,
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 3,
-  "ecken": 2
+  "ecken": 1
  },
  "regeln": {
   "G2": 19,
-  "G6": 1
+  "G6": 3
  },
  "planrand": 0,
  "lage": {
-  "L2": 3,
-  "L4": 1,
-  "L3a": 16,
-  "L3": 1
+  "L2": 5,
+  "L3a": 11
  },
  "kennzahlen": {
   "verk_V1": 0,
@@ -322,43 +321,37 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G2": 19,
-  "regel_G6": 1,
+  "regel_G6": 3,
   "ruhe_treppen": 3,
-  "ruhe_ecken": 2,
+  "ruhe_ecken": 1,
   "planrand": 0,
-  "lage_L2": 3,
-  "lage_L4": 1,
-  "lage_L3a": 16,
-  "lage_L3": 1
+  "lage_L2": 5,
+  "lage_L3a": 11
  },
- "unruhe": 153,
+ "unruhe": 125,
  "unruhe_teile": {
   "regel_G2": 38,
-  "regel_G6": 3,
+  "regel_G6": 9,
   "ruhe_treppen": 24,
-  "ruhe_ecken": 8,
-  "lage_L2": 30,
-  "lage_L4": 30,
-  "lage_L3": 20
+  "ruhe_ecken": 4,
+  "lage_L2": 50
  },
  "vergleich": {
   "status": "besser",
   "schlechter": {},
   "besser": {
-   "lage_L2": -31,
-   "lage_L3": -6,
+   "lage_L2": -29,
+   "lage_L3": -7,
    "regel_G2": -4,
-   "regel_G6": -2,
-   "ruhe_ecken": -1,
+   "ruhe_ecken": -2,
    "ruhe_treppen": -7,
    "topo_T6": -3
   },
   "topologie_offen": {},
   "neu": {
-   "lage_L4": 1,
-   "lage_L3a": 16
+   "lage_L3a": 11
   },
-  "unruhe": 153,
-  "unruhe_basis": 807
+  "unruhe": 125,
+  "unruhe_basis": 777
  }
 }
