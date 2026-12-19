@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "fe61eae",
- "version": 214,
+ "ergebnisse": "3cafd4a",
+ "version": 215,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -57,5 +57,6 @@
  "notiz_211": "17.12.2026: T0 Chat 2 – Basel und Bern aus dem Code (Workflow plaene, --hauptgleise REGELN 3.1, fester Entwurf 2 weg; Daniel 17.12.: ja, SP2 Basel/Bern freigegeben); kappen.ausrichten (REGELN 1.6) GGk-Enden > 1 px: Aarau ×2, Konolfingen, Olten Hammer, Zofingen; Inventur 250 → 232, ausserhalb Basel/Bern 0 neu, 7 weg; ergebnisse ed47eb2 (Commit c770339)",
  "notiz_212": "17.12.2026 abends: T0 Chat 3 – lange Schrägen zählen bei der Reihenfolge quer mit (REGELN 2.5, Commit 5606027); Basel GS 31→19, Inventur 232→218; SP2 Basel/Bern von Daniel hingenommen («Bern und Basel nicht beheben, aber A»), region_vereina GS 2→3 = Messverschiebung Klosters Platz (Zeichnung gleich); ergebnisse 7ed9b49",
  "notiz_213": "18.12.2026: T0 Kreuzungen – enge Nebengleis-Weichenstrasse als Polygonzug (REGELN 2.3), Solothurn Ost ohne Kreuzungen (GS 10→1); Inventur 218→206 (Urteil geeicht 194). Sperren SP2 Bern HT2/HT5 und Solothurn GQ/GE +1 (Stummel 959) von Daniel hingenommen (18.12. 07:13: nicht abgenommene Pläne); ergebnisse f2bd1ef (Commit e122aa4)",
- "notiz_214": "18.12.2026 abends: T0 Chat 5 – Zweisimmen Übergang 120→Lenk ohne Kreuzung (REGELN 1.4 Gleislücke), Einmündung auf den Schnittpunkt (REGELN 1.6, Bern/Konolfingen), 14 Pins als Inventurzeilen; Inventur 206→213; SP2 GQ Zweisimmen/Region MOB von Daniel 21:34 hingenommen; ergebnisse fe61eae (Commit 7460d61)"
+ "notiz_214": "18.12.2026 abends: T0 Chat 5 – Zweisimmen Übergang 120→Lenk ohne Kreuzung (REGELN 1.4 Gleislücke), Einmündung auf den Schnittpunkt (REGELN 1.6, Bern/Konolfingen), 14 Pins als Inventurzeilen; Inventur 206→213; SP2 GQ Zweisimmen/Region MOB von Daniel 21:34 hingenommen; ergebnisse fe61eae (Commit 7460d61)",
+ "notiz_215": "19.12.2026 spät: T0 Chat 6 – Montreux-Kreuzungen weg (REGELN 2.1 Abzweig-Seite gegen Stammgleis, Kopf ID Teilstücke, 1.14 ein Stumpen je Ort), Basel/Bern 6 Pfeile auf OSM-Seite, Zweisimmen Stumpen; Inventur 222→214; SP2 GP Montreux/Region MOB und SP3 Olten/Region (Zählung) von Daniel 23:42 hingenommen; ergebnisse 3cafd4a (Commit 20bb4f1)"
 }

@@ -185,4 +185,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Strahl-Prüfung Pfeil→Stumpen (2d26253) zurückgenommen: zusammen mit «ein Stumpen je Ort» kippte die Lagesuche Region MOB (IDEEN_REVIEW «Lagesuche»).
 - Daniel 18.12. 23:09 «erst beheben»: Zweisimmen HT2 behoben; GP Montreux bleibt (Strahl-Prüfung bräuchte stabile Lagesuche).
 - Einmündungen GGk Aarau/Solothurn: Muster gefunden, nicht umgesetzt (IDEEN_REVIEW «Einmündung … läuft über den Knoten»). Perrons nicht begonnen.
-
+- 23:42 Daniel «veröffentlichen, wird besser»: v215 = ergebnisse 3cafd4a. Seine Reihenfolge danach: (1) Perrons auf der richtigen Seite,
+  (2) vor allem Unparallelitäten und Doppelspur Klosters (dafür Klosters Dorf in die Region Vereina aufnehmen), (3) zu gegebener Zeit
+  Baden–Killwangen–Mellingen mit der Variante des Piloten zeichnen. Zweisimmen: Verbindung Meterspur–Normalspur fehlt (Inventur-Kandidat, nicht dringend).
