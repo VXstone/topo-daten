@@ -201,4 +201,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   dort gezeichnet, wo seine OSM-Portalstelle liegt (Strecke oder Bahnhofplan). Offen: Bahnhofpläne zeichnen Portale bisher nur an T4-Kreuzungen und Olten
   (Override) → Aarau West ohne Portale. Umsetzung: Portalstellen aus OSM (Tunnel-Way trifft Nicht-Tunnel), je Stelle genau ein Plan (Bahnhoffenster
   sonst Strecke), Olten-Override dann löschen; Prüfung «jeder Tunnel 2 Portale» in die Inventur.
+- 21:06 Daniel: Reihenfolge (1) Portale + Parallelität als **ein** Schritt, (2) Olten Nord ohne Hand-Override «zeichnen» testen (59 Handlinien),
+  (3) Perron-Reste. Im Schritt zwei Commits mit je eigener CI-Runde: a) Portale (REGELN 2.5 Grundsatz, Pins t4f8, a610, 8gyi, wzdm; Olten-Handportal
+  weg; Prüfung «jeder Tunnel 2 Portale»), b) Parallel (Eppenberg im Bahnhofplan Aarau parallel bis Unterführung: h4tg, wzdm; Vereina/Klosters 2y7k,
+  wzk4, t4f8, ofi3, kru8; Giesshübel smkw; Montreux–Vuarennes 3ctb/u4i9/2hui; Region khzp). Pins-Übersicht 20.12.: 79 offen, 35 prio.
 
