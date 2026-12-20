@@ -30,11 +30,11 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | · | fmlk | aarau |  | 79.0 | Zwischengeraden |
 | · | foiy | solothurn |  | 126.2 | Gleis nicht mehr lang (Pfeil) |
-| · | fuyq | region_vereina |  | 222.9 | fettes Gleis endet an Perron/Autoverlad |
+| · | fuyq | region_vereina |  | 232.5 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 341.5 | Symbol Schiebebühne |
 | · | j57v | region |  | 52.7 | Knubbel vom geraden Strang |
 | · | jbs1 | region |  | 58.4 | fehlen Weichen |
-| · | jxpf | region_vereina |  | 101.9 | S-Kurve Klosters |
+| · | jxpf | region_vereina |  | 195.1 | S-Kurve Klosters |
 | ✓ | jy8r | mob__zweisimmen | MQK | 36.4 | Zwischengerade? |
 | · | k4qi | region_mob |  | 175.9 | Stumpen? |
 | · | ldor | aarau |  | 122.6 | was ist das für ein Gleis |
@@ -46,7 +46,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | mp8h | mob__montreux | MX, VA2 | 13.0 | 90 Grad? |
 | ✓ | obvp | solothurn | G6, VB1, VD1, W1, W2 | 0.7 | 90 Grad Knick? |
 | · | q31m | mob__zweisimmen |  | 100.9 | Meterspur an 6/7 nicht angebunden |
-| · | qotw | vereina__klosters_platz |  | 83.3 | Mittelperron zwischen 2 und 3 |
+| · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
 | · | r9xv | aarau |  | 47.9 | Stummel korrekt? |
 | · | rap4 | region_mob |  | 646.7 | Nebengleis nicht fett |
 | ✓ | t6x0 | solothurn | F2, G6, MZ | 23.8 | Kreuzung in OSM? |

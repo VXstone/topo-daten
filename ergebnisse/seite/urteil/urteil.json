@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
  "seit": "3cafd4a",
  "geeicht": [
   "GE",
@@ -68,7 +68,7 @@
   "region_vereina": {
    "offen": 4,
    "ungeeicht": 0,
-   "falsch": 0
+   "falsch": 1
   },
   "solothurn": {
    "offen": 22,
@@ -165,6 +165,7 @@
   }
  },
  "plan_geaendert": {
+  "region_vereina": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -183,13 +184,12 @@
   "region_mob": true,
   "region_ne": false,
   "region_szu": true,
-  "region_vereina": true,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": true,
-  "vereina__sagliains": false,
+  "vereina__sagliains": true,
   "zofingen": false
  },
  "messlatte": [
@@ -264,11 +264,33 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_vereina:GE:-451:20",
+   "plan": "region_vereina",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
+   "x": -451.0,
+   "y": 20.0,
+   "bahnhof": "klosters_selfranga"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "region_vereina:GE:-433:-439",
+   "plan": "region_vereina",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
+   "x": -433.3,
+   "y": -439.0,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
   {
    "sperre": "SP3",
