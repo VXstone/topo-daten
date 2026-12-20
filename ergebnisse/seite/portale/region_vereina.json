@@ -55,7 +55,9 @@
     195.3
    ],
    "orte": 2,
-   "portale": [],
+   "portale": [
+    5
+   ],
    "laenge": 26879,
    "gruppen": [
     24484306,
@@ -83,7 +85,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    4
+    7
    ],
    "laenge": 26879,
    "gruppen": [
@@ -100,7 +102,9 @@
     41.1
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    2
+   ],
    "laenge": 2171,
    "gruppen": [
     24484841
@@ -117,7 +121,8 @@
    ],
    "orte": 4,
    "portale": [
-    0
+    0,
+    1
    ],
    "laenge": 2171,
    "gruppen": [
@@ -131,7 +136,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    3
+    6
    ],
    "laenge": 404,
    "gruppen": [
@@ -148,59 +153,24 @@
     14.1
    ],
    "orte": 3,
-   "portale": [],
+   "portale": [
+    3,
+    4
+   ],
    "laenge": 26879,
    "gruppen": [
     1046491024
    ]
   }
  ],
- "portale": 7,
+ "portale": 8,
  "befunde": [
   {
    "regel": "PT1",
-   "stelle": 2215377073,
-   "x": 879.0,
-   "y": 195.3,
-   "text": "Portal fehlt: Sasslatsch II/Sasslatsch-Tunnel I 26879 m (OSM-Knoten 2215377073, Tunnel-Way 24484306) – Gegenstück gezeichnet"
-  },
-  {
-   "regel": "PT1",
-   "stelle": 266213384,
-   "x": -450.2,
-   "y": 41.1,
-   "text": "Portal fehlt: Zugwald 2171 m (OSM-Knoten 266213384, Tunnel-Way 24484841) – Gegenstück gezeichnet"
-  },
-  {
-   "regel": "PT1",
-   "stelle": 266213382,
-   "x": -399.9,
-   "y": 14.1,
-   "text": "Portal fehlt: Vereina-Tunnel 26879 m (OSM-Knoten 266213382, Tunnel-Way 556241675) – Gegenstück gezeichnet"
-  },
-  {
-   "regel": "PT3",
-   "x": -486.8,
-   "y": 39.3,
-   "text": "Portal ohne OSM-Portalstelle"
-  },
-  {
-   "regel": "PT3",
-   "x": -517.5,
-   "y": 59.4,
-   "text": "Portal ohne OSM-Portalstelle"
-  },
-  {
-   "regel": "PT3",
-   "x": -211.1,
-   "y": 35.1,
-   "text": "Portal ohne OSM-Portalstelle"
-  },
-  {
-   "regel": "PT3",
-   "x": 896.4,
-   "y": 129.5,
-   "text": "Portal ohne OSM-Portalstelle"
+   "stelle": 266207922,
+   "x": 878.6,
+   "y": 200.0,
+   "text": "Portal fehlt: Sasslatsch-Tunnel I 232 m (OSM-Knoten 266207922, Tunnel-Way 24484306) – Gegenstück gezeichnet"
   }
  ]
 }

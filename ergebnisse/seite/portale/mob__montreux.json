@@ -9,7 +9,9 @@
     206.0
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    0
+   ],
    "laenge": 198,
    "gruppen": [
     28566931
@@ -25,7 +27,9 @@
     134.0
    ],
    "orte": 2,
-   "portale": [],
+   "portale": [
+    1
+   ],
    "laenge": 389,
    "gruppen": [
     39846364,
@@ -34,6 +38,13 @@
    ]
   }
  ],
- "portale": 0,
- "befunde": []
+ "portale": 3,
+ "befunde": [
+  {
+   "regel": "PT3",
+   "x": 493.8,
+   "y": 170.0,
+   "text": "Portal ohne OSM-Portalstelle"
+  }
+ ]
 }

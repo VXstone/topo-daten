@@ -27,15 +27,16 @@
  },
  "mob__chamby": {
   "stellen": 1,
-  "portale": 0
+  "portale": 1
  },
  "mob__montbovon": {
   "stellen": 0,
   "portale": 0
  },
  "mob__montreux": {
+  "PT3": 1,
   "stellen": 2,
-  "portale": 0
+  "portale": 3
  },
  "mob__zweisimmen": {
   "stellen": 0,
@@ -62,10 +63,9 @@
   "portale": 24
  },
  "region_mob": {
-  "PT1": 3,
-  "PT3": 2,
+  "PT1": 5,
   "stellen": 48,
-  "portale": 7
+  "portale": 21
  },
  "region_ne": {
   "PT1": 6,
@@ -73,15 +73,13 @@
   "portale": 14
  },
  "region_szu": {
-  "PT1": 1,
   "stellen": 1,
-  "portale": 0
+  "portale": 1
  },
  "region_vereina": {
-  "PT1": 3,
-  "PT3": 4,
+  "PT1": 1,
   "stellen": 11,
-  "portale": 7
+  "portale": 8
  },
  "rothrist": {
   "PT3": 3,
@@ -101,9 +99,8 @@
   "portale": 0
  },
  "vereina__klosters_platz": {
-  "PT1": 1,
   "stellen": 1,
-  "portale": 0
+  "portale": 2
  },
  "vereina__sagliains": {
   "stellen": 0,

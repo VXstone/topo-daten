@@ -24,7 +24,9 @@
     1398.8
    ],
    "orte": 2,
-   "portale": [],
+   "portale": [
+    8
+   ],
    "laenge": 313,
    "gruppen": [
     27921758
@@ -53,7 +55,9 @@
     959.8
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    0
+   ],
    "laenge": 154,
    "gruppen": [
     27921764
@@ -109,7 +113,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    1
+    17
    ],
    "laenge": 469,
    "gruppen": [
@@ -122,7 +126,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    0
+    16
    ],
    "laenge": 469,
    "gruppen": [
@@ -135,7 +139,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    2
+    18
    ],
    "laenge": 478,
    "gruppen": [
@@ -148,7 +152,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    3
+    19
    ],
    "laenge": 478,
    "gruppen": [
@@ -177,7 +181,9 @@
     2957.5
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    3
+   ],
    "laenge": 198,
    "gruppen": [
     28566931
@@ -234,7 +240,9 @@
     2940.6
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    10
+   ],
    "laenge": 389,
    "gruppen": [
     39846366
@@ -251,7 +259,8 @@
    ],
    "orte": 2,
    "portale": [
-    4
+    4,
+    20
    ],
    "laenge": 389,
    "gruppen": [
@@ -312,7 +321,9 @@
     2939.7
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    11
+   ],
    "laenge": 390,
    "gruppen": [
     39846376
@@ -328,7 +339,10 @@
     2937.6
    ],
    "orte": 2,
-   "portale": [],
+   "portale": [
+    5,
+    6
+   ],
    "laenge": 44,
    "gruppen": [
     39847654
@@ -392,7 +406,9 @@
     614.6
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    14
+   ],
    "laenge": 2423,
    "gruppen": [
     129299930
@@ -408,7 +424,9 @@
     788.1
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    15
+   ],
    "laenge": 2423,
    "gruppen": [
     129299930
@@ -479,7 +497,9 @@
     2933.8
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    9
+   ],
    "laenge": 76,
    "gruppen": [
     228122326
@@ -575,7 +595,9 @@
     2932.2
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    2
+   ],
    "laenge": 16,
    "gruppen": [
     631612749
@@ -591,7 +613,9 @@
     2936.4
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    7
+   ],
    "laenge": 32,
    "gruppen": [
     727584089
@@ -607,7 +631,10 @@
     2939.8
    ],
    "orte": 2,
-   "portale": [],
+   "portale": [
+    12,
+    13
+   ],
    "laenge": 30,
    "gruppen": [
     727584092
@@ -621,7 +648,9 @@
     -491.6
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    1
+   ],
    "laenge": 37,
    "gruppen": [
     761744178
@@ -639,40 +668,42 @@
    ]
   }
  ],
- "portale": 7,
+ "portale": 21,
  "befunde": [
   {
    "regel": "PT1",
-   "stelle": 477717797,
-   "x": -4004.1,
-   "y": 2940.6,
-   "text": "Portal fehlt: Montreux 389 m (OSM-Knoten 477717797, Tunnel-Way 39846366) – Gegenstück gezeichnet"
+   "stelle": 207308453,
+   "x": -3223.3,
+   "y": 1398.8,
+   "text": "Portal fehlt: Tunnel de Chamby 313 m (OSM-Knoten 207308453, Tunnel-Way 27921758) – Gegenstück gezeichnet"
   },
   {
    "regel": "PT1",
-   "stelle": 1426833509,
-   "x": -2768.2,
-   "y": 614.6,
-   "text": "Portal fehlt: Tunnel de Jaman 2423 m (OSM-Knoten 1426833509, Tunnel-Way 129299930)"
+   "stelle": 207308385,
+   "x": -2968.6,
+   "y": 959.8,
+   "text": "Portal fehlt: Tunnel des Avants 154 m (OSM-Knoten 207308385, Tunnel-Way 27921764) – Gegenstück gezeichnet"
   },
   {
    "regel": "PT1",
-   "stelle": 5167383972,
-   "x": -2868.9,
-   "y": 788.1,
-   "text": "Portal fehlt: Tunnel de Jaman 2423 m (OSM-Knoten 5167383972, Tunnel-Way 129299930)"
+   "stelle": 207308640,
+   "x": -4109.9,
+   "y": 2929.3,
+   "text": "Portal fehlt: Tunnel 198 m (OSM-Knoten 207308640, Tunnel-Way 28566931) – Gegenstück gezeichnet"
   },
   {
-   "regel": "PT3",
-   "x": -4067.9,
-   "y": 2940.3,
-   "text": "Portal ohne OSM-Portalstelle"
+   "regel": "PT1",
+   "stelle": 477540881,
+   "x": -3615.0,
+   "y": 2939.2,
+   "text": "Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet"
   },
   {
-   "regel": "PT3",
-   "x": -2796.8,
-   "y": 664.0,
-   "text": "Portal ohne OSM-Portalstelle"
+   "regel": "PT1",
+   "stelle": 477739826,
+   "x": -1587.1,
+   "y": 2933.8,
+   "text": "Portal fehlt: Tunnel 76 m (OSM-Knoten 477739826, Tunnel-Way 228122326) – Gegenstück gezeichnet"
   }
  ]
 }

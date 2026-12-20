@@ -1,12 +1,12 @@
 {
- "offen": 226,
+ "offen": 219,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 82,
   "Kreuzungen": 45,
   "Gleis auf Gleis": 20,
   "Fahrwege wie OSM": 41,
-  "Portale": 25,
+  "Portale": 18,
   "Weichen-Orte": 4,
   "Perrons": 9
  },
@@ -21,8 +21,8 @@
   "HT1": 4,
   "HT3": 1,
   "PT4": 1,
-  "PT1": 15,
-  "PT3": 9,
+  "PT1": 13,
+  "PT3": 4,
   "Pin": 66
  },
  "je_plan": {
@@ -33,8 +33,8 @@
   "region": 28,
   "region_mob": 25,
   "region_ne": 14,
-  "region_szu": 13,
-  "region_vereina": 11,
+  "region_szu": 12,
+  "region_vereina": 5,
   "solothurn": 20,
   "szu__zurich_giesshubel": 13,
   "thun": 2,
@@ -42,10 +42,10 @@
   "olten": 6,
   "neuchatel": 1,
   "zofingen": 3,
+  "mob__montreux": 5,
   "rothrist": 4,
-  "vereina__klosters_platz": 2,
-  "mob__montreux": 4,
-  "mob__zweisimmen": 1
+  "mob__zweisimmen": 1,
+  "vereina__klosters_platz": 1
  },
  "zeilen": [
   {
@@ -1774,64 +1774,76 @@
    "nr": 194
   },
   {
-   "schluessel": "region_mob:PT1:477717797",
-   "plan": "region_mob",
-   "regel": "PT1",
+   "schluessel": "mob__montreux:PT3:494:170",
+   "plan": "mob__montreux",
+   "regel": "PT3",
    "art": "Portale",
-   "text": "Portal fehlt: Montreux 389 m (OSM-Knoten 477717797, Tunnel-Way 39846366) – Gegenstück gezeichnet",
-   "x": -4004.1,
-   "y": 2940.6,
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 493.8,
+   "y": 170.0,
    "quelle": "portale",
    "status": "offen",
    "nr": 196
   },
   {
-   "schluessel": "region_mob:PT1:1426833509",
+   "schluessel": "region_mob:PT1:207308453",
    "plan": "region_mob",
    "regel": "PT1",
    "art": "Portale",
-   "text": "Portal fehlt: Tunnel de Jaman 2423 m (OSM-Knoten 1426833509, Tunnel-Way 129299930)",
-   "x": -2768.2,
-   "y": 614.6,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 198
-  },
-  {
-   "schluessel": "region_mob:PT1:5167383972",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel de Jaman 2423 m (OSM-Knoten 5167383972, Tunnel-Way 129299930)",
-   "x": -2868.9,
-   "y": 788.1,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 197
-  },
-  {
-   "schluessel": "region_mob:PT3:-4068:2940",
-   "plan": "region_mob",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -4067.9,
-   "y": 2940.3,
+   "text": "Portal fehlt: Tunnel de Chamby 313 m (OSM-Knoten 207308453, Tunnel-Way 27921758) – Gegenstück gezeichnet",
+   "x": -3223.3,
+   "y": 1398.8,
    "quelle": "portale",
    "status": "offen",
    "nr": 199
   },
   {
-   "schluessel": "region_mob:PT3:-2797:664",
+   "schluessel": "region_mob:PT1:207308385",
    "plan": "region_mob",
-   "regel": "PT3",
+   "regel": "PT1",
    "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -2796.8,
-   "y": 664.0,
+   "text": "Portal fehlt: Tunnel des Avants 154 m (OSM-Knoten 207308385, Tunnel-Way 27921764) – Gegenstück gezeichnet",
+   "x": -2968.6,
+   "y": 959.8,
    "quelle": "portale",
    "status": "offen",
    "nr": 200
+  },
+  {
+   "schluessel": "region_mob:PT1:207308640",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel 198 m (OSM-Knoten 207308640, Tunnel-Way 28566931) – Gegenstück gezeichnet",
+   "x": -4109.9,
+   "y": 2929.3,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 197
+  },
+  {
+   "schluessel": "region_mob:PT1:477540881",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet",
+   "x": -3615.0,
+   "y": 2939.2,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 198
+  },
+  {
+   "schluessel": "region_mob:PT1:477739826",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel 76 m (OSM-Knoten 477739826, Tunnel-Way 228122326) – Gegenstück gezeichnet",
+   "x": -1587.1,
+   "y": 2933.8,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 201
   },
   {
    "schluessel": "region_ne:PT1:300303705",
@@ -1843,7 +1855,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 203
+   "nr": 204
   },
   {
    "schluessel": "region_ne:PT1:29385956",
@@ -1855,7 +1867,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 204
+   "nr": 205
   },
   {
    "schluessel": "region_ne:PT1:29383755",
@@ -1867,7 +1879,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 205
+   "nr": 206
   },
   {
    "schluessel": "region_ne:PT1:305478342",
@@ -1879,7 +1891,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 206
+   "nr": 207
   },
   {
    "schluessel": "region_ne:PT1:240238783",
@@ -1891,7 +1903,7 @@
    "y": 1761.6,
    "quelle": "portale",
    "status": "offen",
-   "nr": 201
+   "nr": 202
   },
   {
    "schluessel": "region_ne:PT1:240238738",
@@ -1903,103 +1915,19 @@
    "y": 1547.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 202
+   "nr": 203
   },
   {
-   "schluessel": "region_szu:PT1:347654958",
-   "plan": "region_szu",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel 2946 m (OSM-Knoten 347654958, Tunnel-Way 107459415)",
-   "x": 1155.0,
-   "y": 86.2,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 207
-  },
-  {
-   "schluessel": "region_vereina:PT1:2215377073",
+   "schluessel": "region_vereina:PT1:266207922",
    "plan": "region_vereina",
    "regel": "PT1",
    "art": "Portale",
-   "text": "Portal fehlt: Sasslatsch II/Sasslatsch-Tunnel I 26879 m (OSM-Knoten 2215377073, Tunnel-Way 24484306) – Gegenstück gezeichnet",
-   "x": 879.0,
-   "y": 195.3,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 210
-  },
-  {
-   "schluessel": "region_vereina:PT1:266213384",
-   "plan": "region_vereina",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Zugwald 2171 m (OSM-Knoten 266213384, Tunnel-Way 24484841) – Gegenstück gezeichnet",
-   "x": -450.2,
-   "y": 41.1,
+   "text": "Portal fehlt: Sasslatsch-Tunnel I 232 m (OSM-Knoten 266207922, Tunnel-Way 24484306) – Gegenstück gezeichnet",
+   "x": 878.6,
+   "y": 200.0,
    "quelle": "portale",
    "status": "offen",
    "nr": 208
-  },
-  {
-   "schluessel": "region_vereina:PT1:266213382",
-   "plan": "region_vereina",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Vereina-Tunnel 26879 m (OSM-Knoten 266213382, Tunnel-Way 556241675) – Gegenstück gezeichnet",
-   "x": -399.9,
-   "y": 14.1,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 209
-  },
-  {
-   "schluessel": "region_vereina:PT3:-487:39",
-   "plan": "region_vereina",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -486.8,
-   "y": 39.3,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 212
-  },
-  {
-   "schluessel": "region_vereina:PT3:-518:59",
-   "plan": "region_vereina",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -517.5,
-   "y": 59.4,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 211
-  },
-  {
-   "schluessel": "region_vereina:PT3:-211:35",
-   "plan": "region_vereina",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -211.1,
-   "y": 35.1,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 213
-  },
-  {
-   "schluessel": "region_vereina:PT3:896:130",
-   "plan": "region_vereina",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 896.4,
-   "y": 129.5,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 214
   },
   {
    "schluessel": "rothrist:PT3:538:241",
@@ -2011,7 +1939,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 217
+   "nr": 211
   },
   {
    "schluessel": "rothrist:PT3:520:224",
@@ -2023,7 +1951,7 @@
    "y": 223.7,
    "quelle": "portale",
    "status": "offen",
-   "nr": 216
+   "nr": 210
   },
   {
    "schluessel": "rothrist:PT3:510:241",
@@ -2035,19 +1963,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 215
-  },
-  {
-   "schluessel": "vereina__klosters_platz:PT1:265654454",
-   "plan": "vereina__klosters_platz",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Zugwald 2171 m (OSM-Knoten 265654454, Tunnel-Way 24484841)",
-   "x": 784.0,
-   "y": 134.0,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 218
+   "nr": 209
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -2764,7 +2680,7 @@
    "y": -557.8,
    "pin": "f7foil4bz8lyqsuk92be",
    "status": "offen",
-   "nr": 226
+   "nr": 219
   },
   {
    "schluessel": "pin:qotw266rjaowjqktoj8c",
@@ -2776,7 +2692,7 @@
    "y": 167.3,
    "pin": "qotw266rjaowjqktoj8c",
    "status": "offen",
-   "nr": 227
+   "nr": 220
   },
   {
    "schluessel": "pin:6rwynvciruw8szug0pe2",
@@ -2788,7 +2704,7 @@
    "y": 2229.9,
    "pin": "6rwynvciruw8szug0pe2",
    "status": "offen",
-   "nr": 222
+   "nr": 215
   },
   {
    "schluessel": "pin:dax4w03bevhg8abxrull",
@@ -2800,7 +2716,7 @@
    "y": 306.3,
    "pin": "dax4w03bevhg8abxrull",
    "status": "offen",
-   "nr": 220
+   "nr": 213
   },
   {
    "schluessel": "pin:zep863tu8ncm7hinpr5y",
@@ -2812,7 +2728,7 @@
    "y": 307.3,
    "pin": "zep863tu8ncm7hinpr5y",
    "status": "offen",
-   "nr": 219
+   "nr": 212
   },
   {
    "schluessel": "pin:e92hvz4wzq72y0ys2qef",
@@ -2824,7 +2740,7 @@
    "y": 778.4,
    "pin": "e92hvz4wzq72y0ys2qef",
    "status": "offen",
-   "nr": 224
+   "nr": 217
   },
   {
    "schluessel": "pin:txe3rxq5szz9p3sqagbb",
@@ -2836,7 +2752,7 @@
    "y": 40.2,
    "pin": "txe3rxq5szz9p3sqagbb",
    "status": "offen",
-   "nr": 225
+   "nr": 218
   },
   {
    "schluessel": "pin:2vxh52qp9dvt8ftf9x4u",
@@ -2848,7 +2764,7 @@
    "y": 631.7,
    "pin": "2vxh52qp9dvt8ftf9x4u",
    "status": "offen",
-   "nr": 223
+   "nr": 216
   },
   {
    "schluessel": "pin:mkadt5lcknnodig435gz",
@@ -2860,7 +2776,7 @@
    "y": -413.9,
    "pin": "mkadt5lcknnodig435gz",
    "status": "offen",
-   "nr": 221
+   "nr": 214
   }
  ]
 }

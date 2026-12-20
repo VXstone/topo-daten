@@ -1,16 +1,21 @@
-# Veraltet gegen Code-Stand f669db6
+# Veraltet gegen Code-Stand 4955a0c
 
-- region_mob: Linien-Region mob, Commit 3ce40e9 (Lauf läuft noch)
-- region_vereina: Linien-Region vereina, Commit 3ce40e9 (Lauf läuft noch)
-- region_szu: Linien-Region szu, Commit 3ce40e9 (Lauf läuft noch)
+- region_mob: Linien-Region mob, Commit f669db6 (Lauf läuft noch)
+- region_vereina: Linien-Region vereina, Commit f669db6 (Lauf läuft noch)
+- region_szu: Linien-Region szu, Commit f669db6 (Lauf läuft noch)
+- basel: Repo-Bahnhof, Commit f669db6 (Lauf läuft noch)
+- bern: Repo-Bahnhof, Commit f669db6 (Lauf läuft noch)
 - thun: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
+- konolfingen: Repo-Bahnhof, Commit f669db6 (Lauf läuft noch)
+- solothurn: Repo-Bahnhof, Commit f669db6 (Lauf läuft noch)
 - ins: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
 - kerzers: Referenz (Werkstatt-Datei olten/reg), Commit ed545b6
+- neuchatel: Repo-Bahnhof, Commit f669db6 (Lauf läuft noch)
 - murten: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
-- mob__chamby: Linien-Region mob, Commit 3ce40e9 (Lauf läuft noch)
-- mob__montbovon: Linien-Region mob, Commit 3ce40e9 (Lauf läuft noch)
-- mob__montreux: Linien-Region mob, Commit 3ce40e9 (Lauf läuft noch)
-- mob__zweisimmen: Linien-Region mob, Commit 3ce40e9 (Lauf läuft noch)
-- vereina__klosters_platz: Linien-Region vereina, Commit 3ce40e9 (Lauf läuft noch)
-- vereina__sagliains: Linien-Region vereina, Commit 3ce40e9 (Lauf läuft noch)
-- szu__zurich_giesshubel: Linien-Region szu, Commit 3ce40e9 (Lauf läuft noch)
+- mob__chamby: Linien-Region mob, Commit f669db6 (Lauf läuft noch)
+- mob__montbovon: Linien-Region mob, Commit f669db6 (Lauf läuft noch)
+- mob__montreux: Linien-Region mob, Commit f669db6 (Lauf läuft noch)
+- mob__zweisimmen: Linien-Region mob, Commit f669db6 (Lauf läuft noch)
+- vereina__klosters_platz: Linien-Region vereina, Commit f669db6 (Lauf läuft noch)
+- vereina__sagliains: Linien-Region vereina, Commit f669db6 (Lauf läuft noch)
+- szu__zurich_giesshubel: Linien-Region szu, Commit f669db6 (Lauf läuft noch)

@@ -11,7 +11,10 @@
     134.0
    ],
    "orte": 2,
-   "portale": [],
+   "portale": [
+    0,
+    1
+   ],
    "laenge": 2171,
    "gruppen": [
     24484841,
@@ -19,14 +22,6 @@
    ]
   }
  ],
- "portale": 0,
- "befunde": [
-  {
-   "regel": "PT1",
-   "stelle": 265654454,
-   "x": 784.0,
-   "y": 134.0,
-   "text": "Portal fehlt: Zugwald 2171 m (OSM-Knoten 265654454, Tunnel-Way 24484841)"
-  }
- ]
+ "portale": 2,
+ "befunde": []
 }

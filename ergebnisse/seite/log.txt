@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 34 Enden ausgerichtet, 9 Enden gekürzt
-index.html 3684 KB, 32 Pläne
+index.html 3687 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    F2,MZ                     24.0  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,13 +62,16 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7                        22.4  nicht verbunden
-index.html 3690 KB, 33 Pläne
-Topologie-Inventur: offen 226 (Kreuzungen 45, Gleis auf Gleis 20, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 82, Portale 25, Perrons 9), Ausnahmen 1
-index.html 3746 KB, 34 Pläne
+index.html 3694 KB, 33 Pläne
+Topologie-Inventur: offen 219 (Kreuzungen 45, Gleis auf Gleis 20, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 82, Portale 18, Perrons 9), Ausnahmen 1
+index.html 3748 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      0 Stellen  Topologie offen: 25  Zahlen: schlechter?; G3 2→24, G4 0→1
 region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 5  Zahlen: schlechter?; G3 1→5
+region_mob                   veröffentlicht                      0 Stellen  Topologie offen: 20  Zahlen: schlechter?; G3 0→32
+region_vereina               veröffentlicht                      7 Stellen  Topologie offen: 4  Zahlen: schlechter?; G3 0→12
+region_szu                   veröffentlicht                      0 Stellen  Topologie offen: 12  Zahlen: schlechter?; G2 3→4, G3 0→2
 bern                         veröffentlicht                      7 Stellen  Fehler? Topologie  G8 0→1
 solothurn                    veröffentlicht                      1 Stellen  Topologie offen: 20  Zahlen: gleichwertig
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
@@ -80,6 +83,9 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-Regression: 30 Pläne, 10 geändert {'Fehler? Topologie': 2, 'Topologie offen': 3, 'vermutlich besser': 2, 'gleichwertig': 3}
+mob__chamby                  veröffentlicht                      1 Stellen  gleichwertig  
+mob__montreux                veröffentlicht                      2 Stellen  Topologie offen: 4  Zahlen: gleichwertig
+vereina__klosters_platz      veröffentlicht                      2 Stellen  Topologie offen: 1  Zahlen: gleichwertig
+Regression: 30 Pläne, 14 geändert {'Topologie offen': 6, 'Fehler? Topologie': 2, 'vermutlich besser': 2, 'gleichwertig': 4}
 Ausnahmen: 859 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
