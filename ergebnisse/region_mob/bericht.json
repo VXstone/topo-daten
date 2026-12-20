@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-20 16:56 UTC",
- "code_commit": "eb99d1ef9db755b8b3509909aad9fad71ee0d114",
+ "erzeugt": "2026-12-20 17:30 UTC",
+ "code_commit": "3ce40e99daac99d62ed54d1a360cade6e1d3cc91",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -83,6 +83,12 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "glion": {
+   "name": "Glion",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "montreux": {
    "name": "Montreux",
    "ok": true,
@@ -90,12 +96,6 @@
    "optionen": [
     "--hauptgleise"
    ]
-  },
-  "glion": {
-   "name": "Glion",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
   },
   "chernex": {
    "name": "Chernex",
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -127,14 +127,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
