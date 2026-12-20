@@ -3473,6 +3473,13 @@ def _frei15(g_, xa_, xb_, ya_, yb_):
 def _seitlich15(n_):
     """verlässt der Plan am Randknoten n_ seitlich (wie SIDE weiter unten), nicht am Längsrand – nur dann beginnt der Abgang
     am zusammengezogenen Punkt (T0 20.12.2026; Sasslatsch: Abgang 914 am Längsrand)"""
+    # nur, wo der zusammengezogene Weg eine Unter-/Überführung enthält (Aarau West: 540 im Tunnel unter der 650) – ebenerdige
+    # Abgänge (Basel 500/511) behalten ihr Stück, sonst verbindet das Netzmodell Fahrwege, die es in OSM nicht gibt (HT5)
+    cur_ = LAT_CUR.get(n_)
+    zus_ = {m_ for m_, c2_ in LAT_CUR.items() if c2_ == cur_} | {cur_}
+    if not any(x_["nodes"][0] in zus_ and x_["nodes"][-1] in zus_ and not x_["flat"]
+               and (x_["tags"].get("tunnel") not in (None, "no") or x_["tags"].get("bridge") not in (None, "no")) for x_ in segs):
+        return False
     for c_ in segs:
         for e_ in (0, 1):
             if c_.get("cut%d" % e_) and c_["nodes"][-1 if e_ else 0] == n_ and c_["pax"]:
