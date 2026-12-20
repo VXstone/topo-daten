@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2026-12-20 09:40 UTC",
- "code_commit": "a4b23c6cb75c6831693d63cd2f526049243c9ace",
+ "erzeugt": "2026-12-20 16:35 UTC",
+ "code_commit": "078d71af2de2ad686128dd9d205d95a95d00182e",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -51,14 +51,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "berghof": {
-   "name": "Berghof",
+  "borrweg": {
+   "name": "Borrweg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "borrweg": {
-   "name": "Borrweg",
+  "berghof": {
+   "name": "Berghof",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -73,8 +73,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 58,
-  "ergebnis": 58,
+  "ausgang": 56,
+  "ergebnis": 56,
   "drehung": {},
   "varianten": 1
  },
@@ -88,7 +88,7 @@
   "ecken": 0
  },
  "regeln": {
-  "G2": 4
+  "G2": 3
  },
  "perrons": {
   "P1": 1
@@ -106,17 +106,17 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "perron_P1": 1,
-  "regel_G2": 4,
+  "regel_G2": 3,
   "ruhe_treppen": 3,
   "ruhe_ecken": 0,
   "planrand": 0,
   "lage_L3a": 1
  },
- "unruhe": 112,
+ "unruhe": 110,
  "unruhe_teile": {
   "topo_T6": 50,
   "perron_P1": 30,
-  "regel_G2": 8,
+  "regel_G2": 6,
   "ruhe_treppen": 24
  }
 }
