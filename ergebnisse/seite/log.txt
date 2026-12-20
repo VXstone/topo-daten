@@ -67,11 +67,6 @@ Topologie-Inventur: offen 214 (Kreuzungen 51, Gleis auf Gleis 22, Weichen-Orte 4
 index.html 3737 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      7 Stellen  Topologie offen: 30  Zahlen: gleichwertig
-region_mob                   veröffentlicht                      8 Stellen  Topologie offen: 20  Zahlen: gleichwertig
-region_vereina               veröffentlicht                     18 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: vermutlich besser; GS 3→1, W53 2→3 (Wunsch-Summe +6)
-region_szu                   veröffentlicht                      2 Stellen  Topologie offen: 12  Zahlen: gleichwertig
-wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
 olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
@@ -80,9 +75,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-mob__montreux                veröffentlicht                      2 Stellen  Topologie offen: 4  Zahlen: gleichwertig
-vereina__klosters_platz      veröffentlicht                      9 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-vereina__sagliains           veröffentlicht                      0 Stellen  gleichwertig  
-Regression: 30 Pläne, 13 geändert {'Topologie offen': 5, 'falsch': 1, 'gleichwertig': 4, 'vermutlich besser': 2, 'Fehler? Topologie': 1}
+Regression: 30 Pläne, 6 geändert {'vermutlich besser': 2, 'Fehler? Topologie': 1, 'gleichwertig': 3}
 Ausnahmen: 860 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 178, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374

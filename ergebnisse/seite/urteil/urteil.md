@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -9,15 +9,6 @@ Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
-
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| region_vereina | klosters_selfranga | GE | -451.0, 20.0 | Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px |
-
-## Behoben gegen veröffentlicht: 1
-
-- region_vereina GE (-433.3, -439.0) Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -54,7 +45,7 @@ Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch
 | konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
-| region_vereina | 4 | 0 | 1 |
+| region_vereina | 4 | 0 | 0 |
 | mob__montreux | 4 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |

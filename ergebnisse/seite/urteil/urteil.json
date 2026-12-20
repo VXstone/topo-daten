@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
- "seit": "3cafd4a",
+ "zusammenfassung": "Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "f0b28ce",
  "geeicht": [
   "GE",
   "GGk",
@@ -68,7 +68,7 @@
   "region_vereina": {
    "offen": 4,
    "ungeeicht": 0,
-   "falsch": 1
+   "falsch": 0
   },
   "solothurn": {
    "offen": 22,
@@ -165,7 +165,6 @@
   }
  },
  "plan_geaendert": {
-  "region_vereina": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -174,22 +173,23 @@
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
+  "mob__montreux": false,
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
+  "region": false,
+  "region_mob": false,
   "region_ne": false,
-  "region_szu": true,
+  "region_szu": false,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
-  "vereina__klosters_platz": true,
-  "vereina__sagliains": true,
+  "vereina__klosters_platz": false,
+  "vereina__sagliains": false,
   "zofingen": false
  },
  "messlatte": [
@@ -264,33 +264,11 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [
-  {
-   "schluessel": "region_vereina:GE:-451:20",
-   "plan": "region_vereina",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
-   "x": -451.0,
-   "y": 20.0,
-   "bahnhof": "klosters_selfranga"
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "region_vereina:GE:-433:-439",
-   "plan": "region_vereina",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
-   "x": -433.3,
-   "y": -439.0,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
   {
    "sperre": "SP3",
