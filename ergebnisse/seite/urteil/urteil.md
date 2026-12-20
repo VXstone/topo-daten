@@ -1,14 +1,26 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 191 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 10; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
 | SP3 | olten | Handlinien gezeichnet 97→98 |
-| SP3 | region | Handlinien gezeichnet 101→102 |
 
+
+## Behoben gegen veröffentlicht: 10
+
+- aarau GE (800.2, 306.8) loses Gleisende, Stück 46 px
+- aarau GE (846.1, 306.8) loses Gleisende, Stück 46 px
+- region GE (2599.2, -447.4) loses Gleisende, Stück 19 px
+- region GE (2618.5, -447.4) loses Gleisende, Stück 19 px
+- aarau GGk (878.1, 306.8) Knubbel: Gleisende sticht 4.2 px² neben dem Gleis heraus, in das es mündet
+- region GGk (2631.9, -447.4) Knubbel: Gleisende sticht 1.3 px² neben dem Gleis heraus, in das es mündet
+- aarau GS (836.7, 235.0) Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene
+- aarau GS (864.7, 283.0) Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene
+- region GS (2614.8, -477.6) Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Str
+- region GS (2626.3, -457.4) Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Str
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -35,15 +47,15 @@ Topologie offen 201 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | bern | 34 | 2 | 0 |
-| region | 30 | 2 | 0 |
 | basel | 29 | 1 | 0 |
+| region | 25 | 2 | 0 |
 | solothurn | 22 | 0 | 0 |
 | region_mob | 20 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
-| aarau | 10 | 0 | 0 |
 | konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
+| aarau | 5 | 0 | 0 |
 | region_ne | 5 | 0 | 0 |
 | region_vereina | 4 | 0 | 0 |
 | mob__montreux | 4 | 0 | 0 |

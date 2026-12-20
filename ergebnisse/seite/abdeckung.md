@@ -37,7 +37,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | jxpf | region_vereina |  | 195.1 | S-Kurve Klosters |
 | ✓ | jy8r | mob__zweisimmen | MQK | 36.4 | Zwischengerade? |
 | · | k4qi | region_mob |  | 175.9 | Stumpen? |
-| · | ldor | aarau |  | 122.6 | was ist das für ein Gleis |
+| · | ldor | aarau |  | 141.0 | was ist das für ein Gleis |
 | · | ldwo | mob__zweisimmen |  | 112.4 | Versatz? |
 | ✓ | lhm4 | aarau | VB1 | 4.8 | Stummel richtige Seite? |
 | · | lld9 | olten |  | 119.8 | Anschlussgleise südlich Olten |

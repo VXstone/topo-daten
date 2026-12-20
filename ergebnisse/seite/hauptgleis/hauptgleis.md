@@ -7,9 +7,9 @@
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | basel | **7** (Basis 0) | **13** (Basis 0) | **5** (Basis 0) | **2** (Basis 0) | **168** (Basis 0) | · | · | 195 |
 | bern | **5** (Basis 0) | **10** (Basis 0) | · | **1** (Basis 0) | **98** (Basis 0) | · | · | 114 |
-| aarau | 3 | 4 | · | 1 | 9 | · | · | 17 |
 | solothurn | 2 | 1 | · | · | 14 | · | · | 17 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
+| aarau | 3 | 1 ↓4 | · | 1 | 0 ↓9 | · | · | 5 |
 | konolfingen | · | 2 | · | · | 3 ↓6 | · | · | 5 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
