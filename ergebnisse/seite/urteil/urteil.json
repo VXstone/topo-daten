@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 24 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 18 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 19 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 13 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
  "seit": "87e592c",
  "geeicht": [
   "GE",
@@ -52,7 +52,7 @@
   },
   "region_mob": {
    "offen": 20,
-   "ungeeicht": 5,
+   "ungeeicht": 1,
    "falsch": 0
   },
   "region_ne": {
@@ -100,14 +100,14 @@
    "ungeeicht": 1,
    "falsch": 0
   },
-  "mob__montreux": {
-   "offen": 4,
-   "ungeeicht": 1,
-   "falsch": 0
-  },
   "rothrist": {
    "offen": 1,
    "ungeeicht": 3,
+   "falsch": 0
+  },
+  "mob__montreux": {
+   "offen": 4,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "mob__zweisimmen": {
@@ -171,7 +171,7 @@
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
-  "mob__chamby": true,
+  "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": true,
   "mob__zweisimmen": false,
@@ -288,46 +288,6 @@
    "bahnhof": "bern"
   },
   {
-   "schluessel": "mob__montreux:PT3:494:170",
-   "plan": "mob__montreux",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 493.8,
-   "y": 170.0,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "region_mob:PT1:207308453",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel de Chamby 313 m (OSM-Knoten 207308453, Tunnel-Way 27921758) – Gegenstück gezeichnet",
-   "x": -3223.3,
-   "y": 1398.8,
-   "bahnhof": "chamby"
-  },
-  {
-   "schluessel": "region_mob:PT1:207308385",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel des Avants 154 m (OSM-Knoten 207308385, Tunnel-Way 27921764) – Gegenstück gezeichnet",
-   "x": -2968.6,
-   "y": 959.8,
-   "bahnhof": "les_avants"
-  },
-  {
-   "schluessel": "region_mob:PT1:207308640",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel 198 m (OSM-Knoten 207308640, Tunnel-Way 28566931) – Gegenstück gezeichnet",
-   "x": -4109.9,
-   "y": 2929.3,
-   "bahnhof": "montreux"
-  },
-  {
    "schluessel": "region_mob:PT1:477540881",
    "plan": "region_mob",
    "regel": "PT1",
@@ -336,16 +296,6 @@
    "x": -3615.0,
    "y": 2939.2,
    "bahnhof": "toveyre"
-  },
-  {
-   "schluessel": "region_mob:PT1:477739826",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel 76 m (OSM-Knoten 477739826, Tunnel-Way 228122326) – Gegenstück gezeichnet",
-   "x": -1587.1,
-   "y": 2933.8,
-   "bahnhof": "jaman"
   },
   {
    "schluessel": "region_ne:PT1:300303705",

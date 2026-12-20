@@ -1,12 +1,12 @@
 {
- "offen": 219,
+ "offen": 214,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 82,
   "Kreuzungen": 45,
   "Gleis auf Gleis": 20,
   "Fahrwege wie OSM": 41,
-  "Portale": 18,
+  "Portale": 13,
   "Weichen-Orte": 4,
   "Perrons": 9
  },
@@ -21,8 +21,8 @@
   "HT1": 4,
   "HT3": 1,
   "PT4": 1,
-  "PT1": 13,
-  "PT3": 4,
+  "PT1": 9,
+  "PT3": 3,
   "Pin": 66
  },
  "je_plan": {
@@ -31,7 +31,7 @@
   "bern": 37,
   "mob__montbovon": 1,
   "region": 28,
-  "region_mob": 25,
+  "region_mob": 21,
   "region_ne": 14,
   "region_szu": 12,
   "region_vereina": 5,
@@ -42,8 +42,8 @@
   "olten": 6,
   "neuchatel": 1,
   "zofingen": 3,
-  "mob__montreux": 5,
   "rothrist": 4,
+  "mob__montreux": 4,
   "mob__zweisimmen": 1,
   "vereina__klosters_platz": 1
  },
@@ -1774,54 +1774,6 @@
    "nr": 194
   },
   {
-   "schluessel": "mob__montreux:PT3:494:170",
-   "plan": "mob__montreux",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 493.8,
-   "y": 170.0,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 196
-  },
-  {
-   "schluessel": "region_mob:PT1:207308453",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel de Chamby 313 m (OSM-Knoten 207308453, Tunnel-Way 27921758) – Gegenstück gezeichnet",
-   "x": -3223.3,
-   "y": 1398.8,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 199
-  },
-  {
-   "schluessel": "region_mob:PT1:207308385",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel des Avants 154 m (OSM-Knoten 207308385, Tunnel-Way 27921764) – Gegenstück gezeichnet",
-   "x": -2968.6,
-   "y": 959.8,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 200
-  },
-  {
-   "schluessel": "region_mob:PT1:207308640",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel 198 m (OSM-Knoten 207308640, Tunnel-Way 28566931) – Gegenstück gezeichnet",
-   "x": -4109.9,
-   "y": 2929.3,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 197
-  },
-  {
    "schluessel": "region_mob:PT1:477540881",
    "plan": "region_mob",
    "regel": "PT1",
@@ -1831,19 +1783,7 @@
    "y": 2939.2,
    "quelle": "portale",
    "status": "offen",
-   "nr": 198
-  },
-  {
-   "schluessel": "region_mob:PT1:477739826",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel 76 m (OSM-Knoten 477739826, Tunnel-Way 228122326) – Gegenstück gezeichnet",
-   "x": -1587.1,
-   "y": 2933.8,
-   "quelle": "portale",
-   "status": "offen",
-   "nr": 201
+   "nr": 196
   },
   {
    "schluessel": "region_ne:PT1:300303705",
@@ -1855,7 +1795,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 204
+   "nr": 199
   },
   {
    "schluessel": "region_ne:PT1:29385956",
@@ -1867,7 +1807,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 205
+   "nr": 200
   },
   {
    "schluessel": "region_ne:PT1:29383755",
@@ -1879,7 +1819,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 206
+   "nr": 201
   },
   {
    "schluessel": "region_ne:PT1:305478342",
@@ -1891,7 +1831,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 207
+   "nr": 202
   },
   {
    "schluessel": "region_ne:PT1:240238783",
@@ -1903,7 +1843,7 @@
    "y": 1761.6,
    "quelle": "portale",
    "status": "offen",
-   "nr": 202
+   "nr": 197
   },
   {
    "schluessel": "region_ne:PT1:240238738",
@@ -1915,7 +1855,7 @@
    "y": 1547.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 203
+   "nr": 198
   },
   {
    "schluessel": "region_vereina:PT1:266207922",
@@ -1927,7 +1867,7 @@
    "y": 200.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 208
+   "nr": 203
   },
   {
    "schluessel": "rothrist:PT3:538:241",
@@ -1939,7 +1879,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 211
+   "nr": 206
   },
   {
    "schluessel": "rothrist:PT3:520:224",
@@ -1951,7 +1891,7 @@
    "y": 223.7,
    "quelle": "portale",
    "status": "offen",
-   "nr": 210
+   "nr": 205
   },
   {
    "schluessel": "rothrist:PT3:510:241",
@@ -1963,7 +1903,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 209
+   "nr": 204
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -2680,7 +2620,7 @@
    "y": -557.8,
    "pin": "f7foil4bz8lyqsuk92be",
    "status": "offen",
-   "nr": 219
+   "nr": 214
   },
   {
    "schluessel": "pin:qotw266rjaowjqktoj8c",
@@ -2692,7 +2632,7 @@
    "y": 167.3,
    "pin": "qotw266rjaowjqktoj8c",
    "status": "offen",
-   "nr": 220
+   "nr": 215
   },
   {
    "schluessel": "pin:6rwynvciruw8szug0pe2",
@@ -2704,7 +2644,7 @@
    "y": 2229.9,
    "pin": "6rwynvciruw8szug0pe2",
    "status": "offen",
-   "nr": 215
+   "nr": 210
   },
   {
    "schluessel": "pin:dax4w03bevhg8abxrull",
@@ -2716,7 +2656,7 @@
    "y": 306.3,
    "pin": "dax4w03bevhg8abxrull",
    "status": "offen",
-   "nr": 213
+   "nr": 208
   },
   {
    "schluessel": "pin:zep863tu8ncm7hinpr5y",
@@ -2728,7 +2668,7 @@
    "y": 307.3,
    "pin": "zep863tu8ncm7hinpr5y",
    "status": "offen",
-   "nr": 212
+   "nr": 207
   },
   {
    "schluessel": "pin:e92hvz4wzq72y0ys2qef",
@@ -2740,7 +2680,7 @@
    "y": 778.4,
    "pin": "e92hvz4wzq72y0ys2qef",
    "status": "offen",
-   "nr": 217
+   "nr": 212
   },
   {
    "schluessel": "pin:txe3rxq5szz9p3sqagbb",
@@ -2752,7 +2692,7 @@
    "y": 40.2,
    "pin": "txe3rxq5szz9p3sqagbb",
    "status": "offen",
-   "nr": 218
+   "nr": 213
   },
   {
    "schluessel": "pin:2vxh52qp9dvt8ftf9x4u",
@@ -2764,7 +2704,7 @@
    "y": 631.7,
    "pin": "2vxh52qp9dvt8ftf9x4u",
    "status": "offen",
-   "nr": 216
+   "nr": 211
   },
   {
    "schluessel": "pin:mkadt5lcknnodig435gz",
@@ -2776,7 +2716,7 @@
    "y": -413.9,
    "pin": "mkadt5lcknnodig435gz",
    "status": "offen",
-   "nr": 214
+   "nr": 209
   }
  ]
 }

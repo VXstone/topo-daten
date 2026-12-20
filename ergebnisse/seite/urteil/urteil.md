@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 188 (geeicht) + 24 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 18 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 188 (geeicht) + 19 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 13 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -10,16 +10,11 @@ Topologie offen 188 (geeicht) + 24 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
 
-## Neu, ungeeicht (zum Ansehen): 18
+## Neu, ungeeicht (zum Ansehen): 13
 
 - bern PT4 (848.0, 111.3) Portal doppelt an OSM-Knoten 794609644
 - bern PT1 (626.0, 157.0) Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)
-- mob__montreux PT3 (493.8, 170.0) Portal ohne OSM-Portalstelle
-- region_mob PT1 (-3223.3, 1398.8) Portal fehlt: Tunnel de Chamby 313 m (OSM-Knoten 207308453, Tunnel-Way 27921758) – Gegenstück gezeichnet
-- region_mob PT1 (-2968.6, 959.8) Portal fehlt: Tunnel des Avants 154 m (OSM-Knoten 207308385, Tunnel-Way 27921764) – Gegenstück gezeichnet
-- region_mob PT1 (-4109.9, 2929.3) Portal fehlt: Tunnel 198 m (OSM-Knoten 207308640, Tunnel-Way 28566931) – Gegenstück gezeichnet
 - region_mob PT1 (-3615.0, 2939.2) Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet
-- region_mob PT1 (-1587.1, 2933.8) Portal fehlt: Tunnel 76 m (OSM-Knoten 477739826, Tunnel-Way 228122326) – Gegenstück gezeichnet
 - region_ne PT1 (-2403.0, 561.0) Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 300303705, Tunnel-Way 27354035)
 - region_ne PT1 (-2403.0, 561.0) Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 29385956, Tunnel-Way 27354035)
 - region_ne PT1 (2194.0, -307.0) Portal fehlt: Faverwaldtunnel 430 m (OSM-Knoten 29383755, Tunnel-Way 52732914)
@@ -58,7 +53,7 @@ Topologie offen 188 (geeicht) + 24 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | bern | 33 | 4 | 0 |
 | basel | 29 | 1 | 0 |
 | region | 25 | 2 | 0 |
-| region_mob | 20 | 5 | 0 |
+| region_mob | 20 | 1 | 0 |
 | solothurn | 20 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
@@ -67,7 +62,7 @@ Topologie offen 188 (geeicht) + 24 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | aarau | 5 | 0 | 0 |
 | region_ne | 5 | 6 | 0 |
 | region_vereina | 4 | 1 | 0 |
-| mob__montreux | 4 | 1 | 0 |
+| mob__montreux | 4 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
 | rothrist | 1 | 3 | 0 |
