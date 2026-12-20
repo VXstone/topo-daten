@@ -1,0 +1,206 @@
+{
+ "plan": "region_vereina",
+ "stellen": [
+  {
+   "stelle": 266207877,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 135,
+   "gruppen": [
+    24484300
+   ]
+  },
+  {
+   "stelle": 266207879,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 135,
+   "gruppen": [
+    24484300
+   ]
+  },
+  {
+   "stelle": 266207907,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 125,
+   "gruppen": [
+    24484304
+   ]
+  },
+  {
+   "stelle": 266207909,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 125,
+   "gruppen": [
+    24484304
+   ]
+  },
+  {
+   "stelle": 2215377073,
+   "name": [
+    "Sasslatsch II"
+   ],
+   "ort": [
+    879.0,
+    195.3
+   ],
+   "orte": 2,
+   "portale": [],
+   "laenge": 26879,
+   "gruppen": [
+    24484306,
+    1046491024
+   ]
+  },
+  {
+   "stelle": 266207922,
+   "name": [
+    "Sasslatsch-Tunnel I"
+   ],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 232,
+   "gruppen": [
+    24484306
+   ]
+  },
+  {
+   "stelle": 266213380,
+   "name": [
+    "Vereina-Tunnel"
+   ],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    4
+   ],
+   "laenge": 26879,
+   "gruppen": [
+    1046491024
+   ]
+  },
+  {
+   "stelle": 266213384,
+   "name": [
+    "Zugwald"
+   ],
+   "ort": [
+    -450.2,
+    41.1
+   ],
+   "orte": 1,
+   "portale": [],
+   "laenge": 2171,
+   "gruppen": [
+    24484841
+   ]
+  },
+  {
+   "stelle": 265654454,
+   "name": [
+    "Zugwald"
+   ],
+   "ort": [
+    -580.7,
+    39.2
+   ],
+   "orte": 4,
+   "portale": [
+    0
+   ],
+   "laenge": 2171,
+   "gruppen": [
+    24484841,
+    30336706
+   ]
+  },
+  {
+   "stelle": 265654460,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    3
+   ],
+   "laenge": 404,
+   "gruppen": [
+    30336706
+   ]
+  },
+  {
+   "stelle": 266213382,
+   "name": [
+    "Vereina-Tunnel"
+   ],
+   "ort": [
+    -399.9,
+    14.1
+   ],
+   "orte": 3,
+   "portale": [],
+   "laenge": 26879,
+   "gruppen": [
+    1046491024
+   ]
+  }
+ ],
+ "portale": 7,
+ "befunde": [
+  {
+   "regel": "PT1",
+   "stelle": 2215377073,
+   "x": 879.0,
+   "y": 195.3,
+   "text": "Portal fehlt: Sasslatsch II/Sasslatsch-Tunnel I 26879 m (OSM-Knoten 2215377073, Tunnel-Way 24484306) – Gegenstück gezeichnet"
+  },
+  {
+   "regel": "PT1",
+   "stelle": 266213384,
+   "x": -450.2,
+   "y": 41.1,
+   "text": "Portal fehlt: Zugwald 2171 m (OSM-Knoten 266213384, Tunnel-Way 24484841) – Gegenstück gezeichnet"
+  },
+  {
+   "regel": "PT1",
+   "stelle": 266213382,
+   "x": -399.9,
+   "y": 14.1,
+   "text": "Portal fehlt: Vereina-Tunnel 26879 m (OSM-Knoten 266213382, Tunnel-Way 556241675) – Gegenstück gezeichnet"
+  },
+  {
+   "regel": "PT3",
+   "x": -486.8,
+   "y": 39.3,
+   "text": "Portal ohne OSM-Portalstelle"
+  },
+  {
+   "regel": "PT3",
+   "x": -517.5,
+   "y": 59.4,
+   "text": "Portal ohne OSM-Portalstelle"
+  },
+  {
+   "regel": "PT3",
+   "x": -211.1,
+   "y": 35.1,
+   "text": "Portal ohne OSM-Portalstelle"
+  },
+  {
+   "regel": "PT3",
+   "x": 896.4,
+   "y": 129.5,
+   "text": "Portal ohne OSM-Portalstelle"
+  }
+ ]
+}

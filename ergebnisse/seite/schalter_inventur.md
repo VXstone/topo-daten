@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374
+Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
 
 ## Schalter ohne Regel
 
@@ -95,7 +95,7 @@ Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 
 | Plan | Handlinien | Schlüssel |
 |--|--|--|
-| olten@olten | 59 | 28 |
+| olten@olten | 59 | 27 |
 | neuchatel@repo | 11 | 21 |
 | neuchatel@ne | 10 | 19 |
 | kerzers@ne/regional_kerzers | 2 | 19 |

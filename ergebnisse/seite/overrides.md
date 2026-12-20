@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 860 Einträge an 124 Orten: 325 Schalter, 232 Ortswissen, 178 Geometrie, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 859 Einträge an 124 Orten: 325 Schalter, 232 Ortswissen, 177 Geometrie, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -7,7 +7,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Weg | Ort | Ortswissen | Schalter | Typvorlage | Geometrie |
 |---|---|---|---|---|---|
 | Werkstatt NE | kerzers | 8 | 6 |  | 23 |
-| Werkstatt Olten | olten | 4 | 8 |  | 13 |
+| Werkstatt Olten | olten | 4 | 8 |  | 12 |
 | Werkstatt Olten | kerzers | 4 | 3 |  | 11 |
 | Werkstatt Olten | thun | 2 | 3 |  | 10 |
 | Werkstatt Olten | zofingen | 2 | 3 |  | 9 |
@@ -865,7 +865,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | olten | gerade | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
 | Werkstatt Olten | olten | knoten_x | Geometrie | 4 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
 | Werkstatt Olten | olten | platz | Geometrie | 6 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
-| Werkstatt Olten | olten | portale | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
 | Werkstatt Olten | olten | r45_weiter | Geometrie | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
 | Werkstatt Olten | olten | schraeg | Geometrie | 8 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
 | Werkstatt Olten | olten | seitlich | Geometrie | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |

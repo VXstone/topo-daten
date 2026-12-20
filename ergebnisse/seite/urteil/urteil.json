@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 30 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 24 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
  "seit": "87e592c",
  "geeicht": [
   "GE",
@@ -37,7 +37,7 @@
   },
   "bern": {
    "offen": 33,
-   "ungeeicht": 2,
+   "ungeeicht": 3,
    "falsch": 0
   },
   "mob__montbovon": {
@@ -52,22 +52,22 @@
   },
   "region_mob": {
    "offen": 20,
-   "ungeeicht": 0,
+   "ungeeicht": 5,
    "falsch": 0
   },
   "region_ne": {
    "offen": 5,
-   "ungeeicht": 0,
+   "ungeeicht": 6,
    "falsch": 0
   },
   "region_szu": {
    "offen": 12,
-   "ungeeicht": 0,
+   "ungeeicht": 1,
    "falsch": 0
   },
   "region_vereina": {
    "offen": 4,
-   "ungeeicht": 0,
+   "ungeeicht": 7,
    "falsch": 0
   },
   "solothurn": {
@@ -100,22 +100,22 @@
    "ungeeicht": 1,
    "falsch": 0
   },
+  "rothrist": {
+   "offen": 1,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "vereina__klosters_platz": {
+   "offen": 1,
+   "ungeeicht": 1,
+   "falsch": 0
+  },
   "mob__montreux": {
    "offen": 4,
    "ungeeicht": 0,
    "falsch": 0
   },
-  "rothrist": {
-   "offen": 1,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
   "mob__zweisimmen": {
-   "offen": 1,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "vereina__klosters_platz": {
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
@@ -165,7 +165,7 @@
   }
  },
  "plan_geaendert": {
-  "aarau": false,
+  "aarau": true,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -177,9 +177,9 @@
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
-  "olten": false,
+  "olten": true,
   "olten_hammer": false,
-  "region": false,
+  "region": true,
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
@@ -266,7 +266,248 @@
  ],
  "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "bern:PT1:665343254",
+   "plan": "bern",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)",
+   "x": 626.0,
+   "y": 157.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "region_mob:PT1:477717797",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Montreux 389 m (OSM-Knoten 477717797, Tunnel-Way 39846366) – Gegenstück gezeichnet",
+   "x": -4004.1,
+   "y": 2940.6,
+   "bahnhof": "montreux_les_planches"
+  },
+  {
+   "schluessel": "region_mob:PT1:1426833509",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel de Jaman 2423 m (OSM-Knoten 1426833509, Tunnel-Way 129299930)",
+   "x": -2768.2,
+   "y": 614.6,
+   "bahnhof": "les_cases"
+  },
+  {
+   "schluessel": "region_mob:PT1:5167383972",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel de Jaman 2423 m (OSM-Knoten 5167383972, Tunnel-Way 129299930)",
+   "x": -2868.9,
+   "y": 788.1,
+   "bahnhof": "jor"
+  },
+  {
+   "schluessel": "region_mob:PT3:-4068:2940",
+   "plan": "region_mob",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -4067.9,
+   "y": 2940.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:PT3:-2797:664",
+   "plan": "region_mob",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -2796.8,
+   "y": 664.0,
+   "bahnhof": "les_cases"
+  },
+  {
+   "schluessel": "region_ne:PT1:300303705",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 300303705, Tunnel-Way 27354035)",
+   "x": -2403.0,
+   "y": 561.0,
+   "bahnhof": "noiraigue"
+  },
+  {
+   "schluessel": "region_ne:PT1:29385956",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 29385956, Tunnel-Way 27354035)",
+   "x": -2403.0,
+   "y": 561.0,
+   "bahnhof": "noiraigue"
+  },
+  {
+   "schluessel": "region_ne:PT1:29383755",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Faverwaldtunnel 430 m (OSM-Knoten 29383755, Tunnel-Way 52732914)",
+   "x": 2194.0,
+   "y": -307.0,
+   "bahnhof": "gummenen"
+  },
+  {
+   "schluessel": "region_ne:PT1:305478342",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Faverwaldtunnel 430 m (OSM-Knoten 305478342, Tunnel-Way 52732914)",
+   "x": 2194.0,
+   "y": -307.0,
+   "bahnhof": "gummenen"
+  },
+  {
+   "schluessel": "region_ne:PT1:240238783",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel 288 m (OSM-Knoten 240238783, Tunnel-Way 184772124) – Gegenstück gezeichnet",
+   "x": -2609.9,
+   "y": 1761.6,
+   "bahnhof": "concise"
+  },
+  {
+   "schluessel": "region_ne:PT1:240238738",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel 4672 m (OSM-Knoten 240238738, Tunnel-Way 684645116) – Gegenstück gezeichnet",
+   "x": -2438.9,
+   "y": 1547.1,
+   "bahnhof": "gorgier_saint_aubin"
+  },
+  {
+   "schluessel": "region_szu:PT1:347654958",
+   "plan": "region_szu",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel 2946 m (OSM-Knoten 347654958, Tunnel-Way 107459415)",
+   "x": 1155.0,
+   "y": 86.2,
+   "bahnhof": "zurich_selnau"
+  },
+  {
+   "schluessel": "region_vereina:PT1:2215377073",
+   "plan": "region_vereina",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Sasslatsch II/Sasslatsch-Tunnel I 26879 m (OSM-Knoten 2215377073, Tunnel-Way 24484306) – Gegenstück gezeichnet",
+   "x": 879.0,
+   "y": 195.3,
+   "bahnhof": "sasslatsch"
+  },
+  {
+   "schluessel": "region_vereina:PT1:266213384",
+   "plan": "region_vereina",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Zugwald 2171 m (OSM-Knoten 266213384, Tunnel-Way 24484841) – Gegenstück gezeichnet",
+   "x": -450.2,
+   "y": 41.1,
+   "bahnhof": "klosters_selfranga"
+  },
+  {
+   "schluessel": "region_vereina:PT1:266213382",
+   "plan": "region_vereina",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Vereina-Tunnel 26879 m (OSM-Knoten 266213382, Tunnel-Way 556241675) – Gegenstück gezeichnet",
+   "x": -399.9,
+   "y": 14.1,
+   "bahnhof": "klosters_selfranga"
+  },
+  {
+   "schluessel": "region_vereina:PT3:-487:39",
+   "plan": "region_vereina",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -486.8,
+   "y": 39.3,
+   "bahnhof": "klosters_selfranga"
+  },
+  {
+   "schluessel": "region_vereina:PT3:-518:59",
+   "plan": "region_vereina",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -517.5,
+   "y": 59.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:PT3:-211:35",
+   "plan": "region_vereina",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -211.1,
+   "y": 35.1,
+   "bahnhof": "klosters_selfranga"
+  },
+  {
+   "schluessel": "region_vereina:PT3:896:130",
+   "plan": "region_vereina",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 896.4,
+   "y": 129.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "rothrist:PT3:538:241",
+   "plan": "rothrist",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 538.2,
+   "y": 241.1,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:PT3:520:224",
+   "plan": "rothrist",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 520.5,
+   "y": 223.7,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "rothrist:PT3:510:241",
+   "plan": "rothrist",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 510.5,
+   "y": 241.1,
+   "bahnhof": "rothrist"
+  },
+  {
+   "schluessel": "vereina__klosters_platz:PT1:265654454",
+   "plan": "vereina__klosters_platz",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Zugwald 2171 m (OSM-Knoten 265654454, Tunnel-Way 24484841)",
+   "x": 784.0,
+   "y": 134.0,
+   "bahnhof": "klosters_platz"
+  }
+ ],
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
