@@ -1,8 +1,14 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-20 21:44 UTC",
- "code_commit": "4955a0c1cbd76abacb4458a87cefee50225bc2b2",
+ "erzeugt": "2026-12-20 22:23 UTC",
+ "code_commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
  "bahnhoefe": {
+  "la_tine": {
+   "name": "La Tine",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "schonried": {
    "name": "Schönried",
    "ok": true,
@@ -13,12 +19,6 @@
    "name": "Les Avants",
    "ok": true,
    "befunde": "Befunde: {'A': 1, 'F': 1}",
-   "optionen": []
-  },
-  "la_tine": {
-   "name": "La Tine",
-   "ok": true,
-   "befunde": "Befunde: {}",
    "optionen": []
   },
   "chateau_d_oex": {
@@ -83,12 +83,6 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion": {
-   "name": "Glion",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "montreux": {
    "name": "Montreux",
    "ok": true,
@@ -96,6 +90,12 @@
    "optionen": [
     "--hauptgleise"
    ]
+  },
+  "glion": {
+   "name": "Glion",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
   },
   "chernex": {
    "name": "Chernex",
@@ -127,14 +127,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 329,
-  "ergebnis": 121,
+  "ausgang": 309,
+  "ergebnis": 101,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -305,7 +305,6 @@
   "ecken": 1
  },
  "regeln": {
-  "G3": 20,
   "G2": 19,
   "G6": 3
  },
@@ -321,7 +320,6 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G3": 20,
   "regel_G2": 19,
   "regel_G6": 3,
   "ruhe_treppen": 3,
@@ -330,9 +328,8 @@
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 145,
+ "unruhe": 125,
  "unruhe_teile": {
-  "regel_G3": 20,
   "regel_G2": 38,
   "regel_G6": 9,
   "ruhe_treppen": 24,
@@ -352,10 +349,9 @@
   },
   "topologie_offen": {},
   "neu": {
-   "regel_G3": 20,
    "lage_L3a": 11
   },
-  "unruhe": 145,
-  "unruhe_basis": 797
+  "unruhe": 125,
+  "unruhe_basis": 777
  }
 }
