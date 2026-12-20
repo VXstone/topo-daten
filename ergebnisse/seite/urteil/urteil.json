@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
- "seit": "f0b28ce",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "87e592c",
  "geeicht": [
   "GE",
   "GGk",
@@ -165,7 +165,7 @@
   }
  },
  "plan_geaendert": {
-  "aarau": true,
+  "aarau": false,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -173,19 +173,19 @@
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
+  "mob__montreux": false,
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
+  "region": false,
+  "region_mob": false,
   "region_ne": false,
-  "region_szu": true,
-  "region_vereina": true,
-  "rothrist": true,
-  "solothurn": true,
+  "region_szu": false,
+  "region_vereina": false,
+  "rothrist": false,
+  "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -268,138 +268,7 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "aarau:GE:800:307",
-   "plan": "aarau",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 46 px",
-   "x": 800.2,
-   "y": 306.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "aarau:GE:846:307",
-   "plan": "aarau",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 46 px",
-   "x": 846.1,
-   "y": 306.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GE:2599:-447",
-   "plan": "region",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 19 px",
-   "x": 2599.2,
-   "y": -447.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GE:2618:-447",
-   "plan": "region",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 19 px",
-   "x": 2618.5,
-   "y": -447.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "solothurn:GE:841:270",
-   "plan": "solothurn",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 14 px",
-   "x": 840.7,
-   "y": 269.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "aarau:GGk:878:307",
-   "plan": "aarau",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 4.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 878.1,
-   "y": 306.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GGk:2632:-447",
-   "plan": "region",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": 2631.9,
-   "y": -447.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "aarau:GS:837:235",
-   "plan": "aarau",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 836.7,
-   "y": 235.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "aarau:GS:865:283",
-   "plan": "aarau",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 864.7,
-   "y": 283.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:GS:872:475",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1115503300 × 67736439 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 871.6,
-   "y": 475.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GS:2615:-478",
-   "plan": "region",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Strecke)",
-   "x": 2614.8,
-   "y": -477.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GS:2626:-457",
-   "plan": "region",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Strecke)",
-   "x": 2626.3,
-   "y": -457.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "solothurn:GS:834:270",
-   "plan": "solothurn",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 25115958 × 49715373 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 833.8,
-   "y": 270.0,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
   {
    "sperre": "SP3",

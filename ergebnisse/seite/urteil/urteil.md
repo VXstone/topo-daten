@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 188 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 13; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 188 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -9,22 +9,6 @@ Topologie offen 188 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
-
-## Behoben gegen veröffentlicht: 13
-
-- aarau GE (800.2, 306.8) loses Gleisende, Stück 46 px
-- aarau GE (846.1, 306.8) loses Gleisende, Stück 46 px
-- region GE (2599.2, -447.4) loses Gleisende, Stück 19 px
-- region GE (2618.5, -447.4) loses Gleisende, Stück 19 px
-- solothurn GE (840.7, 269.6) Gleisende 5.5 px neben einem Gleis (Stoss), Stück 14 px
-- aarau GGk (878.1, 306.8) Knubbel: Gleisende sticht 4.2 px² neben dem Gleis heraus, in das es mündet
-- region GGk (2631.9, -447.4) Knubbel: Gleisende sticht 1.3 px² neben dem Gleis heraus, in das es mündet
-- aarau GS (836.7, 235.0) Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene
-- aarau GS (864.7, 283.0) Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 302923818 – kein gemeinsamer Knoten, gleiche Ebene
-- bern GS (871.6, 475.0) Kreuzung ohne OSM-Grund (IDs): Way 1115503300 × 67736439 – kein gemeinsamer Knoten, gleiche Ebene
-- region GS (2614.8, -477.6) Kreuzung ohne OSM-Grund (IDs): Way 302923821 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Str
-- region GS (2626.3, -457.4) Kreuzung ohne OSM-Grund (IDs): Way 538685736 × 198741455 – kein gemeinsamer Knoten, gleiche Ebene (aarau / Str
-- solothurn GS (833.8, 270.0) Kreuzung ohne OSM-Grund (IDs): Way 25115958 × 49715373 – kein gemeinsamer Knoten, gleiche Ebene
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
