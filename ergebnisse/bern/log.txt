@@ -18,6 +18,14 @@ T4 automatisch: Way 65596813 über 4 Gleis(e) bei (774,-10)
 T4 automatisch: Way 380132131 über 2 Gleis(e) bei (779,-30)
 T4 automatisch: Way 380132132 über 2 Gleis(e) bei (774,-10)
 T4 automatisch: Way 1175258377 über 1 Gleis(e) bei (1390,158)
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1238,110
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 1239,254
+Portal an OSM-Stelle: Tunnel-Way 67736425 (3 Gleis/e) bei 1244,254
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1243,158
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1199,206
+Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1234,208
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 1083,571
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 901,571
 chains 41 lanes 22 segs 244 W 2070 H 676
 
 $ spurplan_warp.py bern
@@ -32,6 +40,12 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (560,49)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (607,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (539,13)
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 861,158
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
+Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
+Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 883,230
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 760,571
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 640,571
 chains 41 lanes 22 segs 244 W 2077 H 676
 
 $ spurplan_warp.py bern
@@ -46,16 +60,32 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 862,158
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
+Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
+Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 884,230
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 760,571
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 640,571
 chains 41 lanes 22 segs 244 W 2077 H 676
 
 $ spurplan_check.py --src bern.json --out /tmp/spurplan_lauf/_check_bern.svg --hauptgleise
-Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
+ichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
 G6: 5 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 862,158
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
+Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
+Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 884,230
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 760,571
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 640,571
 chains 41 lanes 22 segs 244 W 2077 H 676
 Befunde: {'A': 1, 'B': 17, 'C': 2, 'F': 2}
 eindeutig: {'A': 1, 'B': 13, 'C': 2, 'F': 2}
@@ -86,6 +116,14 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 849,110
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,110
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 862,158
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
+Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
+Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 884,230
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 760,571
+Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 640,571
 chains 41 lanes 22 segs 244 W 2077 H 676
 
 Verbindungsprüfung bern: 3 Perrongleise, 13 Abgänge (Personenverkehr)
