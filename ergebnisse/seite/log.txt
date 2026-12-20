@@ -64,12 +64,12 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ zcz3 solothurn                    G7                        22.4  nicht verbunden
 index.html 3682 KB, 33 Pläne
 Topologie-Inventur: offen 194 (Kreuzungen 42, Gleis auf Gleis 19, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 79, Perrons 9), Ausnahmen 1
-index.html 3730 KB, 34 Pläne
+index.html 3731 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      1 Stellen  Topologie offen: 25  Zahlen: vermutlich besser; G7 3→1, GE 8→6, GS 4→2
 region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 5  Zahlen: gleichwertig
-region_mob                   veröffentlicht                      0 Stellen  Topologie offen: 20  Zahlen: vermutlich besser; G2 19→18, G6 3→1
+region_mob                   veröffentlicht                      0 Stellen  Topologie offen: 20  Zahlen: gleichwertig
 region_vereina               veröffentlicht                      0 Stellen  Topologie offen: 4  Zahlen: gleichwertig
 region_szu                   veröffentlicht                      1 Stellen  Topologie offen: 12  Zahlen: vermutlich besser; G2 4→3
 basel                        veröffentlicht                      4 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 5→7, GE 12→9, GG 27→26, GP 7→6, GS 19→17, T7 3→2, VB2 14→13, VC1 5→7, VD1 26→25, W53 4→3 (Wunsch-Summe -14)
