@@ -1,12 +1,12 @@
 {
- "offen": 225,
+ "offen": 226,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 82,
   "Kreuzungen": 45,
   "Gleis auf Gleis": 20,
   "Fahrwege wie OSM": 41,
-  "Portale": 24,
+  "Portale": 25,
   "Weichen-Orte": 4,
   "Perrons": 9
  },
@@ -20,6 +20,7 @@
   "HT5": 5,
   "HT1": 4,
   "HT3": 1,
+  "PT4": 1,
   "PT1": 15,
   "PT3": 9,
   "Pin": 66
@@ -27,7 +28,7 @@
  "je_plan": {
   "aarau": 5,
   "basel": 30,
-  "bern": 36,
+  "bern": 37,
   "mob__montbovon": 1,
   "region": 28,
   "region_mob": 25,
@@ -1749,6 +1750,18 @@
    "nr": 111
   },
   {
+   "schluessel": "bern:PT4:794609644",
+   "plan": "bern",
+   "regel": "PT4",
+   "art": "Portale",
+   "text": "Portal doppelt an OSM-Knoten 794609644",
+   "x": 848.0,
+   "y": 111.3,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 195
+  },
+  {
    "schluessel": "bern:PT1:665343254",
    "plan": "bern",
    "regel": "PT1",
@@ -1770,7 +1783,7 @@
    "y": 2940.6,
    "quelle": "portale",
    "status": "offen",
-   "nr": 195
+   "nr": 196
   },
   {
    "schluessel": "region_mob:PT1:1426833509",
@@ -1782,7 +1795,7 @@
    "y": 614.6,
    "quelle": "portale",
    "status": "offen",
-   "nr": 197
+   "nr": 198
   },
   {
    "schluessel": "region_mob:PT1:5167383972",
@@ -1794,7 +1807,7 @@
    "y": 788.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 196
+   "nr": 197
   },
   {
    "schluessel": "region_mob:PT3:-4068:2940",
@@ -1806,7 +1819,7 @@
    "y": 2940.3,
    "quelle": "portale",
    "status": "offen",
-   "nr": 198
+   "nr": 199
   },
   {
    "schluessel": "region_mob:PT3:-2797:664",
@@ -1818,7 +1831,7 @@
    "y": 664.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 199
+   "nr": 200
   },
   {
    "schluessel": "region_ne:PT1:300303705",
@@ -1830,7 +1843,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 202
+   "nr": 203
   },
   {
    "schluessel": "region_ne:PT1:29385956",
@@ -1842,7 +1855,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 203
+   "nr": 204
   },
   {
    "schluessel": "region_ne:PT1:29383755",
@@ -1854,7 +1867,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 204
+   "nr": 205
   },
   {
    "schluessel": "region_ne:PT1:305478342",
@@ -1866,7 +1879,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 205
+   "nr": 206
   },
   {
    "schluessel": "region_ne:PT1:240238783",
@@ -1878,7 +1891,7 @@
    "y": 1761.6,
    "quelle": "portale",
    "status": "offen",
-   "nr": 200
+   "nr": 201
   },
   {
    "schluessel": "region_ne:PT1:240238738",
@@ -1890,7 +1903,7 @@
    "y": 1547.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 201
+   "nr": 202
   },
   {
    "schluessel": "region_szu:PT1:347654958",
@@ -1902,7 +1915,7 @@
    "y": 86.2,
    "quelle": "portale",
    "status": "offen",
-   "nr": 206
+   "nr": 207
   },
   {
    "schluessel": "region_vereina:PT1:2215377073",
@@ -1914,7 +1927,7 @@
    "y": 195.3,
    "quelle": "portale",
    "status": "offen",
-   "nr": 209
+   "nr": 210
   },
   {
    "schluessel": "region_vereina:PT1:266213384",
@@ -1926,7 +1939,7 @@
    "y": 41.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 207
+   "nr": 208
   },
   {
    "schluessel": "region_vereina:PT1:266213382",
@@ -1938,7 +1951,7 @@
    "y": 14.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 208
+   "nr": 209
   },
   {
    "schluessel": "region_vereina:PT3:-487:39",
@@ -1950,7 +1963,7 @@
    "y": 39.3,
    "quelle": "portale",
    "status": "offen",
-   "nr": 211
+   "nr": 212
   },
   {
    "schluessel": "region_vereina:PT3:-518:59",
@@ -1962,7 +1975,7 @@
    "y": 59.4,
    "quelle": "portale",
    "status": "offen",
-   "nr": 210
+   "nr": 211
   },
   {
    "schluessel": "region_vereina:PT3:-211:35",
@@ -1974,7 +1987,7 @@
    "y": 35.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 212
+   "nr": 213
   },
   {
    "schluessel": "region_vereina:PT3:896:130",
@@ -1986,7 +1999,7 @@
    "y": 129.5,
    "quelle": "portale",
    "status": "offen",
-   "nr": 213
+   "nr": 214
   },
   {
    "schluessel": "rothrist:PT3:538:241",
@@ -1998,7 +2011,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 216
+   "nr": 217
   },
   {
    "schluessel": "rothrist:PT3:520:224",
@@ -2010,7 +2023,7 @@
    "y": 223.7,
    "quelle": "portale",
    "status": "offen",
-   "nr": 215
+   "nr": 216
   },
   {
    "schluessel": "rothrist:PT3:510:241",
@@ -2022,7 +2035,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 214
+   "nr": 215
   },
   {
    "schluessel": "vereina__klosters_platz:PT1:265654454",
@@ -2034,7 +2047,7 @@
    "y": 134.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 217
+   "nr": 218
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -2751,7 +2764,7 @@
    "y": -557.8,
    "pin": "f7foil4bz8lyqsuk92be",
    "status": "offen",
-   "nr": 225
+   "nr": 226
   },
   {
    "schluessel": "pin:qotw266rjaowjqktoj8c",
@@ -2763,7 +2776,7 @@
    "y": 167.3,
    "pin": "qotw266rjaowjqktoj8c",
    "status": "offen",
-   "nr": 226
+   "nr": 227
   },
   {
    "schluessel": "pin:6rwynvciruw8szug0pe2",
@@ -2775,7 +2788,7 @@
    "y": 2229.9,
    "pin": "6rwynvciruw8szug0pe2",
    "status": "offen",
-   "nr": 221
+   "nr": 222
   },
   {
    "schluessel": "pin:dax4w03bevhg8abxrull",
@@ -2787,7 +2800,7 @@
    "y": 306.3,
    "pin": "dax4w03bevhg8abxrull",
    "status": "offen",
-   "nr": 219
+   "nr": 220
   },
   {
    "schluessel": "pin:zep863tu8ncm7hinpr5y",
@@ -2799,7 +2812,7 @@
    "y": 307.3,
    "pin": "zep863tu8ncm7hinpr5y",
    "status": "offen",
-   "nr": 218
+   "nr": 219
   },
   {
    "schluessel": "pin:e92hvz4wzq72y0ys2qef",
@@ -2811,7 +2824,7 @@
    "y": 778.4,
    "pin": "e92hvz4wzq72y0ys2qef",
    "status": "offen",
-   "nr": 223
+   "nr": 224
   },
   {
    "schluessel": "pin:txe3rxq5szz9p3sqagbb",
@@ -2823,7 +2836,7 @@
    "y": 40.2,
    "pin": "txe3rxq5szz9p3sqagbb",
    "status": "offen",
-   "nr": 224
+   "nr": 225
   },
   {
    "schluessel": "pin:2vxh52qp9dvt8ftf9x4u",
@@ -2835,7 +2848,7 @@
    "y": 631.7,
    "pin": "2vxh52qp9dvt8ftf9x4u",
    "status": "offen",
-   "nr": 222
+   "nr": 223
   },
   {
    "schluessel": "pin:mkadt5lcknnodig435gz",
@@ -2847,7 +2860,7 @@
    "y": -413.9,
    "pin": "mkadt5lcknnodig435gz",
    "status": "offen",
-   "nr": 220
+   "nr": 221
   }
  ]
 }

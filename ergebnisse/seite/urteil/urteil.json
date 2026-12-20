@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 30 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 24 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 31 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 25 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
  "seit": "87e592c",
  "geeicht": [
   "GE",
@@ -37,7 +37,7 @@
   },
   "bern": {
    "offen": 33,
-   "ungeeicht": 3,
+   "ungeeicht": 4,
    "falsch": 0
   },
   "mob__montbovon": {
@@ -167,7 +167,7 @@
  "plan_geaendert": {
   "aarau": true,
   "basel": false,
-  "bern": false,
+  "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
@@ -181,11 +181,11 @@
   "olten_hammer": false,
   "region": true,
   "region_mob": false,
-  "region_ne": false,
+  "region_ne": true,
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": false,
+  "solothurn": true,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -267,6 +267,16 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [
+  {
+   "schluessel": "bern:PT4:794609644",
+   "plan": "bern",
+   "regel": "PT4",
+   "art": "Portale",
+   "text": "Portal doppelt an OSM-Knoten 794609644",
+   "x": 848.0,
+   "y": 111.3,
+   "bahnhof": "bern"
+  },
   {
    "schluessel": "bern:PT1:665343254",
    "plan": "bern",

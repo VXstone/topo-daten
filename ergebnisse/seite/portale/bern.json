@@ -23,7 +23,14 @@
     206.0
    ],
    "orte": 5,
-   "portale": [],
+   "portale": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
    "laenge": 47,
    "gruppen": [
     64778484,
@@ -40,7 +47,9 @@
     571.0
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    6
+   ],
    "laenge": 223,
    "gruppen": [
     396181865
@@ -54,15 +63,24 @@
     571.0
    ],
    "orte": 1,
-   "portale": [],
+   "portale": [
+    7
+   ],
    "laenge": 223,
    "gruppen": [
     396181865
    ]
   }
  ],
- "portale": 0,
+ "portale": 8,
  "befunde": [
+  {
+   "regel": "PT4",
+   "stelle": 794609644,
+   "x": 848.0,
+   "y": 111.3,
+   "text": "Portal doppelt an OSM-Knoten 794609644"
+  },
   {
    "regel": "PT1",
    "stelle": 665343254,

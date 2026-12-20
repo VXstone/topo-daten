@@ -1,4 +1,4 @@
-# Topologie-Inventur – offen 225 (Ziel 0), Ausnahmen 1
+# Topologie-Inventur – offen 226 (Ziel 0), Ausnahmen 1
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
@@ -7,12 +7,12 @@
 | Weichen-Orte | 4 | HT8a 0, HT8b 0, HT8c 0, HT8d 0, HT9 0, Pin 4 |
 | Fahrwege wie OSM | 41 | HT1 4, HT2 8, HT3 1, HT4 6, HT5 5, HT6 0, Pin 17 |
 | lose Enden | 82 | GE 71, Pin 11 |
-| Portale | 24 | PT1 15, PT3 9, PT4 0, Pin 0 |
+| Portale | 25 | PT1 15, PT3 9, PT4 1, Pin 0 |
 | Perrons | 9 | Pin 9 |
 
 | Plan | offen |
 |---|---|
-| bern | 36 |
+| bern | 37 |
 | basel | 30 |
 | region | 28 |
 | region_mob | 25 |

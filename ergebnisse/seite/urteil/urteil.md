@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 188 (geeicht) + 30 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 24 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 188 (geeicht) + 31 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 25 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -10,8 +10,9 @@ Topologie offen 188 (geeicht) + 30 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
 
-## Neu, ungeeicht (zum Ansehen): 24
+## Neu, ungeeicht (zum Ansehen): 25
 
+- bern PT4 (848.0, 111.3) Portal doppelt an OSM-Knoten 794609644
 - bern PT1 (626.0, 157.0) Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)
 - region_mob PT1 (-4004.1, 2940.6) Portal fehlt: Montreux 389 m (OSM-Knoten 477717797, Tunnel-Way 39846366) – Gegenstück gezeichnet
 - region_mob PT1 (-2768.2, 614.6) Portal fehlt: Tunnel de Jaman 2423 m (OSM-Knoten 1426833509, Tunnel-Way 129299930)
@@ -61,7 +62,7 @@ Topologie offen 188 (geeicht) + 30 ungeeicht; neu gegen veröffentlicht: 0 falsc
 
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
-| bern | 33 | 3 | 0 |
+| bern | 33 | 4 | 0 |
 | basel | 29 | 1 | 0 |
 | region | 25 | 2 | 0 |
 | region_mob | 20 | 5 | 0 |
