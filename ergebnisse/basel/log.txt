@@ -79,10 +79,10 @@ B x=   874 y=  257  Überlagerung 335px: 31 (way 27290877) / A79 (way 182403081)
 B x=   874 y=  257  Überlagerung 335px: 31 (way 179666244) / A79 (way 182403081)
 B x=   888 y=  232  Überlagerung 363px: 31 (way 27290877) / A80 (way 137354621)
 B x=   888 y=  232  Überlagerung 45px: A80 (way 137354621) / 31 (way 179666244)
-B x=  1876 y=  304  Überlagerung 159px: B78 (way 102315425) / Gleis (way 180565931)
-B x=  1876 y=  304  Überlagerung 159px: B78 (way 102315425) / Gleis (way 1304230211)
-B x=  1876 y=  304  Überlagerung 159px: Gleis (way 180565335) / Gleis (way 180565931)
-B x=  1876 y=  304  Überlagerung 159px: Gleis (way 180565335) / Gleis (way 1304230211)
+B x=  1886 y=  304  Überlagerung 159px: B78 (way 102315425) / Gleis (way 180565931)
+B x=  1886 y=  304  Überlagerung 159px: B78 (way 102315425) / Gleis (way 1304230211)
+B x=  1886 y=  304  Überlagerung 159px: Gleis (way 180565335) / Gleis (way 180565931)
+B x=  1886 y=  304  Überlagerung 159px: Gleis (way 180565335) / Gleis (way 1304230211)
 F x=  1505 y=  328  Weiche falsch herum: Weichenanfang in OSM siding (way 899275861), gezeichnet siding (way 179634230)
 
 $ spurplan_schema.py --src basel.json --bare --out basel_bare.svg --hauptgleise
@@ -95,7 +95,7 @@ chains 43 lanes 24 segs 246 W 2200 H 735
 Verbindungsprüfung basel: 0 Perrongleise, 8 Abgänge (Personenverkehr)
   Abgang 510 Basel St. Johann (edge y582 x230): ABWEICHUNG
         fehlt im Plan: 230 Delémont (edge y606 x2055)
-        fehlt im Plan: 511 Pratteln (side y376 x1727)
+        fehlt im Plan: 511 Pratteln (side y368 x1732)
         fehlt im Plan: 511 Pratteln (side y526 x1824)
   Abgang 230 Delémont (edge y606 x2055): ABWEICHUNG
         fehlt im Plan: 510 Basel St. Johann (edge y582 x230)
@@ -105,12 +105,12 @@ Verbindungsprüfung basel: 0 Perrongleise, 8 Abgänge (Personenverkehr)
         fehlt im Plan: 511 Pratteln (side y526 x1824)
   Abgang 230 Delémont (edge y630 x2055): ok (2 Ziele)
   Abgang 500 Sissach (side y304 x1741): ok (0 Ziele)
-  Abgang 511 Pratteln (side y376 x1727): ABWEICHUNG
+  Abgang 511 Pratteln (side y368 x1732): ABWEICHUNG
         fehlt im Plan: 510 Basel St. Johann (edge y582 x230)
   Abgang 511 Pratteln (side y526 x1824): ABWEICHUNG
         fehlt im Plan: 510 Basel St. Johann (edge y582 x230)
         fehlt im Plan: 510 Basel St. Johann (edge y606 x230)
-  Abgang 500 Sissach (side y256 x1727): ok (0 Ziele)
+  Abgang 500 Sissach (side y249 x1731): ok (0 Ziele)
 → 5 Abweichungen
 Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 5
    x859 y280  60°
