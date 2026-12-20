@@ -1,16 +1,10 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-20 21:18 UTC",
- "code_commit": "f669db6dbed9b1c0d9d5e13992e928dbe4e825b1",
+ "erzeugt": "2026-12-20 21:44 UTC",
+ "code_commit": "4955a0c1cbd76abacb4458a87cefee50225bc2b2",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "la_tine": {
-   "name": "La Tine",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -19,6 +13,12 @@
    "name": "Les Avants",
    "ok": true,
    "befunde": "Befunde: {'A': 1, 'F': 1}",
+   "optionen": []
+  },
+  "la_tine": {
+   "name": "La Tine",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "chateau_d_oex": {
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 341,
-  "ergebnis": 133,
+  "ausgang": 329,
+  "ergebnis": 121,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -305,7 +305,7 @@
   "ecken": 1
  },
  "regeln": {
-  "G3": 32,
+  "G3": 20,
   "G2": 19,
   "G6": 3
  },
@@ -321,7 +321,7 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G3": 32,
+  "regel_G3": 20,
   "regel_G2": 19,
   "regel_G6": 3,
   "ruhe_treppen": 3,
@@ -330,9 +330,9 @@
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 157,
+ "unruhe": 145,
  "unruhe_teile": {
-  "regel_G3": 32,
+  "regel_G3": 20,
   "regel_G2": 38,
   "regel_G6": 9,
   "ruhe_treppen": 24,
@@ -352,10 +352,10 @@
   },
   "topologie_offen": {},
   "neu": {
-   "regel_G3": 32,
+   "regel_G3": 20,
    "lage_L3a": 11
   },
-  "unruhe": 157,
-  "unruhe_basis": 809
+  "unruhe": 145,
+  "unruhe_basis": 797
  }
 }
