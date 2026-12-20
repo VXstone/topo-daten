@@ -160,6 +160,11 @@ jobs:
           set +e
           python3 spurplan/code/osm_kreuzungen.py --plaene /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --json /tmp/seite/osm_kreuzungen.json --tests spurplan/tests_plaene.json 2>&1 | tee /tmp/seite/osm_kreuzungen_log.txt | tail -20
           exit 0
+      - name: Portale wie OSM (T0 «Portale», 20.12.2026, REGELN 2.5) – jeder Tunnel 2 Portale an der OSM-Stelle
+        run: |
+          set +e
+          python3 spurplan/code/portale_pruefung.py --plaene /tmp/seite/plaene --osm /tmp/schweiz_bahn.json.gz --out /tmp/seite/portale 2>&1 | tee /tmp/seite/portale_log.txt | tail -30
+          exit 0
       - name: Topologie-Inventur (T0, 29.11.2026, REGELN Kopf «HT8») – alle Stellen absolut, Karte «Topologie-Inventur»
         run: |
           set +e
@@ -168,7 +173,7 @@ jobs:
             git show origin/ergebnisse:$r/topologie.json > /tmp/seite/topologie_$rr.json 2>/dev/null || rm -f /tmp/seite/topologie_$rr.json; done
           T=$(ls /tmp/seite/topologie_region*.json 2>/dev/null | paste -sd, -)
           python3 spurplan/code/topologie_inventur.py --grund /tmp/seite/grundpruefung --ht /tmp/seite/hauptgleis --topo "$T" \
-            --ausnahmen spurplan/topologie_ausnahmen.json --hinweise spurplan/topologie_hinweise.json --ids /tmp/seite/osm_ids --idtopo /tmp/seite/id_topologie --out /tmp/seite/topologie_inventur 2>&1 | tee -a /tmp/seite/log.txt
+            --ausnahmen spurplan/topologie_ausnahmen.json --hinweise spurplan/topologie_hinweise.json --ids /tmp/seite/osm_ids --idtopo /tmp/seite/id_topologie --portale /tmp/seite/portale --out /tmp/seite/topologie_inventur 2>&1 | tee -a /tmp/seite/log.txt
           cp /tmp/seite/topologie_inventur/inventur.svg spurplan/werkstatt/olten/feedback/topologie_inventur.svg
           cd spurplan/werkstatt/olten && PLAENE_DIR=/tmp/seite/plaene python3 feedback/bauen.py "${{ github.event.inputs.label || 'Region Olten' }}" feedback/region.svg 2>&1 | tail -1 | tee -a /tmp/seite/log.txt
           cp feedback/index.html /tmp/seite/

@@ -1335,6 +1335,18 @@ def _ganz_im_plan(n, w):
         except Exception: _PK[k_] = set()
     wn_ = next((w_["nodes"] for w_ in _R if w_["id"] == w), None)
     return bool(wn_) and wn_[0] in _PK[k_] and wn_[-1] in _PK[k_]
+_PPN = {}
+def _portal_im_plan(n, w):
+    """Der Bahnhofplan am Knoten n hat am Ende des Tunnel-Ways w ein Portal gezeichnet (ports.json «portale», REGELN 2.5)."""
+    k_ = nodes[n].get("inset")
+    if not k_ or w is None: return False
+    if k_ not in _PPN:
+        _PPN[k_] = set()
+        for f_ in (f"{k_}_ports.json", f"{k_.replace('_regional', '')}_ports.json"):
+            try: _PPN[k_] = set(json.load(open(f_)).get("portale", [])); break
+            except Exception: pass
+    wn_ = next((w_["nodes"] for w_ in _R if w_["id"] == w), None)
+    return bool(wn_) and bool({wn_[0], wn_[-1]} & _PPN[k_])
 def _hat_portale(n):
     k_ = nodes[n].get("inset")
     if not k_: return False
@@ -1628,6 +1640,9 @@ for r in routes:
             # Portal liegt im Spurplan des Bahnhofs und wird dort gezeichnet (Olten 17.10.) - nur, wenn der Spurplan Portale hat;
             # sonst fehlte das zweite Portal (Gümmenen 20.10.: "Tunnelportale beidseitig vom Tunnel")
             if wq_ in ST_WAYS(nq_) and _hat_portale(nq_): continue
+            # REGELN 2.5 Grundsatz Portale (T0 20.12.2026): liegt die OSM-Portalstelle (Ende des Tunnel-Ways mit Gleis ohne
+            # Tunnel) im gezeichneten Bahnhofplan des Streckenendes, zeichnet der Bahnhofplan das Portal – hier keins
+            if _portal_im_plan(nq_, wq_): continue
             P_ = _quer_(tt_)
             d_ = P_[0][1]; n_ = np.array([-d_[1], d_[0]])
             ofs = sorted(float((p_[0] - P_[0][0]) @ n_) for p_ in P_)

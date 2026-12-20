@@ -6444,6 +6444,7 @@ def _abgang_weichen():
             R39B.append(dict(osm=int(kn_), way=int(wid), x=round(q_[0], 1), y=round(q_[1], 1)))     # Netzmodell: angedeutete Weiche (HT, V4e)
 _abgang_weichen()
 UEBER_AUTO = []
+T4_TUNNEL = set()        # Tunnel-Ways, die T4 als Unterführung (Lücke + Portale) zeichnet (Portale an OSM-Stelle lassen sie aus)
 def _t4_auto():
   if CFG.get("ueber_auto", not ZEICHNEN_UEBER) and RU.get("t4_auto", True):
       from shapely.geometry import LineString as _LSu, Point as _PTu
@@ -6557,6 +6558,7 @@ def _t4_auto():
                           and not any(ways[w_]["tags"].get("bridge") not in (None, "no") for w_ in _kette(io_, (q_.x, q_.y))))
                   UEBER_AUTO.append((q_.x, q_.y, ob_, un_, tun_))
                   if tun_: _TW_AUTO[(q_.x, q_.y)] = {w_ for w_ in _kette(iu_, (q_.x, q_.y)) if ways[w_]["tags"].get("tunnel") not in (None, "no")}
+                  if tun_: T4_TUNNEL.update(_TW_AUTO[(q_.x, q_.y)])   # REGELN 2.5 Portale: Tunnel mit Unterführungs-Symbol
                   _gesehen.add((sa_["way"], sb_["way"]))
       def _rtg(l_, q_):
           t_ = l_.project(_PTu(q_)); a_ = l_.interpolate(max(0, t_ - 6)); b_ = l_.interpolate(min(l_.length, t_ + 6))
@@ -6770,6 +6772,176 @@ if RU.get("osm_ids", True):
         _farb = {c_.lower() for c_ in (green, black, MS_BRAUN, MS_COL)}
         if os.environ.get("OSM_IDS_DUMP"): json.dump([[a_, d_] for a_, d_, *_ in _ref] + [[None, d_] for d_ in _OI.gleislinien(out, _farb)], open(os.environ["OSM_IDS_DUMP"], "w"))
         _ab = _OI.zuordnen(_OI.gleislinien(out, _farb), _ref)
+        # REGELN 2.5 Grundsatz Portale (T0 «Portale», Daniel 20.12.2026 20:22): jedes Portal dort, wo es in OSM liegt, und in dem
+        # Plan, in dessen Fenster die Stelle liegt. Portalstelle = gezeichnetes Ende eines Tunnel-Ways, an dem ein gezeichnetes
+        # Gleis ohne Tunnel anschliesst (gemeinsamer OSM-Knoten). Steht dort schon eine Klammer (T4 an einer Unterführung), keine
+        # zweite. Stellen derselben Richtung bis 8 px längs und 30 px quer: eine Klammer über die Gleise (Doppelspur).
+        if RU.get("portale_osm", True):
+            _AW = {e_["id"]: e_ for e_ in D if e_["type"] == "way"}
+            _tn = lambda w_: (_AW.get(w_, {}).get("tags") or {}).get("tunnel") in ("yes", "building_passage")
+            _abw = [(int(a_["data-w"]), q_) for a_, q_ in _ab if a_ and str(a_.get("data-w", "")).isdigit() and len(q_) > 1]
+            _vorh = []
+            for o_ in out:
+                if o_.startswith("<path") and 'stroke="#8a8a8a"' in o_:
+                    v_ = [float(z_) for z_ in re.findall(r"-?\d+(?:\.\d+)?", o_.split('d="', 1)[1].split('"', 1)[0])]
+                    q_ = list(zip(v_[0::2], v_[1::2]))[1:-1]
+                    if q_: _vorh.append((sum(p_[0] for p_ in q_) / len(q_), sum(p_[1] for p_ in q_) / len(q_)))
+            _kand = []
+            _gw = {w_ for w_, _ in _abw}
+            _AN = collections.defaultdict(set)
+            for w_ in _gw:
+                if w_ in _AW:
+                    for n_ in _AW[w_]["nodes"]: _AN[n_].add(w_)
+            from shapely.geometry import LineString as _LSq, Point as _PTq
+            def _npos(n_):
+                if n_ not in home or n_ not in SD: return None
+                return np.array([float(NETZ_X.get(n_, STUMPF_X.get(n_, xpos(n_, SD[n_][0])))), float(ypos(n_))])
+            _offen_n = {n_ for n_, ws_ in _AN.items() if any(not _tn(w_) for w_ in ws_)}
+            _tw_kand = {w_ for w_ in _gw if _tn(w_) and w_ in _AW} | {
+                e_["id"] for e_ in _AW.values() if _tn(e_["id"]) and e_.get("nodes") and (e_.get("tags") or {}).get("railway") == "rail"
+                and (e_["nodes"][0] in _offen_n or e_["nodes"][-1] in _offen_n)}
+            for wt_ in sorted(_tw_kand):
+                for n_ in {_AW[wt_]["nodes"][0], _AW[wt_]["nodes"][-1]}:
+                    if not any(not _tn(w_) for w_ in _AN[n_]): continue           # kein gezeichnetes Gleis ohne Tunnel am Knoten
+                    if any(_tn(e_["id"]) and e_["id"] != wt_ and n_ in e_["nodes"] for e_ in _AW.values()
+                           if (e_.get("tags") or {}).get("railway") in ("rail", "narrow_gauge")): continue   # Tunnel läuft weiter (Weiche im Tunnel)
+                    P_ = _npos(n_)
+                    if P_ is None: continue
+                    best_ = None
+                    for w_, q_ in _abw:
+                        if w_ != wt_: continue
+                        for qq_ in (q_, q_[::-1]):
+                            d_ = math.dist(P_, qq_[0])
+                            if d_ <= 10 and (best_ is None or d_ < best_[0]): best_ = (d_, qq_)
+                    if best_ is None:
+                        # Tunnel-Way ohne eigene Linie in der ID-Schicht (Doppelspur: das Gleis trägt dort den Nachbar-Way): das
+                        # Gleis ohne Tunnel beginnt am Knoten – Portal dort, Richtung weg von ihm
+                        _bo = None
+                        for w_, q_ in _abw:
+                            if _tn(w_) or w_ not in _AN[n_]: continue
+                            for qo_ in (q_, q_[::-1]):
+                                d_ = math.dist(P_, qo_[0])
+                                if d_ <= 10 and (_bo is None or d_ < _bo[0]): _bo = (d_, qo_)
+                        # nur für Tunnel, die die Pläne zeichnen (ab 400 m, Detailgrad der freien Strecke): kurze Tunnel, deren
+                        # Tunnel-Way der Plan nicht zeichnet, bekommen hier kein einzelnes Portal (Aarburg 87 m)
+                        _gs, _neu, _lm = {wt_}, [wt_], 0.0
+                        while _neu:
+                            v_ = _neu.pop(); e_ = _AW.get(v_) or {}
+                            g_ = [(q_["lat"], q_["lon"]) for q_ in (e_.get("geometry") or []) if q_]
+                            _lm += sum(math.hypot((a_[0] - b_[0]) * 111320, (a_[1] - b_[1]) * 75600) for a_, b_ in zip(g_, g_[1:]))
+                            for m_ in e_.get("nodes", []):
+                                for x_ in _AW.values():
+                                    if x_["id"] not in _gs and _tn(x_["id"]) and m_ in x_.get("nodes", ()): _gs.add(x_["id"]); _neu.append(x_["id"])
+                            if len(_gs) > 40: break
+                        if _lm < 400: continue
+                        if _bo is not None:
+                            qo_ = _bo[1]; j_ = next((i_ for i_ in range(1, len(qo_)) if math.dist(qo_[i_], qo_[0]) >= 6), len(qo_) - 1)
+                            u_ = np.array(qo_[0], float) - np.array(qo_[j_], float); nu_ = float(np.linalg.norm(u_))
+                            if nu_ < 1e-6: continue
+                            _kand.append((np.array(qo_[0], float), u_ / nu_, wt_, n_)); continue
+                        continue                                                  # Tunnel-Way endet im Plan nicht an diesem Knoten
+                    qq_ = best_[1]
+                    # Richtung in den Tunnel: entlang der gezeichneten Tunnel-Linie; die Seite gibt OSM (Kilometrierung im Plan:
+                    # nächster Knoten des Tunnel-Ways mit Lage), weil die ID-Schicht an Gleisen übereinander die Ways tauschen kann
+                    j_ = next((i_ for i_ in range(1, len(qq_)) if math.dist(qq_[i_], qq_[0]) >= 6), len(qq_) - 1)
+                    u_ = np.array(qq_[j_], float) - np.array(qq_[0], float)
+                    _wn = _AW[wt_]["nodes"]; _wn = _wn if _wn[0] == n_ else _wn[::-1]
+                    _m = next((m_ for m_ in _wn[1:] if m_ in SD and abs(SD[m_][0] - SD[n_][0]) > 5), None)
+                    if _m is not None and (SD[_m][0] - SD[n_][0]) * float(u_[0]) < 0: u_ = -u_
+                    nu_ = float(np.linalg.norm(u_))
+                    if nu_ < 1e-6: continue
+                    _kand.append((np.array(qq_[0], float), u_ / nu_, wt_, n_))
+                    if os.environ.get("PORTOSMDBG"): print("PORTOSM", wt_, n_, P_.round(1), np.array(qq_[0]).round(1), (u_ / nu_).round(2))
+            _t4w = set(T4_TUNNEL)
+            # Im Regionalplan-Lauf (--bare) zeichnet der Regionalplan die Unterführungen an seitlichen Abgängen selbst (netz_lage
+            # _abgang_kreuzungen): dieselben Tunnel wie im Bahnhofplan auslassen (Liste aus dem Standardlauf, <b>_t4tunnel.json)
+            if ARGS.bare:
+                try: _t4w |= set(json.load(open(f"{key}_t4tunnel.json")))
+                except Exception: pass
+            elif ARGS.out in (None, f"{key}_spurplan.svg"):
+                json.dump(sorted(int(w_) for w_ in _t4w), open(f"{key}_t4tunnel.json", "w"))
+            if _t4w:                                   # ganzer Tunnel (zusammenhängende Tunnel-Ways) der T4-Unterführung
+                _tnk = collections.defaultdict(set)
+                for e_ in _AW.values():
+                    if _tn(e_["id"]):
+                        for n_ in e_["nodes"]: _tnk[n_].add(e_["id"])
+                _neu = list(_t4w)
+                while _neu:
+                    w_ = _neu.pop()
+                    for n_ in _AW.get(w_, {}).get("nodes", []):
+                        for v_ in _tnk[n_] - _t4w: _t4w.add(v_); _neu.append(v_)
+            _gr = []; _pn = set()
+            for p_, u_, wt_, n_ in _kand:
+                # Tunnel mit Unterführungs-Symbol (T4: Lücke + Portale an der Kreuzung, Rothrist abgenommen) bleibt wie er ist
+                if wt_ in _t4w or any(math.dist(p_, v_) <= 8 for v_ in _vorh): continue
+                _pn.add(int(n_))
+                g_ = next((g_ for g_ in _gr if float(g_[0][1] @ u_) > 0.9 and abs(float((p_ - g_[0][0]) @ g_[0][1])) <= 12
+                           and any(abs(float((p_ - x_[0]) @ np.array([-g_[0][1][1], g_[0][1][0]]))) <= 30 for x_ in g_)), None)
+                if g_ is None: _gr.append([(p_, u_, wt_, n_)])
+                elif all(math.dist(p_, x_[0]) > 2 for x_ in g_): g_.append((p_, u_, wt_, n_))
+            # gezeichnete Portalknoten in die Anschlüsse: der Regionalplan zeichnet dort auf der freien Strecke kein zweites Portal
+            if _pn and (ARGS.bare or ARGS.out in (None, f"{key}_spurplan.svg")) and os.path.exists(f"{key}_ports.json"):
+                _pj = json.load(open(f"{key}_ports.json")); _pj["portale"] = sorted(_pn); json.dump(_pj, open(f"{key}_ports.json", "w"))
+            # Nachbargleise im Tunnel (Doppelspur, Portalknoten des zweiten Gleises in OSM ein paar Meter daneben oder nicht
+            # gezeichnet): gezeichnete Tunnel-Linien, die die Klammer-Querlinie bis 30 px neben dem Rand parallel kreuzen, gehören dazu
+            from shapely.geometry import LineString as _LSp
+            _tl = [_LSp(q_) for w_, q_ in _abw if _tn(w_)]
+            _al = [_LSp(q_) for a_, q_ in _ab if len(q_) > 1]          # alle gezeichneten Gleislinien (auch Handlinien mit mehreren Ways)
+            # Gleise am Portal nach OSM: Portalknoten (Tunnel-Way-Ende mit Gleis ohne Tunnel) bis 60 m um die Knoten der Klammer
+            _anr = collections.defaultdict(set)
+            for e_ in _AW.values():
+                if (e_.get("tags") or {}).get("railway") == "rail":
+                    for n_ in e_["nodes"]: _anr[n_].add(e_["id"])
+            _pk_all = {n_ for e_ in _AW.values() if _tn(e_["id"]) and e_.get("nodes") for n_ in (e_["nodes"][0], e_["nodes"][-1])
+                       if any(not _tn(v_) for v_ in _anr[n_]) and not any(_tn(v_) and v_ != e_["id"] for v_ in _anr[n_])}
+            _GL = dict(LL)
+            for e_ in _AW.values():
+                for n_, g_ in zip(e_.get("nodes", []), e_.get("geometry") or []):
+                    if g_ and n_ not in _GL: _GL[n_] = (g_["lat"], g_["lon"])
+            def _geo_m(a_, b_):
+                return math.hypot((_GL[a_][0] - _GL[b_][0]) * 111320, (_GL[a_][1] - _GL[b_][1]) * 111320 * math.cos(math.radians(_GL[a_][0])))
+            for g_ in _gr:
+                c_, u_ = g_[0][0], g_[0][1]; n_ = np.array([-u_[1], u_[0]])
+                _kn = {x_[3] for x_ in g_ if len(x_) > 3 and x_[3] in _GL}
+                _pk_g = {m_ for m_ in _pk_all if m_ in _GL}
+                k_ = len({m_ for m_ in _pk_g if any(_geo_m(m_, q_) < 60 for q_ in _kn)}) if _kn else len(g_)
+                while len(g_) < k_:                       # nächstes parallel kreuzendes Gleis dazu (wie Regionalplan, gx6s 6.11.)
+                    o_ = sorted(float((x_[0] - c_) @ n_) for x_ in g_); best_ = None
+                    for lo_, hi_ in ((o_[0] - 30, o_[0] - 4), (o_[-1] + 4, o_[-1] + 30)):
+                        q_ = _LSp([tuple(c_ + n_ * lo_), tuple(c_ + n_ * hi_)])
+                        for L_ in _al:
+                            x_ = L_.intersection(q_)
+                            for pt_ in getattr(x_, "geoms", [x_]):
+                                if pt_.is_empty or pt_.geom_type != "Point": continue
+                                t_ = L_.project(pt_); a_ = L_.interpolate(max(t_ - 3, 0)); b_ = L_.interpolate(min(t_ + 3, L_.length))
+                                v_ = np.array([b_.x - a_.x, b_.y - a_.y]); nv_ = float(np.linalg.norm(v_))
+                                if nv_ < 1e-6 or abs(float(v_ @ u_)) / nv_ < 0.94: continue
+                                p_ = np.array([pt_.x, pt_.y]); r_ = min(abs(float((p_ - c_) @ n_) - o_[0]), abs(float((p_ - c_) @ n_) - o_[-1]))
+                                if all(math.dist(p_, y_[0]) > 4 for gg_ in _gr for y_ in gg_) and (best_ is None or r_ < best_[0]): best_ = (r_, p_)
+                    if best_ is None: break
+                    g_.append((best_[1], u_, None))
+                for _ in range(4):
+                    o_ = sorted(float((x_[0] - c_) @ n_) for x_ in g_); neu_ = None
+                    for lo_, hi_ in ((o_[0] - 30, o_[0] - 4), (o_[-1] + 4, o_[-1] + 30)):
+                        q_ = _LSp([tuple(c_ + n_ * lo_), tuple(c_ + n_ * hi_)])
+                        for L_ in _tl:
+                            x_ = L_.intersection(q_)
+                            for pt_ in getattr(x_, "geoms", [x_]):
+                                if pt_.is_empty or pt_.geom_type != "Point": continue
+                                t_ = L_.project(pt_); a_ = L_.interpolate(max(t_ - 3, 0)); b_ = L_.interpolate(min(t_ + 3, L_.length))
+                                v_ = np.array([b_.x - a_.x, b_.y - a_.y]); nv_ = float(np.linalg.norm(v_))
+                                if nv_ < 1e-6 or abs(float(v_ @ u_)) / nv_ < 0.94: continue
+                                p_ = np.array([pt_.x, pt_.y])
+                                if all(math.dist(p_, y_[0]) > 4 for gg_ in _gr for y_ in gg_): neu_ = (p_, u_, None)
+                    if neu_ is None: break
+                    g_.append(neu_)
+            for g_ in _gr:
+                c_, u_ = g_[0][0], g_[0][1]; n_ = np.array([-u_[1], u_[0]])
+                o_ = [float((x_[0] - c_) @ n_) for x_ in g_]; h_ = 1.8 + 4.2
+                e0_, e1_ = c_ + n_ * (min(o_) - h_), c_ + n_ * (max(o_) + h_)
+                f0_, f1_ = e0_ - u_ * 5 - n_ * 3, e1_ - u_ * 5 + n_ * 3
+                out.append(f'<path d="M{f0_[0]:.1f},{f0_[1]:.1f}L{e0_[0]:.1f},{e0_[1]:.1f}L{e1_[0]:.1f},{e1_[1]:.1f}L{f1_[0]:.1f},{f1_[1]:.1f}" fill="none" stroke="#8a8a8a" stroke-width="1.4" data-portal="osm"/>')
+                print(f"Portal an OSM-Stelle: Tunnel-Way {g_[0][2]} ({len(g_)} Gleis/e) bei {c_[0]:.0f},{c_[1]:.0f}")
         _knid = []; _segn = {n_ for sg_ in segs for n_ in sg_["nodes"]}
         for n_, t_ in ntag.items():
             if t_.get("railway") in ("switch", "buffer_stop", "railway_crossing") and n_ in home and n_ in SD and n_ in _segn:

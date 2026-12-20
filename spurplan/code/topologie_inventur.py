@@ -11,6 +11,7 @@ eine Stelle, bis sie behoben oder von Daniel als Ausnahme bestätigt ist. Quelle
   Weichen-Orte     HT8a–d (topologie_register.py: Weiche doppelt, fehlt, von Hand, Spurwechsel geteilt)
   Fahrwege wie OSM HT1–HT6 (hauptgleis.py); mit --idtopo HT1–HT5 aus id_topologie.py (logische Verbindung, Daniel 7.12.)
   lose Enden       GE (G0: Gleisende ohne Prellbock, Pfeil oder Einmündung)
+  Portale          PT1/PT3/PT4 aus portale_pruefung.py (`--portale`, 20.12.: Portal fehlt / ohne OSM-Stelle / doppelt)
 Nicht hier (Parallelität/Ruhe, später): GQ, GP, GT, GW.
 Ausgabe: inventur.json (Zeilen mit Schlüssel, Plan, Regel, Lage), inventur.md, inventur.svg (Karte «Topologie-Inventur»).
 """
@@ -21,6 +22,7 @@ GR, HT, OUT = arg("--grund"), arg("--ht"), arg("--out")
 TOPO = [f for f in (arg("--topo", "") or "").split(",") if f and os.path.exists(f)]
 AUSF = arg("--ausnahmen")
 HWF = arg("--hinweise")
+PORT = arg("--portale")             # T0 «Portale» (20.12.): Befunde aus portale_pruefung.py --out
 IDTOPO = arg("--idtopo")            # ID1c: GG als Knubbel aus der ID-Schicht (id_topologie.py --alle), ersetzt G0-GG
 HT_ID = ("HT1", "HT2", "HT3", "HT4", "HT5", "HT6")   # mit --idtopo: Fahrwege aus id_topologie (logische Verbindung, 7.12.) statt hauptgleis
 IDS = arg("--ids")                   # ID1b: Prüfungen auf der OSM-ID-Schicht (osm_ids.py --alle), ersetzen GS/HT8a je Plan
@@ -34,6 +36,7 @@ os.makedirs(OUT, exist_ok=True)
 ART = collections.OrderedDict([("Kreuzungen", ("GS", "HT7")), ("Gleis auf Gleis", ("GGk", "GGv", "GG")),
                                ("Weichen-Orte", ("HT8a", "HT8b", "HT8c", "HT8d", "HT9")),
                                ("Fahrwege wie OSM", ("HT1", "HT2", "HT3", "HT4", "HT5", "HT6")), ("lose Enden", ("GE",)),
+                               ("Portale", ("PT1", "PT3", "PT4")),   # Daniel 20.12. 20:22: jeder Tunnel 2 Portale an der OSM-Stelle (portale_pruefung.py)
                                ("Perrons", ())])   # Daniel 18.12. 21:34: Perronlage als Fehlerart in T0 (vorerst nur Pins)
 ART_VON = {r: a for a, rs in ART.items() for r in rs}
 ART_VON["Pin"] = None                # Zeile aus einem Hinweis Daniels: Fehlerart steht im Hinweis
@@ -69,6 +72,12 @@ if IDTOPO and os.path.isdir(IDTOPO):
         for b in J.get("befunde", []):
             if b["regel"] in ("GGk", "GGv") or b["regel"] in HT_ID:
                 add(J["plan"], b["regel"], b.get("text", ""), b.get("x"), b.get("y"), ways=b.get("ways"), quelle="id_topologie")
+if PORT and os.path.isdir(PORT):
+    for f in sorted(glob.glob(os.path.join(PORT, "*.json"))):
+        J = json.load(open(f))
+        if "plan" not in J: continue
+        for b in J.get("befunde", []):
+            add(J["plan"], b["regel"], b.get("text", ""), b.get("x"), b.get("y"), schluessel=f'{J["plan"]}:{b["regel"]}:{b.get("stelle") or str(round(b.get("x") or 0)) + ":" + str(round(b.get("y") or 0))}', quelle="portale")
 for f in TOPO:
     J = json.load(open(f)); plan = J["region"]
     for s in J.get("stellen", []):
@@ -97,7 +106,7 @@ W, ZH = 1500, 17
 o, y = [], 40
 o.append(f'<text x="20" y="{y}" font-size="26" font-weight="700" fill="#00862f">Topologie-Inventur – offen {len(offen)} · Ziel 0</text>'); y += 26
 o.append(f'<text x="20" y="{y}" font-size="13" fill="#444">Alle Pläne der Seite, absolut (keine Basis). Pin auf eine Zeile: «F» = Fehler, «A» = Ausnahme (mit Grund). '
-         f'Reihenfolge des Abbaus: Kreuzungen → Gleis auf Gleis → Weichen-Orte → Fahrwege wie OSM → lose Enden → Perrons.</text>'); y += 26
+         f'Reihenfolge des Abbaus: Kreuzungen → Gleis auf Gleis → Weichen-Orte → Fahrwege wie OSM → lose Enden → Portale → Perrons.</text>'); y += 26
 for a, rs in ART.items():
     o.append(f'<text x="20" y="{y}" font-size="14" font-weight="700">{escape(a)}: {zaehl.get(a, 0)}</text>')
     o.append(f'<text x="260" y="{y}" font-size="13" fill="#444">' + escape(" · ".join(f"{r} {sum(1 for z in offen if z['regel'] == r and z['art'] == a)}" for r in rs + ("Pin",))) + '</text>'); y += 18
