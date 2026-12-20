@@ -184,3 +184,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Branch t0-tunnel-linie: nur Strecken mit der Liniennummer des Ways. Danach fehlt das (zufällige) Symbol an der Kreuzung 540 × 650; die 540-Portale stehen nach Geografie-Anteil
   auf der Doppelspur statt an der Kreuzung – Frage an Daniel (Portale an die Plan-Kreuzung legen, REGELN 2.5).
 - Lokal: Region Vereina 1,5–2,5 min, SZU 1 min, MOB ~25 min; region_olten_lauf.py schreibt in die Werkstatt zurück → vor Commit `git checkout -- spurplan/werkstatt`.
+- 10:22 Daniel: v216 veröffentlicht (ergebnisse f0b28ce). Eppenberg: Ziel unten nur Däniken + Wöschnau, oben ein Paar für die Unterwerfung, jedes Portal mit Gegenstück.
+  main a4b23c6 (REGELN 2.5): Tunnel nach Liniennummer (ref) – 540 nur noch ihr Paar, Einzelportal Normalspur bei Vernex weg; «Bahnhofkopf im Tunnel» (< 1 km,
+  Portal ≤ 500 m vor dem Bahnhof, Weichen drin) ohne Streckenportale – trifft Aarau West (gewollt) **und** MOB 121 ab Montreux (386 m, Weichen im Bahnhofteil).
+  Urteil 0 falsch, SP3 wie v215. **Nicht veröffentlicht – Frage an Daniel:** ist Aarau West in Wirklichkeit ein Tunnel und der 121er ab Montreux? (beide gleich in OSM)
