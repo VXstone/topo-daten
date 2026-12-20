@@ -197,3 +197,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - 3ce40e9: Stummel-Regel nur, wo der zusammengezogene Abgang eine Unter-/Überführung hat (ohne Einschränkung: Basel HT5 168→304, Fahrwege
   Delémont↔Pratteln, die OSM nicht hat). Urteil 87e592c: neu falsch 0, behoben 13, Inventur geeicht 201→188, Sperren nur SP3 Olten/Region
   (wie v215/v216). Seite **nicht** aktualisiert (Auto-Modus: Freigabe nur für v216) – v217 = ergebnisse 87e592c, wartet auf Daniels Ok.
+- 20:22 Daniel: v217 auf die Seite (ergebnisse 87e592c). Neuer Grundsatz Portale (REGELN 2.5): jeder Tunnel als Ganzes 2 Portale (Verzweigung: mehr), jedes
+  dort gezeichnet, wo seine OSM-Portalstelle liegt (Strecke oder Bahnhofplan). Offen: Bahnhofpläne zeichnen Portale bisher nur an T4-Kreuzungen und Olten
+  (Override) → Aarau West ohne Portale. Umsetzung: Portalstellen aus OSM (Tunnel-Way trifft Nicht-Tunnel), je Stelle genau ein Plan (Bahnhoffenster
+  sonst Strecke), Olten-Override dann löschen; Prüfung «jeder Tunnel 2 Portale» in die Inventur.
+

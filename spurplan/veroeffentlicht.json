@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "f0b28ce",
- "version": 216,
+ "ergebnisse": "87e592c",
+ "version": 217,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -59,5 +59,6 @@
  "notiz_213": "18.12.2026: T0 Kreuzungen – enge Nebengleis-Weichenstrasse als Polygonzug (REGELN 2.3), Solothurn Ost ohne Kreuzungen (GS 10→1); Inventur 218→206 (Urteil geeicht 194). Sperren SP2 Bern HT2/HT5 und Solothurn GQ/GE +1 (Stummel 959) von Daniel hingenommen (18.12. 07:13: nicht abgenommene Pläne); ergebnisse f2bd1ef (Commit e122aa4)",
  "notiz_214": "18.12.2026 abends: T0 Chat 5 – Zweisimmen Übergang 120→Lenk ohne Kreuzung (REGELN 1.4 Gleislücke), Einmündung auf den Schnittpunkt (REGELN 1.6, Bern/Konolfingen), 14 Pins als Inventurzeilen; Inventur 206→213; SP2 GQ Zweisimmen/Region MOB von Daniel 21:34 hingenommen; ergebnisse fe61eae (Commit 7460d61)",
  "notiz_215": "19.12.2026 spät: T0 Chat 6 – Montreux-Kreuzungen weg (REGELN 2.1 Abzweig-Seite gegen Stammgleis, Kopf ID Teilstücke, 1.14 ein Stumpen je Ort), Basel/Bern 6 Pfeile auf OSM-Seite, Zweisimmen Stumpen; Inventur 222→214; SP2 GP Montreux/Region MOB und SP3 Olten/Region (Zählung) von Daniel 23:42 hingenommen; ergebnisse 3cafd4a (Commit 20bb4f1)",
- "notiz_216": "20.12.2026: T0 Perrons (REGELN 1.17: ref zuerst, sonst örtlich; Fläche mit Kanten einmal; Haltseite aus OSM) + Klosters Dorf in Region Vereina; ergebnisse f0b28ce (Commit 6b87d1d). Urteil: SP3 Olten-Zählung wie v215, GE Klosters Selfranga nur verschoben (Region neu gelegt); Daniel 20.12. 10:22 «veröffentlichen ist ok»"
+ "notiz_216": "20.12.2026: T0 Perrons (REGELN 1.17: ref zuerst, sonst örtlich; Fläche mit Kanten einmal; Haltseite aus OSM) + Klosters Dorf in Region Vereina; ergebnisse f0b28ce (Commit 6b87d1d). Urteil: SP3 Olten-Zählung wie v215, GE Klosters Selfranga nur verschoben (Region neu gelegt); Daniel 20.12. 10:22 «veröffentlichen ist ok»",
+ "notiz_217": "20.12.2026: T0 Aarau West/Schönenwerd (540-Unterführung als ein Tunnel am unteren Gleis, Stummel weg), Eppenberg nur Däniken + Wöschnau; ergebnisse 87e592c (Commit 3ce40e9). Urteil neu falsch 0, behoben 13, SP3 Olten/Region wie v215; Daniel 20.12. 20:22 «ja veröffentlichen»"
 }
