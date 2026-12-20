@@ -188,3 +188,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   main a4b23c6 (REGELN 2.5): Tunnel nach Liniennummer (ref) – 540 nur noch ihr Paar, Einzelportal Normalspur bei Vernex weg; «Bahnhofkopf im Tunnel» (< 1 km,
   Portal ≤ 500 m vor dem Bahnhof, Weichen drin) ohne Streckenportale – trifft Aarau West (gewollt) **und** MOB 121 ab Montreux (386 m, Weichen im Bahnhofteil).
   Urteil 0 falsch, SP3 wie v215. **Nicht veröffentlicht – Frage an Daniel:** ist Aarau West in Wirklichkeit ein Tunnel und der 121er ab Montreux? (beide gleich in OSM)
+- 17:05 Daniel (Schönenwerd–Aarau: Tunnel nur unteres Gleis + Unterführung, «komische Strecke», loses Gleis). Ursache im Bahnhofplan Aarau:
+  Regel 15 zog den Abgang 540 (302923818 + Tunnel 313264477) zusammen, die Schräge blieb als Stummel liegen, T4 sah den Tunnel nicht.
+  main 078d71a/eb99d1e (REGELN 2.5): Stummel weg (nur seitliche Abgänge, Bereich frei – Sasslatsch blieb gleich), Abgang trägt die
+  zusammengezogenen Ways in T4 und Regionalplan (`_ak_osm_kreuzer`, `_einm_kreuzungen`), gleicher OSM-Tunnel = ein Tunnel, Tunnel ganz im
+  Bahnhofplan ohne Streckenportale; Bahnhofkopf-Regel wieder raus (Montreux 121 wieder mit Portalen, Frage an Daniel damit erledigt).
+  Urteil 078d71a: 10 Topologie-Zeilen behoben (Aarau/Region GE, GGk, GS), neu 0; sichtbar sonst Basel (2 Stummel weg), Solothurn (1 Stummel weg), SZU (1 Einzelportal weg).
