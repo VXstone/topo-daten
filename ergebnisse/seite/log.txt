@@ -62,11 +62,12 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 3684 KB, 33 Pläne
+index.html 3685 KB, 33 Pläne
 Topologie-Inventur: offen 214 (Kreuzungen 51, Gleis auf Gleis 22, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 87, Perrons 9), Ausnahmen 1
-index.html 3737 KB, 34 Pläne
+index.html 3738 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
+region                       veröffentlicht                      0 Stellen  Topologie offen: 30  Zahlen: gleichwertig
 olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
