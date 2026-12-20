@@ -16,7 +16,7 @@
  "verbindungen": [
   "Abgang 510 Basel St. Johann (edge y582 x230): ABWEICHUNG",
   "fehlt im Plan: 230 Delémont (edge y606 x2055)",
-  "fehlt im Plan: 511 Pratteln (side y368 x1732)",
+  "fehlt im Plan: 511 Pratteln (side y376 x1727)",
   "fehlt im Plan: 511 Pratteln (side y526 x1824)",
   "Abgang 230 Delémont (edge y606 x2055): ABWEICHUNG",
   "fehlt im Plan: 510 Basel St. Johann (edge y582 x230)",
@@ -24,7 +24,7 @@
   "Abgang 510 Basel St. Johann (edge y606 x230): ABWEICHUNG",
   "fehlt im Plan: 230 Delémont (edge y606 x2055)",
   "fehlt im Plan: 511 Pratteln (side y526 x1824)",
-  "Abgang 511 Pratteln (side y368 x1732): ABWEICHUNG",
+  "Abgang 511 Pratteln (side y376 x1727): ABWEICHUNG",
   "fehlt im Plan: 510 Basel St. Johann (edge y582 x230)",
   "Abgang 511 Pratteln (side y526 x1824): ABWEICHUNG",
   "fehlt im Plan: 510 Basel St. Johann (edge y582 x230)",
@@ -40,8 +40,22 @@
   },
   {
    "regel": "G2",
+   "x": 1726.7,
+   "y": 256.4,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
    "x": 1740.9,
    "y": 304.4,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 1727.2,
+   "y": 376.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
@@ -75,13 +89,6 @@
   },
   {
    "regel": "G7",
-   "x": 1901.9,
-   "y": 304.4,
-   "bahnhof": null,
-   "text": "Gleisende nicht angebunden, nächstes Gleis 1.8 px"
-  },
-  {
-   "regel": "G7",
    "x": 1819.2,
    "y": 230.0,
    "bahnhof": null,
@@ -93,6 +100,13 @@
    "y": 234.8,
    "bahnhof": null,
    "text": "Gleisende nicht angebunden, nächstes Gleis 2.7 px"
+  },
+  {
+   "regel": "G7",
+   "x": 1729.4,
+   "y": 256.4,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 2.3 px"
   }
  ],
  "planrand": [],
@@ -239,15 +253,6 @@
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1862.5,
-   "y": 291.8,
-   "versatz": 28.7,
-   "plan": "basel",
-   "text": "basel: Treppe bei x=1862.5, y=291.8"
-  },
-  {
-   "regel": "T7",
-   "art": "Treppe",
    "x": 1142.3,
    "y": 479.0,
    "versatz": 76.9,
@@ -262,16 +267,16 @@
   "topo_D": 0,
   "topo_E": 0,
   "topo_F": 1,
-  "regel_G2": 3,
+  "regel_G2": 5,
   "regel_G6": 3,
   "regel_G7": 3,
   "netz_T10": 1,
   "netz_D11": 11,
   "netz_W2": 5,
   "netz_A1": 4,
-  "boegen_pax": 49,
-  "boegen_alle": 203,
-  "ruhe_treppen": 3,
+  "boegen_pax": 48,
+  "boegen_alle": 201,
+  "ruhe_treppen": 2,
   "ruhe_ecken": 0,
   "randabstand": 0
  },
