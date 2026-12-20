@@ -6792,6 +6792,26 @@ if RU.get("osm_ids", True):
             for w_ in _gw:
                 if w_ in _AW:
                     for n_ in _AW[w_]["nodes"]: _AN[n_].add(w_)
+            _TGC = {}
+            def _tgruppe(wt_):
+                """Tunnel als Ganzes: zusammenhängende Tunnel-Ways (gemeinsame Knoten) und ihre Länge in m."""
+                if wt_ in _TGC: return _TGC[wt_]
+                _tk = _TGC.setdefault("_knoten", None)
+                if _tk is None:
+                    _tk = collections.defaultdict(set)
+                    for e_ in _AW.values():
+                        if _tn(e_["id"]):
+                            for m_ in e_.get("nodes", []): _tk[m_].add(e_["id"])
+                    _TGC["_knoten"] = _tk
+                gs_, neu_, lm_ = {wt_}, [wt_], 0.0
+                while neu_:
+                    v_ = neu_.pop(); e_ = _AW.get(v_) or {}
+                    g_ = [(q_["lat"], q_["lon"]) for q_ in (e_.get("geometry") or []) if q_]
+                    lm_ += sum(math.hypot((a_[0] - b_[0]) * 111320, (a_[1] - b_[1]) * 75600) for a_, b_ in zip(g_, g_[1:]))
+                    for m_ in e_.get("nodes", []):
+                        for x_ in _tk[m_] - gs_: gs_.add(x_); neu_.append(x_)
+                for v_ in gs_: _TGC[v_] = (gs_, lm_)
+                return gs_, lm_
             from shapely.geometry import LineString as _LSq, Point as _PTq
             def _npos(n_):
                 if n_ not in home or n_ not in SD: return None
@@ -6822,18 +6842,7 @@ if RU.get("osm_ids", True):
                             for qo_ in (q_, q_[::-1]):
                                 d_ = math.dist(P_, qo_[0])
                                 if d_ <= 10 and (_bo is None or d_ < _bo[0]): _bo = (d_, qo_)
-                        # nur für Tunnel, die die Pläne zeichnen (ab 400 m, Detailgrad der freien Strecke): kurze Tunnel, deren
-                        # Tunnel-Way der Plan nicht zeichnet, bekommen hier kein einzelnes Portal (Aarburg 87 m)
-                        _gs, _neu, _lm = {wt_}, [wt_], 0.0
-                        while _neu:
-                            v_ = _neu.pop(); e_ = _AW.get(v_) or {}
-                            g_ = [(q_["lat"], q_["lon"]) for q_ in (e_.get("geometry") or []) if q_]
-                            _lm += sum(math.hypot((a_[0] - b_[0]) * 111320, (a_[1] - b_[1]) * 75600) for a_, b_ in zip(g_, g_[1:]))
-                            for m_ in e_.get("nodes", []):
-                                for x_ in _AW.values():
-                                    if x_["id"] not in _gs and _tn(x_["id"]) and m_ in x_.get("nodes", ()): _gs.add(x_["id"]); _neu.append(x_["id"])
-                            if len(_gs) > 40: break
-                        if _lm < 400: continue
+                        if _tgruppe(wt_)[1] < 400: continue                       # kurze Tunnel nur ganz im Plan (unten)
                         if _bo is not None:
                             qo_ = _bo[1]; j_ = next((i_ for i_ in range(1, len(qo_)) if math.dist(qo_[i_], qo_[0]) >= 6), len(qo_) - 1)
                             u_ = np.array(qo_[0], float) - np.array(qo_[j_], float); nu_ = float(np.linalg.norm(u_))
@@ -6870,6 +6879,18 @@ if RU.get("osm_ids", True):
                     w_ = _neu.pop()
                     for n_ in _AW.get(w_, {}).get("nodes", []):
                         for v_ in _tnk[n_] - _t4w: _t4w.add(v_); _neu.append(v_)
+            # kurzer Tunnel (< 400 m, Detailgrad der freien Strecke): Portale nur, wenn der ganze Tunnel im Plan liegt – sonst
+            # stünde ein Portal ohne Gegenstück (Daniel 20.12.: «jedes Portal hat ein Gegenstück»; MOB Chamby, Les Avants)
+            _kn_k = {k_[3] for k_ in _kand}
+            def _alle_portale_hier(wt_):
+                gs_, lm_ = _tgruppe(wt_)
+                if lm_ >= 400: return True
+                pk_ = {e_ for v_ in gs_ for e_ in (_AW[v_]["nodes"][0], _AW[v_]["nodes"][-1])
+                       if any(not _tn(x_) for x_ in _AN.get(e_, ())) or any(not _tn(x_["id"]) and e_ in x_.get("nodes", ()) for x_ in _AW.values()
+                                                                             if (x_.get("tags") or {}).get("railway") in ("rail", "narrow_gauge"))}
+                pk_ = {e_ for e_ in pk_ if not any(_tn(x_) and x_ not in gs_ for x_ in _AN.get(e_, ()))}
+                return pk_ <= _kn_k
+            _kand = [k_ for k_ in _kand if _alle_portale_hier(k_[2])]
             _gr = []; _pn = set()
             for p_, u_, wt_, n_ in _kand:
                 # Tunnel mit Unterführungs-Symbol (T4: Lücke + Portale an der Kreuzung, Rothrist abgenommen) bleibt wie er ist
