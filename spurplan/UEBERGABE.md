@@ -206,3 +206,11 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   weg; Prüfung «jeder Tunnel 2 Portale»), b) Parallel (Eppenberg im Bahnhofplan Aarau parallel bis Unterführung: h4tg, wzdm; Vereina/Klosters 2y7k,
   wzk4, t4f8, ofi3, kru8; Giesshübel smkw; Montreux–Vuarennes 3ctb/u4i9/2hui; Region khzp). Pins-Übersicht 20.12.: 79 offen, 35 prio.
 
+
+### 21.12.2026 ~00:40 – T0 Chat 8: Portale (Teil a) fertig, Parallel (Teil b) offen (main f9f6f56, ergebnisse b01b55b, Seite bleibt v217 – Veröffentlichen: Daniel)
+- Teil a (REGELN 2.5 «Umgesetzt 20.12.»): Bahnhofpläne zeichnen jedes OSM-Portal in ihrem Fenster (cfg `portale_osm`), melden die Knoten in ports.json «portale», netz_lage lässt sie auf der freien Strecke aus (`_portal_im_plan`); T4-Unterführungen unverändert; kurze Tunnel < 400 m nur ganz im Plan. Olten-Handportal gelöscht (Override-Schlüssel olten 28→27).
+- Sichtbar: Aarau West Eppenberg-Portale an der Unterführung (wzdm), Aarau Ost Tunnel mit Portalen, Olten Basistunnel über beide Gleise an der OSM-Stelle, Tecknau/Läufelfingen im Bahnhofplan; Vereina Klosters Platz/Selfranga/Sasslatsch, MOB Glion/Toveyre/Les Cases/Jor/Château-d'Oex, SZU Selnau, NE Vauseyon. Sonst nur Portal-Elemente geändert (Olten-Region lokal geprüft).
+- Neue Prüfung `portale_pruefung.py` (Workflow seite) → Inventur-Fehlerart «Portale»: 13 (PT1 9, PT3 3 = Rothrist-T4 im abgenommenen Plan, PT4 1 Bern) – ungeeicht. regel_pruefung: graue Klammern in skalierten Bahnhofplänen nicht als G3.
+- Urteil b01b55b: neu falsch 0, 13 ungeeicht (Portale), Sperren SP3 olten/region wie v217 → «nicht veröffentlichbar», wartet auf Daniels Ok.
+- Pins beantwortet (Status gelassen): wzdm, t4f8. Offen in Teil b: h4tg/wzdm (Aarau: 650 Ebenen 6/8 über ganze Breite, Ebene 7 am Westrand leer), 2y7k, wzk4, t4f8, ofi3, kru8, smkw, 3ctb/u4i9/2hui, khzp.
+- Lokal: `/tmp`-Lauf Region Olten 2,5 min (Release-Asset per `gh api …/releases/assets/<id>` ladbar), Vereina 2 min.
