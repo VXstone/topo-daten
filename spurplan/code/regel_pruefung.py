@@ -132,7 +132,7 @@ tree = STRtree([l for _, l in lines]); owner = [i for i, _ in lines]
 for pc in pieces:
     s = pc["seq"]
     # Portal/Brückenflügel: Symbol mit 2 Ecken, keine Gleisecke (REGELN 0.4 Ausnahme; Daniel 5.12.2026, R5d)
-    if pc["w"] <= 1.4 and len(s) == 3 and all(x[0] == "L" for x in s): continue
+    if (pc["w"] <= 1.4 or (pc["col"] or "").lower() == "#8a8a8a") and len(s) == 3 and all(x[0] == "L" for x in s): continue   # graue Portalklammer auch im Regionalplan (Bahnhofplan skaliert, T0 Portale 20.12.)
     for a, b in zip(s, s[1:]):
         if a[0] == "L" and b[0] == "L":
             t = ang(dirv(a, 1), dirv(b, 0))
@@ -169,7 +169,7 @@ for i, pc in enumerate(pieces):
             if any(math.dist(p_e, p) < 1.2 and ang(v, v_e) > 176 for i_e, p_e, v_e in _ENDEN_G2 if i_e != i and i_e != j): break
             if a_ > 75 and pc["col"] in BLACK and pieces[j]["col"] in BLACK: continue    # Klammer an Klammer
             if a_ > 75:
-                if pc["w"] <= 1.4 and len(s) == 3: continue           # Portal/Brückenflügel
+                if (pc["w"] <= 1.4 or (pc["col"] or "").lower() == "#8a8a8a") and len(s) == 3: continue           # Portal/Brückenflügel
                 bef("G4", *p, pc["st"], f"Gleisstück {a_:.0f}° zur Linie")
             elif a_ > 12 and sg[0] == "L":
                 bef("G2", *p, pc["st"], f"Weiche ohne Ausrundung ({a_:.0f}°)")
@@ -180,7 +180,7 @@ _ends = []
 for i, pc in enumerate(pieces):
     s_ = pc["seq"]
     if len(s_) == 1 and s_[0][0] == "L" and math.dist(s_[0][1], s_[0][2]) < 4: continue
-    if pc["w"] <= 1.4 and len(s_) == 3 and all(x[0] == "L" for x in s_): continue      # Portal/Brückenflügel
+    if (pc["w"] <= 1.4 or (pc["col"] or "").lower() == "#8a8a8a") and len(s_) == 3 and all(x[0] == "L" for x in s_): continue      # Portal/Brückenflügel
     for end, sg in ((0, s_[0]), (1, s_[-1])):
         p = sg[2] if end else sg[1]; v = dirv(sg, end)
         if end == 0: v = (-v[0], -v[1])                     # Richtung aus der Linie hinaus
