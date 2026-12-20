@@ -5,7 +5,7 @@
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 1 ↓3 | 6 | · | 2 | · | 1 | 1 ↓5 | 24.0 |
-| basel | 16 ↓66 | **26** (Basis 21) | 4 ↓17 | 6 ↓20 | · | 3 ↓4 | 9 ↓13 | 24.0 |
+| basel | 18 ↓66 | **27** (Basis 21) | 4 ↓17 | 7 ↓20 | · | 3 ↓4 | 12 ↓13 | 24.0 |
 | bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 11 ↓22 | **2** (Basis 1) | 2 ↓12 | **20** (Basis 9) | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
@@ -37,7 +37,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **basel** GG: 21 → 26
+- **basel** GG: 21 → 27
   - 1372.1/328.4: zwei Gleise 83 px aufeinander
   - 342.1/581.6: zwei Gleise 22 px aufeinander
   - 444.9/533.6: zwei Gleise 13 px aufeinander
@@ -63,6 +63,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 1451.2/533.6: zwei Gleise 54 px aufeinander
   - 705.6/250.3: zwei Gleise 161 px aufeinander
   - 1181.5/581.6: zwei Gleise 38 px aufeinander
+  - 1887.3/304.4: zwei Gleise 27 px aufeinander
   - 1767.2/258.9: zwei Gleise 105 px aufeinander
 - **bern** GW: 1 → 2
   - 813.3/402.8: Knick 120° im Gleis

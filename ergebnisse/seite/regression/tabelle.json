@@ -1,10 +1,9 @@
 {
- "erzeugt": "2026-12-20 17:48 UTC",
+ "erzeugt": "2026-12-20 18:03 UTC",
  "plaene": 30,
- "geaendert": 11,
+ "geaendert": 10,
  "einordnung": {
   "Topologie offen": 4,
-  "falsch": 1,
   "vermutlich besser": 2,
   "Fehler? Topologie": 1,
   "gleichwertig": 3
@@ -18,7 +17,7 @@
    "basis": "veröffentlicht",
    "basis_commit": "3e1922c",
    "stellen": 1,
-   "letzte_aenderung": "2026-12-20T16:49",
+   "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "Topologie offen: 25",
    "delta": "Zahlen: vermutlich besser; G7 3→1, GE 8→6, GS 4→2",
    "alt": {
@@ -59,32 +58,7 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "6bc21d9",
-   "stellen": 0,
-   "letzte_aenderung": "2026-12-20T17:09",
-   "einordnung": "Topologie offen: 5",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G3": 1,
-    "G2": 29,
-    "G6": 3,
-    "T7": 5,
-    "W53": 6,
-    "W55": 5,
-    "GG": 2,
-    "GQ": 1,
-    "GE": 3
-   },
-   "neu": {
-    "G3": 1,
-    "G2": 29,
-    "G6": 3,
-    "T7": 5,
-    "W53": 6,
-    "W55": 5,
-    "GG": 2,
-    "GQ": 1,
-    "GE": 3
-   }
+   "stellen": 0
   },
   {
    "key": "region_mob",
@@ -190,7 +164,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 0
   },
   {
@@ -199,7 +173,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 0
   },
   {
@@ -208,7 +182,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 0
   },
   {
@@ -227,52 +201,7 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "6bc21d9",
-   "stellen": 4,
-   "letzte_aenderung": "2026-12-20T17:09",
-   "einordnung": "falsch: 1 neue Topologie-Zeile(n)",
-   "delta": "Zahlen: Fehler? Topologie; G2 5→7, GE 12→9, GG 27→26, GP 7→6, GS 19→17, T7 3→2, VB2 14→13, VC1 5→7, VD1 26→25, W53 4→3 (Wunsch-Summe -14)",
-   "alt": {
-    "G2": 5,
-    "G6": 3,
-    "G7": 3,
-    "T7": 3,
-    "W53": 4,
-    "W56": 1,
-    "W59": 0,
-    "GS": 19,
-    "GG": 27,
-    "GQ": 4,
-    "GP": 7,
-    "GE": 12,
-    "VA1": 12,
-    "VA2": 5,
-    "VB1": 9,
-    "VC1": 5,
-    "VB2": 14,
-    "VD1": 26,
-    "VD2": 6
-   },
-   "neu": {
-    "G2": 7,
-    "G6": 3,
-    "G7": 3,
-    "T7": 2,
-    "W53": 3,
-    "W56": 1,
-    "W59": 0,
-    "GS": 17,
-    "GG": 26,
-    "GQ": 4,
-    "GP": 6,
-    "GE": 9,
-    "VA1": 12,
-    "VA2": 5,
-    "VB1": 9,
-    "VC1": 7,
-    "VB2": 13,
-    "VD1": 25,
-    "VD2": 6
-   }
+   "stellen": 0
   },
   {
    "key": "bern",
@@ -332,7 +261,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 0
   },
   {
@@ -342,36 +271,7 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "6bc21d9",
-   "stellen": 0,
-   "letzte_aenderung": "2026-12-20T17:09",
-   "einordnung": "Topologie offen: 6",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 2,
-    "G6": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GS": 3,
-    "GG": 2,
-    "VB2": 2,
-    "VC1": 1,
-    "VD1": 2
-   },
-   "neu": {
-    "G2": 2,
-    "G6": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GS": 3,
-    "GG": 2,
-    "VB2": 2,
-    "VC1": 1,
-    "VD1": 2
-   }
+   "stellen": 0
   },
   {
    "key": "solothurn",
@@ -427,9 +327,9 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": false,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 0,
-   "letzte_aenderung": "2026-12-20T16:49",
+   "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "Topologie offen: 6",
    "delta": "Zahlen: gleichwertig",
    "alt": {
@@ -471,7 +371,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 1,
    "letzte_aenderung": "2026-12-17T09:56",
    "einordnung": "vermutlich besser",
@@ -496,9 +396,9 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 23,
-   "letzte_aenderung": "2026-12-20T16:49",
+   "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "Fehler? Topologie",
    "delta": "G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)",
    "alt": {
@@ -532,7 +432,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 1,
    "letzte_aenderung": "2026-12-18T22:01",
    "einordnung": "gleichwertig",
@@ -564,7 +464,7 @@
    "basis": "veröffentlicht",
    "basis_commit": "6bc21d9",
    "stellen": 1,
-   "letzte_aenderung": "2026-12-20T16:49",
+   "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "Topologie offen: 5",
    "delta": "Zahlen: vermutlich besser; G7 1→0, GE 3→1, GS 3→1, VB2 4→1",
    "alt": {
@@ -603,9 +503,9 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 5,
-   "letzte_aenderung": "2026-12-20T16:49",
+   "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "gleichwertig",
    "delta": "",
    "alt": {
@@ -633,7 +533,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 5,
    "letzte_aenderung": "2026-11-30T20:23",
    "einordnung": "gleichwertig",
@@ -661,7 +561,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 0,
    "letzte_aenderung": "2026-11-30T20:34",
    "einordnung": "gleichwertig",
@@ -693,9 +593,9 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "ad1ce6a",
+   "basis_commit": "7524b49",
    "stellen": 3,
-   "letzte_aenderung": "2026-12-20T16:49",
+   "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "vermutlich besser",
    "delta": "T7 3→2 (Wunsch-Summe -8)",
    "alt": {
