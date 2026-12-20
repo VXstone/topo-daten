@@ -3460,6 +3460,26 @@ NETZ_X = {}         # HT-R: Knotenlage im Netzmodell = gezeichneter Abzweig (sie
 DBG = []
 STUBS = []
 arrows = []
+def _frei15(g_, xa_, xb_, ya_, yb_):
+    """kein anderes Gleis endet auf derselben Höhe im Bereich des zusammengezogenen Stücks (sonst ist das Stück zugleich dessen
+    Verbindung – Sasslatsch 914)"""
+    if abs(ya_ - yb_) > 0.5: return True
+    lo_, hi_ = min(xa_, xb_) + 1, max(xa_, xb_) - 1
+    for o_ in segs:
+        if o_ in g_: continue
+        for n_, s_ in ((o_["nodes"][0], o_["s0"]), (o_["nodes"][-1], o_["s1"])):
+            if n_ in SD and n_ in home and abs(ypos(n_) - ya_) < 0.5 and lo_ < xpos(n_, s_) < hi_: return False
+    return True
+def _seitlich15(n_):
+    """verlässt der Plan am Randknoten n_ seitlich (wie SIDE weiter unten), nicht am Längsrand – nur dann beginnt der Abgang
+    am zusammengezogenen Punkt (T0 20.12.2026; Sasslatsch: Abgang 914 am Längsrand)"""
+    for c_ in segs:
+        for e_ in (0, 1):
+            if c_.get("cut%d" % e_) and c_["nodes"][-1 if e_ else 0] == n_ and c_["pax"]:
+                s_, d_ = SD[n_]
+                return ((abs(d_) > d_lim_at(s_) - 25 and not c_["flat"]) or c_["way"] in OVR.get("seitlich", []) or n_ in _LINIE_AB) \
+                    and c_["way"] not in OVR.get("als_rand", [])
+    return False
 def _xpos_sg(n, s_def, sg):
     if n in LAT_OWN and LAT_OWN[n] != sg["id"] and xs_over.get(n) == LAT_CUT.get(n): return X(SD[n][0])
     return xpos(n, s_def)
@@ -3574,6 +3594,12 @@ for sg in segs:
                 _stz = _ngg and (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG)       # Stumpen an einer Diagonal-Weiche
                 if LAT_CUR.get(ga) in NG_SEITLICH or (_stz and (ga in diag_dir or ga in STUMPEN_DIAG)): xa = xpos(ga, g[0]["s0"])
                 if LAT_CUR.get(gb) in NG_SEITLICH or (_stz and (gb in diag_dir or gb in STUMPEN_DIAG)): xb = xpos(gb, g[-1]["s1"])
+            # Regel 15 für alle Gleise (T0 20.12.2026, Aarau West: Abgang 540 nach Schönenwerd liess einen losen Stummel
+            # 302923818 auf der unteren Ebene liegen): ist das Ende einer Schräge zu einem seitlichen Abgang zusammengezogen
+            # (Weg nach innen bis zum Gleis, LAT_CUR), beginnt sie dort, wo der Abgang beginnt – nicht am alten Ort.
+            if _frei15(g, xa, xb, ya, yb):
+                if ga in LAT_CUR and _seitlich15(ga): xa = xpos(ga, g[0]["s0"])
+                if gb in LAT_CUR and _seitlich15(gb): xb = xpos(gb, g[-1]["s1"])
             if (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
                 d = f"M{xa:.1f},{ya:.1f}H{xb:.1f}"         # R5b: gekürzter Stumpen auf einer Ebene
             elif "anchors" in sg:
@@ -3615,6 +3641,14 @@ for sg in segs:
         else:
             d = ""
     if d and len(sg["nodes"]) == 2 and (sg["nodes"][0] in _LINIE_AB or sg["nodes"][-1] in _LINIE_AB): d = ""   # 2.15: Stummel ohne Länge
+    # Regel 15 (T0 20.12.2026, Aarau West): ganz zu einem Abgangspunkt zusammengezogene Schräge (beide Enden am selben Ort,
+    # eines davon LAT_CUR) – nichts zu zeichnen; der Abgang selbst zeichnet die Schräge nach aussen
+    _g15 = sg.get("group")
+    if d and _g15 and sg is _g15[0] and not sg["flat"] and ((_g15[0]["nodes"][0] in LAT_CUR and _seitlich15(_g15[0]["nodes"][0]))
+                                                          or (_g15[-1]["nodes"][-1] in LAT_CUR and _seitlich15(_g15[-1]["nodes"][-1]))):
+        _a15, _b15 = _g15[0]["nodes"][0], _g15[-1]["nodes"][-1]
+        if abs(xpos(_a15, _g15[0]["s0"]) - xpos(_b15, _g15[-1]["s1"])) < 1.0 and abs(ypos(_a15) - ypos(_b15)) < 0.5 \
+                and _frei15(_g15, X(_g15[0]["s0"]), X(_g15[-1]["s1"]), ypos(_a15), ypos(_b15)): d = ""
     if d: svg_paths[sg["pax"]].append(d); DBG.append((sg["id"], d)); D_ERST.append((sg["id"], d))
     if ARGS.dbg and d and "200.2" in d: print("DRAW", sg["way"], sg["tags"].get("service"), sg["flat"], d[:120])
     edge0 = SD[sg["nodes"][0]][0] <= CFG["s_min"] + 15
@@ -6450,12 +6484,23 @@ def _t4_auto():
           if len(pts_) >= 2: _pl.append((si_["sg"], _LSu(pts_)))
       # R5 (2.12.2026): «Ende» nur, wo das gezeichnete Gleis endet (nicht an Way-Grenzen); Niveau eines Stücks gilt für das
       # zusammenhängende gezeichnete Gleis bis 40 px um die Kreuzung (Rothrist: Tunnel 45838707 auf 17 px gestaucht).
+      # Regel 15 (T0 20.12.2026, Aarau West: 540 im Tunnel 313264477 unter der 650 durch, im Plan ohne Lücke): ein seitlicher
+      # Abgang, in den der Weg nach innen zusammengezogen wurde (LAT_CUR), trägt auch die Ways dieses Wegs – sonst sieht T4
+      # die Niveautrennung nicht, die in OSM auf dem zusammengezogenen Stück liegt
+      _ZUS15 = collections.defaultdict(list)
+      for sg15_ in segs:
+          for e15_ in (0, 1):
+              nc15_ = sg15_["nodes"][-1 if e15_ else 0]
+              if not sg15_.get("cut%d" % e15_) or nc15_ not in LAT_CUR: continue
+              cur15_ = LAT_CUR[nc15_]; zus_ = {m_ for m_, c_ in LAT_CUR.items() if c_ == cur15_} | {cur15_}
+              _ZUS15[sg15_["id"]] += [x_["way"] for x_ in segs if x_ is not sg15_ and not x_["flat"]
+                                      and x_["nodes"][0] in zus_ and x_["nodes"][-1] in zus_]
       def _anschl(k_, p_):
           return [j_ for j_ in range(len(_pl)) if j_ != k_ and any(math.dist(p_, c_) < 1.5 for c_ in (_pl[j_][1].coords[0], _pl[j_][1].coords[-1]))]
       def _echtes_ende(k_, p_): return not _anschl(k_, p_)
       def _kette(k_, q_):
           """Ways des zusammenhängend gezeichneten Gleises bis 40 px um q_ (nur durchgehend, nicht über Weichen)"""
-          l_ = _pl[k_][1]; t_ = l_.project(_PTu(q_)); ws_ = [_pl[k_][0]["way"]]
+          l_ = _pl[k_][1]; t_ = l_.project(_PTu(q_)); ws_ = [_pl[k_][0]["way"]] + _ZUS15.get(_pl[k_][0]["id"], [])
           for c_, rest_ in ((l_.coords[0], t_), (l_.coords[-1], l_.length - t_)):
               k2_, p2_, seen_ = k_, c_, {k_}
               while rest_ < 40:
@@ -6481,7 +6526,7 @@ def _t4_auto():
                       if _osm_ls(wa_).crosses(_osm_ls(wb_)): return la_, lb_
                   except Exception: pass
           return va_, vb_
-      _gesehen = set()
+      _gesehen = set(); _TW_AUTO = {}
       for i_ in range(len(_pl)):
           sa_, la_ = _pl[i_]
           for j_ in range(i_ + 1, len(_pl)):
@@ -6504,6 +6549,7 @@ def _t4_auto():
                           and any(ways[w_]["tags"].get("tunnel") not in (None, "no") for w_ in _kette(iu_, (q_.x, q_.y)))
                           and not any(ways[w_]["tags"].get("bridge") not in (None, "no") for w_ in _kette(io_, (q_.x, q_.y))))
                   UEBER_AUTO.append((q_.x, q_.y, ob_, un_, tun_))
+                  if tun_: _TW_AUTO[(q_.x, q_.y)] = {w_ for w_ in _kette(iu_, (q_.x, q_.y)) if ways[w_]["tags"].get("tunnel") not in (None, "no")}
                   _gesehen.add((sa_["way"], sb_["way"]))
       def _rtg(l_, q_):
           t_ = l_.project(_PTu(q_)); a_ = l_.interpolate(max(0, t_ - 6)); b_ = l_.interpolate(min(l_.length, t_ + 6))
@@ -6511,7 +6557,10 @@ def _t4_auto():
       # Tunnel: Kreuzungen am selben unteren Gleis bis 40 px auseinander sind ein Tunnel – eine Lücke, Portale an beiden Enden
       _tg = []
       for k_ in sorted([k_ for k_ in UEBER_AUTO if k_[4]], key=lambda k_: (k_[3][0]["way"], k_[3][1].project(_PTu(k_[0], k_[1])))):
-          if _tg and _tg[-1][-1][3][0]["way"] == k_[3][0]["way"] and math.dist(_tg[-1][-1][:2], k_[:2]) < 40: _tg[-1].append(k_)
+          # derselbe OSM-Tunnel (T0 20.12.2026, Aarau West: ein Tunnel-Way unter beiden 650ern, im Plan 55 px auf der Schräge) ist
+          # ein Tunnel, auch über 40 px
+          if _tg and _tg[-1][-1][3][0]["way"] == k_[3][0]["way"] and (math.dist(_tg[-1][-1][:2], k_[:2]) < 40 or (
+                  _TW_AUTO.get(tuple(_tg[-1][-1][:2]), set()) & _TW_AUTO.get(tuple(k_[:2]), set()))): _tg[-1].append(k_)
           else: _tg.append([k_])
       for g_ in _tg:
           su_, lu_ = g_[0][3]; wu_ = 3.6 if su_["pax"] else 1.6

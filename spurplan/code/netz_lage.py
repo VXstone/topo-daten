@@ -1343,6 +1343,16 @@ def ST_WAYS(n):
         try: _STW[k_] = {e["id"] for e in json.load(open(f_))["elements"] if e.get("type") == "way"}
         except Exception: _STW[k_] = set()
     return _STW[k_]
+_PK = {}
+def _ganz_im_plan(n, w):
+    """beide Endknoten des Ways w liegen unter den gezeichneten Knoten des Bahnhofplans am Knoten n"""
+    k_ = nodes[n].get("inset")
+    if not k_ or w is None or w not in ST_WAYS(n): return False
+    if k_ not in _PK:
+        try: _PK[k_] = set(json.load(open(f"{k_.replace('_regional', '')}_ports.json")).get("knoten", []))
+        except Exception: _PK[k_] = set()
+    wn_ = next((w_["nodes"] for w_ in _R if w_["id"] == w), None)
+    return bool(wn_) and wn_[0] in _PK[k_] and wn_[-1] in _PK[k_]
 def _hat_portale(n):
     k_ = nodes[n].get("inset")
     if not k_: return False
@@ -1382,6 +1392,7 @@ def _abgang_winkel(n_, a_, pe, q):
     return [sw_rg - m_rg * lk, sw_rg]
 ABGANG_W = []
 RLINES = []
+EINM_L = []          # Einmündungslinien überzähliger Gleise (T0 20.12.2026)
 DEFER_L = []
 _XOPTS = []   # bereits gesetzte Spurwechsel (nicht übereinander)
 _XO_ORD = []  # (Strecke, Soll-Lage, gesetzte Lage) für die Reihenfolge
@@ -1501,6 +1512,7 @@ for r in routes:
             s1 = min(s0 + d0 * TAN60 + 4, _ls.length * 0.85)
             tq = _ls.interpolate(s1)
             path([pj, p1, np.array([tq.x, tq.y])], col, w)
+            EINM_L.append((n_, pj, [pj, p1, np.array([tq.x, tq.y])], col, w))      # Kreuzungen wie ab Abgang (T0 20.12., Aarau West)
     for xo in sorted(XO.get(id(r), []), key=lambda x_: x_["t"]):
         if os.environ.get("XODBG"): print("XO", nodes[na]["name"], nodes[nb]["name"], xo, len(g_["lines"]))
         if xo["n"] != len(g_["lines"]) or xo["n"] != 2: continue     # vorerst nur Doppelspur (Zuordnung bei 4 Gleisen unsicher)
@@ -1625,6 +1637,10 @@ for r in routes:
                     if _gerade_(ta_ + _d) and _gerade_(tb_ + _d) and 0.02 < ta_ + _d and tb_ + _d < 0.98: ta_, tb_ = ta_ + _d, tb_ + _d; _ok = True; break
                 if _ok: break
             _GW = _GW0
+        # Tunnel ganz im Bahnhofplan (T0 20.12.2026, Daniel zu Schönenwerd–Aarau: «Tunnel gehört nur zum unteren Gleis und zur
+        # Unterführung»): liegen beide Enden der Tunnel-Ways im gezeichneten Bahnhofplan eines Streckenendes, zeichnet der
+        # Bahnhofplan den Tunnel (T4: Lücke und Portale an der Unterführung) – auf der freien Strecke kein zweites Paar
+        if any(all(_ganz_im_plan(m_, w_) for w_ in (wa_, wb_)) for m_ in (na, nb)): continue
         for tt_, sg_, wq_, nq_ in ((ta_, -1, wa_, na), (tb_, 1, wb_, nb)):
             if not 0.02 < tt_ < 0.98: continue
             # Portal liegt im Spurplan des Bahnhofs und wird dort gezeichnet (Olten 17.10.) - nur, wenn der Spurplan Portale hat;
@@ -2037,6 +2053,34 @@ def _ak_lev(t_):
     except ValueError: lay_ = 0
     return (1 if t_.get("bridge") not in (None, "no") else 0) - (1 if t_.get("tunnel") not in (None, "no") else 0) + lay_
 _AK_TUN = []          # Tunnel-Lücken im Regionalplan (zusammengefasst je unterem Gleis)
+_RW_ID = None
+def _ak_osm_kreuzer(po_, wo_):
+    """OSM-Way derselben Linie wie der Abgang po_ (ref), höchstens 1.5 km vom Abgangsknoten, der den Way wo_ in OSM
+    ohne gemeinsamen Knoten kreuzt (Tunnel oder Brücke); sonst None"""
+    global _RW_ID
+    from shapely.geometry import LineString as _L4
+    if _RW_ID is None: _RW_ID = {w_["id"]: w_ for w_ in _R}
+    wg_ = _RW_ID.get(wo_); ref_ = str(po_.get("ref") or "")
+    if wg_ is None or not ref_: return None
+    # das Bahnhofsgleis und seine direkt anschliessenden Ways (zwei Schritte, wie T4 ±40 px «Kette»)
+    kette_ = [wg_]; ends_ = {wg_["nodes"][0], wg_["nodes"][-1]}
+    for _ in range(2):
+        neu_ = [v_ for v_ in _R if v_ not in kette_ and v_["tags"].get("railway") == wg_["tags"].get("railway")
+                and {v_["nodes"][0], v_["nodes"][-1]} & ends_]
+        kette_ += neu_; ends_ |= {q_ for v_ in neu_ for q_ in (v_["nodes"][0], v_["nodes"][-1])}
+    kn_ = po_.get("knoten"); q0_ = _P.get(kn_) if kn_ is not None else None
+    for w_ in _R:
+        t_ = w_["tags"]
+        if t_.get("tunnel") in (None, "no") and t_.get("bridge") in (None, "no"): continue
+        if ref_ not in {x_.strip() for x_ in str(t_.get("ref", "")).split(";")}: continue
+        ps_ = [_P[n_] for n_ in w_["nodes"] if n_ in _P]
+        if len(ps_) < 2: continue
+        if q0_ is not None and min(math.dist(q0_, p_) for p_ in ps_) > 1500: continue
+        for v_ in kette_:
+            if set(w_["nodes"]) & set(v_["nodes"]): continue
+            pg_ = [_P[n_] for n_ in v_["nodes"] if n_ in _P]
+            if len(pg_) > 1 and _L4(ps_).crosses(_L4(pg_)): return w_
+    return None
 def _ak_linie(n, po_, l, col, w):
     """eine Linie (Strecke oder freier Pfeil), die am seitlichen Abgang po_ des Bahnhofs n beginnt: Kreuzungen mit den Gleisen
     dieses Bahnhofs nach OSM-Ebene zeichnen (untere Linie Lücke, obere durchgezogen, Flügel ausser über Tunnel)"""
@@ -2046,7 +2090,15 @@ def _ak_linie(n, po_, l, col, w):
     st_ = np.asarray(l[0], float); lev_a = _ak_lev(_W.get(po_["way"], {})); LR_ = _L3([tuple(p_) for p_ in l])
     for wo_, LG_, cg_, wg_ in gl_:
         if wo_ == po_["way"]: continue
-        if _ak_lev(_W.get(wo_, {})) == lev_a or not LR_.crosses(LG_): continue
+        if not LR_.crosses(LG_): continue
+        lev_a, t_ab_ = _ak_lev(_W.get(po_["way"], {})), _W.get(po_["way"], {}); tw_ = None
+        if _ak_lev(_W.get(wo_, {})) == lev_a:
+            # wie T4 im Bahnhofplan (T0 20.12.2026, Aarau West): gleich hoch – dann zählt ein Way derselben Linie, der das
+            # Bahnhofsgleis in OSM wirklich kreuzt (540 im Tunnel 313264477 unter der 650; der Abgangs-Way selbst liegt oben)
+            _x2 = _ak_osm_kreuzer(po_, wo_)
+            if _x2 is None: continue
+            lev_a, t_ab_ = _ak_lev(_x2["tags"]), _x2["tags"]; tw_ = _x2["id"]
+            if _ak_lev(_W.get(wo_, {})) == lev_a: continue
         x_ = LR_.intersection(LG_)
         for g in getattr(x_, "geoms", [x_]):
             if g.is_empty or g.geom_type != "Point" or g.distance(_P3(st_)) < 3: continue
@@ -2055,8 +2107,8 @@ def _ak_linie(n, po_, l, col, w):
             def _ri(LL_):
                 d_ = LL_.project(_P3(X_)); a0 = LL_.interpolate(max(0, d_ - 2)); a1 = LL_.interpolate(min(LL_.length, d_ + 2))
                 v_ = np.array([a1.x - a0.x, a1.y - a0.y]); return v_ / (np.linalg.norm(v_) or 1)
-            if lev_a < _ak_lev(_W.get(wo_, {})): uu, wu_, uo, wo, co, t_unten, t_oben, LU_, ku_ = _ri(LR_), w, _ri(LG_), wg_, cg_, _W.get(po_["way"], {}), _W.get(wo_, {}), LR_, (n, "a", po_["way"], round(float(st_[0]), 1))
-            else: uu, wu_, uo, wo, co, t_unten, t_oben, LU_, ku_ = _ri(LG_), wg_, _ri(LR_), w, col, _W.get(wo_, {}), _W.get(po_["way"], {}), LG_, (n, "g", wo_)
+            if lev_a < _ak_lev(_W.get(wo_, {})): uu, wu_, uo, wo, co, t_unten, t_oben, LU_, ku_ = _ri(LR_), w, _ri(LG_), wg_, cg_, t_ab_, _W.get(wo_, {}), LR_, (n, "a", po_["way"], round(float(st_[0]), 1))
+            else: uu, wu_, uo, wo, co, t_unten, t_oben, LU_, ku_ = _ri(LG_), wg_, _ri(LR_), w, col, _W.get(wo_, {}), t_ab_, LG_, (n, "g", wo_)
             # Masse wie T4 im Bahnhofplan (Lücke ±10 Plan-px, Strich +4 px), auf den Regionalmassstab
             no = np.array([-uo[1], uo[0]]); sn = abs(float(uu @ no)) or 1.0; half = 10 * S
             _lr = (wu_ + 4 * S) / 2 / sn + 2
@@ -2066,8 +2118,10 @@ def _ak_linie(n, po_, l, col, w):
             if tun_:
                 # REGELN 2.5 (Daniel 3.12.2026: «keine Brücke über Tunnel, aber dann hat das Portal gefehlt»): Tunnel = Lücke mit
                 # Portalen wie T4 im Bahnhofplan; Kreuzungen am selben unteren Gleis bis 40 Plan-px: ein Tunnel
-                t_ = LU_.project(_P3(X_)); e_ = next((e for e in _AK_TUN if e["k"] == ku_ and min(abs(t_ - v) for v in e["t"]) < 40 * S), None)
-                if e_ is None: e_ = {"k": ku_, "t": [], "i": [], "s": []}; _AK_TUN.append(e_)
+                # derselbe OSM-Tunnel-Way ist ein Tunnel, auch über 40 Plan-px (T0 20.12.2026, Aarau West)
+                t_ = LU_.project(_P3(X_)); e_ = next((e for e in _AK_TUN if e["k"] == ku_ and (min(abs(t_ - v) for v in e["t"]) < 40 * S
+                                                                                       or (tw_ is not None and e.get("tw") == tw_))), None)
+                if e_ is None: e_ = {"k": ku_, "t": [], "i": [], "s": [], "tw": tw_}; _AK_TUN.append(e_)
                 for k_ in e_["i"]: out[k_] = ""
                 e_["t"].append(t_); e_["s"].append(strich_); e_["i"] = []
                 ta_, tb_ = min(e_["t"]) - half, max(e_["t"]) + half
@@ -2432,8 +2486,25 @@ for (eid_, n_), a_ in anchor.items():
     if n_ not in pos: continue
     _CUR[0] = next((r for r in routes if id(r["first"]) == eid_ or id(r["last"]) == eid_), None)   # Schmalspur braun (4.14, Chamby)
     for p, q in a_.get("ext", []):
-        if np.linalg.norm(p - q) > 1: path([pos[n_] + q, pos[n_] + p], G if a_["pax"] else BK, 2.4 if a_["pax"] else 1.3)
+        if np.linalg.norm(p - q) > 1:
+            path([pos[n_] + q, pos[n_] + p], G if a_["pax"] else BK, 2.4 if a_["pax"] else 1.3)
+            EINM_L.append((n_, None, [pos[n_] + q, pos[n_] + p], G if a_["pax"] else BK, 2.4 if a_["pax"] else 1.3))   # T0 20.12.
 _CUR[0] = None
+def _einm_kreuzungen():
+    # T0 20.12.2026 (Aarau West, Daniel: «Tunnel gehört zum unteren Gleis und zur Unterführung»): eine Einmündungslinie eines
+    # überzähligen Gleises beginnt am eigenen seitlichen Abgang und kreuzt Gleise desselben Bahnhofs – dieselbe Lücke (REGELN 2.5)
+    for n_, pj_, l_, col_, w_ in EINM_L:
+        if not nodes[n_].get("inset") or n_ not in PORTS: continue
+        sp_ = [p for p in PORTS[n_]["ports"] if p.get("kind") == "side" and not p.get("u") and p.get("way")]
+        if not sp_: continue
+        T_ = _ak_gleise(n_)[2]
+        l_ = [np.asarray(q_, float) for q_ in l_]
+        _d = lambda p_, e_: float(np.linalg.norm(T_((p_["x"], p_["y"])) - e_))
+        po_, e0_ = min(((p_, e_) for p_ in sp_ for e_ in (l_[0], l_[-1])), key=lambda t_: _d(*t_))
+        if _d(po_, e0_) > L0.get("abgang_kreuzung_tol_px", 8.0): continue
+        if e0_ is l_[-1]: l_ = l_[::-1]
+        _ak_linie(n_, po_, l_, col_, w_)
+_einm_kreuzungen()
 from shapely.geometry import LineString as _LS2, box as _box
 def _lab_hits(lab, txt, anc, size=12):
     w_ = 0.56 * size * len(txt); x0 = lab[0] - (w_ if anc == "end" else w_ / 2 if anc == "middle" else 0)
