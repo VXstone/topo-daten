@@ -281,6 +281,31 @@
 },
 {
 "regel": "VC1",
+"x": 1658.2,
+"y": 256.4,
+"text": "Gleis (Way 102333997) im Plan an Knoten 1900400034 angebunden, in OSM nicht",
+"osm": 1900400034,
+"ways": [
+102333997,
+179618023,
+179891741,
+180565334,
+319060421,
+378520297,
+378520298,
+430173360,
+525938502,
+525938505,
+638240248,
+941950729,
+1006443909,
+1006443910,
+1006443912,
+1460031285
+]
+},
+{
+"regel": "VC1",
 "x": 1616.6,
 "y": 184.4,
 "text": "Gleis (Way 102333997) im Plan an Knoten 1900275958 angebunden, in OSM nicht",
@@ -445,8 +470,8 @@
 },
 {
 "regel": "VB2",
-"x": 1737.2,
-"y": 238.2,
+"x": 1737.3,
+"y": 238.1,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 180565330,
@@ -486,6 +511,39 @@
 },
 {
 "regel": "VB2",
+"x": 1877.8,
+"y": 304.4,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+102315425,
+180565330,
+180565334,
+180565335,
+180565930,
+180565931,
+899275858,
+1304230211,
+1460031285
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VC1",
+"x": 1768.6,
+"y": 304.4,
+"text": "Gleis (Way 430173360) im Plan an Knoten 1181348394 angebunden, in OSM nicht",
+"osm": 1181348394,
+"ways": [
+430173360,
+525938502,
+1006443909,
+1006443910
+]
+},
+{
+"regel": "VB2",
 "x": 1754.8,
 "y": 280.4,
 "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -496,42 +554,6 @@
 180565930,
 180565931,
 899275858,
-1304230211
-],
-"farben": [
-"gruen"
-]
-},
-{
-"regel": "VB2",
-"x": 1782.4,
-"y": 280.4,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-180565330,
-180565931,
-899275858
-],
-"farben": [
-"gruen",
-"schwarz"
-]
-},
-{
-"regel": "VB2",
-"x": 1768.6,
-"y": 256.4,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-102315425,
-180565330,
-180565335,
-180565930,
-180565931,
-197058190,
-380726876,
-380726877,
-1304230210,
 1304230211
 ],
 "farben": [
@@ -687,9 +709,9 @@
 },
 {
 "regel": "VD1",
-"x": 1735.0,
-"y": 242.1,
-"text": "zwei Gleise 16 px aufeinander"
+"x": 1732.7,
+"y": 246.0,
+"text": "zwei Gleise 25 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -714,12 +736,6 @@
 "x": 1181.5,
 "y": 581.6,
 "text": "zwei Gleise 38 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1887.4,
-"y": 304.4,
-"text": "zwei Gleise 26 px aufeinander"
 },
 {
 "regel": "VD2",
@@ -760,8 +776,8 @@
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 198,
-"knoten_plan": 107,
+"gleise": 192,
+"knoten_plan": 103,
 "dkw_plan": 28,
 "knoten_osm": 115,
 "versatz_y": 0.0,

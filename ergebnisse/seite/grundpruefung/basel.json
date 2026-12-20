@@ -1,13 +1,13 @@
 {
  "ebene": 24.0,
  "zaehl": {
-  "GS": 18,
-  "GG": 27,
+  "GS": 16,
+  "GG": 26,
   "GQ": 4,
-  "GP": 7,
+  "GP": 6,
   "GW": 0,
   "GT": 3,
-  "GE": 12
+  "GE": 9
  },
  "befunde": [
   {
@@ -96,7 +96,7 @@
   },
   {
    "regel": "GS",
-   "x": 1768.5,
+   "x": 1768.6,
    "y": 304.4,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
@@ -104,18 +104,6 @@
    "regel": "GS",
    "x": 1754.8,
    "y": 280.4,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 1782.4,
-   "y": 280.4,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 1768.6,
-   "y": 256.4,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
@@ -270,12 +258,6 @@
   },
   {
    "regel": "GG",
-   "x": 1887.3,
-   "y": 304.4,
-   "text": "zwei Gleise 27 px aufeinander"
-  },
-  {
-   "regel": "GG",
    "x": 1767.2,
    "y": 258.9,
    "text": "zwei Gleise 105 px aufeinander"
@@ -336,15 +318,9 @@
   },
   {
    "regel": "GP",
-   "x": 1862.8,
-   "y": 539.3,
-   "text": "Pfeil zeigt innert 36 px auf ein Gleis"
-  },
-  {
-   "regel": "GP",
-   "x": 1788.7,
-   "y": 269.5,
-   "text": "Pfeil zeigt innert 36 px auf ein Gleis"
+   "x": 1784.2,
+   "y": 277.3,
+   "text": "Pfeilspitze 3.1 px neben einem Gleis (< ½ Ebene)"
   },
   {
    "regel": "GT",
@@ -408,33 +384,15 @@
   },
   {
    "regel": "GE",
-   "x": 1898.2,
-   "y": 256.4,
-   "text": "loses Gleisende, Stück 172 px"
+   "x": 1901.9,
+   "y": 304.4,
+   "text": "loses Gleisende, Stück 189 px"
   },
   {
    "regel": "GE",
    "x": 1850.4,
    "y": 232.4,
    "text": "loses Gleisende, Stück 33 px"
-  },
-  {
-   "regel": "GE",
-   "x": 1718.2,
-   "y": 376.0,
-   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 16 px"
-  },
-  {
-   "regel": "GE",
-   "x": 1932.1,
-   "y": 533.6,
-   "text": "loses Gleisende, Stück 112 px"
-  },
-  {
-   "regel": "GE",
-   "x": 1929.1,
-   "y": 376.0,
-   "text": "loses Gleisende, Stück 202 px"
   }
  ]
 }

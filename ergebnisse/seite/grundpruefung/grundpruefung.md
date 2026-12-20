@@ -5,7 +5,7 @@
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 1 ↓3 | 6 | · | 2 | · | 1 | 1 ↓5 | 24.0 |
-| basel | 18 ↓66 | **27** (Basis 21) | 4 ↓17 | 7 ↓20 | · | 3 ↓4 | 12 ↓13 | 24.0 |
+| basel | 16 ↓66 | **26** (Basis 21) | 4 ↓17 | 6 ↓20 | · | 3 ↓4 | 9 ↓13 | 24.0 |
 | bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 11 ↓22 | **2** (Basis 1) | 2 ↓12 | **20** (Basis 9) | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
@@ -26,7 +26,7 @@
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 0 ↓2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 2 ↓12 | 4 | **1** (Basis 0) | · | · | 0 ↓1 | **12** (Basis 11) | 24.0 |
+| solothurn | 1 ↓12 | 4 | **1** (Basis 0) | · | · | 0 ↓1 | 11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 4 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -37,7 +37,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **basel** GG: 21 → 27
+- **basel** GG: 21 → 26
   - 1372.1/328.4: zwei Gleise 83 px aufeinander
   - 342.1/581.6: zwei Gleise 22 px aufeinander
   - 444.9/533.6: zwei Gleise 13 px aufeinander
@@ -63,7 +63,6 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 1451.2/533.6: zwei Gleise 54 px aufeinander
   - 705.6/250.3: zwei Gleise 161 px aufeinander
   - 1181.5/581.6: zwei Gleise 38 px aufeinander
-  - 1887.3/304.4: zwei Gleise 27 px aufeinander
   - 1767.2/258.9: zwei Gleise 105 px aufeinander
 - **bern** GW: 1 → 2
   - 813.3/402.8: Knick 120° im Gleis
@@ -101,16 +100,3 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -3234.3/1253.2: Treppe, Versatz 97.3 px
 - **solothurn** GQ: 0 → 1
   - 1428.0/378.8: Querabstand nach dem Knick 1.8 px statt 26.4 px wie davor
-- **solothurn** GE: 11 → 12
-  - 1360.4/458.0: loses Gleisende, Stück 36 px
-  - 1120.6/392.0: loses Gleisende, Stück 13 px
-  - 1377.1/458.0: loses Gleisende, Stück 89 px
-  - 1429.3/392.0: loses Gleisende, Stück 89 px
-  - 840.7/269.6: Gleisende 5.5 px neben einem Gleis (Stoss), Stück 14 px
-  - 941.2/506.0: loses Gleisende, Stück 90 px
-  - 1031.4/482.0: loses Gleisende, Stück 124 px
-  - 1155.6/482.0: loses Gleisende, Stück 124 px
-  - 1159.8/86.0: loses Gleisende, Stück 42 px
-  - 1109.7/86.0: loses Gleisende, Stück 52 px
-  - 824.6/243.4: loses Gleisende, Stück 80 px
-  - 905.0/243.4: loses Gleisende, Stück 80 px

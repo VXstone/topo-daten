@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 34 Enden ausgerichtet, 9 Enden gekürzt
-index.html 3680 KB, 32 Pläne
+index.html 3677 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    F2,MZ                     24.0  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -61,15 +61,21 @@ Hinweis-Abdeckung: 27/57 (Befund < 40 px, ohne G2)
 · wyu2 region_mob                   -                        260.2  dieser Perron?
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
-✓ zcz3 solothurn                    G7,MX,VB2                 18.0  nicht verbunden
-index.html 3687 KB, 33 Pläne
-Topologie-Inventur: offen 204 (Kreuzungen 47, Gleis auf Gleis 20, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 83, Perrons 9), Ausnahmen 1
-index.html 3737 KB, 34 Pläne
+✓ zcz3 solothurn                    G7                        22.4  nicht verbunden
+index.html 3682 KB, 33 Pläne
+Topologie-Inventur: offen 194 (Kreuzungen 42, Gleis auf Gleis 19, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 79, Perrons 9), Ausnahmen 1
+index.html 3730 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      1 Stellen  Topologie offen: 25  Zahlen: vermutlich besser; G7 3→1, GE 8→6, GS 4→2
 region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 5  Zahlen: gleichwertig
 region_mob                   veröffentlicht                      0 Stellen  Topologie offen: 20  Zahlen: vermutlich besser; G2 19→18, G6 3→1
+region_vereina               veröffentlicht                      0 Stellen  Topologie offen: 4  Zahlen: gleichwertig
+region_szu                   veröffentlicht                      1 Stellen  Topologie offen: 12  Zahlen: vermutlich besser; G2 4→3
+basel                        veröffentlicht                      4 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 5→7, GE 12→9, GG 27→26, GP 7→6, GS 19→17, T7 3→2, VB2 14→13, VC1 5→7, VD1 26→25, W53 4→3 (Wunsch-Summe -14)
+bern                         veröffentlicht                      0 Stellen  Topologie offen: 33  Zahlen: gleichwertig
+konolfingen                  veröffentlicht                      0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
+solothurn                    veröffentlicht                      1 Stellen  Topologie offen: 20  Zahlen: vermutlich besser; G7 2→1, GE 12→11, GS 2→1, VB2 4→3
 olten                        bestätigt 2026-11-08                0 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
@@ -79,6 +85,7 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gle
 kerzers                      bestätigt 2026-11-07                5 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                3 Stellen  vermutlich besser  T7 3→2 (Wunsch-Summe -8)
-Regression: 30 Pläne, 8 geändert {'Topologie offen': 2, 'vermutlich besser': 2, 'Fehler? Topologie': 1, 'gleichwertig': 3}
+mob__montreux                veröffentlicht                      0 Stellen  Topologie offen: 4  Zahlen: gleichwertig
+Regression: 30 Pläne, 11 geändert {'Topologie offen': 4, 'falsch': 1, 'vermutlich besser': 2, 'Fehler? Topologie': 1, 'gleichwertig': 3}
 Ausnahmen: 860 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 178, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 374

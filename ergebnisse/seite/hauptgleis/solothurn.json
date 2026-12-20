@@ -1,7 +1,7 @@
 {
  "zaehl": {
   "HT1": 2,
-  "HT2": 1,
+  "HT2": 0,
   "HT3": 0,
   "HT4": 0,
   "HT5": 14,
@@ -22,18 +22,6 @@
    "y": 184.4,
    "text": "OSM-Weiche 630418379 ohne Abzweig im Plan",
    "osm": 630418379
-  },
-  {
-   "regel": "HT2",
-   "x": 834.4,
-   "y": 269.6,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    49565863,
-    49715372,
-    49715373,
-    1273524863
-   ]
   },
   {
    "regel": "HT5",
@@ -173,7 +161,7 @@
  "osm_abgleich": {
   "VA1": 1,
   "VB1": 3,
-  "VB2": 4,
+  "VB2": 3,
   "VD1": 6,
   "VD2": 1
  }
