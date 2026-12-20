@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2026-12-20 17:38 UTC",
- "code_commit": "3ce40e99daac99d62ed54d1a360cade6e1d3cc91",
+ "erzeugt": "2026-12-20 21:32 UTC",
+ "code_commit": "f669db6dbed9b1c0d9d5e13992e928dbe4e825b1",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -73,8 +73,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 56,
-  "ergebnis": 56,
+  "ausgang": 60,
+  "ergebnis": 60,
   "drehung": {},
   "varianten": 1
  },
@@ -88,7 +88,8 @@
   "ecken": 0
  },
  "regeln": {
-  "G2": 3
+  "G3": 2,
+  "G2": 4
  },
  "perrons": {
   "P1": 1
@@ -106,17 +107,19 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "perron_P1": 1,
-  "regel_G2": 3,
+  "regel_G3": 2,
+  "regel_G2": 4,
   "ruhe_treppen": 3,
   "ruhe_ecken": 0,
   "planrand": 0,
   "lage_L3a": 1
  },
- "unruhe": 110,
+ "unruhe": 114,
  "unruhe_teile": {
   "topo_T6": 50,
   "perron_P1": 30,
-  "regel_G2": 6,
+  "regel_G3": 2,
+  "regel_G2": 8,
   "ruhe_treppen": 24
  }
 }

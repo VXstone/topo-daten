@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-20 17:30 UTC",
- "code_commit": "3ce40e99daac99d62ed54d1a360cade6e1d3cc91",
+ "erzeugt": "2026-12-20 21:18 UTC",
+ "code_commit": "f669db6dbed9b1c0d9d5e13992e928dbe4e825b1",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 309,
-  "ergebnis": 101,
+  "ausgang": 341,
+  "ergebnis": 133,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -305,6 +305,7 @@
   "ecken": 1
  },
  "regeln": {
+  "G3": 32,
   "G2": 19,
   "G6": 3
  },
@@ -320,6 +321,7 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
+  "regel_G3": 32,
   "regel_G2": 19,
   "regel_G6": 3,
   "ruhe_treppen": 3,
@@ -328,8 +330,9 @@
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 125,
+ "unruhe": 157,
  "unruhe_teile": {
+  "regel_G3": 32,
   "regel_G2": 38,
   "regel_G6": 9,
   "ruhe_treppen": 24,
@@ -349,9 +352,10 @@
   },
   "topologie_offen": {},
   "neu": {
+   "regel_G3": 32,
    "lage_L3a": 11
   },
-  "unruhe": 125,
-  "unruhe_basis": 777
+  "unruhe": 157,
+  "unruhe_basis": 809
  }
 }

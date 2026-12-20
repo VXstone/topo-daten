@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-20 17:38 UTC",
- "code_commit": "3ce40e99daac99d62ed54d1a360cade6e1d3cc91",
+ "erzeugt": "2026-12-20 21:33 UTC",
+ "code_commit": "f669db6dbed9b1c0d9d5e13992e928dbe4e825b1",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -51,12 +51,6 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "vereina_sud": {
    "name": "Vereina Süd",
    "ok": true,
@@ -65,6 +59,12 @@
   },
   "vereina_nord": {
    "name": "Vereina Nord",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -79,8 +79,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 69,
-  "ergebnis": 35,
+  "ausgang": 81,
+  "ergebnis": 47,
   "drehung": {
    "Klosters Platz": 0,
    "Sagliains": 0
@@ -95,6 +95,7 @@
   "ecken": 2
  },
  "regeln": {
+  "G3": 12,
   "G2": 2,
   "G8": 1
  },
@@ -110,6 +111,7 @@
   "verk_S1": 0,
   "verk_S2": 2,
   "verk_S3": 0,
+  "regel_G3": 12,
   "regel_G2": 2,
   "regel_G8": 1,
   "ruhe_treppen": 2,
@@ -118,9 +120,10 @@
   "lage_L3a": 1,
   "lage_L3": 1
  },
- "unruhe": 151,
+ "unruhe": 163,
  "unruhe_teile": {
   "verk_S2": 100,
+  "regel_G3": 12,
   "regel_G2": 4,
   "regel_G8": 3,
   "ruhe_treppen": 16,
@@ -139,9 +142,10 @@
   },
   "topologie_offen": {},
   "neu": {
+   "regel_G3": 12,
    "lage_L3a": 1
   },
-  "unruhe": 151,
-  "unruhe_basis": 79
+  "unruhe": 163,
+  "unruhe_basis": 91
  }
 }
