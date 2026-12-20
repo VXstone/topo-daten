@@ -1250,6 +1250,7 @@ if os.path.exists(_OSM_F):
         t_ = w_["tags"].get("tunnel") in ("yes", "building_passage")
         for n_ in (w_["nodes"][0], w_["nodes"][-1]): _tw[n_].add(t_)
     _PORTALE_OSM = [_P[n_] for n_, v_ in _tw.items() if v_ == {True, False} and n_ in _P]
+    _WEICHEN_OSM = {e_["id"] for e_ in _D if e_["type"] == "node" and (e_.get("tags") or {}).get("railway") == "switch"}
     # Portalbreite aus OSM (6.11.2026, Hinweis gx6s, Vereina Süd: Streckengleis und zwei Nebengleise verlassen den Tunnel):
     # Gleisenden mit Tunnelwechsel inkl. Nebengleise, zu Portalen zusammengefasst (Kette < 60 m)
     _twa = collections.defaultdict(set)
@@ -1299,8 +1300,25 @@ if os.path.exists(_OSM_F):
             q_ = ln.interpolate(t_); return any(math.dist((q_.x, q_.y), pp_) < 150 for pp_ in _PORTALE_OSM)
         # kurze Stücke (< 400 m) nur, wenn sie Fortsetzung eines Tunnels aus dem Bahnhof sind (914 Sagliains Sasslatsch –
         # Sasslatsch: Portal vor dem Einmünden in die Linie nach Susch)
+        # Bahnhofkopf im Tunnel (REGELN 2.5, T0 20.12.2026, Daniel zum Eppenberg: «bei Däniken ein Portal und bei der Wöschnau
+        # eines … dazwischen zwei zu viel»): ein kurzes Tunnelstück (< 1 km) mit zwei echten Portalen, eines höchstens 500 m vor
+        # dem Bahnhof am Streckenende, auf dessen Tunnel-Ways mitten drin (≥ 30 m von beiden Portalen) Weichen liegen, gehört
+        # zum Bahnhofkopf (Tunnel Aarau West, Linien 649/650) – kein
+        # Portalpaar auf der freien Strecke; der Bahnhofplan zeigt ihn. Betriebspunkte im Tunnel (Vereina) enden ohne echtes
+        # Portal, Spurwechsel in langen Tunneln (Hauenstein-Basistunnel) bleiben, wie sie sind.
+        def _weiche_drin(a_, b_):
+            for w_ in _R:
+                if w_["tags"].get("tunnel") not in ("yes", "building_passage") or w_["tags"].get("service"): continue
+                if not _tunnel_hier(w_, rid): continue
+                for n_ in w_["nodes"]:
+                    if n_ in _WEICHEN_OSM and n_ in _P:
+                        if ln.distance(_Ptg(_P[n_])) > 60: continue
+                        t_ = ln.project(_Ptg(_P[n_]))
+                        if a_ + 30 < t_ < b_ - 30: return True
+            return False
         TUN[rid] = [((a_ / ln.length) if _echt(a_) else -1.0, (b_ / ln.length) if _echt(b_) else 2.0, wa_, wb_)
-                    for a_, b_, wa_, wb_ in mg if b_ - a_ > 400 or (b_ - a_ > 60 and (_echt(a_) != _echt(b_)))]
+                    for a_, b_, wa_, wb_ in mg if (b_ - a_ > 400 or (b_ - a_ > 60 and (_echt(a_) != _echt(b_))))
+                    and not (_echt(a_) and _echt(b_) and b_ - a_ < 1000 and min(a_, ln.length - b_) < 500 and _weiche_drin(a_, b_))]
         for a_, b_, *_ in mg:
             for t_ in (a_, b_):
                 if _echt(t_): _PORTAL_K[(rid, round(t_ / ln.length, 5))] = _gleise_am_portal(ln.interpolate(t_))
