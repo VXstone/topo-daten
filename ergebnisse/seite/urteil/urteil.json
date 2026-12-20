@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 181 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 basel, SP3 olten)",
+ "zusammenfassung": "Topologie offen 181 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 basel, SP3 olten, SP3 region)",
  "seit": "f0b28ce",
  "geeicht": [
   "GE",
@@ -168,7 +168,7 @@
   "basel": true,
   "aarau": true,
   "bern": false,
-  "ins": true,
+  "ins": false,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
@@ -501,6 +501,11 @@
    "sperre": "SP3",
    "plan": "olten",
    "text": "Handlinien gezeichnet 97→98"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "region",
+   "text": "Handlinien gezeichnet 101→102"
   }
  ],
  "sp_freigegeben": [],
