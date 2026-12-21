@@ -422,13 +422,27 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
                         L_ = np.linalg.norm(c_["T"]); a_ = math.atan2(s_ * c_["T"][1], s_ * c_["T"][0]) + math.radians(d_)
                         c_["T"] = s_ * L_ * np.array([math.cos(a_), math.sin(a_)])
             if done: break
+    # REGELN 4.5 (T0 Parallel 21.12., Daniel wzk4 Sagliains Nord – Sasslatsch «S-Kurve/Schlenker»): endet eine Kette an einem
+    # Knotenbahnhof mit mehreren Gleisen, liegt nicht die Mitte des Bündels auf der Kettenachse, sondern das Gleis der Linie,
+    # die auch beim Nachbarbahnhof der Kette ankommt (genau ein Gleis dieser Linie im Bündel) – die inneren Bahnhöfe legen ihr
+    # durchgehendes Gleis auf die Achse (gerade_kette), mit der Bündelmitte entstand ein halber Gleisabstand Versatz.
+    # Lage auto.kette_gleis (Standard an). Gilt in der Ausgleichsrechnung der Knoten und in place().
+    def port_gleis(n, k, nb):
+        a_ = anc(k, n)
+        if not P.get("kette_gleis", True) or a_ is None or n in inner or len(a_.get("pts") or []) < 2: return port(n, k)
+        rf_ = a_.get("refs") or []
+        b_ = anc(k, nb) if nb in inner else None
+        if len(rf_) != len(a_["pts"]) or b_ is None: return port(n, k)
+        kand = [r_ for r_ in set(rf_) if r_ and rf_.count(r_) == 1 and r_ in (b_.get("refs") or [])]
+        if len(kand) != 1: return port(n, k)
+        return rotv(np.array(a_["pts"][rf_.index(kand[0])], float), rot.get(n, 0))
     hidx = {n: i for i, n in enumerate(hubs)}
     KG = float(np.median([np.linalg.norm(ch["T"]) / max(1.0, np.linalg.norm(geo[ch["seq"][-1]] - geo[ch["seq"][0]])) for ch in chains]))
     def solve(extra):
         rows, rhs = [], []
         for ch in chains:
             a, b = ch["seq"][0], ch["seq"][-1]
-            oa, ob = port(a, ch["ks"][0]), port(b, ch["ks"][-1])
+            oa, ob = port_gleis(a, ch["ks"][0], ch["seq"][1]), port_gleis(b, ch["ks"][-1], ch["seq"][-2])
             w_ = ch.get("w", 1.0)
             for c in range(2):
                 r = np.zeros(2 * len(hubs)); r[2 * hidx[b] + c] += w_; r[2 * hidx[a] + c] -= w_
@@ -445,7 +459,7 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         pos = dict(hp); _qn = {}
         for ch in chains:
             a, b = ch["seq"][0], ch["seq"][-1]
-            A = hp[a] + port(a, ch["ks"][0]); B = hp[b] + port(b, ch["ks"][-1])
+            A = hp[a] + port_gleis(a, ch["ks"][0], ch["seq"][1]); B = hp[b] + port_gleis(b, ch["ks"][-1], ch["seq"][-2])
             # REGELN 4.12: Kette ab der Weiche eines seitlichen Abgangs, wenn der Abgangswinkel dann in den Grenzen liegt
             for j_, h_ in ((0, a), (-1, b)):
                 a_ = anc(ch["ks"][j_], h_)

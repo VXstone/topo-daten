@@ -101,7 +101,14 @@ while besser and time.time() - t0 < MAXS and runde < 4:
             v = dict(best); v[n] = ((best[n] + d + 180) % 360) - 180
             u, k = bewerten(v)
             proto.append(dict(schritt=f"{n} {d:+d}", drehung={n: v[n]}, unruhe=u, kennzahlen=k))
-            if u is not None and u <= best_u - MINGEWINN and (kand is None or u < kand[1]): kand = (v, u, k)
+            # Mindestgewinn gegen die Ausgangslage, nicht gegen jeden Zwischenstand (T0 Parallel 21.12., Vereina: nach
+            # Klosters +30 war die bessere Lage Klosters 0 / Sagliains 0 mit 4 Punkten Gewinn gesperrt – Region kippte 60°)
+            # Gleichstand: die Drehung näher an der Ausgangslage (Geografie), dann näher bei 0° (waagrecht) – sonst entschied
+            # die Reihenfolge der Suche (Vereina: Klosters 0° und 60° gleich ruhig, die Region kippte)
+            _ab = lambda w_: (abs(((w_ - auto_.get(n, 0) + 180) % 360) - 180), abs(((w_ + 180) % 360) - 180))
+            if u is None or u > u0 - MINGEWINN: continue
+            if (u < best_u or (u == best_u and _ab(v[n]) < _ab(best[n]))) and \
+                    (kand is None or u < kand[1] or (u == kand[1] and _ab(v[n]) < _ab(kand[0][n]))): kand = (v, u, k)
         if kand:
             print(f"  {n}: {best[n]} -> {kand[0][n]}  Unruhe {best_u} -> {kand[1]}")
             best, best_u, best_k = kand; besser = True

@@ -1561,9 +1561,15 @@ for n, (L, Rr) in at.items():
     # nur wenn auf der anderen Seite ein Gleis derselben Linie weiterläuft (Glion 121 → 122: keine 121 → keine Strafe)
     _refs_l = {a["tags"].get("ref") for a in fl if not a["tags"].get("service")}
     _refs_r = {b["tags"].get("ref") for b in fr if not b["tags"].get("service")}
-    _lm = lambda a, b: _lf if (a["tags"].get("ref") and b["tags"].get("ref") and a["tags"].get("ref") != b["tags"].get("ref")
-                               and not a["tags"].get("service") and not b["tags"].get("service")
-                               and ((a["tags"].get("ref") and a["tags"]["ref"] in _refs_r) or (b["tags"].get("ref") and b["tags"]["ref"] in _refs_l))) else 0
+    def _lm(a, b):
+        ra, rb = a["tags"].get("ref"), b["tags"].get("ref")
+        if a["tags"].get("service") or b["tags"].get("service"): return 0
+        if ra and rb and ra != rb and (ra in _refs_r or rb in _refs_l): return _lf
+        # T0 Parallel (21.12., Selfranga Süd 2y7k): ein Streckengleis ohne Liniennummer setzt eine Linie nicht fort, wenn auf
+        # seiner Seite ein Gleis dieser Linie ankommt (Autoverlad vs. 910 – die 910 läuft geradeaus weiter, REGELN 1.4/2.15)
+        if rb and not ra and rb in _refs_l: return _lf
+        if ra and not rb and ra in _refs_r: return _lf
+        return 0
     pairs = sorted(((abs(dir_at(a, 1) - dir_at(b, 0)) + (0 if a["way"] == b["way"] else CFG.get("way_pen", 0.06)) + _xo(a) + _xo(b) + _hm(a, b) + _lm(a, b)
                      - (10 if (a["id"], b["id"]) in FW_PAARE else 0), a["id"], b["id"])
                     for a in fl for b in fr))
@@ -2059,8 +2065,11 @@ if CFG.get("randzone", False):
                         r0, r1 = min(x["s0"] for x in rand_), max(x["s1"] for x in rand_)
                         if _rz_belegt(t_, r0, r1, (mv,)): continue                     # Zielebene am Rand frei
                         # Zwischenebenen auf der Länge der Schräge frei (Ende eines Nebengleises an ihrem Anfang erlaubt)
-                        _z = [o for l_ in zw if l_ != t_ for o in _rz_belegt(l_, g_["s0"], g_["s1"], (mv,))
-                              if min(o["s1"], g_["s1"]) - max(o["s0"], g_["s0"]) > 1]
+                        # T0 Parallel (21.12., Selfranga 2y7k/ofi3): «am Anfang» heisst wie bei der Zielebene bis 15 m in die
+                        # Schräge hinein – sonst rückte statt des kürzeren Gleises die Strecke (910 stieg ohne Weiche zwei Ebenen)
+                        _anf = (lambda o: o["s1"] <= g_["s0"] + 15) if _hi else (lambda o: o["s0"] >= g_["s1"] - 15)
+                        _zw_all = [o for l_ in zw if l_ != t_ for o in _rz_belegt(l_, g_["s0"], g_["s1"], (mv,))]
+                        _z = [o for o in _zw_all if min(o["s1"], g_["s1"]) - max(o["s0"], g_["s0"]) > 1 and not _anf(o)]
                         # Zielebene: nur ein Gleis, das am inneren Ende der Schräge endet (Selfranga: Abstellgleis)
                         _zt = [o for o in _rz_belegt(t_, g_["s0"], g_["s1"], (mv,))
                                if ((o["s1"] > g_["s0"] + 15) if _hi else (o["s0"] < g_["s1"] - 15))]
@@ -2068,6 +2077,7 @@ if CFG.get("randzone", False):
                         g_["flat"] = False
                         # Schräge am inneren Ende verankern, gleich hinter dem Ende eines Gleises auf der Zielebene
                         _ende = [o["s1"] if _hi else o["s0"] for o in _rz_belegt(t_, g_["s0"], g_["s1"], (mv,))]
+                        _ende += [o["s1"] if _hi else o["s0"] for o in _zw_all if _anf(o)]   # Schräge erst hinter diesen Enden
                         g_["rz_s"] = (max([g_["s0"]] + _ende) if _hi else min([g_["s1"]] + _ende))
                         g_["rz_hi"] = _hi
                         # beginnt am inneren Knoten schon eine Schräge in dieselbe Richtung (Gleiswechsel), liegt die
