@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)
+Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 4 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -37,8 +37,8 @@ Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsc
 |---|---|---|---|
 | bern | 32 | 4 | 0 |
 | basel | 29 | 1 | 0 |
-| region | 26 | 2 | 0 |
-| region_mob | 20 | 1 | 0 |
+| region | 28 | 2 | 0 |
+| region_mob | 22 | 1 | 0 |
 | solothurn | 20 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |

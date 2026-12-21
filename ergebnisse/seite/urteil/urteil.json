@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 4 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)",
  "seit": "3783681",
  "geeicht": [
   "GE",
@@ -46,12 +46,12 @@
    "falsch": 0
   },
   "region": {
-   "offen": 26,
+   "offen": 28,
    "ungeeicht": 2,
    "falsch": 0
   },
   "region_mob": {
-   "offen": 20,
+   "offen": 22,
    "ungeeicht": 1,
    "falsch": 0
   },
@@ -267,7 +267,48 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [],
+ "neu_pins": [
+  {
+   "schluessel": "pin:b6krbwphgnzf8zb7nj5h",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel b6kr: MOB: Kreuzungsgleis vor dem Tunnel, gezeichnet in den Tunnel hinein",
+   "x": 24.6,
+   "y": -2155.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:w40si1n4ggqf8rfojad7",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel w40s: Aarau: Weiche noch vor dem Tunnel?",
+   "x": 3123.2,
+   "y": -437.1,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "pin:g4pn98zjta9o2zknei96",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Portale",
+   "text": "Hinweis Daniel g4pn: Aarau: doppeltes Tunnelportal für die unteren beiden Gleise",
+   "x": 3132,
+   "y": -483,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "pin:nf2jirmwkh6b9vtbei2h",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Perrons",
+   "text": "Hinweis Daniel nf2j: Montreux: falsches Mittelperron? (wie 0pe2)",
+   "x": -4259,
+   "y": 2942.5,
+   "bahnhof": "montreux"
+  }
+ ],
  "behoben": [],
  "sperre_sp": [
   {

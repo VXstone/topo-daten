@@ -63,8 +63,8 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MQ                     21.4  nicht verbunden
 index.html 3688 KB, 33 Pläne
-Topologie-Inventur: offen 215 (Kreuzungen 45, Gleis auf Gleis 20, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 82, Portale 14, Perrons 9), Ausnahmen 1
-index.html 3741 KB, 34 Pläne
+Topologie-Inventur: offen 219 (Kreuzungen 45, Gleis auf Gleis 20, Weichen-Orte 6, Fahrwege wie OSM 41, lose Enden 82, Portale 15, Perrons 10), Ausnahmen 1
+index.html 3742 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region_vereina               veröffentlicht                     12 Stellen  Topologie offen: 4  Zahlen: schlechter?; G2 2→1, GQ 0→1, W53 3→2 (Wunsch-Summe -6)
@@ -74,9 +74,7 @@ olten_hammer                 bestätigt 2026-11-07                1 Stellen  ver
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
 zofingen                     bestätigt 2026-11-08                1 Stellen  gleichwertig  
 ins                          Archivbeginn (Abnahme 2026-10-26)    0 Stellen  gleichwertig  
-kerzers                      bestätigt 2026-11-07                0 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                0 Stellen  gleichwertig  
-murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
 Regression: 30 Pläne, 6 geändert {'Topologie offen': 3, 'vermutlich besser': 1, 'Fehler? Topologie': 1, 'gleichwertig': 1}
 Ausnahmen: 859 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 18 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
