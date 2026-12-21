@@ -17,26 +17,26 @@
   "Gleis 12 West OSM 3 / Plan 0  ABWEICHUNG",
   "fehlt im Plan: 220 Gümmenen (edge y86 x229)",
   "fehlt im Plan: 220 None (side y86 x229)",
-  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
+  "fehlt im Plan: 220 Gümmenen (side y-6 x561)",
   "Gleis 13 West OSM 3 / Plan 0  ABWEICHUNG",
   "fehlt im Plan: 220 Gümmenen (edge y110 x229)",
-  "fehlt im Plan: 220 None (side y102 x242)",
+  "fehlt im Plan: 220 None (side y102 x247)",
   "fehlt im Plan: 220 Gümmenen (side y12 x559)",
   "Abgang 220 Gümmenen (edge y110 x229): ABWEICHUNG",
   "fehlt im Plan: 450 Langenthal (edge y158 x1871)",
   "fehlt im Plan: 220 Gümmenen (side y12 x559)",
   "Abgang 220 Gümmenen (edge y86 x229): ABWEICHUNG",
   "fehlt im Plan: 450 Langenthal (edge y158 x1871)",
-  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
+  "fehlt im Plan: 220 Gümmenen (side y-6 x561)",
   "Abgang 250 Düdingen (edge y379 x229): ABWEICHUNG",
   "fehlt im Plan: 450 Langenthal (edge y206 x1871)",
   "fehlt im Plan: 250 Düdingen (edge y403 x229)",
   "Abgang 450 Langenthal (edge y158 x1871): ABWEICHUNG",
   "fehlt im Plan: 220 Gümmenen (edge y110 x229)",
   "fehlt im Plan: 220 Gümmenen (edge y86 x229)",
-  "fehlt im Plan: 220 None (side y102 x242)",
+  "fehlt im Plan: 220 None (side y102 x247)",
   "fehlt im Plan: 220 None (side y86 x229)",
-  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
+  "fehlt im Plan: 220 Gümmenen (side y-6 x561)",
   "fehlt im Plan: 220 Gümmenen (side y12 x559)",
   "Abgang 450 Langenthal (edge y182 x1871): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y403 x229)",
@@ -45,16 +45,16 @@
   "Abgang 250 Düdingen (edge y403 x229): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y379 x229)",
   "fehlt im Plan: 450 Langenthal (edge y182 x1871)",
-  "Abgang 220 None (side y102 x242): ABWEICHUNG",
+  "Abgang 220 None (side y102 x247): ABWEICHUNG",
   "fehlt im Plan: 220 Gümmenen (side y12 x559)",
   "Abgang 220 None (side y86 x229): ABWEICHUNG",
-  "fehlt im Plan: 220 Gümmenen (side y2 x581)",
-  "Abgang 220 Gümmenen (side y2 x581): ABWEICHUNG",
+  "fehlt im Plan: 220 Gümmenen (side y-6 x561)",
+  "Abgang 220 Gümmenen (side y-6 x561): ABWEICHUNG",
   "fehlt im Plan: 450 Langenthal (edge y158 x1871)",
   "fehlt im Plan: 220 None (side y86 x229)",
   "Abgang 220 Gümmenen (side y12 x559): ABWEICHUNG",
   "fehlt im Plan: 450 Langenthal (edge y158 x1871)",
-  "fehlt im Plan: 220 None (side y102 x242)"
+  "fehlt im Plan: 220 None (side y102 x247)"
  ],
  "regeln": [
   {
@@ -115,17 +115,17 @@
   },
   {
    "regel": "G2",
-   "x": 250.5,
-   "y": 86.0,
-   "bahnhof": null,
-   "text": "Weiche ohne Ausrundung (60°)"
-  },
-  {
-   "regel": "G2",
    "x": 595.2,
    "y": 103.3,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (45°)"
+  },
+  {
+   "regel": "G2",
+   "x": 853.8,
+   "y": 119.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (29°)"
   },
   {
    "regel": "G6",
@@ -178,6 +178,20 @@
   },
   {
    "regel": "G7",
+   "x": 250.5,
+   "y": 86.0,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 5.0 px"
+  },
+  {
+   "regel": "G7",
+   "x": 559.3,
+   "y": 11.9,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 16.4 px"
+  },
+  {
+   "regel": "G7",
    "x": 527.0,
    "y": 8.0,
    "bahnhof": null,
@@ -189,13 +203,6 @@
    "y": 16.1,
    "bahnhof": null,
    "text": "Gleisende nicht angebunden, nächstes Gleis 5.0 px"
-  },
-  {
-   "regel": "G8",
-   "x": 848.1,
-   "y": 111.3,
-   "bahnhof": null,
-   "text": "Gleise 14 px deckungsgleich"
   }
  ],
  "planrand": [
@@ -308,7 +315,7 @@
   },
   {
    "regel": "Z2",
-   "x": 241.7,
+   "x": 246.9,
    "y": 102.2,
    "text": "Abgang Linie 220 ohne Richtungsort",
    "way": 52284741
@@ -448,9 +455,9 @@
   },
   {
    "regel": "A1",
-   "x": 269.8,
-   "y": 53.5,
-   "text": "zwei Gleise nur 19.5 px auseinander über 98 px (Grenze 20 px)"
+   "x": 536.7,
+   "y": -47.7,
+   "text": "zwei Gleise nur 10.3 px auseinander über 96 px (Grenze 20 px)"
   }
  ],
  "ruhe": [
@@ -491,8 +498,7 @@
   "topo_F": 2,
   "regel_G2": 10,
   "regel_G6": 5,
-  "regel_G7": 4,
-  "regel_G8": 1,
+  "regel_G7": 6,
   "netz_T10": 4,
   "netz_D11": 12,
   "netz_Z2": 2,
@@ -501,8 +507,8 @@
   "netz_W1": 3,
   "netz_F10": 1,
   "netz_A1": 6,
-  "boegen_pax": 54,
-  "boegen_alle": 183,
+  "boegen_pax": 55,
+  "boegen_alle": 184,
   "ruhe_treppen": 3,
   "ruhe_ecken": 0,
   "randabstand": 0

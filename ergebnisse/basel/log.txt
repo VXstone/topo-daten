@@ -20,6 +20,8 @@ Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perro
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+R5b Abgang Way 1304230210: Ebene bis x 1642 belegt, Kreuzungsort nicht verschoben
+R5b Abgang-Kreuzort: [(102315425, 1654, 1670)] []
 chains 43 lanes 24 segs 246 W 2110 H 736
 
 $ spurplan_warp.py basel
@@ -30,6 +32,7 @@ $ spurplan_schema.py --src basel.json --hauptgleise
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perrons
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
+R5b Abgang-Kreuzort: [(102315425, 1784, 1798), (1304230211, 1784, 1798)] []
 chains 43 lanes 24 segs 246 W 2244 H 736
 
 $ spurplan_warp.py basel
@@ -41,13 +44,13 @@ Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perro
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+R5b Abgang-Kreuzort: [(102315425, 1741, 1754), (1304230211, 1741, 1754)] []
 chains 43 lanes 24 segs 246 W 2200 H 736
 
 $ spurplan_check.py --src basel.json --out /tmp/spurplan_lauf/_check_basel.svg --hauptgleise
-Perrons
-R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
-G6: 1 Überstand(e) vor Ausrundung gekürzt
+ vor Ausrundung gekürzt
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+R5b Abgang-Kreuzort: [(102315425, 1741, 1754), (1304230211, 1741, 1754)] []
 chains 43 lanes 24 segs 246 W 2200 H 736
 Befunde: {'A': 2, 'B': 30, 'F': 1}
 eindeutig: {'A': 2, 'B': 30, 'F': 1}
@@ -90,6 +93,7 @@ Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 111 Weichen, 97 Perro
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+R5b Abgang-Kreuzort: [(102315425, 1741, 1754), (1304230211, 1741, 1754)] []
 chains 43 lanes 24 segs 246 W 2200 H 735
 
 Verbindungsprüfung basel: 0 Perrongleise, 8 Abgänge (Personenverkehr)
@@ -104,7 +108,7 @@ Verbindungsprüfung basel: 0 Perrongleise, 8 Abgänge (Personenverkehr)
         fehlt im Plan: 230 Delémont (edge y606 x2055)
         fehlt im Plan: 511 Pratteln (side y526 x1824)
   Abgang 230 Delémont (edge y630 x2055): ok (2 Ziele)
-  Abgang 500 Sissach (side y304 x1741): ok (0 Ziele)
+  Abgang 500 Sissach (side y297 x1759): ok (0 Ziele)
   Abgang 511 Pratteln (side y368 x1732): ABWEICHUNG
         fehlt im Plan: 510 Basel St. Johann (edge y582 x230)
   Abgang 511 Pratteln (side y526 x1824): ABWEICHUNG
@@ -112,11 +116,10 @@ Verbindungsprüfung basel: 0 Perrongleise, 8 Abgänge (Personenverkehr)
         fehlt im Plan: 510 Basel St. Johann (edge y606 x230)
   Abgang 500 Sissach (side y249 x1731): ok (0 Ziele)
 → 5 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 5
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 4
    x859 y280  60°
    x1617 y184  37°
    x1727 y256  36°
-   x1741 y304  60°
    x1818 y232  37°
 
 Netzprüfung basel: {'A1': 4, 'D11': 11, 'T10': 1, 'W2': 5}; Durchfahrgleise 1

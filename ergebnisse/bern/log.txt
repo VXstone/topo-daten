@@ -12,6 +12,7 @@ $ spurplan_schema.py --src bern.json --nowarp --hauptgleise
 Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
 G6: 5 Überstand(e) vor Ausrundung gekürzt
+R5b Abgang-Kreuzort: [(65599797, 802, 800)] []
 T4 automatisch: Way 64686676 über 2 Gleis(e) bei (774,-10)
 T4 automatisch: Way 64778516 über 1 Gleis(e) bei (1390,158)
 T4 automatisch: Way 65596813 über 4 Gleis(e) bei (774,-10)
@@ -36,9 +37,12 @@ Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
 G6: 4 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+R5b Abgang-Kreuzort: [(52284741, 237, 242), (65596812, 579, 566)] []
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (560,49)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (607,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (539,13)
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 847,254
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 864,254
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 861,158
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
@@ -56,11 +60,14 @@ Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
 G6: 5 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+R5b Abgang-Kreuzort: [(52284741, 237, 242), (65596812, 581, 565)] []
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
-Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
-Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 849,110
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,110
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 848,254
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 864,254
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 862,158
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
@@ -70,15 +77,17 @@ Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 640,571
 chains 41 lanes 22 segs 244 W 2077 H 676
 
 $ spurplan_check.py --src bern.json --out /tmp/spurplan_lauf/_check_bern.svg --hauptgleise
-ichen, 44 Perrons
-R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
+e', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
 G6: 5 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+R5b Abgang-Kreuzort: [(52284741, 237, 242), (65596812, 581, 565)] []
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
-Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
-Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,111
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 849,110
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,110
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 848,254
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 864,254
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 862,158
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
@@ -112,11 +121,14 @@ Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 118 Weichen, 44 Perrons
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 13, 18, 2535, 2882), ('randstueck', 6, 17, 2544, 2882), ('randstueck', 5, 16, 2605, 2882), ('kette', 0, 6, 1132, 1417), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605), ('kette', 5, 2, 2227, 2605), ('kette', 2, 5, 2227, 2605)]
 G6: 5 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+R5b Abgang-Kreuzort: [(52284741, 237, 242), (65596812, 581, 565)] []
 T4 automatisch: Way 64686676 über 3 Gleis(e) bei (561,51)
 T4 automatisch: Way 64686676 über 6 Gleis(e) bei (608,110)
 T4 automatisch: Way 64686689 über 4 Gleis(e) bei (538,12)
 Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 849,110
 Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 848,110
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 848,254
+Portal an OSM-Stelle: Tunnel-Way 67736425 (3 Gleis/e) bei 868,254
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 862,158
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 820,206
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 849,207
@@ -131,11 +143,11 @@ Verbindungsprüfung bern: 3 Perrongleise, 13 Abgänge (Personenverkehr)
   Gleis 12 West OSM 3 / Plan 0  ABWEICHUNG
         fehlt im Plan: 220 Gümmenen (edge y86 x229)
         fehlt im Plan: 220 None (side y86 x229)
-        fehlt im Plan: 220 Gümmenen (side y2 x581)
+        fehlt im Plan: 220 Gümmenen (side y-6 x561)
   Gleis 12 Ost  OSM 1 / Plan 1  ok
   Gleis 13 West OSM 3 / Plan 0  ABWEICHUNG
         fehlt im Plan: 220 Gümmenen (edge y110 x229)
-        fehlt im Plan: 220 None (side y102 x242)
+        fehlt im Plan: 220 None (side y102 x247)
         fehlt im Plan: 220 Gümmenen (side y12 x559)
   Gleis 13 Ost  OSM 1 / Plan 1  ok
   Abgang 220 Gümmenen (edge y110 x229): ABWEICHUNG
@@ -143,16 +155,16 @@ Verbindungsprüfung bern: 3 Perrongleise, 13 Abgänge (Personenverkehr)
         fehlt im Plan: 220 Gümmenen (side y12 x559)
   Abgang 220 Gümmenen (edge y86 x229): ABWEICHUNG
         fehlt im Plan: 450 Langenthal (edge y158 x1871)
-        fehlt im Plan: 220 Gümmenen (side y2 x581)
+        fehlt im Plan: 220 Gümmenen (side y-6 x561)
   Abgang 250 Düdingen (edge y379 x229): ABWEICHUNG
         fehlt im Plan: 450 Langenthal (edge y206 x1871)
         fehlt im Plan: 250 Düdingen (edge y403 x229)
   Abgang 450 Langenthal (edge y158 x1871): ABWEICHUNG
         fehlt im Plan: 220 Gümmenen (edge y110 x229)
         fehlt im Plan: 220 Gümmenen (edge y86 x229)
-        fehlt im Plan: 220 None (side y102 x242)
+        fehlt im Plan: 220 None (side y102 x247)
         fehlt im Plan: 220 None (side y86 x229)
-        fehlt im Plan: 220 Gümmenen (side y2 x581)
+        fehlt im Plan: 220 Gümmenen (side y-6 x561)
         fehlt im Plan: 220 Gümmenen (side y12 x559)
   Abgang 450 Langenthal (edge y182 x1871): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y403 x229)
@@ -167,20 +179,19 @@ Verbindungsprüfung bern: 3 Perrongleise, 13 Abgänge (Personenverkehr)
         fehlt im Plan: 450 Langenthal (edge y182 x1871)
   Abgang None Lyss (edge y427 x229) Hinweis: Plan grün nach 450 Langenthal (edge y206 x1871), in OSM nur über Nebengleis (siding)
   Abgang None Lyss (edge y427 x229): ok (1 Ziele)
-  Abgang 220 None (side y102 x242): ABWEICHUNG
+  Abgang 220 None (side y102 x247): ABWEICHUNG
         fehlt im Plan: 220 Gümmenen (side y12 x559)
   Abgang 220 None (side y86 x229): ABWEICHUNG
-        fehlt im Plan: 220 Gümmenen (side y2 x581)
-  Abgang 220 Gümmenen (side y2 x581): ABWEICHUNG
+        fehlt im Plan: 220 Gümmenen (side y-6 x561)
+  Abgang 220 Gümmenen (side y-6 x561): ABWEICHUNG
         fehlt im Plan: 450 Langenthal (edge y158 x1871)
         fehlt im Plan: 220 None (side y86 x229)
   Abgang 220 Gümmenen (side y12 x559): ABWEICHUNG
         fehlt im Plan: 450 Langenthal (edge y158 x1871)
-        fehlt im Plan: 220 None (side y102 x242)
+        fehlt im Plan: 220 None (side y102 x247)
 → 13 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 11
    x228 y86  60°
-   x250 y86  60°
    x289 y379  37°
    x504 y403  37°
    x563 y51  55°
@@ -192,7 +203,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
    x1264 y291  37°
    x1264 y427  36°
 
-94068988)
+4068988)
   D11  x=730.0 y=158.0  Gleisnummer 12 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=730.0 y=291.2  Gleisnummer 9 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=730.0 y=206.0  Gleisnummer 10 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
@@ -205,7 +216,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
   D11  x=None y=None  OSM-Perron ref B hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref BNKF hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref F hat keine gleichnamige Gleisnummer im Plan
-  Z2   x=241.7 y=102.2  Abgang Linie 220 ohne Richtungsort  (way 52284741)
+  Z2   x=246.9 y=102.2  Abgang Linie 220 ohne Richtungsort  (way 52284741)
   Z2   x=228.5 y=86.0  Abgang Linie 220 ohne Richtungsort  (way 56651949)
   W2   x=1330.6 y=212.6  S-Kurve in der Mitte unter 90° (steiler oder flacher als 60°)
   W2   x=423.5 y=158.0  S-Kurve in der Mitte unter 103° (steiler oder flacher als 60°)
@@ -228,4 +239,4 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 12
   A1   x=828.2 y=570.8  zwei Gleise nur 9.6 px auseinander über 14 px (Grenze 20 px)
   A1   x=347.5 y=459.9  zwei Gleise nur 5.9 px auseinander über 69 px (Grenze 20 px)
   A1   x=538.8 y=12.9  zwei Gleise nur 18.2 px auseinander über 19 px (Grenze 20 px)
-  A1   x=269.8 y=53.5  zwei Gleise nur 19.5 px auseinander über 98 px (Grenze 20 px)
+  A1   x=536.7 y=-47.7  zwei Gleise nur 10.3 px auseinander über 96 px (Grenze 20 px)
