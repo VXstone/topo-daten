@@ -232,20 +232,35 @@ jobs:
           git diff --cached --quiet && { echo "Register unverändert"; exit 0; }
           git commit -qm "Bahnhofregister (Workflow seite, ${{ github.sha }})"
           git push -q origin register-upd:main || { sleep 15; git fetch -q origin main && git rebase -q origin/main && git push -q origin register-upd:main; } || echo "Register nicht gepusht (main bewegt) – nächster Lauf"
+      # 21.12.2026 (Daniel: «statt run failed ein Lauf im Modus Handprüfung; fail nur für Topologie erfunden oder sehr Hartes»):
+      # Sperren VR/G0/HT/AS enden als Warnung «Handprüfung» (grüner Lauf, keine Mail) – Claude zeigt Daniel das Bild, er entscheidet.
+      # Rot nur noch: Selbsttest einer Prüfung kaputt, Absturz (Traceback) oder AS-FALSCH «HT2 … nicht verbunden» (Verbindung, die es in OSM
+      # gar nicht gibt = Topologie erfunden). REGELN Kopf «AS».
       - name: Sperre VR – Plan aus Code älter als spurplan/code/? (V3, REGELN Kopf «VR»)
         run: |
           if [ "${{ steps.vr.outputs.st }}" != "0" ]; then echo "VR: Selbsttest nicht bestanden"; cat /tmp/seite/register_selbsttest.txt; exit 1; fi
-          if [ "${{ steps.vr.outputs.rc }}" != "0" ]; then grep -E "^NEU|Traceback|Error" /tmp/seite/register_log.txt || true; echo "VR: veralteter Plan (nicht in spurplan/netz/veraltet_basis.json) – Workflow plaene/regionen neu starten"; exit 1; fi
+          if [ "${{ steps.vr.outputs.rc }}" != "0" ]; then grep -E "^NEU|Traceback|Error" /tmp/seite/register_log.txt || true
+            echo "::warning title=Handprüfung VR::veralteter Plan (nicht in spurplan/netz/veraltet_basis.json) – Workflow plaene/regionen neu starten"
+            echo "- Handprüfung **VR**: veralteter Plan – plaene/regionen neu starten" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Sperre G0 – neuer Grundbefund in einem Plan? (Ergebnisse sind schon auf «ergebnisse»)
         run: |
           if [ "${{ steps.grund.outputs.st }}" != "0" ]; then echo "Grundprüfung: Selbsttest (Prüffälle) nicht bestanden"; cat /tmp/seite/grundpruefung_selbsttest.txt; exit 1; fi
-          if [ "${{ steps.grund.outputs.rc }}" != "0" ]; then grep -E "^NEU|^FEHLER" /tmp/seite/grundpruefung_log.txt || true; echo "Grundprüfung: neuer Befund gegen spurplan/grundpruefung_basis.json"; exit 1; fi
+          if [ "${{ steps.grund.outputs.rc }}" != "0" ]; then grep -E "^NEU|^FEHLER" /tmp/seite/grundpruefung_log.txt || true
+            echo "::warning title=Handprüfung G0::neuer Grundbefund gegen spurplan/grundpruefung_basis.json"
+            echo "- Handprüfung **G0**: neuer Grundbefund (grundpruefung_log.txt)" >> "$GITHUB_STEP_SUMMARY"; fi
       - name: Sperre HT – neuer Hauptgleis-Befund in einem Plan? (REGELN 0.1, Kopf «HT»)
         run: |
           if [ "${{ steps.ht.outputs.st }}" != "0" ]; then echo "HT: Selbsttest (Prüffälle) nicht bestanden"; cat /tmp/seite/hauptgleis_selbsttest.txt; exit 1; fi
-          if [ "${{ steps.ht.outputs.rc }}" != "0" ]; then grep -E "^NEU|^FEHLER" /tmp/seite/hauptgleis_log.txt || true; echo "HT: neuer Befund gegen spurplan/hauptgleis_basis.json"; exit 1; fi
-      - name: Sperre AS – bringt der Code eine neue Topologie-Zeile? Dann nicht veröffentlichen, zurücknehmen oder beheben (REGELN Kopf «AS»)
+          if [ "${{ steps.ht.outputs.rc }}" != "0" ]; then grep -E "^NEU|^FEHLER" /tmp/seite/hauptgleis_log.txt || true
+            echo "::warning title=Handprüfung HT::neuer Befund gegen spurplan/hauptgleis_basis.json"
+            echo "- Handprüfung **HT**: neuer Hauptgleis-Befund (hauptgleis_log.txt)" >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Sperre AS – neue Topologie-Zeile? Handprüfung durch Daniel; rot nur bei erfundener Verbindung (REGELN Kopf «AS»)
         if: always()
         run: |
           if [ "${{ steps.urteil.outputs.st }}" != "0" ]; then echo "AS: Selbsttest nicht bestanden"; cat /tmp/seite/urteil_selbsttest.txt; exit 1; fi
-          if [ "${{ steps.urteil.outputs.rc }}" != "0" ]; then grep -E "^FALSCH|^SPERRE|Traceback|Error" /tmp/seite/urteil_log.txt || true; echo "AS: neue Topologie-Zeile in geändertem Plan – ergebnisse/seite/urteil/urteil.md; Code zurücknehmen oder beheben, nicht veröffentlichen"; exit 1; fi
+          if grep -q "Traceback" /tmp/seite/urteil_log.txt 2>/dev/null; then cat /tmp/seite/urteil_log.txt; exit 1; fi
+          if [ "${{ steps.urteil.outputs.rc }}" != "0" ]; then grep -E "^FALSCH|^SPERRE|Error" /tmp/seite/urteil_log.txt || true
+            { echo "### Handprüfung (Urteil AS)"; head -1 /tmp/seite/urteil_log.txt; grep -E "^FALSCH|^SPERRE" /tmp/seite/urteil_log.txt | sed 's/^/- /'; } >> "$GITHUB_STEP_SUMMARY"
+            if grep -E "^FALSCH .*HT2 .*nicht verbunden\)" /tmp/seite/urteil_log.txt; then
+              echo "AS: Topologie erfunden – Verbindung, die es in OSM nicht gibt; Code zurücknehmen oder beheben"; exit 1; fi
+            echo "::warning title=Handprüfung AS::nicht automatisch veröffentlichbar – Bild an Daniel, er entscheidet (urteil_log.txt)"; fi
