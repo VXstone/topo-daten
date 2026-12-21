@@ -1,16 +1,16 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-20 22:23 UTC",
- "code_commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+ "erzeugt": "2026-12-21 10:08 UTC",
+ "code_commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
  "bahnhoefe": {
-  "la_tine": {
-   "name": "La Tine",
+  "schonried": {
+   "name": "Schönried",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "schonried": {
-   "name": "Schönried",
+  "la_tine": {
+   "name": "La Tine",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -83,6 +83,12 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "glion": {
+   "name": "Glion",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "montreux": {
    "name": "Montreux",
    "ok": true,
@@ -90,12 +96,6 @@
    "optionen": [
     "--hauptgleise"
    ]
-  },
-  "glion": {
-   "name": "Glion",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
   },
   "chernex": {
    "name": "Chernex",
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
