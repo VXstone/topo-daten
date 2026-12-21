@@ -129,19 +129,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Inventur 232 → 218, Urteil wie 14:23 (SP2 Basel/Bern von Daniel hingenommen, Vereina = Messverschiebung). 21:47 v212 veröffentlicht (Daniel «ja ersetzen»),
   veroeffentlicht.json → 7ed9b49 / 212.
 
-### 17.12.2026 ~23:30 – T0 Chat 4: Kreuzungen Solothurn/Aarau/Giesshübel/Olten (Branch t0-kreuzungen-weichenstrasse 0d1dfa1, main nur Doku, Seite bleibt v212)
-- Ursache Solothurn Ost (GS 10): Nebengleis-Weichenstrasse ohne Platz wurde vor ihren Anfang gezogen und stieg durch die Abstellgruppe 957–961, an der sie in OSM vorbeiläuft.
-- Regel REGELN 2.3 (nur Branch): Polygonzug durch die Zwischenknoten auf ihrer echten Ebene, nur als Reparatur (weniger Querungen ohne OSM-Grund), nicht am Planrand, nicht Hauptgleise, kein Schalter.
-- Lokal voll (lokal_seite.sh, Basis = CI 218): Inventur 218 → 206 (Solothurn GS 10→1, Bern GS 9→7, GE 22→21, HT2 6→5); **neu Solothurn GE +1** (Stummel ~9 px: Leiter kommt an Gl. 959 an, Weiche 278 liegt 9 px davor). Basel, Konolfingen, NE, Regionen gleich.
-- Eine Ursachenrunde zum Stummel (Weiche ans Ende des Zugs legen): Stummel wurde länger → zurückgenommen. Entscheid Daniel zu REGELN 2.3 offen (Bild Solothurn Ost vorher/nachher).
-- Übrige Kreuzungen gesichtet, nicht angefasst: Aarau West 540×650 (Tunnel unter Eppenberg, Kreuzung in OSM auf Nachbar-Ways), Aarau Ost Anschluss 146, Olten Spurwechsel 531, Giesshübel Depot D5–D7, Solothurn West 421 (Brückenstück 25115958 doppelt gezeichnet: Stummel neben 415).
-- 18.12. 06:25 Daniel «wenn sonst nichts verschlechtert wird ja umsetzen» → f39dbc2 auf main; Seite-Lauf 50233555878: SP2 Bern HT2 10→11, HT5 92→98,
-  Solothurn GQ 0→1, GE +1 (959) → Bedingung nicht erfüllt, Rücknahme 70e0887, Seite bleibt v212. REGELN 2.3-Zusatz liegt nur auf dem Branch.
-- Pins clid1c7reg257/reg416 (Region Olten, Umweg in OSM): Daniel 18.12. «korrekt gezeichnet» → erledigt, gelten als OSM-Befund (Ortswissen, REGELN Kopf «TG1»).
-- Daniel 18.12.: Knubbel «Gleisende sticht heraus» (GGk 15 in 8 Plänen) und «Stoss 2–4 px» (GE 25 in 9 Plänen) als gemeinsame Ursache prüfen; Region Olten: beide Knubbel bei Aarau (West = gleiche Stelle wie Bahnhofplan Aarau 878/307).
-- 18.12. 07:13 Daniel: Verschlechterungen in nicht abgenommenen Plänen egal, wenn es sonst besser wird → REGELN 2.3-Zusatz wieder auf main (e122aa4).
-  Seite-Lauf 50240823646: Inventur 218 → 206 (Urteil geeicht 194), Sperren nur SP2 Bern/Solothurn (nicht abgenommen) → v213 (ergebnisse f2bd1ef).
-
 ### 18.12.2026 ~20:15 – T0 Chat 5: MOB-Pins, Kreuzung Zweisimmen, Einmündungen (main 3877ca1 + Doku, Seite v214, Inventur 206 → 213 → 222 mit Perrons, neu 0)
 - Pins ohne Inventurzeile aufgenommen: MOB 3ctb/u4i9/2hui/l2xy/nycu, dazu Aarau 72ah/v3ts, Giesshübel ji58/cq8y/595a, Vereina kru8/fuyq,
   Konolfingen gojt/wvq1; Lage der region_mob-Pins nach OSM-ID auf die Region seit v208 nachgeführt (`topologie_hinweise.json`).
@@ -217,3 +204,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Pins beantwortet (Status gelassen): h4tg, wzdm, khzp, smkw. Offen in Teil b: Vereina 2y7k/ofi3/kru8 (Selfranga: 910 steigt ohne Weiche zwei Ebenen, Ladegleis läuft gerade weiter), wzk4, t4f8; Montreux–Vuarennes 3ctb/u4i9/2hui (Ausfahrt mit Schlaufe, Lage MOB).
 - Lokal: Aarau allein in 7 s (Kopie /tmp/region_olten, Kette schema --nowarp/warp/schema/warp/schema --hauptgleise).
 
+### 21.12.2026 ~21:50 – T0 Chat 10: Parallel (Teil b) Vereina (main 9435d5e, ergebnisse 066af31, Seite bleibt v219 – Sperre SP2, Veröffentlichen: Daniel)
+- Selfranga (2y7k/ofi3, REGELN 1.10 Randzone): Autoverladgleis rückt neben die 910 statt der 910 (Zwischenebene darf bis 15 m in die Schräge enden) – 910 gerade, Ladegleis über die Weiche.
+- Selfranga Süd (REGELN 1.4 linie_fortsetzung): ref-loses Streckengleis, das aus dem Plan läuft, setzt keine Linie fort (Glion bleibt: Perrongleis ohne Planrand).
+- Sagliains Nord – Sasslatsch (wzk4, REGELN 4.5 `kette_gleis`): Kettenachse am Knoten auf das Gleis der Linie, nicht Bündelmitte → 910 Klosters Platz – Sagliains Sasslatsch eine Gerade.
+- Lagesuche (REGELN 4.15): Feinschliff-Runde (jeder Gewinn, Gleichstand → näher an Ausgangslage, dann 0°); sonst kippte Vereina um 60°. MOB/SZU byte-gleich (lokal), Solothurn nur Blockverschiebung.
+- Urteil 066af31: neu falsch 0; SP2 region_vereina GQ 0→1 = Selfranga: Ladegleis und Autoverladgleis knicken parallel, enden auf verschiedenen Ebenen (Messung, kein gemeinsamer Knick) – Daniel fragen.
+- Neue Pins 21.12. abends in die Inventur (`topologie_hinweise.json`): nj5h (MOB Kreuzungsgleis vor Tunnel), jad7 (Aarau Weiche vor Tunnel), ei96 (Aarau doppeltes Portal), ei2h (Montreux Mittelperron, wie 0pe2). rv0w (Klosters Platz Gl. 2 fett, OSM?) offen.
+- Offen in Teil b: Montreux–Vuarennes 3ctb/u4i9/2hui/lj5j – U-Abgang tritt immer waagrecht aus; Idee: Winkel des letzten Stücks im Regionalplan an die Kette anpassen (wie REGELN 4.12 abgang_winkel). t4f8 (parallel aus dem Tunnel) nicht gezielt geprüft; kru8 Inventur.
+- Lokal: MOB ~25 min – während eines Laufs nie Code ändern (Unterprozesse laden den neuen Stand).
