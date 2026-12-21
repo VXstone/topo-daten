@@ -1,16 +1,10 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-21 10:08 UTC",
- "code_commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+ "erzeugt": "2026-12-21 10:22 UTC",
+ "code_commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "la_tine": {
-   "name": "La Tine",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -19,6 +13,12 @@
    "name": "Les Avants",
    "ok": true,
    "befunde": "Befunde: {'A': 1, 'F': 1}",
+   "optionen": []
+  },
+  "la_tine": {
+   "name": "La Tine",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "chateau_d_oex": {
@@ -57,14 +57,20 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "st_stephan": {
+   "name": "St. Stephan",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "blankenburg": {
    "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "glion": {
+   "name": "Glion",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -77,18 +83,6 @@
     "--hauptgleise"
    ]
   },
-  "caux": {
-   "name": "Caux",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "glion": {
-   "name": "Glion",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "montreux": {
    "name": "Montreux",
    "ok": true,
@@ -96,6 +90,12 @@
    "optionen": [
     "--hauptgleise"
    ]
+  },
+  "caux": {
+   "name": "Caux",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
   },
   "chernex": {
    "name": "Chernex",
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -127,14 +127,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -157,26 +157,26 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "rossiniere": {
-   "name": "Rossinière",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "montbovon": {
    "name": "Montbovon",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "belmont_sur_montreux": {
-   "name": "Belmont-sur-Montreux",
+  "rossiniere": {
+   "name": "Rossinière",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
   "vuarennes": {
    "name": "Vuarennes",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "belmont_sur_montreux": {
+   "name": "Belmont-sur-Montreux",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -199,14 +199,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "les_echets": {
-   "name": "Les Echets",
+  "paccot": {
+   "name": "Paccot",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "paccot": {
-   "name": "Paccot",
+  "les_echets": {
+   "name": "Les Echets",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -235,14 +235,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "valmont": {
-   "name": "Valmont",
+  "le_tremblex": {
+   "name": "Le Tremblex",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "le_tremblex": {
-   "name": "Le Tremblex",
+  "valmont": {
+   "name": "Valmont",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -253,26 +253,26 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "les_cases": {
-   "name": "Les Cases",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "jor": {
    "name": "Jor",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion_college": {
-   "name": "Glion-Collège",
+  "les_cases": {
+   "name": "Les Cases",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
   "vernex": {
    "name": "Vernex",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "glion_college": {
+   "name": "Glion-Collège",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []

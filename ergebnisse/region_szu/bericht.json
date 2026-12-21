@@ -1,16 +1,10 @@
 {
  "region": "szu",
- "erzeugt": "2026-12-21 10:18 UTC",
- "code_commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+ "erzeugt": "2026-12-21 10:30 UTC",
+ "code_commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "zurich_selnau": {
-   "name": "Zürich Selnau",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -21,16 +15,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "zurich_selnau": {
+   "name": "Zürich Selnau",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "zurich_giesshubel": {
    "name": "Zürich Giesshübel",
    "ok": true,
    "befunde": "Befunde: {'A': 1, 'B': 66, 'F': 1}",
-   "optionen": []
-  },
-  "zurich_binz": {
-   "name": "Zürich Binz",
-   "ok": true,
-   "befunde": "Befunde: {}",
    "optionen": []
   },
   "zurich_saalsporthalle": {
@@ -39,8 +33,20 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "zurich_binz": {
+   "name": "Zürich Binz",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "zurich_friesenberg": {
    "name": "Zürich Friesenberg",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "berghof": {
+   "name": "Berghof",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -53,12 +59,6 @@
   },
   "borrweg": {
    "name": "Borrweg",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "berghof": {
-   "name": "Berghof",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []

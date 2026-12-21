@@ -1,22 +1,10 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-21 10:18 UTC",
- "code_commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+ "erzeugt": "2026-12-21 10:31 UTC",
+ "code_commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
  "bahnhoefe": {
-  "susch": {
-   "name": "Susch",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "sagliains": {
    "name": "Sagliains",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "klosters_dorf": {
-   "name": "Klosters Dorf",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -27,14 +15,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sasslatsch": {
-   "name": "Sasslatsch",
+  "susch": {
+   "name": "Susch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_sasslatsch": {
-   "name": "Sagliains Sasslatsch",
+  "klosters_dorf": {
+   "name": "Klosters Dorf",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -45,14 +33,26 @@
    "befunde": "Befunde: {'B': 4}",
    "optionen": []
   },
+  "sagliains_sasslatsch": {
+   "name": "Sagliains Sasslatsch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "sasslatsch": {
+   "name": "Sasslatsch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "selfranga_sud": {
    "name": "Selfranga Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "vereina_sud": {
+   "name": "Vereina Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -63,8 +63,8 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_sud": {
-   "name": "Vereina Süd",
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
