@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)",
  "seit": "3783681",
  "geeicht": [
   "GE",
@@ -183,9 +183,9 @@
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
-  "region_vereina": false,
+  "region_vereina": true,
   "rothrist": false,
-  "solothurn": false,
+  "solothurn": true,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -270,6 +270,11 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GQ 0→1"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

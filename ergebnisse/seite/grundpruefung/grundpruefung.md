@@ -24,9 +24,9 @@
 | region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 6 ↓12 | 10.08 |
-| region_vereina | 1 | 5 | 0 ↓2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
+| region_vereina | 1 | 5 | 1 ↓2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 1 ↓12 | 4 | **1** (Basis 0) | · | · | 0 ↓1 | 11 | 24.0 |
+| solothurn | 1 ↓12 | 4 | · | · | · | 0 ↓1 | 11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 4 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -100,5 +100,3 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -4174.2/2931.8: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
 - **region_mob** GT: 0 → 1
   - -3234.3/1253.2: Treppe, Versatz 97.3 px
-- **solothurn** GQ: 0 → 1
-  - 1428.0/378.8: Querabstand nach dem Knick 1.8 px statt 26.4 px wie davor
