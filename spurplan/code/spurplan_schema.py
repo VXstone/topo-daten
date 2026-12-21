@@ -6167,7 +6167,7 @@ def _u_abgang(x, y, end, dy, sg, n):
 # früher; nur wenn die Ebene bis dorthin frei ist). Abgänge derselben Strecke zur selben Seite (Bündel) steigen parallel im
 # Abstand ihrer Ebenen (Querabstand = Ebenenabstand davor). Der Warp gibt dem gekreuzten Stück Platz für alle Schrägen
 # (SIDE_KREUZ_REQ). cfg «abgang_kreuzort» (Standard an).
-SIDE_SHIFT = {}; SIDE_KREUZ = []; SIDE_KREUZ_REQ = []
+SIDE_SHIFT = {}; SIDE_KREUZ = []; SIDE_KREUZ_REQ = []; SIDE_LPLUS = {}
 if CFG.get("abgang_kreuzort", True) and SIDE:
     try:
         from shapely.geometry import LineString as _LSk
@@ -6212,7 +6212,10 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
             _grp[(end, dy, exit_ref(sg), exit_town(sg, n))].append(k_)
         _mit_kreuz = {k_["k"] for k_ in SIDE_KREUZ}
         for (end, dy, _r, _t), ks_ in _grp.items():
-            if len(ks_) < 2 or not (set(ks_) & _mit_kreuz): continue      # Bündel nur ausrichten, wo ein Abgang ein Gleis kreuzt
+            # Bündel ausrichten, wo ein Abgang ein Gleis kreuzt (R5b) – seit 21.12.2026 (T0 Parallel, Daniel smkw Giesshübel 712
+            # Richtung Adliswil «nicht parallel», REGELN 2.6/2.7) auch ohne Kreuzung: parallele Abgänge knicken nicht auf derselben
+            # Querlinie, jedes Gleis bekommt seinen Steigpunkt im Querabstand seiner Ebene (Gehrung)
+            if len(ks_) < 2: continue
             dx_ = -(1 - 2 * end)
             ks_ = sorted(ks_, key=lambda k_: -dy * SIDE[k_][1])          # zuerst das Gleis auf der Seite, zu der der Abgang geht
             if max(SIDE[k_][1] for k_ in ks_) - min(SIDE[k_][1] for k_ in ks_) > 3.1 * CFG["lane_px"]: continue
@@ -6233,6 +6236,15 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
                    for y2_, xa_, xb_, s2 in _hor):
                 print(f"R5b Abgang Way {sg['way']}: Ebene bis x {xs_:.0f} belegt, Kreuzungsort nicht verschoben"); continue
             SIDE_SHIFT[k_] = xs_
+        # Enden des Bündels auf einer Querlinie (21.12.2026, smkw): die Schräge eines früher steigenden Gleises wird so viel
+        # länger, dass alle Abgänge gleich weit hinausreichen (sonst Versatz der Pfeilenden bzw. Ports im Regionalplan)
+        for (end, dy, _r, _t), ks_ in _grp.items():
+            if len(ks_) < 2 or len({SIDE[k_][1] for k_ in ks_}) < len(ks_): continue
+            if set(ks_) & _mit_kreuz: continue          # Bündel mit Kreuzung (R5b, abgenommene Pläne Rothrist/Aarburg) wie bisher
+            dx_ = -(1 - 2 * end); ux_, uy_ = dx_ * 0.5, dy * 0.866
+            pr_ = {k_: SIDE_SHIFT.get(k_, SIDE[k_][0]) * ux_ + SIDE[k_][1] * uy_ for k_ in ks_}
+            if max(pr_.values()) - min(pr_.values()) > 3 * CFG["lane_px"]: continue
+            for k_ in ks_: SIDE_LPLUS[k_] = max(pr_.values()) - pr_[k_]
         for kz_ in SIDE_KREUZ:
             xs_ = SIDE_SHIFT.get(kz_["k"], SIDE[kz_["k"]][0]); x, y, end, dy, sg, n = SIDE[kz_["k"]]
             kz_["x"] = xs_ + (-(1 - 2 * end)) * abs(kz_["y"] - y) / _TANk
@@ -6308,7 +6320,7 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
             out[_GREEN_IDX] = re.sub(r"M%s,%s(?:H%s)?(?=Q)" % (re.escape(f"{x:.1f}"), re.escape(f"{y:.1f}"), re.escape(f"{x:.1f}")),
                                      f"M{_mx:.1f},{_my:.1f}", out[_GREEN_IDX])
             x, y = xf_, yf_; _fil = True
-    L = 105; x2, y2 = x - (1 - 2 * end) * L * 0.5, y + dy * L * 0.866
+    L = 105 + SIDE_LPLUS.get(_k_side, 0.0); x2, y2 = x - (1 - 2 * end) * L * 0.5, y + dy * L * 0.866
     PORTS.append(dict(kind="side", x=x, y=y, dx=-(1 - 2 * end), dy=dy, ref=exit_ref(sg), town=exit_town(sg, n),
                       bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"], **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
     if not ARGS.bare:

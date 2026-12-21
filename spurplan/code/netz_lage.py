@@ -606,12 +606,17 @@ def connector(A, a, B, b, direkt=False, pfeil=False):
     if np.linalg.norm(d) < 1e-6: return [A, B]
     # Ruhiger Versatz (3.11.2026, Selfranga – Selfranga Süd): gegenüberliegende Anschlüsse mit kleinem Seitenversatz ->
     # gerade, ein Versatz von höchstens 30° in der Mitte, gerade (statt Zickzack über Rasterrichtungen)
-    if AUTO and L0.get("ein_versatz", True) and turn(a, -b) < 2:
+    # 21.12.2026 (T0 Parallel, Daniel khzp Rothrist – Abzweig «S-Kurve?», REGELN 4.5): die schräge Gerade gilt auch bei fester
+    # Lage (Region Olten/NE) – dort lief ein Versatz von 4 px auf 310 px als 60°-Stufe mitten in der Strecke (S-Kurve am Spurwechsel)
+    if L0.get("ein_versatz", True) and turn(a, -b) < 2:
         dd_ = B - A; nn_ = np.array([-a[1], a[0]]); al_, la_ = float(dd_ @ a), float(dd_ @ nn_)
         if al_ > 0 and abs(la_) < 0.5: return [A, B]
         # kleiner Versatz auf langer Strecke: eine leicht schräge Gerade statt Treppe (4.11.2026, T7: Sasslatsch –
         # Autoverlad, Selfranga – Selfranga Süd); Knick an den Anschlüssen höchstens «schraeg_max» (8°)
-        if al_ > 0 and math.degrees(math.atan2(abs(la_), al_)) <= L0.get("schraeg_max", 8): return [A, B]
+        # bei fester Lage nur bis eine Gleisebene Versatz (grössere Versätze sind dort gewollte Stufen, z. B. Däniken – Aarau)
+        if al_ > 0 and math.degrees(math.atan2(abs(la_), al_)) <= L0.get("schraeg_max", 8) and (AUTO or abs(la_) <= TG): return [A, B]
+    if AUTO and L0.get("ein_versatz", True) and turn(a, -b) < 2:
+        dd_ = B - A; nn_ = np.array([-a[1], a[0]]); al_, la_ = float(dd_ @ a), float(dd_ @ nn_)
         run_ = abs(la_) / math.tan(math.radians(30))
         if al_ > 0 and run_ < al_ - 8:
             P1 = A + a * (al_ - run_) / 2
