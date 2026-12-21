@@ -5,7 +5,7 @@
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 1 ↓3 | 6 | · | 2 | · | 1 | 1 ↓5 | 24.0 |
-| basel | 18 ↓66 | **27** (Basis 21) | 4 ↓17 | 7 ↓20 | · | 3 ↓4 | 12 ↓13 | 24.0 |
+| basel | 18 ↓66 | **28** (Basis 21) | 4 ↓17 | 7 ↓20 | · | 3 ↓4 | 12 ↓13 | 24.0 |
 | bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 11 ↓22 | **2** (Basis 1) | 2 ↓12 | **20** (Basis 9) | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
@@ -20,7 +20,7 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 2 ↓8 | 13 ↓22 | 2 | 3 | 3 | 5 ↓6 | 6 ↓27 | 10.08 |
+| region | 2 ↓8 | 13 ↓22 | 2 | 3 | 0 ↓3 | 5 ↓6 | 6 ↓27 | 10.08 |
 | region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 5 ↓8 | · | · | · | 6 ↓12 | 10.08 |
@@ -37,7 +37,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
-- **basel** GG: 21 → 27
+- **basel** GG: 21 → 28
   - 1372.1/328.4: zwei Gleise 83 px aufeinander
   - 342.1/581.6: zwei Gleise 22 px aufeinander
   - 444.9/533.6: zwei Gleise 13 px aufeinander
@@ -64,7 +64,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 705.6/250.3: zwei Gleise 161 px aufeinander
   - 1181.5/581.6: zwei Gleise 38 px aufeinander
   - 1887.3/304.4: zwei Gleise 27 px aufeinander
-  - 1767.2/258.9: zwei Gleise 105 px aufeinander
+  - 1750.8/302.3: zwei Gleise 21 px aufeinander
+  - 1785.2/251.2: zwei Gleise 105 px aufeinander
 - **bern** GW: 1 → 2
   - 813.3/402.8: Knick 120° im Gleis
   - 829.8/580.4: Knick 83° im Gleis
@@ -81,12 +82,12 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 805.8/594.8: Gleisende 4.3 px neben einem Gleis (Stoss), Stück 22 px
   - 821.1/580.4: loses Gleisende, Stück 14 px
   - 838.7/580.4: Gleisende 3.4 px neben einem Gleis (Stoss), Stück 22 px
-  - 294.2/11.3: loses Gleisende, Stück 105 px
+  - 306.3/-0.7: loses Gleisende, Stück 119 px
   - 281.0/-4.9: loses Gleisende, Stück 105 px
-  - 581.0/1.6: loses Gleisende, Stück 105 px
-  - 528.5/-89.3: loses Gleisende, Stück 105 px
-  - 559.3/11.9: loses Gleisende, Stück 105 px
-  - 506.8/-79.0: loses Gleisende, Stück 105 px
+  - 581.0/1.6: loses Gleisende, Stück 23 px
+  - 508.2/-97.1: loses Gleisende, Stück 105 px
+  - 559.3/11.9: loses Gleisende, Stück 111 px
+  - 503.8/-84.1: loses Gleisende, Stück 111 px
   - 527.0/8.0: loses Gleisende, Stück 24 px
   - 549.6/16.1: Gleisende 5.0 px neben einem Gleis (Stoss), Stück 24 px
 - **mob__montreux** GP: 1 → 2

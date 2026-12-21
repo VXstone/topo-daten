@@ -12,9 +12,9 @@
 
 | Plan | offen |
 |---|---|
-| bern | 37 |
+| bern | 36 |
 | basel | 30 |
-| region | 28 |
+| region | 29 |
 | region_mob | 21 |
 | solothurn | 20 |
 | region_ne | 14 |

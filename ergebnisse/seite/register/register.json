@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
- "seite_commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+ "code_stand": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
+ "seite_commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1984,10 +1984,10 @@
    "name": "Region Olten",
    "gruppe": "Region",
    "region": "olten",
-   "fingerabdruck": "bb1787f0f8e0",
+   "fingerabdruck": "f99246c2f630",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2000,7 +2000,7 @@
    "fingerabdruck": "d10a8f15bb11",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2013,7 +2013,7 @@
    "fingerabdruck": "d004a5f5a538",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2026,7 +2026,7 @@
    "fingerabdruck": "f08f7664374c",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2039,7 +2039,7 @@
    "fingerabdruck": "d0b52a546fe1",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2049,10 +2049,10 @@
    "name": "Basel SBB",
    "gruppe": "Grosse Knoten",
    "region": null,
-   "fingerabdruck": "37e800f567ec",
+   "fingerabdruck": "0b8ba1724338",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "BS",
@@ -2066,17 +2066,17 @@
     47.546427,
     7.589171
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "bern": {
    "key": "bern",
    "name": "Bern",
    "gruppe": "Grosse Knoten",
    "region": null,
-   "fingerabdruck": "e1b74caef6f8",
+   "fingerabdruck": "d4817d8dd7ad",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "BN",
@@ -2088,7 +2088,7 @@
     46.949327,
     7.435644
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "thun": {
    "key": "thun",
@@ -2118,7 +2118,7 @@
    "fingerabdruck": "1661dc4bd75d",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "KF"
@@ -2127,7 +2127,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "solothurn": {
    "key": "solothurn",
@@ -2137,7 +2137,7 @@
    "fingerabdruck": "8a32345d645a",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "SO",
@@ -2150,7 +2150,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "olten": {
    "key": "olten",
@@ -2160,7 +2160,7 @@
    "fingerabdruck": "d373468812d1",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "OL",
@@ -2180,7 +2180,7 @@
    "fingerabdruck": "aa9ba85ea48b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "OLH"
@@ -2199,7 +2199,7 @@
    "fingerabdruck": "941ef3bc7325",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "RTR"
@@ -2218,7 +2218,7 @@
    "fingerabdruck": "7c4fac185aea",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "ZF",
@@ -2238,7 +2238,7 @@
    "fingerabdruck": "cc895f61613b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "AA",
@@ -2301,7 +2301,7 @@
    "fingerabdruck": "94321c17d9e5",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "f55727fce119cd22ac349b7ce58b0099a7f6321b",
    "art": "code",
    "abk": [
     "NE",
@@ -2313,7 +2313,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "murten": {
    "key": "murten",
@@ -2343,7 +2343,7 @@
    "fingerabdruck": "3b0374d4be9d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "abk": [
     "CABY",
@@ -2363,7 +2363,7 @@
    "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "abk": [
     "MTB"
@@ -2382,7 +2382,7 @@
    "fingerabdruck": "a8a25b9c6ad2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "abk": [
     "MX",
@@ -2404,7 +2404,7 @@
    "fingerabdruck": "984d287b957d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "abk": [
     "ZW"
@@ -2423,7 +2423,7 @@
    "fingerabdruck": "4b73527fe57d",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "abk": [
     "KLO"
@@ -2442,7 +2442,7 @@
    "fingerabdruck": "cee223391e87",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "abk": [
     "SAGL",
@@ -2462,7 +2462,7 @@
    "fingerabdruck": "231c6d321d35",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "f9f6f569f31c234e95169b1d299321781d1c1e1f",
+   "commit": "951c34cf18c14cdbd673527c9b62682d50e33eb2",
    "art": "code",
    "abk": [
     "ZGH"

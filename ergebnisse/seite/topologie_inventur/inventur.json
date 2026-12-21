@@ -28,9 +28,9 @@
  "je_plan": {
   "aarau": 6,
   "basel": 30,
-  "bern": 37,
+  "bern": 36,
   "mob__montbovon": 1,
-  "region": 28,
+  "region": 29,
   "region_mob": 21,
   "region_ne": 14,
   "region_szu": 12,
@@ -233,7 +233,7 @@
    "x": 303.7,
    "y": 291.2,
    "status": "offen",
-   "nr": 138
+   "nr": 137
   },
   {
    "schluessel": "bern:GE:892:142",
@@ -277,7 +277,7 @@
    "x": 525.4,
    "y": 1.6,
    "status": "offen",
-   "nr": 141
+   "nr": 142
   },
   {
    "schluessel": "bern:GE:805:591",
@@ -324,15 +324,15 @@
    "nr": 153
   },
   {
-   "schluessel": "bern:GE:294:11",
+   "schluessel": "bern:GE:306:-1",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 105 px",
-   "x": 294.2,
-   "y": 11.3,
+   "text": "loses Gleisende, Stück 119 px",
+   "x": 306.3,
+   "y": -0.7,
    "status": "offen",
-   "nr": 137
+   "nr": 138
   },
   {
    "schluessel": "bern:GE:281:-5",
@@ -350,42 +350,42 @@
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 105 px",
+   "text": "loses Gleisende, Stück 23 px",
    "x": 581.0,
    "y": 1.6,
    "status": "offen",
    "nr": 147
   },
   {
-   "schluessel": "bern:GE:528:-89",
+   "schluessel": "bern:GE:508:-97",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 105 px",
-   "x": 528.5,
-   "y": -89.3,
+   "x": 508.2,
+   "y": -97.1,
    "status": "offen",
-   "nr": 143
+   "nr": 141
   },
   {
    "schluessel": "bern:GE:559:12",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 105 px",
+   "text": "loses Gleisende, Stück 111 px",
    "x": 559.3,
    "y": 11.9,
    "status": "offen",
    "nr": 146
   },
   {
-   "schluessel": "bern:GE:507:-79",
+   "schluessel": "bern:GE:504:-84",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 105 px",
-   "x": 506.8,
-   "y": -79.0,
+   "text": "loses Gleisende, Stück 111 px",
+   "x": 503.8,
+   "y": -84.1,
    "status": "offen",
    "nr": 140
   },
@@ -398,7 +398,7 @@
    "x": 527.0,
    "y": 8.0,
    "status": "offen",
-   "nr": 142
+   "nr": 143
   },
   {
    "schluessel": "bern:GE:550:16",
@@ -956,25 +956,25 @@
    "nr": 17
   },
   {
-   "schluessel": "basel:GS:1676:288",
+   "schluessel": "basel:GS:1676:287",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060421 × 378520298 – Verbindung in OSM an Knoten 1390731770, nicht hier",
    "x": 1676.0,
-   "y": 287.5,
+   "y": 287.4,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
    "nr": 23
   },
   {
-   "schluessel": "basel:GS:1783:232",
+   "schluessel": "basel:GS:1796:232",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 1304230211 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1782.7,
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 102315425 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1796.1,
    "y": 232.0,
    "weichen": null,
    "quelle": "IDs",
@@ -1034,12 +1034,12 @@
    "nr": 27
   },
   {
-   "schluessel": "basel:GS:1755:280",
+   "schluessel": "basel:GS:1769:280",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180565931 × 1304230211 – Verbindung in OSM an Knoten 1181348394, nicht hier",
-   "x": 1755.1,
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180565931 × 102315425 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1768.7,
    "y": 280.0,
    "weichen": null,
    "quelle": "IDs",
@@ -1047,12 +1047,12 @@
    "nr": 26
   },
   {
-   "schluessel": "basel:GS:1769:256",
+   "schluessel": "basel:GS:1782:256",
    "plan": "basel",
    "regel": "GS",
    "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 380726877 × 1304230211 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 1768.9,
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 380726877 × 102315425 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1782.4,
    "y": 256.0,
    "weichen": null,
    "quelle": "IDs",
@@ -1130,7 +1130,7 @@
    "regel": "GS",
    "art": "Kreuzungen",
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 884583190 × 64778512 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 951.8,
+   "x": 951.7,
    "y": 547.0,
    "weichen": null,
    "quelle": "IDs",
@@ -1340,7 +1340,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 92
+   "nr": 91
   },
   {
    "schluessel": "bern:HT4:843:110",
@@ -1356,7 +1356,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 95
+   "nr": 94
   },
   {
    "schluessel": "bern:HT4:497:501",
@@ -1373,7 +1373,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 94
+   "nr": 93
   },
   {
    "schluessel": "bern:HT2:371:497",
@@ -1386,22 +1386,6 @@
    "ways": [
     65600000,
     378143252
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 91
-  },
-  {
-   "schluessel": "bern:HT2:251:86",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 56651949 × 52284741 (in OSM erst über 332 m verbunden)",
-   "x": 250.9,
-   "y": 86.2,
-   "ways": [
-    52284741,
-    56651949
    ],
    "quelle": "id_topologie",
    "status": "offen",
@@ -1421,7 +1405,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 93
+   "nr": 92
   },
   {
    "schluessel": "neuchatel:HT5:1090:254",
@@ -1437,7 +1421,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 96
+   "nr": 95
   },
   {
    "schluessel": "olten:HT1:431:350",
@@ -1450,7 +1434,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 97
+   "nr": 96
   },
   {
    "schluessel": "olten:HT1:888:206",
@@ -1463,7 +1447,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 99
+   "nr": 98
   },
   {
    "schluessel": "olten:HT1:884:206",
@@ -1476,7 +1460,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 98
+   "nr": 97
   },
   {
    "schluessel": "olten:HT1:1117:206",
@@ -1489,7 +1473,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 100
+   "nr": 99
   },
   {
    "schluessel": "region:GGk:3395:-508",
@@ -1610,6 +1594,22 @@
    "quelle": "id_topologie",
    "status": "offen",
    "nr": 102
+  },
+  {
+   "schluessel": "region:HT2:-128:759",
+   "plan": "region",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 195005892 × 640954958 (in OSM erst über 478 m verbunden)",
+   "x": -128.0,
+   "y": 759.3,
+   "ways": [
+    195005892,
+    640954958
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 100
   },
   {
    "schluessel": "region_ne:GGk:404:-1468",
@@ -1767,8 +1767,8 @@
    "regel": "PT4",
    "art": "Portale",
    "text": "Portal doppelt an OSM-Knoten 794609644",
-   "x": 848.0,
-   "y": 111.3,
+   "x": 847.5,
+   "y": 110.0,
    "quelle": "portale",
    "status": "offen",
    "nr": 196
@@ -1779,8 +1779,8 @@
    "regel": "PT1",
    "art": "Portale",
    "text": "Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)",
-   "x": 626.0,
-   "y": 157.0,
+   "x": 580.0,
+   "y": 79.0,
    "quelle": "portale",
    "status": "offen",
    "nr": 195

@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 14 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 14 ungeeicht, 0 Pins; behoben 2; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 basel, SP3 olten, SP3 region)",
  "seit": "87e592c",
  "geeicht": [
   "GE",
@@ -36,7 +36,7 @@
    "falsch": 0
   },
   "bern": {
-   "offen": 33,
+   "offen": 32,
    "ungeeicht": 4,
    "falsch": 0
   },
@@ -46,9 +46,9 @@
    "falsch": 0
   },
   "region": {
-   "offen": 25,
+   "offen": 26,
    "ungeeicht": 2,
-   "falsch": 0
+   "falsch": 1
   },
   "region_mob": {
    "offen": 20,
@@ -166,7 +166,8 @@
  },
  "plan_geaendert": {
   "aarau": true,
-  "basel": false,
+  "region": true,
+  "basel": true,
   "bern": true,
   "ins": false,
   "kerzers": false,
@@ -179,7 +180,6 @@
   "neuchatel": false,
   "olten": true,
   "olten_hammer": false,
-  "region": true,
   "region_mob": true,
   "region_ne": true,
   "region_szu": true,
@@ -274,6 +274,16 @@
    "x": 2952.7,
    "y": 142.5,
    "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "region:HT2:-128:759",
+   "plan": "region",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 195005892 × 640954958 (in OSM erst über 478 m verbunden)",
+   "x": -128.0,
+   "y": 759.3,
+   "bahnhof": null
   }
  ],
  "neu_gemessen": [],
@@ -294,8 +304,8 @@
    "regel": "PT4",
    "art": "Portale",
    "text": "Portal doppelt an OSM-Knoten 794609644",
-   "x": 848.0,
-   "y": 111.3,
+   "x": 847.5,
+   "y": 110.0,
    "bahnhof": "bern"
   },
   {
@@ -304,8 +314,8 @@
    "regel": "PT1",
    "art": "Portale",
    "text": "Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)",
-   "x": 626.0,
-   "y": 157.0,
+   "x": 580.0,
+   "y": 79.0,
    "bahnhof": "bern"
   },
   {
@@ -430,9 +440,24 @@
    "x": 2998.1,
    "y": 142.5,
    "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:251:86",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 56651949 × 52284741 (in OSM erst über 332 m verbunden)",
+   "x": 250.9,
+   "y": 86.2,
+   "bahnhof": null
   }
  ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "G0 schlechter als veröffentlicht: GG 27→28"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

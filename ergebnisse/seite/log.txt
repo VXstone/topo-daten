@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 34 Enden ausgerichtet, 9 Enden gekürzt
-index.html 3684 KB, 32 Pläne
+index.html 3683 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 26/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    F2,MZ                     24.0  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,18 +62,19 @@ Hinweis-Abdeckung: 26/57 (Befund < 40 px, ohne G2)
 ✓ xke0 solothurn                    MZ                        25.3  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7                        22.4  nicht verbunden
-index.html 3691 KB, 33 Pläne
+index.html 3690 KB, 33 Pläne
 Topologie-Inventur: offen 215 (Kreuzungen 45, Gleis auf Gleis 20, Weichen-Orte 4, Fahrwege wie OSM 41, lose Enden 82, Portale 14, Perrons 9), Ausnahmen 1
-index.html 3744 KB, 34 Pläne
+index.html 3743 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      4 Stellen  Topologie offen: 25  Zahlen: schlechter?; T7 19→20, W53 17→18 (Wunsch-Summe +14)
+region                       veröffentlicht                      8 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: schlechter?; GW 3→0, T7 19→20, W53 17→16 (Wunsch-Summe +2)
 region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 5  Zahlen: gleichwertig
 region_mob                   veröffentlicht                      0 Stellen  Topologie offen: 20  Zahlen: gleichwertig
 region_vereina               veröffentlicht                      7 Stellen  Topologie offen: 4  Zahlen: gleichwertig
 region_szu                   veröffentlicht                      0 Stellen  Topologie offen: 12  Zahlen: schlechter?; G2 3→4
 wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
-bern                         veröffentlicht                      7 Stellen  Fehler? Topologie  G8 0→1
+basel                        veröffentlicht                      2 Stellen  Fehler? Topologie  G2 5→3, GG 27→28, VC1 5→4
+bern                         veröffentlicht                     10 Stellen  Fehler? Topologie  G7 4→6
 solothurn                    veröffentlicht                      1 Stellen  Topologie offen: 20  Zahlen: gleichwertig
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
@@ -86,6 +87,6 @@ neuchatel                    bestätigt 2026-11-08                0 Stellen  gle
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
 mob__montreux                veröffentlicht                      1 Stellen  Topologie offen: 4  Zahlen: gleichwertig
 vereina__klosters_platz      veröffentlicht                      2 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-Regression: 30 Pläne, 12 geändert {'Topologie offen': 6, 'gleichwertig': 2, 'Fehler? Topologie': 2, 'vermutlich besser': 1, 'falsch': 1}
+Regression: 30 Pläne, 13 geändert {'falsch': 2, 'Topologie offen': 5, 'gleichwertig': 2, 'Fehler? Topologie': 3, 'vermutlich besser': 1}
 Ausnahmen: 859 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
-Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
+Schalter ohne Regel: 18 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373

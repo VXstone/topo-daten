@@ -1,12 +1,11 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 19 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
+Schalter ohne Regel: 18 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
 
 ## Schalter ohne Regel
 
 - `axis_snap`
 - `buendel_ausrichten`
-- `ein_versatz`
 - `einspur_gerade`
 - `fenster_verzweigungen`
 - `halt_ohne_schlaufe`
