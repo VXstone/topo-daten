@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 188 (geeicht) + 19 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 13 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 14 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -9,9 +9,15 @@ Topologie offen 188 (geeicht) + 19 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
+## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-## Neu, ungeeicht (zum Ansehen): 13
+| Plan | Bahnhof | Regel | Lage | Text |
+|---|---|---|---|---|
+| aarau | aarau | GE | 2952.7, 142.5 | loses Gleisende, Stück 176 px |
 
+## Neu, ungeeicht (zum Ansehen): 14
+
+- aarau PT3 (855.4, 267.5) Portal ohne OSM-Portalstelle
 - bern PT4 (848.0, 111.3) Portal doppelt an OSM-Knoten 794609644
 - bern PT1 (626.0, 157.0) Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)
 - region_mob PT1 (-3615.0, 2939.2) Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet
@@ -25,6 +31,10 @@ Topologie offen 188 (geeicht) + 19 ungeeicht; neu gegen veröffentlicht: 0 falsc
 - rothrist PT3 (538.2, 241.1) Portal ohne OSM-Portalstelle
 - rothrist PT3 (520.5, 223.7) Portal ohne OSM-Portalstelle
 - rothrist PT3 (510.5, 241.1) Portal ohne OSM-Portalstelle
+
+## Behoben gegen veröffentlicht: 1
+
+- aarau GE (2998.1, 142.5) loses Gleisende, Stück 176 px
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -59,7 +69,7 @@ Topologie offen 188 (geeicht) + 19 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | region_szu | 12 | 0 | 0 |
 | konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
-| aarau | 5 | 0 | 0 |
+| aarau | 5 | 1 | 1 |
 | region_ne | 5 | 6 | 0 |
 | region_vereina | 4 | 1 | 0 |
 | mob__montreux | 4 | 0 | 0 |

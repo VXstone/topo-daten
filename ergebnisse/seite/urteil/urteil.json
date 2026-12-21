@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 19 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 13 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 14 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
  "seit": "87e592c",
  "geeicht": [
   "GE",
@@ -27,8 +27,8 @@
  "je_plan": {
   "aarau": {
    "offen": 5,
-   "ungeeicht": 0,
-   "falsch": 0
+   "ungeeicht": 1,
+   "falsch": 1
   },
   "basel": {
    "offen": 29,
@@ -264,9 +264,30 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "aarau:GE:2953:142",
+   "plan": "aarau",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 176 px",
+   "x": 2952.7,
+   "y": 142.5,
+   "bahnhof": "aarau"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [
+  {
+   "schluessel": "aarau:PT3:855:268",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 855.4,
+   "y": 267.5,
+   "bahnhof": "aarau"
+  },
   {
    "schluessel": "bern:PT4:794609644",
    "plan": "bern",
@@ -399,7 +420,18 @@
   }
  ],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "aarau:GE:2998:142",
+   "plan": "aarau",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 176 px",
+   "x": 2998.1,
+   "y": 142.5,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
   {
    "sperre": "SP3",

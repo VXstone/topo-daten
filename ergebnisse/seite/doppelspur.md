@@ -1,8 +1,8 @@
 # Mass «Doppelspur-Abstand» (REGELN 1.4) – HD
 
-61 Befunde in 12 von 140 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
+59 Befunde in 12 von 140 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
 
-- **aarau** (21)
+- **aarau** (19)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
   - HD Doppelspur 33789989/168744376 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (622 m parallel)
   - HD Doppelspur 109103531/109103545 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (85 m parallel)
@@ -16,11 +16,9 @@
   - HD Doppelspur 168744376/377871836 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (276 m parallel)
   - HD Doppelspur 220130945/1419225677 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (48 m parallel)
   - HD Doppelspur 220130945/538685738 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (385 m parallel)
-  - HD Doppelspur 302923820/302923821 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (178 m parallel)
-  - HD Doppelspur 302923821/538685736 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (641 m parallel)
-  - HD Doppelspur 313264479/313264480 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (717 m parallel)
   - HD Doppelspur 377875378/1371903485 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (47 m parallel)
   - HD Doppelspur 384372574/394411217 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (57 m parallel)
+  - HD Doppelspur 538685736/1419225678 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (116 m parallel)
   - HD Doppelspur 1371903485/1515277114 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (92 m parallel)
   - HDz Doppelspur 1371903485/1515277114 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (75 m parallel), Gleis dazwischen [197751777]
   - HD Doppelspur 1419225676/1419225677 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)

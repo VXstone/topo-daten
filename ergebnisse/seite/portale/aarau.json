@@ -2,24 +2,10 @@
  "plan": "aarau",
  "stellen": [
   {
-   "stelle": 3072077951,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [
-    0
-   ],
-   "laenge": 489,
-   "gruppen": [
-    313264477
-   ],
-   "planrand": true
-  },
-  {
    "stelle": 259476305,
    "name": [],
    "ort": [
-    2077.0,
+    2032.0,
     187.0
    ],
    "orte": 6,
@@ -28,7 +14,7 @@
     5,
     6,
     7,
-    10
+    9
    ],
    "laenge": 1403,
    "gruppen": [
@@ -40,7 +26,7 @@
    "stelle": 25522409,
    "name": [],
    "ort": [
-    1606.0,
+    1564.0,
     283.0
    ],
    "orte": 4,
@@ -60,14 +46,13 @@
     "Eppenberg-Tunnel"
    ],
    "ort": [
-    814.0,
-    283.0
+    818.0,
+    259.0
    ],
    "orte": 2,
    "portale": [
     1,
-    8,
-    9
+    8
    ],
    "laenge": 3121,
    "gruppen": [
@@ -77,6 +62,13 @@
    ]
   }
  ],
- "portale": 11,
- "befunde": []
+ "portale": 10,
+ "befunde": [
+  {
+   "regel": "PT3",
+   "x": 855.4,
+   "y": 267.5,
+   "text": "Portal ohne OSM-Portalstelle"
+  }
+ ]
 }

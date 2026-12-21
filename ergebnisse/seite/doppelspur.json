@@ -205,51 +205,6 @@
      6,
      8
     ],
-    "parallel_m": 178,
-    "ref": "650",
-    "regel": "HD",
-    "text": "Doppelspur 302923820/302923821 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (178 m parallel)",
-    "ways": [
-     302923820,
-     302923821
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     8,
-     6
-    ],
-    "parallel_m": 641,
-    "ref": "650",
-    "regel": "HD",
-    "text": "Doppelspur 302923821/538685736 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (641 m parallel)",
-    "ways": [
-     302923821,
-     538685736
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     6,
-     8
-    ],
-    "parallel_m": 717,
-    "ref": "650",
-    "regel": "HD",
-    "text": "Doppelspur 313264479/313264480 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (717 m parallel)",
-    "ways": [
-     313264479,
-     313264480
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     6,
-     8
-    ],
     "parallel_m": 47,
     "ref": "650",
     "regel": "HD",
@@ -272,6 +227,21 @@
     "ways": [
      384372574,
      394411217
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     7,
+     5
+    ],
+    "parallel_m": 116,
+    "ref": "650",
+    "regel": "HD",
+    "text": "Doppelspur 538685736/1419225678 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (116 m parallel)",
+    "ways": [
+     538685736,
+     1419225678
     ],
     "zwischen": []
    },
@@ -1093,7 +1063,7 @@
  },
  "zaehlung": {
   "aarau": {
-   "HD": 18,
+   "HD": 16,
    "HDz": 3
   },
   "aarburg_oftringen": {

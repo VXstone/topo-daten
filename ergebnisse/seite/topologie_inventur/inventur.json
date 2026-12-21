@@ -1,12 +1,12 @@
 {
- "offen": 214,
+ "offen": 215,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 82,
   "Kreuzungen": 45,
   "Gleis auf Gleis": 20,
   "Fahrwege wie OSM": 41,
-  "Portale": 13,
+  "Portale": 14,
   "Weichen-Orte": 4,
   "Perrons": 9
  },
@@ -20,13 +20,13 @@
   "HT5": 5,
   "HT1": 4,
   "HT3": 1,
+  "PT3": 4,
   "PT4": 1,
   "PT1": 9,
-  "PT3": 3,
   "Pin": 66
  },
  "je_plan": {
-  "aarau": 5,
+  "aarau": 6,
   "basel": 30,
   "bern": 37,
   "mob__montbovon": 1,
@@ -49,12 +49,12 @@
  },
  "zeilen": [
   {
-   "schluessel": "aarau:GE:2998:142",
+   "schluessel": "aarau:GE:2953:142",
    "plan": "aarau",
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 176 px",
-   "x": 2998.1,
+   "x": 2952.7,
    "y": 142.5,
    "status": "offen",
    "nr": 123
@@ -434,23 +434,23 @@
    "nr": 160
   },
   {
-   "schluessel": "region:GE:3522:-516",
+   "schluessel": "region:GE:3513:-516",
    "plan": "region",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 74 px",
-   "x": 3522.3,
+   "text": "Gleisende 2.5 px neben einem Gleis (Stoss), Stück 74 px",
+   "x": 3512.7,
    "y": -516.4,
    "status": "offen",
    "nr": 162
   },
   {
-   "schluessel": "region:GE:3402:-508",
+   "schluessel": "region:GE:3393:-508",
    "plan": "region",
    "regel": "GE",
    "art": "lose Enden",
    "text": "Gleisende 2.5 px neben einem Gleis (Stoss), Stück 11 px",
-   "x": 3402.3,
+   "x": 3392.7,
    "y": -507.9,
    "status": "offen",
    "nr": 161
@@ -830,34 +830,34 @@
    "nr": 192
   },
   {
-   "schluessel": "region:HT7:2614:-478",
+   "schluessel": "region:HT7:2624:-478",
    "plan": "region",
    "regel": "HT7",
    "art": "Kreuzungen",
    "text": "Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
-   "x": 2614.4,
+   "x": 2623.9,
    "y": -477.7,
    "status": "offen",
    "nr": 39
   },
   {
-   "schluessel": "region:HT7:2626:-458",
+   "schluessel": "region:HT7:2630:-468",
    "plan": "region",
    "regel": "HT7",
    "art": "Kreuzungen",
    "text": "Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
-   "x": 2626.1,
-   "y": -457.5,
+   "x": 2629.7,
+   "y": -467.6,
    "status": "offen",
    "nr": 40
   },
   {
-   "schluessel": "aarau:GS:3148:331",
+   "schluessel": "aarau:GS:3102:331",
    "plan": "aarau",
    "regel": "GS",
    "art": "Kreuzungen",
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 289118753 × 377871836 – Verbindung in OSM an Knoten 3804685632, nicht hier",
-   "x": 3147.5,
+   "x": 3101.8,
    "y": 331.0,
    "weichen": null,
    "quelle": "IDs",
@@ -1492,12 +1492,12 @@
    "nr": 100
   },
   {
-   "schluessel": "region:GGk:3405:-508",
+   "schluessel": "region:GGk:3395:-508",
    "plan": "region",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
    "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 3404.8,
+   "x": 3395.3,
    "y": -507.9,
    "ways": null,
    "quelle": "id_topologie",
@@ -1750,6 +1750,18 @@
    "nr": 111
   },
   {
+   "schluessel": "aarau:PT3:855:268",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 855.4,
+   "y": 267.5,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 194
+  },
+  {
    "schluessel": "bern:PT4:794609644",
    "plan": "bern",
    "regel": "PT4",
@@ -1759,7 +1771,7 @@
    "y": 111.3,
    "quelle": "portale",
    "status": "offen",
-   "nr": 195
+   "nr": 196
   },
   {
    "schluessel": "bern:PT1:665343254",
@@ -1771,7 +1783,7 @@
    "y": 157.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 194
+   "nr": 195
   },
   {
    "schluessel": "region_mob:PT1:477540881",
@@ -1783,7 +1795,7 @@
    "y": 2939.2,
    "quelle": "portale",
    "status": "offen",
-   "nr": 196
+   "nr": 197
   },
   {
    "schluessel": "region_ne:PT1:300303705",
@@ -1795,7 +1807,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 199
+   "nr": 200
   },
   {
    "schluessel": "region_ne:PT1:29385956",
@@ -1807,7 +1819,7 @@
    "y": 561.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 200
+   "nr": 201
   },
   {
    "schluessel": "region_ne:PT1:29383755",
@@ -1819,7 +1831,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 201
+   "nr": 202
   },
   {
    "schluessel": "region_ne:PT1:305478342",
@@ -1831,7 +1843,7 @@
    "y": -307.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 202
+   "nr": 203
   },
   {
    "schluessel": "region_ne:PT1:240238783",
@@ -1843,7 +1855,7 @@
    "y": 1761.6,
    "quelle": "portale",
    "status": "offen",
-   "nr": 197
+   "nr": 198
   },
   {
    "schluessel": "region_ne:PT1:240238738",
@@ -1855,7 +1867,7 @@
    "y": 1547.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 198
+   "nr": 199
   },
   {
    "schluessel": "region_vereina:PT1:266207922",
@@ -1867,7 +1879,7 @@
    "y": 200.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 203
+   "nr": 204
   },
   {
    "schluessel": "rothrist:PT3:538:241",
@@ -1879,7 +1891,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 206
+   "nr": 207
   },
   {
    "schluessel": "rothrist:PT3:520:224",
@@ -1891,7 +1903,7 @@
    "y": 223.7,
    "quelle": "portale",
    "status": "offen",
-   "nr": 205
+   "nr": 206
   },
   {
    "schluessel": "rothrist:PT3:510:241",
@@ -1903,7 +1915,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 204
+   "nr": 205
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -2620,7 +2632,7 @@
    "y": -557.8,
    "pin": "f7foil4bz8lyqsuk92be",
    "status": "offen",
-   "nr": 214
+   "nr": 215
   },
   {
    "schluessel": "pin:qotw266rjaowjqktoj8c",
@@ -2632,7 +2644,7 @@
    "y": 167.3,
    "pin": "qotw266rjaowjqktoj8c",
    "status": "offen",
-   "nr": 215
+   "nr": 216
   },
   {
    "schluessel": "pin:6rwynvciruw8szug0pe2",
@@ -2644,7 +2656,7 @@
    "y": 2229.9,
    "pin": "6rwynvciruw8szug0pe2",
    "status": "offen",
-   "nr": 210
+   "nr": 211
   },
   {
    "schluessel": "pin:dax4w03bevhg8abxrull",
@@ -2656,7 +2668,7 @@
    "y": 306.3,
    "pin": "dax4w03bevhg8abxrull",
    "status": "offen",
-   "nr": 208
+   "nr": 209
   },
   {
    "schluessel": "pin:zep863tu8ncm7hinpr5y",
@@ -2668,7 +2680,7 @@
    "y": 307.3,
    "pin": "zep863tu8ncm7hinpr5y",
    "status": "offen",
-   "nr": 207
+   "nr": 208
   },
   {
    "schluessel": "pin:e92hvz4wzq72y0ys2qef",
@@ -2680,7 +2692,7 @@
    "y": 778.4,
    "pin": "e92hvz4wzq72y0ys2qef",
    "status": "offen",
-   "nr": 212
+   "nr": 213
   },
   {
    "schluessel": "pin:txe3rxq5szz9p3sqagbb",
@@ -2692,7 +2704,7 @@
    "y": 40.2,
    "pin": "txe3rxq5szz9p3sqagbb",
    "status": "offen",
-   "nr": 213
+   "nr": 214
   },
   {
    "schluessel": "pin:2vxh52qp9dvt8ftf9x4u",
@@ -2704,7 +2716,7 @@
    "y": 631.7,
    "pin": "2vxh52qp9dvt8ftf9x4u",
    "status": "offen",
-   "nr": 211
+   "nr": 212
   },
   {
    "schluessel": "pin:mkadt5lcknnodig435gz",
@@ -2716,7 +2728,7 @@
    "y": -413.9,
    "pin": "mkadt5lcknnodig435gz",
    "status": "offen",
-   "nr": 209
+   "nr": 210
   }
  ]
 }

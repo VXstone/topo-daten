@@ -1,5 +1,5 @@
 {
- "abgedeckt": 27,
+ "abgedeckt": 26,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -43,7 +43,7 @@
    "text": "Eppenbergtunnel Weichen/Stummel",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 202.2,
+   "naechster": 206.0,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -244,8 +244,8 @@
    "text": "4/5 Hauptachsen gerade",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 66.9,
-   "naechste_regel": "MZ",
+   "naechster": 73.6,
+   "naechste_regel": "VB1",
    "plan_da": true
   },
   {
@@ -338,7 +338,7 @@
    "text": "Zwischengeraden",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 79.0,
+   "naechster": 53.9,
    "naechste_regel": "VB1",
    "plan_da": true
   },
@@ -448,7 +448,7 @@
    "text": "was ist das für ein Gleis",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 141.0,
+   "naechster": 162.1,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -470,11 +470,9 @@
    "x": 2140.4,
    "y": 377.5,
    "text": "Stummel richtige Seite?",
-   "abgedeckt": true,
-   "regeln": [
-    "VB1"
-   ],
-   "naechster": 4.8,
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 40.8,
    "naechste_regel": "VB1",
    "plan_da": true
   },
@@ -515,7 +513,7 @@
    "regeln": [
     "MF"
    ],
-   "naechster": 38.2,
+   "naechster": 16.9,
    "naechste_regel": "MF",
    "plan_da": true
   },
@@ -584,7 +582,7 @@
    "text": "Stummel korrekt?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 47.9,
+   "naechster": 51.1,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -693,7 +691,7 @@
    "text": "Zwischengerade",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 99.4,
+   "naechster": 80.1,
    "naechste_regel": "VD1",
    "plan_da": true
   },
