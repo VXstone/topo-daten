@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 14 ungeeicht, 0 Pins; behoben 2; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 basel, SP3 olten, SP3 region)",
- "seit": "87e592c",
+ "zusammenfassung": "Topologie offen 188 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "3783681",
  "geeicht": [
   "GE",
   "GGk",
@@ -28,7 +28,7 @@
   "aarau": {
    "offen": 5,
    "ungeeicht": 1,
-   "falsch": 1
+   "falsch": 0
   },
   "basel": {
    "offen": 29,
@@ -48,7 +48,7 @@
   "region": {
    "offen": 26,
    "ungeeicht": 2,
-   "falsch": 1
+   "falsch": 0
   },
   "region_mob": {
    "offen": 20,
@@ -165,30 +165,30 @@
   }
  },
  "plan_geaendert": {
-  "aarau": true,
-  "region": true,
-  "basel": true,
-  "bern": true,
+  "aarau": false,
+  "basel": false,
+  "bern": false,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
+  "mob__montreux": false,
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
-  "olten": true,
+  "olten": false,
   "olten_hammer": false,
-  "region_mob": true,
-  "region_ne": true,
-  "region_szu": true,
-  "region_vereina": true,
+  "region": false,
+  "region_mob": false,
+  "region_ne": false,
+  "region_szu": false,
+  "region_vereina": false,
   "rothrist": false,
-  "solothurn": true,
-  "szu__zurich_giesshubel": true,
+  "solothurn": false,
+  "szu__zurich_giesshubel": false,
   "thun": false,
-  "vereina__klosters_platz": true,
+  "vereina__klosters_platz": false,
   "vereina__sagliains": false,
   "zofingen": false
  },
@@ -264,200 +264,12 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [
-  {
-   "schluessel": "aarau:GE:2953:142",
-   "plan": "aarau",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 176 px",
-   "x": 2952.7,
-   "y": 142.5,
-   "bahnhof": "aarau"
-  },
-  {
-   "schluessel": "region:HT2:-128:759",
-   "plan": "region",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 195005892 × 640954958 (in OSM erst über 478 m verbunden)",
-   "x": -128.0,
-   "y": 759.3,
-   "bahnhof": null
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [
-  {
-   "schluessel": "aarau:PT3:855:268",
-   "plan": "aarau",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 855.4,
-   "y": 267.5,
-   "bahnhof": "aarau"
-  },
-  {
-   "schluessel": "bern:PT4:794609644",
-   "plan": "bern",
-   "regel": "PT4",
-   "art": "Portale",
-   "text": "Portal doppelt an OSM-Knoten 794609644",
-   "x": 847.5,
-   "y": 110.0,
-   "bahnhof": "bern"
-  },
-  {
-   "schluessel": "bern:PT1:665343254",
-   "plan": "bern",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)",
-   "x": 580.0,
-   "y": 79.0,
-   "bahnhof": "bern"
-  },
-  {
-   "schluessel": "region_mob:PT1:477540881",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet",
-   "x": -3615.0,
-   "y": 2939.2,
-   "bahnhof": "toveyre"
-  },
-  {
-   "schluessel": "region_ne:PT1:300303705",
-   "plan": "region_ne",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 300303705, Tunnel-Way 27354035)",
-   "x": -2403.0,
-   "y": 561.0,
-   "bahnhof": "noiraigue"
-  },
-  {
-   "schluessel": "region_ne:PT1:29385956",
-   "plan": "region_ne",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 29385956, Tunnel-Way 27354035)",
-   "x": -2403.0,
-   "y": 561.0,
-   "bahnhof": "noiraigue"
-  },
-  {
-   "schluessel": "region_ne:PT1:29383755",
-   "plan": "region_ne",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Faverwaldtunnel 430 m (OSM-Knoten 29383755, Tunnel-Way 52732914)",
-   "x": 2194.0,
-   "y": -307.0,
-   "bahnhof": "gummenen"
-  },
-  {
-   "schluessel": "region_ne:PT1:305478342",
-   "plan": "region_ne",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Faverwaldtunnel 430 m (OSM-Knoten 305478342, Tunnel-Way 52732914)",
-   "x": 2194.0,
-   "y": -307.0,
-   "bahnhof": "gummenen"
-  },
-  {
-   "schluessel": "region_ne:PT1:240238783",
-   "plan": "region_ne",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel 288 m (OSM-Knoten 240238783, Tunnel-Way 184772124) – Gegenstück gezeichnet",
-   "x": -2609.9,
-   "y": 1761.6,
-   "bahnhof": "concise"
-  },
-  {
-   "schluessel": "region_ne:PT1:240238738",
-   "plan": "region_ne",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Tunnel 4672 m (OSM-Knoten 240238738, Tunnel-Way 684645116) – Gegenstück gezeichnet",
-   "x": -2438.9,
-   "y": 1547.1,
-   "bahnhof": "gorgier_saint_aubin"
-  },
-  {
-   "schluessel": "region_vereina:PT1:266207922",
-   "plan": "region_vereina",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Sasslatsch-Tunnel I 232 m (OSM-Knoten 266207922, Tunnel-Way 24484306) – Gegenstück gezeichnet",
-   "x": 878.6,
-   "y": 200.0,
-   "bahnhof": "sasslatsch"
-  },
-  {
-   "schluessel": "rothrist:PT3:538:241",
-   "plan": "rothrist",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 538.2,
-   "y": 241.1,
-   "bahnhof": "rothrist"
-  },
-  {
-   "schluessel": "rothrist:PT3:520:224",
-   "plan": "rothrist",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 520.5,
-   "y": 223.7,
-   "bahnhof": "rothrist"
-  },
-  {
-   "schluessel": "rothrist:PT3:510:241",
-   "plan": "rothrist",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 510.5,
-   "y": 241.1,
-   "bahnhof": "rothrist"
-  }
- ],
+ "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "aarau:GE:2998:142",
-   "plan": "aarau",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 176 px",
-   "x": 2998.1,
-   "y": 142.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:HT2:251:86",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 56651949 × 52284741 (in OSM erst über 332 m verbunden)",
-   "x": 250.9,
-   "y": 86.2,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "basel",
-   "text": "G0 schlechter als veröffentlicht: GG 27→28"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",

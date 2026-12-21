@@ -1,13 +1,12 @@
 {
- "erzeugt": "2026-12-21 11:01 UTC",
+ "erzeugt": "2026-12-21 18:19 UTC",
  "plaene": 30,
- "geaendert": 15,
+ "geaendert": 4,
  "einordnung": {
-  "falsch": 2,
-  "Topologie offen": 7,
-  "gleichwertig": 2,
-  "Fehler? Topologie": 3,
-  "vermutlich besser": 1
+  "Topologie offen": 1,
+  "vermutlich besser": 1,
+  "Fehler? Topologie": 1,
+  "gleichwertig": 1
  },
  "zeilen": [
   {
@@ -16,38 +15,8 @@
    "gruppe": "Region",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "267b663",
-   "stellen": 8,
-   "letzte_aenderung": "2026-12-21T10:47",
-   "einordnung": "falsch: 1 neue Topologie-Zeile(n)",
-   "delta": "Zahlen: schlechter?; GW 3→0, T7 19→20, W53 17→16 (Wunsch-Summe +2)",
-   "alt": {
-    "G2": 14,
-    "G6": 6,
-    "G7": 1,
-    "T7": 19,
-    "W53": 17,
-    "W55": 4,
-    "GS": 2,
-    "GG": 13,
-    "GQ": 2,
-    "GP": 3,
-    "GW": 3,
-    "GE": 6
-   },
-   "neu": {
-    "G2": 14,
-    "G6": 6,
-    "G7": 1,
-    "T7": 20,
-    "W53": 16,
-    "W55": 4,
-    "GS": 2,
-    "GG": 13,
-    "GQ": 2,
-    "GP": 3,
-    "GE": 6
-   }
+   "basis_commit": "5fbc8e8",
+   "stellen": 0
   },
   {
    "key": "region_ne",
@@ -55,33 +24,8 @@
    "gruppe": "Region",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "87e592c",
-   "stellen": 0,
-   "letzte_aenderung": "2026-12-20T21:45",
-   "einordnung": "Topologie offen: 5",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G3": 1,
-    "G2": 29,
-    "G6": 3,
-    "T7": 5,
-    "W53": 6,
-    "W55": 5,
-    "GG": 2,
-    "GQ": 1,
-    "GE": 3
-   },
-   "neu": {
-    "G3": 1,
-    "G2": 29,
-    "G6": 3,
-    "T7": 5,
-    "W53": 6,
-    "W55": 5,
-    "GG": 2,
-    "GQ": 1,
-    "GE": 3
-   }
+   "basis_commit": "67424b3",
+   "stellen": 0
   },
   {
    "key": "region_mob",
@@ -89,35 +33,8 @@
    "gruppe": "Region",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "6fa7da2",
-   "stellen": 0,
-   "letzte_aenderung": "2026-12-20T22:20",
-   "einordnung": "Topologie offen: 20",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 19,
-    "G6": 3,
-    "T7": 0,
-    "W53": 6,
-    "W55": 7,
-    "GS": 1,
-    "GG": 2,
-    "GQ": 2,
-    "GP": 3,
-    "GE": 4
-   },
-   "neu": {
-    "G2": 19,
-    "G6": 3,
-    "T7": 0,
-    "W53": 6,
-    "W55": 7,
-    "GS": 1,
-    "GG": 2,
-    "GQ": 2,
-    "GP": 3,
-    "GE": 4
-   }
+   "basis_commit": "2f82877",
+   "stellen": 0
   },
   {
    "key": "region_vereina",
@@ -125,31 +42,8 @@
    "gruppe": "Region",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "35e5398",
-   "stellen": 7,
-   "letzte_aenderung": "2026-12-20T22:01",
-   "einordnung": "Topologie offen: 4",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 2,
-    "G8": 1,
-    "T7": 0,
-    "W53": 3,
-    "W55": 9,
-    "GS": 1,
-    "GG": 5,
-    "GE": 1
-   },
-   "neu": {
-    "G2": 2,
-    "G8": 1,
-    "T7": 0,
-    "W53": 3,
-    "W55": 9,
-    "GS": 1,
-    "GG": 5,
-    "GE": 1
-   }
+   "basis_commit": "9ce8198",
+   "stellen": 0
   },
   {
    "key": "region_szu",
@@ -157,29 +51,8 @@
    "gruppe": "Region",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "35e5398",
-   "stellen": 26,
-   "letzte_aenderung": "2026-12-20T22:01",
-   "einordnung": "Topologie offen: 12",
-   "delta": "Zahlen: schlechter?; G2 3→4, GQ 5→4",
-   "alt": {
-    "G2": 3,
-    "T7": 1,
-    "W53": 3,
-    "GS": 3,
-    "GG": 3,
-    "GQ": 5,
-    "GE": 6
-   },
-   "neu": {
-    "G2": 4,
-    "T7": 1,
-    "W53": 3,
-    "GS": 3,
-    "GG": 3,
-    "GQ": 4,
-    "GE": 6
-   }
+   "basis_commit": "3783681",
+   "stellen": 0
   },
   {
    "key": "blaupause",
@@ -187,7 +60,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0
   },
   {
@@ -196,7 +69,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0
   },
   {
@@ -205,7 +78,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0
   },
   {
@@ -214,21 +87,8 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "f0b28ce",
-   "stellen": 1,
-   "letzte_aenderung": "2026-12-21T10:27",
-   "einordnung": "gleichwertig",
-   "delta": "",
-   "alt": {
-    "T7": 0,
-    "W53": 0,
-    "W59": 0
-   },
-   "neu": {
-    "T7": 0,
-    "W53": 0,
-    "W59": 0
-   }
+   "basis_commit": "01c22dc",
+   "stellen": 0
   },
   {
    "key": "basel",
@@ -236,53 +96,8 @@
    "gruppe": "Grosse Knoten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "87e592c",
-   "stellen": 2,
-   "letzte_aenderung": "2026-12-21T10:47",
-   "einordnung": "Fehler? Topologie",
-   "delta": "G2 5→3, GG 27→28, VC1 5→4",
-   "alt": {
-    "G2": 5,
-    "G6": 3,
-    "G7": 3,
-    "T7": 3,
-    "W53": 4,
-    "W56": 1,
-    "W59": 0,
-    "GS": 19,
-    "GG": 27,
-    "GQ": 4,
-    "GP": 7,
-    "GE": 12,
-    "VA1": 12,
-    "VA2": 5,
-    "VB1": 9,
-    "VC1": 5,
-    "VB2": 14,
-    "VD1": 26,
-    "VD2": 6
-   },
-   "neu": {
-    "G2": 3,
-    "G6": 3,
-    "G7": 3,
-    "T7": 3,
-    "W53": 4,
-    "W56": 1,
-    "W59": 0,
-    "GS": 19,
-    "GG": 28,
-    "GQ": 4,
-    "GP": 7,
-    "GE": 12,
-    "VA1": 12,
-    "VA2": 5,
-    "VB1": 9,
-    "VC1": 4,
-    "VB2": 14,
-    "VD1": 26,
-    "VD2": 6
-   }
+   "basis_commit": "5fbc8e8",
+   "stellen": 0
   },
   {
    "key": "bern",
@@ -290,51 +105,8 @@
    "gruppe": "Grosse Knoten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "87e592c",
-   "stellen": 10,
-   "letzte_aenderung": "2026-12-21T10:47",
-   "einordnung": "Fehler? Topologie",
-   "delta": "G7 4→6",
-   "alt": {
-    "G2": 12,
-    "G6": 5,
-    "G7": 4,
-    "T7": 3,
-    "W53": 8,
-    "W56": 2,
-    "W59": 0,
-    "GS": 14,
-    "GG": 21,
-    "GQ": 1,
-    "GP": 11,
-    "GW": 2,
-    "GE": 20,
-    "VA1": 9,
-    "VA2": 2,
-    "VB1": 7,
-    "VB2": 11,
-    "VD1": 21
-   },
-   "neu": {
-    "G2": 12,
-    "G6": 5,
-    "G7": 6,
-    "T7": 3,
-    "W53": 8,
-    "W56": 2,
-    "W59": 0,
-    "GS": 14,
-    "GG": 21,
-    "GQ": 1,
-    "GP": 11,
-    "GW": 2,
-    "GE": 20,
-    "VA1": 9,
-    "VA2": 2,
-    "VB1": 7,
-    "VB2": 11,
-    "VD1": 21
-   }
+   "basis_commit": "5fbc8e8",
+   "stellen": 0
   },
   {
    "key": "thun",
@@ -342,7 +114,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0
   },
   {
@@ -360,47 +132,8 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "35e5398",
-   "stellen": 1,
-   "letzte_aenderung": "2026-12-20T21:45",
-   "einordnung": "Topologie offen: 20",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 4,
-    "G6": 6,
-    "G7": 1,
-    "T7": 3,
-    "W53": 2,
-    "W56": 1,
-    "W59": 0,
-    "GS": 1,
-    "GG": 4,
-    "GQ": 1,
-    "GE": 11,
-    "VA1": 1,
-    "VB1": 3,
-    "VB2": 3,
-    "VD1": 6,
-    "VD2": 1
-   },
-   "neu": {
-    "G2": 4,
-    "G6": 6,
-    "G7": 1,
-    "T7": 3,
-    "W53": 2,
-    "W56": 1,
-    "W59": 0,
-    "GS": 1,
-    "GG": 4,
-    "GQ": 1,
-    "GE": 11,
-    "VA1": 1,
-    "VB1": 3,
-    "VB2": 3,
-    "VD1": 6,
-    "VD2": 1
-   }
+   "basis_commit": "67424b3",
+   "stellen": 0
   },
   {
    "key": "olten",
@@ -408,7 +141,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": false,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 2,
    "letzte_aenderung": "2026-12-20T21:31",
    "einordnung": "Topologie offen: 6",
@@ -452,7 +185,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 1,
    "letzte_aenderung": "2026-12-17T09:56",
    "einordnung": "vermutlich besser",
@@ -477,7 +210,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 23,
    "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "Fehler? Topologie",
@@ -513,7 +246,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 1,
    "letzte_aenderung": "2026-12-18T22:01",
    "einordnung": "gleichwertig",
@@ -543,39 +276,8 @@
    "gruppe": "Olten 3 · Olten – Aarau",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "267b663",
-   "stellen": 19,
-   "letzte_aenderung": "2026-12-21T10:27",
-   "einordnung": "falsch: 1 neue Topologie-Zeile(n)",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 1,
-    "T7": 1,
-    "W53": 0,
-    "W56": 20,
-    "W59": 0,
-    "GS": 1,
-    "GG": 6,
-    "GP": 2,
-    "GE": 1,
-    "VB1": 4,
-    "VB2": 1,
-    "VD1": 7
-   },
-   "neu": {
-    "G2": 1,
-    "T7": 1,
-    "W53": 0,
-    "W56": 20,
-    "W59": 0,
-    "GS": 1,
-    "GG": 6,
-    "GP": 2,
-    "GE": 1,
-    "VB1": 4,
-    "VB2": 1,
-    "VD1": 7
-   }
+   "basis_commit": "01c22dc",
+   "stellen": 0
   },
   {
    "key": "ins",
@@ -583,7 +285,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0,
    "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "gleichwertig",
@@ -613,7 +315,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0,
    "letzte_aenderung": "2026-11-30T20:23",
    "einordnung": "gleichwertig",
@@ -641,7 +343,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0,
    "letzte_aenderung": "2026-11-30T20:34",
    "einordnung": "gleichwertig",
@@ -673,7 +375,7 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "5fb70b9",
+   "basis_commit": "b06e6f2",
    "stellen": 0,
    "letzte_aenderung": "2026-12-20T17:48",
    "einordnung": "gleichwertig",
@@ -699,7 +401,7 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "1315020",
+   "basis_commit": "2f82877",
    "stellen": 0
   },
   {
@@ -717,33 +419,8 @@
    "gruppe": "MOB · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "35e5398",
-   "stellen": 1,
-   "letzte_aenderung": "2026-12-20T22:20",
-   "einordnung": "Topologie offen: 4",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 1,
-    "G6": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GQ": 1,
-    "GP": 2,
-    "VA2": 3
-   },
-   "neu": {
-    "G2": 1,
-    "G6": 1,
-    "T7": 0,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GQ": 1,
-    "GP": 2,
-    "VA2": 3
-   }
+   "basis_commit": "2f82877",
+   "stellen": 0
   },
   {
    "key": "mob__zweisimmen",
@@ -760,33 +437,8 @@
    "gruppe": "Vereina · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "f0b28ce",
-   "stellen": 2,
-   "letzte_aenderung": "2026-12-20T22:01",
-   "einordnung": "Topologie offen: 1",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G8": 1,
-    "T7": 1,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GS": 1,
-    "GG": 4,
-    "VB1": 3,
-    "VD1": 4
-   },
-   "neu": {
-    "G8": 1,
-    "T7": 1,
-    "W53": 0,
-    "W56": 0,
-    "W59": 0,
-    "GS": 1,
-    "GG": 4,
-    "VB1": 3,
-    "VD1": 4
-   }
+   "basis_commit": "9ce8198",
+   "stellen": 0
   },
   {
    "key": "vereina__sagliains",
@@ -803,41 +455,8 @@
    "gruppe": "SZU · Bahnhöfe",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "1315020",
-   "stellen": 3,
-   "letzte_aenderung": "2026-12-17T06:28",
-   "einordnung": "Topologie offen: 13",
-   "delta": "Zahlen: gleichwertig",
-   "alt": {
-    "G2": 2,
-    "T7": 1,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0,
-    "GS": 3,
-    "GG": 4,
-    "GQ": 6,
-    "GE": 4,
-    "VA1": 1,
-    "VB1": 1,
-    "VB2": 5,
-    "VD1": 5
-   },
-   "neu": {
-    "G2": 2,
-    "T7": 1,
-    "W53": 0,
-    "W56": 1,
-    "W59": 0,
-    "GS": 3,
-    "GG": 4,
-    "GQ": 6,
-    "GE": 4,
-    "VA1": 1,
-    "VB1": 1,
-    "VB2": 5,
-    "VD1": 5
-   }
+   "basis_commit": "3783681",
+   "stellen": 0
   }
  ]
 }
