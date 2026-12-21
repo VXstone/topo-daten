@@ -116,12 +116,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 17.12.2026 ~12:30 – T0 Chat 2: Basel/Bern aus dem Code, Gleisenden > 1 px (main c770339, Seite v211, Inventur 250 → 232, ausserhalb Basel/Bern neu 0)
-- Basel und Bern im Workflow `plaene` (bahnhoefe/basel, bahnhoefe/bern; Ausschnitt aus Release `daten` über REST-API ladbar: `gh api -H 'Accept: application/octet-stream' repos/VXstone/topo-daten/releases/assets/<id>`), `--hauptgleise` (REGELN 3.1); fester Entwurf 2 aus `zusatz_plaene.json` entfernt, Label «aus Code». Override: Basel 0, Bern 2 Schlüssel (RBS-Meterspur) – `sperren_basis.json` mit Daniels Ja (Auto-Modus verlangte die Freigabe).
-- Basel/Bern zeigen jetzt echte Befunde (zusammen 92 Inventurzeilen, GS 40, GE 32, HT2 11): SP2 Basel/Bern im Urteil, Veröffentlichung v211 von Daniel freigegeben.
-- `kappen.ausrichten` (REGELN 1.6): Ende > 1 px neben dem Gleis → verlängern bis zum Tangentenpunkt oder auf die Mittellinie legen. Kürzen/Kippen zurückgenommen: liess Fahrwege fehlen (HT5 Aarau 9→17, Solothurn 14→26) bzw. nahm in Region SZU einen geraden Schenkel weg. Behoben Aarau ×2, Konolfingen 609/235, Olten Hammer, Zofingen; offen Aarau 878/307, Solothurn 863/270, Konolfingen 372/283. Nebenbei Konolfingen HT5 6→3, Zofingen 2→0.
-- Overrides: Handlinien 147, Schlüssel 372 → 374 (nur Bern-Meterspur). G0-Altlast MOB/Vereina unverändert.
-
 ### 17.12.2026 ~16:00 – T0 Chat 3: Kreuzungen, Regel «Schrägen in der Reihenfolge» (Branch t0-kreuzungen-schraegen c0f32ea, auf main zurückgenommen, Seite bleibt v211)
 - Ursache Basel West (31 GS): Gl. 30/31 und Abstellgruppe A laufen ~250 m schräg zur Achse; Schrägen zählten bei der Reihenfolge quer nicht mit.
 - Regel (REGELN 2.5-Ergänzung, nur auf dem Branch): Schräge ≥ 150 m, Endkette ≤ 200 m von der Kette, nur als Reparatur nach der Schichtung,
@@ -214,3 +208,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Urteil b01b55b: neu falsch 0, 13 ungeeicht (Portale), Sperren SP3 olten/region wie v217 → «nicht veröffentlichbar», wartet auf Daniels Ok.
 - Pins beantwortet (Status gelassen): wzdm, t4f8. Offen in Teil b: h4tg/wzdm (Aarau: 650 Ebenen 6/8 über ganze Breite, Ebene 7 am Westrand leer), 2y7k, wzk4, t4f8, ofi3, kru8, smkw, 3ctb/u4i9/2hui, khzp.
 - Lokal: `/tmp`-Lauf Region Olten 2,5 min (Release-Asset per `gh api …/releases/assets/<id>` ladbar), Vereina 2 min.
+
+### 21.12.2026 ~12:15 – T0 Chat 9: Parallel (Teil b) zum Teil (main 951c34c + f55727f, ergebnisse 3783681, Seite bleibt v218 – Veröffentlichen: Daniel)
+- Aarau West (h4tg/wzdm, REGELN 1.4): Randstück der Doppelspur rückt auch ohne Mittelperron neben das Partnergleis, wenn zwischen den Gleisen nichts liegt; endet, wo OSM ≥ kompakt_paar_m auseinandergeht → 650 parallel bis nach der Unterführung, Stufe im Regionalplan weg (F11 Aarau West weg).
+- Rothrist–Abzweig (khzp, REGELN 4.5): schräge Gerade (`ein_versatz`) auch bei fester Lage, bis 1 Gleisebene Versatz; Zofingen|Abgang 500 Schlaufe weg. Däniken–Aarau (100 px Stufe) bewusst nicht (dort fiel ein Eppenberg-Portal weg).
+- Giesshübel 712 → Adliswil (smkw, REGELN 2.6): parallele seitliche Abgänge steigen auch ohne Kreuzung im Querabstand, Enden auf einer Querlinie (`SIDE_LPLUS`); in abgenommenen Plänen nur Aarburg-Oftringen (Schräge 451 länger, Enden jetzt quer ausgerichtet).
+- Urteil 3783681: neu falsch 2 – aarau GE = dieselbe Stelle 45 px als Block verschoben (Messverschiebung); region HT2 -128/759 Spurwechsel 195005892 × 640954958 = ID-Schicht (Strecke Rothrist–Abzweig hat alle 451-Ways im unteren Gleis, vorher von der Stufe verdeckt; IDEEN «Strecken-IDs nach Linie»). Sperren SP2 Basel/SP3 Olten/Region wie v218 (Portal-Commit).
+- Pins beantwortet (Status gelassen): h4tg, wzdm, khzp, smkw. Offen in Teil b: Vereina 2y7k/ofi3/kru8 (Selfranga: 910 steigt ohne Weiche zwei Ebenen, Ladegleis läuft gerade weiter), wzk4, t4f8; Montreux–Vuarennes 3ctb/u4i9/2hui (Ausfahrt mit Schlaufe, Lage MOB).
+- Lokal: Aarau allein in 7 s (Kopie /tmp/region_olten, Kette schema --nowarp/warp/schema/warp/schema --hauptgleise).
+
