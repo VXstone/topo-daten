@@ -91,8 +91,11 @@ proto = [dict(schritt="Ausgang", drehung=dict(best), unruhe=u0, kennzahlen=k0)]
 print(f"Lagesuche {NAME}: Ausgang Unruhe {u0} {k0}; Knotenbahnhöfe {knoten}")
 if u0 is None:
     print("Ausgangslage nicht bewertbar"); sys.exit(0)
-besser = True; runde = 0
-while besser and time.time() - t0 < MAXS and runde < 4:
+besser = True; runde = 0; fein = False
+# Feinschliff (T0 Parallel 21.12.): nach der Suche mit Mindestgewinn eine Runde, die jeden Gewinn und bei Gleichstand die
+# Drehung näher an der Ausgangslage nimmt (Vereina: Klosters 60° → 0° bei gleicher Unruhe, sobald Sagliains liegt)
+while (besser or not fein) and time.time() - t0 < MAXS and runde < 6:
+    if not besser: fein = True
     besser = False; runde += 1
     for n in knoten:
         if time.time() - t0 > MAXS: break
@@ -101,14 +104,15 @@ while besser and time.time() - t0 < MAXS and runde < 4:
             v = dict(best); v[n] = ((best[n] + d + 180) % 360) - 180
             u, k = bewerten(v)
             proto.append(dict(schritt=f"{n} {d:+d}", drehung={n: v[n]}, unruhe=u, kennzahlen=k))
-            # Mindestgewinn gegen die Ausgangslage, nicht gegen jeden Zwischenstand (T0 Parallel 21.12., Vereina: nach
-            # Klosters +30 war die bessere Lage Klosters 0 / Sagliains 0 mit 4 Punkten Gewinn gesperrt – Region kippte 60°)
             # Gleichstand: die Drehung näher an der Ausgangslage (Geografie), dann näher bei 0° (waagrecht) – sonst entschied
-            # die Reihenfolge der Suche (Vereina: Klosters 0° und 60° gleich ruhig, die Region kippte)
+            # die Reihenfolge der Suche (T0 Parallel 21.12., Vereina: Klosters 0° und 60° gleich ruhig, die Region kippte)
             _ab = lambda w_: (abs(((w_ - auto_.get(n, 0) + 180) % 360) - 180), abs(((w_ + 180) % 360) - 180))
-            if u is None or u > u0 - MINGEWINN: continue
-            if (u < best_u or (u == best_u and _ab(v[n]) < _ab(best[n]))) and \
-                    (kand is None or u < kand[1] or (u == kand[1] and _ab(v[n]) < _ab(kand[0][n]))): kand = (v, u, k)
+            if u is None: continue
+            if fein:      # Feinschliff: jeder Gewinn, Gleichstand nach _ab
+                ok_ = u < best_u or (u == best_u and _ab(v[n]) < _ab(best[n]))
+            else:
+                ok_ = u <= best_u - MINGEWINN
+            if ok_ and (kand is None or u < kand[1] or (u == kand[1] and _ab(v[n]) < _ab(kand[0][n]))): kand = (v, u, k)
         if kand:
             print(f"  {n}: {best[n]} -> {kand[0][n]}  Unruhe {best_u} -> {kand[1]}")
             best, best_u, best_k = kand; besser = True

@@ -1565,10 +1565,12 @@ for n, (L, Rr) in at.items():
         ra, rb = a["tags"].get("ref"), b["tags"].get("ref")
         if a["tags"].get("service") or b["tags"].get("service"): return 0
         if ra and rb and ra != rb and (ra in _refs_r or rb in _refs_l): return _lf
-        # T0 Parallel (21.12., Selfranga Süd 2y7k): ein Streckengleis ohne Liniennummer setzt eine Linie nicht fort, wenn auf
-        # seiner Seite ein Gleis dieser Linie ankommt (Autoverlad vs. 910 – die 910 läuft geradeaus weiter, REGELN 1.4/2.15)
-        if rb and not ra and rb in _refs_l: return _lf
-        if ra and not rb and ra in _refs_r: return _lf
+        # T0 Parallel (21.12., Selfranga Süd 2y7k): ein Streckengleis ohne Liniennummer, das aus dem Plan läuft (eigene Strecke,
+        # kein Kreuzungs-/Perrongleis wie Glion), setzt eine Linie nicht fort, wenn auf seiner Seite ein Gleis dieser Linie
+        # ankommt (Autoverlad vs. 910 – die 910 läuft geradeaus weiter, REGELN 1.4/2.15)
+        _cut = lambda x: bool(x.get("cut0") or x.get("cut1"))
+        if rb and not ra and rb in _refs_l and _cut(a): return _lf
+        if ra and not rb and ra in _refs_r and _cut(b): return _lf
         return 0
     pairs = sorted(((abs(dir_at(a, 1) - dir_at(b, 0)) + (0 if a["way"] == b["way"] else CFG.get("way_pen", 0.06)) + _xo(a) + _xo(b) + _hm(a, b) + _lm(a, b)
                      - (10 if (a["id"], b["id"]) in FW_PAARE else 0), a["id"], b["id"])
