@@ -2239,12 +2239,35 @@ if CFG.get("buendel_kompakt", True) and C:
                             t0_, t1_ = min(x["s0"] for x in teil), max(x["s1"] for x in teil)
                             if t1_ - t0_ < 100 or not (ref_["s0"] - 1 <= t0_ and t1_ <= ref_["s1"] + 1): continue
                             _gl = [abs(d_at(mv, t_) - d_at(ref_, t_)) for t_ in np.linspace(t0_ + 5, t1_ - 5, 5)]
-                            if max(_gl) >= _pm: continue
                             # nur wo die Ebene dazwischen einem Mittelperron der beiden Gleise gehört (sonst unverändert)
                             _r0, _r1 = min(x["s0"] for x in rest), max(x["s1"] for x in rest)
-                            if not any(min(p_[1], _r1) - max(p_[0], _r0) > 0 and
-                                       min(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) < (p_[2] + p_[3]) / 2 <
-                                       max(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) for p_ in _plk): continue
+                            _mp = any(min(p_[1], _r1) - max(p_[0], _r0) > 0 and
+                                      min(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) < (p_[2] + p_[3]) / 2 <
+                                      max(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) for p_ in _plk)
+                            # 21.12.2026 (T0 Parallel, Daniel h4tg/wzdm Eppenberg: «parallel bis zur Unterführung, erst danach
+                            # aufspreizen»; REGELN 1.4): liegt zwischen den beiden Gleisen über ihre ganze gemeinsame Länge weder
+                            # ein Gleis noch ein Perron (die zweite Ebene kommt nur vom OSM-Abstand in der Mitte), rückt das
+                            # Randstück ebenso neben das Partnergleis, wenn die Doppelspur am Rand eng ist (die ersten drei von
+                            # fünf Messpunkten ab dem Rand < kompakt_paar_m); gespreizt wird an der äussersten Weiche
+                            _mid = (mv["lane"] + ref_["lane"]) // 2
+                            _u0, _u1 = max(mv["s0"], ref_["s0"]), min(mv["s1"], ref_["s1"])
+                            _leer = (not _mp and _frei_k(_mid, _u0, _u1, None) and
+                                     not any(min(p_[1], _u1) - max(p_[0], _u0) > 0 and
+                                             min(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) - 2 < (p_[2] + p_[3]) / 2 <
+                                             max(d_at(mv, (p_[0] + p_[1]) / 2), d_at(ref_, (p_[0] + p_[1]) / 2)) + 2 for p_ in _plk))
+                            if _mp:
+                                if max(_gl) >= _pm: continue
+                            elif _leer:
+                                if max((_gl[2:] if rechts else _gl[:3])) >= _pm: continue
+                                # gespreizt wird, wo OSM auseinandergeht (nach der Unterführung), nicht erst an der Weiche:
+                                # das Randstück endet am letzten Stück ab dem Rand, das noch eng liegt
+                                _tl = sorted(teil, key=lambda x: x["s0"], reverse=rechts); _k = 0
+                                while _k < len(_tl) and abs(d_at(mv, (_tl[_k]["s0"] + _tl[_k]["s1"]) / 2) - d_at(ref_, (_tl[_k]["s0"] + _tl[_k]["s1"]) / 2)) < _pm: _k += 1
+                                if _k < len(_tl):
+                                    rest = rest + _tl[_k:]; teil = sorted(_tl[:_k], key=lambda x: x["s0"])
+                                    t0_, t1_ = min(x["s0"] for x in teil), max(x["s1"] for x in teil)
+                                    if t1_ - t0_ < 100: continue
+                            else: continue
                             if not _weg_frei(mv, ziel, t0_, t1_) or _perron_nah(t0_, t1_, d_at(mv, (t0_ + t1_) / 2)): continue
                             neu = dict(id=max(c["id"] for c in C) + 1, segs=teil, s0=t0_, s1=t1_, pts=np.vstack([x["p"] for x in teil]), lane=ziel,
                                        ohne_nummer=True)          # Streckenstück hinter dem Perron: keine Gleisnummer (nur Perrongleise)
