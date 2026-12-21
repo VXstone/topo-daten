@@ -204,7 +204,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Pins beantwortet (Status gelassen): h4tg, wzdm, khzp, smkw. Offen in Teil b: Vereina 2y7k/ofi3/kru8 (Selfranga: 910 steigt ohne Weiche zwei Ebenen, Ladegleis läuft gerade weiter), wzk4, t4f8; Montreux–Vuarennes 3ctb/u4i9/2hui (Ausfahrt mit Schlaufe, Lage MOB).
 - Lokal: Aarau allein in 7 s (Kopie /tmp/region_olten, Kette schema --nowarp/warp/schema/warp/schema --hauptgleise).
 
-### 21.12.2026 ~21:50 – T0 Chat 10: Parallel (Teil b) Vereina (main 9435d5e, ergebnisse 066af31, Seite bleibt v219 – Sperre SP2, Veröffentlichen: Daniel)
+### 21.12.2026 ~21:50 – T0 Chat 10: Parallel (Teil b) Vereina (main 9435d5e, ergebnisse 066af31, Seite v220 = ergebnisse 9f94f33 am 21.12. 22:10 auf Daniels Ok)
 - Selfranga (2y7k/ofi3, REGELN 1.10 Randzone): Autoverladgleis rückt neben die 910 statt der 910 (Zwischenebene darf bis 15 m in die Schräge enden) – 910 gerade, Ladegleis über die Weiche.
 - Selfranga Süd (REGELN 1.4 linie_fortsetzung): ref-loses Streckengleis, das aus dem Plan läuft, setzt keine Linie fort (Glion bleibt: Perrongleis ohne Planrand).
 - Sagliains Nord – Sasslatsch (wzk4, REGELN 4.5 `kette_gleis`): Kettenachse am Knoten auf das Gleis der Linie, nicht Bündelmitte → 910 Klosters Platz – Sagliains Sasslatsch eine Gerade.
