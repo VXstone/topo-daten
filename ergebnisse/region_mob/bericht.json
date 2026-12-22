@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-22 19:01 UTC",
- "code_commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+ "erzeugt": "2026-12-22 19:13 UTC",
+ "code_commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -72,7 +72,7 @@
   "zweisimmen": {
    "name": "Zweisimmen",
    "ok": true,
-   "befunde": "Befunde: {'B': 1}",
+   "befunde": "Befunde: {}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -288,7 +288,7 @@
  },
  "lage_suche": {
   "ausgang": 312,
-  "ergebnis": 96,
+  "ergebnis": 94,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -301,11 +301,11 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 6,
+  "treppen": 3,
   "ecken": 2
  },
  "regeln": {
-  "G2": 19
+  "G2": 18
  },
  "planrand": 0,
  "lage": {
@@ -319,17 +319,17 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 19,
-  "ruhe_treppen": 6,
+  "regel_G2": 18,
+  "ruhe_treppen": 3,
   "ruhe_ecken": 2,
   "planrand": 0,
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 144,
+ "unruhe": 118,
  "unruhe_teile": {
-  "regel_G2": 38,
-  "ruhe_treppen": 48,
+  "regel_G2": 36,
+  "ruhe_treppen": 24,
   "ruhe_ecken": 8,
   "lage_L2": 50
  },
@@ -339,17 +339,17 @@
   "besser": {
    "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -4,
+   "regel_G2": -5,
    "regel_G6": -3,
    "ruhe_ecken": -1,
-   "ruhe_treppen": -4,
+   "ruhe_treppen": -7,
    "topo_T6": -3
   },
   "topologie_offen": {},
   "neu": {
    "lage_L3a": 11
   },
-  "unruhe": 144,
+  "unruhe": 118,
   "unruhe_basis": 777
  }
 }
