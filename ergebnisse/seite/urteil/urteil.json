@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)",
- "seit": "9f94f33",
+ "zusammenfassung": "Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "95cf371",
  "geeicht": [
   "GE",
   "GGk",
@@ -180,10 +180,10 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": true,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
-  "region_vereina": true,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -268,44 +268,8 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "pin:3ctbr5ui9sy7up8oldd4",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel 3ctb: Montreux–Vuarennes: Knubbel am Abgang, Gegen-S-Kurve bis Vuarennes",
-   "x": -4106.0,
-   "y": 2952.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:u4i9cov90qm42ckgcr6o",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel u4i9: Montreux–Vuarennes: Knubbel, Gegenwinkel nach Vuarennes (wie 3ctb)",
-   "x": -4106.0,
-   "y": 2952.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:2hui6e9rdf0qgtm2abch",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel 2hui: Montreux–Vuarennes: direkt mit dem Winkel von Vuarennes weg (wie 3ctb)",
-   "x": -4106.2,
-   "y": 2948.5,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "region_vereina",
-   "text": "G0 schlechter als veröffentlicht: GQ 1→2"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
