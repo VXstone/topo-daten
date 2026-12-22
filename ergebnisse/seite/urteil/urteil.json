@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 6 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 region_mob, SP3 olten, SP3 region)",
  "seit": "95cf371",
  "geeicht": [
   "GE",
@@ -51,9 +51,9 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 21,
+   "offen": 23,
    "ungeeicht": 1,
-   "falsch": 0
+   "falsch": 6
   },
   "region_ne": {
    "offen": 5,
@@ -165,6 +165,7 @@
   }
  },
  "plan_geaendert": {
+  "region_mob": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -180,7 +181,6 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -264,7 +264,68 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_mob:GE:-3208:609",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 12 px",
+   "x": -3208.4,
+   "y": 609.0,
+   "bahnhof": "les_avants"
+  },
+  {
+   "schluessel": "region_mob:GE:-2060:2",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 63 px",
+   "x": -2060.2,
+   "y": 2.5,
+   "bahnhof": "montbovon"
+  },
+  {
+   "schluessel": "region_mob:GE:-4782:2308",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 194 px",
+   "x": -4782.2,
+   "y": 2307.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-2032:-186",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 219 px",
+   "x": -2031.9,
+   "y": -185.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:HT7:-3542:819",
+   "plan": "region_mob",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (120) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": -3542.2,
+   "y": 819.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GS:-3542:819",
+   "plan": "region_mob",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27921758/275116223/275116228/892825072/892825073/1362301445/1362301446 × 532550009 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke",
+   "x": -3542.5,
+   "y": 819.4,
+   "bahnhof": null
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [
@@ -276,7 +337,7 @@
    "text": "Hinweis Daniel 8gnb: Montreux: Gleis 5 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)",
    "x": -4213.8,
    "y": 2928.6,
-   "bahnhof": "montreux"
+   "bahnhof": null
   },
   {
    "schluessel": "pin:mt62cwbd4pgmlzgqkebn",
@@ -286,10 +347,50 @@
    "text": "Hinweis Daniel mt62: Montreux: Gleis 4 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)",
    "x": -4218.4,
    "y": 2937.2,
-   "bahnhof": "montreux"
+   "bahnhof": null
   }
  ],
  "behoben": [
+  {
+   "schluessel": "region_mob:GE:-3010:1000",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 12 px",
+   "x": -3009.6,
+   "y": 999.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-2317:-98",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 63 px",
+   "x": -2317.3,
+   "y": -97.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-4008:3183",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 194 px",
+   "x": -4008.0,
+   "y": 3183.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-3260:1183",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 212 px",
+   "x": -3259.5,
+   "y": 1183.0,
+   "bahnhof": null
+  },
   {
    "schluessel": "pin:kru8usw4jpweh9gb435z",
    "plan": "region_vereina",
@@ -302,6 +403,16 @@
   }
  ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "region_mob",
+   "text": "G0 schlechter als veröffentlicht: GS 1→2, GW 0→1"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_mob",
+   "text": "HT schlechter als veröffentlicht: HT7 0→1"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

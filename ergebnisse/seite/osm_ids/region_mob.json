@@ -3,7 +3,7 @@
  "abdeckung": {
   "schicht": true,
   "gruppen": 45,
-  "laenge_mit_id": 45319,
+  "laenge_mit_id": 45363,
   "laenge_nur_strecke": 0,
   "laenge_ohne_id": 518,
   "anteil_mit_id": 0.989,
@@ -16,5 +16,22 @@
   },
   "knoten_mehrfach": []
  },
- "befunde": []
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": -3542.5,
+   "y": 819.4,
+   "ways": [
+    27921758,
+    275116223,
+    275116228,
+    532550009,
+    892825072,
+    892825073,
+    1362301445,
+    1362301446
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27921758/275116223/275116228/892825072/892825073/1362301445/1362301446 × 532550009 – OSM: Niveautrennung (bridge/tunnel/layer), im Plan ohne Lücke"
+  }
+ ]
 }
