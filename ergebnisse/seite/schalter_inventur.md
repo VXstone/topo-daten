@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 18 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
+Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
 
 ## Schalter ohne Regel
 
@@ -21,7 +21,6 @@ Schalter ohne Regel: 18 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 - `r28f`
 - `r36b`
 - `spurgruppe_seite`
-- `u_abgang`
 
 ## Schalter nur hier an/aus
 
