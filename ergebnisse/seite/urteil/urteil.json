@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 12; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
- "seit": "5f851af",
+ "zusammenfassung": "Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "288ef74",
  "geeicht": [
   "GE",
   "GGk",
@@ -160,22 +160,22 @@
   }
  },
  "plan_geaendert": {
-  "aarau": true,
+  "aarau": false,
   "basel": false,
   "bern": false,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
-  "mob__chamby": true,
+  "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
+  "mob__montreux": false,
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
+  "region": false,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -263,128 +263,7 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "pin:f7foil4bz8lyqsuk92be",
-   "plan": "region_vereina",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel f7fo: Klosters Platz: Perron 2;3 nicht zwischen 2 und 3",
-   "x": -557.8,
-   "y": -557.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:qotw266rjaowjqktoj8c",
-   "plan": "vereina__klosters_platz",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel qotw: Klosters Platz: Mittelperron zwischen 2 und 3 (wie f7fo)",
-   "x": 489.2,
-   "y": 167.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:6rwynvciruw8szug0pe2",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel 6rwy: Montreux Normalspur: kein Mittelperron, Perron 1 unter 214, 3 Richtung MOB",
-   "x": -4476.2,
-   "y": 2229.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:2vxh52qp9dvt8ftf9x4u",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel 2vxh: Chamby: Perron und Gleis verdreht?",
-   "x": -4014.1,
-   "y": 631.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:nf2jirmwkh6b9vtbei2h",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel nf2j: Montreux: falsches Mittelperron? (wie 0pe2)",
-   "x": -4259,
-   "y": 2942.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:8gnbbhnmf1p2ur8mti3x",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel 8gnb: Montreux: Gleis 5 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)",
-   "x": -4213.8,
-   "y": 2928.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:mt62cwbd4pgmlzgqkebn",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel mt62: Montreux: Gleis 4 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)",
-   "x": -4218.4,
-   "y": 2937.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:dax4w03bevhg8abxrull",
-   "plan": "mob__montreux",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel dax4: Montreux Normalspur: Mittelperron falsch (wie 6rwy)",
-   "x": 534.5,
-   "y": 306.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:zep863tu8ncm7hinpr5y",
-   "plan": "mob__montreux",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel zep8: Montreux Normalspur: Mittelperron falsch (wie 6rwy)",
-   "x": 342.6,
-   "y": 307.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:e92hvz4wzq72y0ys2qef",
-   "plan": "region_szu",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel e92h: Uetliberg: ein Mittelperron statt drei Balken (Kanten + Fläche)",
-   "x": -1274,
-   "y": 778.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:txe3rxq5szz9p3sqagbb",
-   "plan": "region_szu",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel txe3: Uitikon Waldegg: Perron auf der OSM-Seite",
-   "x": -917.6,
-   "y": 40.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:mkadt5lcknnodig435gz",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel mkad: Aarau: Meterspur-Perron?",
-   "x": 3489.7,
-   "y": -413.9,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
   {
    "sperre": "SP3",
