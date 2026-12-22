@@ -871,6 +871,17 @@ for n in [n for n in ids if nodes[n]["inset"]]:
     body = re.sub(r'<rect[^>]*width="100%"[^>]*/>', "", body)   # Blatt-Hintergrund jeder Form (auch mit x/y): deckt sonst Nachbarpläne ab
     body = re.sub(r'stroke-width="([\d.]+)"', lambda m: f'stroke-width="{float(m.group(1)) * 0.72 / S:.2f}"', body)
     body = re.sub(r'font-size="([\d.]+)"', lambda m: f'font-size="{float(m.group(1)) * 0.6 / S:.1f}"', body)
+    # Gleisnummer mitten auf ihr Gleis, 1,5 px vom Perron weg (22.12.2026, Pins s0io/t24i/nmq2: «wieso wird manchmal die Zahl über
+    # und manchmal unter das Perron gelegt?», REGELN 1.20): die Schrift ist im Regionalplan grösser als im Bahnhofplan, die
+    # Grundlinie blieb aber die alte – je nach Drehung rutschte die Zahl vom Gleis weg oder in den Perron. Höchstens 22 px
+    # Schrift (vorher 27): so hat die Zahl zwischen Perron und Nachbargleis Platz
+    _prn = [(float(x), float(x) + float(w), float(y) + 4) for x, y, w in re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8" rx="1.5"', body)]
+    def _nummer(m):
+        x, yg, fs = float(m.group(1)), float(m.group(2)) - 6.5, min(22.0, float(m.group(3)))
+        _d = {1 if py > yg else -1 for x0, x1, py in _prn if x0 - 2 <= x <= x1 + 2 and 6 <= abs(py - yg) <= 16}
+        yc = yg - 1.5 * _d.pop() if len(_d) == 1 else yg
+        return (f'<text transform="rotate({-a_:.2f} {x:.1f} {yc:.1f})" x="{x:.1f}" y="{yc + 0.36 * fs:.1f}" font-size="{fs:.1f}"{m.group(4)}>{m.group(5)}</text>')
+    body = re.sub(r'<text x="([-\d.]+)" y="([-\d.]+)" font-size="(%.1f)"([^>]*)>(\d{1,2}[a-z]?|\?)</text>' % (19 * 0.6 / S), _nummer, body)
     if a_:      # Schrift aufrecht halten
         body = re.sub(r'<text x="([-\d.]+)" y="([-\d.]+)"', lambda m: f'<text transform="rotate({-a_} {m.group(1)} {float(m.group(2)) - 4:.1f})" x="{m.group(1)}" y="{m.group(2)}"', body)
     STOUT[n] = len(out)     # REGELN 4.12: Abgangswinkel im Regionalplan ändert den Stummel nachträglich

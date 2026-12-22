@@ -245,3 +245,4 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - s0io: Nebengleis-Tag ohne Weiche im Streckengleis durchgezogen (REGELN 1.24 d). t24i: Nummer vom Perron bei doppelter OSM-Nummer (REGELN 1.20). Nummer in die Perronmitte: auch Zofingen Gl. 11 (abgenommen, nur die Nummer).
 - Erster Stand 094987c zog in Zweisimmen ein Stück über eine Weiche zu einem weggelassenen Abstellgleis durch (Befund B +1, Plan schlechter); behoben: Weichen zählen nach OSM. **Regionen aus 094987c nicht veröffentlichen.**
 - Lokal gegen v223: ausser den genannten Bahnhöfen kein Plan anders (MOB 45 Bahnhofpläne gleich, NE nur ID-Schicht).
+- nmq2 (gleiche Ursache, im Regionalplan lagen die neuen Nummern sonst im Perron): Nummer mittig auf dem Gleis in jeder Drehung, etwas kleiner (REGELN 1.20) – alle Regionalpläne, nur Text, Gleise gleich.
