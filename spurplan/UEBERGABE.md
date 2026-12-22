@@ -238,7 +238,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Veröffentlicht und nachgeführt: 8gnb, mt62, nf2j, 2vxh, mkad, dax4, zep8, 1vjo «behoben» v223, `veroeffentlicht.json` → 288ef74 / 223 («lage» unverändert).
 - Weitere Perron-Pins ohne Inventurzeile: s0io (Klosters Dorf: Gl. 1 dünn, Nummer nicht am Perron), t24i (Ringlikon Gl. 2 ohne Nummer), nmq2 (Nummer über/unter Perron), 9fyz/w2gv (Perronlänge), es9y (Nummern braun).
 
-### 22.12.2026 ~20:00 – T0 Chat 13: Perron-Overrides, s0io, t24i (main 094987c, Seite bleibt v223 – Veröffentlichen: Daniel)
+### 22.12.2026 ~20:00 – T0 Chat 13: Perron-Overrides, s0io, t24i (Code 9fa62f9, v224)
 - 25 Orte ohne Hand-Perrons gerechnet. **Gelöscht (8, Plan gleich):** Galmiz, Muntelier-Löwenberg, Müntschemier, Boudry, Le Landeron, Serrières, Sugiez (Typvorlage zeichnet sie ohnehin), Olten Hammer (0,3 px). Override-Schlüssel mit den fünf unten 25 weniger (`sperren_basis.json`).
 - **Auch gelöscht (5, Daniel 22.12. 20:08 «Löschen, Lage aus OSM»):** Dulliken, Tecknau, Wangen, Däniken, Zofingen – gleiche Gleise und Nummern, Perron wandert längs an die OSM-Lage.
 - **Bleiben (12):** Olten, Thun, Ins, Auvernier, Chambrelien, Colombier, Corcelles-Peseux, Cornaux, Marin-Epagnier (Perrons oder Nummern fehlen im Werkstatt-Ausschnitt), HB SZU (Perron fehlt in OSM), Kerzers (Kreuzungsbahnhof ändert die Gleislage der Region NE), Neuchâtel (Perrons sonst 26–110 px statt einheitlich).
@@ -246,3 +246,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Erster Stand 094987c zog in Zweisimmen ein Stück über eine Weiche zu einem weggelassenen Abstellgleis durch (Befund B +1, Plan schlechter); behoben: Weichen zählen nach OSM. **Regionen aus 094987c nicht veröffentlichen.**
 - Lokal gegen v223: ausser den genannten Bahnhöfen kein Plan anders (MOB 45 Bahnhofpläne gleich, NE nur ID-Schicht).
 - nmq2 (gleiche Ursache, im Regionalplan lagen die neuen Nummern sonst im Perron): Nummer mittig auf dem Gleis in jeder Drehung, etwas kleiner (REGELN 1.20) – alle Regionalpläne, nur Text, Gleise gleich.
+- **v224 veröffentlicht** (Daniel 21:41), `veroeffentlicht.json` → c880efd / 224 («lage» unverändert); s0io, t24i, nmq2 «behoben». Urteil: neu falsch 0, Sperre nur SP3 Olten/Region wie v222; Inventur 205.
+- Befund: die Live-Fassung v223 (18:47) war leer (nur Hülle, 546 Bytes). Nach dem Veröffentlichen mit `list_files` die Grösse prüfen (rund 3,8 MB); index.html braucht `<!doctype html>`.
+- Nächster Teil von T0 «Perrons» (Vorschlag): Werkstatt-Ausschnitte Olten/NE/Referenzen mit Perrons und Gleisnummern neu schneiden, dann die 9 Orte ohne Hand-Perrons rechnen; danach 9fyz/w2gv (Perronlänge) und MOB-Perrongleise ohne Nummer.
