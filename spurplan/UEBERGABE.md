@@ -211,3 +211,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Offen in Teil b: kru8 (Inventur). Lokal mit voller Schweiz-Datei (Release-Asset) = CI; `netz_lage.py` allein auf einer Kopie von /tmp/spurplan_region/<r>: MOB 4 s, Vereina 1 s.
 - **Nachtrag 14:50:** v221 = 95cf371 veröffentlicht (Daniel «ja»), 5 Pins «behoben».
 - Messung auf Daniels Frage «woher so viele Winkel und Abstände» (v221, ±1°): Gleise in Bahnhofplänen fast nur 0°/60°; Streckengleise auf 0/30/45/60/90° in Olten ~98 %, MOB ~94 %, Vereina ~81 %, NE nur ~50 % (Bahnhöfe dort auf krummen Drehungen: 129°, 142°, 165°, 86° …). Abstände: Hauptgleis 10,1 px, Nebengleis 5,5 px (0,55), Sagliains 15,6 = 1 + 0,55 Ebenen. Kein Entscheid; Angebot an Daniel: Drehung im Regionalplan auf 15°-Schritte (widerspricht REGELN 4.12 / Entscheid 23.11. «kein starres Winkelraster»).
+
+### 22.12.2026 ~16:00 – T0 Chat 11, Teil 2: kru8, Portal Montreux, Test Olten Nord (Code auf main = v221)
+- kru8 erledigt (Daniel selbst, 14:44): Doppelspur Klosters Platz – Klosters Dorf endet an der Weiche, aus der Inventur. Teil b damit ohne offene Pins der Liste vom 20.12. ausser neuen.
+- Neu 5tzi (prio, Montreux 121 Knick beim Portal): Regel fertig (`_abgang_ohne_stummel`, zu REGELN 4.12), aber die Lagesuche MOB kippte (129 statt 105). Von main genommen, Branch `t0-portal-121` (be76374).
+  Auf dem Branch auch der Versuch «Start auch von der veröffentlichten Lage» (lage_suche.py, LAGE_START): MOB bleibt stehen, Unruhe 94. **Entscheid Daniel**; danach in region_lauf.py einbauen (Lage aus dem Commit in veroeffentlicht.json) und alle drei Linien-Regionen prüfen.
+- Neu 8gnb/mt62 (Montreux Gl. 5 und 4 ohne Perron): OSM-Perron 4076517440 «3;4;5» wird nur an Gl. 3 gezeichnet (REGELN 1.17, ≥ 3 Nummern); Inventur «Perrons».
+- Test Olten Nord ohne `zeichnen`: nicht übernehmbar (IDEEN_REVIEW «Olten Nord ohne Handzeichnung»); es fehlt das Muster Überwerfung 540/500 und 503/531.
+- Backlog: 15°-Drehung (Daniel 14:46), Klosters Dorf Gl. 1 als zweiter Ort «falsch getaggte Nebengleise».
+- Der Lauf zu ea96863 schreibt kurz die gekippte MOB nach `ergebnisse`; massgebend ist erst der Seitenbau zu 319afee oder neuer.
