@@ -1431,26 +1431,6 @@ def _abgang_winkel(n_, a_, pe, q):
     print(f"  REGELN 4.12: {nodes[n_]['name']} Abgang {a_alt:.0f}° -> {a_neu:.0f}° (Weiche an die Strecke angepasst)")
     ABGANG_W.append(dict(plan=nodes[n_]["name"], alt=round(a_alt), neu=round(a_neu)))
     return [sw_rg - m_rg * lk, sw_rg]
-# REGELN 4.12, Abgang ohne Stummel (22.12.2026, T0 Parallel, Daniel 5tzi Montreux 121 «Winkelknick beim Portal»): endet das Gleis im
-# Bahnhofplan waagrecht direkt am Anschluss (kein gezeichneter Stummel, die Austrittsrichtung stammt nur aus der Karte), biegt die
-# Strecke dort in einem Zug in ihre Richtung ab, statt zuerst in die Austrittsrichtung und dann zurück zu knicken.
-def _abgang_ohne_stummel(n_, a_, pe, q):
-    if not L0.get("abgang_winkel", True) or n_ not in STOUT or len(a_.get("port_plan") or []) != 1: return None
-    body = out[STOUT[n_]]; xp, yp = (float(z_) for z_ in a_["port_plan"][0]); r_ = ROT.get(n_, 0)
-    if any(len(t[2]) >= 3 and "H" not in t[1] and min(np.linalg.norm(t[2][0] - (xp, yp)), np.linalg.norm(t[2][-1] - (xp, yp))) < 0.8 for t in _teilpfade(body)): return None
-    ms = [m_ for m_ in re.finditer(r"M(-?[\d.]+),(-?[\d.]+)H(-?[\d.]+)(?=[\sM\"])", body) if abs(float(m_.group(2)) - yp) < 0.8 and abs(float(m_.group(3)) - xp) < 0.8]
-    if len(ms) != 1: return None
-    x0 = float(ms[0].group(1)); sg = 1.0 if xp > x0 else -1.0; kurz = 5.5 / S          # so weit reicht die Ausrundung ins Gleis zurück
-    if abs(xp - x0) < kurz + 1: return None
-    m = rotv(np.array([sg, 0.0]), r_); u = np.asarray(q, float) - pe; lu = np.linalg.norm(u)
-    v = np.asarray(a_["v"], float); v = v / (np.linalg.norm(v) or 1)
-    if lu < 4 * CFG["R"]: return None
-    u = u / lu; th = turn(m, u)
-    if not 8 < th <= 60.5 or th >= turn(m, v) + turn(v, u) - 8: return None          # nur wenn es weniger dreht als der Umweg
-    out[STOUT[n_]] = body[:ms[0].start(3)] + f"{xp - sg * kurz:.1f}" + body[ms[0].end(3):]
-    print(f"  REGELN 4.12: {nodes[n_]['name']} Abgang ohne Stummel {turn(m, v):.0f}° + {turn(v, u):.0f}° -> {th:.0f}°")
-    ABGANG_W.append(dict(plan=nodes[n_]["name"], alt=round(turn(m, v)), neu=round(th), stummel=False))
-    return [pe - m * 10, pe]
 U_NEU = {}      # Knoten -> U-Weg im Regionalplan (Ersatz für den U-Abgang des Bahnhofplans)
 # REGELN 4.12, U-Abgang (22.12.2026, T0 Parallel, Daniel 3ctb/u4i9/2hui/lj5j Montreux – Vuarennes: «direkt mit dem Winkel, der in
 # Vuarennes existiert, weg», «unnötiger Gegenknick»): der U-Abgang des Bahnhofplans dreht um einen festen Winkel (cfg «u_winkel»),
@@ -1558,9 +1538,6 @@ for r in routes:
                     _uw = _u_winkel(*_hier[0], l[-1 if end_ == 0 else 0], _dort[0]["v"]) if len(g_["lines"]) == 1 and _hier and _dort else None
                     if _uw is not None:
                         l = _uw + [l[-1]] if end_ == 0 else [l[0]] + _uw[::-1]; continue
-                    _os = _abgang_ohne_stummel(*_hier[0], pe, q_) if len(g_["lines"]) == 1 and _hier else None
-                    if _os is not None:
-                        l = _os + l[1:] if end_ == 0 else l[:-1] + _os[::-1]; continue
                     ext_ = pe + v_ * 10
                     l = [pe, ext_] + l[1:] if end_ == 0 else l[:-1] + [ext_, pe]; continue
                 out.append(f'<path d="M{(pe - v_ * 9.5)[0]:.1f},{(pe - v_ * 9.5)[1]:.1f}L{(pe + v_ * 2.5)[0]:.1f},{(pe + v_ * 2.5)[1]:.1f}" stroke="#fff" stroke-width="{w + 2.4:.1f}" fill="none"/>')
