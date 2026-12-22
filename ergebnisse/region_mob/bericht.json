@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-22 14:25 UTC",
- "code_commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
+ "erzeugt": "2026-12-22 14:47 UTC",
+ "code_commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,15 +287,15 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 309,
-  "ergebnis": 105,
+  "ausgang": 312,
+  "ergebnis": 94,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
    "Chamby": -60,
    "Montbovon": 30
   },
-  "varianten": 145
+  "varianten": 38
  },
  "netz_lage": 0,
  "topologie_region": {},
@@ -305,8 +305,7 @@
   "ecken": 2
  },
  "regeln": {
-  "G2": 19,
-  "G6": 3
+  "G2": 18
  },
  "planrand": 0,
  "lage": {
@@ -320,18 +319,16 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 19,
-  "regel_G6": 3,
+  "regel_G2": 18,
   "ruhe_treppen": 3,
   "ruhe_ecken": 2,
   "planrand": 0,
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 129,
+ "unruhe": 118,
  "unruhe_teile": {
-  "regel_G2": 38,
-  "regel_G6": 9,
+  "regel_G2": 36,
   "ruhe_treppen": 24,
   "ruhe_ecken": 8,
   "lage_L2": 50
@@ -342,7 +339,8 @@
   "besser": {
    "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -4,
+   "regel_G2": -5,
+   "regel_G6": -3,
    "ruhe_ecken": -1,
    "ruhe_treppen": -7,
    "topo_T6": -3
@@ -351,7 +349,7 @@
   "neu": {
    "lage_L3a": 11
   },
-  "unruhe": 129,
+  "unruhe": 118,
   "unruhe_basis": 777
  }
 }
