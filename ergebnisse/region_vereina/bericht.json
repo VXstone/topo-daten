@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-22 17:08 UTC",
- "code_commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+ "erzeugt": "2026-12-22 19:05 UTC",
+ "code_commit": "094987c36114eaa8840059d4fc0572941997c1e7",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -80,7 +80,7 @@
  },
  "lage_suche": {
   "ausgang": 67,
-  "ergebnis": 33,
+  "ergebnis": 37,
   "drehung": {
    "Klosters Platz": 0,
    "Sagliains": 0
@@ -92,7 +92,7 @@
  "topologie_register": "Topologie-Register region_vereina: 36 Weichen, Orte {'plan': 36}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 2,
-  "ecken": 2
+  "ecken": 3
  },
  "regeln": {
   "G2": 1,
@@ -113,24 +113,24 @@
   "regel_G2": 1,
   "regel_G8": 1,
   "ruhe_treppen": 2,
-  "ruhe_ecken": 2,
+  "ruhe_ecken": 3,
   "planrand": 0,
   "lage_L3a": 1,
   "lage_L3": 1
  },
- "unruhe": 149,
+ "unruhe": 153,
  "unruhe_teile": {
   "verk_S2": 100,
   "regel_G2": 2,
   "regel_G8": 3,
   "ruhe_treppen": 16,
-  "ruhe_ecken": 8,
+  "ruhe_ecken": 12,
   "lage_L3": 20
  },
  "vergleich": {
   "status": "schlechter",
   "schlechter": {
-   "ruhe_ecken": 2,
+   "ruhe_ecken": 3,
    "verk_S2": 2
   },
   "besser": {
@@ -141,7 +141,7 @@
   "neu": {
    "lage_L3a": 1
   },
-  "unruhe": 149,
+  "unruhe": 153,
   "unruhe_basis": 79
  }
 }
