@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "9f94f33",
- "version": 220,
+ "ergebnisse": "95cf371",
+ "version": 221,
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",
  "notiz_161": "21.11.2026: V4c – Netzmodell der Typvorlagen auf dem Plan (HT NE 159→51 in den Typvorlagen), St-Blaise CFF und Serrières Spurwechsel wie OSM, Frage F6 Gampelen; ergebnisse dab114d (Commit c0aa2bb)",
@@ -63,5 +63,6 @@
  "notiz_217": "20.12.2026: T0 Aarau West/Schönenwerd (540-Unterführung als ein Tunnel am unteren Gleis, Stummel weg), Eppenberg nur Däniken + Wöschnau; ergebnisse 87e592c (Commit 3ce40e9). Urteil neu falsch 0, behoben 13, SP3 Olten/Region wie v215; Daniel 20.12. 20:22 «ja veröffentlichen»",
  "notiz_218": "21.12.2026: T0 Portale (Eppenberg-Portal an der Unterführung, Portale mit Gegenstück); ergebnisse b01b55b (Commit 0926c6b). Urteil neu falsch 0, SP3 wie v217; Daniel «ok»",
  "notiz_219": "21.12.2026: T0 Parallel Teil b – Aarau West 650 parallel bis nach der Unterführung (REGELN 1.4), Rothrist–Abzweig schräge Gerade statt Stufe (REGELN 4.5), Giesshübel 712 parallele Abgänge (REGELN 2.6); ergebnisse 3783681 (Commits 951c34c, f55727f). Urteil neu falsch 2 = aarau GE Block-Verschiebung, region HT2 ID-Schicht Rothrist–Abzweig; SP2 Basel/SP3 wie v218; Daniel 21.12. 19:04 «ja veröffentlichen»",
- "notiz_220": "21.12.2026: T0 Parallel Teil b Vereina – Selfranga 910 gerade (REGELN 1.10 Randzone), Selfranga Süd 910 geradeaus (1.4), 910 Klosters Platz – Sagliains Sasslatsch eine Gerade (4.5 kette_gleis), Lagesuche Feinschliff (4.15); ergebnisse 9f94f33 (Commits 243c5cb, b351721, 9435d5e, 5dad1b4). Urteil neu falsch 0, SP2 region_vereina GQ 0→1 (Selfranga, Schrägen enden auf verschiedenen Ebenen) und SP3 wie v219; Daniel 21.12. 22:00 «veröffentlichen ja»"
+ "notiz_220": "21.12.2026: T0 Parallel Teil b Vereina – Selfranga 910 gerade (REGELN 1.10 Randzone), Selfranga Süd 910 geradeaus (1.4), 910 Klosters Platz – Sagliains Sasslatsch eine Gerade (4.5 kette_gleis), Lagesuche Feinschliff (4.15); ergebnisse 9f94f33 (Commits 243c5cb, b351721, 9435d5e, 5dad1b4). Urteil neu falsch 0, SP2 region_vereina GQ 0→1 (Selfranga, Schrägen enden auf verschiedenen Ebenen) und SP3 wie v219; Daniel 21.12. 22:00 «veröffentlichen ja»",
+ "notiz_221": "22.12.2026: T0 Parallel Teil b – Montreux–Vuarennes ohne Gegenknick (REGELN 4.12 U-Abgang), Sagliains 910 parallel zu den Nebengleisen (REGELN 2.7); ergebnisse 95cf371 (Commits 4e4e04f, a8f5091). Urteil neu falsch 0, SP2 region_vereina GQ 1→2 (Sagliains 15,6 → 10 px) und SP3 wie v220; Daniel 22.12. 14:43 «ja veröffentlichen»"
 }
