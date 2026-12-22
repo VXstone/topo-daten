@@ -1,5 +1,5 @@
 {
- "abgedeckt": 26,
+ "abgedeckt": 25,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -360,11 +360,9 @@
    "x": 587,
    "y": 417.7,
    "text": "fettes Gleis endet an Perron/Autoverlad",
-   "abgedeckt": true,
-   "regeln": [
-    "MQ"
-   ],
-   "naechster": 39.9,
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 233.3,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -412,7 +410,7 @@
    "text": "S-Kurve Klosters",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 359.3,
+   "naechster": 194.6,
    "naechste_regel": "MQ",
    "plan_da": true
   },

@@ -1,4 +1,4 @@
-# Hinweis-Abdeckung 26/57
+# Hinweis-Abdeckung 25/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
@@ -30,11 +30,11 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | · | fmlk | aarau |  | 53.9 | Zwischengeraden |
 | · | foiy | solothurn |  | 140.8 | Gleis nicht mehr lang (Pfeil) |
-| ✓ | fuyq | region_vereina | MQ | 39.9 | fettes Gleis endet an Perron/Autoverlad |
+| · | fuyq | region_vereina |  | 233.3 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 341.5 | Symbol Schiebebühne |
 | · | j57v | region |  | 52.7 | Knubbel vom geraden Strang |
 | · | jbs1 | region |  | 58.4 | fehlen Weichen |
-| · | jxpf | region_vereina |  | 359.3 | S-Kurve Klosters |
+| · | jxpf | region_vereina |  | 194.6 | S-Kurve Klosters |
 | ✓ | jy8r | mob__zweisimmen | MQK | 36.4 | Zwischengerade? |
 | · | k4qi | region_mob |  | 175.9 | Stumpen? |
 | · | ldor | aarau |  | 162.1 | was ist das für ein Gleis |

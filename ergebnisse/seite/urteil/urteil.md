@@ -1,23 +1,18 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
+| SP2 | region_vereina | G0 schlechter als veröffentlicht: GQ 1→2 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| region_vereina | klosters_selfranga | GE | -33.2, -618.7 | Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px |
+## Behoben gegen veröffentlicht: 3
 
-## Behoben gegen veröffentlicht: 4
-
-- region_vereina GE (-452.8, 21.9) Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px
 - region_mob Pin (-4106.0, 2952.9) Hinweis Daniel 3ctb: Montreux–Vuarennes: Knubbel am Abgang, Gegen-S-Kurve bis Vuarennes
 - region_mob Pin (-4106.0, 2952.9) Hinweis Daniel u4i9: Montreux–Vuarennes: Knubbel, Gegenwinkel nach Vuarennes (wie 3ctb)
 - region_mob Pin (-4106.2, 2948.5) Hinweis Daniel 2hui: Montreux–Vuarennes: direkt mit dem Winkel von Vuarennes weg (wie 3ctb)
@@ -57,7 +52,7 @@ Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 1 falsc
 | olten | 6 | 0 | 0 |
 | aarau | 5 | 1 | 0 |
 | region_ne | 5 | 6 | 0 |
-| region_vereina | 4 | 1 | 1 |
+| region_vereina | 4 | 1 | 0 |
 | mob__montreux | 4 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |

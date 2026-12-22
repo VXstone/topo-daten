@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_vereina, SP3 olten, SP3 region)",
  "seit": "9f94f33",
  "geeicht": [
   "GE",
@@ -68,7 +68,7 @@
   "region_vereina": {
    "offen": 4,
    "ungeeicht": 1,
-   "falsch": 1
+   "falsch": 0
   },
   "solothurn": {
    "offen": 20,
@@ -165,7 +165,6 @@
   }
  },
  "plan_geaendert": {
-  "region_vereina": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -184,6 +183,7 @@
   "region_mob": true,
   "region_ne": false,
   "region_szu": false,
+  "region_vereina": true,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -264,32 +264,11 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [
-  {
-   "schluessel": "region_vereina:GE:-33:-619",
-   "plan": "region_vereina",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
-   "x": -33.2,
-   "y": -618.7,
-   "bahnhof": "klosters_selfranga"
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [
-  {
-   "schluessel": "region_vereina:GE:-453:22",
-   "plan": "region_vereina",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
-   "x": -452.8,
-   "y": 21.9,
-   "bahnhof": null
-  },
   {
    "schluessel": "pin:3ctbr5ui9sy7up8oldd4",
    "plan": "region_mob",
@@ -322,6 +301,11 @@
   }
  ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GQ 1→2"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",
