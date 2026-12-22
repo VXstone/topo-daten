@@ -10,9 +10,8 @@ eine ganz andere Region MOB (Drehung Montreux 105°, Montbovon 60° statt Zweisi
 `region_lauf.py mob --nur-lage --suche`, nur Montreux neu). Strahl-Prüfung darum zurückgenommen (main 20bb4f1); Montreux behält dadurch
 GP +1 (Ostpfeil der Abstellgleise zielt auf Gl. 5). Idee: Lagesuche gegen kleine Planänderungen stabil machen (z. B. von der
 veröffentlichten Lage aus starten), dann die Strahl-Prüfung wieder einführen.
-**Zweiter Fall (22.12.2026):** «Abgang ohne Stummel» (Pin 5tzi, Montreux 121 biegt am Portal in einem Zug ab, zu REGELN 4.12) kippt MOB in dieselbe
-andere Lage (129 statt 105), dort greift auch der gerade U-Abgang Montreux–Vuarennes nicht. Regel darum von main genommen, liegt fertig auf Branch
-`t0-portal-121` (Commit ea96863, netz_lage `_abgang_ohne_stummel` + REGELN-Text). Wieder einführen, sobald die Lagesuche stabil ist.
+**Umgesetzt 22.12.2026 (REGELN 4.15, Daniel «ja umstellen»):** die Suche startet von der veröffentlichten Lage (`veroeffentlicht.json` «lage»). Anlass: «Abgang ohne
+Stummel» (5tzi, REGELN 4.12) kippte MOB erneut. Offen: die Strahl-Prüfung (REGELN 1.14) könnte jetzt wieder eingeführt werden.
 
 ## Einmündung «Schräge läuft über den Knoten aufs nächste Gleis aus» (GGk Aarau 878/307, Region Aarau 2631.9, Solothurn 863/270) – Befund
 Gleiches Muster an allen drei Stellen: ein Ebenenwechsel ohne gezeichnete Weiche (Aarau 302923818 → 313264481, Solothurn 421 an der

@@ -91,7 +91,18 @@ proto = [dict(schritt="Ausgang", drehung=dict(best), unruhe=u0, kennzahlen=k0)]
 print(f"Lagesuche {NAME}: Ausgang Unruhe {u0} {k0}; Knotenbahnhöfe {knoten}")
 if u0 is None:
     print("Ausgangslage nicht bewertbar"); sys.exit(0)
-besser = True; runde = 0; fein = False
+# Start von der veröffentlichten Lage (Daniel 22.12.2026 «ja umstellen», REGELN 4.15): die Suche geht von der zuletzt veröffentlichten
+# Drehung aus, wenn sie ruhiger ist als die Ausgangslage, und verlässt sie nur für einen spürbaren Gewinn (MINGEWINN, kein Feinschliff).
+# Vorher begann sie immer von vorne und blieb nach kleinen Planänderungen an einer schlechteren Lage hängen (MOB 129 statt 94).
+START = json.loads(sys.argv[sys.argv.index("--start") + 1]) if "--start" in sys.argv else {}
+START = {n: int(w) for n, w in START.items() if n in knoten}
+vom_start = False
+if START:
+    v = {**best, **START}; u, k = bewerten(v)
+    proto.append(dict(schritt="Start veröffentlicht", drehung=START, unruhe=u, kennzahlen=k))
+    print(f"  Start von der veröffentlichten Lage {START}: Unruhe {u}")
+    if u is not None and u <= best_u: best, best_u, best_k, vom_start = v, u, k, True
+besser = True; runde = 0; fein = vom_start
 # Feinschliff (T0 Parallel 21.12.): nach der Suche mit Mindestgewinn eine Runde, die jeden Gewinn und bei Gleichstand die
 # Drehung näher an der Ausgangslage nimmt (Vereina: Klosters 60° → 0° bei gleicher Unruhe, sobald Sagliains liegt)
 while (besser or not fein) and time.time() - t0 < MAXS and runde < 6:
@@ -108,7 +119,7 @@ while (besser or not fein) and time.time() - t0 < MAXS and runde < 6:
             # die Reihenfolge der Suche (T0 Parallel 21.12., Vereina: Klosters 0° und 60° gleich ruhig, die Region kippte)
             _ab = lambda w_: (abs(((w_ - auto_.get(n, 0) + 180) % 360) - 180), abs(((w_ + 180) % 360) - 180))
             if u is None: continue
-            if fein:      # Feinschliff: jeder Gewinn, Gleichstand nach _ab
+            if fein and not vom_start:      # Feinschliff: jeder Gewinn, Gleichstand nach _ab
                 ok_ = u < best_u or (u == best_u and _ab(v[n]) < _ab(best[n]))
             else:
                 ok_ = u <= best_u - MINGEWINN
@@ -120,7 +131,7 @@ print(f"Lagesuche {NAME}: Unruhe {u0} -> {best_u} in {time.time() - t0:.0f} s, {
 erg = dict(ausgang=dict(unruhe=u0, kennzahlen=k0), ergebnis=dict(unruhe=best_u, kennzahlen=best_k),
            drehung={n: w for n, w in best.items() if w != int(round(auto_.get(n, 0)))}, varianten=proto)
 json.dump(erg, open(OUTJ, "w"), ensure_ascii=False, indent=1)
-if best_u < u0:
+if best_u < u0 or vom_start:
     L = json.load(open(LF)); L["drehung"] = {**L.get("drehung", {}), **erg["drehung"]}
     L.setdefault("suche", {})["drehung"] = erg["drehung"]
     json.dump(L, open(LF, "w"), ensure_ascii=False, indent=1)

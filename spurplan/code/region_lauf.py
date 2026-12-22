@@ -144,7 +144,11 @@ shutil.copy(os.path.join(KDIR, "region.json"), os.path.join(WORK, "_konfig.json"
 if (_lf["auto"].get("suche", True) and not NUR_LAGE) or "--suche" in sys.argv:
     _lf = json.load(open(LF)); _lf.pop("drehung", None) if not K.get("lage", {}).get("drehung") else None; json.dump(_lf, open(LF, "w"), ensure_ascii=False, indent=1)
     sh(["python3", py("netz_lage.py"), NAME, K.get("titel", REG), "region.svg"], timeout=1800)
-    sh(["python3", py("lage_suche.py"), NAME, "--max-sek", str(_lf["auto"].get("suche_max_sek", 1500)), "--json", "lage_suche.json"], timeout=2400)
+    # Start der Suche: zuletzt veröffentlichte Drehung (veroeffentlicht.json «lage», beim Veröffentlichen nachführen; REGELN 4.15)
+    _vf = os.path.join(REPO, "spurplan", "veroeffentlicht.json")
+    _start = (json.load(open(_vf)).get("lage") or {}).get(REG, {}) if os.path.exists(_vf) else {}
+    sh(["python3", py("lage_suche.py"), NAME, "--max-sek", str(_lf["auto"].get("suche_max_sek", 1500)), "--json", "lage_suche.json",
+        "--start", json.dumps(_start)], timeout=2400)
     if os.path.exists(os.path.join(WORK, "lage_suche.json")):
         _ls = json.load(open(os.path.join(WORK, "lage_suche.json")))
         bericht["lage_suche"] = dict(ausgang=_ls["ausgang"]["unruhe"], ergebnis=_ls["ergebnis"]["unruhe"], drehung=_ls["drehung"], varianten=len(_ls["varianten"]))
