@@ -1,33 +1,17 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 6 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 5; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 region_mob, SP3 olten, SP3 region)
+Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | region_mob | G0 schlechter als veröffentlicht: GS 1→2, GW 0→1 |
-| SP2 | region_mob | HT schlechter als veröffentlicht: HT7 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| region_mob | les_avants | GE | -3208.4, 609.0 | loses Gleisende, Stück 12 px |
-| region_mob | montbovon | GE | -2060.2, 2.5 | loses Gleisende, Stück 63 px |
-| region_mob |  | GE | -4782.2, 2307.9 | loses Gleisende, Stück 194 px |
-| region_mob |  | GE | -2031.9, -185.6 | loses Gleisende, Stück 219 px |
-| region_mob |  | HT7 | -3542.2, 819.4 | Linie der Region (120) kreuzt einer anderen Linie ohne OSM-Kreuzung |
-| region_mob |  | GS | -3542.5, 819.4 | Kreuzung ohne OSM-Grund (IDs): Way 27921758/275116223/275116228/892825072/892825073/1362301445/1362301446 × 532550009 –  |
+## Behoben gegen veröffentlicht: 1
 
-## Behoben gegen veröffentlicht: 5
-
-- region_mob GE (-3009.6, 999.5) loses Gleisende, Stück 12 px
-- region_mob GE (-2317.3, -97.7) loses Gleisende, Stück 63 px
-- region_mob GE (-4008.0, 3183.0) loses Gleisende, Stück 194 px
-- region_mob GE (-3259.5, 1183.0) loses Gleisende, Stück 212 px
 - region_vereina Pin (-807.1, -606.3) Hinweis Daniel kru8: Vereina: als Doppelspur bis ans gleiche Ende
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
@@ -57,7 +41,7 @@ Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 6 falsc
 | bern | 32 | 4 | 0 |
 | basel | 29 | 1 | 0 |
 | region | 28 | 2 | 0 |
-| region_mob | 23 | 1 | 6 |
+| region_mob | 21 | 1 | 0 |
 | solothurn | 20 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |

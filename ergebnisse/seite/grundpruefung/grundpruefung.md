@@ -21,7 +21,7 @@
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | region | 2 ↓8 | 13 ↓22 | 2 | 3 | 0 ↓3 | 5 ↓6 | 6 ↓27 | 10.08 |
-| region_mob | 2 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | **1** (Basis 0) | · | 4 ↓24 | 10.08 |
+| region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 4 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
@@ -96,7 +96,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **mob__zweisimmen** GQ: 0 → 1
   - 331.4/218.0: Querabstand nach dem Knick 45.9 px statt 24.0 px wie davor
 - **region_mob** GQ: 1 → 2
-  - 1079.7/-630.8: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
-  - -4948.4/2056.6: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
-- **region_mob** GW: 0 → 1
-  - -4884.2/2054.2: Gleis stösst unter 90° auf ein anderes Gleis
+  - 94.3/-2217.8: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
+  - -4174.2/2931.8: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
+- **region_mob** GT: 0 → 1
+  - -3234.3/1253.2: Treppe, Versatz 97.3 px
