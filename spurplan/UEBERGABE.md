@@ -233,6 +233,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Perrons nicht gezeichneter Bahnen weg (≥ 5,5 m vom nächsten Gleis: WSB Aarau mkad, Standseilbahn Glion); Standardlänge nicht über das Gleisende (Glion 1vjo; Jaman, Les Avants 8–15 px verschoben).
 - Fremde Perrons werden nur beim Zeichnen ausgelassen (`PLAT_FREMD`); aus `PLAT` entfernt änderten sich Fenster und Ebenen (Aarau, Bern, Basel).
 - CI = lokal: geändert nur region_mob, mob__montreux, mob__chamby, aarau, region (1 Balken); übrige Pläne gleich. Urteil: neu falsch 0, Sperre nur SP3 Olten/Region wie v222. Lagesuche unverändert.
-- Alle 12 Perron-Pins aus der Inventur (217 → 205); 7 davon waren seit v216 behoben. Fehlerart «Perrons» damit leer.
+- Alle 12 Perron-Pins aus der Inventur (217 → 205); 7 davon waren seit v216 behoben. Inventur «Perrons» leer, Fehlerart aber **nicht fertig** (T0-Bedingung):
+  25 Bahnhöfe tragen noch Perron-Overrides (`platforms`, `platforms_plus`, `perrons_px`, `perron_einheitlich`, `nummern_px`) – nächster Schritt: ohne sie rechnen, löschen, wo der Plan gleich bleibt.
 - Nach dem Veröffentlichen: 8gnb, mt62, nf2j, 2vxh, mkad, dax4, zep8, 1vjo «behoben» v223, `veroeffentlicht.json` → 288ef74 / 223 («lage» unverändert).
 - Weitere Perron-Pins ohne Inventurzeile: s0io (Klosters Dorf: Gl. 1 dünn, Nummer nicht am Perron), t24i (Ringlikon Gl. 2 ohne Nummer), nmq2 (Nummer über/unter Perron), 9fyz/w2gv (Perronlänge), es9y (Nummern braun).
