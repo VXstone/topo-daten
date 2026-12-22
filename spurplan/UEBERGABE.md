@@ -220,3 +220,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Test Olten Nord ohne `zeichnen`: nicht übernehmbar (IDEEN_REVIEW «Olten Nord ohne Handzeichnung»); es fehlt das Muster Überwerfung 540/500 und 503/531.
 - Backlog: 15°-Drehung (Daniel 14:46), Klosters Dorf Gl. 1 als zweiter Ort «falsch getaggte Nebengleise».
 - Der Lauf zu ea96863 schreibt kurz die gekippte MOB nach `ergebnisse`; massgebend ist erst der Seitenbau zu 319afee oder neuer.
+
+### 22.12.2026 ~16:50 – T0 Chat 11, Teil 3: Lagesuche vom veröffentlichten Stand, Portal Montreux (main e3c1915, ergebnisse 5f851af, Seite bleibt v221 – Veröffentlichen: Daniel)
+- Lagesuche startet von `veroeffentlicht.json` «lage» (REGELN 4.15, Daniel 15:33 «ja umstellen»). MOB, Vereina, SZU stehen; MOB Unruhe 94 statt 105. **Beim Veröffentlichen `lage` nachführen** (aus ergebnisse/region_<r>/lage.json «suche.drehung»; für 5f851af unverändert).
+- 5tzi: Abgang ohne Stummel übernommen (REGELN 4.12). Branch `t0-portal-121` damit erledigt.
+- CI: gegen v221 nur region_mob geändert, nur die Stelle am Portal. Urteil: neu falsch 0, 2 Pins = 8gnb/mt62 (Perrons, neu eingetragen), Sperre nur SP3 Olten/Region wie v221.
+- Nach dem Veröffentlichen: 5tzi «behoben» v222, `veroeffentlicht.json` → 5f851af / 222. Nächster: Perron-Reste (8gnb, mt62: OSM-Perron «3;4;5» nur an Gl. 3, REGELN 1.17).
