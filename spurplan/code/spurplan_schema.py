@@ -284,6 +284,16 @@ def _flaeche_mit_kanten(e):
         _n = max(2, int(_lk.length / 2)); _qs = [_lk.interpolate(i_ / (_n - 1), normalized=True) for i_ in range(_n)]
         if sum(_rand.distance(q_) <= 4 for q_ in _qs) >= 0.6 * _n: return True
     return False
+# Perron eines Gleises, das nicht im Plan ist (REGELN 1.17, T0 «Perrons», 22.12.2026, Aarau mkad: WSB-Perron am Abstellgleis
+# der Normalspur; Glion 1vjo: Perron der Standseilbahn; Basel/Brünnen: Tramhalte): ein Bahnperron liegt höchstens ~3 m neben
+# seinem Gleis. Liegt der Umriss nirgends näher als 5,5 m an einem Gleis des Plans, gehört er nicht hierher.
+def _fremder_perron(e):
+    from shapely.geometry import LineString as _LSn
+    _gl = [_LSn([xy(g) for g in w["geometry"]]) for w in ways.values() if len(w["geometry"]) > 1]
+    return bool(_gl) and len(e["geometry"]) > 1 and min(map(_LSn([xy(g) for g in e["geometry"]]).distance, _gl)) > 5.5
+_fr_weg = [e for e in PLAT if _fremder_perron(e)]
+if (ARGS.dbg or os.environ.get("PERDBG")) and _fr_weg: print("PERRON-FREMD weg", [(e["id"], e["tags"].get("ref"), e["tags"].get("name") or e["tags"].get("operator")) for e in _fr_weg])
+PLAT_FREMD = {e["id"] for e in _fr_weg}       # nur beim Zeichnen weg; Fenster, Ebenen und Meterspur-Zusatz (Solothurn RBS) unverändert
 _fl_weg = [e for e in PLAT if _flaeche_mit_kanten(e)]
 if (ARGS.dbg or os.environ.get("PERDBG")) and _fl_weg: print("PERRON-FLAECHE weg (Kanten)", [e["id"] for e in _fl_weg])
 PLAT = [e for e in PLAT if e not in _fl_weg]
@@ -5657,7 +5667,24 @@ for t_, x_, y_ in OVR.get("nummern_px", []):
     out.append(f'<rect x="{x_ - 13:.1f}" y="{y_ - 8:.1f}" width="26" height="16" fill="#fff" stroke="none"/>'
                f'<text x="{x_:.1f}" y="{y_ + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{green}">{t_}</text>')
 # Perrons aus OSM: Balken zwischen den beiden Gleisen, an denen der Perron real liegt
+_PDIAG = []             # Schrägen (s0, s1, d0, d1, Ebenen und Anfang/Ende ihres zusammenhängenden Schrägenzugs) für die Perronlage
+_kl, _clan = collections.defaultdict(set), {c["lane"] for c in C}
+_sdg = [sg for sg in segs if not sg["flat"] and sg["nodes"][0] in SD and sg["nodes"][-1] in SD]
+for sg in segs:
+    if sg["flat"] and seglane.get(sg["id"]) in _clan:
+        for n_ in (sg["nodes"][0], sg["nodes"][-1]): _kl[n_].add(seglane[sg["id"]])
+_zug = {}
+for sg in _sdg:
+    a_, b_ = (_zug.setdefault(n_, {n_}) for n_ in (sg["nodes"][0], sg["nodes"][-1]))
+    if a_ is not b_:
+        a_ |= b_
+        for n_ in b_: _zug[n_] = a_
+for sg in _sdg:
+    (sa_, da_), (sb_, db_) = sorted((SD[sg["nodes"][0]][:2], SD[sg["nodes"][-1]][:2]))
+    _zn = _zug[sg["nodes"][0]]
+    _PDIAG.append((sa_, sb_, da_, db_, set().union(*(_kl[n_] for n_ in _zn)), min(SD[n_][0] for n_ in _zn), max(SD[n_][0] for n_ in _zn)))
 for e in ([] if OVR.get("platforms") is not None else PLAT):
+    if e["id"] in PLAT_FREMD: continue
     pts = [project(xy(g)) for g in e["geometry"]]
     ss_ = [p[0] for p in pts]; dd_ = [p[1] for p in pts]
     a_, b_ = max(min(ss_), CFG["s_min"]), min(max(ss_), CFG["s_max"])
@@ -5734,17 +5761,20 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
         _sp = {r_: ref_span(r_) for r_ in _rf}
         if all(v_ and v_[2] is not None for v_ in _sp.values()) and len({v_[2] for v_ in _sp.values()}) == len(_rf):
             _ln = sorted((v_[2], r_) for r_, v_ in _sp.items())
-            _alle = sorted({c["lane"] for c in C if c["s1"] > _a0 and c["s0"] < _b0})
-            _zw = [l_ for l_ in _alle if _ln[0][0] < l_ < _ln[-1][0] and l_ not in {x[0] for x in _ln}]
-            if not _zw:
-                _neu = []
-                for (l1_, r1_), (l2_, r2_) in zip(_ln, _ln[1:]):
-                    s0_ = max(_a0, _sp[r1_][0], _sp[r2_][0]); s1_ = min(_b0, _sp[r1_][1], _sp[r2_][1])
-                    if s1_ - s0_ < 10: s0_, s1_ = max(_a0, min(_sp[r1_][1], _sp[r2_][1]) - 40), min(_sp[r1_][1], _sp[r2_][1])
-                    if s1_ > s0_: _neu.append((s0_, s1_, dm_, (l2_, l1_) if Y(l2_) < Y(l1_) else (l1_, l2_)))
-                if _neu:
-                    _teile = _neu
-                    if ARGS.dbg or os.environ.get("PERDBG"): print("PERRON-BEIDSEITIG", e["id"], _rf, [(round(a__), round(b__), k__) for a__, b__, _d, k__ in _neu])
+            _neu = []
+            for (l1_, r1_), (l2_, r2_) in zip(_ln, _ln[1:]):
+                s0_ = max(_a0, _sp[r1_][0], _sp[r2_][0]); s1_ = min(_b0, _sp[r1_][1], _sp[r2_][1])
+                if s1_ - s0_ < 10: s0_, s1_ = max(_a0, min(_sp[r1_][1], _sp[r2_][1]) - 40), min(_sp[r1_][1], _sp[r2_][1])
+                if s1_ <= s0_: continue
+                # fremdes Gleis dazwischen: nur auf dem Abschnitt des Paars und länger als 10 m bzw. ein Fünftel davon
+                # (22.12.2026, Montreux «3;4;5»: Abstellgleise beginnen am Perronende, lagen als «fremd» zwischen Gl. 3 und 4
+                # und die Regel fiel für alle drei Gleise aus)
+                if any(l1_ < c["lane"] < l2_ and min(c["s1"], s1_) - max(c["s0"], s0_) > max(10, 0.2 * (s1_ - s0_)) for c in C):
+                    _neu = []; break
+                _neu.append((s0_, s1_, dm_, (l2_, l1_) if Y(l2_) < Y(l1_) else (l1_, l2_)))
+            if _neu:
+                _teile = _neu
+                if ARGS.dbg or os.environ.get("PERDBG"): print("PERRON-BEIDSEITIG", e["id"], _rf, [(round(a__), round(b__), k__) for a__, b__, _d, k__ in _neu])
     for a_, b_, dm_, _pk in _teile:
         sm_ = (a_ + b_) / 2
         rows = sorted((d_at(c, sm_), c["lane"]) for c in C if c["s0"] <= sm_ <= c["s1"])
@@ -5762,11 +5792,19 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
             for (x1, y1), (x2, y2) in zip(_geo_, _geo_[1:] or _geo_):
                 k_ = max(1, int(math.hypot(x2 - x1, y2 - y1) / 4))
                 _pts_ += [project((x1 + (x2 - x1) * t_ / k_, y1 + (y2 - y1) * t_ / k_)) for t_ in range(k_)]
-            _vot = collections.Counter()
+            _vot = collections.Counter(); _ueber = collections.defaultdict(collections.Counter)
             for s_, d_ in _pts_:
                 if not (a_ <= s_ <= b_): continue
                 _r = [(d_at(c, s_), c["lane"]) for c in C if c["s0"] <= s_ <= c["s1"]]
                 _u = sorted(r for r in _r if r[0] > d_ and r[0] - d_ < 25); _dn = sorted(r for r in _r if r[0] < d_ and d_ - r[0] < 25)
+                # Weichenverbindung neben dem Perron (22.12.2026, Chamby 2vxh: Mittelperron zwischen 120 und 114, daneben noch
+                # die Schräge zur 114): auf der sonst leeren Seite zählt sie als das Gleis, zu dem sie führt
+                if bool(_u) != bool(_dn):
+                    _l0 = (_u[0] if _u else _dn[-1])[1]
+                    _dg = [(abs(q_ - d_), l_, za_, zb_) for a0_, b0_, da_, db_, ls_, za_, zb_ in _PDIAG if a0_ <= s_ <= b0_
+                           for q_ in [da_ + (db_ - da_) * (s_ - a0_) / max(b0_ - a0_, 1e-6)] if (q_ < d_ if _u else q_ > d_) and abs(q_ - d_) < 25
+                           for l_ in (ls_ - {_l0} if _l0 in ls_ and len(ls_) == 2 else ())]
+                    if _dg: (_dn if _u else _u).append((0.0, min(_dg)[1])); _ueber[(_u[0][1], _dn[-1][1])][min(_dg)[2:]] += 1
                 if _u or _dn: _vot[(_u[0][1] if _u else None, _dn[-1][1] if _dn else None)] += 1   # ohne Gleis in 25 m: keine Stimme
             _rl = {}
             for r_ in _rf:
@@ -5786,6 +5824,17 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
                 _paar = _eindeutig(_vot)
             if _paar is not None and _paar != (None, None):
                 if os.environ.get("PERDBG"): print("PERRON-OERTLICH", e["id"], _rf, _rl, dict(_vot), "->", _paar)
+                # neben der Schräge (Mehrheit der Stimmen): der Balken kommt dorthin, wo beide Gleise nebeneinander liegen –
+                # gleich hinter die Schräge, nicht davor (Chamby)
+                _ub = _ueber.get(_paar)
+                if _ub and sum(_ub.values()) > 0.5 * _vot[_paar]:
+                    (za_, zb_), _ = _ub.most_common(1)[0]; _lg = b_ - a_
+                    for l_ in _paar:
+                        _nach = [c for c in C if c["lane"] == l_ and c["s1"] > zb_ + 10]; _vor = [c for c in C if c["lane"] == l_ and c["s0"] < za_ - 10]
+                        if bool(_nach) == bool(_vor): continue            # das durchgehende Gleis entscheidet nichts
+                        if _nach: a_, b_ = zb_, min(zb_ + _lg, max(c["s1"] for c in _nach))
+                        else: a_, b_ = max(za_ - _lg, min(c["s0"] for c in _vor)), za_
+                        sm_ = (a_ + b_) / 2; break
                 up = [(0.0, _paar[0])] if _paar[0] is not None else []
                 dn = [(0.0, _paar[1])] if _paar[1] is not None else []
         if os.environ.get("PERDBG"):
@@ -5811,6 +5860,24 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
         if _PST and len(_teile) == 1:
             _m = (x0_ + x1_) / 2; _m = min(max(_m, X(CFG["s_min"]) + _PST / 2), X(CFG["s_max"]) - _PST / 2)
             x0_, x1_ = _m - _PST / 2, _m + _PST / 2
+            # nicht über das Ende seines Gleises hinaus (22.12.2026, Glion 1vjo: Balken lief über die Weichenrundung weiter):
+            # zuerst verschieben, ist das Gleis kürzer als der Balken, kürzen (nie unter die Mindestlänge)
+            if bool(up) != bool(dn):
+                _gl_ = (up[0] if up else dn[-1])[1]
+                _g = next(((c["s0"], c["s1"]) for c in C if c["lane"] == _gl_ and c["s0"] <= sm_ <= c["s1"]), None)
+                if _g:
+                    _gc = [c for c in C if abs(Y(c["lane"]) - Y(_gl_)) < 1]
+                    for _ in C:                            # auf derselben Höhe anschliessende Stücke (Lücke bis 40 m) gehören zum Gleis
+                        _g = (min([_g[0]] + [c["s0"] for c in _gc if c["s0"] < _g[0] <= c["s1"] + 40]),
+                              max([_g[1]] + [c["s1"] for c in _gc if c["s1"] > _g[1] >= c["s0"] - 40]))
+                    def _schr(s_):                         # Weichenbogen am Ende (nicht Planrand, nicht Prellbock)
+                        if s_ < CFG["s_min"] + 5 or s_ > CFG["s_max"] - 5: return 0
+                        _en = {n_ for c in _gc for x_ in c["segs"] for n_ in (x_["nodes"][0], x_["nodes"][-1]) if n_ in SD and abs(SD[n_][0] - s_) < 2}
+                        return 24 if any(sum(n_ in (x_["nodes"][0], x_["nodes"][-1]) for x_ in segs) > 1 for n_ in _en) else 0
+                    g0_, g1_ = X(_g[0]) + _schr(_g[0]), X(_g[1]) - _schr(_g[1])
+                    if g1_ - g0_ >= _PMIN:
+                        _v = max(0, g0_ - x0_) - max(0, x1_ - g1_)
+                        x0_, x1_ = max(x0_ + _v, g0_), min(x1_ + _v, g1_)
         PERRON_PX.append((x0_, x1_, yb))
         # Perronfarbe nach Spur der anliegenden Gleise (3.11.2026, D. Eckenstein: «Perrons in braun allgemein» – Zweisimmen,
         # Montreux: MOB-Perrons waren grün wie die Normalspur)
@@ -7053,7 +7120,7 @@ if not ARGS.bare and ARGS.out in (None, f"{key}_spurplan.svg"):
         nummern=[dict(text=m.group(3), x=_f(m.group(1)), y=_f(float(m.group(2)) - 6.5))
                  for m in re.finditer(r'<text x="([-\d.]+)" y="([-\d.]+)" font-size="19" text-anchor="middle"[^>]*>([^<]+)</text>', _svg)],
         perrons_osm=[dict(way=int(e["id"]), name=e["tags"].get("name"), ref=e["tags"].get("ref"),
-                          punkte=[[g["lat"], g["lon"]] for g in e["geometry"]]) for e in PLAT],
+                          punkte=[[g["lat"], g["lon"]] for g in e["geometry"]]) for e in PLAT if e["id"] not in PLAT_FREMD],
         abgaenge=[{k_: (v_ if not isinstance(v_, float) else round(v_, 5)) for k_, v_ in p_.items()} for p_ in PORTS],
         angedeutet=R39B)
     json.dump(_NETZ, open(f"{key}_netz.json", "w"), ensure_ascii=False, indent=0)
