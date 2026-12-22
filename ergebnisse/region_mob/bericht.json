@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-22 08:47 UTC",
- "code_commit": "a8f5091462c149f217fce4cf53aa812471e56397",
+ "erzeugt": "2026-12-22 14:08 UTC",
+ "code_commit": "ea96863418a4c848504af33e0fb6da0205a38138",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -287,15 +287,14 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 309,
-  "ergebnis": 105,
+  "ausgang": 312,
+  "ergebnis": 129,
   "drehung": {
+   "Rochers de Naye": -30,
    "Lenk im Simmental": 90,
-   "Zweisimmen": -45,
-   "Chamby": -60,
-   "Montbovon": 30
+   "Montbovon": 60
   },
-  "varianten": 145
+  "varianten": 109
  },
  "netz_lage": 0,
  "topologie_region": {},
@@ -306,12 +305,14 @@
  },
  "regeln": {
   "G2": 19,
-  "G6": 3
+  "G6": 1
  },
  "planrand": 0,
  "lage": {
-  "L2": 5,
-  "L3a": 11
+  "L2": 3,
+  "L4": 1,
+  "L3a": 14,
+  "L3": 1
  },
  "kennzahlen": {
   "verk_V1": 0,
@@ -321,37 +322,43 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G2": 19,
-  "regel_G6": 3,
+  "regel_G6": 1,
   "ruhe_treppen": 3,
   "ruhe_ecken": 2,
   "planrand": 0,
-  "lage_L2": 5,
-  "lage_L3a": 11
+  "lage_L2": 3,
+  "lage_L4": 1,
+  "lage_L3a": 14,
+  "lage_L3": 1
  },
- "unruhe": 129,
+ "unruhe": 153,
  "unruhe_teile": {
   "regel_G2": 38,
-  "regel_G6": 9,
+  "regel_G6": 3,
   "ruhe_treppen": 24,
   "ruhe_ecken": 8,
-  "lage_L2": 50
+  "lage_L2": 30,
+  "lage_L4": 30,
+  "lage_L3": 20
  },
  "vergleich": {
   "status": "besser",
   "schlechter": {},
   "besser": {
-   "lage_L2": -29,
-   "lage_L3": -7,
+   "lage_L2": -31,
+   "lage_L3": -6,
    "regel_G2": -4,
+   "regel_G6": -2,
    "ruhe_ecken": -1,
    "ruhe_treppen": -7,
    "topo_T6": -3
   },
   "topologie_offen": {},
   "neu": {
-   "lage_L3a": 11
+   "lage_L4": 1,
+   "lage_L3a": 14
   },
-  "unruhe": 129,
-  "unruhe_basis": 777
+  "unruhe": 153,
+  "unruhe_basis": 807
  }
 }
