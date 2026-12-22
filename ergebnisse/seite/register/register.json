@@ -190,11 +190,7 @@
     "6",
     "7",
     "8",
-    "9",
-    "A",
-    "B",
-    "BNKF",
-    "F"
+    "9"
    ]
   },
   "BNHB": {
@@ -352,11 +348,7 @@
     "6",
     "7",
     "8",
-    "9",
-    "P",
-    "Q",
-    "R",
-    "S"
+    "9"
    ]
   },
   "BSO": {
@@ -1195,8 +1187,7 @@
     "7"
    ],
    "gleise_perron_osm": [
-    "1",
-    "2"
+    "1"
    ]
   },
   "NEMA": {
@@ -1638,13 +1629,10 @@
    ],
    "gleise_perron_osm": [
     "1",
-    "10",
     "2",
-    "21",
     "3",
     "5",
-    "6",
-    "9"
+    "6"
    ]
   },
   "SOBT": {
@@ -2008,13 +1996,13 @@
    "name": "Region MOB / Rochers-de-Naye",
    "gruppe": "Region",
    "region": "mob",
-   "fingerabdruck": "34ecee1f0aee",
+   "fingerabdruck": "48538e7eaf81",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -2024,10 +2012,10 @@
    "fingerabdruck": "1e7a13fe7d66",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_szu": {
    "key": "region_szu",
@@ -2037,10 +2025,10 @@
    "fingerabdruck": "5203add21bbf",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "basel": {
    "key": "basel",
@@ -2050,7 +2038,7 @@
    "fingerabdruck": "0b8ba1724338",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "90ac6b0e4bcd12c9fb67a01698dda7597e899f3d",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "BS",
@@ -2064,7 +2052,7 @@
     47.546427,
     7.589171
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "bern": {
    "key": "bern",
@@ -2074,7 +2062,7 @@
    "fingerabdruck": "d4817d8dd7ad",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "90ac6b0e4bcd12c9fb67a01698dda7597e899f3d",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "BN",
@@ -2086,7 +2074,7 @@
     46.949327,
     7.435644
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "thun": {
    "key": "thun",
@@ -2116,7 +2104,7 @@
    "fingerabdruck": "1661dc4bd75d",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "90ac6b0e4bcd12c9fb67a01698dda7597e899f3d",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "KF"
@@ -2125,7 +2113,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "solothurn": {
    "key": "solothurn",
@@ -2135,7 +2123,7 @@
    "fingerabdruck": "5667382672d7",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "90ac6b0e4bcd12c9fb67a01698dda7597e899f3d",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "SO",
@@ -2148,7 +2136,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "olten": {
    "key": "olten",
@@ -2299,7 +2287,7 @@
    "fingerabdruck": "94321c17d9e5",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "90ac6b0e4bcd12c9fb67a01698dda7597e899f3d",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "NE",
@@ -2311,7 +2299,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "murten": {
    "key": "murten",
@@ -2338,10 +2326,10 @@
    "name": "Chamby",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "3b0374d4be9d",
+   "fingerabdruck": "2ff87d69dda5",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "CABY",
@@ -2351,7 +2339,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -2361,7 +2349,7 @@
    "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "MTB"
@@ -2370,17 +2358,17 @@
     46.485351,
     7.042027
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montreux": {
    "key": "mob__montreux",
    "name": "Montreux",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "a8a25b9c6ad2",
+   "fingerabdruck": "eb659e2f4407",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "MX",
@@ -2392,7 +2380,7 @@
     46.435555,
     6.911483
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
@@ -2402,7 +2390,7 @@
    "fingerabdruck": "984d287b957d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "ZW"
@@ -2411,7 +2399,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2421,7 +2409,7 @@
    "fingerabdruck": "4b73527fe57d",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "KLO"
@@ -2430,7 +2418,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2440,7 +2428,7 @@
    "fingerabdruck": "cee223391e87",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "SAGL",
@@ -2450,7 +2438,7 @@
     46.764204,
     10.099995
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
@@ -2460,7 +2448,7 @@
    "fingerabdruck": "e600a09d172d",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "e3c1915f1009f51d6ce7acd3957dcc7261476947",
+   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
    "art": "code",
    "abk": [
     "ZGH"
@@ -2469,7 +2457,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": true
+   "veraltet": false
   }
  },
  "ohne_dienststelle": [],

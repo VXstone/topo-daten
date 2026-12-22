@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 34 Enden ausgerichtet, 9 Enden gekürzt
-index.html 3683 KB, 32 Pläne
+index.html 3682 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    F2,MZ                     24.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,18 +62,21 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        135.6  Zwischengerade, doppelter Abstand
 ✓ z6f2 konolfingen                  MX                        21.0  DKW?
 ✓ zcz3 solothurn                    G7,MQ                     21.4  nicht verbunden
-index.html 3690 KB, 33 Pläne
+index.html 3687 KB, 33 Pläne
 Topologie-Inventur: offen 205 (Kreuzungen 45, Gleis auf Gleis 17, Weichen-Orte 5, Fahrwege wie OSM 41, lose Enden 82, Portale 15, Perrons 0), Ausnahmen 1
-index.html 3741 KB, 34 Pläne
+index.html 3738 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      1 Stellen  Topologie offen: 27  Zahlen: gleichwertig
+region_mob                   veröffentlicht                      5 Stellen  Topologie offen: 16  Zahlen: gleichwertig
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, GS 2→0, T7 8→9, VB1 4→2, VB2 5→1, W59 3→1 (Wunsch-Summe +8)
 zofingen                     bestätigt 2026-11-08                1 Stellen  gleichwertig  
 aarau                        veröffentlicht                      1 Stellen  Topologie offen: 5  Zahlen: gleichwertig
 ins                          Archivbeginn (Abnahme 2026-10-26)    0 Stellen  gleichwertig  
-Regression: 30 Pläne, 6 geändert {'Topologie offen': 3, 'vermutlich besser': 1, 'Fehler? Topologie': 1, 'gleichwertig': 1}
+mob__chamby                  veröffentlicht                      2 Stellen  gleichwertig  
+mob__montreux                veröffentlicht                      4 Stellen  Topologie offen: 2  Zahlen: gleichwertig
+Regression: 30 Pläne, 9 geändert {'Topologie offen': 5, 'vermutlich besser': 1, 'Fehler? Topologie': 1, 'gleichwertig': 2}
 Ausnahmen: 859 Einträge, 124 Orte: {'Ortswissen': 232, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373

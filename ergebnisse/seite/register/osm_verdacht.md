@@ -10,10 +10,10 @@
 |---|---|---|
 | OG | AA | Aarau: Gleis mit Perron laut SBB 10 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/10 · OSM 0/1/2/3/4/5/6) |
 | OR | ATOR | Aarau Torfeld: Abkürzung atlas ATOR ≠ OSM railway:ref AATO |
-| OG | BS | Basel SBB: Gleis mit Perron laut SBB 17 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/7/8/9/10/11/12/14/15/16/17/18/19/20/30/31/33/35 · OSM 1/10/11/12/14/15/16/18/19/2/20/3/30/31/33/35/4/5/6/7/8/9/P/Q/R/S) |
+| OG | BS | Basel SBB: Gleis mit Perron laut SBB 17 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/7/8/9/10/11/12/14/15/16/17/18/19/20/30/31/33/35 · OSM 1/10/11/12/14/15/16/18/19/2/20/3/30/31/33/35/4/5/6/7/8/9) |
 | OG | INS | Ins: Gleis mit Perron laut SBB 3/4 ohne Perron-ref in OSM (SBB 3/4 · OSM 1) |
 | OG | KF | Konolfingen: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 2/3/4/5/6 · OSM 1/3/4/5/6) |
-| OG | NE | Neuchâtel: Gleis mit Perron laut SBB 3/4/5/6/7 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/7 · OSM 1/2) |
+| OG | NE | Neuchâtel: Gleis mit Perron laut SBB 2/3/4/5/6/7 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/7 · OSM 1) |
 | OK | SAAV | Sagliains Autoverlad: keine OSM-Station mit diesem Namen, dieser Abkürzung oder BPUIC |
 | OL | SO | Solothurn: Linie SBB 292 (km 0.0) nicht unter den OSM-Linien im Plan (410, 415, 421) |
 | OG | ZGH | Zürich Giesshübel: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 1/2 · OSM 1) |
