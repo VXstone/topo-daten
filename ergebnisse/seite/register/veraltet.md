@@ -1,6 +1,21 @@
-# Veraltet gegen Code-Stand a8f5091
+# Veraltet gegen Code-Stand ea96863
 
+- region_mob: Linien-Region mob, Commit a8f5091 (Lauf läuft noch)
+- region_vereina: Linien-Region vereina, Commit a8f5091 (Lauf läuft noch)
+- region_szu: Linien-Region szu, Commit a8f5091 (Lauf läuft noch)
+- basel: Repo-Bahnhof, Commit ba19e78 (Lauf läuft noch)
+- bern: Repo-Bahnhof, Commit ba19e78 (Lauf läuft noch)
 - thun: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
+- konolfingen: Repo-Bahnhof, Commit ba19e78 (Lauf läuft noch)
+- solothurn: Repo-Bahnhof, Commit ba19e78 (Lauf läuft noch)
 - ins: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
 - kerzers: Referenz (Werkstatt-Datei olten/reg), Commit ed545b6
+- neuchatel: Repo-Bahnhof, Commit ba19e78 (Lauf läuft noch)
 - murten: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
+- mob__chamby: Linien-Region mob, Commit a8f5091 (Lauf läuft noch)
+- mob__montbovon: Linien-Region mob, Commit a8f5091 (Lauf läuft noch)
+- mob__montreux: Linien-Region mob, Commit a8f5091 (Lauf läuft noch)
+- mob__zweisimmen: Linien-Region mob, Commit a8f5091 (Lauf läuft noch)
+- vereina__klosters_platz: Linien-Region vereina, Commit a8f5091 (Lauf läuft noch)
+- vereina__sagliains: Linien-Region vereina, Commit a8f5091 (Lauf läuft noch)
+- szu__zurich_giesshubel: Linien-Region szu, Commit a8f5091 (Lauf läuft noch)

@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -9,6 +9,10 @@ Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
+
+## Behoben gegen veröffentlicht: 1
+
+- region_vereina Pin (-807.1, -606.3) Hinweis Daniel kru8: Vereina: als Doppelspur bis ans gleiche Ende
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -37,16 +41,16 @@ Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | bern | 32 | 4 | 0 |
 | basel | 29 | 1 | 0 |
 | region | 28 | 2 | 0 |
+| region_mob | 21 | 1 | 0 |
 | solothurn | 20 | 0 | 0 |
-| region_mob | 19 | 1 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
 | konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | aarau | 5 | 1 | 0 |
 | region_ne | 5 | 6 | 0 |
-| region_vereina | 4 | 1 | 0 |
 | mob__montreux | 4 | 0 | 0 |
+| region_vereina | 3 | 1 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
 | rothrist | 1 | 3 | 0 |
