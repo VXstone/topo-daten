@@ -116,19 +116,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 17.12.2026 ~16:00 – T0 Chat 3: Kreuzungen, Regel «Schrägen in der Reihenfolge» (Branch t0-kreuzungen-schraegen c0f32ea, auf main zurückgenommen, Seite bleibt v211)
-- Ursache Basel West (31 GS): Gl. 30/31 und Abstellgruppe A laufen ~250 m schräg zur Achse; Schrägen zählten bei der Reihenfolge quer nicht mit.
-- Regel (REGELN 2.5-Ergänzung, nur auf dem Branch): Schräge ≥ 150 m, Endkette ≤ 200 m von der Kette, nur als Reparatur nach der Schichtung,
-  ohne Zyklus. Daniel 14:11 «A – Basel nicht so wichtig, aber Olten»: Olten/Rothrist und alle NE-/Olten-Bahnhöfe lokal byte-gleich.
-- CI (Seite-Lauf c0f32ea, Inventur 232 → 218, Basel GS 31 → 19): Urteil AS nicht veröffentlichbar – Basel GE +2 (705/424, 818/304, …),
-  Bern HT5 79 → 92, region_vereina GS 2 → 3 (Regel greift in Klosters Selfranga). Nach der Ursachenrunde (Olten-Fall gelöst) → zurückgenommen.
-- Lokaler Nachbau: lokal_seite.sh voll ~45 min; Prüfen, wo die Regel greift: Schema mit Debug-Zeile in Kopien von /tmp/region_olten,
-  /tmp/region_ne, /tmp/spurplan_lauf/<b>, /tmp/spurplan_region/<r> (Regionen nicht vergessen).
-- 20:10 Daniel: «Bern und Basel nicht beheben, aber A». Vereina GS 2 → 3 geprüft: Zeichnung gleich (Klosters Platz, Messverschiebung
-  0,5 px; dafür GQ −1, GT −2), Klosters Selfranga Bahnhofplan GS 1 → 0. Regel wieder auf main (5606027), Seite-Lauf ergebnisse 7ed9b49 = v212,
-  Inventur 232 → 218, Urteil wie 14:23 (SP2 Basel/Bern von Daniel hingenommen, Vereina = Messverschiebung). 21:47 v212 veröffentlicht (Daniel «ja ersetzen»),
-  veroeffentlicht.json → 7ed9b49 / 212.
-
 ### 18.12.2026 ~20:15 – T0 Chat 5: MOB-Pins, Kreuzung Zweisimmen, Einmündungen (main 3877ca1 + Doku, Seite v214, Inventur 206 → 213 → 222 mit Perrons, neu 0)
 - Pins ohne Inventurzeile aufgenommen: MOB 3ctb/u4i9/2hui/l2xy/nycu, dazu Aarau 72ah/v3ts, Giesshübel ji58/cq8y/595a, Vereina kru8/fuyq,
   Konolfingen gojt/wvq1; Lage der region_mob-Pins nach OSM-ID auf die Region seit v208 nachgeführt (`topologie_hinweise.json`).
@@ -213,3 +200,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Neue Pins 21.12. abends in die Inventur (`topologie_hinweise.json`): nj5h (MOB Kreuzungsgleis vor Tunnel), jad7 (Aarau Weiche vor Tunnel), ei96 (Aarau doppeltes Portal), ei2h (Montreux Mittelperron, wie 0pe2). rv0w (Klosters Platz Gl. 2 fett, OSM?) offen.
 - Offen in Teil b: Montreux–Vuarennes 3ctb/u4i9/2hui/lj5j – U-Abgang tritt immer waagrecht aus; Idee: Winkel des letzten Stücks im Regionalplan an die Kette anpassen (wie REGELN 4.12 abgang_winkel). t4f8 (parallel aus dem Tunnel) nicht gezielt geprüft; kru8 Inventur.
 - Lokal: MOB ~25 min – während eines Laufs nie Code ändern (Unterprozesse laden den neuen Stand).
+
+### 22.12.2026 ~10:30 – T0 Chat 11: Parallel (Teil b) Montreux–Vuarennes, Sagliains (main a8f5091, ergebnisse 95cf371, Seite bleibt v220 – Veröffentlichen: Daniel)
+- Montreux–Vuarennes (3ctb/u4i9/2hui/lj5j, REGELN 4.12 «U-Abgang»): dreht im Regionalplan nur bis in die Richtung von Vuarennes (150° → 105°) und liegt auf dessen Geraden; Gegenknick und Knubbel weg.
+- Sagliains (t4f8, REGELN 2.7 `_mit_nebengleisen`): 910 knickt parallel zu den zwei Nebengleisen, das Portal greift über alle drei.
+- CI: nur diese zwei Stellen geändert (region_mob, region_vereina), alle anderen Pläne gleich. Urteil 95cf371: neu falsch 0; SP2 region_vereina GQ 1→2 = Sagliains, Nebengleis–910 in der Station 15,6 px, in der Schräge/oben 10 px (Ebenen der beiden Bahnhofpläne verschieden) – Daniel fragen; SP3 olten/region wie v220.
+- Prüfung HT7 (`hauptgleis_region`): Linie ohne Netzmodell-Abgang am Ende nimmt die Ways der ID-Schicht (sonst 120 × 121 fälschlich «ohne OSM-Kreuzung»); übrige Regionen gleich.
+- Pins 3ctb/u4i9/2hui aus `topologie_hinweise.json` (Inventur 219 → 216, das sind genau diese drei). Nach dem Veröffentlichen: 5 Pins auf «behoben», `veroeffentlicht.json` → 95cf371 / v221.
+- Achtung Lagesuche Vereina: Klosters 0° und 60° sind gleich ruhig; ein einziger zusätzlicher G2-Befund kippt die Region um 60° (passiert in 4e4e04f, behoben).
+- Offen in Teil b: kru8 (Inventur). Lokal mit voller Schweiz-Datei (Release-Asset) = CI; `netz_lage.py` allein auf einer Kopie von /tmp/spurplan_region/<r>: MOB 4 s, Vereina 1 s.
