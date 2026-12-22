@@ -1511,7 +1511,7 @@ for r in routes:
                 dl_ = q_ - pe; ln_ = np.linalg.norm(dl_)
                 if ln_ < 8:
                     if r.get("_mit_nb") and ln_ > 0.5 and len(l) > 2:      # REGELN 2.7: Ecke dicht am Anschluss – im Plan beginnen, damit sie ausgerundet ist
-                        _pi = pe - dl_ * 1.2; l = [_pi] + l[1:] if end_ == 0 else l[:-1] + [_pi]
+                        _pi = pe - dl_ * 0.4; l = [_pi] + l[1:] if end_ == 0 else l[:-1] + [_pi]
                     continue
                 dl_ = dl_ / ln_; v_ = None; _side = False
                 for n_, e_ in ((na, r["first"]), (nb, r["last"])):

@@ -260,7 +260,17 @@ def pruefen(svg, netze, osm, key=""):
         r = _route(qa, qb) if qa and qb else None
         kcache[k] = (r, unary_union(geos + ([r] if r is not None else [])) if geos or r is not None else None, qa + qb)
         return kcache[k]
-    def _linie_osm(i): return _kette_osm(_kette(i))[1]
+    # Streckengleise mit ihren OSM-Ways aus der ID-Schicht (22.12.2026, Montreux 120: der U-Abgang beginnt nach REGELN 4.12 am letzten
+    # Gleis vor dem U, dort liegt kein Abgang des Netzmodells – ohne die Ways fehlte die echte Kreuzung 120 × 121)
+    _idl = [(LineString([(q_[k_], q_[k_ + 1]) for k_ in range(0, len(q_) - 1, 2)]), [int(w_) for w_ in m_.group(2).split()])
+            for m_ in re.finditer(r'<polyline points="([^"]+)" data-ebene="streckengleis"[^>]*data-w="([\d ]+)"', svg)
+            for q_ in [[float(v_) for v_ in m_.group(1).split(",")]] if len(q_) >= 4]
+    def _linie_osm(i):
+        k = _kette(i); C = ketten[k]; g0 = _kette_osm(k)[1]
+        if _an_port(C.coords[0]) and _an_port(C.coords[-1]): return g0          # beide Enden an einem Abgang: Zuordnung wie bisher
+        Li_ = LineString(linien[i][0])
+        ge = [g_ for l_, ws_ in _idl if l_.buffer(3).contains(Li_) for g_ in map(_way_geo, ws_) if g_ is not None]
+        return unary_union(ge + ([g0] if g0 is not None else [])) if ge else g0
     def _geo_ort(P):
         """Kreuzungspunkt im Plan -> Lage in OSM (m): über die nächste Kette mit OSM-Weg, anteilig längs"""
         for k in sorted(range(len(ketten)), key=lambda k: ketten[k].distance(P))[:6]:
