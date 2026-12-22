@@ -314,6 +314,31 @@ if CFG.get("perron_ebene", True):
     if ARGS.dbg and _weg: print("PERRON-EBENE weg", [(e["id"], e["tags"].get("name")) for e in _weg])
     PLAT = [e for e in PLAT if e not in _weg]
 
+# Nebengleis-Tag mitten in einem Streckengleis (Pin s0io, 22.12.2026, Klosters Dorf Gl. 1: zwei Ways service=siding zwischen
+# zwei Stücken der 910, dazwischen keine Weiche – «wenn ohne Weichen über kurze Strecke dünn, dann durchziehen»): eine Kette
+# aus Nebengleis-Ways (bis 300 m), die an beiden Enden ohne Weiche in ein Streckengleis übergeht, ist Streckengleis.
+# REGELN 1.24 d; gilt für alle Pläne, kein Schalter.
+_sv_an = collections.defaultdict(list)
+for w in ways.values():
+    for i_, n in enumerate(w["nodes"]): _sv_an[n].append((w["id"], i_ in (0, len(w["nodes"]) - 1)))
+_sv_neu = set()
+for w0 in [w for w in ways.values() if not w["tags"].get("service")]:
+    for n0 in (w0["nodes"][0], w0["nodes"][-1]):
+        kette, n, prev, lg_ = [], n0, w0["id"], 0.0
+        while len(_sv_an[n]) == 2 and all(e_ for _, e_ in _sv_an[n]):          # genau zwei Way-Enden: keine Weiche
+            nx_ = [x for x, _ in _sv_an[n] if x != prev]
+            if len(nx_) != 1 or nx_[0] == w0["id"]: break
+            sv = ways[nx_[0]]
+            if not sv["tags"].get("service"):
+                if kette: _sv_neu |= set(kette)
+                break
+            lg_ += sum(math.dist(P[p_], P[q_]) for p_, q_ in zip(sv["nodes"], sv["nodes"][1:]))
+            if lg_ > 300 or sv["id"] in kette: break
+            kette.append(sv["id"]); prev = sv["id"]; n = sv["nodes"][-1] if sv["nodes"][0] == n else sv["nodes"][0]
+for wid in _sv_neu:
+    t_ = dict(ways[wid]["tags"]); t_["_service"] = t_.pop("service"); ways[wid] = dict(ways[wid], tags=t_)
+if _sv_neu: print("Streckengleis durchgezogen (REGELN 1.24 d):", sorted(_sv_neu))
+
 # Hauptgleis aus Funktion (3.11.2026, MOB: «Streckengleis fett und Nebengleis dünn» stimmte nicht – Lenk: die 321 endet
 # vor dem Bahnhof und läuft als service=siding/yard zu den Perrons, alles dünn; Zweisimmen: Zufahrt zu Gl. 3/5 dünn).
 # cfg «hauptgleis_funktion» (Regionen an): ein Nebengleis gilt als Hauptgleis, wenn
@@ -1206,6 +1231,35 @@ if CFG.get("doppelspur_flach", 0):
         if L_ < 150 and _quer and any(x["flat"] for x in lauf):
             for x in lauf: x["flat"] = False
             if ARGS.dbg: print("DSW", [x["way"] for x in lauf], round(L_), round(dd_, 1))
+
+# Zwei Gleise mit derselben Nummer in OSM (Pin t24i, 22.12.2026, Ringlikon: beide railway:track_ref=1, Perrons «1» und «2»):
+# trägt der Perron «2» eine Nummer, die kein Gleis hat, und liegt sein nächstes Gleis neben einem zweiten Gleis mit derselben
+# Nummer, das näher am Perron dieser Nummer liegt, bekommt es die Nummer seines Perrons – der ganze Strang bis zur nächsten
+# Weiche. REGELN 1.20; gilt für alle Pläne, kein Schalter.
+_hat = {sg["ref"] for sg in segs if sg["ref"]}
+_p1 = [(e, [x.strip() for x in re.split(r"[;,/]", e["tags"].get("ref", "")) if x.strip()]) for e in PLAT]
+_p1 = [(np.array([xy(g) for g in e["geometry"]], dtype=float), r_[0]) for e, r_ in _p1 if len(r_) == 1 and r_[0].isdigit()]
+_pab = lambda q_, sg: min(_seg_dist(q, np.array([P[n] for n in sg["nodes"]], dtype=float)) for q in q_)
+for _q, _r in _p1:
+    if _r in _hat: continue
+    _k = sorted(((_pab(_q, sg), i_) for i_, sg in enumerate(segs)), key=lambda x: x[0])
+    if not _k or _k[0][0] >= 12: continue
+    _g0 = segs[_k[0][1]]; _alt = _g0["ref"]
+    if not _alt or _g0["tags"].get("service"): continue
+    _strang, _rand = {id(_g0)}, [_g0["nodes"][0], _g0["nodes"][-1]]
+    while _rand:
+        n_ = _rand.pop(); _nb = [sg for sg in segs if n_ in (sg["nodes"][0], sg["nodes"][-1])]
+        if len(_nb) != 2: continue
+        for sg in _nb:
+            if id(sg) not in _strang and sg["ref"] in (_alt, None):
+                _strang.add(id(sg)); _rand += [sg["nodes"][0], sg["nodes"][-1]]
+    _andere = [sg for sg in segs if sg["ref"] == _alt and id(sg) not in _strang]
+    _pa = [q_ for q_, r_ in _p1 if r_ == _alt]
+    if not _andere or not _pa: continue
+    if min(_pab(q_, sg) for q_ in _pa for sg in _andere) >= min(_pab(q_, sg) for q_ in _pa for sg in segs if id(sg) in _strang): continue
+    for sg in segs:
+        if id(sg) in _strang and sg["ref"] == _alt: sg["ref"] = _r
+    _hat.add(_r); print("Gleisnummer vom Perron (REGELN 1.20):", _alt, "->", _r)
 
 # Perron mit genau einer Nummer, daneben ein Gleis ohne railway:track_ref (29.10.2026, Susch: Gl. 2 = service=yard ohne
 # Nummer am Perron «2»): das nächste Gleis ohne Nummer bis 12 m bekommt die Nummer und ist Perrongleis. Gibt es im Plan
@@ -6102,6 +6156,13 @@ for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()):
     if _pp:
         p_ = min(_pp, key=lambda q_: (abs(q_[2] - y), abs((q_[0] + q_[1]) / 2 - xs)))
         xs = min(max((p_[0] + p_[1]) / 2, X(a) + 20), X(b) - 20)
+    else:
+        # Nummer nicht am Perron (Pin s0io, 22.12.2026, REGELN 1.20): das nummerierte Stück liegt neben dem Perron, der
+        # Strang läuft auf derselben Ebene aber am Perron vorbei – die Nummer kommt in die Perronmitte
+        _pn = [p_ for p_ in PERRON_PX if 6 <= abs(p_[2] - y) <= 16 and any(c["lane"] == l and c["s0"] <= b + 1 and c["s1"] >= a - 1
+               and X(c["s0"]) + 20 <= (p_[0] + p_[1]) / 2 <= X(c["s1"]) - 20 for c in C)]
+        if _pn and CFG.get("perron_px", 110) and sum(1 for v_ in list(labels.values()) + list(_lab2.values()) if v_[0] == l) == 1:
+            xs = min(((p_[0] + p_[1]) / 2 for p_ in _pn), key=lambda x_: abs(x_ - xs))
     # Schritt E: Nummer nicht in eine Weichenanlage im 60°-Gitter (Montreux Gl. 5 lag auf W 1501)
     if globals().get("X_GITTER"):
         _gx = [xpos(n_, SD[n_][0]) for n_ in X_GITTER if n_ in home and abs(ypos(n_) - y) <= 0.6 * CFG["lane_px"]]

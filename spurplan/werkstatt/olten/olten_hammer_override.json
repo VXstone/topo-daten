@@ -1,5 +1,5 @@
 {
- "_quelle": "Hinweise D. Eckenstein 13.10.2026: Ausschnitt endet vor der Südeinfahrt Olten; Mittelperron zwischen den Hauptgleisen 2 (Nord) und 3 (Süd). Perronlage geschätzt um den Stationspunkt (s 4420-4570), in OSM fehlt der Perron.",
+ "_quelle": "Hinweise D. Eckenstein 13.10.2026: Ausschnitt endet vor der Südeinfahrt Olten; Mittelperron zwischen den Hauptgleisen 2 (Nord) und 3 (Süd). Perron seit 22.12.2026 aus OSM (ref «2;3», REGELN 1.17).",
  "_v4g": "24.11. V4g: Daniel 23.11. «die drei sollten auch gekürzt werden» (REGELN 5.9); Lage im Regionalplan: olten_region_lage _olten_hammer",
  "cfg": {
   "axis_snap": false,
@@ -26,17 +26,5 @@
    23993058,
    25955344
   ]
- },
- "platforms": [
-  {
-   "between": [
-    "2",
-    "3"
-   ],
-   "s": [
-    4400,
-    4590
-   ]
-  }
- ]
+ }
 }

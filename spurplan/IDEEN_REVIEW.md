@@ -100,7 +100,7 @@ Der SAT-Kern wird zurzeit nicht übernommen. Bilanz (was funktioniert hat, was n
 Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem weiteren Ort auftaucht.
 - **Falsch getaggte Nebengleise erkennen** (V4g, Olten Hammer – Bornlinie, Hinweis lld9): OSM-Weg `service=siding/yard` mit Personenverkehr,
   Liniennummer eines Hauptgleises oder ≤ ~5 m neben einem Hauptgleis = Haupt-/Verbindungsgleis, als OSM-Verdacht melden. Heute REGELN 4.7 (`nebengleis_hand`).
-  **Zweiter Ort (22.12.): Klosters Dorf Gl. 1** – Perrongleis mit `service=siding` (Ways 116881132, 1306876594), im Plan ein Stück dünn. Bedingung «nochmals» damit erfüllt, Entscheid Daniel (zu REGELN 4.7).
+  **Zweiter Ort (22.12.): Klosters Dorf Gl. 1** – Perrongleis mit `service=siding` (Ways 116881132, 1306876594), im Plan ein Stück dünn. Dieser Fall (keine Weiche dazwischen) ist seit 22.12. im Code (REGELN 1.24 d, Pin s0io); offen bleibt nur die allgemeine Erkennung mit Weichen (REGELN 4.7).
 - **Randknoten am Planfenster** (H1g Hägendorf, 2.12.): Streckengleis-Way ohne Knoten bis hinter den Planrand fällt weg; heute je Bahnhof
   über das Fenster (`hagendorf_override.json` `s_max_fix`). Allgemeiner Randknoten änderte 8 abgenommene Pläne Olten – nicht umgesetzt.
 - **Weiche in zwei Bahnhofplänen – Fenster des Nicht-Besitzers kürzen** (T0, 29.11.): Versuch Colombier/Boudry zurückgenommen, weil die
