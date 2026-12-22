@@ -89,6 +89,11 @@ best = {n: int(round(auto_.get(n, 0))) for n in knoten}
 best_u, best_k = u0, k0
 proto = [dict(schritt="Ausgang", drehung=dict(best), unruhe=u0, kennzahlen=k0)]
 print(f"Lagesuche {NAME}: Ausgang Unruhe {u0} {k0}; Knotenbahnhöfe {knoten}")
+_st = os.environ.get("LAGE_START")
+if _st and u0 is not None:
+    _w = {**best, **{n: w for n, w in json.load(open(_st)).get("drehung", {}).items() if n in knoten}}
+    _u, _k = bewerten(_w); print("Start veröffentlicht:", _u, _k)
+    if _u is not None and _u < best_u: best, best_u, best_k = _w, _u, _k
 if u0 is None:
     print("Ausgangslage nicht bewertbar"); sys.exit(0)
 besser = True; runde = 0; fein = False
