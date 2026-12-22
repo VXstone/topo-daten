@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-21 20:21 UTC",
- "code_commit": "9435d5e30d89bf24084797a4e1607ad243a8435c",
+ "erzeugt": "2026-12-22 08:11 UTC",
+ "code_commit": "4e4e04fc69e8639805af51d887275898dcff3898",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_sud": {
-   "name": "Vereina Süd",
+  "vereina_nord": {
+   "name": "Vereina Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_nord": {
-   "name": "Vereina Nord",
+  "vereina_sud": {
+   "name": "Vereina Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -82,10 +82,10 @@
   "ausgang": 67,
   "ergebnis": 33,
   "drehung": {
-   "Klosters Platz": 0,
+   "Klosters Platz": 60,
    "Sagliains": 0
   },
-  "varianten": 91
+  "varianten": 73
  },
  "netz_lage": 0,
  "topologie_region": {},
@@ -100,7 +100,6 @@
  },
  "planrand": 0,
  "lage": {
-  "L3a": 1,
   "L3": 1
  },
  "kennzahlen": {
@@ -115,7 +114,6 @@
   "ruhe_treppen": 2,
   "ruhe_ecken": 2,
   "planrand": 0,
-  "lage_L3a": 1,
   "lage_L3": 1
  },
  "unruhe": 149,
@@ -138,9 +136,7 @@
    "ruhe_treppen": -4
   },
   "topologie_offen": {},
-  "neu": {
-   "lage_L3a": 1
-  },
+  "neu": {},
   "unruhe": 149,
   "unruhe_basis": 79
  }
