@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "95cf371",
- "version": 221,
+ "ergebnisse": "5f851af",
+ "version": 222,
  "_lage": "Drehungen der Lagesuche in der veröffentlichten Fassung (ergebnisse/region_<r>/lage.json «suche.drehung»); Start der nächsten Suche (REGELN 4.15). Beim Veröffentlichen nachführen.",
  "lage": {
   "mob": {
@@ -78,5 +78,6 @@
  "notiz_218": "21.12.2026: T0 Portale (Eppenberg-Portal an der Unterführung, Portale mit Gegenstück); ergebnisse b01b55b (Commit 0926c6b). Urteil neu falsch 0, SP3 wie v217; Daniel «ok»",
  "notiz_219": "21.12.2026: T0 Parallel Teil b – Aarau West 650 parallel bis nach der Unterführung (REGELN 1.4), Rothrist–Abzweig schräge Gerade statt Stufe (REGELN 4.5), Giesshübel 712 parallele Abgänge (REGELN 2.6); ergebnisse 3783681 (Commits 951c34c, f55727f). Urteil neu falsch 2 = aarau GE Block-Verschiebung, region HT2 ID-Schicht Rothrist–Abzweig; SP2 Basel/SP3 wie v218; Daniel 21.12. 19:04 «ja veröffentlichen»",
  "notiz_220": "21.12.2026: T0 Parallel Teil b Vereina – Selfranga 910 gerade (REGELN 1.10 Randzone), Selfranga Süd 910 geradeaus (1.4), 910 Klosters Platz – Sagliains Sasslatsch eine Gerade (4.5 kette_gleis), Lagesuche Feinschliff (4.15); ergebnisse 9f94f33 (Commits 243c5cb, b351721, 9435d5e, 5dad1b4). Urteil neu falsch 0, SP2 region_vereina GQ 0→1 (Selfranga, Schrägen enden auf verschiedenen Ebenen) und SP3 wie v219; Daniel 21.12. 22:00 «veröffentlichen ja»",
- "notiz_221": "22.12.2026: T0 Parallel Teil b – Montreux–Vuarennes ohne Gegenknick (REGELN 4.12 U-Abgang), Sagliains 910 parallel zu den Nebengleisen (REGELN 2.7); ergebnisse 95cf371 (Commits 4e4e04f, a8f5091). Urteil neu falsch 0, SP2 region_vereina GQ 1→2 (Sagliains 15,6 → 10 px) und SP3 wie v220; Daniel 22.12. 14:43 «ja veröffentlichen»"
+ "notiz_221": "22.12.2026: T0 Parallel Teil b – Montreux–Vuarennes ohne Gegenknick (REGELN 4.12 U-Abgang), Sagliains 910 parallel zu den Nebengleisen (REGELN 2.7); ergebnisse 95cf371 (Commits 4e4e04f, a8f5091). Urteil neu falsch 0, SP2 region_vereina GQ 1→2 (Sagliains 15,6 → 10 px) und SP3 wie v220; Daniel 22.12. 14:43 «ja veröffentlichen»",
+ "notiz_222": "22.12.2026: T0 – Lagesuche startet von der veröffentlichten Lage (REGELN 4.15), Portal Montreux 121 in einem Zug (REGELN 4.12, 5tzi); ergebnisse 5f851af (Commit e3c1915). Urteil neu falsch 0, 2 neue Perron-Pins (8gnb, mt62), SP3 wie v221; Daniel 22.12. 16:39"
 }

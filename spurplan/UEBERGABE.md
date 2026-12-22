@@ -226,3 +226,4 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - 5tzi: Abgang ohne Stummel übernommen (REGELN 4.12). Branch `t0-portal-121` damit erledigt.
 - CI: gegen v221 nur region_mob geändert, nur die Stelle am Portal. Urteil: neu falsch 0, 2 Pins = 8gnb/mt62 (Perrons, neu eingetragen), Sperre nur SP3 Olten/Region wie v221.
 - Nach dem Veröffentlichen: 5tzi «behoben» v222, `veroeffentlicht.json` → 5f851af / 222. Nächster: Perron-Reste (8gnb, mt62: OSM-Perron «3;4;5» nur an Gl. 3, REGELN 1.17).
+- **Nachtrag 16:40:** v222 = 5f851af veröffentlicht, 5tzi «behoben», `veroeffentlicht.json` nachgeführt («lage» unverändert). Nächster: Perron-Reste.
