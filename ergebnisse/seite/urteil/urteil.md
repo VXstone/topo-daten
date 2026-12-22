@@ -1,14 +1,25 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 193 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_mob, SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
+| SP2 | region_mob | HT schlechter als veröffentlicht: HT7 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
+## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
+
+| Plan | Bahnhof | Regel | Lage | Text |
+|---|---|---|---|---|
+| region_vereina | klosters_selfranga | GE | -33.2, -618.7 | Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px |
+| region_mob |  | HT7 | -4115.6, 2939.2 | Linie der Region (121) kreuzt einer anderen Linie ohne OSM-Kreuzung |
+
+## Behoben gegen veröffentlicht: 1
+
+- region_vereina GE (-452.8, 21.9) Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -37,7 +48,7 @@ Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | bern | 32 | 4 | 0 |
 | basel | 29 | 1 | 0 |
 | region | 28 | 2 | 0 |
-| region_mob | 22 | 1 | 0 |
+| region_mob | 23 | 1 | 1 |
 | solothurn | 20 | 0 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 12 | 0 | 0 |
@@ -45,7 +56,7 @@ Topologie offen 192 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | olten | 6 | 0 | 0 |
 | aarau | 5 | 1 | 0 |
 | region_ne | 5 | 6 | 0 |
-| region_vereina | 4 | 1 | 0 |
+| region_vereina | 4 | 1 | 1 |
 | mob__montreux | 4 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
