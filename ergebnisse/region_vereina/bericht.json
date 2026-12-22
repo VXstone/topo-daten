@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-22 08:25 UTC",
- "code_commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+ "erzeugt": "2026-12-22 09:01 UTC",
+ "code_commit": "a8f5091462c149f217fce4cf53aa812471e56397",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -51,8 +51,8 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "vereina_nord": {
+   "name": "Vereina Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -63,8 +63,8 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_nord": {
-   "name": "Vereina Nord",
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -82,10 +82,10 @@
   "ausgang": 67,
   "ergebnis": 33,
   "drehung": {
-   "Klosters Platz": 60,
+   "Klosters Platz": 0,
    "Sagliains": 0
   },
-  "varianten": 73
+  "varianten": 91
  },
  "netz_lage": 0,
  "topologie_region": {},
@@ -100,6 +100,7 @@
  },
  "planrand": 0,
  "lage": {
+  "L3a": 1,
   "L3": 1
  },
  "kennzahlen": {
@@ -114,6 +115,7 @@
   "ruhe_treppen": 2,
   "ruhe_ecken": 2,
   "planrand": 0,
+  "lage_L3a": 1,
   "lage_L3": 1
  },
  "unruhe": 149,
@@ -136,7 +138,9 @@
    "ruhe_treppen": -4
   },
   "topologie_offen": {},
-  "neu": {},
+  "neu": {
+   "lage_L3a": 1
+  },
   "unruhe": 149,
   "unruhe_basis": 79
  }
