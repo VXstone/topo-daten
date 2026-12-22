@@ -1,4 +1,4 @@
-# Topologie-Inventur – offen 217 (Ziel 0), Ausnahmen 1
+# Topologie-Inventur – offen 205 (Ziel 0), Ausnahmen 1
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
@@ -8,27 +8,26 @@
 | Fahrwege wie OSM | 41 | HT1 4, HT2 8, HT3 1, HT4 6, HT5 5, HT6 0, Pin 17 |
 | lose Enden | 82 | GE 71, Pin 11 |
 | Portale | 15 | PT1 9, PT3 4, PT4 1, Pin 1 |
-| Perrons | 12 | Pin 12 |
+| Perrons | 0 | Pin 0 |
 
 | Plan | offen |
 |---|---|
 | bern | 36 |
-| region | 31 |
 | basel | 30 |
-| region_mob | 22 |
+| region | 30 |
 | solothurn | 20 |
+| region_mob | 17 |
 | region_ne | 14 |
 | szu__zurich_giesshubel | 13 |
-| region_szu | 12 |
+| region_szu | 10 |
 | aarau | 6 |
 | konolfingen | 6 |
 | olten | 6 |
-| region_vereina | 4 |
 | rothrist | 4 |
-| mob__montreux | 4 |
+| region_vereina | 3 |
 | zofingen | 3 |
 | thun | 2 |
+| mob__montreux | 2 |
 | mob__montbovon | 1 |
 | neuchatel | 1 |
 | mob__zweisimmen | 1 |
-| vereina__klosters_platz | 1 |

@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 12; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -9,6 +9,21 @@ Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
+
+## Behoben gegen veröffentlicht: 12
+
+- region_vereina Pin (-557.8, -557.8) Hinweis Daniel f7fo: Klosters Platz: Perron 2;3 nicht zwischen 2 und 3
+- vereina__klosters_platz Pin (489.2, 167.3) Hinweis Daniel qotw: Klosters Platz: Mittelperron zwischen 2 und 3 (wie f7fo)
+- region_mob Pin (-4476.2, 2229.9) Hinweis Daniel 6rwy: Montreux Normalspur: kein Mittelperron, Perron 1 unter 214, 3 Richtung MOB
+- region_mob Pin (-4014.1, 631.7) Hinweis Daniel 2vxh: Chamby: Perron und Gleis verdreht?
+- region_mob Pin (-4259, 2942.5) Hinweis Daniel nf2j: Montreux: falsches Mittelperron? (wie 0pe2)
+- region_mob Pin (-4213.8, 2928.6) Hinweis Daniel 8gnb: Montreux: Gleis 5 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)
+- region_mob Pin (-4218.4, 2937.2) Hinweis Daniel mt62: Montreux: Gleis 4 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)
+- mob__montreux Pin (534.5, 306.3) Hinweis Daniel dax4: Montreux Normalspur: Mittelperron falsch (wie 6rwy)
+- mob__montreux Pin (342.6, 307.3) Hinweis Daniel zep8: Montreux Normalspur: Mittelperron falsch (wie 6rwy)
+- region_szu Pin (-1274, 778.4) Hinweis Daniel e92h: Uetliberg: ein Mittelperron statt drei Balken (Kanten + Fläche)
+- region_szu Pin (-917.6, 40.2) Hinweis Daniel txe3: Uitikon Waldegg: Perron auf der OSM-Seite
+- region Pin (3489.7, -413.9) Hinweis Daniel mkad: Aarau: Meterspur-Perron?
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -36,20 +51,19 @@ Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsc
 |---|---|---|---|
 | bern | 32 | 4 | 0 |
 | basel | 29 | 1 | 0 |
-| region | 28 | 2 | 0 |
-| region_mob | 21 | 1 | 0 |
+| region | 27 | 2 | 0 |
 | solothurn | 20 | 0 | 0 |
+| region_mob | 16 | 1 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
-| region_szu | 12 | 0 | 0 |
+| region_szu | 10 | 0 | 0 |
 | konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | aarau | 5 | 1 | 0 |
 | region_ne | 5 | 6 | 0 |
-| mob__montreux | 4 | 0 | 0 |
-| region_vereina | 3 | 1 | 0 |
+| region_vereina | 2 | 1 | 0 |
 | thun | 2 | 0 | 0 |
+| mob__montreux | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
 | rothrist | 1 | 3 | 0 |
 | mob__zweisimmen | 1 | 0 | 0 |
-| vereina__klosters_platz | 1 | 0 | 0 |
 | zofingen | 0 | 1 | 0 |
