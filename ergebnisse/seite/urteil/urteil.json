@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 2 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
- "seit": "95cf371",
+ "zusammenfassung": "Topologie offen 190 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "5f851af",
  "geeicht": [
   "GE",
   "GGk",
@@ -180,7 +180,7 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": true,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
@@ -267,40 +267,8 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [
-  {
-   "schluessel": "pin:8gnbbhnmf1p2ur8mti3x",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel 8gnb: Montreux: Gleis 5 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)",
-   "x": -4213.8,
-   "y": 2928.6,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "pin:mt62cwbd4pgmlzgqkebn",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Perrons",
-   "text": "Hinweis Daniel mt62: Montreux: Gleis 4 ohne Perron (OSM-Perron 4076517440 «3;4;5» nur an Gl. 3 gezeichnet)",
-   "x": -4218.4,
-   "y": 2937.2,
-   "bahnhof": "montreux"
-  }
- ],
- "behoben": [
-  {
-   "schluessel": "pin:kru8usw4jpweh9gb435z",
-   "plan": "region_vereina",
-   "regel": "Pin",
-   "art": "Weichen-Orte",
-   "text": "Hinweis Daniel kru8: Vereina: als Doppelspur bis ans gleiche Ende",
-   "x": -807.1,
-   "y": -606.3,
-   "bahnhof": null
-  }
- ],
+ "neu_pins": [],
+ "behoben": [],
  "sperre_sp": [
   {
    "sperre": "SP3",
