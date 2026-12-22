@@ -98,12 +98,25 @@ Der SAT-Kern wird zurzeit nicht übernommen. Bilanz (was funktioniert hat, was n
 Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem weiteren Ort auftaucht.
 - **Falsch getaggte Nebengleise erkennen** (V4g, Olten Hammer – Bornlinie, Hinweis lld9): OSM-Weg `service=siding/yard` mit Personenverkehr,
   Liniennummer eines Hauptgleises oder ≤ ~5 m neben einem Hauptgleis = Haupt-/Verbindungsgleis, als OSM-Verdacht melden. Heute REGELN 4.7 (`nebengleis_hand`).
+  **Zweiter Ort (22.12.): Klosters Dorf Gl. 1** – Perrongleis mit `service=siding` (Ways 116881132, 1306876594), im Plan ein Stück dünn. Bedingung «nochmals» damit erfüllt, Entscheid Daniel (zu REGELN 4.7).
 - **Randknoten am Planfenster** (H1g Hägendorf, 2.12.): Streckengleis-Way ohne Knoten bis hinter den Planrand fällt weg; heute je Bahnhof
   über das Fenster (`hagendorf_override.json` `s_max_fix`). Allgemeiner Randknoten änderte 8 abgenommene Pläne Olten – nicht umgesetzt.
 - **Weiche in zwei Bahnhofplänen – Fenster des Nicht-Besitzers kürzen** (T0, 29.11.): Versuch Colombier/Boudry zurückgenommen, weil die
   Handlinien in px nach kürzerem Fenster nicht mehr passen. Erst mit Handlinien in Metern oder Colombier aus dem Code.
 
+## Olten Nord ohne Handzeichnung (T0 Chat 11, 22.12.2026) – Test gemacht, nicht übernommen, Entscheid Daniel (zu REGELN 4.7)
+- Test lokal: Override ohne `zeichnen` (59 Handlinien) und «sauber» nur mit Ortswissen (pax, platforms, pax_ways, abgang), alte und aktuelle OSM-Daten.
+  Grundprüfung heute GG 13/GS 1/GE 0 · ohne `zeichnen` GG 23/GS 11/GE 8 · sauber GG 17/GS 11/GE 8 (aktuelle Daten GG 16).
+- Brauchbar aus dem Code: Perronbereich Gl. 1–12 und grösstenteils der Westkopf (450 Bern noch mit 2 Gleisen auf falscher Ebene, Umweg Gl. 7/8).
+- Nicht brauchbar: (1) 540 Aarau – die vier Gleise gehen nicht als Bündel weg, lose Enden, keine Niveautrennung zur 500; (2) Verzweigung 503/500 Basel/531
+  hängt nicht zusammen (Verbindung endet lose); (3) Fächer Gl. 7–9 Ost: Gleise schneiden sich ohne Weiche. (1)+(2) sind dieselbe Ursache: zwei Linien,
+  die im selben Planfenster über-/untereinander weggehen (Muster «Überwerfung»), kennt der Kern nicht.
+- Zwischenschritt möglich: Handlinien nur noch für den Nordkopf, Westkopf aus dem Code.
+
 ## Offene Ideen
+- **Bahnhöfe im Regionalplan nur in 15°-Schritten drehen** (22.12., Daniel «auf den Backlog»): heute freie Drehung je Bahnhof, die Strecke nimmt
+  den Restwinkel. Messung v221: Streckenstücke auf 0/30/45/60/90° in Olten ~98 %, MOB ~94 %, Vereina ~81 %, NE nur ~50 % (Drehungen 129°, 142°, 165° …).
+  Zuerst als Versuch nur NE mit Bild. Widerspricht REGELN 4.12 (Entscheid 23.11. «kein starres Winkelraster») – vor einer Umsetzung Daniel fragen.
 - **Strecken-IDs im Regionalplan nach Linie filtern** (aus R5b, 2.12.): die ID-Schicht der Strecken (netz_lage `_GLW`) gruppiert alle
   Hauptgleise nahe der Strecke quer (Rothrist–Olten trägt auch 453-Ways). Vermutlich Ursache vieler GF-Befunde (ID1c) – zuerst dort prüfen.
 - **Handgezeichnete Ausnahme-Knoten** (25.11., z. B. Zürich HB): sehr grosse Knoten als Handplan, den der Regionalplan wie einen
