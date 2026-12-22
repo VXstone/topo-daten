@@ -239,8 +239,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Weitere Perron-Pins ohne Inventurzeile: s0io (Klosters Dorf: Gl. 1 dünn, Nummer nicht am Perron), t24i (Ringlikon Gl. 2 ohne Nummer), nmq2 (Nummer über/unter Perron), 9fyz/w2gv (Perronlänge), es9y (Nummern braun).
 
 ### 22.12.2026 ~20:00 – T0 Chat 13: Perron-Overrides, s0io, t24i (main 094987c, Seite bleibt v223 – Veröffentlichen: Daniel)
-- 25 Orte ohne Hand-Perrons gerechnet. **Gelöscht (8, Plan gleich):** Galmiz, Muntelier-Löwenberg, Müntschemier, Boudry, Le Landeron, Serrières, Sugiez (Typvorlage zeichnet sie ohnehin), Olten Hammer (0,3 px). Override-Schlüssel 20 weniger (`sperren_basis.json`).
-- **Karte bei Daniel (5, gleiche Gleise und Nummern, Perron wandert längs):** Dulliken, Tecknau, Wangen, Däniken, Zofingen.
+- 25 Orte ohne Hand-Perrons gerechnet. **Gelöscht (8, Plan gleich):** Galmiz, Muntelier-Löwenberg, Müntschemier, Boudry, Le Landeron, Serrières, Sugiez (Typvorlage zeichnet sie ohnehin), Olten Hammer (0,3 px). Override-Schlüssel mit den fünf unten 25 weniger (`sperren_basis.json`).
+- **Auch gelöscht (5, Daniel 22.12. 20:08 «Löschen, Lage aus OSM»):** Dulliken, Tecknau, Wangen, Däniken, Zofingen – gleiche Gleise und Nummern, Perron wandert längs an die OSM-Lage.
 - **Bleiben (12):** Olten, Thun, Ins, Auvernier, Chambrelien, Colombier, Corcelles-Peseux, Cornaux, Marin-Epagnier (Perrons oder Nummern fehlen im Werkstatt-Ausschnitt), HB SZU (Perron fehlt in OSM), Kerzers (Kreuzungsbahnhof ändert die Gleislage der Region NE), Neuchâtel (Perrons sonst 26–110 px statt einheitlich).
 - s0io: Nebengleis-Tag ohne Weiche im Streckengleis durchgezogen (REGELN 1.24 d). t24i: Nummer vom Perron bei doppelter OSM-Nummer (REGELN 1.20). Nummer in die Perronmitte: auch Zofingen Gl. 11 (abgenommen, nur die Nummer).
-- Lokal gegen v223: nur Olten Hammer, Zofingen, Klosters Dorf, Ringlikon anders; MOB und NE prüft der Workflow.
+- Erster Stand 094987c zog in Zweisimmen ein Stück über eine Weiche zu einem weggelassenen Abstellgleis durch (Befund B +1, Plan schlechter); behoben: Weichen zählen nach OSM. **Regionen aus 094987c nicht veröffentlichen.**
+- Lokal gegen v223: ausser den genannten Bahnhöfen kein Plan anders (MOB 45 Bahnhofpläne gleich, NE nur ID-Schicht).

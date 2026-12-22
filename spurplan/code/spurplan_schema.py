@@ -321,11 +321,16 @@ if CFG.get("perron_ebene", True):
 _sv_an = collections.defaultdict(list)
 for w in ways.values():
     for i_, n in enumerate(w["nodes"]): _sv_an[n].append((w["id"], i_ in (0, len(w["nodes"]) - 1)))
+# Weichen zählen nach OSM, auch wenn ihr Nebengleis im Plan weggelassen ist (Zweisimmen 23908942: Weiche zu einem Abstellgleis)
+_sv_w = collections.defaultdict(set)
+for e in D:
+    if e["type"] == "way" and e.get("tags", {}).get("railway") in ("rail", "narrow_gauge", "light_rail", "tram"):
+        for n in e.get("nodes", []): _sv_w[n].add(e["id"])
 _sv_neu = set()
 for w0 in [w for w in ways.values() if not w["tags"].get("service")]:
     for n0 in (w0["nodes"][0], w0["nodes"][-1]):
         kette, n, prev, lg_ = [], n0, w0["id"], 0.0
-        while len(_sv_an[n]) == 2 and all(e_ for _, e_ in _sv_an[n]):          # genau zwei Way-Enden: keine Weiche
+        while len(_sv_an[n]) == 2 and len(_sv_w[n]) <= 2 and all(e_ for _, e_ in _sv_an[n]):   # genau zwei Way-Enden: keine Weiche
             nx_ = [x for x, _ in _sv_an[n] if x != prev]
             if len(nx_) != 1 or nx_[0] == w0["id"]: break
             sv = ways[nx_[0]]
