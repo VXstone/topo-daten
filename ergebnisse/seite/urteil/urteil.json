@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 182 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 mob__zweisimmen, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
  "seit": "288ef74",
  "geeicht": [
   "GE",
@@ -45,20 +45,15 @@
    "ungeeicht": 0,
    "falsch": 0
   },
-  "mob__zweisimmen": {
-   "offen": 4,
-   "ungeeicht": 0,
-   "falsch": 3
-  },
   "region": {
    "offen": 27,
    "ungeeicht": 2,
    "falsch": 0
   },
   "region_mob": {
-   "offen": 17,
+   "offen": 16,
    "ungeeicht": 1,
-   "falsch": 1
+   "falsch": 0
   },
   "region_ne": {
    "offen": 5,
@@ -114,6 +109,11 @@
    "offen": 2,
    "ungeeicht": 0,
    "falsch": 0
+  },
+  "mob__zweisimmen": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
   }
  },
  "abgenommen": {
@@ -160,8 +160,6 @@
   }
  },
  "plan_geaendert": {
-  "mob__zweisimmen": true,
-  "region_mob": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -171,11 +169,13 @@
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": true,
   "region": true,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": true,
   "region_vereina": true,
@@ -259,63 +259,12 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [
-  {
-   "schluessel": "mob__zweisimmen:GE:529:110",
-   "plan": "mob__zweisimmen",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 59 px",
-   "x": 529.2,
-   "y": 110.0,
-   "bahnhof": "zweisimmen"
-  },
-  {
-   "schluessel": "mob__zweisimmen:GGk:524:254",
-   "plan": "mob__zweisimmen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.8 px² neben dem Gleis heraus, in das es mündet",
-   "x": 524.2,
-   "y": 254.0,
-   "bahnhof": "zweisimmen"
-  },
-  {
-   "schluessel": "mob__zweisimmen:GGk:529:110",
-   "plan": "mob__zweisimmen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 529.2,
-   "y": 110.0,
-   "bahnhof": "zweisimmen"
-  },
-  {
-   "schluessel": "region_mob:GGk:125:-2301",
-   "plan": "region_mob",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": 125.4,
-   "y": -2301.4,
-   "bahnhof": "zweisimmen"
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "mob__zweisimmen",
-   "text": "G0 schlechter als veröffentlicht: GE 0→1"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "mob__zweisimmen",
-   "text": "HT schlechter als veröffentlicht: HT1 0→1"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",

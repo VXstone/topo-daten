@@ -1996,13 +1996,13 @@
    "name": "Region MOB / Rochers-de-Naye",
    "gruppe": "Region",
    "region": "mob",
-   "fingerabdruck": "8a52b9b753fc",
+   "fingerabdruck": "48538e7eaf81",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -2012,10 +2012,10 @@
    "fingerabdruck": "a4e20f9877ee",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "region_szu": {
    "key": "region_szu",
@@ -2025,10 +2025,10 @@
    "fingerabdruck": "32904fef5db4",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "regionalplan": true,
-   "veraltet": true
+   "veraltet": false
   },
   "basel": {
    "key": "basel",
@@ -2329,7 +2329,7 @@
    "fingerabdruck": "2ff87d69dda5",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "CABY",
@@ -2339,7 +2339,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -2349,7 +2349,7 @@
    "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "MTB"
@@ -2358,7 +2358,7 @@
     46.485351,
     7.042027
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__montreux": {
    "key": "mob__montreux",
@@ -2368,7 +2368,7 @@
    "fingerabdruck": "eb659e2f4407",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "MX",
@@ -2380,17 +2380,17 @@
     46.435555,
     6.911483
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
    "name": "Zweisimmen",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "360076c818cf",
+   "fingerabdruck": "984d287b957d",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "ZW"
@@ -2399,7 +2399,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2409,7 +2409,7 @@
    "fingerabdruck": "4b73527fe57d",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "KLO"
@@ -2418,7 +2418,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2428,7 +2428,7 @@
    "fingerabdruck": "cee223391e87",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "SAGL",
@@ -2438,7 +2438,7 @@
     46.764204,
     10.099995
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
@@ -2448,7 +2448,7 @@
    "fingerabdruck": "e600a09d172d",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "ZGH"
@@ -2457,7 +2457,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": true
+   "veraltet": false
   }
  },
  "ohne_dienststelle": [],

@@ -1,24 +1,14 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 182 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 mob__zweisimmen, SP3 olten, SP3 region)
+Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | mob__zweisimmen | G0 schlechter als veröffentlicht: GE 0→1 |
-| SP2 | mob__zweisimmen | HT schlechter als veröffentlicht: HT1 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 | SP3 | region | Handlinien gezeichnet 101→102 |
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
-
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| mob__zweisimmen | zweisimmen | GE | 529.2, 110.0 | Gleisende 2.9 px neben einem Gleis (Stoss), Stück 59 px |
-| mob__zweisimmen | zweisimmen | GGk | 524.2, 254.0 | Knubbel: Gleisende sticht 0.8 px² neben dem Gleis heraus, in das es mündet |
-| mob__zweisimmen | zweisimmen | GGk | 529.2, 110.0 | Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet |
-| region_mob | zweisimmen | GGk | 125.4, -2301.4 | Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet |
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -48,17 +38,17 @@ Topologie offen 182 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 4 falsc
 | basel | 29 | 1 | 0 |
 | region | 27 | 2 | 0 |
 | solothurn | 20 | 0 | 0 |
-| region_mob | 17 | 1 | 1 |
+| region_mob | 16 | 1 | 0 |
 | szu__zurich_giesshubel | 13 | 0 | 0 |
 | region_szu | 10 | 0 | 0 |
 | konolfingen | 6 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | aarau | 5 | 1 | 0 |
 | region_ne | 5 | 6 | 0 |
-| mob__zweisimmen | 4 | 0 | 3 |
 | region_vereina | 2 | 1 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montreux | 2 | 0 | 0 |
 | mob__montbovon | 1 | 0 | 0 |
 | rothrist | 1 | 3 | 0 |
+| mob__zweisimmen | 1 | 0 | 0 |
 | zofingen | 0 | 1 | 0 |
