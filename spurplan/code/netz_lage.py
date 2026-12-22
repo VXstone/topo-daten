@@ -963,6 +963,44 @@ HALT_AT = {}
 HALT_RT = {}        # Halt -> id(Strecke), für die Perronseite aus OSM (REGELN 1.17)
 ROUTE_X = {}
 LANE_REFS = collections.defaultdict(list)
+# REGELN 2.7 (22.12.2026, T0 Parallel, Daniel t4f8 Sagliains: «Parallel aus dem Tunnel»): laufen neben einer Strecke Nebengleise
+# von Plan zu Plan (verbundene Pfeile, PF_LINIEN), knicken Strecke und Nebengleise gemeinsam: die Schräge der Strecke nimmt den
+# Winkel der Nebengleise (die kommen fest aus den Bahnhofplänen) und liegt im Gleisabstand daneben. Nur wenn beide Eckpunkte
+# zwischen den Anschlüssen Platz haben; sonst bleibt die Strecke, wie sie ist.
+def _mit_nebengleisen(r, ls, va, vb):
+    pf = [[np.asarray(p_, float) for p_ in l_] for (x_, y_), l_ in PF_LINIEN if {x_, y_} == {r["a"], r["b"]}]
+    if not pf or not ls or any(len(l_) < 2 for l_ in ls): return None
+    va = np.asarray(va, float) / (np.linalg.norm(va) or 1); vb = np.asarray(vb, float) / (np.linalg.norm(vb) or 1)
+    def _schraege(l_):          # längstes Stück, das quer zur Anschlussrichtung läuft: (Punkt, Richtung a -> b)
+        st_ = [(float(np.linalg.norm(q - p)), p, (q - p) / np.linalg.norm(q - p)) for p, q in zip(l_, l_[1:]) if np.linalg.norm(q - p) > 1]
+        st_ = [(n_, p, u if float(u @ va) > 0 else -u) for n_, p, u in st_ if 3 < min(turn(va, u), turn(va, -u)) < 87]
+        return max(st_, key=lambda t: t[0])[1:] if st_ else None
+    sp = [x_ for x_ in map(_schraege, pf) if x_ is not None]
+    sl = [_schraege([np.asarray(p_, float) for p_ in l_]) for l_ in ls]
+    if len(sp) != len(pf) or any(x_ is None for x_ in sl): return None
+    u = sp[0][1]; nv = np.array([-u[1], u[0]])
+    if any(turn(u, x_[1]) > 1 for x_ in sp) or not all(3 < turn(u, x_[1]) < 60 for x_ in sl): return None
+    # Seite der Strecke neben den Nebengleisen; das nächste Streckengleis liegt einen Gleisabstand daneben
+    qa = np.array([-va[1], va[0]])
+    mitte = np.mean([np.mean([l_[0], l_[-1]], axis=0) for l_ in ls], axis=0)
+    c_pf = [float(x_[0] @ nv) for x_ in sp]; c_m = float(mitte @ nv)
+    if min(c_pf) - 0.5 * TG < c_m < max(c_pf) + 0.5 * TG: return None          # Strecke liegt nicht eindeutig auf einer Seite
+    sg = 1.0 if c_m > max(c_pf) else -1.0
+    rand = max(c_pf) if sg > 0 else min(c_pf)
+    lat = [float(np.asarray(l_[0], float) @ qa) for l_ in ls]
+    nah = (min if sg * float(nv @ qa) > 0 else max)(lat)
+    neu = []
+    for l_, la_ in zip(ls, lat):
+        P0, P3 = np.asarray(l_[0], float), np.asarray(l_[-1], float)
+        c_ = rand + sg * (TG + abs(la_ - nah))
+        da, db = float(va @ nv), float(vb @ nv)
+        if abs(da) < 1e-6 or abs(db) < 1e-6: return None
+        ta, tb = (c_ - float(P0 @ nv)) / da, (c_ - float(P3 @ nv)) / db
+        J0, J1 = P0 + va * ta, P3 + vb * tb
+        if ta < 1 or tb < 1 or float((J1 - J0) @ u) < 2 * CFG["R"]: return None
+        neu.append([P0, J0, J1, P3])
+    print(f"  REGELN 2.7: {nodes[r['a']]['name']}–{nodes[r['b']]['name']} knickt parallel zu {len(pf)} Nebengleisen")
+    return neu
 def route_geom(r):
     na, nb = r["a"], r["b"]; ea, eb = r["first"], r["last"]
     k = max(1, min(6, r["tracks"])); kk = []
@@ -1089,6 +1127,10 @@ def route_geom(r):
         if True:
             ls = _lines(pa_, pb_); sc = (_cross(ls), sum(_LSx([tuple(p) for p in l]).length for l in ls))
             if best_ is None or sc < best_[0]: best_ = (sc, ls)
+    _mn = _mit_nebengleisen(r, best_[1], va, vb)       # REGELN 2.7: Strecke knickt parallel zu ihren Nebengleisen
+    if _mn is not None:
+        best_ = (best_[0], _mn); r["_mit_nb"] = True
+        if k == 1: core = [np.asarray(p_, float) for p_ in _mn[0]]
     # REGELN 4.16 (R5c): Zulauf seitlicher Abgänge – das Gleis beginnt am seitlichen Abgang und läuft in dessen Richtung bis auf
     # seine Spur neben dem Bündel, dann weiter wie die übrigen Gleise
     for n_, e_, fe_ in ((na, ea, 0), (nb, eb, -1)):
@@ -1389,6 +1431,45 @@ def _abgang_winkel(n_, a_, pe, q):
     print(f"  REGELN 4.12: {nodes[n_]['name']} Abgang {a_alt:.0f}° -> {a_neu:.0f}° (Weiche an die Strecke angepasst)")
     ABGANG_W.append(dict(plan=nodes[n_]["name"], alt=round(a_alt), neu=round(a_neu)))
     return [sw_rg - m_rg * lk, sw_rg]
+U_NEU = {}      # Knoten -> U-Weg im Regionalplan (Ersatz für den U-Abgang des Bahnhofplans)
+# REGELN 4.12, U-Abgang (22.12.2026, T0 Parallel, Daniel 3ctb/u4i9/2hui/lj5j Montreux – Vuarennes: «direkt mit dem Winkel, der in
+# Vuarennes existiert, weg», «unnötiger Gegenknick»): der U-Abgang des Bahnhofplans dreht um einen festen Winkel (cfg «u_winkel»),
+# im Regionalplan dreht er nur so weit, bis er in der Richtung des Nachbarbahnhofs läuft, und liegt auf dessen Geraden.
+def _u_winkel(n_, a_, F, vb):
+    """Neuer Weg [Anfang, Ecken…, F] ab dem letzten Gleis vor dem U bis zum Anschluss F des Nachbarn (Austritt vb) oder None."""
+    from shapely.geometry import LineString as _LSa
+    if not L0.get("abgang_winkel", True) or n_ not in STOUT or n_ in U_NEU or vb is None: return None
+    body = out[STOUT[n_]]; m_ = re.search(r'<path d="([^"]*)"[^>]*data-u="1"[^>]*/>', body)
+    if not m_: return None
+    P_ = PORTS[n_]; c_ = np.array([(P_["x_lo"] + P_["x_hi"]) / 2, (P_["y_lo"] + P_["y_hi"]) / 2]); r_ = ROT.get(n_, 0)
+    reg = lambda p_: pos[n_] + rotv((np.asarray(p_, float) - c_) * S, r_)
+    nums = [float(v_) for v_ in re.findall(r"-?\d+(?:\.\d+)?", m_.group(1))]
+    alt = [reg(nums[i:i + 2]) for i in range(0, len(nums) - 1, 2)]
+    if len(alt) < 3 or min(np.linalg.norm(alt[-1] - (pos[n_] + p_)) for p_ in a_["pts"]) > 1.5: return None      # U einer anderen Strecke
+    P0 = alt[0]; m0 = alt[1] - P0; m0 = m0 / (np.linalg.norm(m0) or 1); F = np.asarray(F, float)
+    d = -np.asarray(vb, float); d = d / (np.linalg.norm(d) or 1)
+    v_ = np.asarray(a_["v"], float); th = turn(m0, d); den = _cr(m0, d)
+    if _cr(m0, d) * _cr(m0, v_) <= 0 or not 60 <= th < turn(m0, v_) + 5: return None       # gleiche Drehrichtung, nicht weiter als im Bahnhofplan
+    t = _cr(F - P0, d) / den; s_ = _cr(F - P0, m0) / den          # Schnitt P0 + m0·t = F + d·s_
+    if s_ > -4 * CFG["R"] or t <= 2 * CFG["R"]: return None
+    X = P0 + m0 * t; b_ = (m0 + d) / np.linalg.norm(m0 + d)
+    andere = [[reg(q_) for q_ in t_[2]] for t_ in _teilpfade(body) if t_[0] != m_.group(0) and len(t_[2]) >= 2]
+    for h in (30, 25, 20, 16, 12):          # Drehung in zwei gleichen Schritten (keine Ecke über 60°), möglichst grosszügig
+        if h > t - CFG["R"] or h > -s_ - CFG["R"]: continue
+        A, B = X - m0 * h, X + d * h
+        if turn(m0, B - A) > 60.5: return None
+        neu = _LSa([P0 + m0 * min(8.0, t - h), A, B, B + d * min(60.0, -s_ - h)])
+        if any(_LSa(q_).distance(neu) < 6 for q_ in andere): continue
+        body = body.replace(m_.group(0), "")
+        for l_ in re.finditer(r'<polyline points="([^"]+)"[^>]*/>', body):      # ID-Schicht: das U gehört jetzt zur Strecke
+            z_ = [float(v_) for v_ in l_.group(1).split(",")]
+            if len(z_) > 4 and math.dist(z_[:2], nums[:2]) < 12 and math.dist(z_[-2:], nums[-2:]) < 1.5: body = body.replace(l_.group(0), "")
+        out[STOUT[n_]] = body; a_["u_start"] = P0 - pos[n_]
+        U_NEU[n_] = [P0, A, B, F]
+        print(f"  REGELN 4.12: {nodes[n_]['name']} U-Abgang {turn(m0, v_):.0f}° -> {th:.0f}° (Richtung des Nachbarbahnhofs)")
+        ABGANG_W.append(dict(plan=nodes[n_]["name"], alt=round(turn(m0, v_)), neu=round(th), u=True))
+        return [P0, A, B]
+    return None
 ABGANG_W = []
 RLINES = []
 EINM_L = []          # Einmündungslinien überzähliger Gleise (T0 20.12.2026)
@@ -1428,7 +1509,10 @@ for r in routes:
             for end_ in (0, -1):
                 pe, q_ = l[end_], l[1 if end_ == 0 else -2]
                 dl_ = q_ - pe; ln_ = np.linalg.norm(dl_)
-                if ln_ < 8: continue
+                if ln_ < 8:
+                    if r.get("_mit_nb") and ln_ > 0.5 and len(l) > 2:      # REGELN 2.7: Ecke dicht am Anschluss – im Plan beginnen, damit sie ausgerundet ist
+                        _pi = pe - dl_ * 1.2; l = [_pi] + l[1:] if end_ == 0 else l[:-1] + [_pi]
+                    continue
                 dl_ = dl_ / ln_; v_ = None; _side = False
                 for n_, e_ in ((na, r["first"]), (nb, r["last"])):
                     a_ = anchor.get((id(e_), n_))
@@ -1447,6 +1531,13 @@ for r in routes:
                                 and len(g_["lines"]) == 1), None)
                     if _aw is not None:        # REGELN 4.12: Strecke beginnt an der Weiche, Winkel der Strecke
                         l = _aw + l[1:] if end_ == 0 else l[:-1] + _aw[::-1]; continue
+                    # REGELN 4.12: U-Abgang dreht nur bis in die Richtung des Nachbarn
+                    _an = [(n_, anchor.get((id(e_), n_))) for n_, e_ in ((na, r["first"]), (nb, r["last"]))]
+                    _hier = [(n_, a_) for n_, a_ in _an if a_ and n_ in pos and any(np.linalg.norm(pos[n_] + p_ - pe) < 1.5 for p_ in a_["pts"] + [a_["off"]])]
+                    _dort = [a_ for n_, a_ in _an if a_ and _hier and n_ != _hier[0][0]]
+                    _uw = _u_winkel(*_hier[0], l[-1 if end_ == 0 else 0], _dort[0]["v"]) if len(g_["lines"]) == 1 and _hier and _dort else None
+                    if _uw is not None:
+                        l = _uw + [l[-1]] if end_ == 0 else [l[0]] + _uw[::-1]; continue
                     ext_ = pe + v_ * 10
                     l = [pe, ext_] + l[1:] if end_ == 0 else l[:-1] + [ext_, pe]; continue
                 out.append(f'<path d="M{(pe - v_ * 9.5)[0]:.1f},{(pe - v_ * 9.5)[1]:.1f}L{(pe + v_ * 2.5)[0]:.1f},{(pe + v_ * 2.5)[1]:.1f}" stroke="#fff" stroke-width="{w + 2.4:.1f}" fill="none"/>')
@@ -1962,6 +2053,7 @@ def _u_kreuzungen():
         nums = [float(v) for v in re.findall(r"-?[\d.]+", m_.group(1))]
         pts = [np.array(nums[i:i + 2]) for i in range(0, len(nums), 2)]
         poly = [pos[n] + rotv(np.array([(p_[0] - cx) * S, (p_[1] - cy) * S]), a_) for p_ in pts]
+        if n in U_NEU: poly = U_NEU[n]          # REGELN 4.12: U-Weg im Regionalplan angepasst
         try: _W = {e["id"]: e["tags"] for e in json.load(open(nodes[n]["inset"] + ".json"))["elements"] if e["type"] == "way"}
         except Exception: _W = {}
         lev_u = _lev(_W.get(up[0].get("way"), {}))
@@ -2741,6 +2833,7 @@ try:
             if not a_ or not a_.get("port_way"): return None
             kand_ = [(min(math.dist(q_, tuple(pos[n_] + np.asarray(p_))) for p_ in (a_["pts"][k_], a_["ext"][k_][0] if a_.get("ext") and k_ < len(a_["ext"]) else a_["pts"][k_])), w_)
                      for k_, w_ in enumerate(a_["port_way"]) if w_ and k_ < len(a_["pts"])]
+            if a_.get("u_start") is not None: kand_.append((math.dist(q_, tuple(pos[n_] + a_["u_start"])), a_["port_way"][0]))      # U-Abgang im Regionalplan (4.12)
             kand_ = [c_ for c_ in kand_ if c_[0] <= 15]
             return min(kand_)[1] if kand_ else None
         for i_, e_ in enumerate(_ID_LIN):
