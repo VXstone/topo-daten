@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 801 Einträge an 124 Orten: 325 Schalter, 177 Geometrie, 174 Ortswissen, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 796 Einträge an 123 Orten: 325 Schalter, 177 Geometrie, 169 Ortswissen, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -10,7 +10,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | olten | 4 | 8 |  | 12 |
 | Werkstatt Olten | kerzers | 4 | 3 |  | 11 |
 | Werkstatt Olten | thun | 2 | 3 |  | 10 |
-| Werkstatt Olten | zofingen | 2 | 3 |  | 9 |
+| Werkstatt Olten | zofingen | 1 | 3 |  | 9 |
 | Werkstatt Olten | olten_ost |  | 4 |  | 8 |
 | Repo | neuchatel | 8 | 9 |  | 6 |
 | Werkstatt NE | galmiz | 2 | 4 | 2 | 6 |
@@ -27,8 +27,8 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | aarau |  | 2 |  | 3 |
 | Werkstatt Olten | aarburg_oftringen |  | 1 |  | 3 |
 | Werkstatt Olten | galmiz | 1 | 1 | 1 | 3 |
-| Werkstatt Olten | tecknau | 1 | 5 |  | 3 |
-| Werkstatt Olten | wangen_bei_olten | 1 |  |  | 3 |
+| Werkstatt Olten | tecknau |  | 5 |  | 3 |
+| Werkstatt Olten | wangen_bei_olten |  |  |  | 3 |
 | Werkstatt NE | cornaux | 1 | 3 |  | 2 |
 | Werkstatt NE | ligerz |  | 4 | 2 | 2 |
 | Werkstatt NE | muntelier_lowenberg | 2 | 4 | 2 | 2 |
@@ -101,10 +101,9 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | couvet |  | 1 | 1 |  |
 | Werkstatt Olten | cressier | 1 | 1 | 1 |  |
 | Werkstatt Olten | cressier_fr | 1 | 1 | 1 |  |
-| Werkstatt Olten | daniken | 1 | 2 |  |  |
+| Werkstatt Olten | daniken |  | 2 |  |  |
 | Werkstatt Olten | domdidier | 1 | 1 | 1 |  |
 | Werkstatt Olten | dompierre | 1 | 1 | 1 |  |
-| Werkstatt Olten | dulliken | 1 |  |  |  |
 | Werkstatt Olten | faoug | 1 | 1 | 1 |  |
 | Werkstatt Olten | fraschels |  | 1 | 1 |  |
 | Werkstatt Olten | gampelen | 1 | 1 | 1 |  |
@@ -695,7 +694,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | cressier_fr | _gleisnummern | Ortswissen | 1 | Entwurf 16.10.2026 (Claude), Cressier FR, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | cressier_fr | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Cressier FR, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | cressier_fr | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Cressier FR, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
-| Werkstatt Olten | daniken | platforms | Ortswissen | 2 | Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dul | werkstatt/olten/daniken_override.json |
 | Werkstatt Olten | daniken | cfg.axis_snap | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dul | werkstatt/olten/daniken_override.json |
 | Werkstatt Olten | daniken | cfg.s_min_fix | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dul | werkstatt/olten/daniken_override.json |
 | Werkstatt Olten | domdidier | _gleisnummern | Ortswissen | 1 | Entwurf 16.10.2026 (Claude), Domdidier, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
@@ -704,7 +702,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | dompierre | _gleisnummern | Ortswissen | 1 | Entwurf 16.10.2026 (Claude), Dompierre, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | dompierre | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Dompierre, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | dompierre | vorlage | Typvorlage | 5 | Entwurf 16.10.2026 (Claude), Dompierre, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
-| Werkstatt Olten | dulliken | platforms | Ortswissen | 3 | Hinweise D. Eckenstein (Feedback-Seite 13.10.): Mittelperron 2/3, Aussenperron 4 (Lage wie Perron Gleis 1 aus OSM). | werkstatt/olten/dulliken_override.json |
 | Werkstatt Olten | faoug | _gleisnummern | Ortswissen | 1 | Entwurf 16.10.2026 (Claude), Faoug, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | faoug | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Faoug, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | faoug | vorlage | Typvorlage | 5 | Entwurf 16.10.2026 (Claude), Faoug, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
@@ -889,15 +886,14 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | sugiez | nummern_weg | Ortswissen | 2 | Entwurf 15.10.2026 (Claude), Sugiez, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | sugiez | cfg | Schalter | 3 | Entwurf 15.10.2026 (Claude), Sugiez, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | sugiez | vorlage | Typvorlage | 6 | Entwurf 15.10.2026 (Claude), Sugiez, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
-| Werkstatt Olten | tecknau | gerade | Geometrie | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | nummern | Geometrie | 2 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | schraeg | Geometrie | 2 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | platforms | Ortswissen | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | cfg.leer_max | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | cfg.px_per_m | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | cfg.rules | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | cfg.s_max_fix | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
-| Werkstatt Olten | tecknau | cfg.side_lane_factor | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage  | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | gerade | Geometrie | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | nummern | Geometrie | 2 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | schraeg | Geometrie | 2 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | cfg.leer_max | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | cfg.px_per_m | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | cfg.rules | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | cfg.s_max_fix | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
+| Werkstatt Olten | tecknau | cfg.side_lane_factor | Schalter | 1 | Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit | werkstatt/olten/tecknau_override.json |
 | Werkstatt Olten | thun | abgang | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/thun_override.json |
 | Werkstatt Olten | thun | dkw_gerade | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/thun_override.json |
 | Werkstatt Olten | thun | ebene_wie | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/thun_override.json |
@@ -919,20 +915,18 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | wangen_bei_olten | gerade | Geometrie | 1 | Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf e | werkstatt/olten/wangen_bei_olten_override.json |
 | Werkstatt Olten | wangen_bei_olten | pfeile | Geometrie | 1 | Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf e | werkstatt/olten/wangen_bei_olten_override.json |
 | Werkstatt Olten | wangen_bei_olten | zeichnen | Geometrie | 3 | Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf e | werkstatt/olten/wangen_bei_olten_override.json |
-| Werkstatt Olten | wangen_bei_olten | platforms | Ortswissen | 1 | Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf e | werkstatt/olten/wangen_bei_olten_override.json |
 | Werkstatt Olten | zihlbruecke | cfg | Schalter | 3 | Entwurf 14.10.2026 (Claude), Zihlbrücke, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | zihlbruecke | vorlage | Typvorlage | 6 | Entwurf 14.10.2026 (Claude), Zihlbrücke, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
-| Werkstatt Olten | zofingen | direkt | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | direkt_alle_dkw | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | gerade | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | knoten | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | knoten_versatz_m | Geometrie | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | knoten_x | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | platz | Geometrie | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | schraeg | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | zusatz_spurwechsel | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | pax | Ortswissen | 4 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | platforms | Ortswissen | 3 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | cfg.axis_snap | Schalter | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | cfg.d_lim | Schalter | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
-| Werkstatt Olten | zofingen | cfg.rules | Schalter | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | direkt | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | direkt_alle_dkw | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | gerade | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | knoten | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | knoten_versatz_m | Geometrie | 2 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | knoten_x | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | platz | Geometrie | 2 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | schraeg | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | zusatz_spurwechsel | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | pax | Ortswissen | 4 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | cfg.axis_snap | Schalter | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | cfg.d_lim | Schalter | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |
+| Werkstatt Olten | zofingen | cfg.rules | Schalter | 1 | Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). | werkstatt/olten/zofingen_override.json |

@@ -17,7 +17,7 @@
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | mob__montbovon | 2 | · | · | · | · | · | · | 2 |
-| mob__zweisimmen | · | 2 ↓3 | · | · | · | · | · | 2 |
+| mob__zweisimmen | **1** (Basis 0) | 1 ↓3 | · | · | · | · | · | 2 |
 | region | · | · | · | · | · | 0 ↓5 | 2 ↓10 | 2 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |
@@ -353,3 +353,5 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan
+- **mob__zweisimmen** HT1: 0 → 1
+  - 282.0/182.0: OSM-Weiche 262531776 ohne Abzweig im Plan

@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 353
+Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 348
 
 ## Schalter ohne Regel
 
@@ -101,10 +101,10 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | kerzers@olten/reg | 2 | 18 |
 | thun@olten/reg | 6 | 15 |
 | rothrist@olten | 0 | 14 |
-| zofingen@olten | 0 | 14 |
-| tecknau@olten | 0 | 10 |
+| zofingen@olten | 0 | 13 |
 | ins@ne | 1 | 9 |
 | ins@olten/reg | 1 | 9 |
+| tecknau@olten | 0 | 9 |
 | marin_epagnier@ne | 0 | 7 |
 | chambrelien@ne | 8 | 6 |
 | corcelles_peseux@ne | 1 | 6 |
@@ -122,12 +122,11 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | aarburg_oftringen@olten | 1 | 4 |
 | hagendorf@olten | 0 | 4 |
 | murten@olten/reg | 1 | 4 |
-| wangen_bei_olten@olten | 6 | 4 |
 | neuchatel_vauseyon@repo | 0 | 3 |
 | cornaux@ne | 1 | 3 |
 | saint_blaise_cff@ne | 2 | 3 |
 | aarau@olten | 0 | 3 |
-| daniken@olten | 0 | 3 |
+| wangen_bei_olten@olten | 6 | 3 |
 | bern@repo | 0 | 2 |
 | solothurn@repo | 0 | 2 |
 | bern_brunnen_westside@ne | 0 | 2 |
@@ -138,6 +137,7 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | sugiez@ne | 0 | 2 |
 | travers@ne | 3 | 2 |
 | twann@ne | 2 | 2 |
+| daniken@olten | 0 | 2 |
 | schonenwerd@olten | 0 | 2 |
 | zurich_selnau@szu | 0 | 1 |
 | bevaix@ne | 0 | 1 |
@@ -172,9 +172,9 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | rosshausern@ne | 0 | 1 |
 | tuscherz@ne | 0 | 1 |
 | zihlbruecke@ne | 0 | 1 |
-| dulliken@olten | 0 | 1 |
 | laufelfingen@olten | 0 | 1 |
 | safenwil@olten | 0 | 1 |
 | basel@repo | 0 | 0 |
 | konolfingen@repo | 0 | 0 |
 | zihlbrucke@ne | 0 | 0 |
+| dulliken@olten | 0 | 0 |

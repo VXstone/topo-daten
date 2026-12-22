@@ -4793,7 +4793,7 @@
   "ort": "daniken",
   "schluessel": "cfg.axis_snap",
   "art": "Schalter",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dulliken.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dulliken. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -4802,26 +4802,8 @@
   "ort": "daniken",
   "schluessel": "cfg.s_min_fix",
   "art": "Schalter",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dulliken.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dulliken. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/daniken_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "daniken",
-  "schluessel": "platforms",
-  "art": "Ortswissen",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite 13.10.): 4 Gleise Richtung Dulliken durchgehend, Mittelperron 2/3, Weichenverbindung aus Richtung Dulliken.",
-  "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/dulliken_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "dulliken",
-  "schluessel": "platforms",
-  "art": "Ortswissen",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite 13.10.): Mittelperron 2/3, Aussenperron 4 (Lage wie Perron Gleis 1 aus OSM).",
-  "umfang": 3
  },
  {
   "datei": "werkstatt/olten/hagendorf_override.json",
@@ -6953,7 +6935,7 @@
   "ort": "tecknau",
   "schluessel": "cfg.rules",
   "art": "Schalter",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 1
  },
  {
@@ -6962,7 +6944,7 @@
   "ort": "tecknau",
   "schluessel": "cfg.px_per_m",
   "art": "Schalter",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 1
  },
  {
@@ -6971,7 +6953,7 @@
   "ort": "tecknau",
   "schluessel": "cfg.s_max_fix",
   "art": "Schalter",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 1
  },
  {
@@ -6980,7 +6962,7 @@
   "ort": "tecknau",
   "schluessel": "cfg.side_lane_factor",
   "art": "Schalter",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 1
  },
  {
@@ -6989,7 +6971,7 @@
   "ort": "tecknau",
   "schluessel": "cfg.leer_max",
   "art": "Schalter",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 1
  },
  {
@@ -6998,17 +6980,8 @@
   "ort": "tecknau",
   "schluessel": "nummern",
   "art": "Geometrie",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 2
- },
- {
-  "datei": "werkstatt/olten/tecknau_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "tecknau",
-  "schluessel": "platforms",
-  "art": "Ortswissen",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
-  "umfang": 1
  },
  {
   "datei": "werkstatt/olten/tecknau_override.json",
@@ -7016,7 +6989,7 @@
   "ort": "tecknau",
   "schluessel": "schraeg",
   "art": "Geometrie",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 2
  },
  {
@@ -7025,16 +6998,7 @@
   "ort": "tecknau",
   "schluessel": "gerade",
   "art": "Geometrie",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perronlage geschätzt um den Stationspunkt (s 4469), in OSM fehlt der Perron. Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
-  "umfang": 1
- },
- {
-  "datei": "werkstatt/olten/wangen_bei_olten_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "wangen_bei_olten",
-  "schluessel": "platforms",
-  "art": "Ortswissen",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf einer Höhe und links mit Pfeil weiter; am Gleis 2 links nur Entgleisungsvorrichtung (kein Pfeil)",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite, Runde 3): Mittelperron 3/4, Spurwechsel ohne Zwischengerade, Gleise 1 und 2 beschriften. Perron seit 22.12.2026 aus OSM (REGELN 1.17, Daniel). Runde 4: Verbindung 2->1 ohne Zwischengerade, Gl. 2 gerade Richtung Luzern und Gl. 1 kommt herunter, Hauptgleise laufen gerade an den Planrand.",
   "umfang": 1
  },
  {
@@ -7043,7 +7007,7 @@
   "ort": "wangen_bei_olten",
   "schluessel": "pfeile",
   "art": "Geometrie",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf einer Höhe und links mit Pfeil weiter; am Gleis 2 links nur Entgleisungsvorrichtung (kein Pfeil)",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf einer Höhe und links mit Pfeil weiter; am Gleis 2 links nur Entgleisungsvorrichtung (kein Pfeil). Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7052,7 +7016,7 @@
   "ort": "wangen_bei_olten",
   "schluessel": "gerade",
   "art": "Geometrie",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf einer Höhe und links mit Pfeil weiter; am Gleis 2 links nur Entgleisungsvorrichtung (kein Pfeil)",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf einer Höhe und links mit Pfeil weiter; am Gleis 2 links nur Entgleisungsvorrichtung (kein Pfeil). Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7061,7 +7025,7 @@
   "ort": "wangen_bei_olten",
   "schluessel": "zeichnen",
   "art": "Geometrie",
-  "grund": "Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf einer Höhe und links mit Pfeil weiter; am Gleis 2 links nur Entgleisungsvorrichtung (kein Pfeil)",
+  "grund": "Hinweise D. Eckenstein (Feedback-Seite), 13.10.2026: Mittelperron zwischen Gleis 3 und 4; Gleis 1 (Ways 145634094/263977260/145634086) auf einer Höhe und links mit Pfeil weiter; am Gleis 2 links nur Entgleisungsvorrichtung (kein Pfeil). Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 3
  },
  {
@@ -7070,17 +7034,8 @@
   "ort": "zofingen",
   "schluessel": "pax",
   "art": "Ortswissen",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 4
- },
- {
-  "datei": "werkstatt/olten/zofingen_override.json",
-  "weg": "Werkstatt Olten",
-  "ort": "zofingen",
-  "schluessel": "platforms",
-  "art": "Ortswissen",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
-  "umfang": 3
  },
  {
   "datei": "werkstatt/olten/zofingen_override.json",
@@ -7088,7 +7043,7 @@
   "ort": "zofingen",
   "schluessel": "cfg.axis_snap",
   "art": "Schalter",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7097,7 +7052,7 @@
   "ort": "zofingen",
   "schluessel": "cfg.d_lim",
   "art": "Schalter",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7106,7 +7061,7 @@
   "ort": "zofingen",
   "schluessel": "cfg.rules",
   "art": "Schalter",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7115,7 +7070,7 @@
   "ort": "zofingen",
   "schluessel": "knoten",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7124,7 +7079,7 @@
   "ort": "zofingen",
   "schluessel": "direkt",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7133,7 +7088,7 @@
   "ort": "zofingen",
   "schluessel": "platz",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 2
  },
  {
@@ -7142,7 +7097,7 @@
   "ort": "zofingen",
   "schluessel": "zusatz_spurwechsel",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7151,7 +7106,7 @@
   "ort": "zofingen",
   "schluessel": "schraeg",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7160,7 +7115,7 @@
   "ort": "zofingen",
   "schluessel": "gerade",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7169,7 +7124,7 @@
   "ort": "zofingen",
   "schluessel": "knoten_x",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {
@@ -7178,7 +7133,7 @@
   "ort": "zofingen",
   "schluessel": "knoten_versatz_m",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 2
  },
  {
@@ -7187,7 +7142,7 @@
   "ort": "zofingen",
   "schluessel": "direkt_alle_dkw",
   "art": "Geometrie",
-  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026",
+  "grund": "Ortskenntnis D. Eckenstein, 1.10.2026. Perrons seit 22.12.2026 aus OSM (REGELN 1.17, Daniel).",
   "umfang": 1
  },
  {

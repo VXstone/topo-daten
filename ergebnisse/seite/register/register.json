@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "094987c36114eaa8840059d4fc0572941997c1e7",
- "seite_commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+ "code_stand": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
+ "seite_commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1970,10 +1970,10 @@
    "name": "Region Olten",
    "gruppe": "Region",
    "region": "olten",
-   "fingerabdruck": "2c434006ff6c",
+   "fingerabdruck": "a64a608bf4ee",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1986,7 +1986,7 @@
    "fingerabdruck": "c46d66b6a06c",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1996,10 +1996,10 @@
    "name": "Region MOB / Rochers-de-Naye",
    "gruppe": "Region",
    "region": "mob",
-   "fingerabdruck": "48538e7eaf81",
+   "fingerabdruck": "8a52b9b753fc",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2009,10 +2009,10 @@
    "name": "Region Vereina (Klosters – Sagliains – Susch)",
    "gruppe": "Region",
    "region": "vereina",
-   "fingerabdruck": "1e7a13fe7d66",
+   "fingerabdruck": "a4e20f9877ee",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2022,10 +2022,10 @@
    "name": "Region SZU (Zürich HB – Giesshübel – Saalsporthalle / Uetliberg)",
    "gruppe": "Region",
    "region": "szu",
-   "fingerabdruck": "5203add21bbf",
+   "fingerabdruck": "32904fef5db4",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "regionalplan": true,
    "veraltet": true
@@ -2038,7 +2038,7 @@
    "fingerabdruck": "0b8ba1724338",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "486130294d66f9a29a52c9178b539dcb8bd0465d",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "BS",
@@ -2052,7 +2052,7 @@
     47.546427,
     7.589171
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "bern": {
    "key": "bern",
@@ -2062,7 +2062,7 @@
    "fingerabdruck": "d4817d8dd7ad",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "486130294d66f9a29a52c9178b539dcb8bd0465d",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "BN",
@@ -2074,7 +2074,7 @@
     46.949327,
     7.435644
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "thun": {
    "key": "thun",
@@ -2104,7 +2104,7 @@
    "fingerabdruck": "1661dc4bd75d",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "486130294d66f9a29a52c9178b539dcb8bd0465d",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "KF"
@@ -2113,7 +2113,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "solothurn": {
    "key": "solothurn",
@@ -2123,7 +2123,7 @@
    "fingerabdruck": "5667382672d7",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "486130294d66f9a29a52c9178b539dcb8bd0465d",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "SO",
@@ -2136,7 +2136,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "olten": {
    "key": "olten",
@@ -2146,7 +2146,7 @@
    "fingerabdruck": "d373468812d1",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "OL",
@@ -2166,7 +2166,7 @@
    "fingerabdruck": "42d5dae76a4f",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "OLH"
@@ -2185,7 +2185,7 @@
    "fingerabdruck": "941ef3bc7325",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "RTR"
@@ -2201,10 +2201,10 @@
    "name": "Zofingen",
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "region": "olten",
-   "fingerabdruck": "7297075767aa",
+   "fingerabdruck": "d046d474efd4",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "ZF",
@@ -2224,7 +2224,7 @@
    "fingerabdruck": "8a8b1b19527a",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "AA",
@@ -2287,7 +2287,7 @@
    "fingerabdruck": "94321c17d9e5",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "486130294d66f9a29a52c9178b539dcb8bd0465d",
+   "commit": "470f7e2e0b2be994a0d181f491e63e1b0e79f117",
    "art": "code",
    "abk": [
     "NE",
@@ -2299,7 +2299,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "murten": {
    "key": "murten",
@@ -2329,7 +2329,7 @@
    "fingerabdruck": "2ff87d69dda5",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "abk": [
     "CABY",
@@ -2349,7 +2349,7 @@
    "fingerabdruck": "84cb651eefe2",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "abk": [
     "MTB"
@@ -2368,7 +2368,7 @@
    "fingerabdruck": "eb659e2f4407",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "abk": [
     "MX",
@@ -2387,10 +2387,10 @@
    "name": "Zweisimmen",
    "gruppe": "MOB · Bahnhöfe",
    "region": "mob",
-   "fingerabdruck": "984d287b957d",
+   "fingerabdruck": "360076c818cf",
    "quelle": "Linien-Region mob",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "abk": [
     "ZW"
@@ -2409,7 +2409,7 @@
    "fingerabdruck": "4b73527fe57d",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "abk": [
     "KLO"
@@ -2428,7 +2428,7 @@
    "fingerabdruck": "cee223391e87",
    "quelle": "Linien-Region vereina",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "abk": [
     "SAGL",
@@ -2448,7 +2448,7 @@
    "fingerabdruck": "e600a09d172d",
    "quelle": "Linien-Region szu",
    "workflow": "regionen",
-   "commit": "7430a573c2e11ebd73d4a0ee40487e1875e2664d",
+   "commit": "094987c36114eaa8840059d4fc0572941997c1e7",
    "art": "code",
    "abk": [
     "ZGH"

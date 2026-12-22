@@ -3,21 +3,28 @@
 "befunde": [
 {
 "regel": "VA1",
-"x": 337.5,
-"y": 230.0,
+"x": 371.2,
+"y": 182.0,
 "text": "OSM-DKW 1135425225 im Plan nicht als DKW gezeichnet",
 "osm": 1135425225
 },
 {
+"regel": "VB1",
+"x": 282.0,
+"y": 182.0,
+"text": "OSM-Weiche 262531776 ohne Abzweig im Plan",
+"osm": 262531776
+},
+{
 "regel": "VB2",
-"x": 420.6,
-"y": 219.2,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"x": 515.5,
+"y": 206.0,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 154217577,
-200987563,
 400546210,
-959792639,
+548732850,
+959792642,
 1026495423
 ],
 "farben": [
@@ -25,50 +32,25 @@
 ]
 },
 {
-"regel": "VB2",
-"x": 270.9,
-"y": 230.0,
-"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-24289106,
-200986826,
-548732851,
-548732852,
-548740275,
-674288586,
-959792635,
-959792639
-],
-"farben": [
-"braun"
-]
-},
-{
 "regel": "VD1",
-"x": 636.0,
+"x": 668.9,
 "y": 158.0,
 "text": "zwei Gleise 232 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 637.5,
+"x": 670.5,
 "y": 182.0,
-"text": "zwei Gleise 234 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 241.6,
-"y": 206.0,
-"text": "zwei Gleise 15 px aufeinander"
+"text": "zwei Gleise 235 px aufeinander"
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 50,
-"knoten_plan": 19,
+"gleise": 48,
+"knoten_plan": 17,
 "dkw_plan": 0,
 "knoten_osm": 22,
 "versatz_y": 0.0,
-"netz_auf_plan": 0.98
+"netz_auf_plan": 1.0
 }
 }
