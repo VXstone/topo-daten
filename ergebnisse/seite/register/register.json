@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "4e4e04fc69e8639805af51d887275898dcff3898",
- "seite_commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+ "code_stand": "a8f5091462c149f217fce4cf53aa812471e56397",
+ "seite_commit": "a8f5091462c149f217fce4cf53aa812471e56397",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1987,7 +1987,7 @@
    "fingerabdruck": "f99246c2f630",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2000,7 +2000,7 @@
    "fingerabdruck": "d10a8f15bb11",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2016,7 +2016,7 @@
    "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -2029,7 +2029,7 @@
    "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_szu": {
    "key": "region_szu",
@@ -2042,7 +2042,7 @@
    "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "basel": {
    "key": "basel",
@@ -2052,7 +2052,7 @@
    "fingerabdruck": "0b8ba1724338",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "BS",
@@ -2076,7 +2076,7 @@
    "fingerabdruck": "d4817d8dd7ad",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "BN",
@@ -2118,7 +2118,7 @@
    "fingerabdruck": "1661dc4bd75d",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "KF"
@@ -2137,7 +2137,7 @@
    "fingerabdruck": "5667382672d7",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "SO",
@@ -2160,7 +2160,7 @@
    "fingerabdruck": "d373468812d1",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "OL",
@@ -2180,7 +2180,7 @@
    "fingerabdruck": "aa9ba85ea48b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "OLH"
@@ -2199,7 +2199,7 @@
    "fingerabdruck": "941ef3bc7325",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "RTR"
@@ -2218,7 +2218,7 @@
    "fingerabdruck": "7c4fac185aea",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "ZF",
@@ -2238,7 +2238,7 @@
    "fingerabdruck": "cc895f61613b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "AA",
@@ -2301,7 +2301,7 @@
    "fingerabdruck": "94321c17d9e5",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "4e4e04fc69e8639805af51d887275898dcff3898",
+   "commit": "a8f5091462c149f217fce4cf53aa812471e56397",
    "art": "code",
    "abk": [
     "NE",
@@ -2353,7 +2353,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -2372,7 +2372,7 @@
     46.485351,
     7.042027
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montreux": {
    "key": "mob__montreux",
@@ -2394,7 +2394,7 @@
     46.435555,
     6.911483
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
@@ -2413,7 +2413,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2432,7 +2432,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2452,7 +2452,7 @@
     46.764204,
     10.099995
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
@@ -2471,7 +2471,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": false
+   "veraltet": true
   }
  },
  "ohne_dienststelle": [],

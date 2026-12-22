@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 193 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 region_mob, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 189 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
  "seit": "9f94f33",
  "geeicht": [
   "GE",
@@ -51,9 +51,9 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 23,
+   "offen": 19,
    "ungeeicht": 1,
-   "falsch": 1
+   "falsch": 0
   },
   "region_ne": {
    "offen": 5,
@@ -166,7 +166,6 @@
  },
  "plan_geaendert": {
   "region_vereina": true,
-  "region_mob": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -182,6 +181,7 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
+  "region_mob": true,
   "region_ne": false,
   "region_szu": false,
   "rothrist": false,
@@ -274,16 +274,6 @@
    "x": -33.2,
    "y": -618.7,
    "bahnhof": "klosters_selfranga"
-  },
-  {
-   "schluessel": "region_mob:HT7:-4116:2939",
-   "plan": "region_mob",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (121) kreuzt einer anderen Linie ohne OSM-Kreuzung",
-   "x": -4115.6,
-   "y": 2939.2,
-   "bahnhof": null
   }
  ],
  "neu_gemessen": [],
@@ -299,14 +289,39 @@
    "x": -452.8,
    "y": 21.9,
    "bahnhof": null
+  },
+  {
+   "schluessel": "pin:3ctbr5ui9sy7up8oldd4",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel 3ctb: Montreux–Vuarennes: Knubbel am Abgang, Gegen-S-Kurve bis Vuarennes",
+   "x": -4106.0,
+   "y": 2952.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:u4i9cov90qm42ckgcr6o",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel u4i9: Montreux–Vuarennes: Knubbel, Gegenwinkel nach Vuarennes (wie 3ctb)",
+   "x": -4106.0,
+   "y": 2952.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:2hui6e9rdf0qgtm2abch",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel 2hui: Montreux–Vuarennes: direkt mit dem Winkel von Vuarennes weg (wie 3ctb)",
+   "x": -4106.2,
+   "y": 2948.5,
+   "bahnhof": null
   }
  ],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "region_mob",
-   "text": "HT schlechter als veröffentlicht: HT7 0→1"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
