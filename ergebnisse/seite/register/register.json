@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "ea96863418a4c848504af33e0fb6da0205a38138",
- "seite_commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+ "code_stand": "319afee35cc214a957b03a9d9808bc39fc022a56",
+ "seite_commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1987,7 +1987,7 @@
    "fingerabdruck": "f99246c2f630",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2000,7 +2000,7 @@
    "fingerabdruck": "d10a8f15bb11",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2052,7 +2052,7 @@
    "fingerabdruck": "0b8ba1724338",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "ba19e786bf3297b9e28cf1fc3aac7edafe927949",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "BS",
@@ -2066,7 +2066,7 @@
     47.546427,
     7.589171
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "bern": {
    "key": "bern",
@@ -2076,7 +2076,7 @@
    "fingerabdruck": "d4817d8dd7ad",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "ba19e786bf3297b9e28cf1fc3aac7edafe927949",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "BN",
@@ -2088,7 +2088,7 @@
     46.949327,
     7.435644
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "thun": {
    "key": "thun",
@@ -2118,7 +2118,7 @@
    "fingerabdruck": "1661dc4bd75d",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "ba19e786bf3297b9e28cf1fc3aac7edafe927949",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "KF"
@@ -2127,7 +2127,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "solothurn": {
    "key": "solothurn",
@@ -2137,7 +2137,7 @@
    "fingerabdruck": "5667382672d7",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "ba19e786bf3297b9e28cf1fc3aac7edafe927949",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "SO",
@@ -2150,7 +2150,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "olten": {
    "key": "olten",
@@ -2160,7 +2160,7 @@
    "fingerabdruck": "d373468812d1",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "OL",
@@ -2180,7 +2180,7 @@
    "fingerabdruck": "aa9ba85ea48b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "OLH"
@@ -2199,7 +2199,7 @@
    "fingerabdruck": "941ef3bc7325",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "RTR"
@@ -2218,7 +2218,7 @@
    "fingerabdruck": "7c4fac185aea",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "ZF",
@@ -2238,7 +2238,7 @@
    "fingerabdruck": "cc895f61613b",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ea96863418a4c848504af33e0fb6da0205a38138",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "AA",
@@ -2301,7 +2301,7 @@
    "fingerabdruck": "94321c17d9e5",
    "quelle": "Repo-Bahnhof",
    "workflow": "plaene",
-   "commit": "ba19e786bf3297b9e28cf1fc3aac7edafe927949",
+   "commit": "319afee35cc214a957b03a9d9808bc39fc022a56",
    "art": "code",
    "abk": [
     "NE",
@@ -2313,7 +2313,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": true
+   "veraltet": false
   },
   "murten": {
    "key": "murten",
