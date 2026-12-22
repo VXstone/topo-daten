@@ -176,7 +176,7 @@
    "plan_geaendert": true,
    "bare_geaendert": true,
    "netz": {
-    "D11": 2,
+    "D11": 1,
     "A1": 1
    },
    "topologie": "{}",
@@ -187,7 +187,7 @@
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 0,
-    "netz_D11": 2,
+    "netz_D11": 1,
     "netz_A1": 1,
     "boegen_pax": 10,
     "boegen_alle": 46,
@@ -507,7 +507,7 @@
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 0,
-   "netz_D11": 2,
+   "netz_D11": 1,
    "netz_A1": 1,
    "boegen_pax": 10,
    "boegen_alle": 46,
@@ -692,12 +692,14 @@
     "boegen_alle": 4,
     "boegen_pax": 2
    },
-   "besser": {},
+   "besser": {
+    "netz_D11": -1
+   },
    "topologie_offen": {},
    "neu": {
     "netz_A1": 1
    },
-   "unruhe": 6,
+   "unruhe": 4,
    "unruhe_basis": 6
   }
  }

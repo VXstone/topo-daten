@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 373
+Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 353
 
 ## Schalter ohne Regel
 
@@ -105,23 +105,19 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | tecknau@olten | 0 | 10 |
 | ins@ne | 1 | 9 |
 | ins@olten/reg | 1 | 9 |
-| le_landeron@ne | 2 | 8 |
 | marin_epagnier@ne | 0 | 7 |
-| muntschemier@ne | 3 | 7 |
 | chambrelien@ne | 8 | 6 |
 | corcelles_peseux@ne | 1 | 6 |
-| galmiz@ne | 1 | 6 |
-| olten_hammer@olten | 0 | 6 |
 | olten_ost@olten/olten_ost | 3 | 6 |
 | olten_ost@olten | 3 | 6 |
 | auvernier@ne | 1 | 5 |
+| le_landeron@ne | 2 | 5 |
 | onnens_bonvillars@ne | 3 | 5 |
-| serrieres@ne | 0 | 5 |
-| sugiez@ne | 0 | 5 |
+| olten_hammer@olten | 0 | 5 |
 | avenches@ne | 0 | 4 |
-| boudry@ne | 0 | 4 |
 | colombier@ne | 3 | 4 |
-| muntelier_lowenberg@ne | 2 | 4 |
+| galmiz@ne | 1 | 4 |
+| muntschemier@ne | 3 | 4 |
 | murten@ne | 1 | 4 |
 | aarburg_oftringen@olten | 1 | 4 |
 | hagendorf@olten | 0 | 4 |
@@ -136,13 +132,17 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | solothurn@repo | 0 | 2 |
 | bern_brunnen_westside@ne | 0 | 2 |
 | ligerz@ne | 1 | 2 |
+| muntelier_lowenberg@ne | 2 | 2 |
 | saint_blaise_lac@ne | 0 | 2 |
+| serrieres@ne | 0 | 2 |
+| sugiez@ne | 0 | 2 |
 | travers@ne | 3 | 2 |
 | twann@ne | 2 | 2 |
 | schonenwerd@olten | 0 | 2 |
 | zurich_selnau@szu | 0 | 1 |
 | bevaix@ne | 0 | 1 |
 | bole@ne | 5 | 1 |
+| boudry@ne | 0 | 1 |
 | champ_du_moulin@ne | 0 | 1 |
 | concise@ne | 0 | 1 |
 | courtepin@ne | 0 | 1 |
