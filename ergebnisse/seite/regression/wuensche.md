@@ -5,11 +5,11 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | region | Region | 16 | 4 |  | 108 |
 | aarau | Olten 3 · Olten – Aarau | 0 |  | 20 | 60 |
 | region_ne | Region | 7 | 5 |  | 57 |
-| bern | Grosse Knoten | 8 |  | 2 | 54 |
 | region_mob | Region | 5 | 7 |  | 51 |
 | region_vereina | Region | 1 | 9 |  | 33 |
-| basel | Grosse Knoten | 4 |  | 1 | 27 |
+| bern | Grosse Knoten | 4 |  | 3 | 33 |
 | olten | Olten 1 · Knoten Olten | 3 |  | 3 | 27 |
+| basel | Grosse Knoten | 2 |  | 3 | 21 |
 | region_szu | Region | 3 |  |  | 18 |
 | solothurn | Bahnhöfe ohne Regionalplan | 2 |  | 1 | 15 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 2 |  | 1 | 15 |

@@ -2,37 +2,30 @@
 "plan": "solothurn",
 "befunde": [
 {
-"regel": "VA1",
-"x": 1075.8,
-"y": 442.9,
-"text": "OSM-DKW 630417549 im Plan nicht als DKW gezeichnet",
-"osm": 630417549
-},
-{
 "regel": "VB1",
-"x": 1114.4,
-"y": 392.0,
+"x": 1087.0,
+"y": 474.2,
 "text": "OSM-Weiche 630417578 ohne Abzweig im Plan",
 "osm": 630417578
 },
 {
 "regel": "VB1",
-"x": 1502.6,
+"x": 1520.7,
 "y": 184.4,
 "text": "OSM-Weiche 1599161050 ohne Abzweig im Plan",
 "osm": 1599161050
 },
 {
 "regel": "VB1",
-"x": 1601.4,
+"x": 1619.5,
 "y": 184.4,
 "text": "OSM-Weiche 630418379 ohne Abzweig im Plan",
 "osm": 630418379
 },
 {
 "regel": "VB2",
-"x": 1138.5,
-"y": 468.8,
+"x": 1133.0,
+"y": 521.6,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [],
 "farben": [
@@ -41,7 +34,7 @@
 },
 {
 "regel": "VB2",
-"x": 1110.0,
+"x": 1104.3,
 "y": 86.0,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [],
@@ -51,8 +44,8 @@
 },
 {
 "regel": "VB2",
-"x": 1152.3,
-"y": 492.8,
+"x": 1146.8,
+"y": 545.6,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [],
 "farben": [
@@ -61,15 +54,15 @@
 },
 {
 "regel": "VD1",
-"x": 1109.6,
-"y": 418.4,
-"text": "zwei Gleise 24 px aufeinander"
+"x": 1440.7,
+"y": 123.2,
+"text": "zwei Gleise 13 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 1422.6,
-"y": 123.2,
-"text": "zwei Gleise 13 px aufeinander"
+"x": 1527.9,
+"y": 458.0,
+"text": "zwei Gleise 27 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -79,36 +72,30 @@
 },
 {
 "regel": "VD1",
-"x": 1589.7,
+"x": 1607.8,
 "y": 184.4,
 "text": "zwei Gleise 24 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 1420.0,
+"x": 1438.0,
 "y": 160.4,
 "text": "zwei Gleise 26 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 1478.1,
+"x": 1496.1,
 "y": 184.4,
 "text": "zwei Gleise 49 px aufeinander"
-},
-{
-"regel": "VD2",
-"x": 1145.4,
-"y": 480.8,
-"text": "Gleis läuft 7 px durch ein Perron"
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 114,
-"knoten_plan": 49,
-"dkw_plan": 2,
+"gleise": 115,
+"knoten_plan": 50,
+"dkw_plan": 3,
 "knoten_osm": 61,
 "versatz_y": 0.0,
-"netz_auf_plan": 0.99
+"netz_auf_plan": 0.98
 }
 }

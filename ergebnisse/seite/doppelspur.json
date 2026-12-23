@@ -331,8 +331,8 @@
   "bern": [
    {
     "ebenen": [
-     19,
-     13
+     27,
+     21
     ],
     "parallel_m": 41,
     "ref": "450",
@@ -346,13 +346,13 @@
    },
    {
     "ebenen": [
-     13,
-     6
+     21,
+     7
     ],
     "parallel_m": 57,
     "ref": "450",
     "regel": "HD",
-    "text": "Doppelspur 49138781/318715165 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (57 m parallel)",
+    "text": "Doppelspur 49138781/318715165 (450): 14 Ebenen auseinander statt 1, kein Perron dazwischen (57 m parallel)",
     "ways": [
      49138781,
      318715165
@@ -361,13 +361,13 @@
    },
    {
     "ebenen": [
-     17,
-     5
+     25,
+     6
     ],
     "parallel_m": 63,
     "ref": "450",
     "regel": "HD",
-    "text": "Doppelspur 49138782/65596808 (450): 12 Ebenen auseinander statt 1, kein Perron dazwischen (63 m parallel)",
+    "text": "Doppelspur 49138782/65596808 (450): 19 Ebenen auseinander statt 1, kein Perron dazwischen (63 m parallel)",
     "ways": [
      49138782,
      65596808
@@ -376,8 +376,53 @@
    },
    {
     "ebenen": [
-     19,
-     13
+     9,
+     0
+    ],
+    "parallel_m": 164,
+    "ref": "250",
+    "regel": "HD",
+    "text": "Doppelspur 59355668/183998861 (250): 9 Ebenen auseinander statt 1, kein Perron dazwischen (164 m parallel)",
+    "ways": [
+     59355668,
+     183998861
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     9,
+     11
+    ],
+    "parallel_m": 53,
+    "ref": "250",
+    "regel": "HD",
+    "text": "Doppelspur 59355668/194068970 (250): 2 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)",
+    "ways": [
+     59355668,
+     194068970
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     9,
+     11
+    ],
+    "parallel_m": 104,
+    "ref": "250",
+    "regel": "HD",
+    "text": "Doppelspur 59355668/1206598245 (250): 2 Ebenen auseinander statt 1, kein Perron dazwischen (104 m parallel)",
+    "ways": [
+     59355668,
+     1206598245
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     27,
+     21
     ],
     "parallel_m": 60,
     "ref": "450",
@@ -391,13 +436,13 @@
    },
    {
     "ebenen": [
-     6,
-     13
+     7,
+     21
     ],
     "parallel_m": 41,
     "ref": "450",
     "regel": "HD",
-    "text": "Doppelspur 65596801/448160778 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
+    "text": "Doppelspur 65596801/448160778 (450): 14 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
     "ways": [
      65596801,
      448160778
@@ -406,13 +451,13 @@
    },
    {
     "ebenen": [
-     6,
-     13
+     7,
+     21
     ],
     "parallel_m": 41,
     "ref": "450",
     "regel": "HD",
-    "text": "Doppelspur 65596801/1115503299 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
+    "text": "Doppelspur 65596801/1115503299 (450): 14 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
     "ways": [
      65596801,
      1115503299
@@ -421,8 +466,38 @@
    },
    {
     "ebenen": [
-     19,
-     13
+     0,
+     9
+    ],
+    "parallel_m": 56,
+    "ref": "250",
+    "regel": "HD",
+    "text": "Doppelspur 183998861/1208205265 (250): 9 Ebenen auseinander statt 1, kein Perron dazwischen (56 m parallel)",
+    "ways": [
+     183998861,
+     1208205265
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     11,
+     9
+    ],
+    "parallel_m": 41,
+    "ref": "250",
+    "regel": "HD",
+    "text": "Doppelspur 194068972/1208205265 (250): 2 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
+    "ways": [
+     194068972,
+     1208205265
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     27,
+     21
     ],
     "parallel_m": 41,
     "ref": "450",
@@ -982,8 +1057,8 @@
   "solothurn": [
    {
     "ebenen": [
-     13,
-     15
+     17,
+     19
     ],
     "parallel_m": 69,
     "ref": "410",
@@ -1083,7 +1158,7 @@
    "HDz": 0
   },
   "bern": {
-   "HD": 6,
+   "HD": 11,
    "HDz": 1
   },
   "bern_brunnen_westside": {

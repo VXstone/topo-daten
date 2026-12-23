@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 173 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 3 falsch, 7 neu gemessen, 1 ungeeicht, 0 Pins; behoben 16; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 5 (SP2 aarau, SP2 region, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 166 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 59 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 73; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 10 (SP2 aarau, SP2 basel, SP2 bern, SP2 konolfingen, SP2 region, SP3 olten, SP3 region)",
  "seit": "66270711",
  "geeicht": [
   "GE",
@@ -33,12 +33,12 @@
   "basel": {
    "offen": 30,
    "ungeeicht": 1,
-   "falsch": 0
+   "falsch": 26
   },
   "bern": {
-   "offen": 37,
-   "ungeeicht": 4,
-   "falsch": 0
+   "offen": 30,
+   "ungeeicht": 6,
+   "falsch": 25
   },
   "mob__montbovon": {
    "offen": 1,
@@ -73,7 +73,7 @@
   "solothurn": {
    "offen": 20,
    "ungeeicht": 0,
-   "falsch": 0
+   "falsch": 5
   },
   "szu__zurich_giesshubel": {
    "offen": 11,
@@ -182,12 +182,13 @@
  },
  "plan_geaendert": {
   "aarau": true,
-  "basel": false,
-  "bern": false,
+  "basel": true,
+  "bern": true,
   "region_ne": true,
+  "solothurn": true,
   "ins": true,
   "kerzers": false,
-  "konolfingen": false,
+  "konolfingen": true,
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
@@ -197,11 +198,10 @@
   "olten": false,
   "olten_hammer": true,
   "region": true,
-  "region_mob": false,
-  "region_szu": false,
+  "region_mob": true,
+  "region_szu": true,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -292,6 +292,226 @@
    "bahnhof": "aarau"
   },
   {
+   "schluessel": "basel:GE:982:477",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 129 px",
+   "x": 981.7,
+   "y": 477.2,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:1784:349",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 154 px",
+   "x": 1784.0,
+   "y": 349.2,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:408:640",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px",
+   "x": 407.6,
+   "y": 639.6,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:1790:309",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 49 px",
+   "x": 1790.3,
+   "y": 309.2,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:1060:357",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 27 px",
+   "x": 1060.2,
+   "y": 357.2,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:2133:610",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 72 px",
+   "x": 2133.3,
+   "y": 610.4,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:2130:539",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 114 px",
+   "x": 2130.2,
+   "y": 539.1,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "bern:GE:804:110",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 146 px",
+   "x": 804.0,
+   "y": 110.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:1004:594",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 13 px",
+   "x": 1003.7,
+   "y": 593.5,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:404:278",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 136 px",
+   "x": 404.3,
+   "y": 278.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:485:744",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 55 px",
+   "x": 484.9,
+   "y": 743.6,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:464:302",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 17 px",
+   "x": 464.5,
+   "y": 302.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:1021:576",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 250 px",
+   "x": 1021.1,
+   "y": 575.6,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:642:206",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 190 px",
+   "x": 642.3,
+   "y": 206.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:963:739",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px",
+   "x": 963.1,
+   "y": 739.4,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:963:729",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.4 px neben einem Gleis (Stoss), Stück 10 px",
+   "x": 963.2,
+   "y": 729.2,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:964:744",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 4.4 px neben einem Gleis (Stoss), Stück 43 px",
+   "x": 964.4,
+   "y": 743.6,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:995:729",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 16 px",
+   "x": 995.4,
+   "y": 729.2,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:1014:729",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.2 px neben einem Gleis (Stoss), Stück 19 px",
+   "x": 1013.9,
+   "y": 729.2,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:294:83",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 105 px",
+   "x": 294.2,
+   "y": 83.3,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:617:103",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 119 px",
+   "x": 617.1,
+   "y": 103.1,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:633:83",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 105 px",
+   "x": 633.4,
+   "y": 83.3,
+   "bahnhof": "bern"
+  },
+  {
    "schluessel": "region_ne:GE:503:-1552",
    "plan": "region_ne",
    "regel": "GE",
@@ -302,6 +522,336 @@
    "bahnhof": "cornaux"
   },
   {
+   "schluessel": "solothurn:GE:1382:445",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 89 px",
+   "x": 1382.2,
+   "y": 444.8,
+   "bahnhof": "solothurn"
+  },
+  {
+   "schluessel": "solothurn:GE:934:546",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 107 px",
+   "x": 933.5,
+   "y": 545.6,
+   "bahnhof": "solothurn"
+  },
+  {
+   "schluessel": "solothurn:GE:1040:522",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 103 px",
+   "x": 1040.3,
+   "y": 521.6,
+   "bahnhof": "solothurn"
+  },
+  {
+   "schluessel": "solothurn:GE:1143:522",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 103 px",
+   "x": 1142.9,
+   "y": 521.6,
+   "bahnhof": "solothurn"
+  },
+  {
+   "schluessel": "basel:GS:1078:362",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1077.5,
+   "y": 361.7,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:2057:237",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 102338419 × 1304230210 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 2057.3,
+   "y": 237.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:467:573",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 378441265 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 466.9,
+   "y": 573.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:658:573",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 137354593 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 658.4,
+   "y": 573.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:460:573",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 638286113 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 460.1,
+   "y": 573.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:1045:477",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354588 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1044.8,
+   "y": 477.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:705:533",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180845234 × 180850413 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 705.4,
+   "y": 532.9,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:1108:309",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1107.9,
+   "y": 309.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:1142:309",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1141.8,
+   "y": 309.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:897:213",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1304654215 × 179690534 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 897.1,
+   "y": 213.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:713:533",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1304654215 × 180850413 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 712.7,
+   "y": 532.9,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:2028:288",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 1304230210 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 2027.7,
+   "y": 287.9,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:1114:357",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 27290878 × 182403083 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1114.1,
+   "y": 357.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GS:2102:539",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 525938505 × 1006443909 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 2102.2,
+   "y": 539.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GGk:950:110",
+   "plan": "basel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 949.6,
+   "y": 110.0,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GGk:2113:381",
+   "plan": "basel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 2112.8,
+   "y": 381.2,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:HT2:1044:478",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 137354588 × 27290878 (in OSM erst über 112 m verbunden)",
+   "x": 1044.1,
+   "y": 477.7,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:HT2:1099:382",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 90122995 × 27290878 (in OSM erst über 235 m verbunden)",
+   "x": 1099.1,
+   "y": 382.5,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:HT2:2111:381",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 180565335 × 180565931 (in OSM erst über 100 m verbunden)",
+   "x": 2110.9,
+   "y": 381.2,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "bern:GGk:1266:134",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 1266.2,
+   "y": 134.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GGk:963:739",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 963.1,
+   "y": 739.4,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GGk:1014:729",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 1013.9,
+   "y": 729.2,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GGk:808:184",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
+   "x": 807.5,
+   "y": 183.8,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT2:778:158",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 65596803/65596812 (in OSM erst über 90 m verbunden)",
+   "x": 777.8,
+   "y": 158.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT5:530:278",
+   "plan": "bern",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 794139624: im Plan führt Way 65599831 auf Way 194064494 weiter, in OSM ist der Weichenanfang Way 739839090",
+   "x": 530.2,
+   "y": 278.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT2:801:134",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 380132133 × 65596803 (in OSM erst über 73 m verbunden)",
+   "x": 800.8,
+   "y": 134.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT5:616:648",
+   "plan": "bern",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 793916555: im Plan führt Way 380197605 auf Way 509850956 weiter, in OSM ist der Weichenanfang Way 378143244",
+   "x": 616.5,
+   "y": 647.6,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT2:802:132",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 396181864 × 65596799/380132133 (in OSM erst über 96 m verbunden)",
+   "x": 801.8,
+   "y": 132.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT2:677:206",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 65596812 × 194064494 (in OSM erst über 209 m verbunden)",
+   "x": 676.6,
+   "y": 206.0,
+   "bahnhof": "bern"
+  },
+  {
    "schluessel": "region_ne:GGk:427:-1501",
    "plan": "region_ne",
    "regel": "GGk",
@@ -310,81 +860,40 @@
    "x": 427.1,
    "y": -1500.8,
    "bahnhof": "cornaux"
+  },
+  {
+   "schluessel": "solothurn:GGk:1087:474",
+   "plan": "solothurn",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
+   "x": 1087.0,
+   "y": 474.2,
+   "bahnhof": "solothurn"
   }
  ],
- "neu_gemessen": [
-  {
-   "schluessel": "basel:GE:1848:582",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 359 px",
-   "x": 1848.0,
-   "y": 581.6,
-   "bahnhof": "basel"
-  },
-  {
-   "schluessel": "basel:GE:1902:304",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 1.8 px neben einem Gleis (Stoss), Stück 189 px",
-   "x": 1901.9,
-   "y": 304.4,
-   "bahnhof": "basel"
-  },
-  {
-   "schluessel": "bern:GE:274:267",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 171 px",
-   "x": 273.7,
-   "y": 267.2,
-   "bahnhof": "bern"
-  },
-  {
-   "schluessel": "bern:GE:1039:230",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 115 px",
-   "x": 1039.0,
-   "y": 229.9,
-   "bahnhof": "bern"
-  },
-  {
-   "schluessel": "bern:GE:520:355",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 40 px",
-   "x": 519.7,
-   "y": 354.9,
-   "bahnhof": "bern"
-  },
-  {
-   "schluessel": "bern:GE:361:206",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 14 px",
-   "x": 361.0,
-   "y": 206.0,
-   "bahnhof": "bern"
-  },
-  {
-   "schluessel": "bern:GE:839:580",
-   "plan": "bern",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 3.4 px neben einem Gleis (Stoss), Stück 22 px",
-   "x": 838.7,
-   "y": 580.4,
-   "bahnhof": "bern"
-  }
- ],
+ "neu_gemessen": [],
  "neu_ungeeicht": [
+  {
+   "schluessel": "bern:HT4:671:696",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 794139930: Way 64686618 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 671.3,
+   "y": 695.6,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT4:794:134",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 708527455: Way 65596799 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 794.0,
+   "y": 134.0,
+   "bahnhof": "bern"
+  },
   {
    "schluessel": "aarau:PT3:855:347",
    "plan": "aarau",
@@ -394,6 +903,16 @@
    "x": 855.4,
    "y": 346.7,
    "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "bern:PT3:1025:209",
+   "plan": "bern",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 1024.9,
+   "y": 208.7,
+   "bahnhof": "bern"
   }
  ],
  "neu_pins": [],
@@ -409,6 +928,86 @@
    "bahnhof": null
   },
   {
+   "schluessel": "basel:GE:706:424",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 244 px",
+   "x": 705.9,
+   "y": 424.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:1542:288",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 4.8 px neben einem Gleis (Stoss), Stück 143 px",
+   "x": 1542.1,
+   "y": 287.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:408:563",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px",
+   "x": 407.6,
+   "y": 562.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:1548:256",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 49 px",
+   "x": 1548.4,
+   "y": 256.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:818:304",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 52 px",
+   "x": 818.5,
+   "y": 304.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:841:280",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 27 px",
+   "x": 840.8,
+   "y": 280.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:710:558",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.7 px neben einem Gleis (Stoss), Stück 17 px",
+   "x": 710.2,
+   "y": 557.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:1898:256",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 172 px",
+   "x": 1898.2,
+   "y": 256.4,
+   "bahnhof": null
+  },
+  {
    "schluessel": "basel:GE:1850:232",
    "plan": "basel",
    "regel": "GE",
@@ -416,6 +1015,236 @@
    "text": "loses Gleisende, Stück 33 px",
    "x": 1850.4,
    "y": 232.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:1718:376",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.9 px neben einem Gleis (Stoss), Stück 16 px",
+   "x": 1718.2,
+   "y": 376.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:1932:534",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 112 px",
+   "x": 1932.1,
+   "y": 533.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:1929:376",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 202 px",
+   "x": 1929.1,
+   "y": 376.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:531:51",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 226 px",
+   "x": 531.4,
+   "y": 50.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:831:469",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 13 px",
+   "x": 830.7,
+   "y": 468.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:315:451",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 150 px",
+   "x": 314.6,
+   "y": 450.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:304:291",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px",
+   "x": 303.7,
+   "y": 291.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:892:142",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 27 px",
+   "x": 892.5,
+   "y": 141.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:598:79",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 27 px",
+   "x": 598.1,
+   "y": 78.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:848:451",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 146 px",
+   "x": 848.1,
+   "y": 450.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:525:2",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 210 px",
+   "x": 525.4,
+   "y": 1.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:805:591",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px",
+   "x": 804.9,
+   "y": 590.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:806:595",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 4.3 px neben einem Gleis (Stoss), Stück 22 px",
+   "x": 805.8,
+   "y": 594.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:821:580",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 14 px",
+   "x": 821.1,
+   "y": 580.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:839:580",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.4 px neben einem Gleis (Stoss), Stück 22 px",
+   "x": 838.7,
+   "y": 580.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:306:-1",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 119 px",
+   "x": 306.3,
+   "y": -0.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:281:-5",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 105 px",
+   "x": 281.0,
+   "y": -4.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:581:2",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 23 px",
+   "x": 581.0,
+   "y": 1.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:508:-97",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 105 px",
+   "x": 508.2,
+   "y": -97.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:559:12",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 111 px",
+   "x": 559.3,
+   "y": 11.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:504:-84",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 111 px",
+   "x": 503.8,
+   "y": -84.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:527:8",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 24 px",
+   "x": 527.0,
+   "y": 8.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:550:16",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.0 px neben einem Gleis (Stoss), Stück 24 px",
+   "x": 549.6,
+   "y": 16.1,
    "bahnhof": null
   },
   {
@@ -509,6 +1338,56 @@
    "bahnhof": null
   },
   {
+   "schluessel": "solothurn:GE:1347:445",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 36 px",
+   "x": 1347.4,
+   "y": 444.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GE:1113:379",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 13 px",
+   "x": 1112.9,
+   "y": 378.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GE:934:493",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 90 px",
+   "x": 933.5,
+   "y": 492.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GE:1024:469",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 124 px",
+   "x": 1023.8,
+   "y": 468.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GE:1148:469",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 124 px",
+   "x": 1147.9,
+   "y": 468.8,
+   "bahnhof": null
+  },
+  {
    "schluessel": "szu__zurich_giesshubel:GE:328:180",
    "plan": "szu__zurich_giesshubel",
    "regel": "GE",
@@ -526,6 +1405,46 @@
    "text": "loses Gleisende, Stück 18 px",
    "x": 328.5,
    "y": 186.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GGk:1902:304",
+   "plan": "basel",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 1901.9,
+   "y": 304.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:805:591",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 804.9,
+   "y": 590.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:804:584",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": 803.6,
+   "y": 584.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:839:580",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 838.7,
+   "y": 580.4,
    "bahnhof": null
   },
   {
@@ -557,6 +1476,176 @@
    "x": 855.4,
    "y": 267.5,
    "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:847:304",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 847.4,
+   "y": 304.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1755:328",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179618023 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1755.0,
+   "y": 328.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:775:371",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179690531 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 774.6,
+   "y": 371.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:726:501",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 179690531 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 725.7,
+   "y": 501.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1676:287",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060421 × 378520298 – Verbindung in OSM an Knoten 1390731770, nicht hier",
+   "x": 1676.0,
+   "y": 287.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1796:232",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 102315425 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1796.1,
+   "y": 232.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:474:501",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 378441265 × 1537790492 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 473.6,
+   "y": 501.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1672:280",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 380724651 × 378441269 – Verbindung in OSM an Knoten 299179733, nicht hier",
+   "x": 1671.8,
+   "y": 280.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1726:374",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 430173360 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1726.0,
+   "y": 374.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1769:304",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180565335 × 525938502 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1768.8,
+   "y": 304.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:1782:256",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 380726877 × 102315425 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 1782.4,
+   "y": 256.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GS:393:523",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 64686699 × 378143252 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 393.2,
+   "y": 523.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GS:983:166",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 65596796 × 694975738 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 982.8,
+   "y": 166.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:HT2:861:282",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 1195941506 × 27290878 (in OSM erst über 198 m verbunden)",
+   "x": 860.9,
+   "y": 281.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:372:498",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686699 × 65600000 (in OSM erst über 146 m verbunden)",
+   "x": 371.7,
+   "y": 497.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:371:497",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 378143252 × 65600000 (in OSM erst über 77 m verbunden)",
+   "x": 370.9,
+   "y": 497.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT4:497:501",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 794139835: Way 98445139 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 497.0,
+   "y": 500.7,
+   "bahnhof": null
   }
  ],
  "sperre_sp": [
@@ -569,6 +1658,31 @@
    "sperre": "SP2",
    "plan": "aarau",
    "text": "HT schlechter als veröffentlicht: HT1 3→5"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "G0 schlechter als veröffentlicht: GS 18→22, GG 28→30, GQ 4→5, GT 3→4"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "HT schlechter als veröffentlicht: HT1 7→9, HT2 13→17, HT3 4→7, HT5 168→325"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "bern",
+   "text": "G0 schlechter als veröffentlicht: GS 11→13, GG 21→35"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "bern",
+   "text": "HT schlechter als veröffentlicht: HT1 5→8, HT2 10→11"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "konolfingen",
+   "text": "G0 schlechter als veröffentlicht: GG 2→3"
   },
   {
    "sperre": "SP2",

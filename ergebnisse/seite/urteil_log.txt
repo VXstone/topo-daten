@@ -1,9 +1,70 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 173 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 3 falsch, 7 neu gemessen, 1 ungeeicht, 0 Pins; behoben 16; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 5 (SP2 aarau, SP2 region, SP3 olten, SP3 region)
+Urteil AS: NICHT veröffentlichbar – Topologie offen 166 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 59 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 73; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 10 (SP2 aarau, SP2 basel, SP2 bern, SP2 konolfingen, SP2 region, SP3 olten, SP3 region)
 SPERRE SP2 aarau G0 schlechter als veröffentlicht: GG 6→7
 SPERRE SP2 aarau HT schlechter als veröffentlicht: HT1 3→5
+SPERRE SP2 basel G0 schlechter als veröffentlicht: GS 18→22, GG 28→30, GQ 4→5, GT 3→4
+SPERRE SP2 basel HT schlechter als veröffentlicht: HT1 7→9, HT2 13→17, HT3 4→7, HT5 168→325
+SPERRE SP2 bern G0 schlechter als veröffentlicht: GS 11→13, GG 21→35
+SPERRE SP2 bern HT schlechter als veröffentlicht: HT1 5→8, HT2 10→11
+SPERRE SP2 konolfingen G0 schlechter als veröffentlicht: GG 2→3
 SPERRE SP2 region G0 schlechter als veröffentlicht: GW 0→1, GT 5→9
 SPERRE SP3 olten Handlinien gezeichnet 97→98
 SPERRE SP3 region Handlinien gezeichnet 101→102
 FALSCH aarau GE aarau 2985.0 195.3 loses Gleisende, Stück 181 px
+FALSCH basel GE basel 981.7 477.2 loses Gleisende, Stück 129 px
+FALSCH basel GE basel 1784.0 349.2 loses Gleisende, Stück 154 px
+FALSCH basel GE basel 407.6 639.6 Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px
+FALSCH basel GE basel 1790.3 309.2 loses Gleisende, Stück 49 px
+FALSCH basel GE basel 1060.2 357.2 loses Gleisende, Stück 27 px
+FALSCH basel GE basel 2133.3 610.4 loses Gleisende, Stück 72 px
+FALSCH basel GE basel 2130.2 539.1 loses Gleisende, Stück 114 px
+FALSCH bern GE bern 804.0 110.0 loses Gleisende, Stück 146 px
+FALSCH bern GE bern 1003.7 593.5 loses Gleisende, Stück 13 px
+FALSCH bern GE bern 404.3 278.0 Gleisende 0.0 px neben einem Gleis (Stoss), Stück 136 px
+FALSCH bern GE bern 484.9 743.6 loses Gleisende, Stück 55 px
+FALSCH bern GE bern 464.5 302.0 Gleisende 5.5 px neben einem Gleis (Stoss), Stück 17 px
+FALSCH bern GE bern 1021.1 575.6 loses Gleisende, Stück 250 px
+FALSCH bern GE bern 642.3 206.0 loses Gleisende, Stück 190 px
+FALSCH bern GE bern 963.1 739.4 Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
+FALSCH bern GE bern 963.2 729.2 Gleisende 0.4 px neben einem Gleis (Stoss), Stück 10 px
+FALSCH bern GE bern 964.4 743.6 Gleisende 4.4 px neben einem Gleis (Stoss), Stück 43 px
+FALSCH bern GE bern 995.4 729.2 loses Gleisende, Stück 16 px
+FALSCH bern GE bern 1013.9 729.2 Gleisende 2.2 px neben einem Gleis (Stoss), Stück 19 px
+FALSCH bern GE bern 294.2 83.3 loses Gleisende, Stück 105 px
+FALSCH bern GE bern 617.1 103.1 loses Gleisende, Stück 119 px
+FALSCH bern GE bern 633.4 83.3 loses Gleisende, Stück 105 px
 FALSCH region_ne GE cornaux 502.6 -1552.2 Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px
+FALSCH solothurn GE solothurn 1382.2 444.8 loses Gleisende, Stück 89 px
+FALSCH solothurn GE solothurn 933.5 545.6 loses Gleisende, Stück 107 px
+FALSCH solothurn GE solothurn 1040.3 521.6 loses Gleisende, Stück 103 px
+FALSCH solothurn GE solothurn 1142.9 521.6 loses Gleisende, Stück 103 px
+FALSCH basel GS basel 1077.5 361.7 Kreuzung ohne OSM-Grund (IDs): Way 90122995 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 2057.3 237.0 Kreuzung ohne OSM-Grund (IDs): Way 102338419 × 1304230210 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 466.9 573.0 Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 378441265 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 658.4 573.0 Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 137354593 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 460.1 573.0 Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 638286113 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 1044.8 477.0 Kreuzung ohne OSM-Grund (IDs): Way 137354588 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 705.4 532.9 Kreuzung ohne OSM-Grund (IDs): Way 180845234 × 180850413 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 1107.9 309.0 Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 179666244 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 1141.8 309.0 Kreuzung ohne OSM-Grund (IDs): Way 182403081 × 27290878 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 897.1 213.0 Kreuzung ohne OSM-Grund (IDs): Way 1304654215 × 179690534 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 712.7 532.9 Kreuzung ohne OSM-Grund (IDs): Way 1304654215 × 180850413 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 2027.7 287.9 Kreuzung ohne OSM-Grund (IDs): Way 319060424 × 1304230210 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 1114.1 357.0 Kreuzung ohne OSM-Grund (IDs): Way 27290878 × 182403083 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GS basel 2102.2 539.0 Kreuzung ohne OSM-Grund (IDs): Way 525938505 × 1006443909 – kein gemeinsamer Knoten, gleiche Ebene
+FALSCH basel GGk basel 949.6 110.0 Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet
+FALSCH basel GGk basel 2112.8 381.2 Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
+FALSCH basel HT2 basel 1044.1 477.7 Einmündung ohne OSM-Verbindung: Way 137354588 × 27290878 (in OSM erst über 112 m verbunden)
+FALSCH basel HT2 basel 1099.1 382.5 Einmündung ohne OSM-Verbindung: Way 90122995 × 27290878 (in OSM erst über 235 m verbunden)
+FALSCH basel HT2 basel 2110.9 381.2 Einmündung ohne OSM-Verbindung: Way 180565335 × 180565931 (in OSM erst über 100 m verbunden)
+FALSCH bern GGk bern 1266.2 134.0 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet
+FALSCH bern GGk bern 963.1 739.4 Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
+FALSCH bern GGk bern 1013.9 729.2 Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
+FALSCH bern GGk bern 807.5 183.8 Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet
+FALSCH bern HT2 bern 777.8 158.0 Einmündung ohne OSM-Verbindung: Way 64686625 × 65596803/65596812 (in OSM erst über 90 m verbunden)
+FALSCH bern HT5 bern 530.2 278.0 Fahrweg falsch an Weiche 794139624: im Plan führt Way 65599831 auf Way 194064494 weiter, in OSM ist 
+FALSCH bern HT2 bern 800.8 134.0 Einmündung ohne OSM-Verbindung: Way 380132133 × 65596803 (in OSM erst über 73 m verbunden)
+FALSCH bern HT5 bern 616.5 647.6 Fahrweg falsch an Weiche 793916555: im Plan führt Way 380197605 auf Way 509850956 weiter, in OSM ist
+FALSCH bern HT2 bern 801.8 132.0 Einmündung ohne OSM-Verbindung: Way 396181864 × 65596799/380132133 (in OSM erst über 96 m verbunden)
+FALSCH bern HT2 bern 676.6 206.0 Einmündung ohne OSM-Verbindung: Way 65596812 × 194064494 (in OSM erst über 209 m verbunden)
 FALSCH region_ne GGk cornaux 427.1 -1500.8 Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet
+FALSCH solothurn GGk solothurn 1087.0 474.2 Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet

@@ -12,7 +12,7 @@
   {
    "regel": "HT2",
    "x": 361.5,
-   "y": 306.8,
+   "y": 320.0,
    "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
     33390862,
@@ -27,7 +27,7 @@
   {
    "regel": "HT2",
    "x": 347.7,
-   "y": 330.8,
+   "y": 344.0,
    "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
     33390862,
@@ -41,7 +41,7 @@
   {
    "regel": "HT5",
    "x": 719.3,
-   "y": 186.8,
+   "y": 200.0,
    "text": "Fahrweg Abgang 460 Luzern (4694402432) ↔ Gl. 81 im Plan, nicht in OSM",
    "von": "Abgang 460 Luzern (4694402432)",
    "nach": "Gl. 81",
@@ -50,7 +50,7 @@
   {
    "regel": "HT5",
    "x": 643.4,
-   "y": 186.8,
+   "y": 200.0,
    "text": "Fahrweg Abgang 430 Hasle-Rüegsau (4694402331) ↔ Gl. 81 in OSM, fehlt im Plan",
    "von": "Abgang 430 Hasle-Rüegsau (4694402331)",
    "nach": "Gl. 81",
@@ -59,7 +59,7 @@
   {
    "regel": "HT5",
    "x": 438.2,
-   "y": 306.8,
+   "y": 320.0,
    "text": "Fahrweg Abgang 430 Steffisburg (4694358207) ↔ Gl. 6 in OSM, fehlt im Plan",
    "von": "Abgang 430 Steffisburg (4694358207)",
    "nach": "Gl. 6",
@@ -77,6 +77,6 @@
  "osm_abgleich": {
   "VB2": 2,
   "VC1": 1,
-  "VD1": 2
+  "VD1": 3
  }
 }

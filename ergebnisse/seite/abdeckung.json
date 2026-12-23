@@ -1,5 +1,5 @@
 {
- "abgedeckt": 26,
+ "abgedeckt": 23,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -9,22 +9,21 @@
   {
    "id": "0bw9nnym5m5luilotwzk",
    "plan": "solothurn",
-   "x": 1377.9,
+   "x": 1396.0,
    "y": 415.9,
    "text": "Gleis nach unten, Knick, über anderen Gleisen nach oben",
    "abgedeckt": true,
    "regeln": [
-    "F2",
-    "MZ"
+    "MX"
    ],
-   "naechster": 24.1,
-   "naechste_regel": "F2",
+   "naechster": 8.6,
+   "naechste_regel": "MX",
    "plan_da": true
   },
   {
    "id": "0fpodu3uvthbowtib2di",
    "plan": "solothurn",
-   "x": 1414.6,
+   "x": 1432.6,
    "y": 378.2,
    "text": "sauberes Gleis ins Nichts",
    "abgedeckt": true,
@@ -65,7 +64,7 @@
    "id": "33fs1o9c5jw7adqa8kbo",
    "plan": "konolfingen",
    "x": 575.7,
-   "y": 270.7,
+   "y": 283.9,
    "text": "Gleis unter Gleis, sehr steil",
    "abgedeckt": true,
    "regeln": [
@@ -91,7 +90,7 @@
    "id": "3d6h8ove5to3gkvyapj0",
    "plan": "konolfingen",
    "x": 384.0,
-   "y": 296.4,
+   "y": 309.6,
    "text": "Abstellgleise über Streckengleise",
    "abgedeckt": true,
    "regeln": [
@@ -169,7 +168,7 @@
   {
    "id": "7ma7j244xvt4xey2r2hg",
    "plan": "solothurn",
-   "x": 1602.8,
+   "x": 1620.9,
    "y": 192.8,
    "text": "Fenster bis Abzweig",
    "abgedeckt": true,
@@ -184,15 +183,13 @@
   {
    "id": "8bce2usmmz5hf4zrkuyo",
    "plan": "konolfingen",
-   "x": 665.5,
-   "y": 266.0,
+   "x": 674.3,
+   "y": 294.5,
    "text": "Gleise hin und her, Pfeile retour",
-   "abgedeckt": true,
-   "regeln": [
-    "MX"
-   ],
-   "naechster": 1.9,
-   "naechste_regel": "MX",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 76.2,
+   "naechste_regel": "VD1",
    "plan_da": true
   },
   {
@@ -249,14 +246,14 @@
   {
    "id": "ce8rilwzf07i0nr6qe0x",
    "plan": "solothurn",
-   "x": 1408.6,
+   "x": 1426.6,
    "y": 366.1,
    "text": "90 Grad",
    "abgedeckt": true,
    "regeln": [
     "G6"
    ],
-   "naechster": 5.9,
+   "naechster": 5.0,
    "naechste_regel": "G6",
    "plan_da": true
   },
@@ -304,7 +301,7 @@
    "id": "ezxju35sv6pzpjgvpfud",
    "plan": "konolfingen",
    "x": 523.4,
-   "y": 160.2,
+   "y": 173.4,
    "text": "grünes Perron?",
    "abgedeckt": true,
    "regeln": [
@@ -350,7 +347,7 @@
    "text": "Gleis nicht mehr lang (Pfeil)",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 140.8,
+   "naechster": 128.0,
    "naechste_regel": "VB1",
    "plan_da": true
   },
@@ -535,16 +532,13 @@
   {
    "id": "obvpbw7iesse9tor1zun",
    "plan": "solothurn",
-   "x": 1113.9,
-   "y": 391.5,
+   "x": 1086.5,
+   "y": 473.7,
    "text": "90 Grad Knick?",
    "abgedeckt": true,
    "regeln": [
-    "G6",
-    "VB1",
-    "VD1",
-    "W1",
-    "W2"
+    "MX",
+    "VB1"
    ],
    "naechster": 0.7,
    "naechste_regel": "VB1",
@@ -601,16 +595,15 @@
   {
    "id": "t6x02b9nuadgwrwfht9z",
    "plan": "solothurn",
-   "x": 1400.7,
+   "x": 1418.7,
    "y": 385.6,
    "text": "Kreuzung in OSM?",
    "abgedeckt": true,
    "regeln": [
-    "F2",
     "G6",
-    "MZ"
+    "MX"
    ],
-   "naechster": 24.3,
+   "naechster": 23.8,
    "naechste_regel": "G6",
    "plan_da": true
   },
@@ -618,7 +611,7 @@
    "id": "tnvp35kihgn0yhzk5wmn",
    "plan": "konolfingen",
    "x": 369.5,
-   "y": 283.4,
+   "y": 296.6,
    "text": "Knubbel kurz gerade",
    "abgedeckt": true,
    "regeln": [
@@ -635,7 +628,7 @@
    "id": "ttv8jrr9c8gqpc23h0sj",
    "plan": "konolfingen",
    "x": 644.7,
-   "y": 186.6,
+   "y": 199.8,
    "text": "DKW?",
    "abgedeckt": false,
    "regeln": [],
@@ -658,17 +651,13 @@
   {
    "id": "uyuegakpencttc2e6isq",
    "plan": "solothurn",
-   "x": 1147.7,
+   "x": 1142.2,
    "y": 480.9,
    "text": "Perron auf Gleis, gerader Knubbel",
-   "abgedeckt": true,
-   "regeln": [
-    "G6",
-    "VB2",
-    "VD2"
-   ],
-   "naechster": 2.3,
-   "naechste_regel": "VD2",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 41.7,
+   "naechste_regel": "VB2",
    "plan_da": true
   },
   {
@@ -729,27 +718,25 @@
   {
    "id": "xke0q8que3hufliwbag9",
    "plan": "solothurn",
-   "x": 1294.2,
+   "x": 1312.3,
    "y": 211.1,
    "text": "Zwischengerade, doppelter Abstand",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 135.6,
+   "naechster": 135.5,
    "naechste_regel": "VD1",
    "plan_da": true
   },
   {
    "id": "z6f23710rz65dpwpq6ky",
    "plan": "konolfingen",
-   "x": 650.3,
-   "y": 254.2,
+   "x": 659.1,
+   "y": 282.7,
    "text": "DKW?",
-   "abgedeckt": true,
-   "regeln": [
-    "MX"
-   ],
-   "naechster": 21.0,
-   "naechste_regel": "MX",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 67.8,
+   "naechste_regel": "VD1",
    "plan_da": true
   },
   {

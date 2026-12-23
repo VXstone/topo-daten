@@ -19,10 +19,10 @@
    "stelle": 794609644,
    "name": [],
    "ort": [
-    824.0,
+    998.0,
     206.0
    ],
-   "orte": 6,
+   "orte": 7,
    "portale": [
     0,
     1,
@@ -30,7 +30,6 @@
     3,
     4,
     5,
-    6,
     7
    ],
    "laenge": 47,
@@ -45,8 +44,8 @@
    "stelle": 3251097657,
    "name": [],
    "ort": [
-    760.0,
-    571.0
+    917.0,
+    720.0
    ],
    "orte": 1,
    "portale": [
@@ -61,8 +60,8 @@
    "stelle": 800046324,
    "name": [],
    "ort": [
-    640.0,
-    571.0
+    802.0,
+    720.0
    ],
    "orte": 1,
    "portale": [
@@ -79,16 +78,22 @@
   {
    "regel": "PT4",
    "stelle": 794609644,
-   "x": 847.5,
-   "y": 110.0,
+   "x": 1021.0,
+   "y": 111.3,
    "text": "Portal doppelt an OSM-Knoten 794609644"
   },
   {
    "regel": "PT1",
    "stelle": 665343254,
-   "x": 580.0,
-   "y": 79.0,
+   "x": 642.0,
+   "y": 206.0,
    "text": "Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)"
+  },
+  {
+   "regel": "PT3",
+   "x": 1024.9,
+   "y": 208.7,
+   "text": "Portal ohne OSM-Portalstelle"
   }
  ]
 }

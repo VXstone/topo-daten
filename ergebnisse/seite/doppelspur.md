@@ -1,6 +1,6 @@
 # Mass «Doppelspur-Abstand» (REGELN 1.4) – HD
 
-59 Befunde in 12 von 140 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
+64 Befunde in 12 von 140 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
 
 - **aarau** (19)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
@@ -25,13 +25,18 @@
 - **basel** (2)
   - HD Doppelspur 179893571/1005890339 (514): 3 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)
   - HD Doppelspur 179893571/1459546426 (514): 3 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)
-- **bern** (7)
+- **bern** (12)
   - HD Doppelspur 49138780/49138781 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
-  - HD Doppelspur 49138781/318715165 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (57 m parallel)
-  - HD Doppelspur 49138782/65596808 (450): 12 Ebenen auseinander statt 1, kein Perron dazwischen (63 m parallel)
+  - HD Doppelspur 49138781/318715165 (450): 14 Ebenen auseinander statt 1, kein Perron dazwischen (57 m parallel)
+  - HD Doppelspur 49138782/65596808 (450): 19 Ebenen auseinander statt 1, kein Perron dazwischen (63 m parallel)
+  - HD Doppelspur 59355668/183998861 (250): 9 Ebenen auseinander statt 1, kein Perron dazwischen (164 m parallel)
+  - HD Doppelspur 59355668/194068970 (250): 2 Ebenen auseinander statt 1, kein Perron dazwischen (53 m parallel)
+  - HD Doppelspur 59355668/1206598245 (250): 2 Ebenen auseinander statt 1, kein Perron dazwischen (104 m parallel)
   - HD Doppelspur 64778469/64778506 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (60 m parallel)
-  - HD Doppelspur 65596801/448160778 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
-  - HD Doppelspur 65596801/1115503299 (450): 7 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
+  - HD Doppelspur 65596801/448160778 (450): 14 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
+  - HD Doppelspur 65596801/1115503299 (450): 14 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
+  - HD Doppelspur 183998861/1208205265 (250): 9 Ebenen auseinander statt 1, kein Perron dazwischen (56 m parallel)
+  - HD Doppelspur 194068972/1208205265 (250): 2 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)
   - HDz Doppelspur 378151864/1115503299 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel), Gleis dazwischen [448160780]
 - **gorgier_saint_aubin** (1)
   - HD Doppelspur 42761846/42761850 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (55 m parallel)

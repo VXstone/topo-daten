@@ -5,13 +5,13 @@
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 1 ↓3 | **7** (Basis 6) | · | 2 | · | 1 | 1 ↓5 | 24.0 |
-| basel | 18 ↓66 | **28** (Basis 21) | 4 ↓17 | 7 ↓20 | · | 3 ↓4 | 13 | 24.0 |
-| bern | 11 ↓15 | 21 ↓25 | 1 ↓9 | 11 ↓22 | **2** (Basis 1) | 2 ↓12 | **25** (Basis 9) | 24.0 |
+| basel | 22 ↓66 | **30** (Basis 21) | 5 ↓17 | 4 ↓20 | · | 4 | 7 ↓13 | 24.0 |
+| bern | 13 ↓15 | **35** (Basis 25) | 0 ↓9 | 8 ↓22 | **2** (Basis 1) | 1 ↓12 | **15** (Basis 9) | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
 | kerzers | · | 2 | · | · | · | · | · | 24.0 |
-| konolfingen | 3 | 2 | · | · | · | · | 0 ↓1 | 24.0 |
+| konolfingen | 3 | **3** (Basis 2) | · | · | · | · | 0 ↓1 | 24.0 |
 | mob__chamby | · | 1 | · | · | · | · | · | 24.0 |
 | mob__montbovon | · | 1 | · | · | · | · | 1 | 24.0 |
 | mob__montreux | 0 ↓1 | 0 ↓2 | 1 | **2** (Basis 1) | · | · | · | 24.0 |
@@ -26,7 +26,7 @@
 | region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 1 ↓12 | 4 | · | · | · | 0 ↓1 | 11 | 24.0 |
+| solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 10 ↓11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 2 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -45,64 +45,96 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 2919.2/409.9: zwei Gleise 12 px aufeinander
   - 2545.3/290.0: zwei Gleise 99 px aufeinander
   - 1290.1/386.0: zwei Gleise 14 px aufeinander
-- **basel** GG: 21 → 28
-  - 1372.1/328.4: zwei Gleise 83 px aufeinander
-  - 342.1/581.6: zwei Gleise 22 px aufeinander
-  - 444.9/533.6: zwei Gleise 13 px aufeinander
-  - 404.7/605.6: zwei Gleise 14 px aufeinander
-  - 1397.8/376.4: zwei Gleise 91 px aufeinander
-  - 1788.8/328.4: zwei Gleise 143 px aufeinander
-  - 1614.5/232.4: zwei Gleise 97 px aufeinander
-  - 1603.6/232.4: zwei Gleise 75 px aufeinander
-  - 1630.0/256.4: zwei Gleise 65 px aufeinander
-  - 1452.6/232.4: zwei Gleise 60 px aufeinander
-  - 1830.6/581.6: zwei Gleise 35 px aufeinander
-  - 1401.2/605.6: zwei Gleise 44 px aufeinander
-  - 1626.4/304.4: zwei Gleise 72 px aufeinander
-  - 1780.8/232.4: zwei Gleise 74 px aufeinander
-  - 1580.8/232.4: zwei Gleise 121 px aufeinander
-  - 1560.4/280.4: zwei Gleise 26 px aufeinander
-  - 1245.4/533.6: zwei Gleise 21 px aufeinander
-  - 573.4/581.6: zwei Gleise 104 px aufeinander
-  - 462.3/605.6: zwei Gleise 77 px aufeinander
-  - 1775.4/605.6: zwei Gleise 35 px aufeinander
-  - 1742.8/402.3: zwei Gleise 386 px aufeinander
-  - 362.3/605.6: zwei Gleise 62 px aufeinander
-  - 1451.2/533.6: zwei Gleise 54 px aufeinander
-  - 705.6/250.3: zwei Gleise 161 px aufeinander
-  - 1181.5/581.6: zwei Gleise 38 px aufeinander
-  - 1887.3/304.4: zwei Gleise 27 px aufeinander
-  - 1750.8/302.3: zwei Gleise 21 px aufeinander
-  - 1785.2/251.2: zwei Gleise 105 px aufeinander
+- **basel** GG: 21 → 30
+  - 1614.4/405.2: zwei Gleise 84 px aufeinander
+  - 565.5/573.2: zwei Gleise 233 px aufeinander
+  - 342.1/658.4: zwei Gleise 22 px aufeinander
+  - 404.7/682.4: zwei Gleise 14 px aufeinander
+  - 1991.7/682.4: zwei Gleise 52 px aufeinander
+  - 1639.7/453.2: zwei Gleise 91 px aufeinander
+  - 2046.1/405.2: zwei Gleise 64 px aufeinander
+  - 1854.9/285.2: zwei Gleise 94 px aufeinander
+  - 1870.0/309.2: zwei Gleise 61 px aufeinander
+  - 1728.9/405.2: zwei Gleise 17 px aufeinander
+  - 1694.5/285.2: zwei Gleise 60 px aufeinander
+  - 2073.4/309.2: zwei Gleise 64 px aufeinander
+  - 1990.4/309.2: zwei Gleise 51 px aufeinander
+  - 1643.1/682.4: zwei Gleise 44 px aufeinander
+  - 2058.2/381.2: zwei Gleise 34 px aufeinander
+  - 1861.4/381.2: zwei Gleise 58 px aufeinander
+  - 1816.4/285.2: zwei Gleise 108 px aufeinander
+  - 1799.3/333.2: zwei Gleise 20 px aufeinander
+  - 1487.1/610.4: zwei Gleise 21 px aufeinander
+  - 624.4/658.4: zwei Gleise 115 px aufeinander
+  - 485.1/682.4: zwei Gleise 123 px aufeinander
+  - 1997.8/500.0: zwei Gleise 489 px aufeinander
+  - 829.3/533.1: zwei Gleise 291 px aufeinander
+  - 581.2/533.2: zwei Gleise 207 px aufeinander
+  - 362.3/682.4: zwei Gleise 62 px aufeinander
+  - 1693.1/610.4: zwei Gleise 54 px aufeinander
+  - 870.0/213.2: zwei Gleise 377 px aufeinander
+  - 1423.2/658.4: zwei Gleise 38 px aufeinander
+  - 2065.7/333.2: zwei Gleise 14 px aufeinander
+  - 2108.5/331.6: zwei Gleise 96 px aufeinander
+- **bern** GG: 25 → 35
+  - 723.9/719.6: zwei Gleise 57 px aufeinander
+  - 569.4/647.6: zwei Gleise 16 px aufeinander
+  - 774.4/182.0: zwei Gleise 48 px aufeinander
+  - 683.8/182.0: zwei Gleise 14 px aufeinander
+  - 744.5/182.0: zwei Gleise 109 px aufeinander
+  - 649.6/671.6: zwei Gleise 15 px aufeinander
+  - 637.7/671.6: zwei Gleise 17 px aufeinander
+  - 1425.8/158.0: zwei Gleise 15 px aufeinander
+  - 1258.1/146.2: zwei Gleise 40 px aufeinander
+  - 1195.4/158.0: zwei Gleise 99 px aufeinander
+  - 1313.4/302.0: zwei Gleise 23 px aufeinander
+  - 1215.7/254.0: zwei Gleise 97 px aufeinander
+  - 1200.2/230.0: zwei Gleise 31 px aufeinander
+  - 574.5/278.0: zwei Gleise 99 px aufeinander
+  - 669.6/551.6: zwei Gleise 14 px aufeinander
+  - 1028.0/254.0: zwei Gleise 15 px aufeinander
+  - 981.7/503.6: zwei Gleise 33 px aufeinander
+  - 980.2/695.6: zwei Gleise 30 px aufeinander
+  - 428.0/278.0: zwei Gleise 47 px aufeinander
+  - 1066.7/158.0: zwei Gleise 64 px aufeinander
+  - 261.4/455.6: zwei Gleise 66 px aufeinander
+  - 1264.6/302.1: zwei Gleise 12 px aufeinander
+  - 1180.0/433.0: zwei Gleise 330 px aufeinander
+  - 1264.6/302.1: zwei Gleise 12 px aufeinander
+  - 1581.9/575.6: zwei Gleise 66 px aufeinander
+  - 1040.2/599.6: zwei Gleise 80 px aufeinander
+  - 1820.3/551.6: zwei Gleise 82 px aufeinander
+  - 1115.3/302.0: zwei Gleise 46 px aufeinander
+  - 1122.9/158.0: zwei Gleise 46 px aufeinander
+  - 681.7/206.0: zwei Gleise 19 px aufeinander
+  - 244.6/719.6: zwei Gleise 13 px aufeinander
+  - 1298.6/719.6: zwei Gleise 55 px aufeinander
+  - 974.4/647.6: zwei Gleise 18 px aufeinander
+  - 1091.1/586.2: zwei Gleise 24 px aufeinander
+  - 265.8/132.4: zwei Gleise 96 px aufeinander
 - **bern** GW: 1 → 2
-  - 813.3/402.8: Knick 120° im Gleis
-  - 829.8/580.4: Knick 83° im Gleis
-- **bern** GE: 9 → 25
-  - 531.4/50.6: loses Gleisende, Stück 226 px
-  - 830.7/468.7: loses Gleisende, Stück 13 px
-  - 273.7/267.2: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 171 px
-  - 1039.0/229.9: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 115 px
-  - 519.7/354.9: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 40 px
-  - 314.6/450.8: loses Gleisende, Stück 150 px
-  - 303.7/291.2: Gleisende 6.0 px neben einem Gleis (Stoss), Stück 27 px
-  - 892.5/141.6: Gleisende 5.1 px neben einem Gleis (Stoss), Stück 27 px
-  - 598.1/78.8: loses Gleisende, Stück 27 px
-  - 361.0/206.0: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 14 px
-  - 848.1/450.8: loses Gleisende, Stück 146 px
-  - 525.4/1.6: Gleisende 5.3 px neben einem Gleis (Stoss), Stück 210 px
-  - 804.9/590.6: Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
-  - 805.0/580.4: Gleisende 0.3 px neben einem Gleis (Stoss), Stück 10 px
-  - 805.8/594.8: Gleisende 4.3 px neben einem Gleis (Stoss), Stück 22 px
-  - 821.1/580.4: loses Gleisende, Stück 14 px
-  - 838.7/580.4: Gleisende 3.4 px neben einem Gleis (Stoss), Stück 22 px
-  - 306.3/-0.7: loses Gleisende, Stück 119 px
-  - 281.0/-4.9: loses Gleisende, Stück 105 px
-  - 581.0/1.6: loses Gleisende, Stück 23 px
-  - 508.2/-97.1: loses Gleisende, Stück 105 px
-  - 559.3/11.9: loses Gleisende, Stück 111 px
-  - 503.8/-84.1: loses Gleisende, Stück 111 px
-  - 527.0/8.0: loses Gleisende, Stück 24 px
-  - 549.6/16.1: Gleisende 5.0 px neben einem Gleis (Stoss), Stück 24 px
+  - 972.4/503.6: Knick 120° im Gleis
+  - 1008.1/729.2: Knick 86° im Gleis
+- **bern** GE: 9 → 15
+  - 804.0/110.0: loses Gleisende, Stück 146 px
+  - 1003.7/593.5: loses Gleisende, Stück 13 px
+  - 404.3/278.0: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 136 px
+  - 484.9/743.6: loses Gleisende, Stück 55 px
+  - 464.5/302.0: Gleisende 5.5 px neben einem Gleis (Stoss), Stück 17 px
+  - 1021.1/575.6: loses Gleisende, Stück 250 px
+  - 642.3/206.0: loses Gleisende, Stück 190 px
+  - 963.1/739.4: Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
+  - 963.2/729.2: Gleisende 0.4 px neben einem Gleis (Stoss), Stück 10 px
+  - 964.4/743.6: Gleisende 4.4 px neben einem Gleis (Stoss), Stück 43 px
+  - 995.4/729.2: loses Gleisende, Stück 16 px
+  - 1013.9/729.2: Gleisende 2.2 px neben einem Gleis (Stoss), Stück 19 px
+  - 294.2/83.3: loses Gleisende, Stück 105 px
+  - 617.1/103.1: loses Gleisende, Stück 119 px
+  - 633.4/83.3: loses Gleisende, Stück 105 px
+- **konolfingen** GG: 2 → 3
+  - 595.0/224.0: zwei Gleise 49 px aufeinander
+  - 602.5/320.0: zwei Gleise 15 px aufeinander
+  - 408.5/272.0: zwei Gleise 18 px aufeinander
 - **mob__montreux** GP: 1 → 2
   - 533.1/227.2: Pfeil zeigt innert 36 px auf ein Gleis
   - 554.4/139.7: Pfeil zeigt innert 36 px auf ein Gleis

@@ -4,7 +4,7 @@
 {
 "regel": "VB2",
 "x": 361.5,
-"y": 306.8,
+"y": 320.0,
 "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 33390862,
@@ -23,7 +23,7 @@
 {
 "regel": "VB2",
 "x": 347.7,
-"y": 330.8,
+"y": 344.0,
 "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 33390862,
@@ -40,8 +40,8 @@
 },
 {
 "regel": "VC1",
-"x": 396.5,
-"y": 282.8,
+"x": 396.6,
+"y": 296.0,
 "text": "Gleis (Way 156704997) im Plan an Knoten 4694358196 angebunden, in OSM nicht",
 "osm": 4694358196,
 "ways": [
@@ -56,13 +56,19 @@
 {
 "regel": "VD1",
 "x": 595.0,
-"y": 210.8,
+"y": 224.0,
 "text": "zwei Gleise 49 px aufeinander"
 },
 {
 "regel": "VD1",
+"x": 602.5,
+"y": 320.0,
+"text": "zwei Gleise 15 px aufeinander"
+},
+{
+"regel": "VD1",
 "x": 408.5,
-"y": 258.8,
+"y": 272.0,
 "text": "zwei Gleise 18 px aufeinander"
 }
 ],
@@ -70,8 +76,8 @@
 "dkw_osm_unvollstaendig": [
 1689231106
 ],
-"gleise": 55,
-"knoten_plan": 27,
+"gleise": 57,
+"knoten_plan": 28,
 "dkw_plan": 4,
 "knoten_osm": 29,
 "versatz_y": 0.0,
