@@ -4,29 +4,29 @@
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
-| aarau | 1 ↓3 | **7** (Basis 6) | · | 2 | · | 1 | 1 ↓5 | 24.0 |
-| basel | 21 ↓66 | **30** (Basis 21) | 5 ↓17 | 3 ↓20 | · | 4 | 5 ↓13 | 24.0 |
-| bern | 13 ↓15 | **32** (Basis 25) | 0 ↓9 | 8 ↓22 | **2** (Basis 1) | 1 ↓12 | **11** (Basis 9) | 24.0 |
+| aarau | 1 ↓3 | **7** (Basis 6) | · | 2 | · | 1 | 0 ↓5 | 24.0 |
+| basel | 22 ↓66 | **30** (Basis 21) | 5 ↓17 | 3 ↓20 | · | 4 | 1 ↓13 | 24.0 |
+| bern | 13 ↓15 | **32** (Basis 25) | 0 ↓9 | 8 ↓22 | **2** (Basis 1) | 1 ↓12 | 7 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
 | kerzers | · | 2 | · | · | · | · | · | 24.0 |
 | konolfingen | 3 | **3** (Basis 2) | · | · | · | · | 0 ↓1 | 24.0 |
 | mob__chamby | · | 1 | · | · | · | · | · | 24.0 |
-| mob__montbovon | · | 1 | · | · | · | · | 1 | 24.0 |
+| mob__montbovon | · | 1 | · | · | · | · | 0 ↓1 | 24.0 |
 | mob__montreux | 0 ↓1 | 0 ↓2 | 1 | **2** (Basis 1) | · | · | · | 24.0 |
 | mob__zweisimmen | 1 ↓2 | 1 | **1** (Basis 0) | · | · | · | · | 24.0 |
 | murten | · | · | · | · | · | · | · | 24.0 |
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 2 ↓8 | 12 ↓22 | 2 | 3 | 0 ↓3 | 5 ↓6 | 2 ↓27 | 10.08 |
-| region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 2 ↓24 | 10.08 |
+| region | 2 ↓8 | 12 ↓22 | 2 | 3 | 0 ↓3 | 5 ↓6 | 0 ↓27 | 10.08 |
+| region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 1 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 1 ↓3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 8 ↓11 | 24.0 |
+| solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 5 ↓11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 2 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -112,18 +112,6 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **bern** GW: 1 → 2
   - 977.3/503.6: Knick 120° im Gleis
   - 1008.0/729.2: Knick 83° im Gleis
-- **bern** GE: 9 → 11
-  - 808.9/110.0: loses Gleisende, Stück 148 px
-  - 1008.6/593.5: loses Gleisende, Stück 13 px
-  - 409.2/278.0: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 136 px
-  - 489.8/743.6: loses Gleisende, Stück 55 px
-  - 469.5/302.0: Gleisende 5.4 px neben einem Gleis (Stoss), Stück 17 px
-  - 1025.9/575.6: loses Gleisende, Stück 250 px
-  - 968.0/739.4: Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
-  - 968.1/729.2: Gleisende 0.4 px neben einem Gleis (Stoss), Stück 10 px
-  - 969.3/743.6: Gleisende 4.4 px neben einem Gleis (Stoss), Stück 37 px
-  - 999.3/729.2: loses Gleisende, Stück 14 px
-  - 1016.7/729.2: Gleisende 3.3 px neben einem Gleis (Stoss), Stück 22 px
 - **konolfingen** GG: 2 → 3
   - 595.0/224.0: zwei Gleise 49 px aufeinander
   - 602.5/320.0: zwei Gleise 15 px aufeinander

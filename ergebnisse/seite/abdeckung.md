@@ -4,8 +4,8 @@ Befund < 40 px im selben Plan, ohne G2.
 
 | | Hinweis | Plan | Regeln | nächster px | Text |
 |---|---|---|---|---|---|
-| ✓ | 0bw9 | solothurn | MX | 8.6 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
-| ✓ | 0fpo | solothurn | G6 | 12.6 | sauberes Gleis ins Nichts |
+| ✓ | 0bw9 | solothurn | MX | 8.1 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
+| ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
 | · | 0k4j | region |  | 203.5 | Eppenbergtunnel Weichen/Stummel |
 | ✓ | 2vxh | mob__chamby | VD1 | 23.2 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MQ | 15.5 | Gleis unter Gleis, sehr steil |
@@ -49,7 +49,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
 | · | r9xv | aarau |  | 41.3 | Stummel korrekt? |
 | · | rap4 | region_mob |  | 646.5 | Nebengleis nicht fett |
-| ✓ | t6x0 | solothurn | G6, MX | 23.8 | Kreuzung in OSM? |
+| ✓ | t6x0 | solothurn | G6, MX | 9.7 | Kreuzung in OSM? |
 | ✓ | tnvp | konolfingen | G6, MX, VB2, VC1 | 5.9 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 55.3 | DKW? |
 | · | u13h | mob__zweisimmen |  | 107.7 | Stumpen Normalspur? |

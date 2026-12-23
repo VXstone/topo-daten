@@ -1,16 +1,41 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 157 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
+Topologie offen 141 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 20; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
+| SP2 | basel | G0 schlechter als veröffentlicht: GS 21→22 |
+| SP2 | basel | HT schlechter als veröffentlicht: HT2 16→18 |
+| SP2 | bern | HT schlechter als veröffentlicht: HT1 8→10 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
+## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-## Behoben gegen veröffentlicht: 3
+| Plan | Bahnhof | Regel | Lage | Text |
+|---|---|---|---|---|
+| region_szu | zurich_giesshubel | GE | 555.6, 29.1 | loses Gleisende, Stück 13 px |
 
+## Behoben gegen veröffentlicht: 20
+
+- aarau GE (2985.0, 195.3) loses Gleisende, Stück 181 px
+- basel GE (981.7, 477.2) loses Gleisende, Stück 129 px
+- basel GE (1784.0, 349.2) loses Gleisende, Stück 154 px
+- basel GE (407.6, 639.6) Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px
+- basel GE (1060.2, 357.2) loses Gleisende, Stück 27 px
+- bern GE (808.9, 110.0) loses Gleisende, Stück 148 px
+- bern GE (1008.6, 593.5) loses Gleisende, Stück 13 px
+- bern GE (489.8, 743.6) loses Gleisende, Stück 55 px
+- bern GE (1025.9, 575.6) loses Gleisende, Stück 250 px
+- mob__montbovon GE (322.8, -10.0) loses Gleisende, Stück 150 px
+- region GE (24.3, 726.6) loses Gleisende, Stück 40 px
+- region GE (3520.0, -527.5) Gleisende 2.6 px neben einem Gleis (Stoss), Stück 76 px
+- region_mob GE (-2327.1, -92.2) loses Gleisende, Stück 63 px
+- region_szu GE (534.4, 68.0) Gleisende 2.7 px neben einem Gleis (Stoss), Stück 15 px
+- solothurn GE (1365.4, 444.8) loses Gleisende, Stück 36 px
+- solothurn GE (1382.2, 444.8) loses Gleisende, Stück 89 px
+- solothurn GE (1434.3, 378.8) loses Gleisende, Stück 89 px
 - solothurn Pin (890.4, 294.4) Hinweis Daniel zcz3: Solothurn: nicht verbunden (Gleisende 1.9 px neben dem Gleis)
 - aarau Pin (824.6, 307.0) Hinweis Daniel 72ah: Aarau: Gleis im Nichts?
 - region Pin (2607.6, -447.4) Hinweis Daniel v3ts: Aarau: nicht verbundenes Gleis (wie 72ah)
@@ -29,7 +54,6 @@ Topologie offen 157 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 
 | Bahnhof | Abnahme | offen | in Plänen | falsch neu |
 |---|---|---|---|---|
-| aarburg_oftringen | 2026-10-14 | 1 | region 1 | 0 |
 | concise | 2026-10-20 | 1 | region_ne 1 | 0 |
 | cornaux | 2026-10-15 | 2 | region_ne 2 | 0 |
 | rothrist | 2026-10-29 | 3 | rothrist 1, region 2 | 0 |
@@ -39,21 +63,20 @@ Topologie offen 157 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
-| basel | 27 | 1 | 0 |
-| bern | 26 | 4 | 0 |
-| region | 24 | 2 | 0 |
-| solothurn | 18 | 0 | 0 |
-| region_mob | 14 | 1 | 0 |
+| basel | 23 | 1 | 0 |
+| bern | 22 | 4 | 0 |
+| region | 22 | 2 | 0 |
+| solothurn | 15 | 0 | 0 |
+| region_mob | 13 | 1 | 0 |
 | szu__zurich_giesshubel | 11 | 0 | 0 |
-| region_szu | 10 | 0 | 0 |
+| region_szu | 10 | 0 | 1 |
 | olten | 6 | 0 | 0 |
 | konolfingen | 5 | 0 | 0 |
-| aarau | 4 | 2 | 0 |
 | region_ne | 3 | 6 | 0 |
+| aarau | 3 | 2 | 0 |
 | region_vereina | 2 | 1 | 0 |
 | thun | 2 | 0 | 0 |
 | mob__montreux | 2 | 0 | 0 |
-| mob__montbovon | 1 | 0 | 0 |
 | rothrist | 1 | 3 | 0 |
 | mob__zweisimmen | 1 | 0 | 0 |
 | zofingen | 0 | 1 | 0 |

@@ -1,15 +1,21 @@
 {
  "ebene": 24.0,
  "zaehl": {
-  "GS": 21,
+  "GS": 22,
   "GG": 30,
   "GQ": 5,
   "GP": 3,
   "GW": 0,
   "GT": 4,
-  "GE": 5
+  "GE": 1
  },
  "befunde": [
+  {
+   "regel": "GS",
+   "x": 1716.7,
+   "y": 424.8,
+   "text": "Gleise kreuzen sich (42°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
   {
    "regel": "GS",
    "x": 1057.6,
@@ -72,13 +78,13 @@
   },
   {
    "regel": "GS",
-   "x": 1141.4,
+   "x": 1107.5,
    "y": 309.2,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1107.5,
+   "x": 1141.4,
    "y": 309.2,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
@@ -390,33 +396,9 @@
   },
   {
    "regel": "GE",
-   "x": 981.7,
-   "y": 477.2,
-   "text": "loses Gleisende, Stück 129 px"
-  },
-  {
-   "regel": "GE",
-   "x": 1784.0,
-   "y": 349.2,
-   "text": "loses Gleisende, Stück 154 px"
-  },
-  {
-   "regel": "GE",
-   "x": 407.6,
-   "y": 639.6,
-   "text": "Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px"
-  },
-  {
-   "regel": "GE",
    "x": 1790.3,
    "y": 309.2,
    "text": "loses Gleisende, Stück 49 px"
-  },
-  {
-   "regel": "GE",
-   "x": 1060.2,
-   "y": 357.2,
-   "text": "loses Gleisende, Stück 27 px"
   }
  ]
 }

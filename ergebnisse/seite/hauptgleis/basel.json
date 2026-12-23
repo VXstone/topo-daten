@@ -1,10 +1,10 @@
 {
  "zaehl": {
   "HT1": 9,
-  "HT2": 16,
-  "HT3": 7,
+  "HT2": 18,
+  "HT3": 5,
   "HT4": 1,
-  "HT5": 343,
+  "HT5": 337,
   "HT6": 0,
   "HT7": 0
  },
@@ -90,15 +90,21 @@
    ]
   },
   {
-   "regel": "HT3",
+   "regel": "HT2",
    "x": 1077.7,
    "y": 360.9,
-   "text": "Gleis (Way 27290877) im Plan an Knoten 1506798114 angebunden, in OSM nicht",
-   "osm": 1506798114,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
+    27286093,
     27290877,
+    90122995,
     137354593,
+    137354613,
     179666244,
+    182403083,
+    1006100337,
+    1006100338,
+    1195941506,
     1537790492,
     1537790495
    ]
@@ -222,15 +228,19 @@
    ]
   },
   {
-   "regel": "HT3",
+   "regel": "HT2",
    "x": 1010.5,
    "y": 477.2,
-   "text": "Gleis (Way 27290877) im Plan an Knoten 1506798079 angebunden, in OSM nicht",
-   "osm": 1506798079,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
+    27256068,
     27290877,
+    27290881,
+    137354588,
     137354593,
     179666244,
+    182403039,
+    509569722,
     1537790492,
     1537790495
    ]
@@ -360,6 +370,22 @@
   },
   {
    "regel": "HT2",
+   "x": 1107.5,
+   "y": 309.2,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    27290877,
+    137354593,
+    137354621,
+    179666244,
+    182403081,
+    396181903,
+    1537790492,
+    1537790495
+   ]
+  },
+  {
+   "regel": "HT2",
    "x": 1141.4,
    "y": 309.2,
    "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -375,22 +401,6 @@
     396181903,
     509569722,
     1537790496
-   ]
-  },
-  {
-   "regel": "HT2",
-   "x": 1107.5,
-   "y": 309.2,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    27290877,
-    137354593,
-    137354621,
-    179666244,
-    182403081,
-    396181903,
-    1537790492,
-    1537790495
    ]
   },
   {
@@ -682,6 +692,15 @@
    "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. L85 im Plan, nicht in OSM",
    "von": "Abgang 230 Delémont (265582333)",
    "nach": "Gl. L85",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1625.0,
+   "y": 479.9,
+   "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 18 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (11911106198)",
+   "nach": "Gl. 18",
    "art": "zusaetzlich"
   },
   {
@@ -1609,6 +1628,15 @@
    "text": "Fahrweg Gl. 18 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
    "von": "Gl. 18",
    "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1657.6,
+   "y": 495.8,
+   "text": "Fahrweg Gl. 18 ↔ Gleisende 1900400004 im Plan, nicht in OSM",
+   "von": "Gl. 18",
+   "nach": "Gleisende 1900400004",
    "art": "zusaetzlich"
   },
   {
@@ -2639,24 +2667,6 @@
   },
   {
    "regel": "HT5",
-   "x": 1125.1,
-   "y": 491.9,
-   "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 510 Basel St. Johann (1390731806) in OSM, fehlt im Plan",
-   "von": "Abgang 500 Sissach (11911106198)",
-   "nach": "Abgang 510 Basel St. Johann (1390731806)",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1125.1,
-   "y": 479.9,
-   "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Abgang 510 Basel St. Johann (42389999) in OSM, fehlt im Plan",
-   "von": "Abgang 500 Sissach (11911106198)",
-   "nach": "Abgang 510 Basel St. Johann (42389999)",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
    "x": 1659.4,
    "y": 377.3,
    "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 10 in OSM, fehlt im Plan",
@@ -2828,33 +2838,6 @@
   },
   {
    "regel": "HT5",
-   "x": 1135.7,
-   "y": 495.8,
-   "text": "Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. B65 in OSM, fehlt im Plan",
-   "von": "Abgang 510 Basel St. Johann (1390731806)",
-   "nach": "Gl. B65",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1122.9,
-   "y": 495.8,
-   "text": "Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. B66 in OSM, fehlt im Plan",
-   "von": "Abgang 510 Basel St. Johann (1390731806)",
-   "nach": "Gl. B66",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1157.8,
-   "y": 507.8,
-   "text": "Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 1900400004 in OSM, fehlt im Plan",
-   "von": "Abgang 510 Basel St. Johann (1390731806)",
-   "nach": "Gleisende 1900400004",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
    "x": 709.2,
    "y": 447.8,
    "text": "Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gleisende 299590075 in OSM, fehlt im Plan",
@@ -2887,33 +2870,6 @@
    "text": "Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Abgang 511 Pratteln (6417965065) in OSM, fehlt im Plan",
    "von": "Abgang 510 Basel St. Johann (42389999)",
    "nach": "Abgang 511 Pratteln (6417965065)",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1135.7,
-   "y": 483.8,
-   "text": "Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. B65 in OSM, fehlt im Plan",
-   "von": "Abgang 510 Basel St. Johann (42389999)",
-   "nach": "Gl. B65",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1122.9,
-   "y": 483.8,
-   "text": "Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gl. B66 in OSM, fehlt im Plan",
-   "von": "Abgang 510 Basel St. Johann (42389999)",
-   "nach": "Gl. B66",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1157.8,
-   "y": 495.8,
-   "text": "Fahrweg Abgang 510 Basel St. Johann (42389999) ↔ Gleisende 1900400004 in OSM, fehlt im Plan",
-   "von": "Abgang 510 Basel St. Johann (42389999)",
-   "nach": "Gleisende 1900400004",
    "art": "fehlt"
   },
   {
@@ -3649,7 +3605,7 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 60/61 Ziele im Plan gefunden, OSM 408, Plan 519",
+   "text": "Fahrwege: 60/61 Ziele im Plan gefunden, OSM 408, Plan 529",
    "ohne_lage": [
     "Gl. 64"
    ]
@@ -3660,8 +3616,8 @@
   "VA1": 7,
   "VA2": 12,
   "VB1": 12,
-  "VB2": 17,
-  "VC1": 7,
+  "VB2": 19,
+  "VC1": 5,
   "VD1": 35,
   "VD2": 1
  }
