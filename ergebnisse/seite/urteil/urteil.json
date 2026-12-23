@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 115 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
  "seit": "9955cc8c",
  "geeicht": [
   "GE",
@@ -36,13 +36,8 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 13,
+   "offen": 9,
    "ungeeicht": 1,
-   "falsch": 0
-  },
-  "region_ne": {
-   "offen": 3,
-   "ungeeicht": 6,
    "falsch": 0
   },
   "region_szu": {
@@ -56,7 +51,7 @@
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 11,
+   "offen": 10,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -66,7 +61,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 22,
+   "offen": 20,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -83,6 +78,11 @@
   "olten": {
    "offen": 6,
    "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region_ne": {
+   "offen": 2,
+   "ungeeicht": 6,
    "falsch": 0
   },
   "solothurn": {
@@ -122,9 +122,9 @@
   },
   "cornaux": {
    "am": "2026-10-15T18:41:03.346Z",
-   "offen": 2,
+   "offen": 1,
    "je_plan": {
-    "region_ne": 2
+    "region_ne": 1
    },
    "falsch": []
   },
@@ -147,7 +147,7 @@
   }
  },
  "plan_geaendert": {
-  "aarau": false,
+  "aarau": true,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -161,12 +161,12 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
+  "region": true,
   "region_mob": false,
-  "region_ne": false,
+  "region_ne": true,
   "region_szu": false,
   "region_vereina": false,
-  "rothrist": false,
+  "rothrist": true,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
@@ -250,7 +250,88 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "region_ne:GE:503:-1552",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px",
+   "x": 502.6,
+   "y": -1552.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:q31m0fj39c6p1jm54tpc",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel q31m: Zweisimmen: Meterspur an 6/7 nicht angebunden",
+   "x": 146.8,
+   "y": -2291.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:u13hvm3y403lpjp18hvb",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel u13h: Zweisimmen: Stumpen Normalspur statt Meterspur?",
+   "x": 133.8,
+   "y": -2286.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:lotw7vnqxq7t51c29rj2",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel lotw: Chamby: Pfeil wäre Stumpen am Perron, andere Seite",
+   "x": -3237.2,
+   "y": 1390.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:l2xynvi8o26xn72mss30",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel l2xy: Chamby: Knubbel-Fortsatz am Abgang Linie 114 (gleiche Stelle wie lotw)",
+   "x": -3237.2,
+   "y": 1390.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:gd0vivn7y4m21oa2pi34",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel gd0v: Giesshübel 717: was ist hier passiert?",
+   "x": 1654.3,
+   "y": -183.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:e045",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel e045: Region Olten Zofingen: Linie von Aarburg (Gleis links) nicht angebunden, Lücke (Eichung T0b, HT8b)",
+   "x": null,
+   "y": null,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:f5qwakg7fpyfcdqew907",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel f5qw: Aarau: Pfeil zeigt auf das Nachbargleis",
+   "x": 3462.8,
+   "y": -525.1,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
   {
    "sperre": "SP3",

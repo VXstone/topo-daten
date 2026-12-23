@@ -49,7 +49,7 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | neuchatel@ne | `perron_nur_gerade` | True | False | Standard aus, hier an | – |
 | neuchatel@repo | `perron_nur_gerade` | True | False | Standard aus, hier an | – |
 | linien_region (MOB, Vereina, SZU) | `perron_teile` | True | False | nur Linien-Regionen an | – |
-| linien_region (MOB, Vereina, SZU) | `pfeil_aussen` | True | False | nur Linien-Regionen an | – |
+| linien_region (MOB, Vereina, SZU) | `pfeil_aussen` | True | None | nur Linien-Regionen an | – |
 | olten@olten | `r28b` | False | True | Standard an, hier aus | – |
 | kerzers@ne | `r28d` | True | False | Standard aus, hier an | – |
 | kerzers@ne/regional_kerzers | `r28d` | True | False | Standard aus, hier an | – |

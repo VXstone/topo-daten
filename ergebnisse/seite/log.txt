@@ -1,7 +1,7 @@
 44 Felder
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
-kappen (REGELN 1.6): 32 Enden ausgerichtet, 5 Enden gekürzt
+kappen (REGELN 1.6): 32 Enden ausgerichtet, 6 Enden gekürzt
 index.html 3719 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 23/57 (Befund < 40 px, ohne G2)
@@ -62,17 +62,20 @@ Hinweis-Abdeckung: 23/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        135.5  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 ✓ zcz3 solothurn                    G7,MQ                     17.5  nicht verbunden
-index.html 3724 KB, 33 Pläne
-Topologie-Inventur: offen 151 (Kreuzungen 43, Gleis auf Gleis 15, Weichen-Orte 5, Fahrwege wie OSM 47, lose Enden 22, Portale 15, Perrons 0), Ausnahmen 1
-index.html 3763 KB, 34 Pläne
+index.html 3726 KB, 33 Pläne
+Topologie-Inventur: offen 143 (Kreuzungen 43, Gleis auf Gleis 14, Weichen-Orte 5, Fahrwege wie OSM 47, lose Enden 15, Portale 15, Perrons 0), Ausnahmen 1
+index.html 3764 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
+region                       veröffentlicht                      1 Stellen  Topologie offen: 20  Zahlen: vermutlich besser; G2 15→14, GP 3→2
+region_ne                    veröffentlicht                      0 Stellen  Fehler? Topologie  G6 3→4, GE 1→0
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)    3 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 zofingen                     bestätigt 2026-11-08                8 Stellen  gleichwertig  
+aarau                        veröffentlicht                      1 Stellen  Topologie offen: 3  Zahlen: vermutlich besser; GP 2→1
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 30 Pläne, 5 geändert {'Topologie offen': 2, 'vermutlich besser': 1, 'gleichwertig': 2}
+Regression: 30 Pläne, 7 geändert {'Topologie offen': 4, 'vermutlich besser': 1, 'gleichwertig': 2}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333

@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
+Topologie offen 115 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 8; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -8,6 +8,17 @@ Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 |---|---|---|
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
+
+## Behoben gegen veröffentlicht: 8
+
+- region_ne GE (502.6, -1552.2) Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px
+- region_mob Pin (146.8, -2291.7) Hinweis Daniel q31m: Zweisimmen: Meterspur an 6/7 nicht angebunden
+- region_mob Pin (133.8, -2286.4) Hinweis Daniel u13h: Zweisimmen: Stumpen Normalspur statt Meterspur?
+- region_mob Pin (-3237.2, 1390.0) Hinweis Daniel lotw: Chamby: Pfeil wäre Stumpen am Perron, andere Seite
+- region_mob Pin (-3237.2, 1390.0) Hinweis Daniel l2xy: Chamby: Knubbel-Fortsatz am Abgang Linie 114 (gleiche Stelle wie lotw)
+- szu__zurich_giesshubel Pin (1654.3, -183.5) Hinweis Daniel gd0v: Giesshübel 717: was ist hier passiert?
+- region Pin (None, None) Hinweis Daniel e045: Region Olten Zofingen: Linie von Aarburg (Gleis links) nicht angebunden, Lücke (Eichung T
+- region Pin (3462.8, -525.1) Hinweis Daniel f5qw: Aarau: Pfeil zeigt auf das Nachbargleis
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -24,7 +35,7 @@ Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | Bahnhof | Abnahme | offen | in Plänen | falsch neu |
 |---|---|---|---|---|
 | concise | 2026-10-20 | 1 | region_ne 1 | 0 |
-| cornaux | 2026-10-15 | 2 | region_ne 2 | 0 |
+| cornaux | 2026-10-15 | 1 | region_ne 1 | 0 |
 | rothrist | 2026-10-29 | 3 | rothrist 1, region 2 | 0 |
 | thun | 2026-10-15 | 2 | thun 2 | 0 |
 
@@ -33,18 +44,18 @@ Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 23 | 1 | 0 |
-| region | 22 | 2 | 0 |
+| region | 20 | 2 | 0 |
 | bern | 15 | 4 | 0 |
-| region_mob | 13 | 1 | 0 |
-| szu__zurich_giesshubel | 11 | 0 | 0 |
 | region_szu | 10 | 0 | 0 |
+| szu__zurich_giesshubel | 10 | 0 | 0 |
+| region_mob | 9 | 1 | 0 |
 | olten | 6 | 0 | 0 |
 | konolfingen | 5 | 0 | 0 |
 | solothurn | 5 | 0 | 0 |
-| region_ne | 3 | 6 | 0 |
 | aarau | 3 | 2 | 0 |
 | region_vereina | 2 | 1 | 0 |
 | thun | 2 | 0 | 0 |
+| region_ne | 2 | 6 | 0 |
 | rothrist | 1 | 3 | 0 |
 | mob__montreux | 1 | 0 | 0 |
 | mob__zweisimmen | 1 | 0 | 0 |
