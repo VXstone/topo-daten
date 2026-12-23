@@ -3,7 +3,7 @@
  "befunde": [
   {
    "regel": "T10",
-   "x": 877.2,
+   "x": 882.8,
    "y": 110.0,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 52284742,
@@ -11,7 +11,7 @@
   },
   {
    "regel": "T10",
-   "x": 498.3,
+   "x": 503.2,
    "y": 503.6,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 248 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 64778452,
@@ -19,7 +19,7 @@
   },
   {
    "regel": "T10",
-   "x": 799.0,
+   "x": 803.9,
    "y": 122.0,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 65596799,
@@ -27,7 +27,7 @@
   },
   {
    "regel": "T10",
-   "x": 558.7,
+   "x": 563.5,
    "y": 719.6,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 957 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 194068988,
@@ -35,19 +35,19 @@
   },
   {
    "regel": "D11",
-   "x": 886.9,
+   "x": 891.8,
    "y": 158.0,
    "text": "Gleisnummer 12 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
   },
   {
    "regel": "D11",
-   "x": 886.9,
+   "x": 891.8,
    "y": 302.0,
    "text": "Gleisnummer 9 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
   },
   {
    "regel": "D11",
-   "x": 886.9,
+   "x": 891.8,
    "y": 206.0,
    "text": "Gleisnummer 10 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
   },
@@ -82,120 +82,112 @@
    "text": "OSM-Perron ref 50 hat keine gleichnamige Gleisnummer im Plan"
   },
   {
-   "regel": "Z2",
-   "x": 241.7,
-   "y": 174.2,
-   "text": "Abgang Linie 220 ohne Richtungsort",
-   "way": 52284741
-  },
-  {
-   "regel": "Z2",
-   "x": 237.2,
-   "y": 182.0,
-   "text": "Abgang Linie 220 ohne Richtungsort",
-   "way": 56651949
-  },
-  {
    "regel": "W2",
-   "x": 642.4,
+   "x": 647.3,
    "y": 443.6,
    "text": "S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
-   "x": 1392.0,
+   "x": 1396.9,
    "y": 402.8,
    "text": "S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
-   "x": 1704.9,
+   "x": 1709.7,
    "y": 218.0,
    "text": "S-Kurve in der Mitte unter 90° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
-   "x": 1229.5,
+   "x": 1234.4,
    "y": 194.0,
    "text": "S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
-   "x": 1008.3,
+   "x": 1013.1,
    "y": 378.8,
    "text": "S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
-   "x": 2023.0,
+   "x": 2027.9,
    "y": 378.8,
    "text": "S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
-   "x": 1406.8,
+   "x": 1411.7,
    "y": 647.6,
    "text": "S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
-   "x": 963.2,
+   "x": 968.0,
    "y": 734.3,
    "text": "Gleisstück unter 91° (nur 0° und 60° erlaubt)"
   },
   {
    "regel": "W2",
-   "x": 1007.5,
-   "y": 737.9,
-   "text": "Gleisstück unter 94° (nur 0° und 60° erlaubt)"
+   "x": 1006.9,
+   "y": 738.5,
+   "text": "Gleisstück unter 97° (nur 0° und 60° erlaubt)"
   },
   {
    "regel": "W2",
-   "x": 786.5,
+   "x": 791.3,
    "y": 146.0,
    "text": "Gleisstück unter 153° (nur 0° und 60° erlaubt)"
   },
   {
    "regel": "F2",
-   "x": 994.0,
+   "x": 998.8,
    "y": 503.6,
    "text": "Knick um 180° ohne Weiche (mehr als 60°)"
   },
   {
+   "regel": "F2",
+   "x": 1007.5,
+   "y": 733.5,
+   "text": "Knick um 83° ohne Weiche (mehr als 60°)"
+  },
+  {
    "regel": "W1",
-   "x": 963.2,
+   "x": 968.0,
    "y": 734.3,
    "text": "Gleisstück unter 91° (steiler als 60°), 10 px"
   },
   {
    "regel": "W1",
-   "x": 962.8,
+   "x": 967.7,
    "y": 733.0,
    "text": "Gleisstück unter 91° (steiler als 60°), 8 px"
   },
   {
    "regel": "W1",
-   "x": 1007.5,
-   "y": 737.9,
-   "text": "Gleisstück unter 94° (steiler als 60°), 12 px"
+   "x": 1006.9,
+   "y": 738.5,
+   "text": "Gleisstück unter 97° (steiler als 60°), 10 px"
   },
   {
    "regel": "A1",
-   "x": 512.9,
+   "x": 517.8,
    "y": 551.6,
    "text": "zwei Gleise nur 8.9 px auseinander über 105 px (Grenze 9.6 px)"
   },
   {
    "regel": "A1",
-   "x": 1811.2,
+   "x": 1816.1,
    "y": 241.4,
    "text": "zwei Gleise nur 9.5 px auseinander über 123 px (Grenze 9.6 px)"
   },
   {
    "regel": "A1",
-   "x": 1003.5,
+   "x": 1006.3,
    "y": 719.6,
-   "text": "zwei Gleise nur 9.6 px auseinander über 16 px (Grenze 20 px)"
+   "text": "zwei Gleise nur 9.6 px auseinander über 14 px (Grenze 20 px)"
   }
  ],
  "durchfahrgleise": [
