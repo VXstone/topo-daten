@@ -168,7 +168,7 @@
    "status": "in Arbeit",
    "daniel": "29.11.2026",
    "ziel": "Inventur nach Fehlerart abbauen (Kreuzungen, lose Enden, Gleis auf Gleis, Weichen-Orte, Fahrwege) – je Fehlerart eine Code-Regel für alle Pläne, nicht Ort für Ort; dabei die Overrides der Fehlerart abbauen: Layout-Einträge bekommen die Fehlerart als Grund, Schalter, die nur an 1–3 Orten wirken, werden zuerst gestrichen und im Kern gelöst (Daniel 6.12.2026)",
-   "fertig_wenn": "Inventur leer oder jede Stelle von Daniel als Ausnahme bestätigt; je Fehlerart erst fertig, wenn die Overrides/Handlinien, die sie geflickt haben, gelöscht sind und die Prüfung grün bleibt; jeder Bericht nennt oben die Kennzahlen (Stand 6.12.: sperren_basis Handlinien 147, Override-Schlüssel 372, nur-hier-Schalter 62; overrides_liste Geometrie 177, Schalter 325, Typvorlage 125, Ortswissen 230 bleibt; Achsen-Dateien 69, Warp-Dateien 77) (Daniel 6.12.2026)",
+   "fertig_wenn": "Inventur ohne die Stellen der Bahnhofpläne Basel und Bern leer oder jede Stelle von Daniel als Ausnahme bestätigt (Daniel 23.12.2026 21:05: Basel/Bern → Schritt BB1, ihre Stellen bleiben in der Inventur); je Fehlerart erst fertig, wenn die Overrides/Handlinien, die sie geflickt haben, gelöscht sind und die Prüfung grün bleibt; jeder Bericht nennt oben die Kennzahlen (Stand 6.12.: sperren_basis Handlinien 147, Override-Schlüssel 372, nur-hier-Schalter 62; overrides_liste Geometrie 177, Schalter 325, Typvorlage 125, Ortswissen 230 bleibt; Achsen-Dateien 69, Warp-Dateien 77) (Daniel 6.12.2026)",
    "plaene": [
     "*"
    ],
@@ -217,6 +217,18 @@
    "fertig_wenn": "Vorschlag Claude, vor dem Start mit Daniel klären: Regionalplan im Umfang P0T2 gezeichnet, Topologie-Befunde 0 oder bestätigte Ausnahme",
    "plaene": [
     "region*"
+   ]
+  },
+  {
+   "nr": "BB1",
+   "titel": "Basel und Bern: Topologiefehler der Bahnhofpläne abbauen",
+   "status": "offen",
+   "daniel": "23.12.2026 21:05",
+   "ziel": "Die in T0 zur Seite gelegten Inventurstellen der Bahnhofpläne Basel und Bern abbauen (Stand v228: Bern 26, Basel 24 von 169); nach RG1 und RG2",
+   "fertig_wenn": "Inventur auch für Basel und Bern leer oder jede Stelle von Daniel als Ausnahme bestätigt",
+   "plaene": [
+    "basel",
+    "bern"
    ]
   }
  ],
