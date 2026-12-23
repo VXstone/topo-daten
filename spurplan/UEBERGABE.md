@@ -231,3 +231,11 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Urteil: offen 160 → 141, behoben 20. «Falsch 1» (Giesshübel 555.6/29.1) gab es schon in v227. Sperren SP2 Basel (GS 21 → 22 an 1716/424, Kreuzung war schon da; HT2) und Bern (HT1), SP3 Olten wie bisher; Daniel hat mit diesem Stand freigegeben. Prüfstand gleich wie v227. Pins s7t0 und 0fpo «behoben» v228. Danach alle offenen Pins am Plan v228 angeschaut: h4tg, opsf, xke0, 0bw9, t6x0, obvp «behoben»; Doppel verknüpft (klgm/lhm4, 7ala/aa20, lotw/l2xy, q31m/u13h, cq8y/qdtv, c3s3/ji58), bleiben offen.
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
+
+### 23.12.2026 – T0 Chat 18: Lose Enden, Ursache D (Meterspur) (Code 4a2448a, 412d785, 9b989b0; ergebnisse 9955cc8c, Seite v229 am 23.12. 22:12)
+- Meterspur ohne «bezug» im Override kommt aus der Topologie (REGELN 2.12, `_ms_netz`): Bern RBS mit Gl. 21–24, allen Weichen und Prellböcken; Solothurn Gl. 9/10 beidseits verbunden, 9 liegt nach OSM oben; asm nach links. Handangaben `bezug`/`ebenen` gelöscht. Ins (`bezug`) byte-gleich.
+- Solothurn RBS: 30 OSM-Gleisstücke (yard) fehlten in `solothurn_meter.json` (Hinweis Daniel 23.12. 21:00), nachgetragen; Depot als drei Pfeile.
+- Gegen v228 ändern nur Bern und Solothurn, dort nur die Meterspur. Lose Enden Bern 7 → 2, Solothurn 5 → 0. Urteil: offen 141 → 123, behoben 19, neu falsch 0, 1 neuer Pin (obvq, Solothurn Gl. 3 – von Daniel, nicht vom Code); Sperre nur SP3 Olten wie bisher. Bern-Freigabe Daniel 23.12. 19:12, Solothurn ist nicht abgenommen.
+- Pins 1z5a, uyue, 1mgf «behoben» v229; e080 aus der Inventur.
+- Falle: Weichenrundung höchstens 5 px auf dem Gegengleis, sonst zählt G0 «Gleis auf Gleis» (> 12 px). hauptgleis.py meldet das nicht, grundpruefung.py auch lokal laufen lassen.
+- Nächster Teil (Vorschlag): Rest von Ursache A (Pfeile je Weiche, Überstand am Pfeil, Pfeil auf Nachbargleis).
