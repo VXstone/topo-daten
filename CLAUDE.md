@@ -17,6 +17,7 @@
    sondern kommt als Zeile in die Inventur-Liste. Keine Code-Änderung darf eine Variante wählen, die Topologie verschlechtert.
    Welche Schritte vor T0 laufen dürfen, steht seit 4.12. nur in `spurplan/schritte.json` (Daniel 4.12. 21:40: V2a, R5d, ID1c, dann T0).
    Seit 23.12. zählen die Stellen der Bahnhofpläne Basel und Bern nicht für das Ende von T0 (Daniel, Schritt BB1); sie bleiben in der Inventur.
+   Nicht aktiv jagen, aber auch nicht ignorieren: Regeln aus T0 gelten dort weiter, und was dabei besser wird, ist willkommen.
 7. **Kein Ausufern (Daniel 4.12. 21:30, nach R5→R5b/c/d):** Neue Schritte legt nur Daniel an; ein Rest aus einem Schritt wird eine
    Zeile in der Inventur oder in IDEEN_REVIEW.md, nie «Schritt Xb». Braucht ein Schritt eine Ausnahme, einen neuen Schalter, eine Änderung
    an einem Plan ausserhalb seiner Liste oder wird eine Prüfung schlechter: **anhalten und Daniel fragen, bevor Code entsteht oder gepusht

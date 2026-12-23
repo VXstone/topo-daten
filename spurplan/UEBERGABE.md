@@ -118,7 +118,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - [ ] **RG2 Region Killwangen wieder aufnehmen** (Daniel 23.12., «bei Gelegenheit») – Umfang wie P0T2 (bis Mägenwil, Baden, Würenlos). Nach RG1.
   Mit dem normalen Kern, der Pilot bleibt zurückgestellt.
 - [ ] **BB1 Basel und Bern: Topologiefehler abbauen** (Daniel 23.12.) – die in T0 zur Seite gelegten Stellen der zwei Bahnhofpläne
-  (v228: Bern 26, Basel 24). Sie bleiben in der Inventur; allgemeine Regeln aus T0 wirken dort weiter, nur ihre Sonderfälle warten. Nach RG2.
+  (v228: Bern 26, Basel 24). Sie bleiben in der Inventur; nicht aktiv jagen, aber nicht ignorieren: allgemeine Regeln aus T0 wirken dort
+  weiter und dürfen sie verbessern, nur ihre Sonderfälle warten. Nach RG2.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
