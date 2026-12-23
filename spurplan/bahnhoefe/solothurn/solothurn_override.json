@@ -5,22 +5,13 @@
   "gruppen": [
    {
     "operator": "RBS",
-    "bezug": "10",
-    "ebenen": [
-     "10",
-     "9"
-    ],
     "ziel": "Bern (RBS)"
    },
    {
     "operator": "asm",
-    "bezug": "21",
-    "ebenen": [
-     "21"
-    ],
     "ziel": "Langenthal (asm)"
    }
   ]
  },
- "_meterspur": "RBS (Gleise 9/10, nach Bern) südlich und asm (Gleis 21, nach Langenthal) nördlich: zwei Meterspur-Gruppen, schematisch auf Ebenen (meterspur_cfg.gruppen/ebenen, 26.10.2026)"
+ "_meterspur": "RBS (Gleise 9/10, nach Bern) südlich und asm (Gleis 21, nach Langenthal) nördlich: zwei Meterspur-Gruppen; Ebenen, Weichen und Abgänge aus der Topologie (REGELN 2.12, 23.12.2026)"
 }

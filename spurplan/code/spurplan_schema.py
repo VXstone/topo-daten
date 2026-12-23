@@ -5860,104 +5860,197 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         for i_, t_, sd_, _ in _msd: print("MS", i_, t_.get("railway:track_ref"), [(round(a), round(b)) for a, b in sd_])
     # Mehrere Meterspur-Gruppen (Solothurn 26.10.2026: RBS südlich, asm nördlich): meterspur_cfg {"gruppen": [{…, "operator": "RBS"}, …]};
     # jede Gruppe hat ihr Bezugsgleis und liegt auf ihrer Seite der Normalspur. Ohne «gruppen» wie bisher eine Gruppe.
-    def _ms_ebenen(_msd, _ms_cfg, _oben, _y0):
-        """Meterspur schematisch auf Ebenen (Solothurn RBS/asm 26.10.2026): Gleise mit Nummer (cfg «ebenen», erste =
-        Bezugsgleis) waagrecht je eine Ebene, von der Normalspur weg; Verbindungen ohne Nummer unter 60° zwischen den
-        Ebenen; was den Bahnhof verlässt, als Abgang unter 60° mit Pfeil und Ziel; Abstellgleise dünn auf der Ebene."""
+    def _ms_netz(_msd, _ms_cfg, _oben, _y0):
+        """Meterspur ohne «bezug» schematisch aus der Topologie (REGELN 2.12; T0 lose Enden D, 23.12.2026): jedes Gleis mit
+        Nummer eine Ebene in der Reihenfolge, wie die Gleise liegen; Weichen in der Reihenfolge der Strecke auf den Ebenen,
+        Verbindungen unter 60°; Gleisende = Prellbock; was den Bahnhof verlässt = Pfeil mit Ziel, auf der Seite, auf der
+        es ihn wirklich verlässt (quer weg: 60° von der Normalspur weg, sonst gerade weiter). False: kein Gleis mit Nummer."""
         global MS_LEG, MS_YMAX
-        sgn = -1 if _oben else 1; L_ = CFG["lane_px"]; T60 = math.tan(math.radians(60))
-        ebn = [str(e_) for e_ in _ms_cfg["ebenen"]]
-        ye = {r_: _y0 + sgn * L_ * k_ for k_, r_ in enumerate(ebn)}
-        s_lo, s_hi = CFG["s_min"], CFG["s_max"]
-        auf = {}                                   # Knoten -> (Ebene, s) der nummerierten Gleise
-        dick, duenn, txt = [], [], []
-        for i_, t_, sd_, nn_ in _msd:
-            r_ = t_.get("railway:track_ref")
-            if r_ not in ye: continue
-            ss_ = [min(max(a_, s_lo), s_hi) for a_, _ in sd_]
-            for (a_, _), m_ in zip(sd_, nn_): auf[m_] = (r_, min(max(a_, s_lo), s_hi))
-            (dick if t_.get("service") is None else duenn).append([(X(min(ss_)), ye[r_]), (X(max(ss_)), ye[r_])])
-        # übrige Ways zu Ketten (gemeinsame Endknoten), je Kette: Anschlüsse an Ebenen und freie Enden
-        rest = [(i_, t_, sd_, nn_) for i_, t_, sd_, nn_ in _msd if t_.get("railway:track_ref") not in ye]
-        par = {i_: i_ for i_, *_ in rest}
-        def fnd(a):
-            while par[a] != a: a = par[a]
-            return a
-        endn = collections.defaultdict(list)
-        for i_, t_, sd_, nn_ in rest: endn[nn_[0]].append(i_); endn[nn_[-1]].append(i_)
-        for n_, ids_ in endn.items():
-            if n_ in auf: continue
-            for j_ in ids_[1:]: par[fnd(j_)] = fnd(ids_[0])
-        kom = collections.defaultdict(list)
-        for w_ in rest: kom[fnd(w_[0])].append(w_)
-        for ws_ in kom.values():
-            deg = collections.Counter(n_ for _, _, _, nn_ in ws_ for n_ in (nn_[0], nn_[-1]))
-            pos_ = {n_: p_ for _, _, sd_, nn_ in ws_ for n_, p_ in zip(nn_, sd_)}
-            an = [n_ for n_ in deg if n_ in auf] + [n_ for _, _, _, nn_ in ws_ for n_ in nn_[1:-1] if n_ in auf]
-            frei = [n_ for n_, c_ in deg.items() if c_ == 1 and n_ not in auf]
-            neben = all(t_.get("service") for _, t_, _, _ in ws_)
-            if len(set(auf[n_][0] for n_ in an)) >= 2:          # Verbindung zwischen zwei Ebenen
-                a_, b_ = sorted(an[:2], key=lambda n_: auf[n_][1])
-                (ra, sa), (rb, sb) = auf[a_], auf[b_]
-                xa, xb = X(sa), X(sb); ya, yb = ye[ra], ye[rb]
-                if xb - xa < abs(yb - ya) / T60: xa = xb - abs(yb - ya) / T60
-                (duenn if neben else dick).append([(xa, ya), (xb - abs(yb - ya) / T60, ya), (xb, yb)] if xb - abs(yb - ya) / T60 > xa + 1 else [(xa, ya), (xb, yb)])
-            elif an and frei:
-                a_ = an[0]; r_, sa = auf[a_]; f_ = max(frei, key=lambda n_: abs(pos_[n_][1] - pos_.get(a_, (sa, 0))[1]))
-                sf, df = pos_[f_]
-                draussen = not (s_lo <= sf <= s_hi) or abs(df - pos_.get(a_, (sa, df))[1]) > _ms_cfg.get("d_max", 40)
-                if draussen and not neben:                  # Abgang: unter 60° von der Normalspur weg, Pfeil und Ziel
-                    dx_ = 1 if sf >= sa else -1; Lr = L_ * _ms_cfg.get("ausfahrt_len", 1.6)
-                    x0_, y0_ = X(sa), ye[r_]; x2, y2 = x0_ + dx_ * Lr / T60, y0_ + sgn * Lr
-                    dick.append([(x0_ - dx_ * 8, y0_), (x0_, y0_), (x2, y2)])
-                    ux, uy = dx_ * 0.5, sgn * math.sqrt(3) / 2
-                    out.append(f'<path d="M{x2 + ux * 9:.1f},{y2 + uy * 9:.1f}L{x2 - uy * 4:.1f},{y2 + ux * 4:.1f}L{x2 + uy * 4:.1f},{y2 - ux * 4:.1f}Z" fill="{MS_COL}" stroke="none"/>')
-                    for k_, z_ in enumerate(str(_ms_cfg.get("ziel", "")).split("|")):
-                        if z_: txt.append(f'<text x="{x2 + dx_ * 14:.1f}" y="{y2 + (22 if sgn > 0 else -8) + 24 * k_:.1f}" font-size="20" text-anchor="{"start" if dx_ > 0 else "end"}" fill="{MS_COL}">{z_}</text>')
-                elif not draussen:                          # Abstell- oder Stumpengleis auf der Ebene weiter
-                    (duenn if neben else dick).append([(X(sa), ye[r_]), (X(min(max(sf, s_lo), s_hi)), ye[r_])])
-        if dick or duenn:
-            MS_LEG = True
-            _yy = [p_[1] for q_ in dick + duenn for p_ in q_] + [float(v) + 8 for t_ in txt for v in re.findall(r' y="(-?[\d.]+)"', t_)]
-            MS_YMAX = max([MS_YMAX or -1e9] + _yy)
-            if duenn: out.append(f'<path d="{" ".join(_rund(q_, 6.0) for q_ in duenn)}" stroke="{MS_COL}" stroke-width="1.6"/>')
-            if dick: out.append(f'<path d="{" ".join(_rund(q_, 6.0) for q_ in dick)}" stroke="{MS_COL}" stroke-width="3.6"/>')
-        # Perrons (OSM) neben den Meterspurgleisen, Gleisnummern in der Perronmitte
-        ref_sd = {r_: [p_ for i_, t_, sd_, _ in _msd if t_.get("railway:track_ref") == r_ for p_ in sd_] for r_ in ebn}
-        pm = {}
+        L_ = CFG["lane_px"]; T60 = math.tan(math.radians(60)); DX = L_ / T60; GAP = 16.0
+        lang = lambda q_: sum(math.dist(a_, b_) for a_, b_ in zip(q_, q_[1:]))
+        ref_ = lambda t_: t_.get("railway:track_ref")
+        pos_ = {n_: p_ for _, _, sd_, nn_ in _msd for n_, p_ in zip(nn_, sd_)}
+        # Graph: Knoten = Weiche, Gleisende, Wechsel der Gleisnummer; dazwischen eine Kante je Gleis
+        an = collections.defaultdict(list)                   # Knoten -> Teilstücke (Nummer, neben, Knotenfolge)
+        gem = collections.Counter(n_ for _, _, _, nn_ in _msd for n_ in set(nn_))
+        for _, t_, _, nn_ in _msd:
+            i0 = 0
+            for i_ in range(1, len(nn_)):
+                if i_ == len(nn_) - 1 or gem[nn_[i_]] > 1:
+                    st_ = (ref_(t_), t_.get("service") is not None, tuple(nn_[i0:i_ + 1])); i0 = i_
+                    an[st_[2][0]].append(st_); an[st_[2][-1]].append(st_)
+        kn = {n_ for n_, l_ in an.items() if len(l_) != 2 or l_[0][0] != l_[1][0] or l_[0][1] != l_[1][1]}
+        K = []; weg_ = set()                                 # Kanten: [a, b, Nummer, neben, Punkte von a nach b]
+        for n_ in sorted(kn):
+            for st_ in an[n_]:
+                if st_ in weg_: continue
+                q_ = []; c_ = n_; s2 = st_
+                while True:
+                    weg_.add(s2); f_ = s2[2] if s2[2][0] == c_ else s2[2][::-1]
+                    q_ += [pos_[m_] for m_ in f_[1 if q_ else 0:]]; c_ = f_[-1]
+                    if c_ in kn: break
+                    s2 = next(x_ for x_ in an[c_] if x_ != s2)
+                K.append([n_, c_, st_[0], st_[1], q_])
+        # nur, was mit einem nummerierten Gleis zusammenhängt
+        da = {n_ for k_ in K if k_[2] for n_ in k_[:2]}
+        while True:
+            neu_ = {n_ for k_ in K if k_[0] in da or k_[1] in da for n_ in k_[:2]} - da
+            if not neu_: break
+            da |= neu_
+        K = [k_ for k_ in K if k_[0] in da and k_[1] in da and k_[0] != k_[1]]
+        NR = [k_ for k_ in K if k_[2]]
+        if not NR: return False
+        grad = collections.Counter(n_ for k_ in K for n_ in k_[:2])
+        d0 = float(np.median([p_[1] for k_ in NR for p_ in k_[4]]))
+        def _ab(k_, n_):                                      # n_ = freies Ende der Kante k_, das den Bahnhof verlässt
+            return grad[n_] == 1 and not k_[2] and not k_[3] and \
+                (not CFG["s_min"] <= pos_[n_][0] <= CFG["s_max"] or abs(pos_[n_][1] - d0) > _ms_cfg.get("d_max", 40))
+        AB = {n_: k_ for k_ in K for n_ in k_[:2] if _ab(k_, n_)}
+        # Längsrichtung = Richtung der nummerierten Gleise; stehen sie quer zur Normalspur (Bern RBS), zeigt sie zum Abgang
+        ex = ey = 0.0
+        for k_ in NR:
+            (ax, ay), (bx, by) = k_[4][0], k_[4][-1]; v_ = -1 if (bx - ax) * ex + (by - ay) * ey < 0 or (not ex and not ey and bx < ax) else 1
+            ex += v_ * (bx - ax); ey += v_ * (by - ay)
+        l_ = math.hypot(ex, ey) or 1.0; ex, ey = ex / l_, ey / l_
+        if ex < 0: ex, ey = -ex, -ey
+        if ex < 0.7 and AB:
+            m_ = [float(np.mean([pos_[n_][i_] for n_ in AB]) - np.mean([p_[i_] for k_ in NR for p_ in k_[4]])) for i_ in (0, 1)]
+            if (m_[0] * ex + m_[1] * ey) * m_[0] < 0: ex, ey = -ex, -ey
+        U = {n_: pos_[n_][0] * ex + pos_[n_][1] * ey for n_ in da}
+        quer = lambda q_: float(np.mean([-p_[0] * ey + p_[1] * ex for p_ in q_]))
+        refs = sorted({k_[2] for k_ in NR}, key=lambda r_: -np.mean([quer(k_[4]) for k_ in NR if k_[2] == r_]))      # oben zuerst
+        y0_ = _y0 - (L_ * (len(refs) - 1) if _oben else 0); YE = {i_: y0_ + L_ * i_ for i_ in range(len(refs))}
+        eb = {r_: i_ for i_, r_ in enumerate(refs)}
+        # Perrons (OSM) am Gleis; ihre Länge bestimmt das gerade Stück in der Mitte
+        PF = []
         for e in PLAT:
             pp_ = [project(xy(g)) for g in e["geometry"]]
-            sm_ = float(np.mean([a_ for a_, _ in pp_])); dm_ = float(np.mean([b_ for _, b_ in pp_]))
-            nah = []
-            for r_, q_ in ref_sd.items():
-                if not q_: continue
-                qs = sorted(q_); dr_ = float(np.interp(sm_, [a_ for a_, _ in qs], [b_ for _, b_ in qs]))
-                if abs(dm_ - dr_) < 12 and min(a_ for a_, _ in qs) - 30 <= sm_ <= max(a_ for a_, _ in qs) + 30: nah.append((r_, dm_ - dr_))
-            if not nah: continue
-            if len(nah) >= 2: yb_ = (ye[nah[0][0]] + ye[nah[1][0]]) / 2
-            else: yb_ = ye[nah[0][0]] + (11 if (nah[0][1] < 0) == _oben else -11)
-            xm_ = X(min(max(sm_, s_lo), s_hi)); w_ = min(CFG.get("perron_px", 110) or 110, abs(X(max(a_ for a_, _ in pp_)) - X(min(a_ for a_, _ in pp_))))
-            txt.insert(0, f'<rect x="{xm_ - w_ / 2:.1f}" y="{yb_ - 4:.1f}" width="{w_:.1f}" height="8" rx="1.5" fill="{MS_COL}"/>')
-            for r_, _ in nah: pm[r_] = xm_
-        for r_ in ebn:
-            if not ref_sd.get(r_): continue
-            xm_ = pm.get(r_, X(min(max(float(np.median([a_ for a_, _ in ref_sd[r_]])), s_lo), s_hi)))
-            txt.append(f'<rect x="{xm_ - 13:.1f}" y="{ye[r_] - 8:.1f}" width="26" height="16" fill="#fff" stroke="none"/>'
-                       f'<text x="{xm_:.1f}" y="{ye[r_] + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{MS_COL}">{r_}</text>')
+            pu = [a_ * ex + b_ * ey for a_, b_ in pp_]; mq = quer(pp_); mu = float(np.mean(pu)); nah = []
+            for r_ in refs:
+                qs = sorted((a_ * ex + b_ * ey, -a_ * ey + b_ * ex) for k_ in NR if k_[2] == r_ for a_, b_ in k_[4])
+                dq = mq - float(np.interp(mu, [a_ for a_, _ in qs], [b_ for _, b_ in qs]))
+                if abs(dq) < 12 and qs[0][0] - 30 <= mu <= qs[-1][0] + 30: nah.append((abs(dq), eb[r_], dq))
+            if nah: PF.append(([(i_, dq) for _, i_, dq in sorted(nah)[:2]], min(CFG.get("perron_px", 110) or 110, max(pu) - min(pu))))
+        HP = max([w_ for _, w_ in PF] + [40.0]) / 2 + 8; um = float(np.mean([(U[k_[0]] + U[k_[1]]) / 2 for k_ in NR]))
+        xm = X(min(max(float(np.mean([p_[0] for k_ in NR for p_ in (k_[4][0], k_[4][-1])])), CFG["s_min"]), CFG["s_max"]))
+        # Abgang quer (Sehne über 150/225/300 m mehr als 30° zur Achse der Normalspur, REGELN 2.6/2.15) oder gerade weiter
+        def _quer_weg(n_):
+            k_ = AB[n_]; q_ = k_[4] if k_[1] == n_ else k_[4][::-1]
+            Z_ = [next((p_ for p_ in q_ if math.dist(p_, q_[0]) >= m_), q_[-1]) for m_ in (150, 225, 300)]
+            return any(abs(z_[1] - q_[0][1]) > abs(z_[0] - q_[0][0]) * math.tan(math.radians(30)) for z_ in Z_)
+        dick, duenn, pfeile, txt, prell = [], [], [], [], []
+        mitte = (len(refs) - 1) / 2
+        # Bahnhofkopf (links -1, rechts 1) je Knoten und Weglänge nach aussen, vom Ende der nummerierten Gleise her
+        SG = {n_: (1 if U[n_] > um else -1) for k_ in NR for n_ in k_[:2]}; D = {n_: abs(U[n_] - um) for n_ in SG}
+        for _ in da:
+            for k_ in K:
+                if k_[2]: continue
+                for a_, b_ in (k_[:2], k_[1::-1]):
+                    if a_ in D and D[a_] + lang(k_[4]) < D.get(b_, 1e9) - 0.01 and SG.get(b_, SG[a_]) == SG[a_]:
+                        D[b_] = D[a_] + lang(k_[4]); SG[b_] = SG[a_]
+        for sg_ in (-1, 1):                                   # linker und rechter Bahnhofkopf, je von den Perrons nach aussen
+            Kn = [n_ for n_ in da if SG.get(n_) == sg_]
+            Kn = sorted((n_ for n_ in Kn if n_ in D), key=lambda n_: (D[n_], str(n_)))
+            rang = {n_: i_ for i_, n_ in enumerate(Kn)}
+            inn = {n_: [k_ for k_ in K if n_ in k_[:2] and rang.get(k_[0] if k_[1] == n_ else k_[1], -1 if k_[2] else 1e9) < rang[n_]] for n_ in Kn}
+            aus = {n_: [k_ for k_ in K if n_ in k_[:2] and k_ not in inn[n_]] for n_ in Kn}
+            gegen = lambda k_, n_: k_[0] if k_[1] == n_ else k_[1]
+            quer_ = any(n_ in AB and _quer_weg(n_) for n_ in Kn)
+            LA = {}; FORT = {}; FORT_IN = {}                                # Ebene je Knoten; Kante, die auf der Ebene des inneren Knotens weiterläuft
+            for n_ in Kn:
+                w_ = []
+                for i_, k_ in enumerate(inn[n_]):
+                    a_ = gegen(k_, n_)
+                    if a_ in LA and k_[2] is None:
+                        if a_ in FORT: continue
+                        e_ = LA[a_]; frei = len([x_ for x_ in aus[a_] if x_ is not FORT.get(a_)])
+                    elif k_[2]: e_, frei = eb[k_[2]], 1
+                    else: continue
+                    w_.append((frei, (-e_ if not _oben else e_) if quer_ else abs(e_ - mitte), i_, e_, a_, k_))
+                if w_:
+                    _, _, _, LA[n_], a_, k_ = min(w_, key=lambda t_: t_[:3])
+                    if a_ in LA: FORT[a_] = k_
+                    FORT_IN[n_] = k_
+                elif inn[n_]: LA[n_] = LA[gegen(inn[n_][0], n_)]
+                else: LA[n_] = 0
+            # Längslage: Mindestabstände auf der Ebene; Spurwechsel genau unter 60°
+            x_ = {}
+            for _ in range(60):
+                alt_ = dict(x_); last = {}
+                for n_ in Kn:
+                    if n_ in AB: continue
+                    e_ = LA[n_]; v_ = max(x_.get(n_, 0), last.get(e_, HP) + (GAP if e_ in last else 0))
+                    for k_ in inn[n_]:
+                        a_ = gegen(k_, n_); g_ = eb[k_[2]] if k_[2] and a_ not in LA else LA.get(a_)
+                        if g_ is None: continue
+                        dl = abs(g_ - e_) * DX
+                        v_ = max(v_, (x_[a_] if a_ in x_ else HP + 4) + (dl if dl else GAP if a_ in x_ else 0))
+                        if dl and a_ in x_ and a_ in FORT and FORT[a_] is not k_: x_[a_] = max(x_[a_], v_ - dl)
+                    if grad[n_] == 1 and n_ not in AB and inn[n_] and gegen(inn[n_][0], n_) in LA: v_ = max(v_, x_[gegen(inn[n_][0], n_)] + 60)
+                    x_[n_] = v_; last[e_] = v_
+                if x_ == alt_: break
+            xr = lambda v_: xm + sg_ * v_
+            ende = max([HP] + list(x_.values()))
+            LI = []                                           # Linien vom inneren zum äusseren Knoten: [innen, aussen, Kante, Punkte]
+            for n_ in Kn:
+                for k_ in inn[n_]:
+                    a_ = gegen(k_, n_); g_ = eb[k_[2]] if k_[2] and a_ not in LA else LA.get(a_)
+                    if g_ is None or n_ in AB: continue
+                    if a_ not in LA: a_ = None
+                    xa = x_[a_] if a_ else 0.0; dl = abs(g_ - LA[n_]) * DX; q_ = [(xa, YE[g_])]
+                    if dl and x_[n_] - dl > xa + 1: q_.append((x_[n_] - dl, YE[g_]))
+                    LI.append([a_, n_, k_, q_ + [(x_[n_], YE[LA[n_]])]])
+                if grad[n_] == 1 and n_ not in AB: prell.append((xr(x_[n_]), YE[LA[n_]], not all(k_[3] for k_ in inn[n_])))
+            ab_ = sorted((n_ for n_ in Kn if n_ in AB), key=lambda n_: LA[n_], reverse=not _oben); zi = str(_ms_cfg.get("ziel", "")).split("|"); s_ = -1 if _oben else 1
+            for j_, n_ in enumerate(ab_):                     # Abgänge: parallel, Pfeil, Ziel
+                a_ = gegen(AB[n_], n_); xa, ya = x_.get(a_, 0.0), YE[LA[n_]]
+                if quer_:
+                    Lr = L_ * _ms_cfg.get("ausfahrt_len", 1.6); xk = max(xa, HP) + j_ * DX
+                    q_ = [(xa, ya), (xk, ya), (xk + Lr / T60, ya + s_ * Lr)] if xk > xa + 1 else [(xa, ya), (xa + Lr / T60, ya + s_ * Lr)]
+                else: q_ = [(xa, ya), (ende + 40, ya)]
+                (xp, yp), (xq, yq) = q_[-2:]; l_ = math.hypot(xq - xp, yq - yp); ux, uy = sg_ * (xq - xp) / l_, (yq - yp) / l_
+                LI.append([a_, n_, AB[n_], q_]); x2 = xr(xq)
+                pfeile.append(f'<path d="M{x2 + ux * 9:.1f},{yq + uy * 9:.1f}L{x2 - uy * 4:.1f},{yq + ux * 4:.1f}L{x2 + uy * 4:.1f},{yq - ux * 4:.1f}Z" fill="{MS_COL}" stroke="none"/>')
+                if j_ == len(ab_) - 1:
+                    yt = yq + (22 if s_ > 0 else -8) if quer_ else float(np.mean([YE[LA[m_]] for m_ in ab_])) + 7 - 12 * (len(zi) - 1)
+                    for i_, z_ in enumerate(zi):
+                        if z_: txt.append(f'<text x="{x2 + sg_ * 16:.1f}" y="{yt + 24 * i_:.1f}" font-size="20" text-anchor="{"start" if sg_ > 0 else "end"}" fill="{MS_COL}">{z_}</text>')
+            # an der Weiche läuft jede Linie 6 px auf dem Gegengleis weiter: ausgerundet wie in der Normalspur (REGELN 2.4)
+            def _ri(p_, q_): l_ = math.dist(p_, q_) or 1.0; return ((q_[0] - p_[0]) / l_, (q_[1] - p_[1]) / l_)
+            for a_, n_, k_, q_ in LI:
+                q2 = list(q_)
+                nx = [l_ for l_ in LI if l_[0] == n_]; vor = [l_ for l_ in LI if a_ and l_[1] == a_]
+                nx = next((l_ for l_ in nx if l_[2] is FORT.get(n_)), nx[0] if nx else None); hv = FORT_IN.get(a_)
+                vor = next((l_ for l_ in vor if l_[2] is hv), vor[0] if vor else None)
+                if nx: r_ = _ri(*nx[3][:2]); q2.append((q_[-1][0] + 6.1 * r_[0], q_[-1][1] + 6.1 * r_[1]))
+                if vor: r_ = _ri(*vor[3][-2:]); q2.insert(0, (q_[0][0] - 6.1 * r_[0], q_[0][1] - 6.1 * r_[1]))
+                (duenn if k_[3] else dick).append([(xr(a), b) for a, b in q2])
+        MS_LEG = True
+        MS_YMAX = max([MS_YMAX or -1e9] + [p_[1] for q_ in dick + duenn for p_ in q_] + [float(v) + 8 for t_ in txt for v in re.findall(r' y="(-?[\d.]+)"', t_)])
+        if duenn: out.append(f'<path d="{" ".join(_rund(q_, 6.0) for q_ in duenn)}" stroke="{MS_COL}" stroke-width="1.6"/>')
+        out.append(f'<path d="{" ".join(_rund(q_, 6.0) for q_ in dick)}" stroke="{MS_COL}" stroke-width="3.6"/>'); out.extend(pfeile)
+        for a_, b_, h_ in prell: out.append(f'<circle cx="{a_:.1f}" cy="{b_:.1f}" r="{4.5 if h_ else 3.2}" fill="{MS_COL}" stroke="none"/>')
+        for nah, w_ in PF:
+            yb_ = np.mean([YE[i_] for i_, _ in nah]) if len(nah) > 1 else YE[nah[0][0]] + (-11 if nah[0][1] > 0 else 11)
+            txt.insert(0, f'<rect x="{xm - w_ / 2:.1f}" y="{yb_ - 4:.1f}" width="{w_:.1f}" height="8" rx="1.5" fill="{MS_COL}"/>')
+            MS_YMAX = max(MS_YMAX, float(yb_) + 8)
+        for r_ in refs:
+            txt.append(f'<rect x="{xm - 13:.1f}" y="{YE[eb[r_]] - 8:.1f}" width="26" height="16" fill="#fff" stroke="none"/>'
+                       f'<text x="{xm:.1f}" y="{YE[eb[r_]] + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{MS_COL}">{r_}</text>')
         out.append('</g>'); out.extend(txt); out.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
+        return True
 
     def _ms_gruppe(_msd, _ms_cfg):
         global MS_LEG
         _lmin = min(c["lane"] for c in C); _lmax = max(c["lane"] for c in C)
         # Bezugsgleis (track_ref, z. B. 11) wird waagrecht eine Ebene ausserhalb der Normalspur gezeichnet,
         # alles andere relativ dazu, quer gestaucht (m_pro_lane), durch die Normalspur hindurch begrenzt
-        _ref = [sd_ for i_, t_, sd_, _ in _msd if t_.get("railway:track_ref") == str(_ms_cfg.get("bezug", ""))]
+        _ref = [sd_ for i_, t_, sd_, _ in _msd if (t_.get("railway:track_ref") == str(_ms_cfg["bezug"]) if _ms_cfg.get("bezug") else t_.get("railway:track_ref"))]
         _ref = sorted(p_ for r_ in _ref for p_ in r_)
         _rs = np.array([p_[0] for p_ in _ref]) if _ref else np.array([0.0]); _rd = np.array([p_[1] for p_ in _ref]) if _ref else np.array([0.0])
         _oben = (np.median(_rd) > 0)
         _y0 = Y(_lmax) - CFG["lane_px"] * _ms_cfg.get("abstand_lanes", 1.0) if _oben else Y(_lmin) + CFG["lane_px"] * _ms_cfg.get("abstand_lanes", 1.0)
-        if _ms_cfg.get("ebenen"):
-            return _ms_ebenen(_msd, _ms_cfg, _oben, _y0)
+        if not _ms_cfg.get("bezug") and _ms_netz(_msd, _ms_cfg, _oben, _y0): return
         def _ms_y(s_, d_):
             q_ = (d_ - float(np.interp(s_, _rs, _rd))) * (1 if _oben else -1) / _ms_cfg.get("m_pro_lane", 10.0)
             q_ = max(q_, -_ms_cfg.get("max_innen", 0.6))
