@@ -20,6 +20,7 @@ REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 13
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+REGELN 1.30: Anschluss nachgeführt: 137354588 bei 616/477 herangeführt, 2 px weg; 235199973 bei 1484/349 herangeführt, 24 px weg; 378441264 bei 450/640 herangeführt, 8 px weg; 899275860 bei 1491/309 gekürzt 16 px; 1195941506 bei 686/381 verlängert 16 px
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
 R5b Abgang Way 1304230210: Ebene bis x 1629 belegt, Kreuzungsort nicht verschoben
@@ -35,6 +36,7 @@ REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 13
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+REGELN 1.30: Anschluss nachgeführt: 235199973 bei 1768/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
 R5b Abgang Way 1304230210: Ebene bis x 2023 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 2026, 2065), (525938502, 2001, 2005)] []
@@ -49,6 +51,7 @@ REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 13
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+REGELN 1.30: Anschluss nachgeführt: 137354588 bei 982/477 verlängert 8 px; 235199973 bei 1784/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg; 1195941506 bei 1060/357 verlängert 18 px
 REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 R5b Abgang Way 1304230210: Ebene bis x 2038 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 2041, 2080), (525938502, 2016, 2020)] []
@@ -63,7 +66,7 @@ B x=   937 y=  533  Überlagerung 248px: 31 (way 27290877) / A55 (way 1304654220
 B x=   937 y=  533  Überlagerung 248px: 31 (way 179666244) / A55 (way 179690531)
 B x=   937 y=  533  Überlagerung 248px: 31 (way 179666244) / A80 (way 396181903)
 B x=   937 y=  533  Überlagerung 248px: 31 (way 179666244) / A55 (way 1304654220)
-B x=  1010 y=  477  Überlagerung 27px: siding (way 137354588) / 31 (way 179666244)
+B x=  1010 y=  477  Überlagerung 39px: siding (way 137354588) / 31 (way 179666244)
 B x=  1011 y=  477  Überlagerung 357px: 31 (way 27290877) / siding (way 137354588)
 B x=  1011 y=  477  Überlagerung 357px: 31 (way 27290877) / A66 (way 509569722)
 B x=  1011 y=  477  Überlagerung 357px: 31 (way 179666244) / A66 (way 509569722)
@@ -97,6 +100,7 @@ REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 13
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
+REGELN 1.30: Anschluss nachgeführt: 137354588 bei 982/477 verlängert 8 px; 235199973 bei 1784/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg; 1195941506 bei 1060/357 verlängert 18 px
 REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 R5b Abgang Way 1304230210: Ebene bis x 2038 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 2041, 2080), (525938502, 2016, 2020)] []
@@ -132,7 +136,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 5
    x2080 y381  60°
    x2103 y682  37°
 
-Netzprüfung basel: {'A1': 5, 'D11': 7, 'T10': 1, 'W2': 4}; Durchfahrgleise 1
+Netzprüfung basel: {'A1': 4, 'D11': 7, 'T10': 1, 'W2': 4}; Durchfahrgleise 1
   T10  x=2087.1 y=654.8  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 305 m Nebengleis, service=siding) schwarz gezeichnet  (way 102333997)
   D11  x=1297.3 y=357.2  Gleisnummer 6 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=1297.3 y=610.4  Gleisnummer 16 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
@@ -144,8 +148,7 @@ Netzprüfung basel: {'A1': 5, 'D11': 7, 'T10': 1, 'W2': 4}; Durchfahrgleise 1
   W2   x=1762.3 y=441.2  S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)
   W2   x=2025.5 y=261.2  S-Kurve in der Mitte unter 105° (steiler oder flacher als 60°)
   W2   x=1384.0 y=555.8  S-Kurve in der Mitte unter 79° (steiler oder flacher als 60°)
-  W2   x=1713.6 y=430.3  Gleisstück unter 141° (nur 0° und 60° erlaubt)
-  A1   x=1758.7 y=374.0  zwei Gleise nur 3.4 px auseinander über 54 px (Grenze 9.6 px)
+  W2   x=1714.1 y=427.2  Gleisstück unter 138° (nur 0° und 60° erlaubt)
   A1   x=798.6 y=371.6  zwei Gleise nur 5.9 px auseinander über 445 px (Grenze 9.6 px)
   A1   x=466.8 y=573.3  zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 9.6 px)
   A1   x=1625.8 y=543.4  zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)

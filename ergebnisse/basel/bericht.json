@@ -11,7 +11,7 @@
   "9/10 Mittelperron 505.0 [2121, 1794, 1780, 2079] → 1770 2276 OSM-Perron",
   "geschrieben basel_override.json"
  ],
- "topologie": "{'A': 6, 'C': 1, 'B': 53, 'F': 2}",
+ "topologie": "{'A': 4, 'C': 1, 'B': 53, 'F': 2}",
  "verbindungen_abweichungen": 7,
  "verbindungen": [
   "Abgang 510 Basel St. Johann (edge y658 x230): ABWEICHUNG",
@@ -197,15 +197,9 @@
   },
   {
    "regel": "W2",
-   "x": 1713.6,
-   "y": 430.3,
-   "text": "Gleisstück unter 141° (nur 0° und 60° erlaubt)"
-  },
-  {
-   "regel": "A1",
-   "x": 1758.7,
-   "y": 374.0,
-   "text": "zwei Gleise nur 3.4 px auseinander über 54 px (Grenze 9.6 px)"
+   "x": 1714.1,
+   "y": 427.2,
+   "text": "Gleisstück unter 138° (nur 0° und 60° erlaubt)"
   },
   {
    "regel": "A1",
@@ -253,7 +247,7 @@
   }
  ],
  "qualitaet": {
-  "topo_A": 6,
+  "topo_A": 4,
   "topo_B": 53,
   "topo_C": 1,
   "topo_D": 0,
@@ -266,9 +260,9 @@
   "netz_T10": 1,
   "netz_D11": 7,
   "netz_W2": 4,
-  "netz_A1": 5,
+  "netz_A1": 4,
   "boegen_pax": 53,
-  "boegen_alle": 219,
+  "boegen_alle": 217,
   "ruhe_treppen": 2,
   "ruhe_ecken": 0,
   "randabstand": 0
