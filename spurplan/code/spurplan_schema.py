@@ -5946,7 +5946,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                           if (w_[0] * ex + w_[1] * ey) * lr > 0]
                     dw = math.sin(dv(a_) - dv(gl[0])) if gl else math.sin(dv(a_))
                     PFW[n_] = (lr, -1 if dw * lr > 0 else 1)       # quer: -1 oben, 1 unten
-        if any(v_[1] == (1 if _oben else -1) for v_ in PFW.values()): y0_ += -L_ if _oben else L_      # Platz für die Pfeile zur Normalspur hin
+        if any(v_[1] == (1 if _oben else -1) for v_ in PFW.values()): y0_ += (-1.6 if _oben else 1.6) * L_      # Platz für die Pfeile zur Normalspur hin
         # Perrons (OSM) am Gleis; ihre Länge bestimmt das gerade Stück in der Mitte
         PF = []; PM = []
         for e in PLAT:
@@ -6050,23 +6050,23 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                     yt = yq + (22 if s_ > 0 else -8) if quer_ else float(np.mean([YE(LA[m_]) for m_ in ab_])) + 7 - 12 * (len(zi) - 1)
                     for i_, z_ in enumerate(zi):
                         if z_: txt.append(f'<text x="{x2 + sg_ * 16:.1f}" y="{yt + 24 * i_:.1f}" font-size="20" text-anchor="{"start" if sg_ > 0 else "end"}" fill="{MS_COL}">{z_}</text>')
-            # an der Weiche läuft jede Linie 6 px auf dem Gegengleis weiter: ausgerundet wie in der Normalspur (REGELN 2.4)
+            # an der Weiche läuft jede Linie 5 px auf dem Gegengleis weiter: ausgerundet wie in der Normalspur (REGELN 2.4)
             def _ri(p_, q_): l_ = math.dist(p_, q_) or 1.0; return ((q_[0] - p_[0]) / l_, (q_[1] - p_[1]) / l_)
             for n_ in Kn:                                     # Pfeil in die weggelassene Anlage
                 if n_ not in PFW or n_ not in x_: continue
-                lr, sq = PFW[n_]; xa, ya = xr(x_[n_]), YE(LA[n_]); h_ = 0.75 * L_; xq, yq = xa + lr * h_ / T60, ya + sq * h_
+                lr, sq = PFW[n_]; xa, ya = xr(x_[n_] + (7 if PFW[n_][0] == sg_ and len(inn[n_]) > 1 else 0)), YE(LA[n_]); h_ = 0.75 * L_; xq, yq = xa + lr * h_ / T60, ya + sq * h_
                 ux, uy = lr * 0.5, sq * math.sqrt(3) / 2; st_ = next((l_[3][-1:] + l_[3][-2:-1] for l_ in LI if l_[1] == n_ and l_[2] is FORT_IN.get(n_)), None) if lr == sg_ else \
                     next((l_[3][:2] for l_ in sorted(LI, key=lambda l_: l_[2] is not FORT.get(n_)) if l_[0] == n_), None)
                 r_ = _ri(*st_) if st_ else (-lr * sg_, 0.0)
-                duenn.append([(xa + sg_ * 6.1 * r_[0], ya + 6.1 * r_[1]), (xa, ya), (xq, yq)])
+                duenn.append([(xa + sg_ * 5.0 * r_[0], ya + 5.0 * r_[1]), (xa, ya), (xq, yq)])
                 pfeile.append(f'<path d="M{xq + ux * 7:.1f},{yq + uy * 7:.1f}L{xq - uy * 3:.1f},{yq + ux * 3:.1f}L{xq + uy * 3:.1f},{yq - ux * 3:.1f}Z" fill="{MS_COL}" stroke="none"/>')
             for a_, n_, k_, q_ in LI:
                 q2 = list(q_)
                 nx = [l_ for l_ in LI if l_[0] == n_]; vor = [l_ for l_ in LI if a_ and l_[1] == a_]
                 nx = next((l_ for l_ in nx if l_[2] is FORT.get(n_)), nx[0] if nx else None); hv = FORT_IN.get(a_)
                 vor = next((l_ for l_ in vor if l_[2] is hv), vor[0] if vor else None)
-                if nx: r_ = _ri(*nx[3][:2]); q2.append((q_[-1][0] + 6.1 * r_[0], q_[-1][1] + 6.1 * r_[1]))
-                if vor: r_ = _ri(*vor[3][-2:]); q2.insert(0, (q_[0][0] - 6.1 * r_[0], q_[0][1] - 6.1 * r_[1]))
+                if nx: r_ = _ri(*nx[3][:2]); q2.append((q_[-1][0] + 5.0 * r_[0], q_[-1][1] + 5.0 * r_[1]))
+                if vor: r_ = _ri(*vor[3][-2:]); q2.insert(0, (q_[0][0] - 5.0 * r_[0], q_[0][1] - 5.0 * r_[1]))
                 (duenn if k_[3] else dick).append([(xr(a), b) for a, b in q2])
         MS_LEG = True
         MS_YMAX = max([MS_YMAX or -1e9] + [p_[1] for q_ in dick + duenn for p_ in q_] + [float(v) + 8 for t_ in txt for v in re.findall(r' y="(-?[\d.]+)"', t_)])
