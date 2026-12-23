@@ -428,13 +428,13 @@ def _s1_schlecht(n_):
     for r_ in routes:
         if n_ not in (r_["a"], r_["b"]): continue
         q_ = _s1_q(r_)
-        if q_ and 0.3 < abs(q_[0]) < 0.5 * TG: k_ += 1
+        if q_ and 0.3 < abs(q_[0]) <= 0.5 * TG + 0.05: k_ += 1
     return k_
 if not L0.get("s1_aus"):
     for _ in range(3):
         for _r in routes:
             _qq = _s1_q(_r)
-            if not _qq or not (0.3 < abs(_qq[0]) < 0.5 * TG): continue
+            if not _qq or not (0.3 < abs(_qq[0]) <= 0.5 * TG + 0.05): continue
             _q, _nrm = _qq; _a, _b = _r["a"], _r["b"]
             # Verschiebung nur, wenn dabei am verschobenen Bahnhof keine neue S-Kurve entsteht (Hinweis l4t5 28.10.:
             # «nun sind die S-Kurven hier entstanden?» – Dulliken auf der Seite Richtung Olten)

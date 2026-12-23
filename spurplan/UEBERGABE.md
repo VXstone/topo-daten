@@ -191,3 +191,4 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Nummern (REGELN 1.20): interne OSM-Nummer (801, A1) wird die Perronnummer; «?» in Chamby, Glion, Jaman, Rochers-de-Naye. Lenk noch ohne. Daniel kann die Nummern nennen.
 - Lokal gegen v224: Olten-Region, Basel, Bern, Solothurn, Konolfingen, Neuchâtel gleich; Region NE nur die fünf Orte, sonst Blockverschiebung.
 - Lokal: MOB, SZU und Vereina zusammen rund 5 min (nicht 25). Einzelne MOB-Station nur mit `osm_luecken.json` gleich wie im Lauf.
+- Bahnhof rückt auch bei genau halber Gleisebene Versatz quer (REGELN 4.5): sonst bekam die Doppelspur Montreux–Vernex durch den breiteren Plan einen Knick; in der Region NE fallen damit zwei Knicke bei Auvernier weg.
