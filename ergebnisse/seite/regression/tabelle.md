@@ -1,9 +1,7 @@
-30 Pläne, 7 geändert: 2 Fehler? Topologie, 2 Topologie offen, 1 vermutlich besser, 2 gleichwertig
+30 Pläne, 5 geändert: 2 Topologie offen, 1 vermutlich besser, 2 gleichwertig
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
-| solothurn | Bahnhöfe ohne Regionalplan | veröffentlicht | 3 | Fehler? Topologie | G2 3→5, G6 5→4, GE 5→0, VB2 3→8, W53 2→3 (Wunsch-Summe +6) | GG 4 | HT1 2 | 2026-12-23T20:35 |
-| bern | Grosse Knoten | veröffentlicht | 2 | Fehler? Topologie | G2 6→5, G6 7→6, GE 7→2, GW 2→1, VB2 9→16 | GS 13 · **GG 32 (Basis 25)** · GP 8 · GW 1 · GT 1 · GE 2 | **HT1 10 (Basis 0)** · **HT2 8 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 12 (Basis 0)** | 2026-12-23T20:13 |
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 3 | Topologie offen: 1 | Zahlen: gleichwertig | GT 1 | HT1 1 · HT2 1 · HT5 5 | 2026-12-23T14:22 |
 | olten | Olten 1 · Knoten Olten | bestätigt 2026-11-08 | 2 | Topologie offen: 6 | Zahlen: gleichwertig | GS 1 · GG 13 · GQ 1 · GP 1 · GT 4 | HT1 10 · HT2 21 · HT3 5 · HT4 4 · HT5 165 | 2026-12-23T14:22 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 8 | gleichwertig |  | GG 1 | HT1 1 | 2026-12-22T19:34 |

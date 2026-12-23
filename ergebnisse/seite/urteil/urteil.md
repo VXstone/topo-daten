@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
+Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -8,28 +8,6 @@ Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 |---|---|---|
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
-
-## Behoben gegen veröffentlicht: 19
-
-- bern GE (968.0, 739.4) Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
-- bern GE (968.1, 729.2) Gleisende 0.4 px neben einem Gleis (Stoss), Stück 10 px
-- bern GE (969.3, 743.6) Gleisende 4.4 px neben einem Gleis (Stoss), Stück 37 px
-- bern GE (999.3, 729.2) loses Gleisende, Stück 14 px
-- bern GE (1016.7, 729.2) Gleisende 3.3 px neben einem Gleis (Stoss), Stück 22 px
-- solothurn GE (933.5, 545.6) loses Gleisende, Stück 107 px
-- solothurn GE (1040.3, 521.6) loses Gleisende, Stück 103 px
-- solothurn GE (1142.9, 521.6) loses Gleisende, Stück 103 px
-- solothurn GE (1146.7, 86.0) loses Gleisende, Stück 42 px
-- solothurn GE (1096.3, 86.0) loses Gleisende, Stück 52 px
-- bern GGk (968.0, 739.4) Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
-- bern GGk (1016.7, 729.2) Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
-- mob__montreux Pin (497.9, 258.7) Hinweis Daniel opsf: Montreux: komische Überlappungen
-- solothurn Pin (1429.3, 439.9) Hinweis Daniel 0bw9: Solothurn: Gleis nach unten, Knick, dann über anderen Gleisen nach oben
-- solothurn Pin (1480.8, 383.2) Hinweis Daniel t6x0: Solothurn: Kreuzung ohne OSM-Knoten (Linien überlagern sich)
-- solothurn Pin (1494.7, 375.8) Hinweis Daniel 0fpo: Solothurn: sauberes Gleis ins Nichts
-- solothurn Pin (1117.6, 88.8) Hinweis Daniel 1z5a: Solothurn: wie Spitzkehre Perron–Strecke, ist eine Kurve nach oben (Linie ohne OSM-ID, ID
-- solothurn Pin (1160.0, 86.0) Hinweis Daniel e080: Solothurn: Prellbock da, Pfeil nach Langenthal falsch rum eingebunden (Eichung T0b, GE)
-- solothurn Pin (1175.4, 504.9) Hinweis Daniel uyue: Solothurn: Perron auf Gleis, «gerader Knubbel» von Gl. 10 her (Linie ohne OSM-ID, ID1c)
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
