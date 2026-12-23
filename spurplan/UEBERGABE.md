@@ -197,3 +197,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Bahnhof rückt auch bei genau halber Gleisebene Versatz quer (REGELN 4.5): sonst bekam die Doppelspur Montreux–Vernex durch den breiteren Plan einen Knick; in der Region NE fallen damit zwei Knicke bei Auvernier weg.
 - **v225 veröffentlicht**, 9fyz und w2gv «behoben», `veroeffentlicht.json` nachgeführt («lage» unverändert). Urteil: neu falsch 0, Inventur 205; Sperren SP3 Olten/Region wie v222, neu SP2 Montbovon HT1 2→3 = Messgrenze (Weiche 6734556938 ist gezeichnet, Einmündung 4 px verschoben).
 - Fehlerart «Perrons»: offen nur noch die sieben Orte oben, die Nummern für «?» und es9y (Nummern braun bei Meterspur). Nächster Teil von T0 (Vorschlag): lose Enden (82, grösste Fehlerart der Inventur).
+
+### 23.12.2026 – T0 Chat 15: Lose Enden, Ursache A (Code 85f3910 + fba5528, ergebnisse 5b1f5cf3, Seite v226 auf Daniels Ok 13:11)
+- 82 Stellen nach Ursache gruppiert: A Fortsetzung/Prellbock fehlt 20, B Streckengleis am Planrand doppelt/zerrissen 19, C Anschluss zwischen Weichen fehlt 21, D Meterspur 10, E Messfehler 7, F Thun 2, G wohl behoben 3.
+- A: kleine Anlagen (bis 3 Gleise) werden ausgezeichnet statt mit Pfeil gekappt (REGELN 3.6). E erledigt: Prüfung GE ohne Fehlalarm am Tunnelschild und ohne blinden Fleck (REGELN 1.30). Halte-Perrons wie Bahnhofperrons (REGELN 1.18).
+- Inventur 206 → 196; lose Enden Basel 12 → 7, Bern 20 → 15, Region Olten 6 → 2, NE 3 → 1, MOB 4 → 2, Giesshübel 4 → 2.
+- **Schlechter, von Daniel so freigegeben:** Basel Kreuzungen GS 15 → 18, HT2 1 → 3; Bern HT5 0 → 2, HT2 3 → 5. Urteil «nicht veröffentlichen»: 59 «falsch» sind zum grössten Teil verschobene alte Stellen. Prüfstand rot: GE findet lose Enden in 7 Testplänen `osm_ab30_*`; Basen nicht neu gesetzt (nur mit Daniels Ok).
+- Falle: neben Handlinien (Olten, Neuchâtel) wird nichts eingefügt, dort bleibt der Pfeil. Wird ein Bahnhofplan höher, die y-Lage in `olten_region_lage.json` nachziehen. Nur das letzte Urteil nach «plaene» zählt, das erste kennt Basel/Bern/Solothurn/Konolfingen noch nicht.
+- Pins: gw8z, 509i, 1x8o «behoben»; neu in der Inventur qew9, v57h, 6vsa, cnia; beantwortet und offen 6mbe, cpgc. Rest von A: ein Pfeil je Weiche (R38), Überstand am Pfeil (Cornaux), Pfeil auf Nachbargleis (Aarau), Enden ohne Pfeil.
+- Nächster Teil: Ursache B (Streckengleis am Planrand), dabei die neuen Kreuzungen Basel West mit anschauen.
