@@ -16,10 +16,10 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | murten | NE 3 · Lyss – Kerzers – Murten – Payerne | 1 |  | 3 | 15 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 1 |  | 1 | 9 |
 | thun | Bahnhöfe ohne Regionalplan | 1 |  | 0 | 6 |
-| olten_hammer | Olten 1 · Knoten Olten | 0 |  | 2 | 6 |
 | mob__chamby | MOB · Bahnhöfe | 1 |  | 0 | 6 |
 | mob__zweisimmen | MOB · Bahnhöfe | 1 |  | 0 | 6 |
 | vereina__sagliains | Vereina · Bahnhöfe | 0 |  | 2 | 6 |
+| olten_hammer | Olten 1 · Knoten Olten | 0 |  | 1 | 3 |
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | 0 |  | 1 | 3 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 0 |  | 1 | 3 |
 | szu__zurich_giesshubel | SZU · Bahnhöfe | 0 |  | 1 | 3 |

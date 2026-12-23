@@ -1,3 +1,9 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Urteil AS: NICHT veröffentlichbar – Topologie offen 173 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 3 falsch, 7 neu gemessen, 1 ungeeicht, 0 Pins; behoben 16; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 5 (SP2 aarau, SP2 region, SP3 olten, SP3 region)
+SPERRE SP2 aarau G0 schlechter als veröffentlicht: GG 6→7
+SPERRE SP2 aarau HT schlechter als veröffentlicht: HT1 3→5
+SPERRE SP2 region G0 schlechter als veröffentlicht: GW 0→1, GT 5→9
 SPERRE SP3 olten Handlinien gezeichnet 97→98
 SPERRE SP3 region Handlinien gezeichnet 101→102
+FALSCH aarau GE aarau 2985.0 195.3 loses Gleisende, Stück 181 px
+FALSCH region_ne GE cornaux 502.6 -1552.2 Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px
+FALSCH region_ne GGk cornaux 427.1 -1500.8 Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet

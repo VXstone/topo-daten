@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 173 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 3 falsch, 7 neu gemessen, 1 ungeeicht, 0 Pins; behoben 16; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 5 (SP2 aarau, SP2 region, SP3 olten, SP3 region)",
  "seit": "66270711",
  "geeicht": [
   "GE",
@@ -28,15 +28,15 @@
   "aarau": {
    "offen": 5,
    "ungeeicht": 1,
-   "falsch": 0
+   "falsch": 1
   },
   "basel": {
-   "offen": 29,
+   "offen": 30,
    "ungeeicht": 1,
    "falsch": 0
   },
   "bern": {
-   "offen": 32,
+   "offen": 37,
    "ungeeicht": 4,
    "falsch": 0
   },
@@ -46,19 +46,19 @@
    "falsch": 0
   },
   "region": {
-   "offen": 27,
+   "offen": 22,
    "ungeeicht": 2,
    "falsch": 0
   },
   "region_mob": {
-   "offen": 16,
+   "offen": 14,
    "ungeeicht": 1,
    "falsch": 0
   },
   "region_ne": {
-   "offen": 5,
+   "offen": 3,
    "ungeeicht": 6,
-   "falsch": 0
+   "falsch": 2
   },
   "region_szu": {
    "offen": 10,
@@ -76,7 +76,7 @@
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 13,
+   "offen": 11,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -139,7 +139,28 @@
    "je_plan": {
     "region_ne": 2
    },
-   "falsch": []
+   "falsch": [
+    {
+     "schluessel": "region_ne:GE:503:-1552",
+     "plan": "region_ne",
+     "regel": "GE",
+     "art": "lose Enden",
+     "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px",
+     "x": 502.6,
+     "y": -1552.2,
+     "bahnhof": "cornaux"
+    },
+    {
+     "schluessel": "region_ne:GGk:427:-1501",
+     "plan": "region_ne",
+     "regel": "GGk",
+     "art": "Gleis auf Gleis",
+     "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+     "x": 427.1,
+     "y": -1500.8,
+     "bahnhof": "cornaux"
+    }
+   ]
   },
   "rothrist": {
    "am": "2026-10-29T20:01:28.854Z",
@@ -160,10 +181,11 @@
   }
  },
  "plan_geaendert": {
-  "aarau": false,
+  "aarau": true,
   "basel": false,
   "bern": false,
-  "ins": false,
+  "region_ne": true,
+  "ins": true,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
@@ -173,10 +195,9 @@
   "murten": false,
   "neuchatel": false,
   "olten": false,
-  "olten_hammer": false,
-  "region": false,
+  "olten_hammer": true,
+  "region": true,
   "region_mob": false,
-  "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
@@ -205,37 +226,37 @@
    "art": "Fahrwege wie OSM",
    "text": "Fahrweg falsch an Weiche 12328327452: im Plan führt Way 1332575178 auf Way 181147015 weiter, in OSM ist der Weichenanfang Way 1332575185",
    "x": -15.4,
-   "y": -796.5,
+   "y": -795.8,
    "bahnhof": "tecknau"
   },
   {
-   "schluessel": "region_ne:HT3:-2434:1558",
+   "schluessel": "region_ne:HT3:-2436:1560",
    "plan": "region_ne",
    "regel": "HT3",
    "art": "Fahrwege wie OSM",
    "text": "Gleis an falscher Weiche: Way 684645116 hängt im Plan an Weiche 1951569819, in OSM an 1951569814",
-   "x": -2433.6,
-   "y": 1557.6,
+   "x": -2435.6,
+   "y": 1559.5,
    "bahnhof": "gorgier_saint_aubin"
   },
   {
-   "schluessel": "region_ne:HT5:-2204:1270",
+   "schluessel": "region_ne:HT5:-2206:1272",
    "plan": "region_ne",
    "regel": "HT5",
    "art": "Fahrwege wie OSM",
    "text": "Fahrweg falsch an Weiche 434342847: im Plan führt Way 49168394 auf Way 37277980 weiter, in OSM ist der Weichenanfang Way 684421186",
-   "x": -2203.7,
-   "y": 1269.9,
+   "x": -2205.6,
+   "y": 1271.9,
    "bahnhof": "bevaix"
   },
   {
-   "schluessel": "region_ne:HT5:1876:-873",
+   "schluessel": "region_ne:HT5:1874:-872",
    "plan": "region_ne",
    "regel": "HT5",
    "art": "Fahrwege wie OSM",
    "text": "Fahrweg falsch an Weiche 29383771: im Plan führt Way 380268817 auf Way 413135398 weiter, in OSM ist der Weichenanfang Way 1041953927",
-   "x": 1875.7,
-   "y": -873.4,
+   "x": 1873.7,
+   "y": -871.5,
    "bahnhof": "muntschemier"
   },
   {
@@ -259,12 +280,301 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
- "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_falsch": [
+  {
+   "schluessel": "aarau:GE:2985:195",
+   "plan": "aarau",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 181 px",
+   "x": 2985.0,
+   "y": 195.3,
+   "bahnhof": "aarau"
+  },
+  {
+   "schluessel": "region_ne:GE:503:-1552",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px",
+   "x": 502.6,
+   "y": -1552.2,
+   "bahnhof": "cornaux"
+  },
+  {
+   "schluessel": "region_ne:GGk:427:-1501",
+   "plan": "region_ne",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 427.1,
+   "y": -1500.8,
+   "bahnhof": "cornaux"
+  }
+ ],
+ "neu_gemessen": [
+  {
+   "schluessel": "basel:GE:1848:582",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 359 px",
+   "x": 1848.0,
+   "y": 581.6,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:GE:1902:304",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 1.8 px neben einem Gleis (Stoss), Stück 189 px",
+   "x": 1901.9,
+   "y": 304.4,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "bern:GE:274:267",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 171 px",
+   "x": 273.7,
+   "y": 267.2,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:1039:230",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 115 px",
+   "x": 1039.0,
+   "y": 229.9,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:520:355",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 40 px",
+   "x": 519.7,
+   "y": 354.9,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:361:206",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 14 px",
+   "x": 361.0,
+   "y": 206.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:GE:839:580",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.4 px neben einem Gleis (Stoss), Stück 22 px",
+   "x": 838.7,
+   "y": 580.4,
+   "bahnhof": "bern"
+  }
+ ],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "aarau:PT3:855:347",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 855.4,
+   "y": 346.7,
+   "bahnhof": "aarau"
+  }
+ ],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "aarau:GE:2953:142",
+   "plan": "aarau",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 176 px",
+   "x": 2952.7,
+   "y": 142.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:1850:232",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 33 px",
+   "x": 1850.4,
+   "y": 232.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:3393:-508",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.5 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": 3392.7,
+   "y": -507.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-249:-1285",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 402 px",
+   "x": -249.0,
+   "y": -1285.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-16:-1297",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 168 px",
+   "x": -15.7,
+   "y": -1297.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GE:-6:-1297",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 168 px",
+   "x": -5.7,
+   "y": -1297.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-4019:3191",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 194 px",
+   "x": -4019.4,
+   "y": 3191.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:GE:-3269:1188",
+   "plan": "region_mob",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 212 px",
+   "x": -3269.2,
+   "y": 1188.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:469:-1519",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px",
+   "x": 469.3,
+   "y": -1518.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:2980:1029",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 175 px",
+   "x": 2979.5,
+   "y": 1028.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:-3342:2670",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 153 px",
+   "x": -3342.2,
+   "y": 2669.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GE:328:180",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 36 px",
+   "x": 328.5,
+   "y": 180.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GE:328:187",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 18 px",
+   "x": 328.5,
+   "y": 186.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GGk:3395:-508",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 3395.3,
+   "y": -507.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GGk:394:-1467",
+   "plan": "region_ne",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 393.8,
+   "y": -1467.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:PT3:855:268",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 855.4,
+   "y": 267.5,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "aarau",
+   "text": "G0 schlechter als veröffentlicht: GG 6→7"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "aarau",
+   "text": "HT schlechter als veröffentlicht: HT1 3→5"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region",
+   "text": "G0 schlechter als veröffentlicht: GW 0→1, GT 5→9"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

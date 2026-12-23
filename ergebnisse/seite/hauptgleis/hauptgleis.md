@@ -8,8 +8,8 @@
 | basel | **7** (Basis 0) | **13** (Basis 0) | **4** (Basis 0) | **2** (Basis 0) | **168** (Basis 0) | · | · | 194 |
 | bern | **5** (Basis 0) | **10** (Basis 0) | · | **1** (Basis 0) | **98** (Basis 0) | · | · | 114 |
 | solothurn | 2 | 0 ↓1 | · | · | 14 | · | · | 16 |
+| aarau | **5** (Basis 3) | 1 ↓4 | · | 1 | 0 ↓9 | · | · | 7 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
-| aarau | 3 | 1 ↓4 | · | 1 | 0 ↓9 | · | · | 5 |
 | konolfingen | · | 2 | · | · | 3 ↓6 | · | · | 5 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
@@ -33,6 +33,12 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 
 ## NEUE Befunde
 
+- **aarau** HT1: 3 → 5
+  - 2496.0/290.0: OSM-Weiche 382373779 ohne Abzweig im Plan
+  - 2099.6/458.0: OSM-Weiche 382373821 ohne Abzweig im Plan
+  - 3093.7/290.0: OSM-Weiche 1799626782 ohne Abzweig im Plan
+  - 3095.7/290.0: OSM-Weiche 1799626803 ohne Abzweig im Plan
+  - 2656.0/314.0: OSM-Weiche 10605866262 ohne Abzweig im Plan
 - **basel** HT1: 0 → 7
   - 1422.5/232.4: OSM-Weiche 1900449557 ohne Abzweig im Plan
   - 1478.4/533.6: OSM-Weiche 1900275908 ohne Abzweig im Plan

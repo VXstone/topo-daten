@@ -1,7 +1,7 @@
 {
  "_zweck": "Bahnhofregister (V3, 20.11.2026): jeder Bahnhof einmal, Schlüssel SBB-Abkürzung. Erzeugt von code/bahnhofregister.py im Workflow seite.",
- "code_stand": "e42233a5b41ac923e45bbebceec93b4dc7e7e7d9",
- "seite_commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+ "code_stand": "85f391051593626afa20c774d491bfedf7ac170f",
+ "seite_commit": "85f391051593626afa20c774d491bfedf7ac170f",
  "bahnhoefe": {
   "AA": {
    "abk": "AA",
@@ -1973,10 +1973,10 @@
    "name": "Region Olten",
    "gruppe": "Region",
    "region": "olten",
-   "fingerabdruck": "15fb6ff49937",
+   "fingerabdruck": "a75e43c44581",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+   "commit": "85f391051593626afa20c774d491bfedf7ac170f",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -1986,10 +1986,10 @@
    "name": "Region Neuchâtel",
    "gruppe": "Region",
    "region": "ne",
-   "fingerabdruck": "19db30142802",
+   "fingerabdruck": "a528284447a6",
    "quelle": "Werkstatt NE",
    "workflow": "seite",
-   "commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+   "commit": "85f391051593626afa20c774d491bfedf7ac170f",
    "art": "code",
    "regionalplan": true,
    "veraltet": false
@@ -2005,7 +2005,7 @@
    "commit": "e42233a5b41ac923e45bbebceec93b4dc7e7e7d9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_vereina": {
    "key": "region_vereina",
@@ -2018,7 +2018,7 @@
    "commit": "e42233a5b41ac923e45bbebceec93b4dc7e7e7d9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "region_szu": {
    "key": "region_szu",
@@ -2031,7 +2031,7 @@
    "commit": "e42233a5b41ac923e45bbebceec93b4dc7e7e7d9",
    "art": "code",
    "regionalplan": true,
-   "veraltet": false
+   "veraltet": true
   },
   "basel": {
    "key": "basel",
@@ -2055,7 +2055,7 @@
     47.546427,
     7.589171
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "bern": {
    "key": "bern",
@@ -2077,7 +2077,7 @@
     46.949327,
     7.435644
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "thun": {
    "key": "thun",
@@ -2116,7 +2116,7 @@
     46.880065,
     7.619758
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "solothurn": {
    "key": "solothurn",
@@ -2139,7 +2139,7 @@
     47.204473,
     7.546117
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "olten": {
    "key": "olten",
@@ -2149,7 +2149,7 @@
    "fingerabdruck": "d373468812d1",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+   "commit": "85f391051593626afa20c774d491bfedf7ac170f",
    "art": "code",
    "abk": [
     "OL",
@@ -2166,17 +2166,17 @@
    "name": "Olten Hammer",
    "gruppe": "Olten 1 · Knoten Olten",
    "region": "olten",
-   "fingerabdruck": "42d5dae76a4f",
+   "fingerabdruck": "cc1836ea8ed2",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+   "commit": "85f391051593626afa20c774d491bfedf7ac170f",
    "art": "code",
    "abk": [
     "OLH"
    ],
    "ort": [
-    47.347746,
-    7.89831
+    47.347764,
+    7.898366
    ],
    "veraltet": false
   },
@@ -2188,7 +2188,7 @@
    "fingerabdruck": "941ef3bc7325",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+   "commit": "85f391051593626afa20c774d491bfedf7ac170f",
    "art": "code",
    "abk": [
     "RTR"
@@ -2207,7 +2207,7 @@
    "fingerabdruck": "d046d474efd4",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+   "commit": "85f391051593626afa20c774d491bfedf7ac170f",
    "art": "code",
    "abk": [
     "ZF",
@@ -2224,18 +2224,18 @@
    "name": "Aarau",
    "gruppe": "Olten 3 · Olten – Aarau",
    "region": "olten",
-   "fingerabdruck": "8a8b1b19527a",
+   "fingerabdruck": "1aaf62a310bf",
    "quelle": "Werkstatt Olten",
    "workflow": "seite",
-   "commit": "ccbe899279832ffd89f61d9b60c19c96a094fab2",
+   "commit": "85f391051593626afa20c774d491bfedf7ac170f",
    "art": "code",
    "abk": [
     "AA",
     "ATOR"
    ],
    "ort": [
-    47.39114,
-    8.053279
+    47.39152,
+    8.054596
    ],
    "veraltet": false
   },
@@ -2244,7 +2244,7 @@
    "name": "Ins",
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "region": "ne",
-   "fingerabdruck": "5750fc3347b4",
+   "fingerabdruck": "34d3492f8c42",
    "quelle": "Referenz (Werkstatt-Datei olten/reg)",
    "workflow": "seite (Datei)",
    "commit": "c401dc75882ffd6b36514f7046aba79d99322e3d",
@@ -2255,8 +2255,8 @@
     "INSD"
    ],
    "ort": [
-    46.9996,
-    7.099515
+    46.999591,
+    7.099816
    ],
    "veraltet": "fest"
   },
@@ -2302,7 +2302,7 @@
     46.997957,
     6.93831
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "murten": {
    "key": "murten",
@@ -2342,7 +2342,7 @@
     46.449657,
     6.913466
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montbovon": {
    "key": "mob__montbovon",
@@ -2361,7 +2361,7 @@
     46.485351,
     7.042027
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__montreux": {
    "key": "mob__montreux",
@@ -2383,7 +2383,7 @@
     46.435555,
     6.911483
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "mob__zweisimmen": {
    "key": "mob__zweisimmen",
@@ -2402,7 +2402,7 @@
     46.552509,
     7.375311
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__klosters_platz": {
    "key": "vereina__klosters_platz",
@@ -2421,7 +2421,7 @@
     46.86942,
     9.880358
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "vereina__sagliains": {
    "key": "vereina__sagliains",
@@ -2441,7 +2441,7 @@
     46.764204,
     10.099995
    ],
-   "veraltet": false
+   "veraltet": true
   },
   "szu__zurich_giesshubel": {
    "key": "szu__zurich_giesshubel",
@@ -2460,7 +2460,7 @@
     47.36277,
     8.521659
    ],
-   "veraltet": false
+   "veraltet": true
   }
  },
  "ohne_dienststelle": [],

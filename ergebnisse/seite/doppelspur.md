@@ -4,7 +4,7 @@
 
 - **aarau** (19)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
-  - HD Doppelspur 33789989/168744376 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (622 m parallel)
+  - HD Doppelspur 33789989/168744376 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (621 m parallel)
   - HD Doppelspur 109103531/109103545 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (85 m parallel)
   - HD Doppelspur 109103532/377871836 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (368 m parallel)
   - HD Doppelspur 109103543/109103553 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (82 m parallel)
