@@ -1,14 +1,17 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 169 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 4 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)
+Topologie offen 169 (geeicht) + 23 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 4 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
 | SP3 | olten | Handlinien gezeichnet 97→98 |
-| SP3 | region | Handlinien gezeichnet 101→102 |
 
+
+## Neu, ungeeicht (zum Ansehen): 1
+
+- aarau PT3 (2069.8, 458.0) Portal ohne OSM-Portalstelle
 
 ## Behoben gegen veröffentlicht: 1
 
@@ -46,7 +49,7 @@ Topologie offen 169 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | szu__zurich_giesshubel | 11 | 0 | 0 |
 | region_szu | 10 | 0 | 0 |
 | olten | 6 | 0 | 0 |
-| aarau | 5 | 1 | 0 |
+| aarau | 5 | 2 | 0 |
 | konolfingen | 5 | 0 | 0 |
 | region_ne | 3 | 6 | 0 |
 | region_vereina | 2 | 1 | 0 |

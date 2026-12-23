@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 169 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 4 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 169 (geeicht) + 23 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 4 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
  "seit": "5b1f5cf3",
  "geeicht": [
   "GE",
@@ -27,7 +27,7 @@
  "je_plan": {
   "aarau": {
    "offen": 5,
-   "ungeeicht": 1,
+   "ungeeicht": 2,
    "falsch": 0
   },
   "basel": {
@@ -160,10 +160,10 @@
   }
  },
  "plan_geaendert": {
-  "aarau": false,
+  "aarau": true,
   "basel": false,
   "bern": false,
-  "ins": false,
+  "ins": true,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
@@ -174,12 +174,12 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
+  "region": true,
   "region_mob": false,
-  "region_ne": false,
+  "region_ne": true,
   "region_szu": false,
   "region_vereina": false,
-  "rothrist": false,
+  "rothrist": true,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
@@ -261,7 +261,18 @@
  ],
  "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "aarau:PT3:2070:458",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2069.8,
+   "y": 458.0,
+   "bahnhof": "aarau"
+  }
+ ],
  "neu_pins": [
   {
    "schluessel": "pin:f5qwakg7fpyfcdqew907",
@@ -321,11 +332,6 @@
    "sperre": "SP3",
    "plan": "olten",
    "text": "Handlinien gezeichnet 97→98"
-  },
-  {
-   "sperre": "SP3",
-   "plan": "region",
-   "text": "Handlinien gezeichnet 101→102"
   }
  ],
  "sp_freigegeben": [],

@@ -1,12 +1,12 @@
 {
- "offen": 198,
+ "offen": 199,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 61,
   "Kreuzungen": 46,
   "Gleis auf Gleis": 19,
   "Fahrwege wie OSM": 48,
-  "Portale": 16,
+  "Portale": 17,
   "Weichen-Orte": 5,
   "Fahrwege": 3
  },
@@ -20,13 +20,13 @@
   "HT5": 7,
   "HT1": 4,
   "HT3": 1,
-  "PT3": 5,
+  "PT3": 6,
   "PT4": 1,
   "PT1": 9,
   "Pin": 59
  },
  "je_plan": {
-  "aarau": 6,
+  "aarau": 7,
   "basel": 31,
   "bern": 36,
   "mob__montbovon": 1,
@@ -1682,6 +1682,18 @@
    "nr": 182
   },
   {
+   "schluessel": "aarau:PT3:2070:458",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2069.8,
+   "y": 458.0,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 183
+  },
+  {
    "schluessel": "bern:PT4:794609644",
    "plan": "bern",
    "regel": "PT4",
@@ -1691,7 +1703,7 @@
    "y": 111.3,
    "quelle": "portale",
    "status": "offen",
-   "nr": 185
+   "nr": 186
   },
   {
    "schluessel": "bern:PT1:665343254",
@@ -1703,7 +1715,7 @@
    "y": 206.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 183
+   "nr": 184
   },
   {
    "schluessel": "bern:PT3:1025:209",
@@ -1715,7 +1727,7 @@
    "y": 208.7,
    "quelle": "portale",
    "status": "offen",
-   "nr": 184
+   "nr": 185
   },
   {
    "schluessel": "region_mob:PT1:477540881",
@@ -1727,7 +1739,7 @@
    "y": 2948.2,
    "quelle": "portale",
    "status": "offen",
-   "nr": 186
+   "nr": 187
   },
   {
    "schluessel": "region_ne:PT1:300303705",
@@ -1739,7 +1751,7 @@
    "y": 564.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 189
+   "nr": 190
   },
   {
    "schluessel": "region_ne:PT1:29385956",
@@ -1751,7 +1763,7 @@
    "y": 564.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 190
+   "nr": 191
   },
   {
    "schluessel": "region_ne:PT1:29383755",
@@ -1763,7 +1775,7 @@
    "y": -304.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 191
+   "nr": 192
   },
   {
    "schluessel": "region_ne:PT1:305478342",
@@ -1775,7 +1787,7 @@
    "y": -304.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 192
+   "nr": 193
   },
   {
    "schluessel": "region_ne:PT1:240238783",
@@ -1787,7 +1799,7 @@
    "y": 1767.2,
    "quelle": "portale",
    "status": "offen",
-   "nr": 187
+   "nr": 188
   },
   {
    "schluessel": "region_ne:PT1:240238738",
@@ -1799,7 +1811,7 @@
    "y": 1553.9,
    "quelle": "portale",
    "status": "offen",
-   "nr": 188
+   "nr": 189
   },
   {
    "schluessel": "region_vereina:PT1:266207922",
@@ -1811,7 +1823,7 @@
    "y": 198.4,
    "quelle": "portale",
    "status": "offen",
-   "nr": 193
+   "nr": 194
   },
   {
    "schluessel": "rothrist:PT3:538:241",
@@ -1823,7 +1835,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 196
+   "nr": 197
   },
   {
    "schluessel": "rothrist:PT3:520:224",
@@ -1835,7 +1847,7 @@
    "y": 223.7,
    "quelle": "portale",
    "status": "offen",
-   "nr": 195
+   "nr": 196
   },
   {
    "schluessel": "rothrist:PT3:510:241",
@@ -1847,7 +1859,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 194
+   "nr": 195
   },
   {
    "schluessel": "region:HT8b:635800748",
