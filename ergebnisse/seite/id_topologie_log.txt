@@ -1,3 +1,7 @@
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:995: RuntimeWarning: divide by zero encountered in log
+  logarand = log(rand_num / rand_den) if rand_den != 0 else 0
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:997: RuntimeWarning: invalid value encountered in scalar multiply
+  gamma * sqrt(c2) * logarand
 aarau                        GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 0  GGd 0
 basel                        GGk 2  GGv 0  HT1 0  HT2 3  HT3 0  HT4 1  HT5 0  GF 3  GGd 0
 bern                         GGk 2  GGv 0  HT1 0  HT2 6  HT3 0  HT4 3  HT5 1  GF 6  GGd 0
@@ -13,7 +17,7 @@ neuchatel                    GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 1  GF
 olten                        GGk 0  GGv 0  HT1 4  HT2 0  HT3 0  HT4 0  HT5 0  GF 3  GGd 0
 olten_hammer                 GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 0  GGd 0
 region                       GGk 0  GGv 0  HT1 0  HT2 3  HT3 0  HT4 2  HT5 1  GF 21  GGd 0
-region_mob                   GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 0  GGd 0
+region_mob                   GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 1  GGd 0
 region_ne                    GGk 1  GGv 0  HT1 0  HT2 0  HT3 1  HT4 0  HT5 2  GF 3  GGd 0
 region_szu                   GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 5  GGd 1
 region_vereina               GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 0  GGd 0
@@ -23,4 +27,4 @@ szu__zurich_giesshubel       GGk 1  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF
 vereina__klosters_platz      GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 0  GGd 0
 vereina__sagliains           GGk 0  GGv 0  HT1 0  HT2 0  HT3 0  HT4 0  HT5 0  GF 0  GGd 0
 zofingen                     GGk 0  GGv 0  HT1 0  HT2 1  HT3 0  HT4 1  HT5 1  GF 0  GGd 0
-ID-GG/HT gesamt: {'GGk': 8, 'HT2': 13, 'GF': 43, 'HT4': 7, 'HT5': 6, 'HT1': 4, 'HT3': 1, 'GGd': 2}
+ID-GG/HT gesamt: {'GGk': 8, 'HT2': 13, 'GF': 44, 'HT4': 7, 'HT5': 6, 'HT1': 4, 'HT3': 1, 'GGd': 2}

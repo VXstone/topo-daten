@@ -1,4 +1,8 @@
-Grundprüfung: {'GS': 55, 'GG': 134, 'GQ': 26, 'GP': 20, 'GW': 1, 'GT': 24, 'GE': 15} – 28 Pläne
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:995: RuntimeWarning: divide by zero encountered in log
+  logarand = log(rand_num / rand_den) if rand_den != 0 else 0
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:997: RuntimeWarning: invalid value encountered in scalar multiply
+  gamma * sqrt(c2) * logarand
+Grundprüfung: {'GS': 52, 'GG': 134, 'GQ': 26, 'GP': 16, 'GW': 1, 'GT': 23, 'GE': 5} – 28 Pläne
 NEU aarau GG: 6 -> 7
 NEU basel GG: 21 -> 30
 NEU bern GG: 25 -> 32

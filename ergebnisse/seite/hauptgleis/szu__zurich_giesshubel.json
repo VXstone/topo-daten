@@ -1,6 +1,6 @@
 {
  "zaehl": {
-  "HT1": 0,
+  "HT1": 1,
   "HT2": 2,
   "HT3": 0,
   "HT4": 0,
@@ -9,6 +9,13 @@
   "HT7": 0
  },
  "befunde": [
+  {
+   "regel": "HT1",
+   "x": 339.1,
+   "y": 224.0,
+   "text": "OSM-Weiche 1263316902 ohne Abzweig im Plan",
+   "osm": 1263316902
+  },
   {
    "regel": "HT2",
    "x": 257.2,
@@ -64,7 +71,7 @@
  "auf_plan": 3,
  "osm_abgleich": {
   "VA2": 1,
-  "VB1": 1,
+  "VB1": 2,
   "VB2": 5,
   "VD1": 5
  }

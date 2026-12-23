@@ -5,8 +5,8 @@
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 1 ↓3 | **7** (Basis 6) | · | 1 ↓2 | · | 1 | 0 ↓5 | 24.0 |
-| basel | 22 ↓66 | **30** (Basis 21) | 5 ↓17 | 3 ↓20 | · | 4 | 1 ↓13 | 24.0 |
-| bern | 13 ↓15 | **32** (Basis 25) | 0 ↓9 | 8 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
+| basel | 22 ↓66 | **30** (Basis 21) | 5 ↓17 | 2 ↓20 | · | 4 | 1 ↓13 | 24.0 |
+| bern | 13 ↓15 | **32** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
@@ -15,19 +15,19 @@
 | mob__chamby | · | 1 | · | · | · | · | · | 24.0 |
 | mob__montbovon | · | 1 | · | · | · | · | 0 ↓1 | 24.0 |
 | mob__montreux | 0 ↓1 | 0 ↓2 | 1 | **2** (Basis 1) | · | · | · | 24.0 |
-| mob__zweisimmen | 1 ↓2 | 1 | **1** (Basis 0) | · | · | · | · | 24.0 |
+| mob__zweisimmen | 0 ↓2 | 1 | **1** (Basis 0) | · | · | · | · | 24.0 |
 | murten | · | · | · | · | · | · | · | 24.0 |
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | region | 2 ↓8 | 12 ↓22 | 2 | 2 ↓3 | 0 ↓3 | 5 ↓6 | 0 ↓27 | 10.08 |
-| region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 1 ↓24 | 10.08 |
+| region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 0 ↓3 | 10.08 |
-| region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 6 ↓12 | 10.08 |
-| region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
+| region_szu | 2 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 0 ↓12 | 10.08 |
+| region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
 | solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
-| szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 2 ↓6 | 24.0 |
+| szu__zurich_giesshubel | 2 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 0 ↓1 | 0 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
 | vereina__sagliains | · | 3 | · | · | · | · | · | 24.0 |
@@ -119,7 +119,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **mob__zweisimmen** GQ: 0 → 1
   - 331.4/218.0: Querabstand nach dem Knick 45.9 px statt 24.0 px wie davor
 - **region_mob** GQ: 1 → 2
-  - 104.6/-2232.4: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
-  - -4185.6/2939.9: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
+  - 105.9/-2234.1: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
+  - -4184.3/2938.2: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
 - **region_mob** GT: 0 → 1
-  - -3244.2/1258.7: Treppe, Versatz 97.4 px
+  - -3242.8/1257.0: Treppe, Versatz 97.4 px

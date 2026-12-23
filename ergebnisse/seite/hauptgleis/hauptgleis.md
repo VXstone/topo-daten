@@ -10,15 +10,15 @@
 | aarau | **5** (Basis 3) | 1 ↓4 | · | 1 | 0 ↓9 | · | · | 7 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | konolfingen | · | 2 | · | · | 3 ↓6 | · | · | 5 |
+| szu__zurich_giesshubel | **1** (Basis 0) | 2 | · | · | 2 | · | · | 5 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
-| szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
-| mob__zweisimmen | · | 2 ↓3 | · | · | · | · | · | 2 |
 | region | · | · | · | · | · | 0 ↓5 | 2 ↓10 | 2 |
 | solothurn | 2 | 0 ↓1 | · | · | 0 ↓14 | · | · | 2 |
+| mob__zweisimmen | · | 1 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |
 | murten | · | · | · | · | · | · | · | 0 |
@@ -456,3 +456,5 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 245.2/189.8: OSM-Weiche 427804058 ohne Abzweig im Plan
   - 349.7/158.0: OSM-Weiche 6734556938 ohne Abzweig im Plan
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
+- **szu__zurich_giesshubel** HT1: 0 → 1
+  - 339.1/224.0: OSM-Weiche 1263316902 ohne Abzweig im Plan

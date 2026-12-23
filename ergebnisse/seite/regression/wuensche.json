@@ -24,8 +24,8 @@
  {
   "key": "region_mob",
   "gruppe": "Region",
-  "summe": 51,
-  "W53": 5,
+  "summe": 45,
+  "W53": 4,
   "W55": 7
  },
  {
@@ -52,14 +52,6 @@
   "W59": 0
  },
  {
-  "key": "basel",
-  "gruppe": "Grosse Knoten",
-  "summe": 21,
-  "W53": 2,
-  "W56": 3,
-  "W59": 3
- },
- {
   "key": "solothurn",
   "gruppe": "Bahnhöfe ohne Regionalplan",
   "summe": 21,
@@ -72,6 +64,14 @@
   "gruppe": "Region",
   "summe": 18,
   "W53": 3
+ },
+ {
+  "key": "basel",
+  "gruppe": "Grosse Knoten",
+  "summe": 18,
+  "W53": 2,
+  "W56": 2,
+  "W59": 3
  },
  {
   "key": "neuchatel",
@@ -107,14 +107,6 @@
  },
  {
   "key": "mob__chamby",
-  "gruppe": "MOB · Bahnhöfe",
-  "summe": 6,
-  "W53": 1,
-  "W56": 0,
-  "W59": 0
- },
- {
-  "key": "mob__zweisimmen",
   "gruppe": "MOB · Bahnhöfe",
   "summe": 6,
   "W53": 1,
@@ -194,6 +186,14 @@
  },
  {
   "key": "mob__montreux",
+  "gruppe": "MOB · Bahnhöfe",
+  "summe": 0,
+  "W53": 0,
+  "W56": 0,
+  "W59": 0
+ },
+ {
+  "key": "mob__zweisimmen",
   "gruppe": "MOB · Bahnhöfe",
   "summe": 0,
   "W53": 0,

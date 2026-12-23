@@ -1,7 +1,7 @@
 {
  "zaehl": {
   "HT1": 0,
-  "HT2": 2,
+  "HT2": 1,
   "HT3": 0,
   "HT4": 0,
   "HT5": 0,
@@ -9,19 +9,6 @@
   "HT7": 0
  },
  "befunde": [
-  {
-   "regel": "HT2",
-   "x": 420.6,
-   "y": 219.2,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    154217577,
-    200987563,
-    400546210,
-    959792639,
-    1026495423
-   ]
-  },
   {
    "regel": "HT2",
    "x": 270.9,
@@ -42,7 +29,7 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 10/26 Ziele im Plan gefunden, OSM 18, Plan 18",
+   "text": "Fahrwege: 8/22 Ziele im Plan gefunden, OSM 10, Plan 10",
    "ohne_lage": [
     "Abgang 120 Gstaad (13135626536)",
     "Abgang 321 Lenk (13135626539)",
@@ -57,16 +44,14 @@
     "Gl. 97",
     "Gleisende 1667842210",
     "Gleisende 1667842212",
-    "Gleisende 242729811",
-    "Gleisende 8880374759",
-    "Gleisende 9464160433"
+    "Gleisende 242729811"
    ]
   }
  ],
  "auf_plan": 0,
  "osm_abgleich": {
   "VA1": 1,
-  "VB2": 2,
+  "VB2": 1,
   "VD1": 3
  }
 }
