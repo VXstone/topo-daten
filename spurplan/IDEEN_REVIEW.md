@@ -142,9 +142,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Nachbarweiche 1900400046 hinaus; keine andere DKW als Anker hilft, die Kette müsste geteilt werden. (b) Bern 409/278 und 469/302: je Weiche
   nur ein Pfeil (Ursache A). (c) Giesshübel 255/200, 296/200: Gleise ins weggelassene Depot, kein Platz für den Pfeil (REGELN 1.14).
   (d) Les Avants im Regionalplan MOB (−3019/1005): noch nicht beurteilt.
-- **Reste aus T0 lose Enden D (23.12.2026):** (a) Solothurn: die Depotgleise der RBS östlich von Gl. 9/10 (Weiche 630417714, Way 136054954, und das
-  Gleis zur Normalspur 156946418) fehlen in `solothurn_meter.json`; nach REGELN 1.14 gehört dort ein Pfeil hin. (b) Bern RBS liegt ganz im
-  Tunnel, der Plan zeigt kein Portal.
+- **Reste aus T0 lose Enden D (23.12.2026):** (a) Solothurn RBS: das Depot östlich (rund ein Dutzend Gleise) ist mit drei Pfeilen angedeutet
+  (REGELN 3.6: grosse Anlage), auszeichnen nur auf Wunsch von Daniel. (b) Bern RBS liegt ganz im Tunnel, der Plan zeigt kein Portal.
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)

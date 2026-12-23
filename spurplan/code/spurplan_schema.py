@@ -5898,6 +5898,18 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
             if not neu_: break
             da |= neu_
         K = [k_ for k_ in K if k_[0] in da and k_[1] in da and k_[0] != k_[1]]
+        # Nebengleis-Anlagen (zusammenhängend, ohne Strecke und Perrongleise): kleine auszeichnen, grosse (Depot) = je Weiche
+        # ein Pfeil in der wirklichen Richtung (REGELN 3.6, 1.14)
+        haupt = {n_ for k_ in K if k_[2] or not k_[3] for n_ in k_[:2]}; NB = [k_ for k_ in K if k_[3] and not k_[2]]; WEG = []
+        while NB:
+            gr = [NB.pop()]
+            while True:
+                kn_ = {n_ for k_ in gr for n_ in k_[:2]} - haupt; zu = [k_ for k_ in NB if kn_ & set(k_[:2])]
+                if not zu: break
+                gr += zu; NB = [k_ for k_ in NB if k_ not in zu]
+            cn_ = collections.Counter(n_ for k_ in gr for n_ in k_[:2])
+            if sum(1 for n_, c_ in cn_.items() if c_ == 1 and n_ not in haupt) > KLEIN_ENDEN or len(gr) > KLEIN_GLEISE: WEG += gr
+        K = [k_ for k_ in K if k_ not in WEG]; da = {n_ for k_ in K for n_ in k_[:2]}
         NR = [k_ for k_ in K if k_[2]]
         if not NR: return False
         grad = collections.Counter(n_ for k_ in K for n_ in k_[:2])
@@ -5919,10 +5931,24 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         U = {n_: pos_[n_][0] * ex + pos_[n_][1] * ey for n_ in da}
         quer = lambda q_: float(np.mean([-p_[0] * ey + p_[1] * ex for p_ in q_]))
         refs = sorted({k_[2] for k_ in NR}, key=lambda r_: -np.mean([quer(k_[4]) for k_ in NR if k_[2] == r_]))      # oben zuerst
-        y0_ = _y0 - (L_ * (len(refs) - 1) if _oben else 0); YE = {i_: y0_ + L_ * i_ for i_ in range(len(refs))}
+        y0_ = _y0 - (L_ * (len(refs) - 1) if _oben else 0); YE = lambda e_: y0_ + L_ * e_
         eb = {r_: i_ for i_, r_ in enumerate(refs)}
+        PFW = {}                                              # Weiche -> (Richtung längs, quer) in die weggelassene Anlage
+        for k_ in WEG:
+            for n_, q_ in ((k_[0], k_[4]), (k_[1], k_[4][::-1])):
+                if n_ in da:
+                    z_ = next((p_ for p_ in q_ if math.dist(p_, q_[0]) >= 25), q_[-1])
+                    st_ = [k2[4] if k2[0] == n_ else k2[4][::-1] for k2 in K if n_ in k2[:2] and (k2[2] or not k2[3])]
+                    dv = lambda w_: math.atan2(-w_[0] * ey + w_[1] * ex, w_[0] * ex + w_[1] * ey)
+                    a_ = (z_[0] - q_[0][0], z_[1] - q_[0][1]); lr = 1 if a_[0] * ex + a_[1] * ey > 0 else -1
+                    gl = [w_ for w_ in ((next((p_ for p_ in g_ if math.dist(p_, g_[0]) >= 25), g_[-1])[0] - g_[0][0],
+                                         next((p_ for p_ in g_ if math.dist(p_, g_[0]) >= 25), g_[-1])[1] - g_[0][1]) for g_ in st_)
+                          if (w_[0] * ex + w_[1] * ey) * lr > 0]
+                    dw = math.sin(dv(a_) - dv(gl[0])) if gl else math.sin(dv(a_))
+                    PFW[n_] = (lr, -1 if dw * lr > 0 else 1)       # quer: -1 oben, 1 unten
+        if any(v_[1] == (1 if _oben else -1) for v_ in PFW.values()): y0_ += -L_ if _oben else L_      # Platz für die Pfeile zur Normalspur hin
         # Perrons (OSM) am Gleis; ihre Länge bestimmt das gerade Stück in der Mitte
-        PF = []
+        PF = []; PM = []
         for e in PLAT:
             pp_ = [project(xy(g)) for g in e["geometry"]]
             pu = [a_ * ex + b_ * ey for a_, b_ in pp_]; mq = quer(pp_); mu = float(np.mean(pu)); nah = []
@@ -5930,8 +5956,9 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                 qs = sorted((a_ * ex + b_ * ey, -a_ * ey + b_ * ex) for k_ in NR if k_[2] == r_ for a_, b_ in k_[4])
                 dq = mq - float(np.interp(mu, [a_ for a_, _ in qs], [b_ for _, b_ in qs]))
                 if abs(dq) < 12 and qs[0][0] - 30 <= mu <= qs[-1][0] + 30: nah.append((abs(dq), eb[r_], dq))
+            if nah: PM.append(mu)
             if nah: PF.append(([(i_, dq) for _, i_, dq in sorted(nah)[:2]], min(CFG.get("perron_px", 110) or 110, max(pu) - min(pu))))
-        HP = max([w_ for _, w_ in PF] + [40.0]) / 2 + 8; um = float(np.mean([(U[k_[0]] + U[k_[1]]) / 2 for k_ in NR]))
+        HP = max([w_ for _, w_ in PF] + [40.0]) / 2 + 8; um = float(np.mean(PM or [(U[k_[0]] + U[k_[1]]) / 2 for k_ in NR]))
         xm = X(min(max(float(np.mean([p_[0] for k_ in NR for p_ in (k_[4][0], k_[4][-1])])), CFG["s_min"]), CFG["s_max"]))
         # Abgang quer (Sehne über 150/225/300 m mehr als 30° zur Achse der Normalspur, REGELN 2.6/2.15) oder gerade weiter
         def _quer_weg(n_):
@@ -5962,7 +5989,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                 for i_, k_ in enumerate(inn[n_]):
                     a_ = gegen(k_, n_)
                     if a_ in LA and k_[2] is None:
-                        if a_ in FORT: continue
+                        if a_ in FORT or k_[3] and any(not x_[3] or x_[2] for x_ in aus[a_]): continue      # Strecke und Perrongleis gehen gerade weiter
                         e_ = LA[a_]; frei = len([x_ for x_ in aus[a_] if x_ is not FORT.get(a_)])
                     elif k_[2]: e_, frei = eb[k_[2]], 1
                     else: continue
@@ -5971,23 +5998,30 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                     _, _, _, LA[n_], a_, k_ = min(w_, key=lambda t_: t_[:3])
                     if a_ in LA: FORT[a_] = k_
                     FORT_IN[n_] = k_
-                elif inn[n_]: LA[n_] = LA[gegen(inn[n_][0], n_)]
+                elif n_ in AB: LA[n_] = LA[gegen(inn[n_][0], n_)]
+                elif inn[n_]:                                 # abzweigendes Nebengleis: eigene Ebene aussen, auf seiner Seite
+                    q_ = inn[n_][0]; m_ = gegen(q_, n_); z_ = quer([pos_[n_]]); g_ = [k_ for k_ in aus[m_] if k_ is not q_]
+                    f_ = max((k_[4] for k_ in g_), key=lang, default=None); o_ = quer([pos_[m_]])
+                    if f_: f_ = f_ if math.dist(f_[0], pos_[m_]) < math.dist(f_[-1], pos_[m_]) else f_[::-1]; o_ = quer([min(f_, key=lambda p_: abs((p_[0] - pos_[n_][0]) * ex + (p_[1] - pos_[n_][1]) * ey))])
+                    be = [0, len(refs) - 1] + list(LA.values())
+                    ob = LA[m_] < 0 or LA[m_] <= len(refs) - 1 and z_ > o_      # zweigt es von einem Aussengleis ab, weiter nach aussen
+                    LA[n_] = min(be) - CFG["side_lane_factor"] if ob else max(be) + CFG["side_lane_factor"]
                 else: LA[n_] = 0
             # Längslage: Mindestabstände auf der Ebene; Spurwechsel genau unter 60°
             x_ = {}
             for _ in range(60):
-                alt_ = dict(x_); last = {}
+                alt_ = dict(x_); last = {}; lk = {}
                 for n_ in Kn:
                     if n_ in AB: continue
-                    e_ = LA[n_]; v_ = max(x_.get(n_, 0), last.get(e_, HP) + (GAP if e_ in last else 0))
+                    e_ = LA[n_]; v_ = max(x_.get(n_, 0), last.get(e_, HP) + ((44.0 if n_ in PFW or lk.get(e_) in PFW else GAP) if e_ in last else 0))
                     for k_ in inn[n_]:
                         a_ = gegen(k_, n_); g_ = eb[k_[2]] if k_[2] and a_ not in LA else LA.get(a_)
                         if g_ is None: continue
                         dl = abs(g_ - e_) * DX
                         v_ = max(v_, (x_[a_] if a_ in x_ else HP + 4) + (dl if dl else GAP if a_ in x_ else 0))
-                        if dl and a_ in x_ and a_ in FORT and FORT[a_] is not k_: x_[a_] = max(x_[a_], v_ - dl)
+                        if dl and a_ in x_ and a_ in FORT and FORT[a_] is not k_ and grad[n_] > 1: x_[a_] = max(x_[a_], v_ - dl)
                     if grad[n_] == 1 and n_ not in AB and inn[n_] and gegen(inn[n_][0], n_) in LA: v_ = max(v_, x_[gegen(inn[n_][0], n_)] + 60)
-                    x_[n_] = v_; last[e_] = v_
+                    x_[n_] = v_; last[e_] = v_; lk[e_] = n_
                 if x_ == alt_: break
             xr = lambda v_: xm + sg_ * v_
             ende = max([HP] + list(x_.values()))
@@ -5997,26 +6031,35 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                     a_ = gegen(k_, n_); g_ = eb[k_[2]] if k_[2] and a_ not in LA else LA.get(a_)
                     if g_ is None or n_ in AB: continue
                     if a_ not in LA: a_ = None
-                    xa = x_[a_] if a_ else 0.0; dl = abs(g_ - LA[n_]) * DX; q_ = [(xa, YE[g_])]
-                    if dl and x_[n_] - dl > xa + 1: q_.append((x_[n_] - dl, YE[g_]))
-                    LI.append([a_, n_, k_, q_ + [(x_[n_], YE[LA[n_]])]])
-                if grad[n_] == 1 and n_ not in AB: prell.append((xr(x_[n_]), YE[LA[n_]], not all(k_[3] for k_ in inn[n_])))
+                    xa = x_[a_] if a_ else 0.0; dl = abs(g_ - LA[n_]) * DX; q_ = [(xa, YE(g_))]
+                    if dl and grad[n_] == 1 and a_ in FORT and FORT[a_] is not k_: q_.append((xa + dl, YE(LA[n_])))      # Stumpen zweigt an der Weiche ab
+                    elif dl and x_[n_] - dl > xa + 1: q_.append((x_[n_] - dl, YE(g_)))
+                    LI.append([a_, n_, k_, q_ + [(x_[n_], YE(LA[n_]))]])
+                if grad[n_] == 1 and n_ not in AB: prell.append((xr(x_[n_]), YE(LA[n_]), not all(k_[3] for k_ in inn[n_])))
             ab_ = sorted((n_ for n_ in Kn if n_ in AB), key=lambda n_: LA[n_], reverse=not _oben); zi = str(_ms_cfg.get("ziel", "")).split("|"); s_ = -1 if _oben else 1
             for j_, n_ in enumerate(ab_):                     # Abgänge: parallel, Pfeil, Ziel
-                a_ = gegen(AB[n_], n_); xa, ya = x_.get(a_, 0.0), YE[LA[n_]]
+                a_ = gegen(AB[n_], n_); xa, ya = x_.get(a_, 0.0), YE(LA[n_])
                 if quer_:
-                    Lr = L_ * _ms_cfg.get("ausfahrt_len", 1.6); xk = max(xa, HP) + j_ * DX
+                    Lr = L_ * _ms_cfg.get("ausfahrt_len", 1.6); xk = max([xa, HP] + [x_[m_] + 20 + abs(LA[m_] - LA[n_]) * -DX for m_ in x_ if (LA[m_] - LA[n_]) * s_ > 0]) + j_ * DX
                     q_ = [(xa, ya), (xk, ya), (xk + Lr / T60, ya + s_ * Lr)] if xk > xa + 1 else [(xa, ya), (xa + Lr / T60, ya + s_ * Lr)]
                 else: q_ = [(xa, ya), (ende + 40, ya)]
                 (xp, yp), (xq, yq) = q_[-2:]; l_ = math.hypot(xq - xp, yq - yp); ux, uy = sg_ * (xq - xp) / l_, (yq - yp) / l_
                 LI.append([a_, n_, AB[n_], q_]); x2 = xr(xq)
                 pfeile.append(f'<path d="M{x2 + ux * 9:.1f},{yq + uy * 9:.1f}L{x2 - uy * 4:.1f},{yq + ux * 4:.1f}L{x2 + uy * 4:.1f},{yq - ux * 4:.1f}Z" fill="{MS_COL}" stroke="none"/>')
                 if j_ == len(ab_) - 1:
-                    yt = yq + (22 if s_ > 0 else -8) if quer_ else float(np.mean([YE[LA[m_]] for m_ in ab_])) + 7 - 12 * (len(zi) - 1)
+                    yt = yq + (22 if s_ > 0 else -8) if quer_ else float(np.mean([YE(LA[m_]) for m_ in ab_])) + 7 - 12 * (len(zi) - 1)
                     for i_, z_ in enumerate(zi):
                         if z_: txt.append(f'<text x="{x2 + sg_ * 16:.1f}" y="{yt + 24 * i_:.1f}" font-size="20" text-anchor="{"start" if sg_ > 0 else "end"}" fill="{MS_COL}">{z_}</text>')
             # an der Weiche läuft jede Linie 6 px auf dem Gegengleis weiter: ausgerundet wie in der Normalspur (REGELN 2.4)
             def _ri(p_, q_): l_ = math.dist(p_, q_) or 1.0; return ((q_[0] - p_[0]) / l_, (q_[1] - p_[1]) / l_)
+            for n_ in Kn:                                     # Pfeil in die weggelassene Anlage
+                if n_ not in PFW or n_ not in x_: continue
+                lr, sq = PFW[n_]; xa, ya = xr(x_[n_]), YE(LA[n_]); h_ = 0.75 * L_; xq, yq = xa + lr * h_ / T60, ya + sq * h_
+                ux, uy = lr * 0.5, sq * math.sqrt(3) / 2; st_ = next((l_[3][-1:] + l_[3][-2:-1] for l_ in LI if l_[1] == n_ and l_[2] is FORT_IN.get(n_)), None) if lr == sg_ else \
+                    next((l_[3][:2] for l_ in sorted(LI, key=lambda l_: l_[2] is not FORT.get(n_)) if l_[0] == n_), None)
+                r_ = _ri(*st_) if st_ else (-lr * sg_, 0.0)
+                duenn.append([(xa + sg_ * 6.1 * r_[0], ya + 6.1 * r_[1]), (xa, ya), (xq, yq)])
+                pfeile.append(f'<path d="M{xq + ux * 7:.1f},{yq + uy * 7:.1f}L{xq - uy * 3:.1f},{yq + ux * 3:.1f}L{xq + uy * 3:.1f},{yq - ux * 3:.1f}Z" fill="{MS_COL}" stroke="none"/>')
             for a_, n_, k_, q_ in LI:
                 q2 = list(q_)
                 nx = [l_ for l_ in LI if l_[0] == n_]; vor = [l_ for l_ in LI if a_ and l_[1] == a_]
@@ -6031,12 +6074,12 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         out.append(f'<path d="{" ".join(_rund(q_, 6.0) for q_ in dick)}" stroke="{MS_COL}" stroke-width="3.6"/>'); out.extend(pfeile)
         for a_, b_, h_ in prell: out.append(f'<circle cx="{a_:.1f}" cy="{b_:.1f}" r="{4.5 if h_ else 3.2}" fill="{MS_COL}" stroke="none"/>')
         for nah, w_ in PF:
-            yb_ = np.mean([YE[i_] for i_, _ in nah]) if len(nah) > 1 else YE[nah[0][0]] + (-11 if nah[0][1] > 0 else 11)
+            yb_ = np.mean([YE(i_) for i_, _ in nah]) if len(nah) > 1 else YE(nah[0][0]) + (-11 if nah[0][1] > 0 else 11)
             txt.insert(0, f'<rect x="{xm - w_ / 2:.1f}" y="{yb_ - 4:.1f}" width="{w_:.1f}" height="8" rx="1.5" fill="{MS_COL}"/>')
             MS_YMAX = max(MS_YMAX, float(yb_) + 8)
         for r_ in refs:
-            txt.append(f'<rect x="{xm - 13:.1f}" y="{YE[eb[r_]] - 8:.1f}" width="26" height="16" fill="#fff" stroke="none"/>'
-                       f'<text x="{xm:.1f}" y="{YE[eb[r_]] + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{MS_COL}">{r_}</text>')
+            txt.append(f'<rect x="{xm - 13:.1f}" y="{YE(eb[r_]) - 8:.1f}" width="26" height="16" fill="#fff" stroke="none"/>'
+                       f'<text x="{xm:.1f}" y="{YE(eb[r_]) + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{MS_COL}">{r_}</text>')
         out.append('</g>'); out.extend(txt); out.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
         return True
 
