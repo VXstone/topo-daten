@@ -73,7 +73,7 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 
 ## 5. Fahrplan
 Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json` (Daniel 4.12.: V2a, R5d, ID1c, dann T0; danach F4, L1;
-6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0).
+6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0; 23.12.: RG1, RG2 nach L1).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
 V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.).
 
@@ -113,6 +113,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   Reihenfolge/Seite – (4) Drehung aus der Achse – (5) Position auf der Achse – (6) Zeichnen fährt nur Achsen nach – (7) Prüfen mit G0/HT,
   Lagesuche mit denselben Massen. Teil 1 (Schritte 3–4) liegt als Code vor (Commits a57d5c3/b9e1607, nicht veröffentlicht); ein Versuch
   Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
+- [ ] **RG1 Lücke Biel schliessen** (Daniel 23.12.) – Twann–Biel–Solothurn verbindet die Regionen Neuchâtel und Olten. Nach L1.
+- [ ] **RG2 Region Killwangen wieder aufnehmen** (Daniel 23.12., «bei Gelegenheit») – Umfang wie P0T2 (bis Mägenwil, Baden, Würenlos). Nach RG1.
+  Offen bei Daniel: heutiger Kern oder zurückgestellte Pilot-Variante.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
