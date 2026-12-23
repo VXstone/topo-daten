@@ -32,7 +32,7 @@ Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1234,208
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1244,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 1083,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 897,720
-chains 48 lanes 30 segs 264 W 2070 H 826
+chains 48 lanes 30 segs 264 W 2070 H 906
 
 $ spurplan_warp.py bern
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
@@ -58,7 +58,7 @@ Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1047,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1083,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 940,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 814,720
-chains 48 lanes 30 segs 264 W 2612 H 826
+chains 48 lanes 30 segs 264 W 2612 H 906
 
 $ spurplan_warp.py bern
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
@@ -83,7 +83,7 @@ Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1065,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 922,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 803,720
-chains 48 lanes 30 segs 264 W 2594 H 826
+chains 48 lanes 30 segs 264 W 2594 H 906
 
 $ spurplan_check.py --src bern.json --out /tmp/spurplan_lauf/_check_bern.svg --hauptgleise
 heinverbindung: Gleis (way 65596798) berührt 50 (way 194064494)
@@ -141,7 +141,7 @@ Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1065,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 922,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 803,720
-chains 48 lanes 30 segs 264 W 2594 H 825
+chains 48 lanes 30 segs 264 W 2594 H 906
 
 Verbindungsprüfung bern: 4 Perrongleise, 9 Abgänge (Personenverkehr)
   Gleis  9 West OSM 0 / Plan 0  ok
@@ -184,7 +184,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 8
    x1637 y302  36°
    x1637 y552  36°
 
-Netzprüfung bern: {'A1': 3, 'D11': 8, 'F2': 2, 'T10': 4, 'W1': 3, 'W2': 10}; Durchfahrgleise 19
+Netzprüfung bern: {'A1': 2, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 8}; Durchfahrgleise 19
   T10  x=882.8 y=110.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 52284742)
   T10  x=503.2 y=503.6  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 248 m Nebengleis, service=siding) schwarz gezeichnet  (way 64778452)
   T10  x=803.9 y=122.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 65596799)
@@ -192,9 +192,6 @@ Netzprüfung bern: {'A1': 3, 'D11': 8, 'F2': 2, 'T10': 4, 'W1': 3, 'W2': 10}; Du
   D11  x=891.8 y=158.0  Gleisnummer 12 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=891.8 y=302.0  Gleisnummer 9 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=891.8 y=206.0  Gleisnummer 10 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
-  D11  x=None y=None  OSM-Perron ref 22 hat keine gleichnamige Gleisnummer im Plan
-  D11  x=None y=None  OSM-Perron ref 23 hat keine gleichnamige Gleisnummer im Plan
-  D11  x=None y=None  OSM-Perron ref 24 hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref 49 hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref 50 hat keine gleichnamige Gleisnummer im Plan
   W2   x=647.3 y=443.6  S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)
@@ -204,14 +201,7 @@ Netzprüfung bern: {'A1': 3, 'D11': 8, 'F2': 2, 'T10': 4, 'W1': 3, 'W2': 10}; Du
   W2   x=1013.1 y=378.8  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
   W2   x=2027.9 y=378.8  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)
   W2   x=1411.7 y=647.6  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
-  W2   x=968.0 y=734.3  Gleisstück unter 91° (nur 0° und 60° erlaubt)
-  W2   x=1006.9 y=738.5  Gleisstück unter 97° (nur 0° und 60° erlaubt)
   W2   x=791.3 y=146.0  Gleisstück unter 153° (nur 0° und 60° erlaubt)
   F2   x=998.8 y=503.6  Knick um 180° ohne Weiche (mehr als 60°)
-  F2   x=1007.5 y=733.5  Knick um 83° ohne Weiche (mehr als 60°)
-  W1   x=968.0 y=734.3  Gleisstück unter 91° (steiler als 60°), 10 px
-  W1   x=967.7 y=733.0  Gleisstück unter 91° (steiler als 60°), 8 px
-  W1   x=1006.9 y=738.5  Gleisstück unter 97° (steiler als 60°), 10 px
   A1   x=517.8 y=551.6  zwei Gleise nur 8.9 px auseinander über 105 px (Grenze 9.6 px)
   A1   x=1816.1 y=241.4  zwei Gleise nur 9.5 px auseinander über 123 px (Grenze 9.6 px)
-  A1   x=1006.3 y=719.6  zwei Gleise nur 9.6 px auseinander über 14 px (Grenze 20 px)
