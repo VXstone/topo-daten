@@ -20,7 +20,7 @@ Abschnitt 6 hält nur die letzten ~5 Nachträge; Älteres wird gelöscht (steht 
 - **Ein Chat je Schritt**, nacheinander, nie parallel. Neue Schritte legt nur Daniel an (CLAUDE.md Punkt 7); ein Rest wird eine
   Inventurzeile oder eine Zeile in `IDEEN_REVIEW.md`. Braucht ein Schritt eine Ausnahme, einen neuen Schalter oder einen Plan ausserhalb
   seiner Liste: anhalten und fragen, bevor Code entsteht.
-- **Topologie zuerst (CLAUDE.md Punkt 6):** bis die Inventur leer ist, läuft nur, was in `schritte.json` vor T0 steht.
+- **Topologie zuerst (CLAUDE.md Punkt 6):** bis die Inventur (ohne Basel/Bern, Schritt BB1) leer ist, läuft nur, was in `schritte.json` vor T0 steht.
 - **Feste Runde:** offene Hinweise des Schritts holen → zuerst ein Prüffall, der den Fehler zeigt → Code für alle Pläne, bis der Fall
   besteht → `regeln_lint.py` grün → push (Workflows `pruefstand`, `plaene`, `seite`; `regionen` nach Code-Änderung **von Hand**:
   `gh workflow run regionen.yml --ref main`) → Regressionstabelle `ergebnisse/seite/regression/` lesen, **jede geänderte Zeile erklären**
@@ -73,7 +73,8 @@ Eichung https://claude.ai/artifact/XwgA8vup4UwBVirs18Ln3D.
 
 ## 5. Fahrplan
 Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json` (Daniel 4.12.: V2a, R5d, ID1c, dann T0; danach F4, L1;
-6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0; 23.12.: RG1, RG2 nach L1).
+6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0; 23.12.: RG1, RG2 nach L1,
+dann BB1; T0 zählt ohne Basel und Bern).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
 V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.).
 
@@ -103,7 +104,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   dabei bekommt jeder Layout-Eintrag (Geometrie/Schalter in Overrides) die Fehlerart als Grund, Schalter mit nur 1–3 Orten werden zuerst
   gestrichen; eine Fehlerart ist erst fertig, wenn ihre Overrides gelöscht sind und die Prüfung grün bleibt. Bekannte Stellen: Aarau West
   Linie 540 unter Eppenberg (Pins 64hb/8tuh, OK1), Kriegsschlaufe Rothrist/Aarburg und Olten–Hammer 635800748 (HT8b), G0-Altlast MOB/Vereina,
-  GF-Befunde (Gleissprung oder Strecken-ID falsch – IDEEN_REVIEW «Strecken-IDs nach Linie»). Fertig nur, wenn die Inventur leer oder jede
+  GF-Befunde (Gleissprung oder Strecken-ID falsch – IDEEN_REVIEW «Strecken-IDs nach Linie»). Fertig nur, wenn die Inventur ohne Basel und Bern (→ BB1, Daniel 23.12.) leer oder jede
   Stelle bestätigte Ausnahme ist. Einstieg: «Weiter mit UEBERGABE.md – Schritt T0: Inventur abbauen, Fehlerart Kreuzungen, mit Artefakt
   und Repo schreibend».
 - [ ] **F4 Parallel bleibt parallel überall (REGELN 2.7)** – Prüfung über die ganze Länge (Giesshübel–Selnau qzk1, Sagliains, Olten), ein
@@ -116,6 +117,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - [ ] **RG1 Lücke Biel schliessen** (Daniel 23.12.) – Twann–Biel–Solothurn verbindet die Regionen Neuchâtel und Olten. Nach L1.
 - [ ] **RG2 Region Killwangen wieder aufnehmen** (Daniel 23.12., «bei Gelegenheit») – Umfang wie P0T2 (bis Mägenwil, Baden, Würenlos). Nach RG1.
   Mit dem normalen Kern, der Pilot bleibt zurückgestellt.
+- [ ] **BB1 Basel und Bern: Topologiefehler abbauen** (Daniel 23.12.) – die in T0 zur Seite gelegten Stellen der zwei Bahnhofpläne
+  (v228: Bern 26, Basel 24). Sie bleiben in der Inventur; allgemeine Regeln aus T0 wirken dort weiter, nur ihre Sonderfälle warten. Nach RG2.
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
