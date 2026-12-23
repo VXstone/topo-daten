@@ -120,6 +120,7 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - Zwischenschritt möglich: Handlinien nur noch für den Nordkopf, Westkopf aus dem Code.
 
 ## Offene Ideen
+- Prellbock-Punkt an Nebengleisen der freien Strecke (`netz_lage.py`, r=2.4) ist fast doppelt so gross wie im Bahnhof (3.2·S), Beispiel La Neuveville (23.12.2026).
 - **Bahnhöfe im Regionalplan nur in 15°-Schritten drehen** (22.12., Daniel «auf den Backlog»): heute freie Drehung je Bahnhof, die Strecke nimmt
   den Restwinkel. Messung v221: Streckenstücke auf 0/30/45/60/90° in Olten ~98 %, MOB ~94 %, Vereina ~81 %, NE nur ~50 % (Drehungen 129°, 142°, 165° …).
   Zuerst als Versuch nur NE mit Bild. Widerspricht REGELN 4.12 (Entscheid 23.11. «kein starres Winkelraster») – vor einer Umsetzung Daniel fragen.
