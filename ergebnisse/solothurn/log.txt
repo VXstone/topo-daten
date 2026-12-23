@@ -22,10 +22,10 @@ Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1363/445 Pfeil; 1529724775 bei 1122/418 verlängert 23 px; 251195480 bei 1455/379 herangeführt, 10 px weg
+REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1363/445 Pfeil; 1529724775 bei 1122/418 verlängert 23 px; 251195480 bei 1390/445 Prellbock; 251195480 bei 1455/379 herangeführt, 10 px weg
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1598,445
+Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1603,445
 chains 37 lanes 23 segs 137 W 1862 H 742
 
 $ spurplan_warp.py solothurn
@@ -40,7 +40,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei 1382/445 Pfeil schräg; 251195480 bei 1434/379 herangeführt, 10 px weg
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1579,445
+Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1584,445
 chains 37 lanes 23 segs 137 W 1843 H 742
 
 $ spurplan_check.py --src solothurn.json --out /tmp/spurplan_lauf/_check_solothurn.svg
@@ -51,7 +51,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei 1382/445 Pfeil schräg; 251195480 bei 1434/379 herangeführt, 10 px weg
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1579,445
+Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1584,445
 chains 37 lanes 23 segs 137 W 1843 H 742
 Befunde: {'B': 5}
 eindeutig: {'B': 3}
