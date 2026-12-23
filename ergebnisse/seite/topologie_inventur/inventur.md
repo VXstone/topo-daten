@@ -1,21 +1,21 @@
-# Topologie-Inventur – offen 199 (Ziel 0), Ausnahmen 1
+# Topologie-Inventur – offen 188 (Ziel 0), Ausnahmen 1
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
-| Kreuzungen | 46 | GS 31, HT7 2, Pin 13 |
+| Kreuzungen | 45 | GS 30, HT7 2, Pin 13 |
 | Gleis auf Gleis | 19 | GGk 10, GGv 0, GG 0, Pin 9 |
 | Weichen-Orte | 5 | HT8a 0, HT8b 0, HT8c 0, HT8d 0, HT9 0, Pin 5 |
-| Fahrwege wie OSM | 48 | HT1 4, HT2 12, HT3 1, HT4 7, HT5 7, HT6 0, Pin 17 |
-| lose Enden | 61 | GE 50, Pin 11 |
-| Portale | 17 | PT1 9, PT3 6, PT4 1, Pin 1 |
+| Fahrwege wie OSM | 48 | HT1 4, HT2 13, HT3 1, HT4 7, HT5 6, HT6 0, Pin 17 |
+| lose Enden | 53 | GE 42, Pin 11 |
+| Portale | 15 | PT1 8, PT3 6, PT4 0, Pin 1 |
 | Perrons | 0 | Pin 0 |
 
 | Plan | offen |
 |---|---|
-| bern | 36 |
-| basel | 31 |
+| bern | 30 |
+| basel | 28 |
 | region | 28 |
-| solothurn | 21 |
+| solothurn | 19 |
 | region_mob | 15 |
 | region_ne | 12 |
 | szu__zurich_giesshubel | 11 |

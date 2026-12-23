@@ -60,4 +60,4 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | wyu2 | region_mob |  | 266.9 | dieser Perron? |
 | · | xke0 | solothurn |  | 135.5 | Zwischengerade, doppelter Abstand |
 | · | z6f2 | konolfingen |  | 67.8 | DKW? |
-| ✓ | zcz3 | solothurn | G7, MQ | 21.4 | nicht verbunden |
+| ✓ | zcz3 | solothurn | G7, MQ | 17.5 | nicht verbunden |

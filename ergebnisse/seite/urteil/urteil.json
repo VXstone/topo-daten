@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 169 (geeicht) + 23 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 1 ungeeicht, 4 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 160 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 2 ungeeicht, 4 Pins; behoben 14; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 basel, SP3 olten)",
  "seit": "5b1f5cf3",
  "geeicht": [
   "GE",
@@ -31,14 +31,14 @@
    "falsch": 0
   },
   "basel": {
-   "offen": 30,
+   "offen": 27,
    "ungeeicht": 1,
    "falsch": 0
   },
   "bern": {
-   "offen": 30,
-   "ungeeicht": 6,
-   "falsch": 0
+   "offen": 26,
+   "ungeeicht": 4,
+   "falsch": 1
   },
   "mob__montbovon": {
    "offen": 1,
@@ -71,7 +71,7 @@
    "falsch": 0
   },
   "solothurn": {
-   "offen": 21,
+   "offen": 19,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -160,9 +160,9 @@
   }
  },
  "plan_geaendert": {
+  "bern": true,
   "aarau": true,
-  "basel": false,
-  "bern": false,
+  "basel": true,
   "ins": true,
   "kerzers": false,
   "konolfingen": false,
@@ -180,7 +180,7 @@
   "region_szu": false,
   "region_vereina": false,
   "rothrist": true,
-  "solothurn": false,
+  "solothurn": true,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -259,9 +259,30 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "bern:HT2:777:158",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 380132133 (in OSM erst über 129 m verbunden)",
+   "x": 777.3,
+   "y": 157.6,
+   "bahnhof": "bern"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [
+  {
+   "schluessel": "bern:HT4:530:279",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 794139624: Way 65599831 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 530.4,
+   "y": 279.2,
+   "bahnhof": "bern"
+  },
   {
    "schluessel": "aarau:PT3:2070:458",
    "plan": "aarau",
@@ -317,6 +338,136 @@
  ],
  "behoben": [
   {
+   "schluessel": "basel:GE:2133:610",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 72 px",
+   "x": 2133.3,
+   "y": 610.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GE:2130:539",
+   "plan": "basel",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 114 px",
+   "x": 2130.2,
+   "y": 539.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:642:206",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 190 px",
+   "x": 642.3,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:294:83",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 105 px",
+   "x": 294.2,
+   "y": 83.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:617:103",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 119 px",
+   "x": 617.1,
+   "y": 103.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GE:633:83",
+   "plan": "bern",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 105 px",
+   "x": 633.4,
+   "y": 83.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GE:825:237",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 73 px",
+   "x": 824.6,
+   "y": 236.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GE:897:237",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 73 px",
+   "x": 897.4,
+   "y": 236.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:GS:2102:539",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 525938505 × 1006443909 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 2102.2,
+   "y": 539.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT4:1016:110",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 794609871: Way 64778484 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 1015.7,
+   "y": 110.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT5:530:278",
+   "plan": "bern",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 794139624: im Plan führt Way 65599831 auf Way 194064494 weiter, in OSM ist der Weichenanfang Way 739839090",
+   "x": 530.2,
+   "y": 278.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:PT4:794609644",
+   "plan": "bern",
+   "regel": "PT4",
+   "art": "Portale",
+   "text": "Portal doppelt an OSM-Knoten 794609644",
+   "x": 1021.0,
+   "y": 111.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:PT1:665343254",
+   "plan": "bern",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Donnerbühltunnel 402 m (OSM-Knoten 665343254, Tunnel-Way 52284741)",
+   "x": 642.0,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
    "schluessel": "pin:wvq1jo68orf81bgw8z05",
    "plan": "konolfingen",
    "regel": "Pin",
@@ -328,6 +479,11 @@
   }
  ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "HT schlechter als veröffentlicht: HT5 325→343"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

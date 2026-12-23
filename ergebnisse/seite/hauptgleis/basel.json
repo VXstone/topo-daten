@@ -1,10 +1,10 @@
 {
  "zaehl": {
   "HT1": 9,
-  "HT2": 17,
+  "HT2": 16,
   "HT3": 7,
   "HT4": 1,
-  "HT5": 325,
+  "HT5": 343,
   "HT6": 0,
   "HT7": 0
  },
@@ -360,22 +360,6 @@
   },
   {
    "regel": "HT2",
-   "x": 1107.5,
-   "y": 309.2,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    27290877,
-    137354593,
-    137354621,
-    179666244,
-    182403081,
-    396181903,
-    1537790492,
-    1537790495
-   ]
-  },
-  {
-   "regel": "HT2",
    "x": 1141.4,
    "y": 309.2,
    "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -391,6 +375,22 @@
     396181903,
     509569722,
     1537790496
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 1107.5,
+   "y": 309.2,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    27290877,
+    137354593,
+    137354621,
+    179666244,
+    182403081,
+    396181903,
+    1537790492,
+    1537790495
    ]
   },
   {
@@ -502,18 +502,6 @@
    ]
   },
   {
-   "regel": "HT2",
-   "x": 2102.7,
-   "y": 539.1,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    430173360,
-    525938502,
-    1006443909,
-    1006443910
-   ]
-  },
-  {
    "regel": "HT3",
    "x": 934.1,
    "y": 533.1,
@@ -581,6 +569,15 @@
   },
   {
    "regel": "HT5",
+   "x": 2168.1,
+   "y": 543.8,
+   "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Abgang 500 Sissach (6417967603) im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (1390742496)",
+   "nach": "Abgang 500 Sissach (6417967603)",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2156.2,
    "y": 543.8,
    "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. B78 im Plan, nicht in OSM",
@@ -590,11 +587,29 @@
   },
   {
    "regel": "HT5",
+   "x": 2136.4,
+   "y": 622.8,
+   "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. L74 im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (1390742496)",
+   "nach": "Gl. L74",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2158.9,
    "y": 658.4,
    "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. L75 im Plan, nicht in OSM",
    "von": "Abgang 230 Delémont (1390742496)",
    "nach": "Gl. L75",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 2135.1,
+   "y": 622.8,
+   "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. L84 im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (1390742496)",
+   "nach": "Gl. L84",
    "art": "zusaetzlich"
   },
   {
@@ -617,6 +632,15 @@
   },
   {
    "regel": "HT5",
+   "x": 2168.1,
+   "y": 531.8,
+   "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Abgang 500 Sissach (6417967603) im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (265582333)",
+   "nach": "Abgang 500 Sissach (6417967603)",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2156.2,
    "y": 531.8,
    "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. B78 im Plan, nicht in OSM",
@@ -626,11 +650,29 @@
   },
   {
    "regel": "HT5",
+   "x": 2136.4,
+   "y": 610.8,
+   "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. L74 im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (265582333)",
+   "nach": "Gl. L74",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2158.9,
    "y": 646.4,
    "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. L75 im Plan, nicht in OSM",
    "von": "Abgang 230 Delémont (265582333)",
    "nach": "Gl. L75",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 2135.1,
+   "y": 610.8,
+   "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. L84 im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (265582333)",
+   "nach": "Gl. L84",
    "art": "zusaetzlich"
   },
   {
@@ -761,11 +803,74 @@
   },
   {
    "regel": "HT5",
+   "x": 1659.3,
+   "y": 543.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 20 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. 20",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 2137.0,
+   "y": 543.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 521 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. 521",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 2129.8,
+   "y": 531.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 621 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. 621",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 2070.7,
+   "y": 495.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 65 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. 65",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1988.2,
+   "y": 531.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 68 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. 68",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1977.3,
+   "y": 543.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 69 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. 69",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2068.0,
    "y": 381.2,
    "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. B78 im Plan, nicht in OSM",
    "von": "Abgang 500 Sissach (6417967603)",
    "nach": "Gl. B78",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1944.1,
+   "y": 543.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. L49 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. L49",
    "art": "zusaetzlich"
   },
   {
@@ -779,11 +884,38 @@
   },
   {
    "regel": "HT5",
+   "x": 2070.7,
+   "y": 495.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. L75 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. L75",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2046.9,
    "y": 460.1,
    "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. L84 im Plan, nicht in OSM",
    "von": "Abgang 500 Sissach (6417967603)",
    "nach": "Gl. L84",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 2070.7,
+   "y": 495.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. L85 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. L85",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1600.1,
+   "y": 543.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gleisende 11821830246",
    "art": "zusaetzlich"
   },
   {
@@ -2264,6 +2396,24 @@
   },
   {
    "regel": "HT5",
+   "x": 1568.4,
+   "y": 622.8,
+   "text": "Fahrweg Gl. L74 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. L74",
+   "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1567.1,
+   "y": 622.8,
+   "text": "Fahrweg Gl. L84 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. L84",
+   "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 1111.9,
    "y": 658.4,
    "text": "Fahrweg Gleisende 11821830246 ↔ Gleisende 287360074 im Plan, nicht in OSM",
@@ -3499,7 +3649,7 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 60/61 Ziele im Plan gefunden, OSM 408, Plan 501",
+   "text": "Fahrwege: 60/61 Ziele im Plan gefunden, OSM 408, Plan 519",
    "ohne_lage": [
     "Gl. 64"
    ]
@@ -3510,7 +3660,7 @@
   "VA1": 7,
   "VA2": 12,
   "VB1": 12,
-  "VB2": 18,
+  "VB2": 17,
   "VC1": 7,
   "VD1": 35,
   "VD2": 1

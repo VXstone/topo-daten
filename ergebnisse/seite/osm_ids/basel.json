@@ -3,12 +3,12 @@
  "abdeckung": {
   "schicht": true,
   "gruppen": 1,
-  "laenge_mit_id": 29824,
+  "laenge_mit_id": 29621,
   "laenge_nur_strecke": 0,
-  "laenge_ohne_id": 20,
+  "laenge_ohne_id": 28,
   "anteil_mit_id": 0.999,
   "anteil_nur_strecke": 0.0,
-  "ways": 204,
+  "ways": 201,
   "knoten": {
    "switch": 108,
    "buffer_stop": 25,
@@ -49,16 +49,6 @@
   },
   {
    "regel": "GS",
-   "x": 658.4,
-   "y": 573.0,
-   "ways": [
-    137354587,
-    137354593
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 137354593 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
    "x": 460.1,
    "y": 573.0,
    "ways": [
@@ -66,6 +56,16 @@
     638286113
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 638286113 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 658.4,
+   "y": 573.0,
+   "ways": [
+    137354587,
+    137354593
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 137354593 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -110,12 +110,12 @@
   {
    "regel": "GS",
    "x": 705.4,
-   "y": 532.9,
+   "y": 533.0,
    "ways": [
     180845234,
-    180850413
+    638286113
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180845234 × 180850413 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 180845234 × 638286113 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -149,18 +149,18 @@
   },
   {
    "regel": "GS",
-   "x": 712.7,
-   "y": 532.9,
+   "x": 712.6,
+   "y": 533.0,
    "ways": [
-    180850413,
+    638286113,
     1304654215
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1304654215 × 180850413 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1304654215 × 638286113 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
    "x": 2027.7,
-   "y": 287.9,
+   "y": 287.8,
    "ways": [
     319060424,
     1304230210
@@ -186,16 +186,6 @@
     180565931
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 180565931 × 102315425 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": 2102.2,
-   "y": 539.0,
-   "ways": [
-    525938505,
-    1006443909
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 525938505 × 1006443909 – kein gemeinsamer Knoten, gleiche Ebene"
   }
  ]
 }
