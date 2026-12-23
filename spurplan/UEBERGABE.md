@@ -219,10 +219,11 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Pins: 72ah und zcz3 «behoben» v227, v3ts hat Daniel schon erledigt. `veroeffentlicht.json` nachgeführt («lage» unverändert).
 - Nächster Teil (Vorschlag): Ursache C, Anschluss zwischen Weichen fehlt oder liegt daneben (21 Stellen, Stand v225).
 
-### 23.12.2026 – T0 Chat 17: Lose Enden, Ursache C (Anschluss zwischen Weichen fehlt oder liegt daneben)
+### 23.12.2026 – T0 Chat 17: Lose Enden, Ursache C (Anschluss zwischen Weichen fehlt) (Code a296bd1, ergebnisse 383c8870, Seite v228 auf Daniels Ok 20:40)
 - Wird eine Weichenstrasse gerade gezogen, rücken die angeschlossenen Gleise nach: Überstand gekürzt, Lücke geschlossen, Pfeil, wo das Nebengleis in eine weggelassene Anlage weiterläuft (REGELN 1.30, 1.14). Alle Pläne, kein Schalter, keine Ausnahme, keine Handlinie.
 - Gegen v227 lose Enden: Basel 5 → 1, Bern 11 → 7, Solothurn 8 → 5, Aarau 1 → 0, Montbovon 1 → 0, Region Olten 2 → 0. Sonst ändern nur Giesshübel und Aarburg-Oftringen (abgenommen, nur im Regionalplan zu sehen: Überstand von 20 px weg). 82 weitere Regions-Bahnhöfe byte-gleich.
 - **Dagegen:** alte Prüfung Bern HT1 8 → 10 (708527455, 817895944: das lose Stück galt als Abzweig), Basel HT2 16 → 18, dafür HT3 7 → 5 (gleiche zwei Kreuzungen, 1077/360 und 1010/477) und HT5 343 → 337.
 - Offen, nach IDEEN_REVIEW «Reste aus T0 lose Enden C»: Basel 1790/309, Bern 409/278 und 469/302, Giesshübel 255/200 und 296/200, Les Avants. Meterspur Bern/Solothurn ist Ursache D.
+- Urteil: offen 160 → 141, behoben 20. «Falsch 1» (Giesshübel 555.6/29.1) gab es schon in v227. Sperren SP2 Basel (GS 21 → 22 an 1716/424, Kreuzung war schon da; HT2) und Bern (HT1), SP3 Olten wie bisher; Daniel hat mit diesem Stand freigegeben. Prüfstand gleich wie v227. Pins s7t0 und 0fpo «behoben» v228.
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
