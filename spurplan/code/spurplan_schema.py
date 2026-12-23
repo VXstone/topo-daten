@@ -4905,6 +4905,235 @@ if _zn:
         if li.get("pfeil") and len(pts) > 1:      # Linie endet als Weichenpfeil (Gleis in weggelassene Anlage, Olten 480, 15.10.)
             (xa_, ya_), (xb_, yb_) = pts[-2], pts[-1]; STUBS.append((xb_, yb_, math.atan2(yb_ - ya_, xb_ - xa_)))
 
+# REGELN 1.30 (T0 lose Enden, Ursache C, 23.12.2026): Anschluss zwischen zwei Weichen nachführen. Die Regeln 44/45/E ziehen
+# Weichenstrassen gerade und verschieben sie dabei; ein Gleis, das in OSM an derselben Weiche hängt, endete am alten Ort: daneben,
+# zu kurz oder darüber hinaus. Jedes lose Ende, dessen Knoten ein gezeichnetes Nachbarstück hat, wird (a) bis zur Berührung mit
+# dem Nachbarn gekürzt, (b) in seiner Richtung bis zum Nachbarn verlängert, wenn dazwischen nichts liegt, oder (c) seine letzte
+# Schräge läuft statt in die Ausrundung bis zum Nachbarn. Ausrundung wie an der Weiche. Enden mit Pfeil, Prellbock, Abgang
+# (Planrand) oder ohne gezeichneten Nachbarn bleiben. Geht das Nebengleis in OSM
+# in eine weggelassene Anlage weiter (Regeln 23/35), bekommt das Ende einen Pfeil. Alle Pläne, kein Schalter.
+def _anschluss_nachfuehren():
+    from shapely.geometry import LineString as _LS, Point as _Pt
+    MAX_K, MAX_V, R_ = 90.0, 40.0, 6.0
+    def _poly(sp_):
+        P_ = []
+        for c_, a_ in re.findall(r"([MLHQ])([^MLHQ]*)", sp_):
+            v_ = [float(q_) for q_ in re.findall(r"-?\d+\.?\d*", a_)]
+            if c_ == "H": P_ += [(x_, P_[-1][1]) for x_ in v_]
+            elif c_ == "Q":
+                for i_ in range(0, len(v_) - 3, 4):
+                    p0_ = P_[-1]
+                    P_ += [tuple((1 - u_) ** 2 * p0_[k_] + 2 * u_ * (1 - u_) * v_[i_ + k_] + u_ * u_ * v_[i_ + 2 + k_] for k_ in (0, 1)) for u_ in (.125, .25, .375, .5, .625, .75, .875, 1)]
+            else: P_ += [tuple(v_[i_:i_ + 2]) for i_ in range(0, len(v_) - 1, 2)]
+        return [p_ for i_, p_ in enumerate(P_) if i_ == 0 or math.dist(p_, P_[i_ - 1]) > 0.02]
+    _teile = lambda d_: [t_.strip() for t_ in re.split(r"(?=M)", d_) if t_.strip()]
+    _sgd = {x["id"]: x for x in segs}
+    def _enden_von(i_):              # Knoten an den Enden eines gezeichneten Stücks (Weichenstrasse: ganze Gruppe)
+        g_ = _sgd[i_].get("group") or [_sgd[i_]]
+        return (g_[0]["nodes"][0], g_[-1]["nodes"][-1]), {n_ for x in g_ for n_ in (x["nodes"][0], x["nodes"][-1])} | {_sgd[i_]["nodes"][0], _sgd[i_]["nodes"][-1]}
+    _fest = [(d_[0], d_[1]) for d_ in dots] + [(s_[0], s_[1]) for s_ in STUBS] + [(a_[0], a_[1]) for a_ in arrows]
+    # Streckengleis am Planrand oder Beginn eines Abgangs: das Randstück kommt erst später dazu, das Ende ist nicht lose
+    for x in segs:
+        for k_, n_ in ((0, x["nodes"][0]), (1, x["nodes"][-1])):
+            if x["cut%d" % k_] and n_ in SD and n_ in home: _fest.append((xpos(n_, x["s%d" % k_]), ypos(n_)))
+    n_neu = []; versucht = set()
+    _gez = {x["way"] for x in segs}
+    def _weiter_pfeil(i_, N_, e_, P_, geo_, eig_):
+        # REGELN 1.14/3.6: das Nebengleis läuft in OSM in eine weggelassene Anlage weiter (Regeln 23/35), an der Weiche davor steht
+        # sonst ein Ende ohne Grund: Pfeil «läuft weiter» in der Richtung des Gleises, wenn vor der Spitze nichts liegt
+        global PFEIL_ZIEL
+        sg_ = _sgd[i_]
+        if sg_["pax"] or abs(P_[1][1] - e_[1]) > 0.3 * abs(P_[1][0] - e_[0]) + 0.05: return
+        if abs(xpos(N_, SD[N_][0]) - e_[0]) > 10 or abs(ypos(N_) - e_[1]) > 1: return
+        if not any(N_ in w_["nodes"] for i2_, w_ in ways.items() if i2_ not in _gez): return
+        dr_ = 1 if e_[0] > P_[1][0] else -1; fr_ = 1.5 * CFG["lane_px"]      # vor der Spitze 1,5 Ebenen frei (Prüfung GP)
+        def _belegt(x_, y_, ux_, uy_):
+            sp_ = _LS([(x_ + 2 * ux_, y_ + 2 * uy_), (x_ + 14 * ux_, y_ + 14 * uy_)]); st_ = _LS([(x_ + 2 * ux_, y_ + 2 * uy_), (x_ + (12 + fr_) * ux_, y_ + (12 + fr_) * uy_)])
+            return any(g_.distance(sp_) < 5 or g_.distance(st_) < 0.5 for k_, g_ in geo_.items() if k_ != eig_) \
+                or any(st_.distance(_Pt(f_)) < 5 for f_ in _fest)
+        if _belegt(e_[0], e_[1], dr_, 0.0):
+            # kurzes Ende hinter der letzten Schräge: Pfeil in deren Richtung statt waagrecht (wie ein Weichenpfeil)
+            m_ = next((i2_ for i2_ in range(1, len(P_) - 1) if math.dist(P_[i2_], P_[i2_ + 1]) > 8), None)
+            if m_ is None or abs(P_[m_][1] - P_[m_ + 1][1]) < 8 or _LS(P_[:m_ + 1]).length > 25 or len(_teile(eig_[0])) > 1: return
+            a_, b_ = P_[m_], P_[m_ + 1]; l_ = math.dist(a_, b_); ux_, uy_ = (a_[0] - b_[0]) / l_, (a_[1] - b_[1]) / l_
+            if _belegt(a_[0], a_[1], ux_, uy_): return
+            ang_ = math.atan2(uy_, ux_); d_ = eig_[0]
+            nd_ = f"M{a_[0]:.1f},{a_[1]:.1f}" + "".join(f"L{p_[0]:.1f},{p_[1]:.1f}" for p_ in P_[m_ + 1:])
+            for k_ in (True, False): svg_paths[k_] = [nd_ if q_ == d_ else q_ for q_ in svg_paths[k_]]
+            DBG[:] = [(i2_, nd_ if q_ == d_ else q_) for i2_, q_ in DBG]
+            if d_ in R45_TEIL: R45_TEIL[nd_] = R45_TEIL[d_]
+            STUBS.append((a_[0], a_[1], ang_)); PFEIL_ZIEL.append((a_[0], a_[1], ang_, _herkunft(next((x for x in (sg_.get("group") or [sg_]) if N_ in (x["nodes"][0], x["nodes"][-1])), sg_), N_)))
+            _fest.append((a_[0], a_[1])); n_neu.append(f"{sg_['way']} bei {e_[0]:.0f}/{e_[1]:.0f} Pfeil schräg")
+            return True
+        grp_ = next((x for x in (sg_.get("group") or [sg_]) if N_ in (x["nodes"][0], x["nodes"][-1])), sg_)
+        arrows.append((e_[0], e_[1], dr_)); PFEIL_ZIEL.append((e_[0], e_[1], 0.0 if dr_ > 0 else math.pi, _herkunft(grp_, N_)))
+        _fest.append((e_[0], e_[1])); n_neu.append(f"{sg_['way']} bei {e_[0]:.0f}/{e_[1]:.0f} Pfeil")
+    for _runde in range(60):
+        da_ = {d_: k_ for k_ in (True, False) for d_ in svg_paths[k_]}
+        geo_ = {}                    # (d, Nr. Teilpfad) -> Linie
+        for d_ in da_:
+            for j_, t_ in enumerate(_teile(d_)):
+                P_ = _poly(t_)
+                if len(P_) > 1: geo_[(d_, j_)] = _LS(P_)
+        an_ = collections.defaultdict(set)          # Knoten -> gezeichnete d
+        for i_, d_ in DBG:                          # R45 merkt sich eine zweifarbige Gerade als einen Text: ihre Teile suchen
+            if i_ in _sgd:
+                for q_ in ([d_] if d_ in da_ else [t_ for t_ in da_ if len(t_) > 12 and t_ in d_]):
+                    for n_ in _enden_von(i_)[1]: an_[n_].add(q_)
+        getan = False
+        for i_, d_ in list(DBG):
+            if d_ not in da_ or i_ not in _sgd: continue
+            T_ = _teile(d_); gl_ = [(j_, geo_[(d_, j_)]) for j_ in range(len(T_)) if (d_, j_) in geo_]
+            if not gl_: continue
+            ids_ = {q_ for q_, e_ in DBG if e_ == d_}
+            kn_ = {n_ for q_ in ids_ if q_ in _sgd for n_ in _enden_von(q_)[0] if n_ in SD and n_ in home}
+            for j_, L_ in gl_:
+                for vorn in (True, False):
+                    P_ = list(L_.coords) if vorn else list(L_.coords)[::-1]      # P_[0] = Ende
+                    e_ = P_[0]; key_ = (d_, j_, vorn)
+                    if key_ in versucht: continue
+                    E_ = _Pt(e_)
+                    if any(math.dist(e_, f_) < 8 for f_ in _fest): continue
+                    if any(g_.distance(E_) <= 1.5 for k_, g_ in geo_.items() if k_ != (d_, j_)): continue
+                    versucht.add(key_)
+                    nk_ = sorted(kn_, key=lambda n_: abs(xpos(n_, SD[n_][0]) - e_[0]) + abs(ypos(n_) - e_[1]))[:1]
+                    if not nk_: continue
+                    N_ = nk_[0]
+                    if abs(ypos(N_) - e_[1]) > 3 * CFG["lane_px"]: continue
+                    nb_ = [(k_, g_) for k_, g_ in geo_.items() if k_[0] != d_ and k_[0] in an_[N_]]
+                    if not nb_:
+                        if _weiter_pfeil(i_, N_, e_, P_, geo_, (d_, j_)): getan = True; break
+                        continue
+                    fremd_ = [g_ for k_, g_ in geo_.items() if k_[0] != d_ and k_[0] not in an_[N_]]
+                    neu_ = None; art_ = ""; knapp_ = None
+                    def _haengt(weg_):       # endet am weggeschnittenen Stück ein anderes Gleis, das sonst nirgends anschliesst?
+                        for k_, g2_ in geo_.items():
+                            if k_[0] == d_ or k_[0] in an_[N_]: continue
+                            for k2_ in (_Pt(g2_.coords[0]), _Pt(g2_.coords[-1])):
+                                if weg_.distance(k2_) < 1.0 and not any(g3_.distance(k2_) < 1.5 for k3_, g3_ in geo_.items() if k3_ not in (k_, (d_, j_))): return True
+                        return False
+                    def _rund_an(c_, b_, g_, frei_):     # Bogen am Ansatz c auf Nachbar g; b = Richtung ins eigene Gleis
+                        s_ = g_.project(_Pt(c_)); r_ = min(R_, frei_ - 0.5)
+                        if r_ < 1.5: return None, False
+                        gut_ = None; schraeg_ = False
+                        # läuft der Nachbar am Ansatz schon in dieselbe Richtung (seine eigene Ausrundung), braucht es keinen Bogen
+                        q0_, q1_ = g_.interpolate(max(s_ - 1.5, 0)), g_.interpolate(min(s_ + 1.5, g_.length)); lq_ = q0_.distance(q1_)
+                        if lq_ > 0.1 and abs((q1_.x - q0_.x) * b_[1] - (q1_.y - q0_.y) * b_[0]) / lq_ < 0.6: return None, False
+                        for ds_ in (-r_, r_):
+                            if not 0 <= s_ + ds_ <= g_.length: continue
+                            q_ = g_.interpolate(s_ + ds_); ux_, uy_ = (q_.x - c_[0]) / r_, (q_.y - c_[1]) / r_
+                            if abs(ux_ * b_[1] - uy_ * b_[0]) > 0.3: schraeg_ = True
+                            if ux_ * b_[0] + uy_ * b_[1] < -0.3: gut_ = (q_.x, q_.y)
+                        return gut_, schraeg_
+                    # (a) kürzen bis zur Berührung
+                    lauf_ = 0.0; hit_ = None
+                    G_ = _LS(P_)
+                    for s_ in np.arange(0.5, min(MAX_K, G_.length) + 0.01, 0.5):
+                        q_ = G_.interpolate(s_)
+                        t_ = min(nb_, key=lambda z_: z_[1].distance(q_))
+                        if t_[1].distance(q_) <= 0.6: hit_ = (s_, (q_.x, q_.y), t_[1]); break
+                    if not hit_ and all(g_.distance(E_) > 2.5 for k_, g_ in geo_.items() if k_ != (d_, j_)):
+                        # knapp daneben: ganzes Stück, das dicht neben dem Nachbarn herläuft, weglassen und an seinem Anfang anschliessen
+                        for s_ in np.arange(0.0, min(1.5 * MAX_K, G_.length - 1) + 0.01, 0.5):
+                            q_ = G_.interpolate(s_)          # bei gleicher Nähe der Nachbar, der in der Flucht liegt
+                            t_ = min(nb_, key=lambda z_: (z_[1].distance(q_) > 4.0, abs(z_[1].interpolate(z_[1].project(q_)).y - q_.y) > 0.3, z_[1].distance(q_)))
+                            if t_[1].distance(q_) > 4.0:
+                                if hit_: break
+                                if s_ > 20: break
+                                continue
+                            hit_ = (s_, (q_.x, q_.y), t_[1])
+                        if hit_:
+                            z_ = hit_[2].interpolate(hit_[2].project(_Pt(hit_[1]))); knapp_ = (hit_[0], (z_.x, z_.y), hit_[2])
+                            rest_ = [knapp_[1]] + [p_ for p_ in P_ if G_.project(_Pt(p_)) > knapp_[0] + 1.0 and (math.dist(p_, knapp_[1]) > 8 or p_ == P_[-1])]
+                            # Bogen zu einer früheren Schräge, die nicht mehr dort liegt: gerade auf den Nachbarn in der Flucht
+                            m_ = next((i2_ for i2_ in range(len(P_) - 1) if abs(P_[i2_][1] - P_[i2_ + 1][1]) < 0.05), None)
+                            if m_ and G_.project(_Pt(P_[m_])) < 14:
+                                fl_ = [(abs(c2_[0] - P_[m_][0]), c2_[0]) for k_, g_ in nb_ for c2_ in g_.coords
+                                       if abs(c2_[1] - P_[m_][1]) < 0.1 and (c2_[0] - P_[m_][0]) * (P_[m_][0] - P_[m_ + 1][0]) >= 0]
+                                if fl_ and min(fl_)[0] < 12: rest_ = [(min(fl_)[1], P_[m_][1])] + P_[m_:]
+                            weg_ = _LS([G_.interpolate(t_).coords[0] for t_ in np.linspace(0, max(knapp_[0] - 2.5, 0.01), 12)])
+                            if not _haengt(weg_):
+                                neu_ = (rest_, hit_[2]); art_ = f"herangeführt, {knapp_[0]:.0f} px weg"
+                            hit_ = None
+                    if neu_: pass
+                    elif hit_:
+                        s_, c_, g_ = hit_
+                        # genauer Schnittpunkt
+                        x_ = G_.intersection(g_)
+                        if not x_.is_empty and x_.distance(_Pt(c_)) < 2:
+                            from shapely.ops import nearest_points as _np2
+                            z_ = _np2(x_, _Pt(c_))[0]; c_ = (z_.x, z_.y); s_ = G_.project(z_)
+                        # mündet der Nachbar mit seiner eigenen Ausrundung ein, endet das Gleis erst an deren Ende (kein Knubbel)
+                        for k2_ in (g_.coords[0], g_.coords[-1]):
+                            z_ = _Pt(k2_)
+                            if G_.distance(z_) < 0.3 and s_ < G_.project(z_) <= s_ + 12:
+                                g3_ = _LS([G_.interpolate(t_).coords[0] for t_ in np.linspace(s_, G_.project(z_), 6)])
+                                if max(g_.distance(_Pt(p_)) for p_ in g3_.coords) < 1.0: s_ = G_.project(z_); c_ = k2_; break
+                        # läuft der Nachbar mit einer Ausrundung in die Richtung des Gleises ein: bis dorthin kürzen, wo beide aufeinander liegen
+                        # (sonst steht das Ende als Knubbel neben dem Bogen)
+                        t_ = next((s_ + q_ * 0.5 for q_ in range(0, 25) if g_.distance(G_.interpolate(s_ + q_ * 0.5)) < 0.12 and g_.distance(G_.interpolate(s_ + q_ * 0.5 + 2)) < 0.12), None)
+                        if t_ is not None and t_ > s_ and t_ < G_.length - 2: s_ = t_; c_ = G_.interpolate(t_).coords[0]
+                        # hängt am weggeschnittenen Stück etwas anderes?
+                        weg_ = _LS([G_.interpolate(t_).coords[0] for t_ in np.linspace(0, max(s_ - 2.5, 0.01), 12)])
+                        if s_ >= 4 and not _haengt(weg_):      # unter 4 px bleibt die Kurve, wie sie ist
+                            rest_ = [c_] + [p_ for p_ in P_ if G_.project(_Pt(p_)) > s_ + 0.05]
+                            neu_ = (rest_, g_); art_ = f"gekürzt {s_:.0f} px"
+                    else:
+                        # (b) verlängern
+                        def _strahl(p_, u_):
+                            S_ = _LS([(p_[0] + 0.05 * u_[0], p_[1] + 0.05 * u_[1]), (p_[0] + MAX_V * u_[0], p_[1] + MAX_V * u_[1])]); best_ = None
+                            for k_, g_ in nb_:
+                                x_ = S_.intersection(g_)
+                                if x_.is_empty: continue
+                                z_ = min((_Pt(c2_) for h_ in getattr(x_, "geoms", [x_]) for c2_ in h_.coords), key=lambda z2_: z2_.distance(_Pt(p_)))
+                                if best_ is None or z_.distance(_Pt(p_)) < best_[0]: best_ = (z_.distance(_Pt(p_)), (z_.x, z_.y), g_)
+                            if best_ is None: return None
+                            if best_[0] > 1 and any(_LS([p_, best_[1]]).distance(g_) < 0.5 for g_ in fremd_): return None
+                            return best_
+                        q_ = P_[1]; l_ = math.dist(e_, q_); u_ = ((e_[0] - q_[0]) / l_, (e_[1] - q_[1]) / l_)
+                        z_ = _strahl(e_, u_)
+                        if z_: neu_ = ([z_[1]] + P_, z_[2]); art_ = f"verlängert {z_[0]:.0f} px"
+                        else:
+                            # (c) letzte Gerade weiter statt in den Bogen
+                            m_ = next((i2_ for i2_ in range(1, len(P_) - 1) if math.dist(P_[i2_], P_[i2_ + 1]) > 8), None)
+                            if m_ is not None and _LS(P_[:m_ + 1]).length < 25:
+                                a_, b_ = P_[m_], P_[m_ + 1]; l_ = math.dist(a_, b_); z_ = _strahl(a_, ((a_[0] - b_[0]) / l_, (a_[1] - b_[1]) / l_))
+                                if z_: neu_ = ([z_[1]] + P_[m_:], z_[2]); art_ = f"Gerade verlängert {z_[0]:.0f} px"
+                    if not neu_: continue
+                    Q_, g_ = neu_
+                    # fiele das Stück ganz weg und beginnt dort ein Weichenpfeil, bleibt es (Überstand am Pfeil, Cornaux): sonst zöge
+                    # kappen.ausrichten das andere Gleis auf den Pfeil
+                    if (len(Q_) < 2 or _LS(Q_).length < 1) and any(math.dist(z_, Q_[-1]) < 8 for k_, g2_ in geo_.items() for z_, y_ in ((g2_.coords[0], g2_.coords[-1]), (g2_.coords[-1], g2_.coords[0])) if any(math.dist(y_, (s2_[0], s2_[1])) < 1 for s2_ in STUBS)): continue
+                    if len(Q_) < 2 or _LS(Q_).length < 1.0 or (_LS(Q_).length < 12 and any(g2_.buffer(0.6).contains(_LS(Q_[1:] if len(Q_) > 2 else Q_)) for k_, g2_ in geo_.items() if k_ != (d_, j_))):
+                        txt_ = ""                # Rest liegt ganz auf einem anderen Gleis
+                    else:
+                        c_ = Q_[0]; q_ = Q_[1]
+                        if math.dist(c_, q_) < 0.3 and len(Q_) > 2: Q_ = [c_] + Q_[2:]; q_ = Q_[1]
+                        l_ = math.dist(c_, q_); b_ = ((q_[0] - c_[0]) / l_, (q_[1] - c_[1]) / l_)
+                        bog_, schr_ = _rund_an(c_, b_, g_, l_)
+                        if bog_ and schr_ and not (knapp_ and abs(b_[1]) < 0.05):
+                            r_ = min(R_, l_ - 0.5)
+                            txt_ = f"M{bog_[0]:.1f},{bog_[1]:.1f}Q{c_[0]:.1f},{c_[1]:.1f} {c_[0] + b_[0] * r_:.1f},{c_[1] + b_[1] * r_:.1f}"
+                        else: txt_ = f"M{c_[0]:.1f},{c_[1]:.1f}"
+                        txt_ += "".join(f"L{p_[0]:.1f},{p_[1]:.1f}" for p_ in Q_[1:])
+                        # gerades Gleis wieder als H (spätere Regeln erkennen Gleise daran)
+                        txt_ = re.sub(r"(-?[\d.]+),(-?[\d.]+)L(-?[\d.]+),\2(?=$)", r"\1,\2H\3", txt_)
+                        mm_ = re.fullmatch(r"M(-?[\d.]+),(-?[\d.]+)L(-?[\d.]+),(-?[\d.]+)", txt_)
+                        if mm_:                  # «M…L…» gilt später als Pfeilstummel: Mittelpunkt dazu
+                            v_ = list(map(float, mm_.groups())); txt_ = f"M{v_[0]:.1f},{v_[1]:.1f}L{(v_[0] + v_[2]) / 2:.1f},{(v_[1] + v_[3]) / 2:.1f}L{v_[2]:.1f},{v_[3]:.1f}"
+                    nd_ = " ".join([t_ for t2_, t_ in enumerate(T_[:j_] + ([txt_] if txt_ else []) + T_[j_ + 1:])])
+                    svg_paths[da_[d_]] = [q_ for q_ in [nd_ if q2_ == d_ else q2_ for q2_ in svg_paths[da_[d_]]] if q_]
+                    DBG[:] = [(i2_, nd_ if q2_ == d_ else q2_) for i2_, q2_ in DBG if nd_ or q2_ != d_]   # ganz weggefallen: kein leerer Pfad
+                    if d_ in R45_TEIL: R45_TEIL[nd_] = R45_TEIL[d_]
+                    n_neu.append(f"{_sgd[i_]['way']} bei {e_[0]:.0f}/{e_[1]:.0f} {art_}")
+                    getan = True; break
+                if getan: break
+            if getan: break
+        if not getan: break
+    return n_neu
+_nan = _anschluss_nachfuehren()
+if _nan: print("REGELN 1.30: Anschluss nachgeführt:", "; ".join(_nan))
+
 out = []
 EXITS = list(KX_EXITS)
 PORTS = []

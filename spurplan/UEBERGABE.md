@@ -218,3 +218,11 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Urteil: offen 166 → 160, behoben 14, neu falsch 1 (Bern HT2, siehe oben). **Sperre SP2 Basel, von Daniel so freigegeben:** alte Prüfung HT5 325 → 343, 12 der 18 neuen Paare hängen am Abgang 500 Sissach (6417967603), 6 an L74/L84. Die Verbindung ist an der Kreuzungsweiche gleich gezeichnet wie in v226, das lose Ende daneben verdeckte sie. SP3 Olten wie bisher. Prüfstand rot wie Chat 15 (7 Pläne `osm_ab30_*`).
 - Pins: 72ah und zcz3 «behoben» v227, v3ts hat Daniel schon erledigt. `veroeffentlicht.json` nachgeführt («lage» unverändert).
 - Nächster Teil (Vorschlag): Ursache C, Anschluss zwischen Weichen fehlt oder liegt daneben (21 Stellen, Stand v225).
+
+### 23.12.2026 – T0 Chat 17: Lose Enden, Ursache C (Anschluss zwischen Weichen fehlt oder liegt daneben)
+- Wird eine Weichenstrasse gerade gezogen, rücken die angeschlossenen Gleise nach: Überstand gekürzt, Lücke geschlossen, Pfeil, wo das Nebengleis in eine weggelassene Anlage weiterläuft (REGELN 1.30, 1.14). Alle Pläne, kein Schalter, keine Ausnahme, keine Handlinie.
+- Gegen v227 lose Enden: Basel 5 → 1, Bern 11 → 7, Solothurn 8 → 5, Aarau 1 → 0, Montbovon 1 → 0, Region Olten 2 → 0. Sonst ändern nur Giesshübel und Aarburg-Oftringen (abgenommen, nur im Regionalplan zu sehen: Überstand von 20 px weg). 82 weitere Regions-Bahnhöfe byte-gleich.
+- **Dagegen:** alte Prüfung Bern HT1 8 → 10 (708527455, 817895944: das lose Stück galt als Abzweig), Basel HT2 16 → 18, dafür HT3 7 → 5 (gleiche zwei Kreuzungen, 1077/360 und 1010/477) und HT5 343 → 337.
+- Offen, nach IDEEN_REVIEW «Reste aus T0 lose Enden C»: Basel 1790/309, Bern 409/278 und 469/302, Giesshübel 255/200 und 296/200, Les Avants. Meterspur Bern/Solothurn ist Ursache D.
+- Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
+- Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
