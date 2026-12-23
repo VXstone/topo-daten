@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 348
+Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333
 
 ## Schalter ohne Regel
 
@@ -102,15 +102,12 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | thun@olten/reg | 6 | 15 |
 | rothrist@olten | 0 | 14 |
 | zofingen@olten | 0 | 13 |
-| ins@ne | 1 | 9 |
-| ins@olten/reg | 1 | 9 |
 | tecknau@olten | 0 | 9 |
-| marin_epagnier@ne | 0 | 7 |
+| ins@ne | 1 | 8 |
+| ins@olten/reg | 1 | 8 |
 | chambrelien@ne | 8 | 6 |
-| corcelles_peseux@ne | 1 | 6 |
 | olten_ost@olten/olten_ost | 3 | 6 |
 | olten_ost@olten | 3 | 6 |
-| auvernier@ne | 1 | 5 |
 | le_landeron@ne | 2 | 5 |
 | onnens_bonvillars@ne | 3 | 5 |
 | olten_hammer@olten | 0 | 5 |
@@ -123,13 +120,15 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | hagendorf@olten | 0 | 4 |
 | murten@olten/reg | 1 | 4 |
 | neuchatel_vauseyon@repo | 0 | 3 |
-| cornaux@ne | 1 | 3 |
+| marin_epagnier@ne | 0 | 3 |
 | saint_blaise_cff@ne | 2 | 3 |
 | aarau@olten | 0 | 3 |
 | wangen_bei_olten@olten | 6 | 3 |
 | bern@repo | 0 | 2 |
 | solothurn@repo | 0 | 2 |
 | bern_brunnen_westside@ne | 0 | 2 |
+| corcelles_peseux@ne | 1 | 2 |
+| cornaux@ne | 1 | 2 |
 | ligerz@ne | 1 | 2 |
 | muntelier_lowenberg@ne | 2 | 2 |
 | saint_blaise_lac@ne | 0 | 2 |
@@ -140,6 +139,7 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parame
 | daniken@olten | 0 | 2 |
 | schonenwerd@olten | 0 | 2 |
 | zurich_selnau@szu | 0 | 1 |
+| auvernier@ne | 1 | 1 |
 | bevaix@ne | 0 | 1 |
 | bole@ne | 5 | 1 |
 | boudry@ne | 0 | 1 |

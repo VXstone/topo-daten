@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 796 Einträge an 123 Orten: 325 Schalter, 177 Geometrie, 169 Ortswissen, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 781 Einträge an 123 Orten: 325 Schalter, 177 Geometrie, 154 Ortswissen, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -16,11 +16,11 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt NE | galmiz | 2 | 4 | 2 | 6 |
 | Werkstatt Olten | rothrist |  | 7 |  | 6 |
 | Werkstatt NE | neuchatel | 8 | 7 |  | 5 |
-| Werkstatt NE | ins | 5 |  |  | 4 |
+| Werkstatt NE | ins | 4 |  |  | 4 |
 | Werkstatt NE | le_landeron | 4 | 4 | 2 | 4 |
 | Werkstatt NE | muntschemier | 4 | 4 | 2 | 4 |
 | Werkstatt NE | saint_blaise_cff | 2 | 4 | 2 | 4 |
-| Werkstatt Olten | ins | 5 |  |  | 4 |
+| Werkstatt Olten | ins | 4 |  |  | 4 |
 | Repo | neuchatel_vauseyon | 1 | 3 |  | 3 |
 | Werkstatt NE | avenches | 2 | 6 | 1 | 3 |
 | Werkstatt NE | chambrelien | 4 | 3 |  | 3 |
@@ -29,7 +29,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | galmiz | 1 | 1 | 1 | 3 |
 | Werkstatt Olten | tecknau |  | 5 |  | 3 |
 | Werkstatt Olten | wangen_bei_olten |  |  |  | 3 |
-| Werkstatt NE | cornaux | 1 | 3 |  | 2 |
+| Werkstatt NE | cornaux |  | 3 |  | 2 |
 | Werkstatt NE | ligerz |  | 4 | 2 | 2 |
 | Werkstatt NE | muntelier_lowenberg | 2 | 4 | 2 | 2 |
 | Werkstatt NE | onnens_bonvillars | 1 | 5 |  | 2 |
@@ -43,11 +43,11 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | saint_blaise_cff | 1 | 1 | 1 | 2 |
 | Repo | bern | 2 |  |  | 1 |
 | Repo | solothurn | 2 |  |  | 1 |
-| Werkstatt NE | auvernier | 4 | 3 |  | 1 |
+| Werkstatt NE | auvernier |  | 3 |  | 1 |
 | Werkstatt NE | bole |  | 3 |  | 1 |
 | Werkstatt NE | colombier | 3 | 3 |  | 1 |
-| Werkstatt NE | corcelles_peseux | 5 | 3 |  | 1 |
-| Werkstatt NE | marin_epagnier | 5 | 4 |  | 1 |
+| Werkstatt NE | corcelles_peseux | 1 | 3 |  | 1 |
+| Werkstatt NE | marin_epagnier | 1 | 4 |  | 1 |
 | Werkstatt NE | murten | 1 | 2 |  | 1 |
 | Werkstatt NE | tuscherz | 2 | 4 | 2 | 1 |
 | Werkstatt Olten | ligerz |  | 1 | 1 | 1 |
@@ -173,10 +173,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Repo | solothurn | meterspur | Ortswissen | 1 | Neuer Bahnhof (D. Eckenstein 26.10.2026: «zeichne mal wieder einen neuen Bahnhof, bspw. Solothurn»), ohne Overrides, Ausschnitt 47.197,7.527 | bahnhoefe/solothurn/solothurn_override.json |
 | Repo | solothurn | meterspur_cfg | Ortswissen | 1 | Neuer Bahnhof (D. Eckenstein 26.10.2026: «zeichne mal wieder einen neuen Bahnhof, bspw. Solothurn»), ohne Overrides, Ausschnitt 47.197,7.527 | bahnhoefe/solothurn/solothurn_override.json |
 | Werkstatt NE | auvernier | zeichnen | Geometrie | 3 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
-| Werkstatt NE | auvernier | nummern_px | Ortswissen | 3 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
-| Werkstatt NE | auvernier | nummern_weg | Ortswissen | 10 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
-| Werkstatt NE | auvernier | perrons_px | Ortswissen | 2 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
-| Werkstatt NE | auvernier | platforms | Ortswissen | 0 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
 | Werkstatt NE | auvernier | cfg.lt_dist_w | Schalter | 1 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
 | Werkstatt NE | auvernier | cfg.margin_x | Schalter | 1 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
 | Werkstatt NE | auvernier | cfg.towns | Schalter | 1 | Entwurf 14.10.2026 (Claude), Auvernier, OSM-Stand 12.10. | werkstatt/ne/auvernier_override.json |
@@ -251,17 +247,12 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt NE | concise | vorlage | Typvorlage | 5 | Entwurf 16.10.2026 (Claude), Concise, OSM-Stand 12.10. | werkstatt/ne/concise_override.json |
 | Werkstatt NE | concise | vorlage | Typvorlage | 5 | Entwurf 16.10.2026 (Claude), Concise, OSM-Stand 12.10. | werkstatt/ne/ne_vorlagen_overrides.json |
 | Werkstatt NE | corcelles_peseux | zeichnen | Geometrie | 3 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
-| Werkstatt NE | corcelles_peseux | nummern_px | Ortswissen | 2 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
-| Werkstatt NE | corcelles_peseux | nummern_weg | Ortswissen | 6 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
 | Werkstatt NE | corcelles_peseux | pax_ways | Ortswissen | 3 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
-| Werkstatt NE | corcelles_peseux | perrons_px | Ortswissen | 1 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
-| Werkstatt NE | corcelles_peseux | platforms | Ortswissen | 0 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
 | Werkstatt NE | corcelles_peseux | cfg.lt_dist_w | Schalter | 1 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
 | Werkstatt NE | corcelles_peseux | cfg.margin_x | Schalter | 1 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
 | Werkstatt NE | corcelles_peseux | cfg.towns | Schalter | 1 | Entwurf 14.10.2026 (Claude), Corcelles-Peseux, OSM-Stand 12.10. | werkstatt/ne/corcelles_peseux_override.json |
 | Werkstatt NE | cornaux | weglassen | Geometrie | 1 | Entwurf 14.10.2026 (Claude), Cornaux, OSM-Stand 12.10. | werkstatt/ne/cornaux_override.json |
 | Werkstatt NE | cornaux | zeichnen | Geometrie | 4 | Entwurf 14.10.2026 (Claude), Cornaux, OSM-Stand 12.10. | werkstatt/ne/cornaux_override.json |
-| Werkstatt NE | cornaux | nummern_px | Ortswissen | 2 | Entwurf 14.10.2026 (Claude), Cornaux, OSM-Stand 12.10. | werkstatt/ne/cornaux_override.json |
 | Werkstatt NE | cornaux | cfg.lt_dist_w | Schalter | 1 | Entwurf 14.10.2026 (Claude), Cornaux, OSM-Stand 12.10. | werkstatt/ne/cornaux_override.json |
 | Werkstatt NE | cornaux | cfg.margin_x | Schalter | 1 | Entwurf 14.10.2026 (Claude), Cornaux, OSM-Stand 12.10. | werkstatt/ne/cornaux_override.json |
 | Werkstatt NE | cornaux | cfg.towns | Schalter | 1 | Entwurf 14.10.2026 (Claude), Cornaux, OSM-Stand 12.10. | werkstatt/ne/cornaux_override.json |
@@ -375,7 +366,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt NE | ins | meterspur_cfg | Ortswissen | 7 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/ne/ins_override.json |
 | Werkstatt NE | ins | pax | Ortswissen | 3 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/ne/ins_override.json |
 | Werkstatt NE | ins | pax_ways | Ortswissen | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/ne/ins_override.json |
-| Werkstatt NE | ins | platforms | Ortswissen | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/ne/ins_override.json |
 | Werkstatt NE | kallnach | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Kallnach, OSM-Stand 12.10. | werkstatt/ne/ne_vorlagen_overrides.json |
 | Werkstatt NE | kallnach | cfg.lt_dist_w | Schalter | 1 | Entwurf 16.10.2026 (Claude), Kallnach, OSM-Stand 12.10. | werkstatt/ne/kallnach_override.json |
 | Werkstatt NE | kallnach | cfg.margin_x | Schalter | 1 | Entwurf 16.10.2026 (Claude), Kallnach, OSM-Stand 12.10. | werkstatt/ne/kallnach_override.json |
@@ -486,11 +476,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt NE | ligerz | vorlage | Typvorlage | 5 | Entwurf 14.10.2026 (Claude), Ligerz, OSM-Stand 12.10. | werkstatt/ne/ligerz_override.json |
 | Werkstatt NE | ligerz | vorlage | Typvorlage | 5 | Entwurf 14.10.2026 (Claude), Ligerz, OSM-Stand 12.10. | werkstatt/ne/ne_vorlagen_overrides.json |
 | Werkstatt NE | marin_epagnier | gerade | Geometrie | 3 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
-| Werkstatt NE | marin_epagnier | nummern_px | Ortswissen | 2 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
-| Werkstatt NE | marin_epagnier | nummern_weg | Ortswissen | 6 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
 | Werkstatt NE | marin_epagnier | pax_ways | Ortswissen | 1 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
-| Werkstatt NE | marin_epagnier | perrons_px | Ortswissen | 1 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
-| Werkstatt NE | marin_epagnier | platforms | Ortswissen | 0 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
 | Werkstatt NE | marin_epagnier | cfg.lt_dist_w | Schalter | 1 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
 | Werkstatt NE | marin_epagnier | cfg.margin_x | Schalter | 1 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
 | Werkstatt NE | marin_epagnier | cfg.s_min_fix | Schalter | 1 | Entwurf 14.10.2026 (Claude), Marin-Epagnier, OSM-Stand 12.10. | werkstatt/ne/marin_epagnier_override.json |
@@ -736,7 +722,6 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | ins | meterspur_cfg | Ortswissen | 7 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/ins_override.json |
 | Werkstatt Olten | ins | pax | Ortswissen | 3 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/ins_override.json |
 | Werkstatt Olten | ins | pax_ways | Ortswissen | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/ins_override.json |
-| Werkstatt Olten | ins | platforms | Ortswissen | 2 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/reg/ins_override.json |
 | Werkstatt Olten | kallnach | cfg | Schalter | 3 | Entwurf 16.10.2026 (Claude), Kallnach, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | kallnach | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Kallnach, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | kerzers | abzweig_diagonale | Geometrie | 1 | Hinweise D. Eckenstein (Feedback-Seite, 13.10.): Kerzers wie eine grosse DKW - Bern/Murten im Süden (links), Lyss/Neuenburg-Ins im Norden (r | werkstatt/olten/reg/kerzers_override.json |
