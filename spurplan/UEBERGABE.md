@@ -116,73 +116,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ## 6. Nachträge (nur die letzten; Älteres in Git)
 
-### 18.12.2026 ~20:15 – T0 Chat 5: MOB-Pins, Kreuzung Zweisimmen, Einmündungen (main 3877ca1 + Doku, Seite v214, Inventur 206 → 213 → 222 mit Perrons, neu 0)
-- Pins ohne Inventurzeile aufgenommen: MOB 3ctb/u4i9/2hui/l2xy/nycu, dazu Aarau 72ah/v3ts, Giesshübel ji58/cq8y/595a, Vereina kru8/fuyq,
-  Konolfingen gojt/wvq1; Lage der region_mob-Pins nach OSM-ID auf die Region seit v208 nachgeführt (`topologie_hinweise.json`).
-- Zweisimmen GS (Station + Region): Ebene eines Knotens in einer Gleislücke aus den Nachbargleisen (REGELN 1.4); Übergang 120 → Lenk
-  mündet jetzt über die DKW-Stelle statt Gl. 321 zu kreuzen (DKW-Symbol fehlt weiter: Pin b3j5/VA1). Region MOB sonst nur Blockverschiebung.
-- Einmündung auf den Schnittpunkt (REGELN 1.6, `kappen.ausrichten` «Schnitt»): Bern GGk 6→3, Konolfingen GGk/GE 372/283 weg, HT unverändert.
-- Montreux GS 519/260 und 445/194 nicht behoben: Fächer im Bogen, Querlage quer zur Bahnhofachse falsch (lane_guess an 2797383002 = Ebene von 97211377);
-  Kreuzungsreihenfolge 97211375 × 1112528290/97211377. Braucht eine örtliche Querlage – nicht angefasst.
-- Perrons (Daniel 19:30): Ursachen Klosters/Montreux NS/Uetliberg/Uitikon im Code gefunden, kein Override (IDEEN_REVIEW «Perronlage»). 21:34 Daniel: als Fehlerart «Perrons» in T0 (REGELN 1.17), 9 Pins → Inventur 222.
-- 21:34 Daniel «veröffentlichen»: v214 = ergebnisse fe61eae (SP2 GQ Zweisimmen/Region MOB hingenommen).
-- Lokal: Hintergrundlauf mit `&` stirbt nach dem Tool-Aufruf – lokale Läufe mit run_in_background starten; `seite_nur`-Variante (ohne lauf/region_lauf) spart 30 min.
-
-### 19.12.2026 ~09:30 – T0 Chat 6: Kreuzungen Montreux (main 20bb4f1, Seite bleibt v214 – Sperre SP, Entscheid Daniel offen)
-- Montreux GS 445/194, 519/260 und Region MOB −4197/2937 behoben, kein Override/Schalter: Seite eines weggelassenen Abzweigs gegen das
-  weiterlaufende Stammgleis statt gegen die Bahnhofachse (REGELN 2.1); ID-Schicht gerader Ketten je Teilstück (REGELN Kopf «ID»);
-  ein Stumpen je Ort (REGELN 1.14). Wirkt auch Basel (2 Pfeile) und Bern (4), alle 6 gegen OSM nachgerechnet = richtige Seite.
-- Seite-Lauf 50462643442 (ergebnisse 3cafd4a): Inventur 222 → 214 (Kreuzungen 58 → 51), neu falsch 0, behoben 9; Sperren nur noch
-  SP2 Montreux/Region MOB GP +1 (Ostpfeil Abstellgleise zielt auf Gl. 5) und SP3 Olten/Region 97→98 (nur Zählung der ID-Teilstücke,
-  Zeichnung byte-gleich). Neu ungeeicht: Basel HT4 454/506 (Weiche 299590172) – ansehen.
-- Strahl-Prüfung Pfeil→Stumpen (2d26253) zurückgenommen: zusammen mit «ein Stumpen je Ort» kippte die Lagesuche Region MOB (IDEEN_REVIEW «Lagesuche»).
-- Daniel 18.12. 23:09 «erst beheben»: Zweisimmen HT2 behoben; GP Montreux bleibt (Strahl-Prüfung bräuchte stabile Lagesuche).
-- Einmündungen GGk Aarau/Solothurn: Muster gefunden, nicht umgesetzt (IDEEN_REVIEW «Einmündung … läuft über den Knoten»). Perrons nicht begonnen.
-- 23:42 Daniel «veröffentlichen, wird besser»: v215 = ergebnisse 3cafd4a. Seine Reihenfolge danach: (1) Perrons auf der richtigen Seite,
-  (2) vor allem Unparallelitäten und Doppelspur Klosters (dafür Klosters Dorf in die Region Vereina aufnehmen), (3) zu gegebener Zeit
-  Baden–Killwangen–Mellingen mit der Variante des Piloten zeichnen. Zweisimmen: Verbindung Meterspur–Normalspur fehlt (Inventur-Kandidat, nicht dringend).
-
-### 20.12.2026 ~01:30 – T0 Chat 7: Perrons, Klosters Dorf, Eppenberg (main d30e7df, Seite bleibt v215 – Veröffentlichen: Daniel)
-- Perrons (REGELN 1.17, kein Override/Schalter): ref zuerst, sonst örtlich je Umrisspunkt; Fläche mit Kante auf dem Rand nur einmal; Halt-Seite aus OSM (`netz_lage._halt_seite_osm`).
-  Wirkung (CI e5d9dcb, ergebnisse 3e1922c): Klosters Platz «2;3» zwischen 2/3, Montreux «1» aussen, Uetliberg ohne Mittelperron, Uitikon oben; Blankenburg Doppelperron → 1;
-  11 Halte Seite gewechselt (Olten: Walterswil-Striegel, Küngoldingen, Trimbach, Buckten, Rümlingen, Sommerau; MOB: La Chaudanne, Les Combes, Boden, Valmont, Sonzier) – 9 gegen OSM nachgeprüft,
-  Valmont/Sonzier angenommen. Alle anderen Pläne byte-gleich. Urteil: neu falsch 0, Sperren wie v215 (SP3 Olten-Zählung, Solothurn GE).
-- Klosters Dorf in Region Vereina (region.json bbox Nord 46.893; d30e7df, CI offen): Doppelspur Dorf–Platz durchgehend, Region liegt jetzt waagrecht; S2 ×2 (Abgang Landquart im Plan Klosters Dorf).
-- Eppenberg (64hb/8tuh): Tunnel-Ways wurden jeder Strecke mit Enden ≤ 60 m zugeordnet → Tunnel Aarau West (650) auch auf der 540, 540-Unterquerung verlängerte den Eppenberg.
-  Branch t0-tunnel-linie: nur Strecken mit der Liniennummer des Ways. Danach fehlt das (zufällige) Symbol an der Kreuzung 540 × 650; die 540-Portale stehen nach Geografie-Anteil
-  auf der Doppelspur statt an der Kreuzung – Frage an Daniel (Portale an die Plan-Kreuzung legen, REGELN 2.5).
-- Lokal: Region Vereina 1,5–2,5 min, SZU 1 min, MOB ~25 min; region_olten_lauf.py schreibt in die Werkstatt zurück → vor Commit `git checkout -- spurplan/werkstatt`.
-- 10:22 Daniel: v216 veröffentlicht (ergebnisse f0b28ce). Eppenberg: Ziel unten nur Däniken + Wöschnau, oben ein Paar für die Unterwerfung, jedes Portal mit Gegenstück.
-  main a4b23c6 (REGELN 2.5): Tunnel nach Liniennummer (ref) – 540 nur noch ihr Paar, Einzelportal Normalspur bei Vernex weg; «Bahnhofkopf im Tunnel» (< 1 km,
-  Portal ≤ 500 m vor dem Bahnhof, Weichen drin) ohne Streckenportale – trifft Aarau West (gewollt) **und** MOB 121 ab Montreux (386 m, Weichen im Bahnhofteil).
-  Urteil 0 falsch, SP3 wie v215. **Nicht veröffentlicht – Frage an Daniel:** ist Aarau West in Wirklichkeit ein Tunnel und der 121er ab Montreux? (beide gleich in OSM)
-- 17:05 Daniel (Schönenwerd–Aarau: Tunnel nur unteres Gleis + Unterführung, «komische Strecke», loses Gleis). Ursache im Bahnhofplan Aarau:
-  Regel 15 zog den Abgang 540 (302923818 + Tunnel 313264477) zusammen, die Schräge blieb als Stummel liegen, T4 sah den Tunnel nicht.
-  main 078d71a/eb99d1e (REGELN 2.5): Stummel weg (nur seitliche Abgänge, Bereich frei – Sasslatsch blieb gleich), Abgang trägt die
-  zusammengezogenen Ways in T4 und Regionalplan (`_ak_osm_kreuzer`, `_einm_kreuzungen`), gleicher OSM-Tunnel = ein Tunnel, Tunnel ganz im
-  Bahnhofplan ohne Streckenportale; Bahnhofkopf-Regel wieder raus (Montreux 121 wieder mit Portalen, Frage an Daniel damit erledigt).
-  Urteil 078d71a: 10 Topologie-Zeilen behoben (Aarau/Region GE, GGk, GS), neu 0; sichtbar sonst Basel (2 Stummel weg), Solothurn (1 Stummel weg), SZU (1 Einzelportal weg).
-- 3ce40e9: Stummel-Regel nur, wo der zusammengezogene Abgang eine Unter-/Überführung hat (ohne Einschränkung: Basel HT5 168→304, Fahrwege
-  Delémont↔Pratteln, die OSM nicht hat). Urteil 87e592c: neu falsch 0, behoben 13, Inventur geeicht 201→188, Sperren nur SP3 Olten/Region
-  (wie v215/v216). Seite **nicht** aktualisiert (Auto-Modus: Freigabe nur für v216) – v217 = ergebnisse 87e592c, wartet auf Daniels Ok.
-- 20:22 Daniel: v217 auf die Seite (ergebnisse 87e592c). Neuer Grundsatz Portale (REGELN 2.5): jeder Tunnel als Ganzes 2 Portale (Verzweigung: mehr), jedes
-  dort gezeichnet, wo seine OSM-Portalstelle liegt (Strecke oder Bahnhofplan). Offen: Bahnhofpläne zeichnen Portale bisher nur an T4-Kreuzungen und Olten
-  (Override) → Aarau West ohne Portale. Umsetzung: Portalstellen aus OSM (Tunnel-Way trifft Nicht-Tunnel), je Stelle genau ein Plan (Bahnhoffenster
-  sonst Strecke), Olten-Override dann löschen; Prüfung «jeder Tunnel 2 Portale» in die Inventur.
-- 21:06 Daniel: Reihenfolge (1) Portale + Parallelität als **ein** Schritt, (2) Olten Nord ohne Hand-Override «zeichnen» testen (59 Handlinien),
-  (3) Perron-Reste. Im Schritt zwei Commits mit je eigener CI-Runde: a) Portale (REGELN 2.5 Grundsatz, Pins t4f8, a610, 8gyi, wzdm; Olten-Handportal
-  weg; Prüfung «jeder Tunnel 2 Portale»), b) Parallel (Eppenberg im Bahnhofplan Aarau parallel bis Unterführung: h4tg, wzdm; Vereina/Klosters 2y7k,
-  wzk4, t4f8, ofi3, kru8; Giesshübel smkw; Montreux–Vuarennes 3ctb/u4i9/2hui; Region khzp). Pins-Übersicht 20.12.: 79 offen, 35 prio.
-
-
-### 21.12.2026 ~00:40 – T0 Chat 8: Portale (Teil a) fertig, Parallel (Teil b) offen (main f9f6f56, ergebnisse b01b55b, Seite v218 am 21.12. 06:28 auf Daniels Ok)
-- Teil a (REGELN 2.5 «Umgesetzt 20.12.»): Bahnhofpläne zeichnen jedes OSM-Portal in ihrem Fenster (cfg `portale_osm`), melden die Knoten in ports.json «portale», netz_lage lässt sie auf der freien Strecke aus (`_portal_im_plan`); T4-Unterführungen unverändert; kurze Tunnel < 400 m nur ganz im Plan. Olten-Handportal gelöscht (Override-Schlüssel olten 28→27).
-- Sichtbar: Aarau West Eppenberg-Portale an der Unterführung (wzdm), Aarau Ost Tunnel mit Portalen, Olten Basistunnel über beide Gleise an der OSM-Stelle, Tecknau/Läufelfingen im Bahnhofplan; Vereina Klosters Platz/Selfranga/Sasslatsch, MOB Glion/Toveyre/Les Cases/Jor/Château-d'Oex, SZU Selnau, NE Vauseyon. Sonst nur Portal-Elemente geändert (Olten-Region lokal geprüft).
-- Neue Prüfung `portale_pruefung.py` (Workflow seite) → Inventur-Fehlerart «Portale»: 13 (PT1 9, PT3 3 = Rothrist-T4 im abgenommenen Plan, PT4 1 Bern) – ungeeicht. regel_pruefung: graue Klammern in skalierten Bahnhofplänen nicht als G3.
-- Urteil b01b55b: neu falsch 0, 13 ungeeicht (Portale), Sperren SP3 olten/region wie v217 → «nicht veröffentlichbar», wartet auf Daniels Ok.
-- Pins beantwortet (Status gelassen): wzdm, t4f8. Offen in Teil b: h4tg/wzdm (Aarau: 650 Ebenen 6/8 über ganze Breite, Ebene 7 am Westrand leer), 2y7k, wzk4, t4f8, ofi3, kru8, smkw, 3ctb/u4i9/2hui, khzp.
-- Lokal: `/tmp`-Lauf Region Olten 2,5 min (Release-Asset per `gh api …/releases/assets/<id>` ladbar), Vereina 2 min.
-
 ### 21.12.2026 ~12:15 – T0 Chat 9: Parallel (Teil b) zum Teil (main 951c34c + f55727f, ergebnisse 3783681, Seite bleibt v218 – Veröffentlichen: Daniel)
 - Aarau West (h4tg/wzdm, REGELN 1.4): Randstück der Doppelspur rückt auch ohne Mittelperron neben das Partnergleis, wenn zwischen den Gleisen nichts liegt; endet, wo OSM ≥ kompakt_paar_m auseinandergeht → 650 parallel bis nach der Unterführung, Stufe im Regionalplan weg (F11 Aarau West weg).
 - Rothrist–Abzweig (khzp, REGELN 4.5): schräge Gerade (`ein_versatz`) auch bei fester Lage, bis 1 Gleisebene Versatz; Zofingen|Abgang 500 Schlaufe weg. Däniken–Aarau (100 px Stufe) bewusst nicht (dort fiel ein Eppenberg-Portal weg).
@@ -249,3 +182,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - **v224 veröffentlicht** (Daniel 21:41), `veroeffentlicht.json` → c880efd / 224 («lage» unverändert); s0io, t24i, nmq2 «behoben». Urteil: neu falsch 0, Sperre nur SP3 Olten/Region wie v222; Inventur 205.
 - Befund: die Live-Fassung v223 (18:47) war leer (nur Hülle, 546 Bytes). Nach dem Veröffentlichen mit `list_files` die Grösse prüfen (rund 3,8 MB); index.html braucht `<!doctype html>`.
 - Nächster Teil von T0 «Perrons» (Vorschlag): Werkstatt-Ausschnitte Olten/NE/Referenzen mit Perrons und Gleisnummern neu schneiden, dann die 9 Orte ohne Hand-Perrons rechnen; danach 9fyz/w2gv (Perronlänge) und MOB-Perrongleise ohne Nummer.
+
+### 23.12.2026 – T0 Chat 14: Perrons nachgetragen, Perronlänge, «?» in der MOB
+- Fehlende Perrons in die Werkstatt-Ausschnitte nachgetragen, nur die des eigenen Bahnhofs, Gleise unverändert (`skripte/perrons_nachtragen.py`). Ganz neu schneiden geht nicht: das Rechteck bringt andere Gleise und Nachbarbahnhöfe mit.
+- **Gelöscht (5):** Ins (auch Region Olten), Auvernier, Corcelles-Peseux, Cornaux, Marin-Epagnier. Override-Schlüssel 348 → 333 (`sperren_basis.json`). Ins hat neu auch an Gl. 1 einen Perron (OSM; SBB nennt nur Gl. 3/4) – Daniel fragen.
+- **Bleiben (7):** Olten (Westkopf: Handlinien gehen nicht mit, IDEEN_REVIEW «Olten mit OSM-Perrons»), Thun (wird von keinem Workflow gebaut, mit neuen Daten schlechter), Chambrelien und Colombier (Gl. 1 bzw. 1/2 sind Handlinien, der Perron landet am falschen Gleis), HB SZU, Kerzers, Neuchâtel wie in Chat 13.
+- Perronlänge (9fyz, w2gv; REGELN 1.18): 80 px auch in Glion, Jaman, Caux, Rossinière, Chamby, Chernex, Jor, Montreux oben; die Pläne werden dafür wenig breiter. Uetliberg und Susch nur um wenige px verschoben.
+- Nummern (REGELN 1.20): interne OSM-Nummer (801, A1) wird die Perronnummer; «?» in Chamby, Glion, Jaman, Rochers-de-Naye. Lenk noch ohne. Daniel kann die Nummern nennen.
+- Lokal gegen v224: Olten-Region, Basel, Bern, Solothurn, Konolfingen, Neuchâtel gleich; Region NE nur die fünf Orte, sonst Blockverschiebung.
+- Lokal: MOB, SZU und Vereina zusammen rund 5 min (nicht 25). Einzelne MOB-Station nur mit `osm_luecken.json` gleich wie im Lauf.

@@ -21,7 +21,7 @@ Diese Datei sagt, **was wo liegt**. Was gilt, steht in `spurplan/REGELN.md`; was
 | Ordner | Inhalt |
 |---|---|
 | `.github/workflows/` | `bahndaten` (monatlich OSM → Release `daten`), `vorbereitung` (SBB-Daten, Betriebspunkte, Ausschnitte → Release `vorbereitung`), `plaene` (Repo-Bahnhöfe), `regionen` (MOB, Vereina, SZU; nach Code-Änderung von Hand starten), `seite` (Regionen Olten/NE, alle Prüfungen, Feedback-Seite, Urteil), `pruefstand` (Bausteine × Drehungen), `regeln` (Lint und Sperren) |
-| `skripte/`, `konfig/` | Datenaufbereitung: `umwandeln.py`, `ausschnitt.py`, `vorbereitung/*`, `konfig/regionen.json` (Vielecke der Regionen) |
+| `skripte/`, `konfig/` | Datenaufbereitung: `umwandeln.py`, `ausschnitt.py`, `perrons_nachtragen.py` (fehlende Perrons in Werkstatt-Ausschnitte), `vorbereitung/*`, `konfig/regionen.json` (Vielecke der Regionen) |
 | `spurplan/code/` | **aller Code**, eine Fassung für alle Pläne (Zeichnen, Lage, Prüfungen, Seite) – Überblick unten |
 | `spurplan/bahnhoefe/` | Repo-Bahnhöfe (Neuchâtel, Vauseyon, Konolfingen, Solothurn): OSM-Ausschnitt, Override, Achse |
 | `spurplan/werkstatt/olten`, `…/ne` | Daten der Regionen Olten und Neuchâtel: Ausschnitte, Overrides, Achsen, Warps, Lage, Feedback-Seiten-Vorlage (`olten/feedback/`) |

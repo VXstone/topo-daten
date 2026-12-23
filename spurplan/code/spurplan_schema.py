@@ -1237,6 +1237,37 @@ if CFG.get("doppelspur_flach", 0):
             for x in lauf: x["flat"] = False
             if ARGS.dbg: print("DSW", [x["way"] for x in lauf], round(L_), round(dd_, 1))
 
+# Interne Gleisnummer am Perron (23.12.2026, T0 «Perrons», Auvernier 801–803, Colombier 701–703, Cornaux A1/A2): OSM trägt am
+# Gleis die interne Nummer (dreistellig oder mit Buchstabe), am Perron daneben die Nummer für Reisende. Nennt ein Perron eine
+# Nummer, die kein Gleis hat, und liegt an seiner Kante (≤ 4 m) ein Gleis, dessen interne Nummer auf diese Zahl endet, trägt
+# das Gleis im ganzen Plan die Nummer des Perrons. Ein Nebengleis mit derselben Nummer zählt nicht (Cornaux: Rangiergleis «1»).
+# REGELN 1.20; gilt für alle Pläne, kein Schalter.
+_hat = {sg["ref"] for sg in segs if sg["ref"] and sg["pax"]}
+for _pl in PLAT:
+    for _r in [x.strip() for x in re.split(r"[;,/]", _pl["tags"].get("ref", "")) if x.strip()]:
+        if not _r.isdigit() or _r in _hat: continue
+        _q = np.array([xy(g) for g in _pl["geometry"]], dtype=float)
+        _k = sorted((min(_seg_dist(q, np.array([P[n] for n in sg["nodes"]], dtype=float)) for q in _q), sg["ref"]) for sg in segs
+                    if sg["pax"] and re.fullmatch(r"(?:[A-Z]|[1-9](?=\d\d$))0*" + _r, sg["ref"] or ""))
+        if not _k or _k[0][0] > 4: continue
+        for sg in segs:
+            if sg["ref"] == _k[0][1]: sg["ref"] = _r
+        _hat.add(_r); print("Gleisnummer vom Perron (REGELN 1.20, intern):", _k[0][1], "->", _r)
+
+# ebenso, wenn der Perron genau eine Nummer nennt und das Streckengleis an seiner Kante eine beliebige interne trägt (Montreux
+# Gl. 1 = 214); nur in Bahnhöfen mit mehreren Perronnummern (Halt mit einem Gleis bleibt ohne Nummer)
+_alle_nr = {x.strip() for e in PLAT for x in re.split(r"[;,/]", e["tags"].get("ref", "")) if x.strip().isdigit()}
+for _pl in PLAT:
+    _r = _pl["tags"].get("ref", "").strip()
+    if not _r.isdigit() or _r in _hat or len(_alle_nr) < 2: continue
+    _q = np.array([xy(g) for g in _pl["geometry"]], dtype=float)
+    _k = sorted(((min(_seg_dist(q, np.array([P[n] for n in sg["nodes"]], dtype=float)) for q in _q), sg["ref"]) for sg in segs
+                 if sg["pax"] and not sg["tags"].get("service")), key=lambda x: x[0])
+    if not _k or _k[0][0] > 4 or not re.fullmatch(r"\d{3}|[A-Z]\d+", _k[0][1] or ""): continue
+    for sg in segs:
+        if sg["ref"] == _k[0][1]: sg["ref"] = _r
+    _hat.add(_r); print("Gleisnummer vom Perron (REGELN 1.20, intern):", _k[0][1], "->", _r)
+
 # Zwei Gleise mit derselben Nummer in OSM (Pin t24i, 22.12.2026, Ringlikon: beide railway:track_ref=1, Perrons «1» und «2»):
 # trägt der Perron «2» eine Nummer, die kein Gleis hat, und liegt sein nächstes Gleis neben einem zweiten Gleis mit derselben
 # Nummer, das näher am Perron dieser Nummer liegt, bekommt es die Nummer seines Perrons – der ganze Strang bis zur nächsten
@@ -5709,6 +5740,8 @@ elif _PE and _PER:
 # B14 (D. Eckenstein 25.10.2026: «für alle Pläne»): Perron höchstens 110 px lang um die eigene Mitte; kürzer, wenn der freie
 # Abschnitt kürzer ist (nie über Weichen). Override «perron_einheitlich» / «perrons_px» gehen vor; cfg «perron_px» 0 = alt.
 _PPX = CFG.get("perron_px", 110)
+PERRON_GRENZE = {}      # (x, y des Balkens) -> Abschnitt in px, in dem er verschoben werden darf (Gleise am Perron)
+PERRON_REQ = []         # Mindestbreite des Gleises am Perron für die Standardlänge (REGELN 1.18): (s0, s1, px, Gewicht)
 PERRON_PX = []          # gezeichnete Perrons in Pixeln (x0, x1, y) für die Gleisnummern
 for a_, b_, yb in _PER:
     x0_, x1_ = X(a_), X(b_)
@@ -5915,10 +5948,21 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
         # Standardlänge (5.11.2026, D. Eckenstein MOB: «Perrons noch eine Knacknuss, auch Standardlänge»): im Regionalplan
         # jeder Perron gleich lang um seine Mitte (nicht die OSM-Länge); perron_frei kürzt danach auf den freien Abschnitt.
         # Teile eines Perrons (Zweisimmen 7/12 und 7/8) bleiben, wie sie sind. cfg «perron_standard_px» (0 = aus).
-        _PST = CFG.get("perron_standard_px", 0)
+        _PST = CFG.get("perron_standard_px", 0); _grenze = None
         if _PST and len(_teile) == 1:
             _m = (x0_ + x1_) / 2; _m = min(max(_m, X(CFG["s_min"]) + _PST / 2), X(CFG["s_max"]) - _PST / 2)
             x0_, x1_ = _m - _PST / 2, _m + _PST / 2
+            # Platz für die Standardlänge (23.12.2026, Pins 9fyz Glion, w2gv Jaman «Perron kurz?»): das Gleis am Perron bzw.
+            # der Abschnitt, auf dem beide Gleise nebeneinander liegen, wird im Plan mindestens so lang wie der Balken
+            # zwischen den Weichenbögen – sonst kürzte «perron_frei» den Balken (Jaman 40 px, Glion 73 px)
+            _ab = [next(((c["s0"], c["s1"]) for c in C if c["lane"] == r_[1] and c["s0"] <= sm_ <= c["s1"]), None) for r_ in up[:1] + dn[-1:]]
+            _ab = [v_ for v_ in _ab if v_]
+            if _ab:
+                _p0, _p1 = max(v_[0] for v_ in _ab), min(v_[1] for v_ in _ab)
+                _rn = sum(CFG["s_min"] + 5 < v_ < CFG["s_max"] - 5 for v_ in (_p0, _p1))
+                if _p1 - _p0 > 5:
+                    PERRON_REQ.append((float(_p0), float(_p1), float(_PST + 24 * _rn), 0.0))
+                    _grenze = (float(X(_p0)), float(X(_p1)))
             # nicht über das Ende seines Gleises hinaus (22.12.2026, Glion 1vjo: Balken lief über die Weichenrundung weiter):
             # zuerst verschieben, ist das Gleis kürzer als der Balken, kürzen (nie unter die Mindestlänge)
             if bool(up) != bool(dn):
@@ -5938,6 +5982,7 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
                         _v = max(0, g0_ - x0_) - max(0, x1_ - g1_)
                         x0_, x1_ = max(x0_ + _v, g0_), min(x1_ + _v, g1_)
         PERRON_PX.append((x0_, x1_, yb))
+        if _grenze: PERRON_GRENZE[(f"{x0_:.1f}", f"{yb - 4:.1f}")] = _grenze
         # Perronfarbe nach Spur der anliegenden Gleise (3.11.2026, D. Eckenstein: «Perrons in braun allgemein» – Zweisimmen,
         # Montreux: MOB-Perrons waren grün wie die Normalspur)
         _nb_l = {r_[1] for r_ in (up[:1] + dn[-1:])}
@@ -5960,8 +6005,15 @@ if CFG.get("perron_frei", False):
             for _t in np.linspace(0, 1, max(2, int(_L / 1.5))):
                 _z = _sg.point(_t); _gp.append((_z.real, _z.imag, float(_w)))
     _GP = np.array(_gp) if _gp else np.zeros((0, 3))
-    def _frei(x0, x1, yb):
+    def _frei(x0, x1, yb, grenze=None):
         if not len(_GP): return x0, x1
+        if grenze:      # zuerst verschieben statt kürzen (23.12.2026, REGELN 1.18): nächste freie Stelle in voller Länge am eigenen Gleis
+            lo, hi = min(grenze[0], x0), max(grenze[1], x1); w = x1 - x0
+            m = (_GP[:, 0] > lo) & (_GP[:, 0] < hi) & (np.abs(_GP[:, 1] - yb) < 4 + _GP[:, 2] / 2 + 1.0)
+            r = [lo] + sorted(_GP[m, 0]) + [hi]
+            pl = [min(max(x0, a + (3 if a != lo else 0)), b - (3 if b != hi else 0) - w) for a, b in zip(r, r[1:])
+                  if b - a - 3 * (a != lo) - 3 * (b != hi) >= w]
+            if pl: a = min(pl, key=lambda q_: abs(q_ - x0)); return a, a + w
         m = (_GP[:, 0] > x0) & (_GP[:, 0] < x1) & (np.abs(_GP[:, 1] - yb) < 4 + _GP[:, 2] / 2 + 1.0)
         xs = sorted(_GP[m, 0])
         if not xs: return x0, x1
@@ -5977,7 +6029,7 @@ if CFG.get("perron_frei", False):
         m_ = re.match(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8" rx="1.5" fill="([^"]+)"/>$', o_)
         if not m_: _neu.append(o_); continue
         x0, y0, w0 = float(m_.group(1)), float(m_.group(2)), float(m_.group(3))
-        a, b = _frei(x0, x0 + w0, y0 + 4)
+        a, b = _frei(x0, x0 + w0, y0 + 4, PERRON_GRENZE.get((m_.group(1), m_.group(2))))
         _PMIN = CFG.get("perron_min_px", 0)
         if b - a < 24:                       # zu wenig frei: bisher gelöscht
             if not _PMIN: continue
@@ -6152,7 +6204,23 @@ for r2, l2, a2, b2, a1, b1 in LABELS2:
         o2, o1 = _ueb(p_, X(a2), X(b2)), _ueb(p_, X(a1), X(b1))
         if o2 >= 0.5 * (p_[1] - p_[0]) and o2 > o1:
             _lab2[r2] = (l2, a2, b2, b2 - a2); break
-for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()):
+# Fehlende Nummer «?» (REGELN 1.20, 23.12.2026, MOB: OSM und SBB ohne Gleisnummern): Personengleis am Perron ohne Nummer in
+# allen Quellen; nur wo mindestens zwei Gleise einen Perron haben (Halt mit einem Gleis bleibt ohne Nummer)
+_mit_nr = [(v_[0], v_[1], v_[2]) for v_ in list(labels.values()) + list(_lab2.values())]
+_am_perron, _ohne = set(), {}
+for p_ in PERRON_PX:
+    _xm = (p_[0] + p_[1]) / 2
+    for c in C:
+        if not (6 <= abs(p_[2] - Y(c["lane"])) <= 16) or not (X(c["s0"]) <= _xm <= X(c["s1"])): continue
+        _hier = [sg for sg in c["segs"] if sg["pax"] and X(sg["s0"]) - 1 <= _xm <= X(sg["s1"]) + 1]
+        if not _hier: continue
+        _am_perron.add(round(Y(c["lane"])))
+        if c.get("ohne_nummer") or {sg["ref"] for sg in c["segs"]} & set(OVR.get("nummern_weg", [])): continue
+        if any(abs(Y(l_) - Y(c["lane"])) < 1 for l_, _, _ in _mit_nr): continue      # Nummer steht schon auf diesem Gleis
+        if any(abs(float(n_[2]) - Y(c["lane"])) < 1 for n_ in OVR.get("nummern_px", [])): continue
+        _ohne.setdefault(round(Y(c["lane"])), (c["lane"], c["s0"], c["s1"], c["s1"] - c["s0"]))
+_ohne = [("?", v_) for v_ in _ohne.values()] if len(_am_perron) >= 2 else []
+for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()) + _ohne:
     xm = min(max(pax_mid, X(a) - X(s_lo) + CFG["margin_x"] + 30 and pax_mid), 1e9)
     xs = min(max(X(pax_mid if a <= pax_mid <= b else (a + b) / 2), X(a) + 20), X(b) - 20)
     y = Y(l)
@@ -6174,6 +6242,10 @@ for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()):
         if _gx and xs + 19 > min(_gx) - 10 and xs - 19 < max(_gx) + 10:
             if min(_gx) - 29 >= X(a) + 20: xs = min(_gx) - 29
             elif max(_gx) + 29 <= X(b) - 20: xs = max(_gx) + 29
+    if r == "?" and _pp:      # nicht auf den Anfang einer Schräge (Chamby): nächste freie Stelle neben dem Perron
+        _sw = [xpos(n_, SD[n_][0]) for sg in segs if not sg["flat"] for n_ in (sg["nodes"][0], sg["nodes"][-1]) if n_ in home and n_ in SD and abs(ypos(n_) - y) < 1]
+        _kd = [x_ for x_ in np.arange(p_[0] + 14, p_[1] - 13, 2.0) if all(abs(x_ - w_) >= 22 for w_ in _sw)]
+        if _kd: xs = float(min(_kd, key=lambda x_: abs(x_ - xs)))
     out.append(f'<rect x="{xs - 13:.1f}" y="{y - 8:.1f}" width="26" height="16" fill="#fff"/>')
     out.append(f'<text x="{xs:.1f}" y="{y + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{green}">{r}</text>')
 TITLE_X = X(pax_mid)
@@ -7238,6 +7310,7 @@ for e in PLAT:
     ps_ = [project(xy(g))[0] for g in e["geometry"]]
     a_, b_ = max(min(ps_), CFG["s_min"]), min(max(ps_), CFG["s_max"])
     if b_ - a_ > 20: REQ.append((a_, b_, 0.6 * (b_ - a_) * CFG["px_per_m"], 0.0))
+REQ.extend(PERRON_REQ)                                                  # REGELN 1.18: Gleis am Perron mindestens so lang wie der Balken
 REQ.extend(SIDE_KREUZ_REQ if "SIDE_KREUZ_REQ" in globals() else [])    # R5b: Platz für Abgang-Schrägen über ein gekreuztes Stück
 for _a, _b, _px in OVR.get("platz", []):      # Override "platz": Mindestbreite zwischen zwei Knoten (Kerzers: Kreuzung)
     if _a in SD and _b in SD: REQ.append((min(SD[_a][0], SD[_b][0]), max(SD[_a][0], SD[_b][0]), _px, 2.0))
