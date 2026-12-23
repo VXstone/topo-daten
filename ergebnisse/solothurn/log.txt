@@ -11,7 +11,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
 REGELN 1.30: Anschluss nachgeführt: 49715373 bei 1080/227 verlängert 6 px; 251195478 bei 1819/400 verlängert 7 px; 251195480 bei 1758/445 Pfeil; 251195480 bei 1786/445 Pfeil schräg
 Portal an OSM-Stelle: Tunnel-Way 1000749677 (3 Gleis/e) bei 2089,432
-chains 37 lanes 23 segs 137 W 2384 H 704
+chains 37 lanes 23 segs 137 W 2384 H 728
 
 $ spurplan_warp.py solothurn
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
@@ -26,7 +26,7 @@ REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1363/445 Pfeil; 1529724775 be
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1598,445
-chains 37 lanes 23 segs 137 W 1862 H 704
+chains 37 lanes 23 segs 137 W 1862 H 728
 
 $ spurplan_warp.py solothurn
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
@@ -41,7 +41,7 @@ REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1579,445
-chains 37 lanes 23 segs 137 W 1843 H 704
+chains 37 lanes 23 segs 137 W 1843 H 728
 
 $ spurplan_check.py --src solothurn.json --out /tmp/spurplan_lauf/_check_solothurn.svg
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
@@ -52,7 +52,7 @@ REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1579,445
-chains 37 lanes 23 segs 137 W 1843 H 704
+chains 37 lanes 23 segs 137 W 1843 H 728
 Befunde: {'B': 5}
 eindeutig: {'B': 3}
 B x=  1456 y=  329  Überlagerung 61px: 959 (way 49565840) / 956 (way 1534903300)
@@ -68,7 +68,7 @@ REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1579,445
-chains 37 lanes 23 segs 137 W 1843 H 704
+chains 37 lanes 23 segs 137 W 1843 H 728
 
 Verbindungsprüfung solothurn: 0 Perrongleise, 7 Abgänge (Personenverkehr)
   Abgang 410 Oensingen (edge y208 x1619): ok (2 Ziele)
