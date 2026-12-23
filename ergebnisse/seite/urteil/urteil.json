@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 166 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 59 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 73; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 10 (SP2 aarau, SP2 basel, SP2 bern, SP2 konolfingen, SP2 region, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 166 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 59 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 73; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 9 (SP2 aarau, SP2 basel, SP2 bern, SP2 konolfingen, SP3 olten, SP3 region)",
  "seit": "66270711",
  "geeicht": [
   "GE",
@@ -1683,11 +1683,6 @@
    "sperre": "SP2",
    "plan": "konolfingen",
    "text": "G0 schlechter als veröffentlicht: GG 2→3"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region",
-   "text": "G0 schlechter als veröffentlicht: GW 0→1, GT 5→9"
   },
   {
    "sperre": "SP3",

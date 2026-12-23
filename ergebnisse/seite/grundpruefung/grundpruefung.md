@@ -20,7 +20,7 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 2 ↓8 | 12 ↓22 | 2 | 3 | 1 ↓3 | **9** (Basis 6) | 2 ↓27 | 10.08 |
+| region | 2 ↓8 | 12 ↓22 | 2 | 3 | 0 ↓3 | 5 ↓6 | 2 ↓27 | 10.08 |
 | region_mob | 1 ↓3 | 2 ↓3 | **2** (Basis 1) | 3 | · | **1** (Basis 0) | 2 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 1 ↓3 | 10.08 |
 | region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 6 ↓12 | 10.08 |
@@ -140,16 +140,6 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 554.4/139.7: Pfeil zeigt innert 36 px auf ein Gleis
 - **mob__zweisimmen** GQ: 0 → 1
   - 331.4/218.0: Querabstand nach dem Knick 45.9 px statt 24.0 px wie davor
-- **region** GT: 6 → 9
-  - -418.8/752.3: Treppe, Versatz 23.3 px
-  - 24.4/-179.1: Treppe, Versatz 69.8 px
-  - 39.5/120.6: Treppe, Versatz 11.6 px
-  - -31.1/165.4: Treppe, Versatz 34.9 px
-  - -21.0/-18.4: Treppe, Versatz 11.6 px
-  - 4350.4/-490.1: Treppe, Versatz 43.9 px
-  - 4356.2/-480.1: Treppe, Versatz 44.1 px
-  - 4367.9/-460.0: Treppe, Versatz 44.3 px
-  - 4373.8/-450.0: Treppe, Versatz 44.4 px
 - **region_mob** GQ: 1 → 2
   - 104.6/-2232.4: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
   - -4185.6/2939.9: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor

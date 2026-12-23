@@ -6,7 +6,7 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | MX | 8.6 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | G6 | 12.6 | sauberes Gleis ins Nichts |
-| · | 0k4j | region |  | 199.5 | Eppenbergtunnel Weichen/Stummel |
+| · | 0k4j | region |  | 203.5 | Eppenbergtunnel Weichen/Stummel |
 | ✓ | 2vxh | mob__chamby | VD1 | 23.2 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MQ | 15.5 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 233.3 | Knubbel, keine Gegen-S-Kurve |

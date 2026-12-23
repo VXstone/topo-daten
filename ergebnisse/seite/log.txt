@@ -2,12 +2,12 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 33 Enden ausgerichtet, 5 Enden gekürzt
-index.html 3714 KB, 32 Pläne
+index.html 3713 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 23/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.6  Gleis nach unten, Knick, über anderen Gleisen nach oben
 ✓ 0fpo solothurn                    G6                        12.6  sauberes Gleis ins Nichts
-· 0k4j region                       -                        199.5  Eppenbergtunnel Weichen/Stummel
+· 0k4j region                       -                        203.5  Eppenbergtunnel Weichen/Stummel
 ✓ 2vxh mob__chamby                  VD1                       23.2  Perron und Gleis verdreht, Mittelperron?
 ✓ 33fs konolfingen                  MQ                        15.5  Gleis unter Gleis, sehr steil
 · 3ctb mob__montreux                -                        233.3  Knubbel, keine Gegen-S-Kurve
@@ -62,12 +62,12 @@ Hinweis-Abdeckung: 23/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        135.5  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 ✓ zcz3 solothurn                    G7,MQ                     21.4  nicht verbunden
-index.html 3719 KB, 33 Pläne
+index.html 3718 KB, 33 Pläne
 Topologie-Inventur: offen 195 (Kreuzungen 46, Gleis auf Gleis 19, Weichen-Orte 5, Fahrwege wie OSM 48, lose Enden 61, Portale 16, Perrons 0), Ausnahmen 1
 index.html 3768 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      3 Stellen  Topologie offen: 22  Zahlen: vermutlich besser; G6 6→5, GE 3→2, GG 13→12, GW 0→1, T7 20→18 (Wunsch-Summe -16)
+region                       veröffentlicht                     12 Stellen  Topologie offen: 22  Zahlen: vermutlich besser; G6 6→5, GE 3→2, GG 13→12, T7 20→18 (Wunsch-Summe -16)
 region_ne                    veröffentlicht                     98 Stellen  falsch: 2 neue Topologie-Zeile(n)  Zahlen: schlechter?; G2 30→33
 region_mob                   veröffentlicht                      0 Stellen  Topologie offen: 14  Zahlen: gleichwertig
 region_szu                   veröffentlicht                      2 Stellen  Topologie offen: 10  Zahlen: gleichwertig

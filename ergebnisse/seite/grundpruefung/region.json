@@ -5,8 +5,8 @@
   "GG": 12,
   "GQ": 2,
   "GP": 3,
-  "GW": 1,
-  "GT": 9,
+  "GW": 0,
+  "GT": 5,
   "GE": 2
  },
  "befunde": [
@@ -19,7 +19,7 @@
   {
    "regel": "GS",
    "x": 3581.8,
-   "y": -420.7,
+   "y": -437.3,
    "text": "Gleise kreuzen sich (46°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
@@ -85,7 +85,7 @@
   {
    "regel": "GG",
    "x": 3335.7,
-   "y": -471.1,
+   "y": -487.7,
    "text": "zwei Gleise 42 px aufeinander"
   },
   {
@@ -115,20 +115,14 @@
   {
    "regel": "GP",
    "x": 3403.2,
-   "y": -513.6,
+   "y": -530.2,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GP",
    "x": 3464.6,
-   "y": -516.8,
+   "y": -533.4,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
-  },
-  {
-   "regel": "GW",
-   "x": 1475.5,
-   "y": -551.6,
-   "text": "Knick 90° im Gleis"
   },
   {
    "regel": "GT",
@@ -161,30 +155,6 @@
    "text": "Treppe, Versatz 11.6 px"
   },
   {
-   "regel": "GT",
-   "x": 4350.4,
-   "y": -490.1,
-   "text": "Treppe, Versatz 43.9 px"
-  },
-  {
-   "regel": "GT",
-   "x": 4356.2,
-   "y": -480.1,
-   "text": "Treppe, Versatz 44.1 px"
-  },
-  {
-   "regel": "GT",
-   "x": 4367.9,
-   "y": -460.0,
-   "text": "Treppe, Versatz 44.3 px"
-  },
-  {
-   "regel": "GT",
-   "x": 4373.8,
-   "y": -450.0,
-   "text": "Treppe, Versatz 44.4 px"
-  },
-  {
    "regel": "GE",
    "x": 24.3,
    "y": 726.6,
@@ -193,7 +163,7 @@
   {
    "regel": "GE",
    "x": 3520.0,
-   "y": -510.9,
+   "y": -527.5,
    "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 76 px"
   }
  ]
