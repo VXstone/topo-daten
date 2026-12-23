@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2026-12-22 19:54 UTC",
- "code_commit": "9fa62f941ce0684fd883fa74b0733366212e9cae",
+ "erzeugt": "2026-12-23 05:34 UTC",
+ "code_commit": "c65e129b16b7b9c6b644e10cf997234715888026",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -51,14 +51,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "borrweg": {
-   "name": "Borrweg",
+  "berghof": {
+   "name": "Berghof",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "berghof": {
-   "name": "Berghof",
+  "borrweg": {
+   "name": "Borrweg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -73,45 +73,41 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 58,
-  "ergebnis": 58,
+  "ausgang": 6,
+  "ergebnis": 6,
   "drehung": {},
   "varianten": 1
  },
  "netz_lage": 0,
- "topologie_region": {
-  "T6": 1
- },
+ "topologie_region": {},
  "topologie_register": "Topologie-Register region_szu: 34 Weichen, Orte {'plan': 31}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 3,
   "ecken": 0
  },
  "regeln": {
-  "G2": 4
+  "G2": 3
  },
  "planrand": 0,
  "lage": {
   "L3a": 1
  },
  "kennzahlen": {
-  "topo_T6": 1,
   "verk_V1": 0,
   "verk_V2": 0,
   "verk_V3": 0,
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 4,
+  "regel_G2": 3,
   "ruhe_treppen": 3,
   "ruhe_ecken": 0,
   "planrand": 0,
   "lage_L3a": 1
  },
- "unruhe": 82,
+ "unruhe": 30,
  "unruhe_teile": {
-  "topo_T6": 50,
-  "regel_G2": 8,
+  "regel_G2": 6,
   "ruhe_treppen": 24
  }
 }

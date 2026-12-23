@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-22 19:51 UTC",
- "code_commit": "9fa62f941ce0684fd883fa74b0733366212e9cae",
+ "erzeugt": "2026-12-23 05:29 UTC",
+ "code_commit": "c65e129b16b7b9c6b644e10cf997234715888026",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -33,14 +33,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "rochers_de_naye": {
-   "name": "Rochers de Naye",
+  "rougemont": {
+   "name": "Rougemont",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "rougemont": {
-   "name": "Rougemont",
+  "rochers_de_naye": {
+   "name": "Rochers de Naye",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 312,
-  "ergebnis": 94,
+  "ausgang": 316,
+  "ergebnis": 108,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -301,11 +301,12 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 3,
+  "treppen": 4,
   "ecken": 2
  },
  "regeln": {
-  "G2": 18
+  "G1?": 4,
+  "G2": 19
  },
  "planrand": 0,
  "lage": {
@@ -319,17 +320,19 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 18,
-  "ruhe_treppen": 3,
+  "regel_G1?": 4,
+  "regel_G2": 19,
+  "ruhe_treppen": 4,
   "ruhe_ecken": 2,
   "planrand": 0,
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 118,
+ "unruhe": 132,
  "unruhe_teile": {
-  "regel_G2": 36,
-  "ruhe_treppen": 24,
+  "regel_G1?": 4,
+  "regel_G2": 38,
+  "ruhe_treppen": 32,
   "ruhe_ecken": 8,
   "lage_L2": 50
  },
@@ -339,17 +342,18 @@
   "besser": {
    "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -5,
+   "regel_G2": -4,
    "regel_G6": -3,
    "ruhe_ecken": -1,
-   "ruhe_treppen": -7,
+   "ruhe_treppen": -6,
    "topo_T6": -3
   },
   "topologie_offen": {},
   "neu": {
+   "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 118,
-  "unruhe_basis": 777
+  "unruhe": 132,
+  "unruhe_basis": 781
  }
 }

@@ -1,12 +1,13 @@
 {
  "ausgang": {
-  "unruhe": 312,
+  "unruhe": 316,
   "kennzahlen": {
    "topo_T6": 3,
    "lage_L2": 3,
    "lage_L4": 1,
    "lage_L3a": 13,
    "lage_L3": 1,
+   "regel_G1?": 4,
    "regel_G2": 18,
    "regel_G6": 2,
    "ruhe_ecken": 8,
@@ -14,12 +15,14 @@
   }
  },
  "ergebnis": {
-  "unruhe": 94,
+  "unruhe": 108,
   "kennzahlen": {
    "lage_L2": 5,
    "lage_L3a": 11,
-   "regel_G2": 18,
-   "ruhe_ecken": 2
+   "regel_G1?": 4,
+   "regel_G2": 19,
+   "ruhe_ecken": 2,
+   "ruhe_treppen": 1
   }
  },
  "drehung": {
@@ -39,13 +42,14 @@
     "Chamby": -30,
     "Montbovon": 120
    },
-   "unruhe": 312,
+   "unruhe": 316,
    "kennzahlen": {
     "topo_T6": 3,
     "lage_L2": 3,
     "lage_L4": 1,
     "lage_L3a": 13,
     "lage_L3": 1,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "regel_G6": 2,
     "ruhe_ecken": 8,
@@ -60,12 +64,14 @@
     "Chamby": -60,
     "Montbovon": 30
    },
-   "unruhe": 94,
+   "unruhe": 108,
    "kennzahlen": {
     "lage_L2": 5,
     "lage_L3a": 11,
-    "regel_G2": 18,
-    "ruhe_ecken": 2
+    "regel_G1?": 4,
+    "regel_G2": 19,
+    "ruhe_ecken": 2,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -73,12 +79,14 @@
    "drehung": {
     "Rochers de Naye": 30
    },
-   "unruhe": 106,
+   "unruhe": 116,
    "kennzahlen": {
     "lage_L2": 6,
     "lage_L3a": 10,
-    "regel_G2": 19,
-    "ruhe_ecken": 2
+    "regel_G1?": 4,
+    "regel_G2": 18,
+    "ruhe_ecken": 2,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -86,13 +94,15 @@
    "drehung": {
     "Rochers de Naye": -30
    },
-   "unruhe": 107,
+   "unruhe": 119,
    "kennzahlen": {
     "lage_L2": 6,
     "lage_L3a": 12,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "regel_G6": 1,
-    "ruhe_ecken": 2
+    "ruhe_ecken": 2,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -100,10 +110,11 @@
    "drehung": {
     "Rochers de Naye": 60
    },
-   "unruhe": 126,
+   "unruhe": 130,
    "kennzahlen": {
     "lage_L2": 7,
     "lage_L3a": 15,
+    "regel_G1?": 4,
     "regel_G2": 20,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
@@ -114,12 +125,13 @@
    "drehung": {
     "Rochers de Naye": -60
    },
-   "unruhe": 541,
+   "unruhe": 543,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 43,
     "lage_L3a": 14,
-    "regel_G2": 20,
+    "regel_G1?": 4,
+    "regel_G2": 19,
     "regel_G6": 3,
     "ruhe_treppen": 1,
     "ruhe_ecken": 1
@@ -130,14 +142,16 @@
    "drehung": {
     "Rochers de Naye": 90
    },
-   "unruhe": 183,
+   "unruhe": 197,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 8,
     "lage_L3a": 16,
-    "regel_G2": 19,
+    "regel_G1?": 4,
+    "regel_G2": 20,
     "regel_G6": 1,
-    "ruhe_ecken": 3
+    "ruhe_ecken": 3,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -145,11 +159,12 @@
    "drehung": {
     "Rochers de Naye": -90
    },
-   "unruhe": 511,
+   "unruhe": 535,
    "kennzahlen": {
     "topo_T6": 1,
-    "lage_L2": 40,
+    "lage_L2": 42,
     "lage_L3a": 16,
+    "regel_G1?": 4,
     "regel_G2": 19,
     "regel_G6": 1,
     "ruhe_ecken": 3,
@@ -161,12 +176,14 @@
    "drehung": {
     "Lenk im Simmental": 120
    },
-   "unruhe": 126,
+   "unruhe": 138,
    "kennzahlen": {
     "lage_L2": 8,
     "lage_L3a": 12,
+    "regel_G1?": 4,
     "regel_G2": 19,
-    "ruhe_ecken": 2
+    "ruhe_ecken": 2,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -174,11 +191,12 @@
    "drehung": {
     "Lenk im Simmental": 60
    },
-   "unruhe": 104,
+   "unruhe": 106,
    "kennzahlen": {
     "lage_L2": 5,
     "lage_L3a": 10,
-    "regel_G2": 19,
+    "regel_G1?": 4,
+    "regel_G2": 18,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
    }
@@ -188,10 +206,11 @@
    "drehung": {
     "Lenk im Simmental": 150
    },
-   "unruhe": 262,
+   "unruhe": 266,
    "kennzahlen": {
     "lage_L2": 21,
     "lage_L3a": 14,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
@@ -202,11 +221,12 @@
    "drehung": {
     "Lenk im Simmental": 30
    },
-   "unruhe": 156,
+   "unruhe": 160,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 5,
     "lage_L3a": 10,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 3,
     "ruhe_treppen": 1
@@ -217,10 +237,11 @@
    "drehung": {
     "Lenk im Simmental": -180
    },
-   "unruhe": 272,
+   "unruhe": 276,
    "kennzahlen": {
     "lage_L2": 22,
     "lage_L3a": 13,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
@@ -231,11 +252,12 @@
    "drehung": {
     "Lenk im Simmental": 0
    },
-   "unruhe": 210,
+   "unruhe": 214,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 9,
     "lage_L3a": 11,
+    "regel_G1?": 4,
     "regel_G2": 20,
     "regel_G4": 1,
     "ruhe_ecken": 3,
@@ -247,11 +269,12 @@
    "drehung": {
     "Zweisimmen": -15
    },
-   "unruhe": 104,
+   "unruhe": 108,
    "kennzahlen": {
     "lage_L2": 3,
     "lage_L3a": 11,
     "lage_L3": 1,
+    "regel_G1?": 4,
     "regel_G2": 19,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
@@ -262,11 +285,12 @@
    "drehung": {
     "Zweisimmen": -75
    },
-   "unruhe": 164,
+   "unruhe": 168,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 5,
     "lage_L3a": 12,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 5,
     "ruhe_treppen": 1
@@ -277,12 +301,13 @@
    "drehung": {
     "Zweisimmen": 15
    },
-   "unruhe": 318,
+   "unruhe": 322,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 19,
     "lage_L3a": 11,
     "lage_L3": 1,
+    "regel_G1?": 4,
     "regel_G2": 19,
     "ruhe_ecken": 3,
     "ruhe_treppen": 1
@@ -293,11 +318,12 @@
    "drehung": {
     "Zweisimmen": -105
    },
-   "unruhe": 2626,
+   "unruhe": 2650,
    "kennzahlen": {
     "topo_T6": 1,
-    "lage_L2": 252,
+    "lage_L2": 254,
     "lage_L3a": 18,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 3,
     "ruhe_treppen": 1
@@ -308,12 +334,13 @@
    "drehung": {
     "Zweisimmen": 45
    },
-   "unruhe": 338,
+   "unruhe": 342,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 21,
     "lage_L3a": 14,
     "lage_L3": 1,
+    "regel_G1?": 4,
     "regel_G2": 19,
     "ruhe_ecken": 3,
     "ruhe_treppen": 1
@@ -324,14 +351,16 @@
    "drehung": {
     "Zweisimmen": -135
    },
-   "unruhe": 3658,
+   "unruhe": 3700,
    "kennzahlen": {
     "topo_T6": 1,
-    "lage_L2": 353,
+    "lage_L2": 356,
     "lage_L4": 1,
     "lage_L3a": 18,
+    "regel_G1?": 4,
     "regel_G2": 20,
-    "ruhe_ecken": 2
+    "ruhe_ecken": 2,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -339,13 +368,15 @@
    "drehung": {
     "Montreux": 75
    },
-   "unruhe": 107,
+   "unruhe": 121,
    "kennzahlen": {
     "lage_L2": 6,
     "lage_L3a": 11,
-    "regel_G2": 18,
+    "regel_G1?": 4,
+    "regel_G2": 19,
     "regel_G6": 1,
-    "ruhe_ecken": 2
+    "ruhe_ecken": 2,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -353,10 +384,11 @@
    "drehung": {
     "Montreux": 15
    },
-   "unruhe": 102,
+   "unruhe": 106,
    "kennzahlen": {
     "lage_L2": 5,
     "lage_L3a": 11,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
@@ -367,10 +399,11 @@
    "drehung": {
     "Montreux": 105
    },
-   "unruhe": 121,
+   "unruhe": 125,
    "kennzahlen": {
     "lage_L2": 7,
     "lage_L3a": 13,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "regel_G6": 1,
     "ruhe_treppen": 1,
@@ -382,12 +415,13 @@
    "drehung": {
     "Montreux": -15
    },
-   "unruhe": 166,
+   "unruhe": 172,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 5,
     "lage_L3a": 12,
-    "regel_G2": 18,
+    "regel_G1?": 4,
+    "regel_G2": 19,
     "regel_G7": 1,
     "ruhe_ecken": 3,
     "ruhe_treppen": 1
@@ -398,14 +432,15 @@
    "drehung": {
     "Montreux": 135
    },
-   "unruhe": 193,
+   "unruhe": 190,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 5,
     "lage_L4": 1,
     "lage_L3a": 13,
-    "regel_G2": 19,
-    "regel_G6": 3,
+    "regel_G1?": 4,
+    "regel_G2": 17,
+    "regel_G6": 2,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
    }
@@ -415,12 +450,13 @@
    "drehung": {
     "Montreux": -45
    },
-   "unruhe": 237,
+   "unruhe": 241,
    "kennzahlen": {
     "topo_T6": 2,
     "lage_L2": 4,
     "lage_L4": 1,
     "lage_L3a": 13,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "regel_G6": 1,
     "ruhe_treppen": 2,
@@ -432,11 +468,12 @@
    "drehung": {
     "Chamby": -30
    },
-   "unruhe": 152,
+   "unruhe": 156,
    "kennzahlen": {
     "lage_L2": 7,
     "lage_L4": 1,
     "lage_L3a": 15,
+    "regel_G1?": 4,
     "regel_G2": 19,
     "regel_G6": 2,
     "ruhe_ecken": 2
@@ -447,11 +484,12 @@
    "drehung": {
     "Chamby": -90
    },
-   "unruhe": 388,
+   "unruhe": 392,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 29,
     "lage_L3a": 12,
+    "regel_G1?": 4,
     "regel_G2": 20,
     "ruhe_ecken": 2
    }
@@ -461,13 +499,15 @@
    "drehung": {
     "Chamby": 0
    },
-   "unruhe": 192,
+   "unruhe": 204,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 6,
     "lage_L4": 1,
     "lage_L3a": 14,
-    "regel_G2": 19,
+    "regel_G1?": 4,
+    "regel_G2": 18,
+    "regel_G4": 1,
     "regel_G6": 2,
     "ruhe_ecken": 2
    }
@@ -477,11 +517,12 @@
    "drehung": {
     "Chamby": -120
    },
-   "unruhe": 2058,
+   "unruhe": 2062,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 196,
     "lage_L3a": 15,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 3
    }
@@ -491,12 +532,13 @@
    "drehung": {
     "Chamby": 30
    },
-   "unruhe": 1364,
+   "unruhe": 1368,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 123,
     "lage_L4": 1,
     "lage_L3a": 17,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "regel_G6": 2,
     "ruhe_ecken": 3
@@ -507,13 +549,14 @@
    "drehung": {
     "Chamby": -150
    },
-   "unruhe": 3286,
+   "unruhe": 3288,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 317,
     "lage_L3a": 16,
     "lage_L3": 1,
-    "regel_G2": 19,
+    "regel_G1?": 4,
+    "regel_G2": 18,
     "ruhe_ecken": 2
    }
   },
@@ -522,11 +565,12 @@
    "drehung": {
     "Montbovon": 60
    },
-   "unruhe": 200,
+   "unruhe": 204,
    "kennzahlen": {
     "topo_T6": 2,
     "lage_L2": 4,
     "lage_L3a": 11,
+    "regel_G1?": 4,
     "regel_G2": 18,
     "ruhe_ecken": 4,
     "ruhe_treppen": 1
@@ -537,10 +581,11 @@
    "drehung": {
     "Montbovon": 0
    },
-   "unruhe": 104,
+   "unruhe": 108,
    "kennzahlen": {
     "lage_L2": 5,
     "lage_L3a": 11,
+    "regel_G1?": 4,
     "regel_G2": 19,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
@@ -551,13 +596,15 @@
    "drehung": {
     "Montbovon": 90
    },
-   "unruhe": 192,
+   "unruhe": 204,
    "kennzahlen": {
     "topo_T6": 2,
     "lage_L2": 4,
     "lage_L3a": 10,
+    "regel_G1?": 4,
     "regel_G2": 18,
-    "ruhe_ecken": 4
+    "ruhe_ecken": 4,
+    "ruhe_treppen": 1
    }
   },
   {
@@ -565,11 +612,12 @@
    "drehung": {
     "Montbovon": -30
    },
-   "unruhe": 134,
+   "unruhe": 138,
    "kennzahlen": {
     "lage_L2": 5,
     "lage_L4": 1,
     "lage_L3a": 11,
+    "regel_G1?": 4,
     "regel_G2": 19,
     "ruhe_ecken": 2,
     "ruhe_treppen": 1
@@ -580,13 +628,13 @@
    "drehung": {
     "Montbovon": 120
    },
-   "unruhe": 213,
+   "unruhe": 214,
    "kennzahlen": {
     "topo_T6": 2,
     "lage_L2": 5,
     "lage_L3a": 10,
+    "regel_G1?": 4,
     "regel_G2": 18,
-    "regel_G8": 1,
     "ruhe_ecken": 4,
     "ruhe_treppen": 1
    }
@@ -596,13 +644,15 @@
    "drehung": {
     "Montbovon": -60
    },
-   "unruhe": 134,
+   "unruhe": 146,
    "kennzahlen": {
     "lage_L2": 5,
     "lage_L4": 1,
     "lage_L3a": 11,
+    "regel_G1?": 4,
     "regel_G2": 19,
-    "ruhe_ecken": 4
+    "ruhe_ecken": 4,
+    "ruhe_treppen": 1
    }
   }
  ]
