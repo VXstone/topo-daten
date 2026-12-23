@@ -67,20 +67,11 @@ Topologie-Inventur: offen 205 (Kreuzungen 45, Gleis auf Gleis 17, Weichen-Orte 5
 index.html 3753 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region_ne                    veröffentlicht                     33 Stellen  Topologie offen: 5  Zahlen: schlechter?; G2 29→30, W53 6→7 (Wunsch-Summe +6)
-region_mob                   veröffentlicht                      7 Stellen  Topologie offen: 16  Zahlen: schlechter?; G1? 0→4, G2 18→19
-region_vereina               veröffentlicht                      2 Stellen  Topologie offen: 2  Zahlen: gleichwertig
-region_szu                   veröffentlicht                      3 Stellen  Topologie offen: 10  Zahlen: vermutlich besser; G2 4→3
-wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                1 Stellen  vermutlich besser  VB1 1→0
 rothrist                     Archivbeginn (Abnahme 2026-10-29)   23 Stellen  Fehler? Topologie  G6 0→1, GG 1→0, GQ 1→0, T7 8→9, VB1 4→2, VB2 3→1, W59 3→1 (Wunsch-Summe +8)
 zofingen                     bestätigt 2026-11-08                8 Stellen  gleichwertig  
 ins                          Archivbeginn (Abnahme 2026-10-26)    5 Stellen  gleichwertig  
-mob__chamby                  veröffentlicht                     13 Stellen  gleichwertig  
-mob__montbovon               veröffentlicht                      4 Stellen  Fehler? Topologie  VB1 3→4
-mob__montreux                veröffentlicht                     24 Stellen  Topologie offen: 2  Zahlen: gleichwertig
-mob__zweisimmen              veröffentlicht                     17 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-Regression: 30 Pläne, 14 geändert {'Topologie offen': 7, 'gleichwertig': 4, 'vermutlich besser': 1, 'Fehler? Topologie': 2}
+Regression: 30 Pläne, 5 geändert {'Topologie offen': 1, 'vermutlich besser': 1, 'Fehler? Topologie': 1, 'gleichwertig': 2}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333
