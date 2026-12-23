@@ -1,13 +1,11 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 bern, SP2 solothurn, SP3 olten)
+Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | bern | G0 schlechter als veröffentlicht: GG 32→43 |
-| SP2 | solothurn | G0 schlechter als veröffentlicht: GS 0→1, GG 4→12, GP 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
 

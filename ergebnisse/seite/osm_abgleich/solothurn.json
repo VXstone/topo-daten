@@ -24,38 +24,8 @@
 },
 {
 "regel": "VB2",
-"x": 1028.7,
-"y": 548.2,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [],
-"farben": [
-"braun"
-]
-},
-{
-"regel": "VB2",
-"x": 1224.3,
-"y": 568.7,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [],
-"farben": [
-"braun"
-]
-},
-{
-"regel": "VB2",
-"x": 1269.8,
-"y": 572.2,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [],
-"farben": [
-"braun"
-]
-},
-{
-"regel": "VB2",
-"x": 1170.4,
-"y": 580.2,
+"x": 1170.6,
+"y": 595.0,
 "text": "Gleise kreuzen sich (5 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [],
 "farben": [
@@ -64,8 +34,38 @@
 },
 {
 "regel": "VB2",
-"x": 1158.2,
-"y": 569.6,
+"x": 1027.8,
+"y": 564.3,
+"text": "Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [],
+"farben": [
+"braun"
+]
+},
+{
+"regel": "VB2",
+"x": 1226.3,
+"y": 584.0,
+"text": "Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [],
+"farben": [
+"braun"
+]
+},
+{
+"regel": "VB2",
+"x": 1270.8,
+"y": 588.3,
+"text": "Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [],
+"farben": [
+"braun"
+]
+},
+{
+"regel": "VB2",
+"x": 1159.3,
+"y": 584.0,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [],
 "farben": [
@@ -74,8 +74,8 @@
 },
 {
 "regel": "VB2",
-"x": 1010.3,
-"y": 569.6,
+"x": 1176.9,
+"y": 597.2,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [],
 "farben": [
@@ -84,8 +84,18 @@
 },
 {
 "regel": "VB2",
-"x": 1083.5,
-"y": 80.7,
+"x": 1011.4,
+"y": 584.0,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [],
+"farben": [
+"braun"
+]
+},
+{
+"regel": "VB2",
+"x": 1084.1,
+"y": 81.7,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [],
 "farben": [
@@ -127,60 +137,12 @@
 "x": 1496.1,
 "y": 184.4,
 "text": "zwei Gleise 49 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1016.2,
-"y": 569.6,
-"text": "zwei Gleise 13 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1172.6,
-"y": 581.2,
-"text": "zwei Gleise 12 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1031.3,
-"y": 547.0,
-"text": "zwei Gleise 12 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1164.0,
-"y": 569.6,
-"text": "zwei Gleise 13 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1180.0,
-"y": 569.6,
-"text": "zwei Gleise 13 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1224.0,
-"y": 569.6,
-"text": "zwei Gleise 13 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1267.2,
-"y": 571.0,
-"text": "zwei Gleise 12 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1087.6,
-"y": 84.6,
-"text": "zwei Gleise 12 px aufeinander"
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
 "gleise": 128,
-"knoten_plan": 54,
+"knoten_plan": 55,
 "dkw_plan": 3,
 "knoten_osm": 61,
 "versatz_y": 0.0,
