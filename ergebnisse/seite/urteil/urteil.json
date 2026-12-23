@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 141 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 20; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern, SP3 olten)",
- "seit": "9065973a",
+ "zusammenfassung": "Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 bern, SP2 solothurn, SP3 olten)",
+ "seit": "383c8870",
  "geeicht": [
   "GE",
   "GGk",
@@ -31,7 +31,7 @@
    "falsch": 0
   },
   "bern": {
-   "offen": 22,
+   "offen": 15,
    "ungeeicht": 4,
    "falsch": 0
   },
@@ -48,16 +48,11 @@
   "region_szu": {
    "offen": 10,
    "ungeeicht": 0,
-   "falsch": 1
+   "falsch": 0
   },
   "region_vereina": {
    "offen": 2,
    "ungeeicht": 1,
-   "falsch": 0
-  },
-  "solothurn": {
-   "offen": 15,
-   "ungeeicht": 0,
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
@@ -90,6 +85,11 @@
    "ungeeicht": 0,
    "falsch": 0
   },
+  "solothurn": {
+   "offen": 5,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
   "zofingen": {
    "offen": 0,
    "ungeeicht": 1,
@@ -101,7 +101,7 @@
    "falsch": 0
   },
   "mob__montreux": {
-   "offen": 2,
+   "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -147,28 +147,28 @@
   }
  },
  "plan_geaendert": {
-  "region_szu": true,
-  "aarau": true,
-  "basel": true,
+  "aarau": false,
+  "basel": false,
   "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
-  "mob__montbovon": true,
+  "mob__montbovon": false,
   "mob__montreux": false,
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
+  "region": false,
+  "region_mob": false,
   "region_ne": false,
+  "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
   "solothurn": true,
-  "szu__zurich_giesshubel": true,
+  "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
@@ -246,238 +246,223 @@
    "bahnhof": "zofingen"
   }
  ],
- "neu_falsch": [
-  {
-   "schluessel": "region_szu:GE:556:29",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 13 px",
-   "x": 555.6,
-   "y": 29.1,
-   "bahnhof": "zurich_giesshubel"
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [],
+ "neu_pins": [
+  {
+   "schluessel": "pin:obvq6sziem32rm9uugbb",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel obvq: Solothurn Gl. 3 nicht fett eingebunden, übergrosser Abstand zwischen Gl. 2 und 3",
+   "x": 1099.8,
+   "y": 258.7,
+   "bahnhof": "solothurn"
+  }
+ ],
  "behoben": [
   {
-   "schluessel": "aarau:GE:2985:195",
-   "plan": "aarau",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 181 px",
-   "x": 2985.0,
-   "y": 195.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GE:982:477",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 129 px",
-   "x": 981.7,
-   "y": 477.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GE:1784:349",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 154 px",
-   "x": 1784.0,
-   "y": 349.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GE:408:640",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px",
-   "x": 407.6,
-   "y": 639.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "basel:GE:1060:357",
-   "plan": "basel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 27 px",
-   "x": 1060.2,
-   "y": 357.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:GE:809:110",
+   "schluessel": "bern:GE:968:739",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 148 px",
-   "x": 808.9,
-   "y": 110.0,
+   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px",
+   "x": 968.0,
+   "y": 739.4,
    "bahnhof": null
   },
   {
-   "schluessel": "bern:GE:1009:594",
+   "schluessel": "bern:GE:968:729",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 13 px",
-   "x": 1008.6,
-   "y": 593.5,
+   "text": "Gleisende 0.4 px neben einem Gleis (Stoss), Stück 10 px",
+   "x": 968.1,
+   "y": 729.2,
    "bahnhof": null
   },
   {
-   "schluessel": "bern:GE:490:744",
+   "schluessel": "bern:GE:969:744",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 55 px",
-   "x": 489.8,
+   "text": "Gleisende 4.4 px neben einem Gleis (Stoss), Stück 37 px",
+   "x": 969.3,
    "y": 743.6,
    "bahnhof": null
   },
   {
-   "schluessel": "bern:GE:1026:576",
+   "schluessel": "bern:GE:999:729",
    "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 250 px",
-   "x": 1025.9,
-   "y": 575.6,
+   "text": "loses Gleisende, Stück 14 px",
+   "x": 999.3,
+   "y": 729.2,
    "bahnhof": null
   },
   {
-   "schluessel": "mob__montbovon:GE:323:-10",
-   "plan": "mob__montbovon",
+   "schluessel": "bern:GE:1017:729",
+   "plan": "bern",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 150 px",
-   "x": 322.8,
-   "y": -10.0,
+   "text": "Gleisende 3.3 px neben einem Gleis (Stoss), Stück 22 px",
+   "x": 1016.7,
+   "y": 729.2,
    "bahnhof": null
   },
   {
-   "schluessel": "region:GE:24:727",
-   "plan": "region",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 40 px",
-   "x": 24.3,
-   "y": 726.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:GE:3520:-528",
-   "plan": "region",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.6 px neben einem Gleis (Stoss), Stück 76 px",
-   "x": 3520.0,
-   "y": -527.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_mob:GE:-2327:-92",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 63 px",
-   "x": -2327.1,
-   "y": -92.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:534:68",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.7 px neben einem Gleis (Stoss), Stück 15 px",
-   "x": 534.4,
-   "y": 68.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "solothurn:GE:1365:445",
+   "schluessel": "solothurn:GE:934:546",
    "plan": "solothurn",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 36 px",
-   "x": 1365.4,
-   "y": 444.8,
+   "text": "loses Gleisende, Stück 107 px",
+   "x": 933.5,
+   "y": 545.6,
    "bahnhof": null
   },
   {
-   "schluessel": "solothurn:GE:1382:445",
+   "schluessel": "solothurn:GE:1040:522",
    "plan": "solothurn",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 89 px",
-   "x": 1382.2,
-   "y": 444.8,
+   "text": "loses Gleisende, Stück 103 px",
+   "x": 1040.3,
+   "y": 521.6,
    "bahnhof": null
   },
   {
-   "schluessel": "solothurn:GE:1434:379",
+   "schluessel": "solothurn:GE:1143:522",
    "plan": "solothurn",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "loses Gleisende, Stück 89 px",
-   "x": 1434.3,
-   "y": 378.8,
+   "text": "loses Gleisende, Stück 103 px",
+   "x": 1142.9,
+   "y": 521.6,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:zcz3v5yhncmbd21obybz",
+   "schluessel": "solothurn:GE:1147:86",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 42 px",
+   "x": 1146.7,
+   "y": 86.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "solothurn:GE:1096:86",
+   "plan": "solothurn",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 52 px",
+   "x": 1096.3,
+   "y": 86.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:968:739",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 968.0,
+   "y": 739.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GGk:1017:729",
+   "plan": "bern",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet",
+   "x": 1016.7,
+   "y": 729.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:opsf1rdvb9pzac3onwk8",
+   "plan": "mob__montreux",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel opsf: Montreux: komische Überlappungen",
+   "x": 497.9,
+   "y": 258.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:0bw9nnym5m5luilotwzk",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel 0bw9: Solothurn: Gleis nach unten, Knick, dann über anderen Gleisen nach oben",
+   "x": 1429.3,
+   "y": 439.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:t6x02b9nuadgwrwfht9z",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel t6x0: Solothurn: Kreuzung ohne OSM-Knoten (Linien überlagern sich)",
+   "x": 1480.8,
+   "y": 383.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:0fpodu3uvthbowtib2di",
    "plan": "solothurn",
    "regel": "Pin",
    "art": "lose Enden",
-   "text": "Hinweis Daniel zcz3: Solothurn: nicht verbunden (Gleisende 1.9 px neben dem Gleis)",
-   "x": 890.4,
-   "y": 294.4,
+   "text": "Hinweis Daniel 0fpo: Solothurn: sauberes Gleis ins Nichts",
+   "x": 1494.7,
+   "y": 375.8,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:72ahrbrtjn7a9nftsyze",
-   "plan": "aarau",
+   "schluessel": "pin:1z5axlhjfc7zbwujd6l9",
+   "plan": "solothurn",
    "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel 72ah: Aarau: Gleis im Nichts?",
-   "x": 824.6,
-   "y": 307.0,
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel 1z5a: Solothurn: wie Spitzkehre Perron–Strecke, ist eine Kurve nach oben (Linie ohne OSM-ID, ID1c)",
+   "x": 1117.6,
+   "y": 88.8,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:v3tskwu9ecz1gcsqvggd",
-   "plan": "region",
+   "schluessel": "pin:e080",
+   "plan": "solothurn",
    "regel": "Pin",
    "art": "lose Enden",
-   "text": "Hinweis Daniel v3ts: Aarau: nicht verbundenes Gleis (wie 72ah)",
-   "x": 2607.6,
-   "y": -447.4,
+   "text": "Hinweis Daniel e080: Solothurn: Prellbock da, Pfeil nach Langenthal falsch rum eingebunden (Eichung T0b, GE)",
+   "x": 1160.0,
+   "y": 86.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:uyuegakpencttc2e6isq",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel uyue: Solothurn: Perron auf Gleis, «gerader Knubbel» von Gl. 10 her (Linie ohne OSM-ID, ID1c)",
+   "x": 1175.4,
+   "y": 504.9,
    "bahnhof": null
   }
  ],
  "sperre_sp": [
   {
    "sperre": "SP2",
-   "plan": "basel",
-   "text": "G0 schlechter als veröffentlicht: GS 21→22"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "basel",
-   "text": "HT schlechter als veröffentlicht: HT2 16→18"
-  },
-  {
-   "sperre": "SP2",
    "plan": "bern",
-   "text": "HT schlechter als veröffentlicht: HT1 8→10"
+   "text": "G0 schlechter als veröffentlicht: GG 32→43"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "solothurn",
+   "text": "G0 schlechter als veröffentlicht: GG 4→8"
   },
   {
    "sperre": "SP3",

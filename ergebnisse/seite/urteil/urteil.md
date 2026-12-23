@@ -1,44 +1,37 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 141 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 20; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 basel, SP2 bern, SP3 olten)
+Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 19; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 bern, SP2 solothurn, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | basel | G0 schlechter als veröffentlicht: GS 21→22 |
-| SP2 | basel | HT schlechter als veröffentlicht: HT2 16→18 |
-| SP2 | bern | HT schlechter als veröffentlicht: HT1 8→10 |
+| SP2 | bern | G0 schlechter als veröffentlicht: GG 32→43 |
+| SP2 | solothurn | G0 schlechter als veröffentlicht: GG 4→8 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| region_szu | zurich_giesshubel | GE | 555.6, 29.1 | loses Gleisende, Stück 13 px |
+## Behoben gegen veröffentlicht: 19
 
-## Behoben gegen veröffentlicht: 20
-
-- aarau GE (2985.0, 195.3) loses Gleisende, Stück 181 px
-- basel GE (981.7, 477.2) loses Gleisende, Stück 129 px
-- basel GE (1784.0, 349.2) loses Gleisende, Stück 154 px
-- basel GE (407.6, 639.6) Gleisende 5.2 px neben einem Gleis (Stoss), Stück 19 px
-- basel GE (1060.2, 357.2) loses Gleisende, Stück 27 px
-- bern GE (808.9, 110.0) loses Gleisende, Stück 148 px
-- bern GE (1008.6, 593.5) loses Gleisende, Stück 13 px
-- bern GE (489.8, 743.6) loses Gleisende, Stück 55 px
-- bern GE (1025.9, 575.6) loses Gleisende, Stück 250 px
-- mob__montbovon GE (322.8, -10.0) loses Gleisende, Stück 150 px
-- region GE (24.3, 726.6) loses Gleisende, Stück 40 px
-- region GE (3520.0, -527.5) Gleisende 2.6 px neben einem Gleis (Stoss), Stück 76 px
-- region_mob GE (-2327.1, -92.2) loses Gleisende, Stück 63 px
-- region_szu GE (534.4, 68.0) Gleisende 2.7 px neben einem Gleis (Stoss), Stück 15 px
-- solothurn GE (1365.4, 444.8) loses Gleisende, Stück 36 px
-- solothurn GE (1382.2, 444.8) loses Gleisende, Stück 89 px
-- solothurn GE (1434.3, 378.8) loses Gleisende, Stück 89 px
-- solothurn Pin (890.4, 294.4) Hinweis Daniel zcz3: Solothurn: nicht verbunden (Gleisende 1.9 px neben dem Gleis)
-- aarau Pin (824.6, 307.0) Hinweis Daniel 72ah: Aarau: Gleis im Nichts?
-- region Pin (2607.6, -447.4) Hinweis Daniel v3ts: Aarau: nicht verbundenes Gleis (wie 72ah)
+- bern GE (968.0, 739.4) Gleisende 2.6 px neben einem Gleis (Stoss), Stück 10 px
+- bern GE (968.1, 729.2) Gleisende 0.4 px neben einem Gleis (Stoss), Stück 10 px
+- bern GE (969.3, 743.6) Gleisende 4.4 px neben einem Gleis (Stoss), Stück 37 px
+- bern GE (999.3, 729.2) loses Gleisende, Stück 14 px
+- bern GE (1016.7, 729.2) Gleisende 3.3 px neben einem Gleis (Stoss), Stück 22 px
+- solothurn GE (933.5, 545.6) loses Gleisende, Stück 107 px
+- solothurn GE (1040.3, 521.6) loses Gleisende, Stück 103 px
+- solothurn GE (1142.9, 521.6) loses Gleisende, Stück 103 px
+- solothurn GE (1146.7, 86.0) loses Gleisende, Stück 42 px
+- solothurn GE (1096.3, 86.0) loses Gleisende, Stück 52 px
+- bern GGk (968.0, 739.4) Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
+- bern GGk (1016.7, 729.2) Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet
+- mob__montreux Pin (497.9, 258.7) Hinweis Daniel opsf: Montreux: komische Überlappungen
+- solothurn Pin (1429.3, 439.9) Hinweis Daniel 0bw9: Solothurn: Gleis nach unten, Knick, dann über anderen Gleisen nach oben
+- solothurn Pin (1480.8, 383.2) Hinweis Daniel t6x0: Solothurn: Kreuzung ohne OSM-Knoten (Linien überlagern sich)
+- solothurn Pin (1494.7, 375.8) Hinweis Daniel 0fpo: Solothurn: sauberes Gleis ins Nichts
+- solothurn Pin (1117.6, 88.8) Hinweis Daniel 1z5a: Solothurn: wie Spitzkehre Perron–Strecke, ist eine Kurve nach oben (Linie ohne OSM-ID, ID
+- solothurn Pin (1160.0, 86.0) Hinweis Daniel e080: Solothurn: Prellbock da, Pfeil nach Langenthal falsch rum eingebunden (Eichung T0b, GE)
+- solothurn Pin (1175.4, 504.9) Hinweis Daniel uyue: Solothurn: Perron auf Gleis, «gerader Knubbel» von Gl. 10 her (Linie ohne OSM-ID, ID1c)
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -64,19 +57,19 @@ Topologie offen 141 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 1 falsc
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 23 | 1 | 0 |
-| bern | 22 | 4 | 0 |
 | region | 22 | 2 | 0 |
-| solothurn | 15 | 0 | 0 |
+| bern | 15 | 4 | 0 |
 | region_mob | 13 | 1 | 0 |
 | szu__zurich_giesshubel | 11 | 0 | 0 |
-| region_szu | 10 | 0 | 1 |
+| region_szu | 10 | 0 | 0 |
 | olten | 6 | 0 | 0 |
 | konolfingen | 5 | 0 | 0 |
+| solothurn | 5 | 0 | 0 |
 | region_ne | 3 | 6 | 0 |
 | aarau | 3 | 2 | 0 |
 | region_vereina | 2 | 1 | 0 |
 | thun | 2 | 0 | 0 |
-| mob__montreux | 2 | 0 | 0 |
 | rothrist | 1 | 3 | 0 |
+| mob__montreux | 1 | 0 | 0 |
 | mob__zweisimmen | 1 | 0 | 0 |
 | zofingen | 0 | 1 | 0 |

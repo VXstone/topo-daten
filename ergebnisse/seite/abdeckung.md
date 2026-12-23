@@ -53,7 +53,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | tnvp | konolfingen | G6, MX, VB2, VC1 | 5.9 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 55.3 | DKW? |
 | · | u13h | mob__zweisimmen |  | 107.7 | Stumpen Normalspur? |
-| · | uyue | solothurn |  | 41.7 | Perron auf Gleis, gerader Knubbel |
+| · | uyue | solothurn |  | 53.6 | Perron auf Gleis, gerader Knubbel |
 | · | v2w8 | region_mob |  | 241.1 | Riesenabstand Schiebebühne |
 | ✓ | vnyq | aarau | VD1 | 35.0 | Zwischengerade |
 | ✓ | wvrp | mob__zweisimmen | ME, MX, MZ, VB2 | 34.2 | kreuzt das andere oder biegt von DKW falsch ab |
