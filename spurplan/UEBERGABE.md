@@ -185,7 +185,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ### 23.12.2026 – T0 Chat 14: Perrons nachgetragen, Perronlänge, «?» in der MOB (Code e42233a, ergebnisse 66270711, Seite v225 auf Daniels Ok 09:51)
 - Fehlende Perrons in die Werkstatt-Ausschnitte nachgetragen, nur die des eigenen Bahnhofs, Gleise unverändert (`skripte/perrons_nachtragen.py`). Ganz neu schneiden geht nicht: das Rechteck bringt andere Gleise und Nachbarbahnhöfe mit.
-- **Gelöscht (5):** Ins (auch Region Olten), Auvernier, Corcelles-Peseux, Cornaux, Marin-Epagnier. Override-Schlüssel 348 → 333 (`sperren_basis.json`). Ins hat neu auch an Gl. 1 einen Perron (OSM; SBB nennt nur Gl. 3/4; Daniel hat v225 so freigegeben).
+- **Gelöscht (5):** Ins (auch Region Olten), Auvernier, Corcelles-Peseux, Cornaux, Marin-Epagnier. Override-Schlüssel 348 → 333 (`sperren_basis.json`). Ins hat neu auch an Gl. 1 einen Perron (OSM; SBB nennt nur Gl. 3/4; Daniel 23.12.: «es gibt ihn vor Ort»).
 - **Bleiben (7):** Olten (Westkopf: Handlinien gehen nicht mit, IDEEN_REVIEW «Olten mit OSM-Perrons»), Thun (wird von keinem Workflow gebaut, mit neuen Daten schlechter), Chambrelien und Colombier (Gl. 1 bzw. 1/2 sind Handlinien, der Perron landet am falschen Gleis), HB SZU, Kerzers, Neuchâtel wie in Chat 13.
 - Perronlänge (9fyz, w2gv; REGELN 1.18): 80 px auch in Glion, Jaman, Caux, Rossinière, Chamby, Chernex, Jor, Montreux oben; die Pläne werden dafür wenig breiter. Uetliberg und Susch nur um wenige px verschoben.
 - Nummern (REGELN 1.20): interne OSM-Nummer (801, A1) wird die Perronnummer; «?» in Chamby, Glion, Jaman, Rochers-de-Naye. Lenk noch ohne. Daniel kann die Nummern nennen.
