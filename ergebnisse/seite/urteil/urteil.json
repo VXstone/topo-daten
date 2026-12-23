@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 178 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 mob__montbovon, SP3 olten, SP3 region)",
  "seit": "c880efd",
  "geeicht": [
   "GE",
@@ -166,19 +166,19 @@
   "ins": true,
   "kerzers": false,
   "konolfingen": false,
-  "mob__chamby": false,
-  "mob__montbovon": false,
-  "mob__montreux": false,
-  "mob__zweisimmen": false,
+  "mob__chamby": true,
+  "mob__montbovon": true,
+  "mob__montreux": true,
+  "mob__zweisimmen": true,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": false,
+  "region_mob": true,
   "region_ne": true,
-  "region_szu": false,
-  "region_vereina": false,
+  "region_szu": true,
+  "region_vereina": true,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -265,6 +265,11 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "mob__montbovon",
+   "text": "HT schlechter als veröffentlicht: HT1 2→3"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

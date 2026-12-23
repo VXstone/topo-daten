@@ -91,12 +91,12 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 527.0/8.0: loses Gleisende, Stück 24 px
   - 549.6/16.1: Gleisende 5.0 px neben einem Gleis (Stoss), Stück 24 px
 - **mob__montreux** GP: 1 → 2
-  - 503.3/227.2: Pfeil zeigt innert 36 px auf ein Gleis
-  - 524.6/139.7: Pfeil zeigt innert 36 px auf ein Gleis
+  - 533.1/227.2: Pfeil zeigt innert 36 px auf ein Gleis
+  - 554.4/139.7: Pfeil zeigt innert 36 px auf ein Gleis
 - **mob__zweisimmen** GQ: 0 → 1
   - 331.4/218.0: Querabstand nach dem Knick 45.9 px statt 24.0 px wie davor
 - **region_mob** GQ: 1 → 2
-  - 94.3/-2217.8: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
-  - -4174.2/2931.8: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
+  - 104.6/-2232.4: Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor
+  - -4185.6/2939.9: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
 - **region_mob** GT: 0 → 1
-  - -3234.3/1253.2: Treppe, Versatz 97.3 px
+  - -3244.2/1258.7: Treppe, Versatz 97.4 px
