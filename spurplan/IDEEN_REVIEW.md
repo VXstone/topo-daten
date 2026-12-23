@@ -133,6 +133,12 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **Autoverlad als Perron mit Autosymbol** (Pin fuyq, 6.11.): Selfranga, Sagliains, Realp, Oberwald, Brig, Iselle, Kandersteg, Goppenstein.
 - **Schiebebühne als Symbol** (Pin i06s, Glion): gepunktetes Rechteck, verschiebbares Gleis darin.
 
+- **Reste aus T0 lose Enden B (23.12.2026):** (a) Basel Ost: vier Streckengleise 500/511 (B75–B78) teilen sich Ebenen, eines hat keinen
+  eigenen Abgang; braucht ein paralleles Vierer-Bündel. Test «Abgänge einzeln» war nicht besser (Bern GS +1, HT3 +1). (b) Basel West: die
+  Schrägen von Gl. 30/31 kreuzen die linken Enden von Gl. 5–11 und liegen gegenüber OSM vertauscht (31 über 30); Schrägen verschieben
+  änderte nichts, es ist die Ebenen-Reihenfolge. (c) Bern: Hauptgleis 793916555 endet bei Weiche 509850956 statt Richtung 378143244
+  weiterzulaufen. (d) Schilder «Linie …» weichen den Linien der seitlichen Abgänge nicht aus.
+
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
 - **V5/V6** ein Lauf für alle Regionen / Netz West Neuchâtel–Biel–Solothurn–Olten

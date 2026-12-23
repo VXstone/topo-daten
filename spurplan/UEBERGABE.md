@@ -206,3 +206,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: neben Handlinien (Olten, Neuchâtel) wird nichts eingefügt, dort bleibt der Pfeil. Wird ein Bahnhofplan höher, die y-Lage in `olten_region_lage.json` nachziehen. Nur das letzte Urteil nach «plaene» zählt, das erste kennt Basel/Bern/Solothurn/Konolfingen noch nicht.
 - Pins: gw8z, 509i, 1x8o «behoben»; neu in der Inventur qew9, v57h, 6vsa, cnia; beantwortet und offen 6mbe, cpgc. Rest von A: ein Pfeil je Weiche (R38), Überstand am Pfeil (Cornaux), Pfeil auf Nachbargleis (Aarau), Enden ohne Pfeil.
 - Nächster Teil: Ursache B (Streckengleis am Planrand), dabei die neuen Kreuzungen Basel West mit anschauen.
+
+### 23.12.2026 – T0 Chat 16: Lose Enden, Ursache B (Streckengleis am Planrand), lokal gerechnet, noch nicht auf der Seite
+- Seitliche Abgänge beginnen auch ebenerdig am Gleis, von dem sie abzweigen; eine Weiche auf einer Schräge bleibt dort (REGELN 2.6): Solothurn 415 ist wieder angeschlossen, Basel Ost 500/511 ohne lose Enden rechts. Strecke hinter ihrem Abgang wird nicht nochmals gezeichnet (REGELN 1.10): Bern 220. Aarau 540: beide Gleise enden auf einer Querlinie (REGELN 2.6, Hinweis 72ah).
+- Kein neuer Schalter, keine Ausnahme, keine Handlinie.
+- Gegen v226: lose Enden Solothurn 10 → 8, Bern 15 → 11, Basel 7 → 5; Bern HT5 2 → 1, Basel GS 18 → 17. Alle anderen Pläne sehen gleich aus, ausser Aarau.
+- **Dagegen:** Bern HT2 5 → 6 (Bild gleich, 64686625 × 380132133 doppelt gezählt); Bern rückt um 5 px nach rechts; Schild 415 in Solothurn liegt weiter auf den Linien; Basel Ost ein grüner Knubbel an der oberen Kreuzungsweiche.
+- Offen und nach IDEEN_REVIEW «Reste aus T0 lose Enden B»: Vierer-Bündel Basel Ost, Reihenfolge Gl. 30/31 Basel West, Fahrweg Bern 793916555, Schilder an Abgängen. Bern 140/141/142/146 und Basel 135/136 sind Nebengleise und gehören zu Ursache A/C.
+- Falle: Rundung auf 0,1 px täuscht in kurzen Schrägen einen Knick vor (`_zg_zusammenlegen._ecken_`), dann entsteht eine Welle.
+- Hilfsskripte: /mnt/project-files/t0_lose_enden/hilfe/v227/, Bilder in …/v227/.

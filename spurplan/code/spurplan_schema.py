@@ -1172,6 +1172,32 @@ clipped = [sg for sg in clipped if not ((sg["tags"].get("service") == "yard" or 
                     and sg["tags"].get("railway:track_ref") not in OVR.get("pax", []) and _side_cut(sg))]
 segs = [sg for sg in clipped if not (sg["cut0"] and sg["cut1"] and not passenger(sg["tags"])
         and _u[sg["nodes"][0]] == 1 and _u[sg["nodes"][-1]] == 1)]
+# Dasselbe für Streckengleise (T0 lose Enden B, 23.12.2026, Bern 220 im Donnerbühltunnel, REGELN 1.10): hat die Strecke den Plan
+# schon seitlich verlassen (dort steht ihr Abgang) und streift das Fenster am Rand noch einmal, ohne irgendwo anzuschliessen,
+# ist dieses Stück die Fortsetzung hinter dem Abgang – weglassen, sonst steht dieselbe Strecke zweimal im Plan
+def _hinter_abgang(sg):
+    if not (sg["cut0"] and sg["cut1"] and passenger(sg["tags"]) and _u[sg["nodes"][0]] == 1 and _u[sg["nodes"][-1]] == 1): return False
+    ziele_ = {n_ for o in segs if o is not sg and passenger(o["tags"]) and not (o["cut0"] and o["cut1"])
+              for e_, n_ in ((0, o["nodes"][0]), (1, o["nodes"][-1])) if o["cut%d" % e_]}
+    eig_ = set(sg["nodes"]); seen_ = set(eig_); st_ = [sg["nodes"][0], sg["nodes"][-1]]
+    while st_:                                                # nur ausserhalb des Fensters weiter, auf Streckengleisen
+        q_ = st_.pop()
+        for w_ in _pax_an.get(q_, ()):
+            ns_ = ways[w_]["nodes"]; i_ = ns_.index(q_)
+            for j_ in (i_ - 1, i_ + 1):
+                if not 0 <= j_ < len(ns_) or ns_[j_] in seen_ or ns_[j_] not in SD: continue
+                if ns_[j_] in ziele_: return True
+                seen_.add(ns_[j_])
+                if not inside(ns_[j_]): st_.append(ns_[j_])
+    return False
+_pax_an = collections.defaultdict(list)
+for _w, _wd in ways.items():
+    if passenger(_wd["tags"]):
+        for _n in _wd["nodes"]: _pax_an[_n].append(_w)
+_hint = [sg for sg in segs if _hinter_abgang(sg)]
+if _hint:
+    print("REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen:", sorted({sg["way"] for sg in _hint}))
+    segs = [sg for sg in segs if sg not in _hint]
 if os.environ.get("SEGDBG"):
     for sg in clipped: 
         if str(sg["way"]) == os.environ["SEGDBG"]: print("SEG", sg["way"], round(SD[sg["nodes"][0]][0]), round(SD[sg["nodes"][-1]][0]), [round(SD[n][1]) for n in sg["nodes"]][:12], sg.get("cut0"), sg.get("cut1"))
@@ -3570,10 +3596,10 @@ for A_ in _sd29:
                             if nA_ in LAT_CUR:
                                 for m_, c_ in LAT_CUR.items():
                                     if c_ == LAT_CUR[nA_]: xs_over[m_] = sA_
-                                xs_over[LAT_CUR[nA_]] = sA_
+                                if LAT_CUR[nA_] not in diag_dir: xs_over[LAT_CUR[nA_]] = sA_   # Weiche auf einer Schräge bleibt dort, nur der Abgang wandert
                             A_[0] = A_[0] + dxv * _def
             xs_over[n_] = s_new
-            if n_ in LAT_CUR: xs_over[LAT_CUR[n_]] = s_new
+            if n_ in LAT_CUR and LAT_CUR[n_] not in diag_dir: xs_over[LAT_CUR[n_]] = s_new
             for m_, c_ in LAT_CUR.items():
                 if c_ == LAT_CUR.get(n_): xs_over[m_] = s_new
             B_[0] = need
@@ -3707,13 +3733,7 @@ def _frei15(g_, xa_, xb_, ya_, yb_):
 def _seitlich15(n_):
     """verlässt der Plan am Randknoten n_ seitlich (wie SIDE weiter unten), nicht am Längsrand – nur dann beginnt der Abgang
     am zusammengezogenen Punkt (T0 20.12.2026; Sasslatsch: Abgang 914 am Längsrand)"""
-    # nur, wo der zusammengezogene Weg eine Unter-/Überführung enthält (Aarau West: 540 im Tunnel unter der 650) – ebenerdige
-    # Abgänge (Basel 500/511) behalten ihr Stück, sonst verbindet das Netzmodell Fahrwege, die es in OSM nicht gibt (HT5)
-    cur_ = LAT_CUR.get(n_)
-    zus_ = {m_ for m_, c2_ in LAT_CUR.items() if c2_ == cur_} | {cur_}
-    if not any(x_["nodes"][0] in zus_ and x_["nodes"][-1] in zus_ and not x_["flat"]
-               and (x_["tags"].get("tunnel") not in (None, "no") or x_["tags"].get("bridge") not in (None, "no")) for x_ in segs):
-        return False
+    # gilt für alle seitlichen Abgänge, auch ebenerdige (Basel 500/511, Bern 220; bis 23.12.2026 nur mit Unter-/Überführung)
     for c_ in segs:
         for e_ in (0, 1):
             if c_.get("cut%d" % e_) and c_["nodes"][-1 if e_ else 0] == n_ and c_["pax"]:
@@ -3838,10 +3858,16 @@ for sg in segs:
             # Regel 15 für alle Gleise (T0 20.12.2026, Aarau West: Abgang 540 nach Schönenwerd liess einen losen Stummel
             # 302923818 auf der unteren Ebene liegen): ist das Ende einer Schräge zu einem seitlichen Abgang zusammengezogen
             # (Weg nach innen bis zum Gleis, LAT_CUR), beginnt sie dort, wo der Abgang beginnt – nicht am alten Ort.
+            _eben15 = False
             if _frei15(g, xa, xb, ya, yb):
-                if ga in LAT_CUR and _seitlich15(ga): xa = xpos(ga, g[0]["s0"])
-                if gb in LAT_CUR and _seitlich15(gb): xb = xpos(gb, g[-1]["s1"])
-            if (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
+                _eben15 = abs(ya - yb) < 0.5 and any(q_ in LAT_CUR and _seitlich15(q_) for q_ in (ga, gb))
+                if ga in LAT_CUR and _seitlich15(ga):
+                    xa = xpos(ga, g[0]["s0"])
+                    if gb == LAT_CUR[ga] and gb in diag_dir: xb = xpos(gb, g[-1]["s1"])
+                elif gb in LAT_CUR and _seitlich15(gb):
+                    xb = xpos(gb, g[-1]["s1"])
+                    if ga == LAT_CUR[gb] and ga in diag_dir: xa = xpos(ga, g[0]["s0"])
+            if _eben15 or (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
                 d = f"M{xa:.1f},{ya:.1f}H{xb:.1f}"         # R5b: gekürzter Stumpen auf einer Ebene
             elif "anchors" in sg:
                 P_ = [(X(s_), Y(l_)) for s_, l_ in sg["anchors"]]
@@ -4536,8 +4562,11 @@ if RU.get("r45", True):
             x_old, y_n = xpos(n, SD[n][0]), ypos(n)
             for o in segs:
                 if o["id"] in _ids or n not in (o["nodes"][0], o["nodes"][-1]): continue
+                # Weichenstrasse aus mehreren Stücken: gezeichnet ist sie unter ihrem ersten Stück (Solothurn 415, 23.12.2026)
+                _og = o.get("group") or [o]
+                _oid = _og[0]["id"] if n in (_og[0]["nodes"][0], _og[-1]["nodes"][-1]) else o["id"]
                 for i2, (j_, d0) in enumerate(DBG):
-                    if j_ != o["id"]: continue
+                    if j_ != _oid: continue
                     _d0h = re.sub(r"^M(-?[\d.]+),(-?[\d.]+)L(-?[\d.]+),\2$", r"M\1,\2H\3", d0)
                     m2_ = re.fullmatch(r"M(-?[\d.]+),(-?[\d.]+)H(-?[\d.]+)", _d0h)
                     if m2_ and abs(float(m2_[2]) - y_n) < 1.5:
@@ -5253,6 +5282,9 @@ def _zg_zusammenlegen(svg_paths):
         for i in range(1, len(p) - 1):
             a, b, c = q[-1], p[i], p[i + 1]; u = (b[0] - a[0], b[1] - a[1]); w = (c[0] - b[0], c[1] - b[1])
             if abs(u[0] * w[1] - u[1] * w[0]) < 0.02 * (math.hypot(*u) * math.hypot(*w) + 1e-9) and u[0] * w[0] + u[1] * w[1] > 0: continue
+            # sehr kurzes Mittelstück einer Schräge: die Rundung auf 0,1 px täuscht einen Knick vor (Bern 65599929, 23.12.2026)
+            if min(math.hypot(*u), math.hypot(*w)) < 6 and u[0] * w[0] + u[1] * w[1] > 0 \
+                    and abs(u[0] * w[1] - u[1] * w[0]) < 0.12 * math.dist(a, c): continue
             q.append(b)
         q.append(p[-1]); return q
     def _pts_(sp):
@@ -6560,7 +6592,8 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
             if set(ks_) & _mit_kreuz: continue          # Bündel mit Kreuzung (R5b, abgenommene Pläne Rothrist/Aarburg) wie bisher
             dx_ = -(1 - 2 * end); ux_, uy_ = dx_ * 0.5, dy * 0.866
             pr_ = {k_: SIDE_SHIFT.get(k_, SIDE[k_][0]) * ux_ + SIDE[k_][1] * uy_ for k_ in ks_}
-            if max(pr_.values()) - min(pr_.values()) > 3 * CFG["lane_px"]: continue
+            # bis 4,5 Ebenen (vorher 3): Aarau West 540, ein Gleis taucht unter der 650 durch und endete gleich dahinter (Hinweis 72ah)
+            if max(pr_.values()) - min(pr_.values()) > 4.5 * CFG["lane_px"]: continue
             for k_ in ks_: SIDE_LPLUS[k_] = max(pr_.values()) - pr_[k_]
         for kz_ in SIDE_KREUZ:
             xs_ = SIDE_SHIFT.get(kz_["k"], SIDE[kz_["k"]][0]); x, y, end, dy, sg, n = SIDE[kz_["k"]]
