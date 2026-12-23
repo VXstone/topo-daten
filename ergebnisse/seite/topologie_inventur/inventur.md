@@ -1,4 +1,4 @@
-# Topologie-Inventur – offen 195 (Ziel 0), Ausnahmen 1
+# Topologie-Inventur – offen 198 (Ziel 0), Ausnahmen 1
 
 | Fehlerart | offen | Regeln |
 |---|---|---|
@@ -14,15 +14,15 @@
 |---|---|
 | bern | 36 |
 | basel | 31 |
-| region | 25 |
-| solothurn | 20 |
+| region | 28 |
+| solothurn | 21 |
 | region_mob | 15 |
 | region_ne | 12 |
 | szu__zurich_giesshubel | 11 |
 | region_szu | 10 |
 | aarau | 6 |
-| konolfingen | 6 |
 | olten | 6 |
+| konolfingen | 5 |
 | rothrist | 4 |
 | region_vereina | 3 |
 | zofingen | 3 |

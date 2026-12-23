@@ -1,5 +1,5 @@
 {
- "offen": 195,
+ "offen": 198,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 61,
@@ -7,7 +7,8 @@
   "Gleis auf Gleis": 19,
   "Fahrwege wie OSM": 48,
   "Portale": 16,
-  "Weichen-Orte": 5
+  "Weichen-Orte": 5,
+  "Fahrwege": 3
  },
  "je_regel": {
   "GE": 50,
@@ -22,22 +23,22 @@
   "PT3": 5,
   "PT4": 1,
   "PT1": 9,
-  "Pin": 56
+  "Pin": 59
  },
  "je_plan": {
   "aarau": 6,
   "basel": 31,
   "bern": 36,
   "mob__montbovon": 1,
-  "region": 25,
+  "region": 28,
   "region_mob": 15,
   "region_ne": 12,
   "region_szu": 10,
   "region_vereina": 3,
-  "solothurn": 20,
+  "solothurn": 21,
   "szu__zurich_giesshubel": 11,
   "thun": 2,
-  "konolfingen": 6,
+  "konolfingen": 5,
   "olten": 6,
   "neuchatel": 1,
   "zofingen": 3,
@@ -2227,7 +2228,7 @@
    "y": null,
    "pin": "e045",
    "status": "offen",
-   "nr": 122
+   "nr": 121
   },
   {
    "schluessel": "pin:e049",
@@ -2491,19 +2492,7 @@
    "y": -447.4,
    "pin": "v3tskwu9ecz1gcsqvggd",
    "status": "offen",
-   "nr": 123
-  },
-  {
-   "schluessel": "pin:wvq1jo68orf81bgw8z05",
-   "plan": "konolfingen",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel wvq1: Konolfingen Ost: Prellböcke fehlen",
-   "x": 718.0,
-   "y": 307.0,
-   "pin": "wvq1jo68orf81bgw8z05",
-   "status": "offen",
-   "nr": 121
+   "nr": 122
   },
   {
    "schluessel": "pin:b6krbwphgnzf8zb7nj5h",
@@ -2540,6 +2529,51 @@
    "pin": "g4pn98zjta9o2zknei96",
    "status": "offen",
    "nr": 181
+  },
+  {
+   "schluessel": "pin:f5qwakg7fpyfcdqew907",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "lose Enden",
+   "text": "Hinweis Daniel f5qw: Aarau: Pfeil zeigt auf das Nachbargleis",
+   "x": 3462.8,
+   "y": -525.1,
+   "pin": "f5qwakg7fpyfcdqew907",
+   "status": "offen",
+   "nr": 123
+  },
+  {
+   "schluessel": "pin:70oo0a0dihrjwzv57hbv",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel 70oo: Aarau Gl. 1: dickes Perrongleis dünn angebunden",
+   "x": 3193.0,
+   "y": -498.7,
+   "pin": "70oo0a0dihrjwzv57hbv",
+   "status": "offen"
+  },
+  {
+   "schluessel": "pin:hfit1a0prwl6i26vsa0c",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel hfit: Aarau Gl. 6: dickes Perrongleis dünn angebunden",
+   "x": 3235.3,
+   "y": -417.0,
+   "pin": "hfit1a0prwl6i26vsa0c",
+   "status": "offen"
+  },
+  {
+   "schluessel": "pin:cefpj4ws335vsecniab6",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel cefp: Solothurn Gl. 6: dickes Perrongleis dünn angebunden",
+   "x": 1186.8,
+   "y": 328.4,
+   "pin": "cefpj4ws335vsecniab6",
+   "status": "offen"
   }
  ]
 }
