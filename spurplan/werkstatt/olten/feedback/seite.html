@@ -208,10 +208,17 @@ let pending = null, selId = null, filterSt = "aktiv", confirmDel = null, replyId
 function toast(t){const el=$("#toast");el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function fmtDate(iso){try{const d=new Date(iso);return d.toLocaleDateString("de-CH",{day:"2-digit",month:"2-digit"})+" "+d.toLocaleTimeString("de-CH",{hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+/* Bahnhof eines Regionalplan-Pins ↔ Bahnhofplan (23.12.2026, Daniel: Montreux zeigte die Regionalplan-Pins nicht): in den
+   Linien-Regionen heisst der Bahnhofplan <region>__<bahnhof> (mob__montreux), der Pin im Regionalplan nur <bahnhof>. */
+function regPunkte(e,p){
+  if(!REGK.includes(e.plan))return [];
+  const i=p.key.indexOf("__"),rk=i>0?"region_"+p.key.slice(0,i):null,pre=rk&&REGK.includes(rk);
+  if(pre&&e.plan!==rk)return [];
+  const st=pre?p.key.slice(i+2):p.key;
+  return ((e.punkte&&e.punkte.length)?e.punkte:[e]).filter(q=>q.bahnhof===st)}
 function planEntries(p){
   const own=entries.filter(e=>e.plan===p.key);
-  const reg=isReg(p)?[]:entries.filter(e=>REGK.includes(e.plan)&&((e.punkte&&e.punkte.length)?e.punkte:[e]).some(q=>q.bahnhof===p.key))
-    .map(e=>({...e,_reg:true,_pts:((e.punkte&&e.punkte.length)?e.punkte:[e]).filter(q=>q.bahnhof===p.key&&q.lx!=null).map(q=>({x:q.lx,y:q.ly}))}));
+  const reg=isReg(p)?[]:entries.map(e=>({e,P:regPunkte(e,p)})).filter(o=>o.P.length).map(({e,P})=>({...e,_reg:true,_regP:P.filter(q=>q.lx!=null)}));
   return own.concat(reg).sort((a,b)=>(a.erstellt||"").localeCompare(b.erstellt||""))}
 /* Pins wandern mit (Hinweis «Kommentare zügeln nicht mit», 26.10.2026): Bahnhofsplan über den nächsten Knoten aus dem
    Netzmodell (anker {id,dx,dy}), Regionalplan über die aktuelle Lage des Bahnhofs (bahnhof + lx/ly im Bahnhof). */
@@ -256,7 +263,9 @@ function posOf(q){
       if(isFinite(p.x)&&isFinite(p.y))return{x:p.x,y:p.y}}catch(_){}}}
   return{x:q.x,y:q.y};
 }
-function pts(e){if(e._pts)return e._pts;const P=(e.punkte&&e.punkte.length)?e.punkte:[{x:e.x,y:e.y,bahnhof:e.bahnhof,lx:e.lx,ly:e.ly,anker:e.anker}];return P.map(posOf)}
+/* Regionalplan-Pin im Bahnhofplan: zuerst am OSM-Gleis/an der Weiche (wie im Regionalplan), sonst an der Lage im Bahnhof */
+function regPos(q){return (q.osm&&osmPos(q.osm.st===q.bahnhof?q.osm:{...q.osm,lx:q.lx,ly:q.ly}))||{x:q.lx,y:q.ly}}
+function pts(e){if(e._regP)return e._regP.map(regPos);const P=(e.punkte&&e.punkte.length)?e.punkte:[{x:e.x,y:e.y,bahnhof:e.bahnhof,lx:e.lx,ly:e.ly,anker:e.anker}];return P.map(posOf)}
 function arbeitStatus(p){if(abnahmen[p.key])return ["abgenommen","abgenommen"];if(ARBEIT.aktuell===p.key)return ["jetzt","jetzt dran"];
   const a=AST[p.key];if(a&&a.status==="kontrolle")return ["kontrolle","zur Kontrolle"];return null}
 function openCount(p){return planEntries(p).filter(e=>e.status!=="erledigt").length}

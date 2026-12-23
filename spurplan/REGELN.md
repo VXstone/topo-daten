@@ -116,7 +116,8 @@ die Ways der Strecke stehen in `<NAME>_freie_strecke.json` `strecken[].ways`); j
 ohne Schicht byte-gleich). Ein Codeweg: Bahnhofplan `spurplan_schema.py` (fertige Linien abschnittsweise dem Gleisstück
 zugeordnet, aus dem sie gezeichnet wurden, ≤ 7 px, auch Abgänge/Stummel/Handlinien), Regionalplan = Schichten der Bahnhofpläne
 (in `g[data-st]`) + freie Strecke `netz_lage.py` (Ways wie im Register HT8). Feedback-Seite: Klick nennt Gleis/Weiche mit OSM-Link,
-der Hinweis speichert sie (`punkte[].osm`), der Pin wird bei jedem Öffnen auf dieses Gleis gelegt. Messung `osm_ids.py <plan.svg>`:
+der Hinweis speichert sie (`punkte[].osm`), der Pin wird bei jedem Öffnen auf dieses Gleis gelegt. Pins aus dem Regionalplan
+erscheinen in jedem Bahnhofplan mit eigener Karte am selben Gleis (seit 23.12., Daniel; `seite.html` `regPunkte`). Messung `osm_ids.py <plan.svg>`:
 Länge mit ID / nur Strecke / ohne ID, Knoten mehrfach (= HT8a über IDs). **Seit 30.11. abends (ID1b):** Typvorlagen
 `vorlage.py` tragen die Schicht aus dem auf den Plan gelegten Netzmodell (`osm_ids.aus_netz`; Endstück ohne OSM-Knoten bis
 Planrand/Prellbock gehört zum Gleis davor, eine gezeichnete Linie ohne Weiche ist ein Gleis); `kreuzungsbahnhof.py` legt die
