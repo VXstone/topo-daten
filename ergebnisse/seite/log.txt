@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 32 Enden ausgerichtet, 5 Enden gekürzt
-index.html 3719 KB, 32 Pläne
+index.html 3720 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 23/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,16 +62,16 @@ Hinweis-Abdeckung: 23/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        135.5  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 ✓ zcz3 solothurn                    G7,MQ                     17.5  nicht verbunden
-index.html 3724 KB, 33 Pläne
+index.html 3727 KB, 33 Pläne
 Topologie-Inventur: offen 151 (Kreuzungen 43, Gleis auf Gleis 15, Weichen-Orte 5, Fahrwege wie OSM 47, lose Enden 22, Portale 15, Perrons 0), Ausnahmen 1
-index.html 3763 KB, 34 Pläne
+index.html 3767 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 bern                         veröffentlicht                      2 Stellen  Fehler? Topologie  G2 6→5, G6 7→6, GE 7→2, GG 32→43, GW 2→1, VB2 9→16, VD1 29→40
 solothurn                    veröffentlicht                      4 Stellen  Fehler? Topologie  G2 3→2, G6 5→4, GE 5→0, GG 4→12, GP 0→1, GS 0→1, VB2 3→7, VD1 6→14, W53 2→3 (Wunsch-Summe +6)
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
-rothrist                     Archivbeginn (Abnahme 2026-10-29)    4 Stellen  Topologie offen: 1  Zahlen: vermutlich besser; G7 1→0, GG 1→0, VD1 1→0
+rothrist                     Archivbeginn (Abnahme 2026-10-29)    3 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 zofingen                     bestätigt 2026-11-08                8 Stellen  gleichwertig  
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
