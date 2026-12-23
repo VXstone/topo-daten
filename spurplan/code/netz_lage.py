@@ -792,7 +792,7 @@ def offset_poly(pts, o):
 # Verkettung der Pfeile (30.10.2026, Wunsch D. Eckenstein: «merken, dass die Pfeile beim nächsten Bahnhof ankommen»):
 # zeigt ein Pfeil in Plan A auf ein Gleis, das in Plan B als Pfeil zurückkommt (verkettung.py, Feld "ziel"), werden die
 # beiden Pfeilspitzen durch ein Gleis verbunden und die Pfeile entfallen. Lage "pfeile_verbinden": false schaltet ab.
-PF_WEG = collections.defaultdict(set); PF_LINIEN = []
+PF_WEG = collections.defaultdict(set); PF_LINIEN = []; PF_STUMMEL = collections.defaultdict(list)
 def _pf_reg(n, q):
     P_ = PORTS[n]; cx_ = (P_["x_lo"] + P_["x_hi"]) / 2; cy_ = (P_["y_lo"] + P_["y_hi"]) / 2; a_ = ROT.get(n, 0)
     p_ = pos[n] + rotv(np.array([q["x"] * S - cx_ * S, q["y"] * S - cy_ * S]), a_)
@@ -864,7 +864,11 @@ if L0.get("pfeile_verbinden", True):
     # Pfeil auf einem Abgang (dasselbe Gleis läuft als Strecke weiter): im Regionalplan überflüssig
     for n_ in _key.values():
         for q in PORTS[n_].get("pfeile", []):
-            if q.get("doppelt") and q.get("ziel"): PF_WEG[n_].add(q["id"])
+            _p = any(p_.get("pax") and (p_.get("way"), p_.get("knoten")) == (q.get("way"), q.get("knoten")) for p_ in PORTS[n_].get("ports", []))
+            if q.get("doppelt") and (q.get("ziel") or _p): PF_WEG[n_].add(q["id"])
+            # der Stummel des Pfeils fällt mit weg, sonst bleibt ein loses Ende neben der Strecke (T0 lose Enden A, 23.12.2026,
+            # Chamby Pin lotw/l2xy, Giesshübel 713; REGELN 1.30)
+            if q.get("doppelt") and _p: PF_STUMMEL[n_].append((q["x"], q["y"]))
 # Spurpläne
 STOUT = {}
 for n in [n for n in ids if nodes[n]["inset"]]:
@@ -872,6 +876,8 @@ for n in [n for n in ids if nodes[n]["inset"]]:
     svg = open(nodes[n]["inset"] + "_bare.svg").read()
     for _id in PF_WEG.get(n, ()):           # verbundene Pfeile: Spitze weglassen, der Stummel bleibt
         svg = re.sub(r'<path[^>]*data-pfeil="%d"[^>]*/>' % _id, "", svg)
+    for _x, _y in PF_STUMMEL.get(n, ()):
+        svg = re.sub(r"\s?M[-\d.,]+(?:Q[-\d., ]+)?L%.1f,%.1f(?=[\s\"])" % (_x, _y), "", svg)
     a_ = ROT.get(n, 0)
     body = re.sub(r"^.*?<svg[^>]*>", "", svg, flags=re.S).replace("</svg>", "").replace('<rect width="100%" height="100%" fill="#fff"/>', "")
     body = re.sub(r'<rect[^>]*width="100%"[^>]*/>', "", body)   # Blatt-Hintergrund jeder Form (auch mit x/y): deckt sonst Nachbarpläne ab

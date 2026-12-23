@@ -126,6 +126,17 @@ for w in ways:
         for st_, R in K.get("normalspur", {}).items(): keep += kreis(w, st_, R)
     elif rw == "platform" or t.get("public_transport") == "platform":
         keep.append(w)
+# Lücke zwischen zwei übernommenen Gleisen (T0 lose Enden A, 23.12.2026, Zweisimmen Gl. 86/87, Hinweis q31m; REGELN 1.30/2.12): ein
+# Gleis der Linienspur ohne Liniennummer, das mit beiden Enden an übernommenen Gleisen hängt, gehört dazu, auch wenn ein anderer
+# Betreiber eingetragen ist (dort BLS) – sonst enden beide Nachbarn im Leeren.
+_kid = {w["id"] for w in keep}
+for _ in range(5):
+    _kn = {n for w in keep if w["tags"].get("railway") in SCHMAL | {"rail"} for n in w["nodes"]}
+    neu_ = [w for w in ways if w["tags"].get("railway") in LINIE_RW and w["id"] not in _kid and not w["tags"].get("ref")
+            and w["nodes"][0] in _kn and w["nodes"][-1] in _kn and w["nodes"][0] != w["nodes"][-1]]
+    if not neu_: break
+    print("Lücke zwischen übernommenen Gleisen geschlossen:", sorted(w["id"] for w in neu_))
+    keep += neu_; _kid |= {w["id"] for w in neu_}
 # Perrons nur an gezeichneten Gleisen
 G = [LineString([xy(g) for g in w["geometry"]]) for w in keep if w["tags"].get("railway") in SCHMAL | {"rail"} and len(w["geometry"]) > 1]
 def an_gleis(w, m=25):

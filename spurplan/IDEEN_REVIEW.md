@@ -144,6 +144,10 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   (d) Les Avants im Regionalplan MOB (−3019/1005): noch nicht beurteilt.
 - **Reste aus T0 lose Enden D (23.12.2026):** (a) Solothurn RBS: das Depot östlich (rund ein Dutzend Gleise) ist mit drei Pfeilen angedeutet
   (REGELN 3.6: grosse Anlage), auszeichnen nur auf Wunsch von Daniel. (b) Bern RBS liegt ganz im Tunnel, der Plan zeigt kein Portal.
+- **Reste aus T0 lose Enden A (23.12.2026):** (a) Thun: zwei lose Enden in einem festen Handplan, den kein
+  Workflow baut und den Daniel abgenommen hat; nur er entscheidet, ob daran etwas geändert wird. (b) Pfeile neben Hand-Linien (Olten,
+  Neuchâtel) bleiben Pfeile, bis die Hand-Linien gelöscht sind (REGELN 1.14). (c) Giesshübel: der Pfeil am Gleis 19 liegt im Bahnhofplan
+  unter dem Schild «Linie 713». (d) Basel/Bern (BB1): Basel 1790/309, Bern 409/278 und 469/302 offen.
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
