@@ -130,7 +130,7 @@ def lesen(svg):
         t = pm.group(0); g = _ist_gleis(t); d = _attr(t, "d")
         if not g or not d: continue
         w = g[1]; col = (_attr(t, "stroke") or "").lower()
-        if w >= 4.0 or w > 6: continue                     # Perronstriche der Halte (4.2) und Bahnhof-Hintergründe
+        if w >= 4.0 or 'data-perron="1"' in t: continue     # Perronbalken der Halte und Bahnhof-Hintergründe
         for poly in pfad_linien(d):
             if LineString(poly).length > 0.5: linien.append((poly, col, w))
     kreise = [(float(x), float(y)) for x, y in re.findall(r'<circle[^>]*\bcx="(-?[\d.]+)" cy="(-?[\d.]+)"', rest)]

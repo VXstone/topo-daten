@@ -96,10 +96,61 @@ CFG["req_file"] = f"{key}_req.json"
 ap.add_argument("--hauptgleise", action="store_true", help="nur Strecken-, Perron- und Überholgleise (ohne yard/spur)")
 ARGS, _ = ap.parse_known_args()
 _DROP = set(CFG.get("drop_service", [])) | ({"yard", "spur"} if ARGS.hauptgleise else set())
-ways = {e["id"]: e for e in D if e["type"] == "way" and e["tags"].get("railway") == "rail"
-        and e["tags"].get("gauge", "1435") == "1435" and (e["tags"].get("service") not in _DROP
-            or e["tags"].get("railway:track_ref") in OVR.get("pax", []) or e["id"] in OVR.get("behalten", []))}   # Personengleise bleiben (Neuchâtel 19.10.)
 ntag = {e["id"]: e["tags"] for e in D if e["type"] == "node"}
+_NORM = {e["id"]: e for e in D if e["type"] == "way" and e["tags"].get("railway") == "rail" and e["tags"].get("gauge", "1435") == "1435"}
+_bleibt = lambda e: (e["tags"].get("service") not in _DROP or e["tags"].get("railway:track_ref") in OVR.get("pax", [])
+                     or e["id"] in OVR.get("behalten", []))                      # Personengleise bleiben (Neuchâtel 19.10.)
+# REGELN 3.6 «auszeichnen statt Pfeil» (T0 lose Enden, Daniel 23.12.2026: «wenn es nur noch 1–2 Gleise sind, die im Bahnhof
+# fehlen, kein Pfeil, sondern auszeichnen»): eine weggelassene Anlage mit höchstens zwei Gleisenden wird ganz gezeichnet.
+KLEIN_ENDEN, KLEIN_GLEISE, KLEIN_GRUPPE = 2, 3, 5
+_GROSS_KN = set()          # Weichen grösserer Anlagen (bleiben Pfeile)
+def _nah(a, b, m=40):
+    return any(math.hypot((_ALL_LL[x][0] - _ALL_LL[y][0]) * 110540, (_ALL_LL[x][1] - _ALL_LL[y][1]) * 111320 * math.cos(math.radians(_ALL_LL[x][0]))) <= m
+               for x in a for y in b)
+def _kleine_anlagen(weg, da):
+    """Ways aus «weg» (Id -> Way), die zu einer Anlage mit höchstens KLEIN_ENDEN Gleisenden und KLEIN_GLEISE Gleisen gehören.
+    Gleise = Anschlüsse an gezeichnete Gleise (Knoten in «da») + Gleisenden - 1; ein Ende am Rand der Daten ist keines."""
+    an = collections.defaultdict(list)
+    for w in weg.values():
+        for n in set(w["nodes"]): an[n].append(w["id"])
+    alle = collections.Counter(n for w in _NORM.values() for i_, n in enumerate(w["nodes"]) for _ in range(1 if i_ in (0, len(w["nodes"]) - 1) else 2))
+    kand, gesehen = [], set()
+    for w0 in weg:
+        if w0 in gesehen: continue
+        komp, st_ = set(), [w0]
+        while st_:
+            w = st_.pop()
+            if w in komp: continue
+            komp.add(w)
+            for n in weg[w]["nodes"]:
+                if n not in da: st_ += [x for x in an[n] if x not in komp]
+        gesehen |= komp
+        kn = {n for w in komp for n in weg[w]["nodes"]}
+        if komp & _HAND or _nah(kn, _HAND_KN, 100): continue                        # von Hand gezeichnet oder neben Hand-Linien
+        ansch = kn & da; enden = {n for n in kn - da if alle[n] == 1}
+        offen = {n for n in enden if ntag.get(n, {}).get("railway") != "buffer_stop" and _daten_rand(n)}
+        if ansch: kand.append(dict(komp=komp, ansch=ansch, enden=len(enden), ok=not offen and len(enden) <= KLEIN_ENDEN and len(ansch) + len(enden) - 1 <= KLEIN_GLEISE))
+    # Anlagen, deren Weichen höchstens 40 m auseinander liegen, sind zusammen eine: bis KLEIN_GRUPPE Gleisenden (Mass
+    # «etwa 4–5 Gleise» der Regel 3.6) auszeichnen, darüber Pfeil (Montreux, Depot mit sieben Stumpfgleisen)
+    erg = set()
+    for k in kand:
+        if not k["ok"]: continue
+        gruppe = [k]
+        for g in gruppe: gruppe += [h for h in kand if all(h is not q for q in gruppe) and _nah(g["ansch"], h["ansch"])]
+        if sum(g["enden"] for g in gruppe if g["ok"]) <= KLEIN_GRUPPE: erg |= k["komp"]
+        else: _GROSS_KN.update(k["ansch"])
+    return erg
+_HAND = set(OVR.get("zeichnen", {}).get("weg", [])) | {int(w) for w in OVR.get("r38_seite", {}) if str(w).isdigit()}
+_HAND_KN = {n for w in _HAND if w in _NORM for n in _NORM[w]["nodes"]}        # Hand-Linien liegen auf festen Ebenen: dort nichts einfügen
+_ALL_LL = {n: (g["lat"], g["lon"]) for w in _NORM.values() for n, g in zip(w["nodes"], w["geometry"])}
+def _daten_rand(n):
+    las_, los_ = [p_[0] for p_ in _ALL_LL.values()], [p_[1] for p_ in _ALL_LL.values()]
+    la, lo = _ALL_LL[n]; q_ = math.cos(math.radians(la)) * 111320
+    return min(la - min(las_), max(las_) - la) * 110540 < 60 or min(lo - min(los_), max(los_) - lo) * q_ < 60
+_da0 = {n for e in _NORM.values() if _bleibt(e) for n in e["nodes"]}
+AUSGEZEICHNET = _kleine_anlagen({i_: e for i_, e in _NORM.items() if not _bleibt(e)}, _da0) if _DROP else set()
+if AUSGEZEICHNET: print("REGELN 3.6 ausgezeichnet statt Pfeil:", len(AUSGEZEICHNET), "Ways", sorted(AUSGEZEICHNET))
+ways = {i_: e for i_, e in _NORM.items() if _bleibt(e) or i_ in AUSGEZEICHNET}
 # REGELN 2.4 (S2, 17.11.2026, Daniel Konolfingen 1689231106 «A ist eine einfache Weiche»): eine OSM-DKW/EKW mit weniger
 # als vier Armen in den Daten (alle Ways, auch nicht gezeichnete) ist eine einfache Weiche – der Tag ist unvollständig.
 _slip_nb = {e["id"]: set() for e in D if e["type"] == "node" and "slip" in e.get("tags", {}).get("railway:switch", "")}
@@ -951,11 +1002,59 @@ _linie_abgang()
 # seitlich weiter reichen als die Hauptgleise, damit kurze Anlagen ganz gezeichnet werden statt als Pfeil
 _NEBEN_N = {n for w in ways.values() if w["tags"].get("service") in ("spur", "siding", "yard") for n in w["nodes"]} \
     if CFG.get("d_lim_neben") else set()
+# REGELN 3.6 «auszeichnen statt Pfeil» (T0 lose Enden, Daniel 23.12.2026): schneidet das Planfenster eine Anlage aus
+# Nebengleisen ab, von der ausserhalb höchstens zwei Gleisenden liegen, kommt sie ganz in den Plan (Konolfingen Ost Gl. 86/87).
+KLEIN_INNEN = set()
 def inside(n):
     if n in _LINIE_WEG: return False
+    if n in KLEIN_INNEN: return True
     s, d = SD[n]
     if n in _NEBEN_N: return CFG["s_min"] <= s <= CFG["s_max"] and abs(d) <= max(d_lim_at(s), CFG["d_lim_neben"])
     return CFG["s_min"] <= s <= CFG["s_max"] and abs(d) <= d_lim_at(s)
+def _klein_am_fenster():
+    nb, voll = collections.defaultdict(set), collections.defaultdict(set)
+    for w in ways.values():
+        for a_, b_ in zip(w["nodes"], w["nodes"][1:]):
+            nb[a_].add(b_); nb[b_].add(a_)
+            if passenger(w["tags"]): voll[a_].add(b_); voll[b_].add(a_)
+    grad = collections.Counter(n for w in _NORM.values() for i_, n in enumerate(w["nodes"]) for _ in range(1 if i_ in (0, len(w["nodes"]) - 1) else 2))
+    da = {n for n in nb if n in SD and inside(n)}; gesehen = set(); kand = []
+    am_netz, st_ = set(), [n for n in da if voll[n]]           # Knoten im Fenster, die dort mit einem Hauptgleis verbunden sind
+    while st_:
+        q = st_.pop()
+        if q in am_netz: continue
+        am_netz.add(q); st_ += [r_ for r_ in nb[q] & da if r_ not in am_netz]
+    for n0 in nb:
+        if n0 in da or n0 in gesehen or n0 not in SD or n0 in _LINIE_WEG or not nb[n0] & da: continue
+        komp, st_ = set(), [n0]
+        while st_:
+            q = st_.pop()
+            if q in komp: continue
+            komp.add(q); st_ += [r_ for r_ in nb[q] if r_ not in da and r_ not in komp]
+        gesehen |= komp
+        if any(voll[q] or q in _LINIE_WEG or q not in SD for q in komp): continue
+        ansch = {(q, r_) for q in komp for r_ in nb[q] if r_ in da}
+        if not any(r_ in am_netz for _, r_ in ansch): continue                     # hinge im Plan in der Luft (Zofingen)
+        enden = [q for q in komp if grad[q] == 1]
+        # läuft in ein weggelassenes Gleis oder aus den Daten weiter: nicht zeichenbar, zählt aber für die Grösse der Anlage
+        offen = any(grad[q] != 1 and len(nb[q]) == 1 for q in komp) or any(ntag.get(q, {}).get("railway") != "buffer_stop" and _daten_rand(q) for q in enden)
+        s_, d_ = [SD[q][0] for q in komp], [SD[q][1] for q in komp]
+        kand.append(dict(komp=komp, ansch=len(ansch), enden=len(enden), offen=offen, s=(min(s_), max(s_)), oben=sum(d_) > 0))
+    hand = [SD[q][0] for q in _HAND_KN if q in SD]          # Hand-Linien liegen auf festen Ebenen: daneben kein neues Gleis einfügen
+    if hand: kand = [k_ for k_ in kand if k_["s"][1] < min(hand) or k_["s"][0] > max(hand)]
+    # nebeneinander abgeschnittene Gleise (gleiche Seite, gleicher Abschnitt) sind eine Anlage: Solothurn West, vier Abstellgleise
+    gruppen = []
+    for k_ in sorted(kand, key=lambda k_: k_["s"]):
+        g_ = next((g_ for g_ in gruppen if g_[0]["oben"] == k_["oben"] and any(k_["s"][0] <= h_["s"][1] + 10 and h_["s"][0] <= k_["s"][1] + 10 for h_ in g_)), None)
+        if g_: g_.append(k_)
+        else: gruppen.append([k_])
+    for g_ in gruppen:
+        en, an = sum(k_["enden"] for k_ in g_), sum(k_["ansch"] for k_ in g_)
+        if any(k_["offen"] or not 2 <= k_["ansch"] + k_["enden"] <= 3 for k_ in g_) or not 1 <= en <= KLEIN_ENDEN or an + en - len(g_) > KLEIN_GLEISE: continue
+        if any(_nah({r_ for q in k_["komp"] for r_ in nb[q] & da}, _GROSS_KN) for k_ in g_): continue        # Teil einer grösseren Anlage
+        for k_ in g_: KLEIN_INNEN.update(k_["komp"])
+        print("REGELN 3.6 Anlage am Planrand ganz im Plan:", en, "Gleisenden,", an, "Anschlüsse, s", round(g_[0]["s"][0]), "…", round(max(k_["s"][1] for k_ in g_)))
+if not os.environ.get("SPUR_FENSTER"): _klein_am_fenster()
 clipped = []
 LAT_CUT = set()
 EDGE_NODES = set()          # innere Knoten, an denen ein Gleis den Ausschnitt verlässt
@@ -4462,6 +4561,7 @@ if RU.get("r45", True):
                     if not m_: continue
                     x0, y0, h1, cx, cy, ex, ey, lx, ly = map(float, m_.groups())
                     if abs(x0 - x_old) > 1.5 or abs(y0 - y_n) > 1.5: continue
+                    if math.hypot(lx - ex, ly - ey) < 0.1: continue       # keine Schräge nach dem Bogen (Solothurn 23.12.2026)
                     _gab = n in {int(v) for v in OVR.get("r45_gabel", [])}
                     yt = min((ya, yb), key=lambda v: abs(v - y_n)) if not _gab else max((ya, yb), key=lambda v: (ly - y_n) * (v - y_n))
                     if abs(yt - y_n) < 0.25 * CFG["lane_px"] or _gab:

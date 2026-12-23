@@ -309,13 +309,17 @@ def pruefen(svg_text, netz=None, lane=None):
                 j != i and w is not None and float(v @ w) < -0.99 and 0 < float((np.asarray(f) - e) @ v) <= 2.5 * lane
                 and abs(float(v[0] * (f[1] - e[1]) - v[1] * (f[0] - e[0]))) <= 1.5 for j, (f, _, _, w) in enumerate(EN)): continue
         if any(math.dist(e, m) <= max(4.0, 0.3 * lane) for m in pfeil_pkte): continue
-        if any(math.dist(e, m) <= 3.0 * lane for m in D["texte"]): continue
+        if any(math.dist(e, m) <= SCHILD_EBENEN * lane for m in D["texte"]): continue
         if in_luecke(e): continue
+        if d <= 2.0 and any(b["regel"] == "GE" and math.dist((b["x"], b["y"]), e) <= 4 for b in B): continue      # zwei Stücke, ein loses Ende
         bef("GE", e, (f"Gleisende {d:.1f} px neben einem Gleis (Stoss)" if d <= 6 else "loses Gleisende")
             + f", Stück {L:.0f} px")
 
     zaehl = {r: sum(1 for b in B if b["regel"] == r) for r in REGELN}
     return dict(ebene=lane, zaehl=zaehl, befunde=B)
+
+
+SCHILD_EBENEN = 3.6      # Schild «Linie …» gehört zum Gleisende (Regionalpläne 3,3–3,5 Ebenen, T0 lose Enden 23.12.2026)
 
 
 def _ist_fluegel(p):
@@ -324,6 +328,22 @@ def _ist_fluegel(p):
     s0, s1, s2 = (np.linalg.norm(p[k + 1] - p[k]) for k in range(3))
     if not (s0 <= 6 and s2 <= 6 and s1 > 2 * max(s0, s2)): return False
     return all(20 <= PM._winkel(p[k] - p[k - 1], p[k + 1] - p[k]) <= 70 for k in (1, 2))
+
+
+def _geht_weiter(e, v, i, G, tree):
+    """Setzt am Ende e (Richtung v nach aussen) ein anderes Gleis nach vorn oder zur Seite fort? Liegen dort nur Gleise, die aus
+    derselben Richtung kommen und auch enden (zwei Stücke am selben Punkt, Bern 520/355, Aarau 2668/163), ist das Ende lose
+    (T0 lose Enden, 23.12.2026)."""
+    kreis = Point(e).buffer(7.0)
+    for k in tree.query(kreis):
+        if int(k) == i: continue              # auch kurze Zwischenstücke: es zählt, was im Umkreis weiterläuft
+        c = G[int(k)].intersection(kreis)
+        for h in getattr(c, "geoms", [c]):
+            if h.is_empty or h.geom_type != "LineString": continue
+            for r in (h.coords[0], h.coords[-1]):
+                u = np.subtract(r, e); l_ = np.linalg.norm(u)
+                if l_ > 3 and float(u @ v) / l_ > -0.8: return True
+    return False
 
 
 def _ge_enden(linien, G, tree):
@@ -339,8 +359,8 @@ def _ge_enden(linien, G, tree):
                 k = int(k)
                 if k == i: continue
                 dmin = min(dmin, G[k].distance(P_))
-            if dmin <= 2.0: continue                                   # Stoss bis 2 px gilt als verbunden (sichtbar zu)
             v = np.asarray(e) - np.asarray(e2); n = np.linalg.norm(v)
+            if dmin <= 2.0 and (n < 1e-6 or G[i].length < 3 or _geht_weiter(e, v / n, i, G, tree)): continue   # Stoss bis 2 px gilt als verbunden (sichtbar zu)
             R.append((e, dmin, G[i].length, v / n if n > 1e-6 else None))
     return R
 

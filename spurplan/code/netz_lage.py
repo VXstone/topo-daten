@@ -567,7 +567,7 @@ def path(pts, color=G, w=2.4):
                         pts = pts[:k] + [X] + pts[k + 2:]; continue
             k += 1
     POLYS.append([tuple(p) for p in pts])
-    if color != PORTAL and 1.0 <= w <= 3.0 and len(pts) > 1:      # ohne Perron-Balken der Halte (4.2) und Portale
+    if color != PORTAL and 1.0 <= w <= 3.0 and len(pts) > 1:      # ohne Perron-Balken der Halte (3.36) und Portale
         _ID_LIN.append(dict(pts=[(float(p[0]), float(p[1])) for p in pts], r=_CUR[0], w=None))
     d = f"M{pts[0][0]:.1f},{pts[0][1]:.1f}"
     for k in range(1, len(pts) - 1):
@@ -576,6 +576,12 @@ def path(pts, color=G, w=2.4):
         d += f"L{a[0]:.1f},{a[1]:.1f}Q{p1[0]:.1f},{p1[1]:.1f} {b[0]:.1f},{b[1]:.1f}"
     d += f"L{pts[-1][0]:.1f},{pts[-1][1]:.1f}"
     out.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>')
+def _halt_perron(m, d, farbe):
+    """Perronbalken eines Halts: gleiche Form und Grösse wie im Bahnhofplan (80 x 8 px im Massstab der Bahnhöfe, eckig;
+    REGELN 1.18, Daniel 23.12.2026: «runde Perrons und eckige Perrons, Triemli vs Schweighof»)."""
+    path([m - d * 40 * S, m + d * 40 * S], farbe, round(8 * S, 2))
+    if out and out[-1].startswith("<path "):       # G0: Perron, kein Gleis (1.12.)
+        out[-1] = out[-1].replace("<path ", '<path data-perron="1" ', 1).replace('stroke-linecap="round"', 'stroke-linecap="butt"')
 def text(x, y, t, size=14, anchor_="middle", weight=400, color=G):
     out.append(f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{weight}" text-anchor="{anchor_}" fill="{color}">{t}</text>')
 DV = [uvec(a) for a in DIRS]
@@ -2690,13 +2696,11 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
         L_ = 30; run = TG / TAN60 + 3
         path([p - d * L_, p - d * (L_ - run) + nv * TG, p + d * (L_ - run) + nv * TG, p + d * L_], _hc, 2.4)
         for o in (-6, TG + 6):
-            path([p - d * 15 + nv * o, p + d * 15 + nv * o], _hc, 4.2)
-            if out and out[-1].startswith("<path "): out[-1] = out[-1].replace("<path ", '<path data-perron="1" ', 1)   # G0: Perron, kein Gleis (1.12.)
+            _halt_perron(p + nv * o, d, _hc)
         lab = p + nv * (TG + 20)
     else:
         for o in ((-(half + 6), half + 6) if k >= 2 else (half + 6,)):
-            path([p - d * 14 + nv * o, p + d * 14 + nv * o], _hc, 4.2)
-            if out and out[-1].startswith("<path "): out[-1] = out[-1].replace("<path ", '<path data-perron="1" ', 1)   # G0: Perron, kein Gleis (1.12.)
+            _halt_perron(p + nv * o, d, _hc)
         lab = p + nv * (half + 20)
     anc = "middle" if abs(nv[0]) < 0.4 else ("start" if nv[0] > 0 else "end")
     text(lab[0], lab[1] + 4, nodes[n]["name"], 12, anc)
