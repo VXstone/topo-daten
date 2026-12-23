@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-12-23 20:06 UTC",
- "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51426148169",
- "code_commit": "412d785390335a2388f1c3fc31605bede65d573e",
+ "erzeugt": "2026-12-23 20:37 UTC",
+ "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51432318374",
+ "code_commit": "9b989b0c2fcc52dd82d054282d7890b66f91ce17",
  "bahnhoefe": {
   "neuchatel": {
    "ok": true,
@@ -114,7 +114,7 @@
    "verbindungen_abweichungen": 0,
    "gleich_wie_vergleich": null,
    "regeln": {
-    "G2": 1,
+    "G2": 4,
     "G6": 4,
     "G7": 1
    },
@@ -131,7 +131,7 @@
      "netz_D11": -1,
      "netz_W1": -2,
      "netz_W2": -6,
-     "regel_G2": -4,
+     "regel_G2": -1,
      "regel_G6": -3,
      "regel_G7": -2,
      "regel_G8": -7,
@@ -145,7 +145,7 @@
      "ruhe_treppen": 2,
      "ruhe_ecken": 0
     },
-    "unruhe": 292,
+    "unruhe": 298,
     "unruhe_basis": 1418
    }
   },
