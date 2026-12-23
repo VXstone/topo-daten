@@ -7,7 +7,7 @@ Topologie offen 123 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 | Sperre | Plan | Text |
 |---|---|---|
 | SP2 | bern | G0 schlechter als veröffentlicht: GG 32→43 |
-| SP2 | solothurn | G0 schlechter als veröffentlicht: GG 4→8 |
+| SP2 | solothurn | G0 schlechter als veröffentlicht: GS 0→1, GG 4→12, GP 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
 

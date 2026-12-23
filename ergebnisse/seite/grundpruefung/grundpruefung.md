@@ -26,7 +26,7 @@
 | region_szu | 3 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 6 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 1 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 0 ↓12 | **8** (Basis 4) | · | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
+| solothurn | 1 ↓12 | **12** (Basis 4) | · | **1** (Basis 0) | · | 0 ↓1 | 0 ↓11 | 24.0 |
 | szu__zurich_giesshubel | 3 ↓10 | 4 ↓16 | 6 ↓7 | · | · | 1 | 2 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -134,12 +134,18 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -4185.6/2939.9: Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor
 - **region_mob** GT: 0 → 1
   - -3244.2/1258.7: Treppe, Versatz 97.4 px
-- **solothurn** GG: 4 → 8
+- **solothurn** GG: 4 → 12
   - 1440.6/123.2: zwei Gleise 13 px aufeinander
   - 855.1/184.4: zwei Gleise 17 px aufeinander
   - 1438.0/160.4: zwei Gleise 26 px aufeinander
   - 1496.1/184.4: zwei Gleise 49 px aufeinander
-  - 1020.9/545.6: zwei Gleise 13 px aufeinander
-  - 1168.8/545.6: zwei Gleise 13 px aufeinander
-  - 1184.0/547.0: zwei Gleise 12 px aufeinander
+  - 1016.1/569.6: zwei Gleise 13 px aufeinander
+  - 1172.6/581.2: zwei Gleise 12 px aufeinander
+  - 1031.3/547.0: zwei Gleise 12 px aufeinander
+  - 1164.1/569.6: zwei Gleise 13 px aufeinander
+  - 1180.1/569.6: zwei Gleise 13 px aufeinander
+  - 1224.0/569.6: zwei Gleise 13 px aufeinander
+  - 1267.2/571.0: zwei Gleise 12 px aufeinander
   - 1087.6/84.6: zwei Gleise 12 px aufeinander
+- **solothurn** GP: 0 → 1
+  - 1044.2/521.5: Pfeil zeigt innert 36 px auf ein Gleis

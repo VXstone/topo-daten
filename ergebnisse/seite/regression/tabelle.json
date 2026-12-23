@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-12-23 20:13 UTC",
+ "erzeugt": "2026-12-23 20:35 UTC",
  "plaene": 30,
  "geaendert": 7,
  "einordnung": {
@@ -60,7 +60,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 0
   },
   {
@@ -69,7 +69,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 0
   },
   {
@@ -78,7 +78,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 0
   },
   {
@@ -107,7 +107,7 @@
    "basis": "veröffentlicht",
    "basis_commit": "383c887",
    "stellen": 2,
-   "letzte_aenderung": "2026-12-23T19:33",
+   "letzte_aenderung": "2026-12-23T20:13",
    "einordnung": "Fehler? Topologie",
    "delta": "G2 6→5, G6 7→6, GE 7→2, GG 32→43, GW 2→1, VB2 9→16, VD1 29→40",
    "alt": {
@@ -157,7 +157,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 0
   },
   {
@@ -176,10 +176,10 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "383c887",
-   "stellen": 6,
-   "letzte_aenderung": "2026-12-23T19:33",
+   "stellen": 4,
+   "letzte_aenderung": "2026-12-23T20:13",
    "einordnung": "Fehler? Topologie",
-   "delta": "G2 3→2, G6 5→4, GE 5→0, GG 4→8, VB2 3→4, VD1 6→10",
+   "delta": "G2 3→2, G6 5→4, GE 5→0, GG 4→12, GP 0→1, GS 0→1, VB2 3→7, VD1 6→14, W53 2→3 (Wunsch-Summe +6)",
    "alt": {
     "G2": 3,
     "G6": 5,
@@ -199,13 +199,15 @@
     "G6": 4,
     "G7": 1,
     "T7": 2,
-    "W53": 2,
+    "W53": 3,
     "W56": 1,
     "W59": 0,
-    "GG": 8,
+    "GS": 1,
+    "GG": 12,
+    "GP": 1,
     "VB1": 3,
-    "VB2": 4,
-    "VD1": 10
+    "VB2": 7,
+    "VD1": 14
    }
   },
   {
@@ -214,7 +216,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": false,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 2,
    "letzte_aenderung": "2026-12-23T14:22",
    "einordnung": "Topologie offen: 6",
@@ -258,7 +260,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 3,
    "letzte_aenderung": "2026-12-23T10:21",
    "einordnung": "vermutlich besser",
@@ -283,7 +285,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 4,
    "letzte_aenderung": "2026-12-23T14:22",
    "einordnung": "Topologie offen: 1",
@@ -320,7 +322,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 8,
    "letzte_aenderung": "2026-12-22T19:34",
    "einordnung": "gleichwertig",
@@ -359,7 +361,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 6,
    "letzte_aenderung": "2026-12-23T14:22",
    "einordnung": "gleichwertig",
@@ -389,7 +391,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 0
   },
   {
@@ -398,7 +400,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 0
   },
   {
@@ -407,7 +409,7 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "61514a1",
+   "basis_commit": "f415836",
    "stellen": 0,
    "letzte_aenderung": "2026-12-23T14:22",
    "einordnung": "gleichwertig",
