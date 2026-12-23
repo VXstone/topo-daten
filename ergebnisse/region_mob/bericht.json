@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-23 20:36 UTC",
- "code_commit": "9b989b0c2fcc52dd82d054282d7890b66f91ce17",
+ "erzeugt": "2026-12-23 22:02 UTC",
+ "code_commit": "813c7e267654d5374fbe63d81ff8a4b830d1607a",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -18,7 +18,7 @@
   "les_avants": {
    "name": "Les Avants",
    "ok": true,
-   "befunde": "Befunde: {'A': 1, 'F': 1}",
+   "befunde": "Befunde: {'F': 1}",
    "optionen": []
   },
   "chateau_d_oex": {
@@ -77,14 +77,14 @@
     "--hauptgleise"
    ]
   },
-  "glion": {
-   "name": "Glion",
+  "caux": {
+   "name": "Caux",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "caux": {
-   "name": "Caux",
+  "glion": {
+   "name": "Glion",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 316,
-  "ergebnis": 108,
+  "ausgang": 308,
+  "ergebnis": 98,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -301,12 +301,12 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 4,
+  "treppen": 6,
   "ecken": 2
  },
  "regeln": {
   "G1?": 4,
-  "G2": 19
+  "G2": 14
  },
  "planrand": 0,
  "lage": {
@@ -321,18 +321,18 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G1?": 4,
-  "regel_G2": 19,
-  "ruhe_treppen": 4,
+  "regel_G2": 14,
+  "ruhe_treppen": 6,
   "ruhe_ecken": 2,
   "planrand": 0,
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 132,
+ "unruhe": 138,
  "unruhe_teile": {
   "regel_G1?": 4,
-  "regel_G2": 38,
-  "ruhe_treppen": 32,
+  "regel_G2": 28,
+  "ruhe_treppen": 48,
   "ruhe_ecken": 8,
   "lage_L2": 50
  },
@@ -342,10 +342,10 @@
   "besser": {
    "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -4,
+   "regel_G2": -9,
    "regel_G6": -3,
    "ruhe_ecken": -1,
-   "ruhe_treppen": -6,
+   "ruhe_treppen": -4,
    "topo_T6": -3
   },
   "topologie_offen": {},
@@ -353,7 +353,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 132,
+  "unruhe": 138,
   "unruhe_basis": 781
  }
 }

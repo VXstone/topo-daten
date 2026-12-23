@@ -6441,6 +6441,16 @@
    "nach": "montreux"
   },
   {
+   "von": "_abgang_1",
+   "bp": "zweisimmen",
+   "nach": "blankenburg"
+  },
+  {
+   "von": "_abgang_1",
+   "bp": "zweisimmen",
+   "nach": "oeschseite"
+  },
+  {
    "von": "_abgang_2",
    "bp": "chamby",
    "nach": "sonzier"
@@ -6479,6 +6489,11 @@
    "von": "blankenburg",
    "bp": "stockli",
    "nach": "st_stephan"
+  },
+  {
+   "von": "blankenburg",
+   "bp": "zweisimmen",
+   "nach": "_abgang_1"
   },
   {
    "von": "boden",
@@ -6794,6 +6809,11 @@
    "von": "oeschseite",
    "bp": "saanenmoser",
    "nach": "schonried"
+  },
+  {
+   "von": "oeschseite",
+   "bp": "zweisimmen",
+   "nach": "_abgang_1"
   },
   {
    "von": "paccot",
