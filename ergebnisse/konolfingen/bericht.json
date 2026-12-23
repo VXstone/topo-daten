@@ -10,28 +10,35 @@
  "topologie": "{'B': 2}",
  "verbindungen_abweichungen": 2,
  "verbindungen": [
-  "Abgang 460 Luzern (edge y187 x788): ABWEICHUNG",
-  "Abgang 430 Hasle-Rüegsau (side y187 x636): ABWEICHUNG"
+  "Abgang 460 Luzern (edge y200 x788): ABWEICHUNG",
+  "Abgang 430 Hasle-Rüegsau (side y200 x636): ABWEICHUNG"
  ],
  "regeln": [
   {
    "regel": "G2",
+   "x": 675.4,
+   "y": 296.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
    "x": 319.9,
-   "y": 136.4,
+   "y": 149.6,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
   {
    "regel": "G2",
    "x": 375.4,
-   "y": 282.8,
+   "y": 296.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
   {
    "regel": "G7",
    "x": 372.1,
-   "y": 282.8,
+   "y": 296.0,
    "bahnhof": null,
    "text": "Gleisende nicht angebunden, nächstes Gleis 2.9 px"
   }
@@ -41,7 +48,7 @@
   {
    "regel": "T10",
    "x": 375.5,
-   "y": 210.8,
+   "y": 224.0,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 23493308,
    "gleis": "44"
@@ -49,7 +56,7 @@
   {
    "regel": "Z1",
    "x": 507.8,
-   "y": 162.8,
+   "y": 176.0,
    "text": "Gleisnummer 1 53 px neben der Perronmitte"
   }
  ],
@@ -61,12 +68,12 @@
   "topo_D": 0,
   "topo_E": 0,
   "topo_F": 0,
-  "regel_G2": 2,
+  "regel_G2": 3,
   "regel_G7": 1,
   "netz_T10": 1,
   "netz_Z1": 1,
   "boegen_pax": 11,
-  "boegen_alle": 48,
+  "boegen_alle": 50,
   "ruhe_treppen": 0,
   "ruhe_ecken": 0,
   "randabstand": 0

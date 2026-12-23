@@ -2,6 +2,7 @@ $ sbb_perrons.py
 SBB-Perrons neuchatel: nichts zu tun (Override hat platforms)
 
 $ spurplan_schema.py --src neuchatel.json --nowarp --hauptgleise
+REGELN 3.6 ausgezeichnet statt Pfeil: 2 Ways [580054999, 1104427571]
 Bahnhof Neuchâtel: Achse 6510 m, Ausschnitt s=2683…4400, 38 Weichen, 6 Perrons
 chains 9 lanes 7 segs 85 W 2218 H 368
 
@@ -10,6 +11,7 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 1580 px -> entzerrt 1233 px
 
 $ spurplan_schema.py --src neuchatel.json --hauptgleise
+REGELN 3.6 ausgezeichnet statt Pfeil: 2 Ways [580054999, 1104427571]
 Bahnhof Neuchâtel: Achse 6510 m, Ausschnitt s=2683…4400, 38 Weichen, 6 Perrons
 chains 9 lanes 7 segs 85 W 1871 H 368
 
@@ -18,16 +20,19 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 1580 px -> entzerrt 1233 px
 
 $ spurplan_schema.py --src neuchatel.json --hauptgleise
+REGELN 3.6 ausgezeichnet statt Pfeil: 2 Ways [580054999, 1104427571]
 Bahnhof Neuchâtel: Achse 6510 m, Ausschnitt s=2683…4400, 38 Weichen, 6 Perrons
 chains 9 lanes 7 segs 85 W 1871 H 368
 
 $ spurplan_check.py --src neuchatel.json --out /tmp/spurplan_lauf/_check_neuchatel.svg --hauptgleise
+REGELN 3.6 ausgezeichnet statt Pfeil: 2 Ways [580054999, 1104427571]
 Bahnhof Neuchâtel: Achse 6510 m, Ausschnitt s=2683…4400, 38 Weichen, 6 Perrons
 chains 9 lanes 7 segs 85 W 1871 H 368
 Befunde: {}
 eindeutig: {}
 
 $ spurplan_schema.py --src neuchatel.json --bare --out neuchatel_bare.svg --hauptgleise
+REGELN 3.6 ausgezeichnet statt Pfeil: 2 Ways [580054999, 1104427571]
 Bahnhof Neuchâtel: Achse 6510 m, Ausschnitt s=2683…4400, 38 Weichen, 6 Perrons
 chains 9 lanes 7 segs 85 W 1871 H 368
 

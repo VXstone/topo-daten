@@ -7,28 +7,21 @@
   "5/6 Mittelperron 221.0 [1716] → 1508 1747 OSM-Perron",
   "geschrieben solothurn_override.json"
  ],
- "topologie": "{'B': 1, 'F': 1}",
+ "topologie": "{'B': 5}",
  "verbindungen_abweichungen": 0,
  "verbindungen": [],
  "regeln": [
   {
    "regel": "G2",
-   "x": 996.8,
-   "y": 328.4,
-   "bahnhof": null,
-   "text": "Weiche ohne Ausrundung (60°)"
-  },
-  {
-   "regel": "G2",
-   "x": 1273.2,
+   "x": 1291.3,
    "y": 232.4,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
   {
    "regel": "G2",
-   "x": 1138.5,
-   "y": 468.8,
+   "x": 1133.0,
+   "y": 521.6,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
@@ -41,36 +34,29 @@
   },
   {
    "regel": "G6",
-   "x": 1414.5,
+   "x": 1432.6,
    "y": 365.6,
    "bahnhof": null,
    "text": "Linien stossen mit Knick 152° zusammen (Knubbel)"
   },
   {
    "regel": "G6",
-   "x": 1414.5,
+   "x": 1431.6,
+   "y": 365.6,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 152° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 1432.6,
    "y": 352.4,
    "bahnhof": null,
    "text": "Linien stossen mit Knick 28° zusammen (Knubbel)"
   },
   {
    "regel": "G6",
-   "x": 1113.4,
-   "y": 392.0,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 84° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 1114.4,
-   "y": 392.0,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 84° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 1152.3,
-   "y": 492.8,
+   "x": 1146.8,
+   "y": 545.6,
    "bahnhof": null,
    "text": "Linien stossen mit Knick 60° zusammen (Knubbel)"
   },
@@ -86,71 +72,44 @@
  "netz": [
   {
    "regel": "D11",
-   "x": 1055.8,
+   "x": 1073.9,
    "y": 256.4,
    "text": "Gleisnummer 3 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
-  },
-  {
-   "regel": "D11",
-   "x": 1151.8,
-   "y": 184.4,
-   "text": "Gleisnummer 2 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
-  },
-  {
-   "regel": "W2",
-   "x": 1113.7,
-   "y": 385.4,
-   "text": "Gleisstück unter 84° (nur 0° und 60° erlaubt)"
-  },
-  {
-   "regel": "F2",
-   "x": 1401.7,
-   "y": 419.8,
-   "text": "Knick um 168° ohne Weiche (mehr als 60°)"
-  },
-  {
-   "regel": "W1",
-   "x": 1113.7,
-   "y": 385.4,
-   "text": "Gleisstück unter 84° (steiler als 60°), 13 px"
   }
  ],
  "ruhe": [
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1444.7,
+   "x": 1462.6,
    "y": 173.0,
-   "versatz": 28.8,
+   "versatz": 28.7,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=1444.7, y=173.0"
+   "text": "solothurn: Treppe bei x=1462.6, y=173.0"
   },
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1229.4,
+   "x": 1247.6,
    "y": 280.4,
    "versatz": 48.0,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=1229.4, y=280.4"
+   "text": "solothurn: Treppe bei x=1247.6, y=280.4"
   }
  ],
  "qualitaet": {
   "topo_A": 0,
-  "topo_B": 1,
+  "topo_B": 5,
   "topo_C": 0,
   "topo_D": 0,
   "topo_E": 0,
-  "topo_F": 1,
-  "regel_G2": 4,
-  "regel_G6": 5,
+  "topo_F": 0,
+  "regel_G2": 3,
+  "regel_G6": 4,
   "regel_G7": 1,
-  "netz_D11": 2,
-  "netz_W2": 1,
-  "netz_F2": 1,
-  "netz_W1": 1,
+  "netz_D11": 1,
   "boegen_pax": 11,
-  "boegen_alle": 85,
+  "boegen_alle": 88,
   "ruhe_treppen": 2,
   "ruhe_ecken": 0,
   "randabstand": 0
