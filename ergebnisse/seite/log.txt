@@ -63,11 +63,11 @@ Hinweis-Abdeckung: 17/57 (Befund < 40 px, ohne G2)
 · z6f2 konolfingen                  -                         67.8  DKW?
 · zcz3 solothurn                    -                         56.8  nicht verbunden
 index.html 3726 KB, 33 Pläne
-Topologie-Inventur: offen 38 (Kreuzungen 20, Gleis auf Gleis 3, Weichen-Orte 0, Fahrwege wie OSM 12, lose Enden 3, Portale 0, Perrons 0), Ausnahmen 1
-index.html 3739 KB, 34 Pläne
+Topologie-Inventur: offen 36 (Kreuzungen 20, Gleis auf Gleis 3, Weichen-Orte 0, Fahrwege wie OSM 10, lose Enden 3, Portale 0, Perrons 0), Ausnahmen 1
+index.html 3738 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      1 Stellen  Topologie offen: 2  Zahlen: gleichwertig
+region                       veröffentlicht                      1 Stellen  gleichwertig  
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
@@ -78,6 +78,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  sch
 kerzers                      bestätigt 2026-11-07                1 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 30 Pläne, 10 geändert {'Topologie offen': 2, 'vermutlich besser': 3, 'gleichwertig': 4, 'schlechter?': 1}
+Regression: 30 Pläne, 10 geändert {'gleichwertig': 5, 'vermutlich besser': 3, 'Topologie offen': 1, 'schlechter?': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333

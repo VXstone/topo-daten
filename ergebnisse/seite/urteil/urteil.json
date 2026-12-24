@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 37 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 35 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 6; Sperre SP: 1 (SP3 olten)",
  "seit": "1b419328",
  "geeicht": [
   "GE",
@@ -36,7 +36,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 2,
+   "offen": 0,
    "ungeeicht": 1,
    "falsch": 0
   },
@@ -119,6 +119,26 @@
    "text": "Hinweis Daniel chat: Rothrist Richtung Born: die beiden Gleise der 450 laufen im Regionalplan nicht mehr parallel aus dem Bahnhof (Abgang aus dem Bahnhofplan seit E1) (Daniel 1.12., Chat) – R5 2.12. (",
    "x": -560.0,
    "y": 730.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:chat01dez-c",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel chat: Hägendorf: im Regionalplan als Halt mit zwei Seitenperrons gezeichnet, in OSM Mittelperron Gl. 3/4 (railway=station); die Abstellanlage/Anschlüsse nur als ein Stummel – braucht ei",
+   "x": -1250.0,
+   "y": 490.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:chat02dez-a",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel chat: Rothrist West Richtung Bern: Linie 400 doppelt – die Strecke Rothrist–Abzweig #31 hat im Netz 4 Gleise (2×450 + 2×400), gezeichnet nur die 2 Gleise der 450 (Planrand); die 400 (Gl",
+   "x": -1238.0,
+   "y": 985.0,
    "bahnhof": null
   }
  ],
