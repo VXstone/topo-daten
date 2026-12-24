@@ -232,7 +232,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – Hinweise k6rc, lotw, 6dso, gipm (Daniel nach v231/v232) (Code siehe Commit «Hinweise vom 24.12.», Seite v233 nach Daniels Ok)
+### 24.12.2026 – Hinweise k6rc, lotw, 6dso, gipm (Daniel nach v231/v232) (Code 3d47f530; ergebnisse 2c4600e4, Seite v233 am 24.12. 11:42)
 - **Zweisimmen (k6rc):** zwischen Gl. 6 und 7 nur noch ein Gleisabstand Luft (REGELN 1.4); Kreuzungsweiche unter Gl. 8 gerade (REGELN 2.4).
 - **Pfeile (gipm):** Pfeil erst bei grossem Gleisfeld oder sehr langem Anschlussgleis (REGELN 3.6). Montreux und Zweisimmen sind dadurch ausgezeichnet,
   Pfeile bleiben an den Depots Montbovon und Montreux Ost.
@@ -240,6 +240,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - **Montreux (6dso):** kein Tunnelportal, wenn das Gleis im kurzen gedeckten Stück endet (REGELN 2.5); gleiche Regel nimmt falsche Portale in Rochers de Naye,
   Château-d'Oex und Solothurn weg.
 - **Lagesuche:** veröffentlichte Lage nur ab 20 Punkten verlassen (REGELN 4.15) – Montreux kippte, die Linie 120 bekam einen Haken.
+- **Urteil:** neu falsch 0, offen 110 → 108. Sperre SP2 Zweisimmen/Region MOB: G0 «GG» 3 → 6 bzw. 3 → 4 (mehr ausgezeichnete Gleise laufen an Weichen kurz deckend).
+  Ungeeicht: Portal Montreux 389 m (PT1/PT3) liegt im breiteren Plan rund 45 px neben der OSM-Stelle. Pins k6rc, lotw, 6dso, gipm «behoben».
 - **Rest:** Giesshübel Gl. 6 (Way 110676792, rund 200 m Stumpen) bleibt Pfeil: Teil des grossen Depotfelds, das Planfenster schneidet es.
 
 ### 24.12.2026 – T0 Chat 20: Kreuzungen ausserhalb Basel/Bern (Code e8a2f11; ergebnisse e2b1228, Seite v232 am 24.12. 10:11)
