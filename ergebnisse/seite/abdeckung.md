@@ -1,4 +1,4 @@
-# Hinweis-Abdeckung 18/57
+# Hinweis-Abdeckung 17/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
@@ -6,7 +6,7 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | MX | 8.0 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
-| · | 0k4j | region |  | 201.9 | Eppenbergtunnel Weichen/Stummel |
+| · | 0k4j | region |  | 202.0 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | A1, MQ | 12.1 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 180.3 | Knubbel, keine Gegen-S-Kurve |
@@ -28,7 +28,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | es9y | mob__montreux |  | 95.1 | Perronnummern braun Meterspur |
 | · | ezxj | konolfingen |  | 80.9 | grünes Perron? |
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
-| ✓ | fmlk | aarau | VB1 | 30.6 | Zwischengeraden |
+| ✓ | fmlk | aarau | VB1 | 30.5 | Zwischengeraden |
 | · | foiy | solothurn |  | 164.8 | Gleis nicht mehr lang (Pfeil) |
 | · | fuyq | region_vereina |  | 232.6 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 327.4 | Symbol Schiebebühne |
@@ -42,12 +42,12 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | lhm4 | aarau |  | 120.5 | Stummel richtige Seite? |
 | · | lld9 | olten |  | 119.8 | Anschlussgleise südlich Olten |
 | · | lotw | mob__chamby |  | 60.4 | Pfeil andere Seite, Stumpen am Perron |
-| ✓ | mkad | aarau | VD1 | 18.6 | Meterspur-Perron? |
+| · | mkad | aarau |  | 53.6 | Meterspur-Perron? |
 | · | mp8h | mob__montreux |  | 90.9 | 90 Grad? |
 | · | obvp | solothurn |  | 108.0 | 90 Grad Knick? |
 | · | q31m | mob__zweisimmen |  | 53.5 | Meterspur an 6/7 nicht angebunden |
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
-| · | r9xv | aarau |  | 41.3 | Stummel korrekt? |
+| · | r9xv | aarau |  | 41.4 | Stummel korrekt? |
 | · | rap4 | region_mob |  | 635.3 | Nebengleis nicht fett |
 | ✓ | t6x0 | solothurn | G6, MX | 9.7 | Kreuzung in OSM? |
 | ✓ | tnvp | konolfingen | G7, ME | 6.3 | Knubbel kurz gerade |
@@ -55,7 +55,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | u13h | mob__zweisimmen |  | 74.0 | Stumpen Normalspur? |
 | · | uyue | solothurn |  | 104.5 | Perron auf Gleis, gerader Knubbel |
 | · | v2w8 | region_mob |  | 238.7 | Riesenabstand Schiebebühne |
-| ✓ | vnyq | aarau | VD1 | 29.5 | Zwischengerade |
+| ✓ | vnyq | aarau | VD1 | 29.2 | Zwischengerade |
 | ✓ | wvrp | mob__zweisimmen | VC1, VD1 | 23.9 | kreuzt das andere oder biegt von DKW falsch ab |
 | · | wyu2 | region_mob |  | 262.9 | dieser Perron? |
 | · | xke0 | solothurn |  | 123.3 | Zwischengerade, doppelter Abstand |

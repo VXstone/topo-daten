@@ -2,12 +2,12 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 37 Enden ausgerichtet, 9 Enden gekürzt
-index.html 3720 KB, 32 Pläne
+index.html 3721 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
-Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
+Hinweis-Abdeckung: 17/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.0  Gleis nach unten, Knick, über anderen Gleisen nach oben
 ✓ 0fpo solothurn                    G6                         7.0  sauberes Gleis ins Nichts
-· 0k4j region                       -                        201.9  Eppenbergtunnel Weichen/Stummel
+· 0k4j region                       -                        202.0  Eppenbergtunnel Weichen/Stummel
 · 2vxh mob__chamby                  -                        165.3  Perron und Gleis verdreht, Mittelperron?
 ✓ 33fs konolfingen                  A1,MQ                     12.1  Gleis unter Gleis, sehr steil
 · 3ctb mob__montreux                -                        180.3  Knubbel, keine Gegen-S-Kurve
@@ -29,7 +29,7 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · es9y mob__montreux                -                         95.1  Perronnummern braun Meterspur
 · ezxj konolfingen                  -                         80.9  grünes Perron?
 ✓ f3mp olten                        VB1                       36.9  nicht ausgerundeter Knick
-✓ fmlk aarau                        VB1                       30.6  Zwischengeraden
+✓ fmlk aarau                        VB1                       30.5  Zwischengeraden
 · foiy solothurn                    -                        164.8  Gleis nicht mehr lang (Pfeil)
 · fuyq region_vereina               -                        232.6  fettes Gleis endet an Perron/Autoverlad
 · i06s region_mob                   -                        327.4  Symbol Schiebebühne
@@ -43,12 +43,12 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · lhm4 aarau                        -                        120.5  Stummel richtige Seite?
 · lld9 olten                        -                        119.8  Anschlussgleise südlich Olten
 · lotw mob__chamby                  -                         60.4  Pfeil andere Seite, Stumpen am Perron
-✓ mkad aarau                        VD1                       18.6  Meterspur-Perron?
+· mkad aarau                        -                         53.6  Meterspur-Perron?
 · mp8h mob__montreux                -                         90.9  90 Grad?
 · obvp solothurn                    -                        108.0  90 Grad Knick?
 · q31m mob__zweisimmen              -                         53.5  Meterspur an 6/7 nicht angebunden
 · qotw vereina__klosters_platz      -                         83.2  Mittelperron zwischen 2 und 3
-· r9xv aarau                        -                         41.3  Stummel korrekt?
+· r9xv aarau                        -                         41.4  Stummel korrekt?
 · rap4 region_mob                   -                        635.3  Nebengleis nicht fett
 ✓ t6x0 solothurn                    G6,MX                      9.7  Kreuzung in OSM?
 ✓ tnvp konolfingen                  G7,ME                      6.3  Knubbel kurz gerade
@@ -56,26 +56,28 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · u13h mob__zweisimmen              -                         74.0  Stumpen Normalspur?
 · uyue solothurn                    -                        104.5  Perron auf Gleis, gerader Knubbel
 · v2w8 region_mob                   -                        238.7  Riesenabstand Schiebebühne
-✓ vnyq aarau                        VD1                       29.5  Zwischengerade
+✓ vnyq aarau                        VD1                       29.2  Zwischengerade
 ✓ wvrp mob__zweisimmen              VC1,VD1                   23.9  kreuzt das andere oder biegt von DKW falsch ab
 · wyu2 region_mob                   -                        262.9  dieser Perron?
 · xke0 solothurn                    -                        123.3  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 · zcz3 solothurn                    -                         56.8  nicht verbunden
-index.html 3725 KB, 33 Pläne
-Topologie-Inventur: offen 42 (Kreuzungen 20, Gleis auf Gleis 3, Weichen-Orte 0, Fahrwege wie OSM 14, lose Enden 5, Portale 0, Perrons 0), Ausnahmen 1
-index.html 3739 KB, 34 Pläne
+index.html 3728 KB, 33 Pläne
+Topologie-Inventur: offen 41 (Kreuzungen 20, Gleis auf Gleis 3, Weichen-Orte 0, Fahrwege wie OSM 13, lose Enden 5, Portale 0, Perrons 0), Ausnahmen 1
+index.html 3742 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
+region                       veröffentlicht                      1 Stellen  Topologie offen: 3  Zahlen: gleichwertig
 thun                         Archivbeginn (Abnahme 2026-10-15)    2 Stellen  Topologie offen: 2  Zahlen: gleichwertig
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)    1 Stellen  gleichwertig  
 zofingen                     bestätigt 2026-11-08               10 Stellen  gleichwertig  
+aarau                        veröffentlicht                      4 Stellen  vermutlich besser  GG 6→5, VD1 9→8
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  schlechter?  T7 1→2 (Wunsch-Summe +8)
 kerzers                      bestätigt 2026-11-07                1 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 30 Pläne, 8 geändert {'Topologie offen': 2, 'vermutlich besser': 1, 'gleichwertig': 4, 'schlechter?': 1}
+Regression: 30 Pläne, 10 geändert {'Topologie offen': 3, 'vermutlich besser': 2, 'gleichwertig': 4, 'schlechter?': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333

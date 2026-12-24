@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 41 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 40 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 1 (SP3 olten)",
  "seit": "1b419328",
  "geeicht": [
   "GE",
@@ -41,7 +41,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 4,
+   "offen": 3,
    "ungeeicht": 1,
    "falsch": 0
   },
@@ -70,7 +70,7 @@
   }
  },
  "plan_geaendert": {
-  "aarau": false,
+  "aarau": true,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -84,7 +84,7 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
+  "region": true,
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
@@ -102,7 +102,18 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "pin:r9xva9h38qq0t8tavmi0",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel r9xv: Aarau: Stummel korrekt? (Way 1419400916: laut OSM 0,6 m links von Gl. 3, im Plan rechts, weil dort Platz ist – Daniel fragen)",
+   "x": 3341.3,
+   "y": -470.6,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
   {
    "sperre": "SP3",

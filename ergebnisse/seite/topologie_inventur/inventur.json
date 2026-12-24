@@ -1,11 +1,11 @@
 {
- "offen": 42,
+ "offen": 41,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 5,
   "Kreuzungen": 20,
   "Gleis auf Gleis": 3,
-  "Fahrwege wie OSM": 14
+  "Fahrwege wie OSM": 13
  },
  "je_regel": {
   "GE": 5,
@@ -13,13 +13,13 @@
   "GGk": 3,
   "HT2": 8,
   "HT4": 1,
-  "Pin": 5
+  "Pin": 4
  },
  "je_plan": {
   "basel": 24,
   "bern": 10,
   "thun": 2,
-  "region": 5,
+  "region": 4,
   "olten": 1
  },
  "zeilen": [
@@ -32,7 +32,7 @@
    "x": 1790.3,
    "y": 309.2,
    "status": "offen",
-   "nr": 39
+   "nr": 38
   },
   {
    "schluessel": "bern:GE:409:278",
@@ -43,7 +43,7 @@
    "x": 409.2,
    "y": 278.0,
    "status": "offen",
-   "nr": 40
+   "nr": 39
   },
   {
    "schluessel": "bern:GE:470:302",
@@ -54,7 +54,7 @@
    "x": 469.5,
    "y": 302.0,
    "status": "offen",
-   "nr": 41
+   "nr": 40
   },
   {
    "schluessel": "thun:GE:825:434",
@@ -65,7 +65,7 @@
    "x": 824.9,
    "y": 434.0,
    "status": "offen",
-   "nr": 43
+   "nr": 42
   },
   {
    "schluessel": "thun:GE:778:408",
@@ -76,7 +76,7 @@
    "x": 777.6,
    "y": 407.6,
    "status": "offen",
-   "nr": 42
+   "nr": 41
   },
   {
    "schluessel": "basel:GS:2057:237",
@@ -365,7 +365,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 30
+   "nr": 29
   },
   {
    "schluessel": "basel:HT2:1099:382",
@@ -381,7 +381,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 33
+   "nr": 32
   },
   {
    "schluessel": "basel:HT2:1044:478",
@@ -397,7 +397,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 32
+   "nr": 31
   },
   {
    "schluessel": "basel:HT2:934:533",
@@ -413,7 +413,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 31
+   "nr": 30
   },
   {
    "schluessel": "basel:HT2:2111:381",
@@ -429,7 +429,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 34
+   "nr": 33
   },
   {
    "schluessel": "bern:GGk:1271:134",
@@ -471,7 +471,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 35
+   "nr": 34
   },
   {
    "schluessel": "bern:HT2:807:132",
@@ -487,7 +487,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 36
+   "nr": 35
   },
   {
    "schluessel": "bern:HT2:824:206",
@@ -503,7 +503,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 37
+   "nr": 36
   },
   {
    "schluessel": "region:HT4:-16:-191",
@@ -519,7 +519,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 38
+   "nr": 37
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -541,18 +541,6 @@
    "status": "ausnahme",
    "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)",
    "nr": 24
-  },
-  {
-   "schluessel": "pin:r9xva9h38qq0t8tavmi0",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel r9xv: Aarau: Stummel korrekt? (Way 1419400916: laut OSM 0,6 m links von Gl. 3, im Plan rechts, weil dort Platz ist – Daniel fragen)",
-   "x": 3341.3,
-   "y": -470.6,
-   "pin": "r9xva9h38qq0t8tavmi0",
-   "status": "offen",
-   "nr": 29
   },
   {
    "schluessel": "pin:e065",

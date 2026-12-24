@@ -1,6 +1,21 @@
-# Veraltet gegen Code-Stand 67d2c0c
+# Veraltet gegen Code-Stand 807850d
 
+- NEU region_mob: Linien-Region mob, Commit f2c09ed
+- NEU region_vereina: Linien-Region vereina, Commit f2c09ed
+- NEU region_szu: Linien-Region szu, Commit f2c09ed
+- basel: Repo-Bahnhof, Commit bdf2866
+- bern: Repo-Bahnhof, Commit bdf2866
 - thun: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
+- NEU konolfingen: Repo-Bahnhof, Commit bdf2866
+- NEU solothurn: Repo-Bahnhof, Commit bdf2866
 - ins: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
 - kerzers: Referenz (Werkstatt-Datei olten/reg), Commit ed545b6
+- NEU neuchatel: Repo-Bahnhof, Commit bdf2866
 - murten: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
+- NEU mob__chamby: Linien-Region mob, Commit f2c09ed
+- NEU mob__montbovon: Linien-Region mob, Commit f2c09ed
+- NEU mob__montreux: Linien-Region mob, Commit f2c09ed
+- NEU mob__zweisimmen: Linien-Region mob, Commit f2c09ed
+- NEU vereina__klosters_platz: Linien-Region vereina, Commit f2c09ed
+- NEU vereina__sagliains: Linien-Region vereina, Commit f2c09ed
+- NEU szu__zurich_giesshubel: Linien-Region szu, Commit f2c09ed

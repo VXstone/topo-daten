@@ -1,5 +1,5 @@
 {
- "abgedeckt": 18,
+ "abgedeckt": 17,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -42,7 +42,7 @@
    "text": "Eppenbergtunnel Weichen/Stummel",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 201.9,
+   "naechster": 202.0,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -328,7 +328,7 @@
    "regeln": [
     "VB1"
    ],
-   "naechster": 30.6,
+   "naechster": 30.5,
    "naechste_regel": "VB1",
    "plan_da": true
   },
@@ -496,11 +496,9 @@
    "x": 2923.4,
    "y": 391.8,
    "text": "Meterspur-Perron?",
-   "abgedeckt": true,
-   "regeln": [
-    "VD1"
-   ],
-   "naechster": 18.6,
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 53.6,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -560,7 +558,7 @@
    "text": "Stummel korrekt?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 41.3,
+   "naechster": 41.4,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -664,7 +662,7 @@
    "regeln": [
     "VD1"
    ],
-   "naechster": 29.5,
+   "naechster": 29.2,
    "naechste_regel": "VD1",
    "plan_da": true
   },

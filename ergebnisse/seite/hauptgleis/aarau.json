@@ -3,7 +3,7 @@
   "HT1": 3,
   "HT2": 0,
   "HT3": 0,
-  "HT4": 1,
+  "HT4": 0,
   "HT5": 0,
   "HT6": 0,
   "HT7": 0
@@ -11,35 +11,24 @@
  "befunde": [
   {
    "regel": "HT1",
-   "x": 2496.0,
+   "x": 2495.8,
    "y": 290.0,
    "text": "OSM-Weiche 382373779 ohne Abzweig im Plan",
    "osm": 382373779
   },
   {
    "regel": "HT1",
-   "x": 3175.6,
+   "x": 3175.3,
    "y": 314.0,
    "text": "OSM-Weiche 1799626827 ohne Abzweig im Plan",
    "osm": 1799626827
   },
   {
    "regel": "HT1",
-   "x": 2644.9,
+   "x": 2644.7,
    "y": 314.0,
    "text": "OSM-Weiche 10605866262 ohne Abzweig im Plan",
    "osm": 10605866262
-  },
-  {
-   "regel": "HT4",
-   "x": 2478.4,
-   "y": 314.0,
-   "text": "Weiche 13043148474: Äste (Ways 1419400915, 1419400916) im Plan auf der anderen Seite als in OSM",
-   "osm": 13043148474,
-   "ways": [
-    1419400915,
-    1419400916
-   ]
   },
   {
    "regel": "_info",
@@ -54,6 +43,6 @@
   "VA2": 2,
   "VB1": 4,
   "VB2": 1,
-  "VD1": 9
+  "VD1": 8
  }
 }

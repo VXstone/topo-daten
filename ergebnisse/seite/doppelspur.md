@@ -12,7 +12,7 @@
   - HD Doppelspur 109103548/168744376 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (354 m parallel)
   - HD Doppelspur 109103553/588133265 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (176 m parallel)
   - HDz Doppelspur 109103553/902335244 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (51 m parallel), Gleis dazwischen [34013597]
-  - HDz Doppelspur 109103553/1419400915 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (70 m parallel), Gleis dazwischen [1419400916]
+  - HD Doppelspur 109103553/1419400915 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (70 m parallel)
   - HD Doppelspur 168744376/377871836 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (276 m parallel)
   - HD Doppelspur 220130945/1419225677 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (48 m parallel)
   - HD Doppelspur 220130945/538685738 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (385 m parallel)

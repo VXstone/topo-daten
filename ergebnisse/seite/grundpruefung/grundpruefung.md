@@ -4,7 +4,7 @@
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
-| aarau | 0 ↓3 | 6 | · | 1 ↓2 | · | **2** (Basis 1) | 0 ↓5 | 24.0 |
+| aarau | 0 ↓3 | 5 ↓6 | · | 1 ↓2 | · | **2** (Basis 1) | 0 ↓5 | 24.0 |
 | basel | 21 ↓66 | **30** (Basis 21) | 4 ↓17 | 2 ↓20 | · | 4 | 1 ↓13 | 24.0 |
 | bern | 11 ↓15 | **31** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
@@ -39,7 +39,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 - **aarau** GT: 1 → 2
   - 2005.9/398.0: Treppe, Versatz 27.7 px
-  - 3152.9/398.0: Treppe, Versatz 27.7 px
+  - 3152.7/398.0: Treppe, Versatz 27.7 px
 - **basel** GG: 21 → 30
   - 565.5/573.2: zwei Gleise 233 px aufeinander
   - 342.1/658.4: zwei Gleise 22 px aufeinander

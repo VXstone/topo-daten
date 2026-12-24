@@ -145,15 +145,13 @@
     ],
     "parallel_m": 70,
     "ref": "650",
-    "regel": "HDz",
-    "text": "Doppelspur 109103553/1419400915 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (70 m parallel), Gleis dazwischen [1419400916]",
+    "regel": "HD",
+    "text": "Doppelspur 109103553/1419400915 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (70 m parallel)",
     "ways": [
      109103553,
      1419400915
     ],
-    "zwischen": [
-     1419400916
-    ]
+    "zwischen": []
    },
    {
     "ebenen": [
@@ -1154,8 +1152,8 @@
  },
  "zaehlung": {
   "aarau": {
-   "HD": 16,
-   "HDz": 3
+   "HD": 17,
+   "HDz": 2
   },
   "aarburg_oftringen": {
    "HD": 0,
