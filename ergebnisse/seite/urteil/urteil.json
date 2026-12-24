@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 61 (geeicht) + 16 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 33; Sperre SP: 7 (SP2 basel, SP2 bern, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)",
+ "zusammenfassung": "Topologie offen 60 (geeicht) + 17 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 34; Sperre SP: 7 (SP2 basel, SP2 bern, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)",
  "seit": "2c4600e4",
  "geeicht": [
   "GE",
@@ -31,9 +31,9 @@
    "falsch": 2
   },
   "bern": {
-   "offen": 11,
-   "ungeeicht": 0,
-   "falsch": 0
+   "offen": 10,
+   "ungeeicht": 1,
+   "falsch": 1
   },
   "thun": {
    "offen": 2,
@@ -123,9 +123,9 @@
   }
  },
  "plan_geaendert": {
+  "bern": true,
   "basel": true,
   "aarau": true,
-  "bern": true,
   "ins": true,
   "kerzers": false,
   "konolfingen": true,
@@ -153,6 +153,16 @@
  "messlatte": [],
  "neu_falsch": [
   {
+   "schluessel": "bern:GS:1088:600",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 67736439 × 65596800 – Verbindung in OSM an Knoten 794609746, nicht hier",
+   "x": 1087.7,
+   "y": 600.0,
+   "bahnhof": "bern"
+  },
+  {
    "schluessel": "basel:HT2:438:610",
    "plan": "basel",
    "regel": "HT2",
@@ -177,16 +187,6 @@
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [
-  {
-   "schluessel": "bern:PT3:1030:209",
-   "plan": "bern",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 1029.8,
-   "y": 208.7,
-   "bahnhof": null
-  },
   {
    "schluessel": "basel:HT4:480:538",
    "plan": "basel",
@@ -215,6 +215,26 @@
    "text": "Abzweig zur falschen Seite an Weiche 708527455: Way 65596799 liegt im Plan auf der anderen Seite als in OSM",
    "x": 798.9,
    "y": 134.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:783:158",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 65596803/65596812 (in OSM erst über 90 m verbunden)",
+   "x": 782.6,
+   "y": 158.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:777:158",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 380132133 (in OSM erst über 129 m verbunden)",
+   "x": 777.3,
+   "y": 157.6,
    "bahnhof": null
   },
   {
@@ -522,7 +542,7 @@
   {
    "sperre": "SP2",
    "plan": "bern",
-   "text": "HT schlechter als veröffentlicht: HT1 9→11, HT2 7→8"
+   "text": "HT schlechter als veröffentlicht: HT1 9→10, HT2 7→8"
   },
   {
    "sperre": "SP2",

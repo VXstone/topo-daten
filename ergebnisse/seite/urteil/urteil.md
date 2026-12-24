@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 61 (geeicht) + 16 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 33; Sperre SP: 7 (SP2 basel, SP2 bern, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)
+Topologie offen 60 (geeicht) + 17 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 34; Sperre SP: 7 (SP2 basel, SP2 bern, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -8,7 +8,7 @@ Topologie offen 61 (geeicht) + 16 ungeeicht; neu gegen veröffentlicht: 2 falsch
 |---|---|---|
 | SP2 | basel | G0 schlechter als veröffentlicht: GG 30→31 |
 | SP2 | basel | HT schlechter als veröffentlicht: HT1 9→10, HT3 5→6, HT5 337→381 |
-| SP2 | bern | HT schlechter als veröffentlicht: HT1 9→11, HT2 7→8 |
+| SP2 | bern | HT schlechter als veröffentlicht: HT1 9→10, HT2 7→8 |
 | SP2 | mob__montreux | G0 schlechter als veröffentlicht: GG 0→2 |
 | SP2 | mob__zweisimmen | G0 schlechter als veröffentlicht: GT 1→2 |
 | SP2 | region_mob | G0 schlechter als veröffentlicht: GG 4→6, GT 1→2 |
@@ -18,15 +18,17 @@ Topologie offen 61 (geeicht) + 16 ungeeicht; neu gegen veröffentlicht: 2 falsch
 
 | Plan | Bahnhof | Regel | Lage | Text |
 |---|---|---|---|---|
+| bern | bern | GS | 1087.7, 600.0 | Kreuzung ohne OSM-Grund (IDs): Way 67736439 × 65596800 – Verbindung in OSM an Knoten 794609746, nicht hier |
 | basel | basel | HT2 | 438.3, 610.3 | Einmündung ohne OSM-Verbindung: Way 378441265 × 638286113 (in OSM erst über 66 m verbunden) |
 | basel | basel | HT2 | 934.1, 533.1 | Einmündung ohne OSM-Verbindung: Way 179690531 × 638286113 (in OSM erst über 123 m verbunden) |
 
-## Behoben gegen veröffentlicht: 33
+## Behoben gegen veröffentlicht: 34
 
-- bern PT3 (1029.8, 208.7) Portal ohne OSM-Portalstelle
 - basel HT4 (479.9, 538.3) Abzweig zur falschen Seite an Weiche 299590172: Way 1537790492 liegt im Plan auf der anderen Seite als in OSM
 - bern HT4 (676.1, 695.6) Abzweig zur falschen Seite an Weiche 794139930: Way 64686618 liegt im Plan auf der anderen Seite als in OSM
 - bern HT4 (798.9, 134.0) Abzweig zur falschen Seite an Weiche 708527455: Way 65596799 liegt im Plan auf der anderen Seite als in OSM
+- bern HT2 (782.6, 158.0) Einmündung ohne OSM-Verbindung: Way 64686625 × 65596803/65596812 (in OSM erst über 90 m verbunden)
+- bern HT2 (777.3, 157.6) Einmündung ohne OSM-Verbindung: Way 64686625 × 380132133 (in OSM erst über 129 m verbunden)
 - bern HT2 (805.6, 134.0) Einmündung ohne OSM-Verbindung: Way 380132133 × 65596803 (in OSM erst über 73 m verbunden)
 - bern HT5 (621.3, 647.6) Fahrweg falsch an Weiche 793916555: im Plan führt Way 380197605 auf Way 509850956 weiter, in OSM ist der Weich
 - neuchatel HT5 (1089.7, 253.9) Fahrweg falsch an Weiche 631669669: im Plan führt Way 579953619 auf Way 49695773 weiter, in OSM ist der Weiche
@@ -70,7 +72,7 @@ Topologie offen 61 (geeicht) + 16 ungeeicht; neu gegen veröffentlicht: 2 falsch
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 25 | 0 | 2 |
-| bern | 11 | 0 | 0 |
+| bern | 10 | 1 | 1 |
 | region | 9 | 1 | 0 |
 | solothurn | 4 | 0 | 0 |
 | region_mob | 3 | 3 | 0 |

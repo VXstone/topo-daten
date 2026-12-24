@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | basel | **10** (Basis 0) | **17** (Basis 0) | **6** (Basis 0) | **1** (Basis 0) | **381** (Basis 0) | · | · | 415 |
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
-| bern | **11** (Basis 0) | **8** (Basis 0) | · | **1** (Basis 0) | **11** (Basis 0) | · | · | 31 |
+| bern | **10** (Basis 0) | **8** (Basis 0) | · | **1** (Basis 0) | **11** (Basis 0) | · | · | 30 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | aarau | 3 | 0 ↓4 | · | 1 | 0 ↓9 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
@@ -453,7 +453,7 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1659.0/297.2: Fahrweg Gleisende 12303088143 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
   - 1594.6/471.8: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360074 in OSM, fehlt im Plan
   - 1594.8/453.2: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360126 in OSM, fehlt im Plan
-- **bern** HT1: 0 → 11
+- **bern** HT1: 0 → 10
   - 1331.0/719.6: OSM-Weiche 794609741 ohne Abzweig im Plan
   - 757.2/719.6: OSM-Weiche 794139824 ohne Abzweig im Plan
   - 755.2/182.0: OSM-Weiche 794139728 ohne Abzweig im Plan
@@ -463,7 +463,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 998.2/599.6: OSM-Weiche 817895944 ohne Abzweig im Plan
   - 969.9/695.6: OSM-Weiche 800046332 ohne Abzweig im Plan
   - 594.6/455.6: OSM-Weiche 255620564 ohne Abzweig im Plan
-  - 1022.0/599.6: OSM-Weiche 817895813 ohne Abzweig im Plan
   - 970.3/503.6: OSM-Weiche 817895873 ohne Abzweig im Plan
 - **bern** HT2: 0 → 8
   - 791.9/145.7: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung

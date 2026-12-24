@@ -14,19 +14,6 @@
    "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet"
   },
   {
-   "regel": "HT2",
-   "x": 782.6,
-   "y": 158.0,
-   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 65596803/65596812 (in OSM erst über 90 m verbunden)",
-   "ways": [
-    64686625,
-    65596803,
-    65596812
-   ],
-   "stoss": false,
-   "osm_m": 90
-  },
-  {
    "regel": "GF",
    "x": 832.3,
    "y": 206.0,
@@ -37,18 +24,6 @@
    ],
    "stoss": true,
    "osm_m": 170
-  },
-  {
-   "regel": "HT2",
-   "x": 777.3,
-   "y": 157.6,
-   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 380132133 (in OSM erst über 129 m verbunden)",
-   "ways": [
-    64686625,
-    380132133
-   ],
-   "stoss": false,
-   "osm_m": 129
   },
   {
    "regel": "GF",
@@ -85,18 +60,6 @@
    ],
    "stoss": true,
    "osm_m": 93
-  },
-  {
-   "regel": "GF",
-   "x": 811.3,
-   "y": 302.0,
-   "text": "Stoss ohne OSM-Verbindung: Way 65596822 × 65790689 (in OSM erst über 75 m verbunden)",
-   "ways": [
-    65596822,
-    65790689
-   ],
-   "stoss": true,
-   "osm_m": 75
   },
   {
    "regel": "HT2",
@@ -138,10 +101,9 @@
    "regel": "HT2",
    "x": 824.5,
    "y": 206.0,
-   "text": "Einmündung ohne OSM-Verbindung: Way 64686676 × 65596818/739839091 (in OSM erst über 170 m verbunden)",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686676 × 739839091 (in OSM erst über 170 m verbunden)",
    "ways": [
     64686676,
-    65596818,
     739839091
    ],
    "stoss": false,

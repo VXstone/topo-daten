@@ -5,17 +5,17 @@
    "stelle": 794609644,
    "name": [],
    "ort": [
-    1072.0,
-    110.0
+    1003.0,
+    206.0
    ],
-   "orte": 7,
+   "orte": 9,
    "portale": [
     0,
     1,
     2,
     3,
     4,
-    5
+    6
    ],
    "laenge": 47,
    "gruppen": [
@@ -34,7 +34,7 @@
    ],
    "orte": 1,
    "portale": [
-    6
+    7
    ],
    "laenge": 223,
    "gruppen": [
@@ -50,7 +50,7 @@
    ],
    "orte": 1,
    "portale": [
-    7
+    8
    ],
    "laenge": 223,
    "gruppen": [
@@ -58,6 +58,13 @@
    ]
   }
  ],
- "portale": 8,
- "befunde": []
+ "portale": 9,
+ "befunde": [
+  {
+   "regel": "PT3",
+   "x": 1029.8,
+   "y": 208.7,
+   "text": "Portal ohne OSM-Portalstelle"
+  }
+ ]
 }

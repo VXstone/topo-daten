@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | aarau | 0 ↓3 | 6 | · | 1 ↓2 | · | **2** (Basis 1) | 0 ↓5 | 24.0 |
 | basel | 20 ↓66 | **31** (Basis 21) | 4 ↓17 | 2 ↓20 | · | 3 ↓4 | 1 ↓13 | 24.0 |
-| bern | 11 ↓15 | **32** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
+| bern | 11 ↓15 | **31** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
 | ins | · | · | 1 | · | · | · | · | 24.0 |
@@ -72,7 +72,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 581.1/533.2: zwei Gleise 206 px aufeinander
   - 1902.3/334.7: zwei Gleise 107 px aufeinander
   - 2108.5/331.6: zwei Gleise 96 px aufeinander
-- **bern** GG: 25 → 32
+- **bern** GG: 25 → 31
   - 574.3/647.6: zwei Gleise 16 px aufeinander
   - 779.3/182.0: zwei Gleise 48 px aufeinander
   - 688.6/182.0: zwei Gleise 14 px aufeinander
@@ -93,7 +93,6 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 262.6/455.6: zwei Gleise 68 px aufeinander
   - 1122.9/539.6: zwei Gleise 83 px aufeinander
   - 1586.8/575.6: zwei Gleise 66 px aufeinander
-  - 1045.0/599.6: zwei Gleise 80 px aufeinander
   - 1790.5/551.5: zwei Gleise 12 px aufeinander
   - 642.5/671.6: zwei Gleise 17 px aufeinander
   - 1311.6/302.0: zwei Gleise 36 px aufeinander

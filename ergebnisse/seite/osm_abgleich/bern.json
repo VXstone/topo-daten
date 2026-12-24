@@ -142,13 +142,6 @@
 },
 {
 "regel": "VB1",
-"x": 1022.0,
-"y": 599.6,
-"text": "OSM-Weiche 817895813 ohne Abzweig im Plan",
-"osm": 817895813
-},
-{
-"regel": "VB1",
 "x": 970.3,
 "y": 503.6,
 "text": "OSM-Weiche 817895873 ohne Abzweig im Plan",
@@ -266,12 +259,15 @@
 65596797,
 65596819,
 65596821,
+67736429,
 176625510,
 183998871,
 183998873,
 318715163,
+509850954,
 884583189,
-884583190
+884583190,
+1115503300
 ],
 "farben": [
 "gruen"
@@ -512,9 +508,9 @@
 },
 {
 "regel": "VD1",
-"x": 1045.0,
+"x": 1013.6,
 "y": 599.6,
-"text": "zwei Gleise 80 px aufeinander"
+"text": "zwei Gleise 17 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -569,6 +565,12 @@
 "x": 1096.0,
 "y": 586.1,
 "text": "zwei Gleise 24 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 1053.2,
+"y": 599.6,
+"text": "zwei Gleise 63 px aufeinander"
 }
 ],
 "info": {
