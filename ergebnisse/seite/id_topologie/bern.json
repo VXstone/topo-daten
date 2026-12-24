@@ -14,19 +14,6 @@
    "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet"
   },
   {
-   "regel": "HT4",
-   "x": 676.1,
-   "y": 695.6,
-   "text": "Abzweig zur falschen Seite an Weiche 794139930: Way 64686618 liegt im Plan auf der anderen Seite als in OSM",
-   "weichen": [
-    794139930
-   ],
-   "ways": [
-    64686618,
-    380130852
-   ]
-  },
-  {
    "regel": "HT2",
    "x": 782.6,
    "y": 158.0,
@@ -43,38 +30,13 @@
    "regel": "GF",
    "x": 832.3,
    "y": 206.0,
-   "text": "Stoss ohne OSM-Verbindung: Way 64686676 × 739839091 (in OSM erst über 170 m verbunden)",
+   "text": "Stoss ohne OSM-Verbindung: Way 64686676 × 67736435 (in OSM erst über 170 m verbunden)",
    "ways": [
     64686676,
-    739839091
+    67736435
    ],
    "stoss": true,
    "osm_m": 170
-  },
-  {
-   "regel": "HT4",
-   "x": 798.9,
-   "y": 134.0,
-   "text": "Abzweig zur falschen Seite an Weiche 708527455: Way 65596799 liegt im Plan auf der anderen Seite als in OSM",
-   "weichen": [
-    708527455
-   ],
-   "ways": [
-    65596799,
-    380132133
-   ]
-  },
-  {
-   "regel": "GF",
-   "x": 1276.1,
-   "y": 575.6,
-   "text": "Stoss ohne OSM-Verbindung: Way 884583189 × 64778454 (in OSM erst über 84 m verbunden)",
-   "ways": [
-    64778454,
-    884583189
-   ],
-   "stoss": true,
-   "osm_m": 84
   },
   {
    "regel": "HT2",
@@ -87,6 +49,18 @@
    ],
    "stoss": false,
    "osm_m": 129
+  },
+  {
+   "regel": "GF",
+   "x": 1276.1,
+   "y": 575.6,
+   "text": "Stoss ohne OSM-Verbindung: Way 64778454 × 884583189 (in OSM erst über 84 m verbunden)",
+   "ways": [
+    64778454,
+    884583189
+   ],
+   "stoss": true,
+   "osm_m": 84
   },
   {
    "regel": "HT2",
@@ -123,31 +97,6 @@
    ],
    "stoss": true,
    "osm_m": 75
-  },
-  {
-   "regel": "HT2",
-   "x": 805.6,
-   "y": 134.0,
-   "text": "Einmündung ohne OSM-Verbindung: Way 380132133 × 65596803 (in OSM erst über 73 m verbunden)",
-   "ways": [
-    65596803,
-    380132133
-   ],
-   "stoss": false,
-   "osm_m": 73
-  },
-  {
-   "regel": "HT5",
-   "x": 621.3,
-   "y": 647.6,
-   "text": "Fahrweg falsch an Weiche 793916555: im Plan führt Way 380197605 auf Way 509850956 weiter, in OSM ist der Weichenanfang Way 378143244",
-   "weichen": [
-    793916555
-   ],
-   "ways": [
-    380197605,
-    509850956
-   ]
   },
   {
    "regel": "HT2",

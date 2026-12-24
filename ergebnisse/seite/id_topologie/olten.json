@@ -3,18 +3,6 @@
  "befunde": [
   {
    "regel": "GF",
-   "x": 1383.3,
-   "y": 182.0,
-   "text": "Stoss ohne OSM-Verbindung: Way 692444534 × 692444531 (in OSM erst über 66 m verbunden)",
-   "ways": [
-    692444531,
-    692444534
-   ],
-   "stoss": true,
-   "osm_m": 66
-  },
-  {
-   "regel": "GF",
    "x": 1105.6,
    "y": 278.0,
    "text": "Stoss ohne OSM-Verbindung: Way 50062969/195008186/230265770/692444537/702696954/1331908788 × 884583191 (in OSM erst über 100 m verbunden)",
@@ -29,59 +17,6 @@
    ],
    "stoss": true,
    "osm_m": 100
-  },
-  {
-   "regel": "GF",
-   "x": 1628.0,
-   "y": 374.0,
-   "text": "Stoss ohne OSM-Verbindung: Way 10057037/48647120/48647165/181147972/1332412905/1525494919 × 136910783 (in OSM erst über 206 m verbunden)",
-   "ways": [
-    10057037,
-    48647120,
-    48647165,
-    136910783,
-    181147972,
-    1332412905,
-    1525494919
-   ],
-   "stoss": true,
-   "osm_m": 206
-  },
-  {
-   "regel": "HT1",
-   "x": 431.0,
-   "y": 350.0,
-   "text": "OSM-Weiche 635800896: alle Äste gezeichnet, im Plan keine Abzweigung",
-   "weichen": [
-    635800896
-   ]
-  },
-  {
-   "regel": "HT1",
-   "x": 888.0,
-   "y": 206.0,
-   "text": "OSM-Weiche 635801508: alle Äste gezeichnet, im Plan keine Abzweigung",
-   "weichen": [
-    635801508
-   ]
-  },
-  {
-   "regel": "HT1",
-   "x": 884.0,
-   "y": 206.0,
-   "text": "OSM-Weiche 2068970968: alle Äste gezeichnet, im Plan keine Abzweigung",
-   "weichen": [
-    2068970968
-   ]
-  },
-  {
-   "regel": "HT1",
-   "x": 1117.0,
-   "y": 206.0,
-   "text": "OSM-Weiche 2696673789: alle Äste gezeichnet, im Plan keine Abzweigung",
-   "weichen": [
-    2696673789
-   ]
   }
  ]
 }

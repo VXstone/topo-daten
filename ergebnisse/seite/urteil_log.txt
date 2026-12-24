@@ -1,2 +1,10 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 79 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
+Urteil AS: NICHT veröffentlichbar – Topologie offen 61 (geeicht) + 16 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 33; Sperre SP: 7 (SP2 basel, SP2 bern, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)
+SPERRE SP2 basel G0 schlechter als veröffentlicht: GG 30→31
+SPERRE SP2 basel HT schlechter als veröffentlicht: HT1 9→10, HT3 5→6, HT5 337→381
+SPERRE SP2 bern HT schlechter als veröffentlicht: HT1 9→11, HT2 7→8
+SPERRE SP2 mob__montreux G0 schlechter als veröffentlicht: GG 0→2
+SPERRE SP2 mob__zweisimmen G0 schlechter als veröffentlicht: GT 1→2
+SPERRE SP2 region_mob G0 schlechter als veröffentlicht: GG 4→6, GT 1→2
 SPERRE SP3 olten Handlinien gezeichnet 97→98
+FALSCH basel HT2 basel 438.3 610.3 Einmündung ohne OSM-Verbindung: Way 378441265 × 638286113 (in OSM erst über 66 m verbunden)
+FALSCH basel HT2 basel 934.1 533.1 Einmündung ohne OSM-Verbindung: Way 179690531 × 638286113 (in OSM erst über 123 m verbunden)

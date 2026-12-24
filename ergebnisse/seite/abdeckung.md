@@ -1,4 +1,4 @@
-# Hinweis-Abdeckung 18/57
+# Hinweis-Abdeckung 20/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
@@ -8,9 +8,9 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
 | · | 0k4j | region |  | 201.9 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
-| ✓ | 33fs | konolfingen | MQ | 15.5 | Gleis unter Gleis, sehr steil |
+| ✓ | 33fs | konolfingen | A1, MQ | 12.1 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 180.3 | Knubbel, keine Gegen-S-Kurve |
-| ✓ | 3d6h | konolfingen | ME | 24.6 | Abstellgleise über Streckengleise |
+| ✓ | 3d6h | konolfingen | G7, ME | 24.6 | Abstellgleise über Streckengleise |
 | · | 3za5 | region |  | 42.2 | 90 Grad, statt 2 Weichen nur eine |
 | · | 4xdm | region |  | 63.8 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MF | 13.8 | Perron zwischen 4 und 3 |
@@ -20,7 +20,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | 8bce | konolfingen |  | 76.2 | Gleise hin und her, Pfeile retour |
 | ✓ | 8gyi | mob__montreux | G6 | 33.5 | Knick vor Tunnelportal |
 | ✓ | afkt | mob__montreux | MF | 35.8 | Mindestabstand |
-| · | b3j5 | mob__zweisimmen |  | 44.5 | DKW? |
+| ✓ | b3j5 | mob__zweisimmen | MQ | 38.4 | DKW? |
 | · | bhlv | aarau |  | 149.2 | 4/5 Hauptachsen gerade |
 | ✓ | ce8r | solothurn | G6 | 5.0 | 90 Grad |
 | · | cw2j | aarau |  | 255.8 | Tunnel nur ein Gleis unter den anderen durch |
@@ -31,15 +31,15 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | fmlk | aarau | VB1 | 30.6 | Zwischengeraden |
 | · | foiy | solothurn |  | 119.4 | Gleis nicht mehr lang (Pfeil) |
 | · | fuyq | region_vereina |  | 232.6 | fettes Gleis endet an Perron/Autoverlad |
-| · | i06s | region_mob |  | 328.1 | Symbol Schiebebühne |
+| · | i06s | region_mob |  | 327.4 | Symbol Schiebebühne |
 | · | j57v | region |  | 52.7 | Knubbel vom geraden Strang |
 | · | jbs1 | region |  | 62.8 | fehlen Weichen |
 | · | jxpf | region_vereina |  | 194.3 | S-Kurve Klosters |
-| · | jy8r | mob__zweisimmen |  | 96.1 | Zwischengerade? |
-| · | k4qi | region_mob |  | 175.1 | Stumpen? |
+| ✓ | jy8r | mob__zweisimmen | MQ | 38.7 | Zwischengerade? |
+| · | k4qi | region_mob |  | 174.8 | Stumpen? |
 | · | ldor | aarau |  | 84.1 | was ist das für ein Gleis |
 | · | ldwo | mob__zweisimmen |  | 65.8 | Versatz? |
-| · | lhm4 | aarau |  | 90.2 | Stummel richtige Seite? |
+| · | lhm4 | aarau |  | 120.5 | Stummel richtige Seite? |
 | · | lld9 | olten |  | 119.8 | Anschlussgleise südlich Olten |
 | · | lotw | mob__chamby |  | 60.4 | Pfeil andere Seite, Stumpen am Perron |
 | ✓ | mkad | aarau | VD1 | 18.6 | Meterspur-Perron? |
@@ -48,16 +48,16 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | q31m | mob__zweisimmen |  | 53.5 | Meterspur an 6/7 nicht angebunden |
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
 | · | r9xv | aarau |  | 41.3 | Stummel korrekt? |
-| · | rap4 | region_mob |  | 635.2 | Nebengleis nicht fett |
+| · | rap4 | region_mob |  | 635.3 | Nebengleis nicht fett |
 | ✓ | t6x0 | solothurn | G6, MX | 9.7 | Kreuzung in OSM? |
-| ✓ | tnvp | konolfingen | ME | 6.3 | Knubbel kurz gerade |
+| ✓ | tnvp | konolfingen | G7, ME | 6.3 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 55.3 | DKW? |
 | · | u13h | mob__zweisimmen |  | 74.0 | Stumpen Normalspur? |
 | · | uyue | solothurn |  | 55.6 | Perron auf Gleis, gerader Knubbel |
-| · | v2w8 | region_mob |  | 238.9 | Riesenabstand Schiebebühne |
+| · | v2w8 | region_mob |  | 238.7 | Riesenabstand Schiebebühne |
 | ✓ | vnyq | aarau | VD1 | 29.5 | Zwischengerade |
-| ✓ | wvrp | mob__zweisimmen | VD1 | 23.9 | kreuzt das andere oder biegt von DKW falsch ab |
-| · | wyu2 | region_mob |  | 263.1 | dieser Perron? |
+| ✓ | wvrp | mob__zweisimmen | VC1, VD1 | 23.9 | kreuzt das andere oder biegt von DKW falsch ab |
+| · | wyu2 | region_mob |  | 262.9 | dieser Perron? |
 | · | xke0 | solothurn |  | 135.5 | Zwischengerade, doppelter Abstand |
 | · | z6f2 | konolfingen |  | 67.8 | DKW? |
 | ✓ | zcz3 | solothurn | MQ | 26.8 | nicht verbunden |

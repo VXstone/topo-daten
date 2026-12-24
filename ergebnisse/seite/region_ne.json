@@ -17,7 +17,7 @@
     "topo_E": 0,
     "topo_F": 0,
     "netz_T10": 1,
-    "boegen_pax": 10,
+    "boegen_pax": 11,
     "boegen_alle": 18,
     "randabstand": 0
    }
@@ -178,7 +178,7 @@
     "topo_E": 0,
     "topo_F": 0,
     "boegen_pax": 0,
-    "boegen_alle": 12,
+    "boegen_alle": 10,
     "randabstand": 0
    }
   },
@@ -573,7 +573,7 @@
     "topo_E": 0,
     "topo_F": 0,
     "boegen_pax": 4,
-    "boegen_alle": 12,
+    "boegen_alle": 10,
     "randabstand": 0
    }
   },
@@ -763,9 +763,7 @@
    "optionen": [],
    "plan_geaendert": true,
    "bare_geaendert": true,
-   "netz": {
-    "T10": 1
-   },
+   "netz": {},
    "topologie": "{'F': 2}",
    "qualitaet": {
     "topo_A": 0,
@@ -774,8 +772,7 @@
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 2,
-    "netz_T10": 1,
-    "boegen_pax": 2,
+    "boegen_pax": 4,
     "boegen_alle": 12,
     "randabstand": 0
    }
@@ -835,7 +832,7 @@
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 0,
-    "boegen_pax": 2,
+    "boegen_pax": 4,
     "boegen_alle": 8,
     "randabstand": 0
    }
@@ -895,7 +892,7 @@
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 0,
-    "boegen_pax": 2,
+    "boegen_pax": 4,
     "boegen_alle": 4,
     "randabstand": 0
    }
@@ -1081,7 +1078,7 @@
     "topo_E": 0,
     "topo_F": 0,
     "boegen_pax": 4,
-    "boegen_alle": 9,
+    "boegen_alle": 8,
     "randabstand": 0
    }
   },
@@ -1121,12 +1118,12 @@
  },
  "region": {
   "ok": true,
-  "log": "Knoten: Counter({'spurplan': 57, 'exit': 9}) Kanten: 66\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 7 Knotenbahnhöfe aus der Achse gedreht\n  Lage Ketten: 18 Ketten, 18 Knoten, 48 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 0\nF11 quer ausgerichtet: {'Gampelen': 5.0, 'Zihlbrücke': 5.0, 'Marin-Epagnier': 5.0, 'Saint Blaise-Lac': 5.0, 'Auvernier': -5.0, 'Saint-Blaise CFF': 5.0, 'Cornaux': 5.0, 'Cressier': 5.0, 'Le Landeron': 5.0, 'La Neuveville': 5.0, 'Ligerz': 5.0, 'Twann': 5.0, 'Tüscherz': 5.0, 'Sugiez': -1.6}\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 6\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 0\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\nok 7174 6145\n",
+  "log": "Knoten: Counter({'spurplan': 57, 'exit': 9}) Kanten: 66\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 7 Knotenbahnhöfe aus der Achse gedreht\n  Lage Ketten: 18 Ketten, 18 Knoten, 48 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 0\nF11 quer ausgerichtet: {'Gampelen': 5.0, 'Zihlbrücke': 5.0, 'Marin-Epagnier': 5.0, 'Saint Blaise-Lac': 5.0, 'Auvernier': 5.0, 'Saint-Blaise CFF': 5.0, 'Cornaux': 5.0, 'Cressier': 5.0, 'Le Landeron': 5.0, 'La Neuveville': 5.0, 'Ligerz': 5.0, 'Twann': 5.0, 'Tüscherz': 5.0, 'Sugiez': -1.6}\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 6\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 0\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\nok 7174 6181\n",
   "geaendert": true,
-  "pruefung": "Knoten: Counter({'spurplan': 57, 'exit': 9}) Kanten: 66\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 7 Knotenbahnhöfe aus der Achse gedreht\n  Lage Ketten: 18 Ketten, 18 Knoten, 48 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 0\nF11 quer ausgerichtet: {'Gampelen': 5.0, 'Zihlbrücke': 5.0, 'Marin-Epagnier': 5.0, 'Saint Blaise-Lac': 5.0, 'Auvernier': -5.0, 'Saint-Blaise CFF': 5.0, 'Cornaux': 5.0, 'Cressier': 5.0, 'Le Landeron': 5.0, 'La Neuveville': 5.0, 'Ligerz': 5.0, 'Twann': 5.0, 'Tüscherz': 5.0, 'Sugiez': -1.6}\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 6\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 0\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\nok 7174 6145\n\n== Topologie Region (T1–T6) ==\n  keine Befunde\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  → 0 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Neuchâtel liegt 5.6 km südlich von Les Hauts-Geneveys, im Plan darüber\n  → 1 Befunde\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  → 0 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 56 von 57 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Neuchâtel – Neuchâtel Vauseyon: 1012 m ab Neuchâtel: Spurwechsel (Way 580054970, crossover) nicht im Plan\n  → 2 Befunde\n",
+  "pruefung": "Knoten: Counter({'spurplan': 57, 'exit': 9}) Kanten: 66\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 7 Knotenbahnhöfe aus der Achse gedreht\n  Lage Ketten: 18 Ketten, 18 Knoten, 48 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 0\nF11 quer ausgerichtet: {'Gampelen': 5.0, 'Zihlbrücke': 5.0, 'Marin-Epagnier': 5.0, 'Saint Blaise-Lac': 5.0, 'Auvernier': 5.0, 'Saint-Blaise CFF': 5.0, 'Cornaux': 5.0, 'Cressier': 5.0, 'Le Landeron': 5.0, 'La Neuveville': 5.0, 'Ligerz': 5.0, 'Twann': 5.0, 'Tüscherz': 5.0, 'Sugiez': -1.6}\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 6\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 0\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\nok 7174 6181\n\n== Topologie Region (T1–T6) ==\n  keine Befunde\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  → 0 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Neuchâtel liegt 5.6 km südlich von Les Hauts-Geneveys, im Plan darüber\n  → 1 Befunde\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  → 0 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 56 von 57 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Neuchâtel – Neuchâtel Vauseyon: 1012 m ab Neuchâtel: Spurwechsel (Way 580054970, crossover) nicht im Plan\n  → 2 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg",
-   "achse": 10.112910812135002,
+   "achse": 10.086326138399238,
    "befunde": []
   },
   "topologie_register": "Topologie-Register region_ne: 562 Weichen, Orte {'plan': 224, 'strecke': 5}, Stellen offen 0 (Counter())"
@@ -1159,7 +1156,7 @@
    "topo_E": 0,
    "topo_F": 0,
    "netz_T10": 1,
-   "boegen_pax": 10,
+   "boegen_pax": 11,
    "boegen_alle": 18,
    "randabstand": 0
   },
@@ -1251,7 +1248,7 @@
    "topo_E": 0,
    "topo_F": 0,
    "boegen_pax": 0,
-   "boegen_alle": 12,
+   "boegen_alle": 10,
    "randabstand": 0
   },
   "bern_brunnen_westside": {
@@ -1472,7 +1469,7 @@
    "topo_E": 0,
    "topo_F": 0,
    "boegen_pax": 4,
-   "boegen_alle": 12,
+   "boegen_alle": 10,
    "randabstand": 0
   },
   "la_neuveville": {
@@ -1583,8 +1580,7 @@
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 2,
-   "netz_T10": 1,
-   "boegen_pax": 2,
+   "boegen_pax": 4,
    "boegen_alle": 12,
    "randabstand": 0
   },
@@ -1618,7 +1614,7 @@
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 0,
-   "boegen_pax": 2,
+   "boegen_pax": 4,
    "boegen_alle": 8,
    "randabstand": 0
   },
@@ -1652,7 +1648,7 @@
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 0,
-   "boegen_pax": 2,
+   "boegen_pax": 4,
    "boegen_alle": 4,
    "randabstand": 0
   },
@@ -1757,7 +1753,7 @@
    "topo_E": 0,
    "topo_F": 0,
    "boegen_pax": 4,
-   "boegen_alle": 9,
+   "boegen_alle": 8,
    "randabstand": 0
   },
   "murten": {
@@ -1852,7 +1848,7 @@
   "ins": {
    "status": "schlechter",
    "schlechter": {
-    "boegen_pax": 2
+    "boegen_pax": 3
    },
    "besser": {
     "boegen_alle": -1,

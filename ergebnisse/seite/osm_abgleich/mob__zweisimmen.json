@@ -56,6 +56,22 @@
 ]
 },
 {
+"regel": "VC1",
+"x": 370.4,
+"y": 182.0,
+"text": "Gleis (Way 154217596) im Plan an Knoten 1667842055 angebunden, in OSM nicht",
+"osm": 1667842055,
+"ways": [
+154217596,
+200986825,
+548732851,
+548732852,
+548740275,
+959792635,
+959792638
+]
+},
+{
 "regel": "VD1",
 "x": 490.2,
 "y": 400.4,
@@ -100,7 +116,7 @@
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 60,
+"gleise": 57,
 "knoten_plan": 24,
 "dkw_plan": 2,
 "knoten_osm": 29,

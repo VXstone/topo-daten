@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 79 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 61 (geeicht) + 16 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 33; Sperre SP: 7 (SP2 basel, SP2 bern, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)",
  "seit": "2c4600e4",
  "geeicht": [
   "GE",
@@ -26,13 +26,13 @@
  ],
  "je_plan": {
   "basel": {
-   "offen": 23,
-   "ungeeicht": 1,
-   "falsch": 0
+   "offen": 25,
+   "ungeeicht": 0,
+   "falsch": 2
   },
   "bern": {
-   "offen": 13,
-   "ungeeicht": 3,
+   "offen": 11,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "thun": {
@@ -40,14 +40,9 @@
    "ungeeicht": 0,
    "falsch": 0
   },
-  "olten": {
-   "offen": 5,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
   "region": {
-   "offen": 15,
-   "ungeeicht": 2,
+   "offen": 9,
+   "ungeeicht": 1,
    "falsch": 0
   },
   "region_ne": {
@@ -56,32 +51,27 @@
    "falsch": 0
   },
   "solothurn": {
-   "offen": 5,
+   "offen": 4,
    "ungeeicht": 0,
    "falsch": 0
   },
   "szu__zurich_giesshubel": {
-   "offen": 3,
+   "offen": 2,
    "ungeeicht": 0,
    "falsch": 0
   },
-  "zofingen": {
-   "offen": 0,
-   "ungeeicht": 1,
-   "falsch": 0
-  },
   "aarau": {
-   "offen": 1,
+   "offen": 0,
    "ungeeicht": 2,
    "falsch": 0
   },
   "region_mob": {
-   "offen": 6,
+   "offen": 3,
    "ungeeicht": 3,
    "falsch": 0
   },
   "region_vereina": {
-   "offen": 1,
+   "offen": 0,
    "ungeeicht": 1,
    "falsch": 0
   },
@@ -100,21 +90,13 @@
    "ungeeicht": 0,
    "falsch": 0
   },
-  "konolfingen": {
+  "olten": {
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
   }
  },
  "abgenommen": {
-  "concise": {
-   "am": "2026-10-20T11:39:07.938Z",
-   "offen": 1,
-   "je_plan": {
-    "region_ne": 1
-   },
-   "falsch": []
-  },
   "cornaux": {
    "am": "2026-10-15T18:41:03.346Z",
    "offen": 1,
@@ -141,34 +123,120 @@
   }
  },
  "plan_geaendert": {
-  "aarau": false,
-  "basel": false,
-  "bern": false,
-  "ins": false,
+  "basel": true,
+  "aarau": true,
+  "bern": true,
+  "ins": true,
   "kerzers": false,
-  "konolfingen": false,
-  "mob__chamby": false,
+  "konolfingen": true,
+  "mob__chamby": true,
   "mob__montbovon": false,
-  "mob__montreux": false,
-  "mob__zweisimmen": false,
+  "mob__montreux": true,
+  "mob__zweisimmen": true,
   "murten": false,
-  "neuchatel": false,
+  "neuchatel": true,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
-  "region_mob": false,
-  "region_ne": false,
-  "region_szu": false,
-  "region_vereina": false,
+  "region": true,
+  "region_mob": true,
+  "region_ne": true,
+  "region_szu": true,
+  "region_vereina": true,
   "rothrist": false,
-  "solothurn": false,
-  "szu__zurich_giesshubel": false,
+  "solothurn": true,
+  "szu__zurich_giesshubel": true,
   "thun": false,
-  "vereina__klosters_platz": false,
+  "vereina__klosters_platz": true,
   "vereina__sagliains": false,
   "zofingen": false
  },
- "messlatte": [
+ "messlatte": [],
+ "neu_falsch": [
+  {
+   "schluessel": "basel:HT2:438:610",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 378441265 × 638286113 (in OSM erst über 66 m verbunden)",
+   "x": 438.3,
+   "y": 610.3,
+   "bahnhof": "basel"
+  },
+  {
+   "schluessel": "basel:HT2:934:533",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 179690531 × 638286113 (in OSM erst über 123 m verbunden)",
+   "x": 934.1,
+   "y": 533.1,
+   "bahnhof": "basel"
+  }
+ ],
+ "neu_gemessen": [],
+ "neu_ungeeicht": [],
+ "neu_pins": [],
+ "behoben": [
+  {
+   "schluessel": "bern:PT3:1030:209",
+   "plan": "bern",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 1029.8,
+   "y": 208.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:HT4:480:538",
+   "plan": "basel",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 299590172: Way 1537790492 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 479.9,
+   "y": 538.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT4:676:696",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 794139930: Way 64686618 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 676.1,
+   "y": 695.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT4:799:134",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 708527455: Way 65596799 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 798.9,
+   "y": 134.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:806:134",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 380132133 × 65596803 (in OSM erst über 73 m verbunden)",
+   "x": 805.6,
+   "y": 134.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT5:621:648",
+   "plan": "bern",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 793916555: im Plan führt Way 380197605 auf Way 509850956 weiter, in OSM ist der Weichenanfang Way 378143244",
+   "x": 621.3,
+   "y": 647.6,
+   "bahnhof": null
+  },
   {
    "schluessel": "neuchatel:HT5:1090:254",
    "plan": "neuchatel",
@@ -177,7 +245,87 @@
    "text": "Fahrweg falsch an Weiche 631669669: im Plan führt Way 579953619 auf Way 49695773 weiter, in OSM ist der Weichenanfang Way 1222936424",
    "x": 1089.7,
    "y": 253.9,
-   "bahnhof": "neuchatel"
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:HT1:431:350",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 635800896: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 431.0,
+   "y": 350.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:HT1:888:206",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 635801508: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 888.0,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:HT1:884:206",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 2068970968: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 884.0,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:HT1:1117:206",
+   "plan": "olten",
+   "regel": "HT1",
+   "art": "Fahrwege wie OSM",
+   "text": "OSM-Weiche 2696673789: alle Äste gezeichnet, im Plan keine Abzweigung",
+   "x": 1117.0,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT4:24:150",
+   "plan": "region",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 635801267: Way 196578227 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 24.4,
+   "y": 150.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT2:14:416",
+   "plan": "region",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 137216810 × 230265767/396181909 (in OSM erst über 163 m verbunden)",
+   "x": 14.3,
+   "y": 416.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT2:161:-258",
+   "plan": "region",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 50062999 × 48647222/62311064/62311066/62311069/62311077/62311083/62311099/195008185/195008186/195008187/679251542/679251561/679257074/679257075/702696959/1003002464",
+   "x": 161.0,
+   "y": -257.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT2:-128:759",
+   "plan": "region",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 195005892 × 640954958 (in OSM erst über 478 m verbunden)",
+   "x": -128.0,
+   "y": 759.3,
+   "bahnhof": null
   },
   {
    "schluessel": "region:HT5:-15:-796",
@@ -187,7 +335,7 @@
    "text": "Fahrweg falsch an Weiche 12328327452: im Plan führt Way 1332575178 auf Way 181147015 weiter, in OSM ist der Weichenanfang Way 1332575185",
    "x": -15.4,
    "y": -795.8,
-   "bahnhof": "tecknau"
+   "bahnhof": null
   },
   {
    "schluessel": "region_ne:HT3:-2436:1560",
@@ -197,7 +345,7 @@
    "text": "Gleis an falscher Weiche: Way 684645116 hängt im Plan an Weiche 1951569819, in OSM an 1951569814",
    "x": -2435.6,
    "y": 1559.5,
-   "bahnhof": "gorgier_saint_aubin"
+   "bahnhof": null
   },
   {
    "schluessel": "region_ne:HT5:-2206:1272",
@@ -207,7 +355,7 @@
    "text": "Fahrweg falsch an Weiche 434342847: im Plan führt Way 49168394 auf Way 37277980 weiter, in OSM ist der Weichenanfang Way 684421186",
    "x": -2205.6,
    "y": 1271.9,
-   "bahnhof": "bevaix"
+   "bahnhof": null
   },
   {
    "schluessel": "region_ne:HT5:1874:-872",
@@ -217,7 +365,17 @@
    "text": "Fahrweg falsch an Weiche 29383771: im Plan führt Way 380268817 auf Way 413135398 weiter, in OSM ist der Weichenanfang Way 1041953927",
    "x": 1873.7,
    "y": -871.5,
-   "bahnhof": "muntschemier"
+   "bahnhof": null
+  },
+  {
+   "schluessel": "zofingen:HT4:344:132",
+   "plan": "zofingen",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 2055859622: Way 195100348 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 343.8,
+   "y": 132.5,
+   "bahnhof": null
   },
   {
    "schluessel": "zofingen:HT2:396:157",
@@ -227,7 +385,7 @@
    "text": "Einmündung ohne OSM-Verbindung: Way 195101325 × 195100773 (in OSM erst über 60 m verbunden)",
    "x": 395.8,
    "y": 157.1,
-   "bahnhof": "zofingen"
+   "bahnhof": null
   },
   {
    "schluessel": "zofingen:HT5:396:157",
@@ -237,15 +395,150 @@
    "text": "Fahrweg falsch an Weiche 2055879903: im Plan führt Way 902335243 auf Way 195100773 weiter, in OSM ist der Weichenanfang Way 195098191",
    "x": 395.8,
    "y": 157.1,
-   "bahnhof": "zofingen"
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:lhm4v13k2f7vl5lbeq5n",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel lhm4: Aarau: Stummel auf der richtigen Seite?",
+   "x": 3160.9,
+   "y": -419.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:70oo0a0dihrjwzv57hbv",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel 70oo: Aarau Gl. 1: dickes Perrongleis dünn angebunden",
+   "x": 3193.0,
+   "y": -498.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:hfit1a0prwl6i26vsa0c",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel hfit: Aarau Gl. 6: dickes Perrongleis dünn angebunden",
+   "x": 3235.3,
+   "y": -417.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:6gk4wv90y3k15001yh4l",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel 6gk4: Zweisimmen: noch ein Gleis links raus vor der Einmündung?",
+   "x": 92.5,
+   "y": -2265.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:k4qi1w5enz2zcmznepym",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel k4qi: Rossinière: eines der beiden Gleise ist ein Stumpen",
+   "x": -1933.4,
+   "y": -226.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:nycupe19qyoimt9fh7wr",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel nycu: Zweisimmen Gl. 805: Abfolge dick–dünn–dick",
+   "x": 81.7,
+   "y": -2222.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:e070",
+   "plan": "aarau",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel e070: Aarau: da geht ein Stummel raus (Eichung T0b, HT1)",
+   "x": 2145.0,
+   "y": 379.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:595an2sq94l7bbe840b4",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel 595a: Giesshübel: schwarzer Pfeil nach Uetliberg?",
+   "x": 385.5,
+   "y": 99.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:fuyqocrigqz00qtkcehx",
+   "plan": "region_vereina",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel fuyq: Sagliains: dickes Gleis endet ohne Perron/Stumpen",
+   "x": 661.7,
+   "y": 209.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:gojth6lhm3xnx122bfj0",
+   "plan": "konolfingen",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel gojt: Konolfingen Gl. 1: Nebengleis am Perron, keine Nummer, nicht grün",
+   "x": 521.0,
+   "y": 163.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:cefpj4ws335vsecniab6",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel cefp: Solothurn Gl. 6: dickes Perrongleis dünn angebunden",
+   "x": 1186.8,
+   "y": 328.4,
+   "bahnhof": null
   }
  ],
- "neu_falsch": [],
- "neu_gemessen": [],
- "neu_ungeeicht": [],
- "neu_pins": [],
- "behoben": [],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "G0 schlechter als veröffentlicht: GG 30→31"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "HT schlechter als veröffentlicht: HT1 9→10, HT3 5→6, HT5 337→381"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "bern",
+   "text": "HT schlechter als veröffentlicht: HT1 9→11, HT2 7→8"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "mob__montreux",
+   "text": "G0 schlechter als veröffentlicht: GG 0→2"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "mob__zweisimmen",
+   "text": "G0 schlechter als veröffentlicht: GT 1→2"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_mob",
+   "text": "G0 schlechter als veröffentlicht: GG 4→6, GT 1→2"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

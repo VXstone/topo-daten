@@ -2,15 +2,15 @@
  {
   "key": "region",
   "gruppe": "Region",
-  "summe": 108,
-  "W53": 16,
+  "summe": 114,
+  "W53": 17,
   "W55": 4
  },
  {
   "key": "aarau",
   "gruppe": "Olten 3 · Olten – Aarau",
-  "summe": 60,
-  "W53": 0,
+  "summe": 66,
+  "W53": 1,
   "W56": 20,
   "W59": 0
  },
@@ -22,6 +22,14 @@
   "W55": 5
  },
  {
+  "key": "basel",
+  "gruppe": "Grosse Knoten",
+  "summe": 54,
+  "W53": 8,
+  "W56": 2,
+  "W59": 0
+ },
+ {
   "key": "region_mob",
   "gruppe": "Region",
   "summe": 45,
@@ -29,19 +37,19 @@
   "W55": 7
  },
  {
+  "key": "bern",
+  "gruppe": "Grosse Knoten",
+  "summe": 36,
+  "W53": 5,
+  "W56": 2,
+  "W59": 0
+ },
+ {
   "key": "region_vereina",
   "gruppe": "Region",
   "summe": 33,
   "W53": 1,
   "W55": 9
- },
- {
-  "key": "bern",
-  "gruppe": "Grosse Knoten",
-  "summe": 30,
-  "W53": 4,
-  "W56": 2,
-  "W59": 0
  },
  {
   "key": "olten",
@@ -58,14 +66,6 @@
   "W53": 3,
   "W56": 1,
   "W59": 0
- },
- {
-  "key": "basel",
-  "gruppe": "Grosse Knoten",
-  "summe": 18,
-  "W53": 2,
-  "W56": 2,
-  "W59": 3
  },
  {
   "key": "neuchatel",
@@ -100,6 +100,14 @@
  {
   "key": "thun",
   "gruppe": "Bahnhöfe ohne Regionalplan",
+  "summe": 6,
+  "W53": 1,
+  "W56": 0,
+  "W59": 0
+ },
+ {
+  "key": "mob__chamby",
+  "gruppe": "MOB · Bahnhöfe",
   "summe": 6,
   "W53": 1,
   "W56": 0,
@@ -163,14 +171,6 @@
  {
   "key": "zofingen",
   "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
-  "summe": 0,
-  "W53": 0,
-  "W56": 0,
-  "W59": 0
- },
- {
-  "key": "mob__chamby",
-  "gruppe": "MOB · Bahnhöfe",
   "summe": 0,
   "W53": 0,
   "W56": 0,

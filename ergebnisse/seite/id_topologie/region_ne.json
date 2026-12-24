@@ -3,29 +3,14 @@
  "befunde": [
   {
    "regel": "GGk",
-   "x": 427.1,
-   "y": -1500.8,
+   "x": 427.6,
+   "y": -1501.9,
    "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet"
   },
   {
-   "regel": "HT3",
-   "x": -2435.6,
-   "y": 1559.5,
-   "text": "Gleis an falscher Weiche: Way 684645116 hängt im Plan an Weiche 1951569819, in OSM an 1951569814",
-   "ways": [
-    184653995,
-    684645116,
-    684645118
-   ],
-   "weichen": [
-    1951569814,
-    1951569819
-   ]
-  },
-  {
    "regel": "GF",
-   "x": 723.8,
-   "y": 1022.2,
+   "x": 724.3,
+   "y": 1021.1,
    "text": "Stoss ohne OSM-Verbindung: Way 332271273 × 186807431 (in OSM erst über 174 m verbunden)",
    "ways": [
     186807431,
@@ -35,23 +20,9 @@
    "osm_m": 174
   },
   {
-   "regel": "HT5",
-   "x": -2205.6,
-   "y": 1271.9,
-   "text": "Fahrweg falsch an Weiche 434342847: im Plan führt Way 49168394 auf Way 37277980 weiter, in OSM ist der Weichenanfang Way 684421186",
-   "weichen": [
-    434342847
-   ],
-   "ways": [
-    37277980,
-    49168394,
-    684421186
-   ]
-  },
-  {
    "regel": "GF",
-   "x": -3244.7,
-   "y": 2555.4,
+   "x": -3287.5,
+   "y": 2583.9,
    "text": "Stoss ohne OSM-Verbindung: Way 155142024 × 153576913 (in OSM erst über 148 m verbunden)",
    "ways": [
     153576913,
@@ -62,29 +33,39 @@
   },
   {
    "regel": "GF",
-   "x": -303.3,
-   "y": -865.9,
-   "text": "Stoss ohne OSM-Verbindung: Way 1219093729 × 1219093731 (in OSM erst über 65 m verbunden)",
+   "x": -353.3,
+   "y": -773.8,
+   "text": "Stoss ohne OSM-Verbindung: Way 32113630 × 1219093734 (in OSM erst über 87 m verbunden)",
+   "ways": [
+    32113630,
+    1219093734
+   ],
+   "stoss": true,
+   "osm_m": 87
+  },
+  {
+   "regel": "GF",
+   "x": -363.4,
+   "y": -792.1,
+   "text": "Stoss ohne OSM-Verbindung: Way 35545993 × 35545992 (in OSM erst über 79 m verbunden)",
+   "ways": [
+    35545992,
+    35545993
+   ],
+   "stoss": true,
+   "osm_m": 79
+  },
+  {
+   "regel": "GF",
+   "x": -302.8,
+   "y": -867.0,
+   "text": "Stoss ohne OSM-Verbindung: Way 1219093731 × 1219093729 (in OSM erst über 65 m verbunden)",
    "ways": [
     1219093729,
     1219093731
    ],
    "stoss": true,
    "osm_m": 65
-  },
-  {
-   "regel": "HT5",
-   "x": 1873.7,
-   "y": -871.5,
-   "text": "Fahrweg falsch an Weiche 29383771: im Plan führt Way 380268817 auf Way 413135398 weiter, in OSM ist der Weichenanfang Way 1041953927",
-   "weichen": [
-    29383771
-   ],
-   "ways": [
-    380268815,
-    380268817,
-    413135398
-   ]
   }
  ]
 }

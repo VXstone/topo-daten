@@ -1,10 +1,10 @@
 {
  "zaehl": {
-  "HT1": 9,
-  "HT2": 18,
-  "HT3": 5,
+  "HT1": 10,
+  "HT2": 17,
+  "HT3": 6,
   "HT4": 1,
-  "HT5": 337,
+  "HT5": 381,
   "HT6": 0,
   "HT7": 0
  },
@@ -73,41 +73,11 @@
    "osm": 1900400034
   },
   {
-   "regel": "HT3",
-   "x": 1096.8,
+   "regel": "HT1",
+   "x": 1879.8,
    "y": 381.2,
-   "text": "Gleis (Way 27290878) im Plan an Knoten 299177311 angebunden, in OSM nicht",
-   "osm": 299177311,
-   "ways": [
-    27290878,
-    27290881,
-    137354588,
-    137354594,
-    179690531,
-    180850413,
-    509569722,
-    1537790496
-   ]
-  },
-  {
-   "regel": "HT2",
-   "x": 1077.7,
-   "y": 360.9,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    27286093,
-    27290877,
-    90122995,
-    137354593,
-    137354613,
-    179666244,
-    182403083,
-    1006100337,
-    1006100338,
-    1195941506,
-    1537790492,
-    1537790495
-   ]
+   "text": "OSM-Weiche 1390731771 ohne Abzweig im Plan",
+   "osm": 1390731771
   },
   {
    "regel": "HT2",
@@ -118,25 +88,6 @@
     102338419,
     179636781,
     319060424
-   ]
-  },
-  {
-   "regel": "HT2",
-   "x": 1549.4,
-   "y": 447.3,
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    27258727,
-    125155627,
-    138926621,
-    179618022,
-    179635504,
-    182405594,
-    182405598,
-    235199971,
-    235199973,
-    319060422,
-    396181906
    ]
   },
   {
@@ -190,7 +141,6 @@
     27290869,
     27290872,
     27290878,
-    27290887,
     137354587,
     137354593,
     137354594,
@@ -199,13 +149,11 @@
     179690531,
     179690537,
     180850413,
-    182402945,
     378441264,
     378441265,
     378447013,
     638286113,
     638286115,
-    1005887479,
     1304654215,
     1304654216,
     1537790492
@@ -213,105 +161,21 @@
   },
   {
    "regel": "HT2",
-   "x": 1110.4,
-   "y": 477.2,
+   "x": 1549.2,
+   "y": 447.1,
    "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
-    27256068,
-    27290881,
-    137354588,
-    179615939,
-    182403038,
-    182403039,
-    182403040,
-    509569722
-   ]
-  },
-  {
-   "regel": "HT2",
-   "x": 1010.5,
-   "y": 477.2,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    27256068,
-    27290877,
-    27290881,
-    137354588,
-    137354593,
-    179666244,
-    182403039,
-    509569722,
-    1537790492,
-    1537790495
-   ]
-  },
-  {
-   "regel": "HT3",
-   "x": 1873.7,
-   "y": 285.2,
-   "text": "Gleis (Way 24435544) im Plan an Knoten 299179741 angebunden, in OSM nicht",
-   "osm": 299179741,
-   "ways": [
-    24435544,
-    102333997,
-    179618023,
-    179891741,
-    180565334,
-    180851127,
-    276501615,
-    430173360,
-    525938505,
-    638240248,
-    658894925,
-    941950729,
-    1006443912,
-    1304230207
-   ]
-  },
-  {
-   "regel": "HT3",
-   "x": 1887.6,
-   "y": 309.2,
-   "text": "Gleis (Way 24435544) im Plan an Knoten 1900400050 angebunden, in OSM nicht",
-   "osm": 1900400050,
-   "ways": [
-    24435544,
-    102333997,
-    179618023,
-    179891741,
-    180565334,
-    180851127,
-    276501615,
-    430173360,
-    525938505,
-    638240248,
-    658894925,
-    941950729,
-    1006443912,
-    1304230207
-   ]
-  },
-  {
-   "regel": "HT3",
-   "x": 1846.0,
-   "y": 237.2,
-   "text": "Gleis (Way 24435544) im Plan an Knoten 1900275958 angebunden, in OSM nicht",
-   "osm": 1900275958,
-   "ways": [
-    24435544,
-    102333997,
-    179618023,
-    179891741,
-    180565334,
-    180851127,
-    276501615,
-    430173360,
-    525938505,
-    638240248,
-    658894925,
-    941950729,
-    1006443912,
-    1304230207
+    27258727,
+    125155627,
+    138926621,
+    179618022,
+    179635504,
+    182405594,
+    182405598,
+    235199971,
+    235199973,
+    319060422,
+    396181906
    ]
   },
   {
@@ -343,7 +207,6 @@
    "ways": [
     27290877,
     27290878,
-    27290887,
     137354587,
     137354593,
     137354594,
@@ -353,33 +216,15 @@
     179690537,
     180845234,
     180850413,
-    182402945,
     378441264,
     378441265,
     378447013,
     638286113,
     638286115,
-    1005887479,
     1005892338,
     1304654214,
     1304654215,
     1304654216,
-    1537790492,
-    1537790495
-   ]
-  },
-  {
-   "regel": "HT2",
-   "x": 1107.5,
-   "y": 309.2,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    27290877,
-    137354593,
-    137354621,
-    179666244,
-    182403081,
-    396181903,
     1537790492,
     1537790495
    ]
@@ -399,6 +244,51 @@
     180850413,
     182403081,
     396181903,
+    509569722,
+    1537790496
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 1107.5,
+   "y": 309.2,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    27290877,
+    137354593,
+    137354621,
+    179666244,
+    182403081,
+    396181903,
+    1537790492,
+    1537790495
+   ]
+  },
+  {
+   "regel": "HT3",
+   "x": 1911.5,
+   "y": 350.5,
+   "text": "Gleis (Way 182405579) im Plan an Knoten 1390731770 angebunden, in OSM nicht",
+   "osm": 1390731770,
+   "ways": [
+    182405579,
+    182405583,
+    684919344
+   ]
+  },
+  {
+   "regel": "HT3",
+   "x": 1096.8,
+   "y": 381.2,
+   "text": "Gleis (Way 27290878) im Plan an Knoten 299177311 angebunden, in OSM nicht",
+   "osm": 299177311,
+   "ways": [
+    27290878,
+    27290881,
+    137354588,
+    137354594,
+    179690531,
+    180850413,
     509569722,
     1537790496
    ]
@@ -432,7 +322,6 @@
    "ways": [
     27290877,
     27290878,
-    27290887,
     27340179,
     137354587,
     137354593,
@@ -444,17 +333,30 @@
     179690537,
     180845234,
     180850413,
-    182402945,
     378441264,
     378441265,
     378447013,
     638286113,
     638286115,
-    1005887479,
     1304654215,
     1304654216,
     1537790492,
     1537790495
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 1061.3,
+   "y": 477.2,
+   "text": "Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    27256068,
+    27290881,
+    137354588,
+    182403039,
+    509569722,
+    1424166108,
+    1451248472
    ]
   },
   {
@@ -473,8 +375,6 @@
     182405594,
     182405598,
     396181906,
-    1006443911,
-    1006443913,
     1459546426
    ]
   },
@@ -500,6 +400,44 @@
   },
   {
    "regel": "HT2",
+   "x": 1077.7,
+   "y": 360.9,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    27286093,
+    27290877,
+    90122995,
+    137354593,
+    137354613,
+    179666244,
+    182403083,
+    1006100337,
+    1006100338,
+    1195941506,
+    1537790492,
+    1537790495
+   ]
+  },
+  {
+   "regel": "HT2",
+   "x": 1010.5,
+   "y": 477.2,
+   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+   "ways": [
+    27256068,
+    27290877,
+    27290881,
+    137354588,
+    137354593,
+    179666244,
+    182403039,
+    509569722,
+    1537790492,
+    1537790495
+   ]
+  },
+  {
+   "regel": "HT2",
    "x": 2091.9,
    "y": 360.4,
    "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -509,6 +447,48 @@
     180565931,
     899275858,
     1304230211
+   ]
+  },
+  {
+   "regel": "HT3",
+   "x": 1901.5,
+   "y": 333.2,
+   "text": "Gleis (Way 182405579) im Plan an Knoten 299179733 angebunden, in OSM nicht",
+   "osm": 299179733,
+   "ways": [
+    182405579,
+    182405583,
+    684919344
+   ]
+  },
+  {
+   "regel": "HT3",
+   "x": 1929.2,
+   "y": 381.2,
+   "text": "Gleis (Way 27256074) im Plan an Knoten 1390731760 angebunden, in OSM nicht",
+   "osm": 1390731760,
+   "ways": [
+    27256074,
+    27258722,
+    179629680,
+    179634231,
+    319060419,
+    319060420,
+    319060424,
+    378441268,
+    1304769299
+   ]
+  },
+  {
+   "regel": "HT3",
+   "x": 1929.2,
+   "y": 381.2,
+   "text": "Gleis (Way 182405579) im Plan an Knoten 1390731760 angebunden, in OSM nicht",
+   "osm": 1390731760,
+   "ways": [
+    182405579,
+    182405583,
+    684919344
    ]
   },
   {
@@ -523,38 +503,6 @@
     179666244,
     1537790492,
     1537790495
-   ]
-  },
-  {
-   "regel": "HT2",
-   "x": 2123.9,
-   "y": 706.4,
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    24435544,
-    27256074,
-    27258722,
-    102333997,
-    179618023,
-    179629680,
-    179634231,
-    179891741,
-    180565334,
-    180851127,
-    276501615,
-    276501620,
-    319060419,
-    319060420,
-    319060424,
-    378441268,
-    430173360,
-    525938505,
-    638240248,
-    658894925,
-    941950729,
-    1006443912,
-    1304230207,
-    1304769299
    ]
   },
   {
@@ -588,6 +536,15 @@
   },
   {
    "regel": "HT5",
+   "x": 1340.3,
+   "y": 670.4,
+   "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. A25 im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (1390742496)",
+   "nach": "Gl. A25",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2156.2,
    "y": 543.8,
    "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. B78 im Plan, nicht in OSM",
@@ -606,29 +563,11 @@
   },
   {
    "regel": "HT5",
-   "x": 2158.9,
-   "y": 658.4,
-   "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. L75 im Plan, nicht in OSM",
-   "von": "Abgang 230 Delémont (1390742496)",
-   "nach": "Gl. L75",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 2135.1,
    "y": 622.8,
    "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. L84 im Plan, nicht in OSM",
    "von": "Abgang 230 Delémont (1390742496)",
    "nach": "Gl. L84",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 2158.9,
-   "y": 658.4,
-   "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. L85 im Plan, nicht in OSM",
-   "von": "Abgang 230 Delémont (1390742496)",
-   "nach": "Gl. L85",
    "art": "zusaetzlich"
   },
   {
@@ -651,6 +590,15 @@
   },
   {
    "regel": "HT5",
+   "x": 1340.3,
+   "y": 658.4,
+   "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. A25 im Plan, nicht in OSM",
+   "von": "Abgang 230 Delémont (265582333)",
+   "nach": "Gl. A25",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 2156.2,
    "y": 531.8,
    "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. B78 im Plan, nicht in OSM",
@@ -669,29 +617,11 @@
   },
   {
    "regel": "HT5",
-   "x": 2158.9,
-   "y": 646.4,
-   "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. L75 im Plan, nicht in OSM",
-   "von": "Abgang 230 Delémont (265582333)",
-   "nach": "Gl. L75",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 2135.1,
    "y": 610.8,
    "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. L84 im Plan, nicht in OSM",
    "von": "Abgang 230 Delémont (265582333)",
    "nach": "Gl. L84",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 2158.9,
-   "y": 646.4,
-   "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. L85 im Plan, nicht in OSM",
-   "von": "Abgang 230 Delémont (265582333)",
-   "nach": "Gl. L85",
    "art": "zusaetzlich"
   },
   {
@@ -741,15 +671,6 @@
   },
   {
    "regel": "HT5",
-   "x": 2073.0,
-   "y": 491.9,
-   "text": "Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 65 im Plan, nicht in OSM",
-   "von": "Abgang 500 Sissach (1900469889)",
-   "nach": "Gl. 65",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 1990.4,
    "y": 527.9,
    "text": "Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 68 im Plan, nicht in OSM",
@@ -764,6 +685,15 @@
    "text": "Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. 69 im Plan, nicht in OSM",
    "von": "Abgang 500 Sissach (1900469889)",
    "nach": "Gl. 69",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1254.4,
+   "y": 503.9,
+   "text": "Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. A25 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (1900469889)",
+   "nach": "Gl. A25",
    "art": "zusaetzlich"
   },
   {
@@ -786,29 +716,11 @@
   },
   {
    "regel": "HT5",
-   "x": 2073.0,
-   "y": 491.9,
-   "text": "Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. L75 im Plan, nicht in OSM",
-   "von": "Abgang 500 Sissach (1900469889)",
-   "nach": "Gl. L75",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 2049.2,
    "y": 456.3,
    "text": "Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. L84 im Plan, nicht in OSM",
    "von": "Abgang 500 Sissach (1900469889)",
    "nach": "Gl. L84",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 2073.0,
-   "y": 491.9,
-   "text": "Fahrweg Abgang 500 Sissach (1900469889) ↔ Gl. L85 im Plan, nicht in OSM",
-   "von": "Abgang 500 Sissach (1900469889)",
-   "nach": "Gl. L85",
    "art": "zusaetzlich"
   },
   {
@@ -849,15 +761,6 @@
   },
   {
    "regel": "HT5",
-   "x": 2070.7,
-   "y": 495.8,
-   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 65 im Plan, nicht in OSM",
-   "von": "Abgang 500 Sissach (6417967603)",
-   "nach": "Gl. 65",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 1988.2,
    "y": 531.8,
    "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 68 im Plan, nicht in OSM",
@@ -872,6 +775,15 @@
    "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. 69 im Plan, nicht in OSM",
    "von": "Abgang 500 Sissach (6417967603)",
    "nach": "Gl. 69",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1252.1,
+   "y": 507.8,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. A25 im Plan, nicht in OSM",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. A25",
    "art": "zusaetzlich"
   },
   {
@@ -903,29 +815,11 @@
   },
   {
    "regel": "HT5",
-   "x": 2070.7,
-   "y": 495.8,
-   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. L75 im Plan, nicht in OSM",
-   "von": "Abgang 500 Sissach (6417967603)",
-   "nach": "Gl. L75",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 2046.9,
    "y": 460.1,
    "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. L84 im Plan, nicht in OSM",
    "von": "Abgang 500 Sissach (6417967603)",
    "nach": "Gl. L84",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 2070.7,
-   "y": 495.8,
-   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. L85 im Plan, nicht in OSM",
-   "von": "Abgang 500 Sissach (6417967603)",
-   "nach": "Gl. L85",
    "art": "zusaetzlich"
   },
   {
@@ -2028,42 +1922,6 @@
   },
   {
    "regel": "HT5",
-   "x": 1702.0,
-   "y": 423.8,
-   "text": "Fahrweg Gl. 65 ↔ Gleisende 299146084 im Plan, nicht in OSM",
-   "von": "Gl. 65",
-   "nach": "Gleisende 299146084",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 1702.2,
-   "y": 411.8,
-   "text": "Fahrweg Gl. 65 ↔ Gleisende 299177281 im Plan, nicht in OSM",
-   "von": "Gl. 65",
-   "nach": "Gleisende 299177281",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 1704.3,
-   "y": 399.8,
-   "text": "Fahrweg Gl. 65 ↔ Gleisende 299177283 im Plan, nicht in OSM",
-   "von": "Gl. 65",
-   "nach": "Gleisende 299177283",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
-   "x": 1646.9,
-   "y": 447.8,
-   "text": "Fahrweg Gl. 65 ↔ Gleisende 299177290 im Plan, nicht in OSM",
-   "von": "Gl. 65",
-   "nach": "Gleisende 299177290",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 1619.4,
    "y": 459.8,
    "text": "Fahrweg Gl. 68 ↔ Gleisende 299146084 im Plan, nicht in OSM",
@@ -2321,6 +2179,276 @@
    "text": "Fahrweg Gl. 9 ↔ Gleisende 299177290 im Plan, nicht in OSM",
    "von": "Gl. 9",
    "nach": "Gleisende 299177290",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 772.3,
+   "y": 670.4,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. A25",
+   "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 763.9,
+   "y": 622.4,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 287360074 im Plan, nicht in OSM",
+   "von": "Gl. A25",
+   "nach": "Gleisende 287360074",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 764.0,
+   "y": 603.8,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 287360126 im Plan, nicht in OSM",
+   "von": "Gl. A25",
+   "nach": "Gleisende 287360126",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 883.4,
+   "y": 435.8,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 299146084 im Plan, nicht in OSM",
+   "von": "Gl. A25",
+   "nach": "Gleisende 299146084",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 883.6,
+   "y": 423.8,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 299177281 im Plan, nicht in OSM",
+   "von": "Gl. A25",
+   "nach": "Gleisende 299177281",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 885.7,
+   "y": 411.8,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 299177283 im Plan, nicht in OSM",
+   "von": "Gl. A25",
+   "nach": "Gleisende 299177283",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 828.3,
+   "y": 459.8,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 299177290 im Plan, nicht in OSM",
+   "von": "Gl. A25",
+   "nach": "Gleisende 299177290",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1063.2,
+   "y": 619.8,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. A55",
+   "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1054.9,
+   "y": 571.8,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 287360074 im Plan, nicht in OSM",
+   "von": "Gl. A55",
+   "nach": "Gleisende 287360074",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1055.0,
+   "y": 553.2,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 287360126 im Plan, nicht in OSM",
+   "von": "Gl. A55",
+   "nach": "Gleisende 287360126",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1174.3,
+   "y": 385.1,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 299146084 im Plan, nicht in OSM",
+   "von": "Gl. A55",
+   "nach": "Gleisende 299146084",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1174.6,
+   "y": 373.1,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 299177281 im Plan, nicht in OSM",
+   "von": "Gl. A55",
+   "nach": "Gleisende 299177281",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1176.7,
+   "y": 361.1,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 299177283 im Plan, nicht in OSM",
+   "von": "Gl. A55",
+   "nach": "Gleisende 299177283",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1119.2,
+   "y": 409.1,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 299177290 im Plan, nicht in OSM",
+   "von": "Gl. A55",
+   "nach": "Gleisende 299177290",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1094.6,
+   "y": 531.8,
+   "text": "Fahrweg Gl. A67 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. A67",
+   "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1086.2,
+   "y": 483.8,
+   "text": "Fahrweg Gl. A67 ↔ Gleisende 287360074 im Plan, nicht in OSM",
+   "von": "Gl. A67",
+   "nach": "Gleisende 287360074",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1086.3,
+   "y": 465.2,
+   "text": "Fahrweg Gl. A67 ↔ Gleisende 287360126 im Plan, nicht in OSM",
+   "von": "Gl. A67",
+   "nach": "Gleisende 287360126",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1205.7,
+   "y": 297.2,
+   "text": "Fahrweg Gl. A67 ↔ Gleisende 299146084 im Plan, nicht in OSM",
+   "von": "Gl. A67",
+   "nach": "Gleisende 299146084",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1206.0,
+   "y": 285.2,
+   "text": "Fahrweg Gl. A67 ↔ Gleisende 299177281 im Plan, nicht in OSM",
+   "von": "Gl. A67",
+   "nach": "Gleisende 299177281",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1208.0,
+   "y": 273.2,
+   "text": "Fahrweg Gl. A67 ↔ Gleisende 299177283 im Plan, nicht in OSM",
+   "von": "Gl. A67",
+   "nach": "Gleisende 299177283",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1150.6,
+   "y": 321.2,
+   "text": "Fahrweg Gl. A67 ↔ Gleisende 299177290 im Plan, nicht in OSM",
+   "von": "Gl. A67",
+   "nach": "Gleisende 299177290",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1081.8,
+   "y": 591.8,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1073.4,
+   "y": 543.8,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 287360074 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 287360074",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1073.5,
+   "y": 525.2,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 287360126 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 287360126",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1192.8,
+   "y": 357.2,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 299146084 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 299146084",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1193.2,
+   "y": 345.2,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 299177281 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 299177281",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1195.2,
+   "y": 333.2,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 299177283 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 299177283",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1137.8,
+   "y": 381.2,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 299177290 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 299177290",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1110.8,
+   "y": 369.2,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 299523968 im Plan, nicht in OSM",
+   "von": "Gl. A74",
+   "nach": "Gleisende 299523968",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1524.4,
+   "y": 495.8,
+   "text": "Fahrweg Gl. B25 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. B25",
+   "nach": "Gleisende 11821830246",
    "art": "zusaetzlich"
   },
   {
@@ -2640,6 +2768,15 @@
   },
   {
    "regel": "HT5",
+   "x": 2158.9,
+   "y": 658.4,
+   "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gl. 65 in OSM, fehlt im Plan",
+   "von": "Abgang 230 Delémont (1390742496)",
+   "nach": "Gl. 65",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1744.3,
    "y": 483.8,
    "text": "Fahrweg Abgang 230 Delémont (1390742496) ↔ Gleisende 12303088143 in OSM, fehlt im Plan",
@@ -2654,6 +2791,15 @@
    "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. 4 in OSM, fehlt im Plan",
    "von": "Abgang 230 Delémont (265582333)",
    "nach": "Gl. 4",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 2158.9,
+   "y": 646.4,
+   "text": "Fahrweg Abgang 230 Delémont (265582333) ↔ Gl. 65 in OSM, fehlt im Plan",
+   "von": "Abgang 230 Delémont (265582333)",
+   "nach": "Gl. 65",
    "art": "fehlt"
   },
   {
@@ -2726,6 +2872,24 @@
    "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. 4 in OSM, fehlt im Plan",
    "von": "Abgang 500 Sissach (11911106198)",
    "nach": "Gl. 4",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1513.3,
+   "y": 417.3,
+   "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. A55 in OSM, fehlt im Plan",
+   "von": "Abgang 500 Sissach (11911106198)",
+   "nach": "Gl. A55",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1531.9,
+   "y": 389.3,
+   "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. A74 in OSM, fehlt im Plan",
+   "von": "Abgang 500 Sissach (11911106198)",
+   "nach": "Gl. A74",
    "art": "fehlt"
   },
   {
@@ -3027,6 +3191,42 @@
   },
   {
    "regel": "HT5",
+   "x": 1515.5,
+   "y": 532.2,
+   "text": "Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. A55 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (1181242007)",
+   "nach": "Gl. A55",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1546.9,
+   "y": 444.3,
+   "text": "Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. A67 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (1181242007)",
+   "nach": "Gl. A67",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1534.1,
+   "y": 504.3,
+   "text": "Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. A74 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (1181242007)",
+   "nach": "Gl. A74",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1976.7,
+   "y": 408.3,
+   "text": "Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. B25 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (1181242007)",
+   "nach": "Gl. B25",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1714.5,
    "y": 594.9,
    "text": "Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. G28 in OSM, fehlt im Plan",
@@ -3288,6 +3488,42 @@
   },
   {
    "regel": "HT5",
+   "x": 1536.1,
+   "y": 567.9,
+   "text": "Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. A55 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (6417965065)",
+   "nach": "Gl. A55",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1567.4,
+   "y": 479.9,
+   "text": "Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. A67 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (6417965065)",
+   "nach": "Gl. A67",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1554.6,
+   "y": 539.9,
+   "text": "Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. A74 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (6417965065)",
+   "nach": "Gl. A74",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1997.3,
+   "y": 443.9,
+   "text": "Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. B25 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (6417965065)",
+   "nach": "Gl. B25",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1735.1,
    "y": 630.5,
    "text": "Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. G28 in OSM, fehlt im Plan",
@@ -3468,6 +3704,42 @@
   },
   {
    "regel": "HT5",
+   "x": 806.0,
+   "y": 435.8,
+   "text": "Fahrweg Gl. A25 ↔ Gleisende 299590078 in OSM, fehlt im Plan",
+   "von": "Gl. A25",
+   "nach": "Gleisende 299590078",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1545.9,
+   "y": 433.1,
+   "text": "Fahrweg Gl. A55 ↔ Gleisende 1900400004 in OSM, fehlt im Plan",
+   "von": "Gl. A55",
+   "nach": "Gleisende 1900400004",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1564.5,
+   "y": 405.2,
+   "text": "Fahrweg Gl. A74 ↔ Gleisende 1900400004 in OSM, fehlt im Plan",
+   "von": "Gl. A74",
+   "nach": "Gleisende 1900400004",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1580.4,
+   "y": 273.2,
+   "text": "Fahrweg Gl. B25 ↔ Gleisende 12303088143 in OSM, fehlt im Plan",
+   "von": "Gl. B25",
+   "nach": "Gleisende 12303088143",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1636.9,
    "y": 285.2,
    "text": "Fahrweg Gl. B65 ↔ Gleisende 12303088143 in OSM, fehlt im Plan",
@@ -3558,6 +3830,42 @@
   },
   {
    "regel": "HT5",
+   "x": 1702.0,
+   "y": 423.8,
+   "text": "Fahrweg Gl. L75 ↔ Gleisende 299146084 in OSM, fehlt im Plan",
+   "von": "Gl. L75",
+   "nach": "Gleisende 299146084",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1702.2,
+   "y": 411.8,
+   "text": "Fahrweg Gl. L75 ↔ Gleisende 299177281 in OSM, fehlt im Plan",
+   "von": "Gl. L75",
+   "nach": "Gleisende 299177281",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1704.3,
+   "y": 399.8,
+   "text": "Fahrweg Gl. L75 ↔ Gleisende 299177283 in OSM, fehlt im Plan",
+   "von": "Gl. L75",
+   "nach": "Gleisende 299177283",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1646.9,
+   "y": 447.8,
+   "text": "Fahrweg Gl. L75 ↔ Gleisende 299177290 in OSM, fehlt im Plan",
+   "von": "Gl. L75",
+   "nach": "Gleisende 299177290",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1623.1,
    "y": 400.1,
    "text": "Fahrweg Gl. L84 ↔ Gleisende 12303088143 in OSM, fehlt im Plan",
@@ -3572,6 +3880,42 @@
    "text": "Fahrweg Gl. L85 ↔ Gleisende 12303088143 in OSM, fehlt im Plan",
    "von": "Gl. L85",
    "nach": "Gleisende 12303088143",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1702.0,
+   "y": 423.8,
+   "text": "Fahrweg Gl. L85 ↔ Gleisende 299146084 in OSM, fehlt im Plan",
+   "von": "Gl. L85",
+   "nach": "Gleisende 299146084",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1702.2,
+   "y": 411.8,
+   "text": "Fahrweg Gl. L85 ↔ Gleisende 299177281 in OSM, fehlt im Plan",
+   "von": "Gl. L85",
+   "nach": "Gleisende 299177281",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1704.3,
+   "y": 399.8,
+   "text": "Fahrweg Gl. L85 ↔ Gleisende 299177283 in OSM, fehlt im Plan",
+   "von": "Gl. L85",
+   "nach": "Gleisende 299177283",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1646.9,
+   "y": 447.8,
+   "text": "Fahrweg Gl. L85 ↔ Gleisende 299177290 in OSM, fehlt im Plan",
+   "von": "Gl. L85",
+   "nach": "Gleisende 299177290",
    "art": "fehlt"
   },
   {
@@ -3605,7 +3949,7 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 60/61 Ziele im Plan gefunden, OSM 408, Plan 529",
+   "text": "Fahrwege: 65/66 Ziele im Plan gefunden, OSM 460, Plan 577",
    "ohne_lage": [
     "Gl. 64"
    ]
@@ -3616,9 +3960,9 @@
   "VA1": 7,
   "VA2": 12,
   "VB1": 12,
-  "VB2": 19,
-  "VC1": 5,
-  "VD1": 35,
+  "VB2": 18,
+  "VC1": 6,
+  "VD1": 34,
   "VD2": 1
  }
 }

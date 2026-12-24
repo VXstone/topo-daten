@@ -24,13 +24,6 @@
 },
 {
 "regel": "VA1",
-"x": 1085.5,
-"y": 671.6,
-"text": "OSM-DKW 794609901 im Plan nicht als DKW gezeichnet",
-"osm": 794609901
-},
-{
-"regel": "VA1",
 "x": 1329.2,
 "y": 575.6,
 "text": "OSM-DKW 794609912 im Plan nicht als DKW gezeichnet",
@@ -78,24 +71,11 @@
 "text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
 },
 {
-"regel": "VA2",
-"x": 1205.3,
-"y": 672.2,
-"text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
-},
-{
 "regel": "VB1",
 "x": 1331.0,
 "y": 719.6,
 "text": "OSM-Weiche 794609741 ohne Abzweig im Plan",
 "osm": 794609741
-},
-{
-"regel": "VB1",
-"x": 591.8,
-"y": 455.6,
-"text": "OSM-Weiche 708528151 ohne Abzweig im Plan",
-"osm": 708528151
 },
 {
 "regel": "VB1",
@@ -134,13 +114,6 @@
 },
 {
 "regel": "VB1",
-"x": 1249.6,
-"y": 254.0,
-"text": "OSM-Weiche 794609910 ohne Abzweig im Plan",
-"osm": 794609910
-},
-{
-"regel": "VB1",
 "x": 998.2,
 "y": 599.6,
 "text": "OSM-Weiche 817895944 ohne Abzweig im Plan",
@@ -148,10 +121,31 @@
 },
 {
 "regel": "VB1",
+"x": 969.9,
+"y": 695.6,
+"text": "OSM-Weiche 800046332 ohne Abzweig im Plan",
+"osm": 800046332
+},
+{
+"regel": "VB1",
+"x": 594.6,
+"y": 455.6,
+"text": "OSM-Weiche 255620564 ohne Abzweig im Plan",
+"osm": 255620564
+},
+{
+"regel": "VB1",
 "x": 645.1,
 "y": 365.6,
 "text": "OSM-Weiche 793916477 ohne Abzweig im Plan",
 "osm": 793916477
+},
+{
+"regel": "VB1",
+"x": 1022.0,
+"y": 599.6,
+"text": "OSM-Weiche 817895813 ohne Abzweig im Plan",
+"osm": 817895813
 },
 {
 "regel": "VB1",
@@ -273,6 +267,8 @@
 65596819,
 65596821,
 176625510,
+183998871,
+183998873,
 318715163,
 884583189,
 884583190
@@ -301,6 +297,26 @@
 380132134,
 396181863,
 1006432430
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
+"x": 1100.7,
+"y": 302.0,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+67736431,
+185262709,
+380191355,
+380191357,
+382914695,
+396181894,
+396181900,
+396181902,
+641861250
 ],
 "farben": [
 "gruen"
@@ -388,12 +404,6 @@
 },
 {
 "regel": "VD1",
-"x": 728.8,
-"y": 719.6,
-"text": "zwei Gleise 57 px aufeinander"
-},
-{
-"regel": "VD1",
 "x": 574.3,
 "y": 647.6,
 "text": "zwei Gleise 16 px aufeinander"
@@ -412,18 +422,6 @@
 },
 {
 "regel": "VD1",
-"x": 654.5,
-"y": 671.6,
-"text": "zwei Gleise 15 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 642.5,
-"y": 671.6,
-"text": "zwei Gleise 17 px aufeinander"
-},
-{
-"regel": "VD1",
 "x": 1430.7,
 "y": 158.0,
 "text": "zwei Gleise 15 px aufeinander"
@@ -433,18 +431,6 @@
 "x": 1200.3,
 "y": 158.0,
 "text": "zwei Gleise 99 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1311.6,
-"y": 302.0,
-"text": "zwei Gleise 36 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1210.8,
-"y": 254.0,
-"text": "zwei Gleise 78 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -463,6 +449,12 @@
 "x": 758.3,
 "y": 158.0,
 "text": "zwei Gleise 46 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 728.8,
+"y": 719.6,
+"text": "zwei Gleise 57 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -496,6 +488,12 @@
 },
 {
 "regel": "VD1",
+"x": 654.5,
+"y": 671.6,
+"text": "zwei Gleise 15 px aufeinander"
+},
+{
+"regel": "VD1",
 "x": 1071.6,
 "y": 158.0,
 "text": "zwei Gleise 64 px aufeinander"
@@ -505,12 +503,6 @@
 "x": 262.6,
 "y": 455.6,
 "text": "zwei Gleise 68 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 1269.5,
-"y": 302.1,
-"text": "zwei Gleise 12 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -532,9 +524,21 @@
 },
 {
 "regel": "VD1",
-"x": 1120.1,
+"x": 642.5,
+"y": 671.6,
+"text": "zwei Gleise 17 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 1311.6,
 "y": 302.0,
-"text": "zwei Gleise 46 px aufeinander"
+"text": "zwei Gleise 36 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 1046.3,
+"y": 110.0,
+"text": "zwei Gleise 43 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -556,6 +560,12 @@
 },
 {
 "regel": "VD1",
+"x": 1269.5,
+"y": 302.0,
+"text": "zwei Gleise 12 px aufeinander"
+},
+{
+"regel": "VD1",
 "x": 1096.0,
 "y": 586.1,
 "text": "zwei Gleise 24 px aufeinander"
@@ -566,8 +576,8 @@
 794609722,
 794609899
 ],
-"gleise": 247,
-"knoten_plan": 121,
+"gleise": 248,
+"knoten_plan": 123,
 "dkw_plan": 15,
 "knoten_osm": 135,
 "versatz_y": 0.0,

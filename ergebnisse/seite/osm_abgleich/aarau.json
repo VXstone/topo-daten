@@ -17,13 +17,6 @@
 },
 {
 "regel": "VB1",
-"x": 2099.6,
-"y": 458.0,
-"text": "OSM-Weiche 382373821 ohne Abzweig im Plan",
-"osm": 382373821
-},
-{
-"regel": "VB1",
 "x": 2945.2,
 "y": 162.8,
 "text": "OSM-Weiche 2079530963 ohne Abzweig im Plan",
@@ -52,6 +45,12 @@
 "farben": [
 "schwarz"
 ]
+},
+{
+"regel": "VD1",
+"x": 2050.7,
+"y": 458.0,
+"text": "zwei Gleise 22 px aufeinander"
 },
 {
 "regel": "VD1",
@@ -104,8 +103,8 @@
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 181,
-"knoten_plan": 65,
+"gleise": 179,
+"knoten_plan": 66,
 "dkw_plan": 2,
 "knoten_osm": 75,
 "versatz_y": 0.0,

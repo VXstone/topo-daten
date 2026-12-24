@@ -1,5 +1,5 @@
 {
- "abgedeckt": 18,
+ "abgedeckt": 20,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -66,10 +66,11 @@
    "text": "Gleis unter Gleis, sehr steil",
    "abgedeckt": true,
    "regeln": [
+    "A1",
     "MQ"
    ],
-   "naechster": 15.5,
-   "naechste_regel": "MQ",
+   "naechster": 12.1,
+   "naechste_regel": "A1",
    "plan_da": true
   },
   {
@@ -92,6 +93,7 @@
    "text": "Abstellgleise über Streckengleise",
    "abgedeckt": true,
    "regeln": [
+    "G7",
     "ME"
    ],
    "naechster": 24.6,
@@ -220,10 +222,12 @@
    "x": 340.5,
    "y": 233.8,
    "text": "DKW?",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 44.5,
-   "naechste_regel": "MZ",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ"
+   ],
+   "naechster": 38.4,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -360,7 +364,7 @@
    "text": "Symbol Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 328.1,
+   "naechster": 327.4,
    "naechste_regel": "G1?",
    "plan_da": true
   },
@@ -406,10 +410,12 @@
    "x": 321.8,
    "y": 182.9,
    "text": "Zwischengerade?",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 96.1,
-   "naechste_regel": "MX",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ"
+   ],
+   "naechster": 38.7,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -420,7 +426,7 @@
    "text": "Stumpen?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 175.1,
+   "naechster": 174.8,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -456,8 +462,8 @@
    "text": "Stummel richtige Seite?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 90.2,
-   "naechste_regel": "VB1",
+   "naechster": 120.5,
+   "naechste_regel": "VD1",
    "plan_da": true
   },
   {
@@ -568,7 +574,7 @@
    "text": "Nebengleis nicht fett",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 635.2,
+   "naechster": 635.3,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -595,6 +601,7 @@
    "text": "Knubbel kurz gerade",
    "abgedeckt": true,
    "regeln": [
+    "G7",
     "ME"
    ],
    "naechster": 6.3,
@@ -645,7 +652,7 @@
    "text": "Riesenabstand Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 238.9,
+   "naechster": 238.7,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -671,6 +678,7 @@
    "text": "kreuzt das andere oder biegt von DKW falsch ab",
    "abgedeckt": true,
    "regeln": [
+    "VC1",
     "VD1"
    ],
    "naechster": 23.9,
@@ -685,7 +693,7 @@
    "text": "dieser Perron?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 263.1,
+   "naechster": 262.9,
    "naechste_regel": "MQ",
    "plan_da": true
   },

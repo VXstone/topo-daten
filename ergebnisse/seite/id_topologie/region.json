@@ -3,6 +3,18 @@
  "befunde": [
   {
    "regel": "GF",
+   "x": -468.4,
+   "y": 742.3,
+   "text": "Stoss ohne OSM-Verbindung: Way 45838706 × 773841116 (in OSM erst über 170 m verbunden)",
+   "ways": [
+    45838706,
+    773841116
+   ],
+   "stoss": true,
+   "osm_m": 170
+  },
+  {
+   "regel": "GF",
    "x": -983.1,
    "y": 772.6,
    "text": "Stoss ohne OSM-Verbindung: Way 62062321 × 32063042/87369574 (in OSM erst über 672 m verbunden)",
@@ -13,6 +25,18 @@
    ],
    "stoss": true,
    "osm_m": 672
+  },
+  {
+   "regel": "GF",
+   "x": -669.3,
+   "y": 752.3,
+   "text": "Stoss ohne OSM-Verbindung: Way 139097779 × 87371114 (in OSM erst über 115 m verbunden)",
+   "ways": [
+    87371114,
+    139097779
+   ],
+   "stoss": true,
+   "osm_m": 115
   },
   {
    "regel": "GF",
@@ -78,6 +102,18 @@
   },
   {
    "regel": "GF",
+   "x": 44.3,
+   "y": 1130.4,
+   "text": "Stoss ohne OSM-Verbindung: Way 195100773 × 195101325 (in OSM erst über 60 m verbunden)",
+   "ways": [
+    195100773,
+    195101325
+   ],
+   "stoss": true,
+   "osm_m": 60
+  },
+  {
+   "regel": "GF",
    "x": 44.4,
    "y": 1056.5,
    "text": "Stoss ohne OSM-Verbindung: Way 902335237 × 702942388 (in OSM erst über 106 m verbunden)",
@@ -92,13 +128,13 @@
    "regel": "GF",
    "x": 34.4,
    "y": 324.7,
-   "text": "Stoss ohne OSM-Verbindung: Way 50062914 × 173173291 (in OSM erst über 61 m verbunden)",
+   "text": "Stoss ohne OSM-Verbindung: Way 50062914 × 176323326 (in OSM erst über 67 m verbunden)",
    "ways": [
     50062914,
-    173173291
+    176323326
    ],
    "stoss": true,
-   "osm_m": 61
+   "osm_m": 67
   },
   {
    "regel": "GF",
@@ -123,20 +159,6 @@
    ],
    "stoss": true,
    "osm_m": 62
-  },
-  {
-   "regel": "HT4",
-   "x": 24.4,
-   "y": 150.0,
-   "text": "Abzweig zur falschen Seite an Weiche 635801267: Way 196578227 liegt im Plan auf der anderen Seite als in OSM",
-   "weichen": [
-    635801267
-   ],
-   "ways": [
-    196578227,
-    230265770,
-    702696954
-   ]
   },
   {
    "regel": "GF",
@@ -172,33 +194,21 @@
    "regel": "GF",
    "x": 24.4,
    "y": 321.6,
-   "text": "Stoss ohne OSM-Verbindung: Way 230265767/396181909 × 195005895 (in OSM erst über 98 m verbunden)",
+   "text": "Stoss ohne OSM-Verbindung: Way 230265767/396181909/783711751 × 195005895 (in OSM erst über 98 m verbunden)",
    "ways": [
     195005895,
     230265767,
-    396181909
+    396181909,
+    783711751
    ],
    "stoss": true,
    "osm_m": 98
   },
   {
-   "regel": "HT2",
-   "x": 14.3,
-   "y": 416.3,
-   "text": "Einmündung ohne OSM-Verbindung: Way 137216810 × 230265767/396181909 (in OSM erst über 163 m verbunden)",
-   "ways": [
-    137216810,
-    230265767,
-    396181909
-   ],
-   "stoss": false,
-   "osm_m": 163
-  },
-  {
    "regel": "GF",
-   "x": -428.2,
+   "x": -435.3,
    "y": 499.2,
-   "text": "Stoss ohne OSM-Verbindung: Way 141697080 × 196578218 (in OSM erst über 62 m verbunden)",
+   "text": "Stoss ohne OSM-Verbindung: Way 196578218 × 141697080 (in OSM erst über 62 m verbunden)",
    "ways": [
     141697080,
     196578218
@@ -219,66 +229,52 @@
    "osm_m": 112
   },
   {
-   "regel": "HT5",
-   "x": -15.4,
-   "y": -795.8,
-   "text": "Fahrweg falsch an Weiche 12328327452: im Plan führt Way 1332575178 auf Way 181147015 weiter, in OSM ist der Weichenanfang Way 1332575185",
-   "weichen": [
-    12328327452
-   ],
+   "regel": "GF",
+   "x": 214.4,
+   "y": -289.5,
+   "text": "Stoss ohne OSM-Verbindung: Way 137022823 × 384362257 (in OSM erst über 155 m verbunden)",
    "ways": [
-    181147015,
-    1332575178
-   ]
+    137022823,
+    384362257
+   ],
+   "stoss": true,
+   "osm_m": 155
   },
   {
-   "regel": "HT2",
-   "x": 161.0,
-   "y": -257.6,
-   "text": "Einmündung ohne OSM-Verbindung: Way 50062999 × 48647222/62311064/62311066/62311069/62311077/62311083/62311099/195008185/195008186/195008187/679251542/679251561/679257074/679257075/702696959/1003002464/1263945803/1263945804/1332417461/1332417463/1332417464/1332417465/1332417466/1332417467/1332417468/1332417469 (in OSM erst über 516 m verbunden)",
+   "regel": "GF",
+   "x": 183.4,
+   "y": -276.2,
+   "text": "Stoss ohne OSM-Verbindung: Way 1134009350 × 1134009349 (in OSM erst über 116 m verbunden)",
    "ways": [
-    48647222,
-    50062999,
-    62311064,
-    62311066,
-    62311069,
-    62311077,
-    62311083,
-    62311099,
-    195008185,
-    195008186,
-    195008187,
-    679251542,
-    679251561,
-    679257074,
-    679257075,
-    702696959,
-    1003002464,
-    1263945803,
-    1263945804,
-    1332417461,
-    1332417463,
-    1332417464,
-    1332417465,
-    1332417466,
-    1332417467,
-    1332417468,
-    1332417469
+    1134009349,
+    1134009350
    ],
-   "stoss": false,
-   "osm_m": 516
+   "stoss": true,
+   "osm_m": 116
   },
   {
-   "regel": "HT2",
-   "x": -128.0,
-   "y": 759.3,
-   "text": "Einmündung ohne OSM-Verbindung: Way 195005892 × 640954958 (in OSM erst über 478 m verbunden)",
+   "regel": "GF",
+   "x": 3393.8,
+   "y": -487.7,
+   "text": "Stoss ohne OSM-Verbindung: Way 33523752 × 109103533 (in OSM erst über 70 m verbunden)",
    "ways": [
-    195005892,
-    640954958
+    33523752,
+    109103533
    ],
-   "stoss": false,
-   "osm_m": 478
+   "stoss": true,
+   "osm_m": 70
+  },
+  {
+   "regel": "GF",
+   "x": 3111.0,
+   "y": -437.3,
+   "text": "Stoss ohne OSM-Verbindung: Way 34012966 × 198741455 (in OSM erst über 79 m verbunden)",
+   "ways": [
+    34012966,
+    198741455
+   ],
+   "stoss": true,
+   "osm_m": 79
   },
   {
    "regel": "GF",
@@ -380,46 +376,6 @@
    ],
    "stoss": true,
    "osm_m": 242
-  },
-  {
-   "regel": "GF",
-   "x": -446.1,
-   "y": 759.2,
-   "text": "Stoss ohne OSM-Verbindung: Way 52581315 × 207931222 (nicht verbunden)",
-   "ways": [
-    52581315,
-    207931222
-   ],
-   "stoss": true,
-   "osm_m": null
-  },
-  {
-   "regel": "GF",
-   "x": -443.1,
-   "y": 754.2,
-   "text": "Stoss ohne OSM-Verbindung: Way 52581315 × 23938603/23938604/32061119/45838716/45838717/48647439/48647440/52581263/52581264/52581265/52581266/207931222/485437967/485437970/485437971/783711749/783711751 (in OSM erst über 225 m verbunden)",
-   "ways": [
-    23938603,
-    23938604,
-    32061119,
-    45838716,
-    45838717,
-    48647439,
-    48647440,
-    52581263,
-    52581264,
-    52581265,
-    52581266,
-    52581315,
-    207931222,
-    485437967,
-    485437970,
-    485437971,
-    783711749,
-    783711751
-   ],
-   "stoss": true,
-   "osm_m": 225
   }
  ]
 }
