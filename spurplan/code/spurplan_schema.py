@@ -8825,6 +8825,14 @@ if RU.get("osm_ids", True):
                     qn_ = np.array([-h_[0][1][1], h_[0][1][0]]); qh_ = [float((x_[0] - h_[0][0]) @ qn_) for x_ in h_]
                     if len(g_) > 1 and all(min(qh_) - 2 <= float((x_[0] - h_[0][0]) @ qn_) <= max(qh_) + 2 for x_ in g_):
                         print(f"Portal doppelt, weggelassen: Tunnel-Way {g_[0][2]} neben {h_[0][2]}"); _gr = [k_ for k_ in _gr if k_ is not g_]; break
+            # dito (F4, Aarau Gl. 6): greift eine Klammer auch über ein Nachbargleis, dessen eigene Klammer bis 25 px davor auf der Schräge
+            # desselben Gleises liegt, bleibt nur die gemeinsame
+            from shapely.geometry import Point as _Pp
+            _auf = lambda q_: [M_ for M_ in _al if M_.distance(_Pp(*map(float, q_))) < 1.5]
+            for g_ in list(_gr):
+                if len(g_) == 1 and any(h_ is not g_ and abs(float(h_[0][1] @ g_[0][1])) < 0.94 and any(
+                        y_[2] is None and math.dist(y_[0], g_[0][0]) < 25 and any(M_.distance(K_) < 1 for M_ in _auf(y_[0]) for K_ in _auf(g_[0][0])) for y_ in h_) for h_ in _gr):
+                    print(f"Portal doppelt, weggelassen: Tunnel-Way {g_[0][2]} auf der Schräge"); _gr = [k_ for k_ in _gr if k_ is not g_]
             for g_ in _gr:
                 c_, u_ = g_[0][0], g_[0][1]; n_ = np.array([-u_[1], u_[0]])
                 o_ = [float((x_[0] - c_) @ n_) for x_ in g_]; h_ = 1.8 + 4.2

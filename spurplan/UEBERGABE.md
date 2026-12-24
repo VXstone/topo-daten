@@ -232,6 +232,14 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
+### 24.12.2026 – F4: Parallel bleibt parallel überall
+- Neue Prüfung `parallel_pruefung.py` misst REGELN 2.7 über die ganze Gleislänge, für Bahnhofplan, Stummel und Regionalplan gleich (Bericht im Workflow seite, Selbsttest). v238 hatte 9 Stellen, jetzt 0.
+- Behoben: Olten Nord (Handlinie, Pin f3mp), Olten–Olten Ost, Däniken–Schönenwerd, Selfranga, Sagliains, Solothurn 415/421 (REGELN 2.7).
+- Aarau: Gl. 6 liegt neben Gl. 5, die leere Ebene dazwischen ist weg (Pin f57n, REGELN 1.4 `_verbindungsebene`). Eine gemeinsame Portalklammer statt zwei (REGELN 2.5). Der Abgang Lenzburg bleibt gerade (netz_lage: Abgang bis 3 Gleisabstände neben der Anschlusslinie).
+- Verglichen: 142 Bahnhöfe, anders sind Aarau, Olten, Konolfingen, Solothurn, Selfranga, Sagliains; keiner abgenommen. Neuchâtel, MOB, SZU, Basel, Bern unverändert.
+- Dagegen: alte Prüfung Sagliains HT1 1 → 2 (zwei Weichen auf Gl. 4 liegen 3 px auseinander, im Bild richtig). `spurplan_check.py` Prüfung A kennt jetzt Weichen, die samt Schräge gerückt sind.
+- Versucht und verworfen: Ebene sparen in Bern (loses Ende) und Montbovon (Platz für den Perron).
+
 ### 24.12.2026 – T0 Chat 23f: Aarau GB, Prellbock auf dem Gleis (Pin 0pgr; Freigabe Daniel 24.12. 18:01, Seite v238, ergebnisse c73444e3)
 - Urteil v238: offen 35 (Basel 24, Bern 10, Olten 1 = e065), neu falsch 0; Sperre nur SP3 Olten wie bisher, Prüfstand mit denselben sieben Meldungen ab30/region GE.
 - Der Stumpen 197776082/1069712061 reichte in das Gleis 34243285 hinein, das von unten auf dieselbe Ebene kommt. Er endet jetzt 8 px davor (REGELN 2.10, `_stumpf_vor_schnitt`, kein Schalter).

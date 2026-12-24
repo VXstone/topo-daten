@@ -503,7 +503,7 @@ for _n in [n for n in MAJOR if nodes[n]["kind"] == "exit"]:
         if _o not in pos or not _a or not nodes[_o]["inset"]: continue
         _v = np.asarray(_a["v"], float); _pp = pos[_o] + np.asarray(_a["off"], float)
         for _ax in (0, 1):
-            if abs(_v[_ax]) > 0.98 and 0.5 < abs(pos[_n][1 - _ax] - _pp[1 - _ax]) < 25 and (pos[_n][_ax] - _pp[_ax]) * _v[_ax] > 0:
+            if abs(_v[_ax]) > 0.98 and 0.5 < abs(pos[_n][1 - _ax] - _pp[1 - _ax]) < 3 * TG and (pos[_n][_ax] - _pp[_ax]) * _v[_ax] > 0:
                 pos[_n][1 - _ax] = _pp[1 - _ax]
         # auch schräge Anschlüsse (27.10., nach S1-Ausrichtung): Abgang quer auf die Anschlusslinie
         if max(abs(_v[0]), abs(_v[1])) <= 0.98 and _n in _S1_EXIT:
