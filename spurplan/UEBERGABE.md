@@ -232,10 +232,15 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
+### 24.12.2026 – T0 Chat 23d: Aarau Stummel nach Norden (Karte Daniel 24.12. 16:22 «Nach Norden, halber Abstand»)
+- r9xv: der Stummel 1419400916 liegt neu nördlich von Gl. 3 im halben Abstand (REGELN 2.1, `stumpen_seite`). Die Zeile ist aus der Inventur gelöst.
+- Verglichen: 141 Bahnhöfe, nur Aarau ändert sich (von 25 kurzen Stumpen lag nur dieser auf der falschen Seite). Regionalplan Olten: nur dieser Stummel, dazu Gleisnummern und Perrons von Gl. 2/3 und 4/5 um rund 1 px; Topologie- und Lageprüfung gleich.
+- Vor F4 fehlen nur noch Daniels Antworten auf die fünf Pins von Claude (siehe Chat 23c). e065 bleibt vorerst.
+
 ### 24.12.2026 – T0 Chat 23c: Daniels Antworten vom 24.12. 14:09 (Code f2c09ed3; ergebnisse 1b419328, Seite v236 am 24.12. 15:38)
 - a610 Olten–Tecknau: OSM hat vier Paare (8 Spurwechsel), gezeichnet waren 9. Der Plan Olten zeichnet 1332412913 als Hand-Linie, die Strecke zeichnete ihn nochmals (REGELN 3.2). Zeile aus der Inventur gelöst.
 - Portalklammern der freien Strecke waren doppelt so gross wie die aus Bahnhofplänen (Valmont gegen Toveyre): alle gleich gross (REGELN 2.5).
-- r9xv Aarau: der Stummel 1419400916 geht in OSM nach Norden (19 m, 0,6 m neben Gl. 3; nach Süden wären es 4 m bis zum Nachbargleis). Zwischen Gl. 2 und 3 ist keine Ebene frei (REGELN 1.4); Karte an Daniel, Vorschlag halber Abstand.
+- r9xv Aarau: der Stummel 1419400916 geht in OSM nach Norden (19 m, 0,6 m neben Gl. 3; nach Süden wären es 4 m bis zum Nachbargleis). Zwischen Gl. 2 und 3 ist keine Ebene frei (REGELN 1.4); Gelöst, siehe Chat 23d.
 - Pins «behoben» mit v236: a610, nj5h, ei96, ce8r, dmr7, obvq (jad7 hat Daniel schon erledigt). Thun steht seit 16:22 ebenfalls in der neuen Fassung auf der Seite (Daniels Ja 24.12. 16:21).
 - Urteil v236: offen 41, neu falsch 0, behoben 26. Die Sperren SP2 sind am Bild geklärt: Bern HT5 11 → 13 (Gümmenen–C30; der senkrechte Strich bei 1710/158 liess beide Richtungen zu, die Weiche 794609833 führt in OSM nur nach Osten, der Plan stimmt), Solothurn HT1 630418303 (Abzweig und Gleis liegen jetzt auf derselben Ebene, Verbindungen richtig), Solothurn GQ 1398/342 und Basel GS 1717/425 (Kreuzung war schon da, vorher nicht gezählt). SP3 Olten wie bisher. Prüfstand rot mit denselben sieben Meldungen ab30/region GE wie vor v234.
 - Pins mit Fragen von Claude (Schritt T0): clt0thun778, clt0thun825 (Thun, zwei lose Enden), clt0regborn, clt0reghagendorf, clt0regrothristwest. Antworten gehören zu chat01dez-b, chat01dez-c und chat02dez-a.
@@ -253,7 +258,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - a610 (Olten–Tecknau): die Aussage «OSM hat genau die gezeichneten Spurwechsel» war falsch, 1332412913 war doppelt gezeichnet. Gelöst, siehe Chat 23c.
 - **Rest T0 ausserhalb Basel/Bern:** (Bilder am 24.12. angesehen)
   - Im Bild gelöst, Daniel bestätigt: chat01dez-b (Rothrist–Born läuft parallel), chat01dez-c (Hägendorf hat Mittelperron und Anlage), chat02dez-a (Rothrist West, 4 Gleise bis zum Abzweig seit v202).
-  - Daniel entscheidet: r9xv (Aarau, Stummel 0,6 m neben Gl. 3 in OSM), Thun 2 lose Enden (fester, abgenommener Handplan).
+  - Daniel entscheidet: Thun 2 lose Enden (fester, abgenommener Handplan).
   - Zu bauen waren: dmr7, e058/obvq, ce8r (gebaut, siehe Chat 23b) und e065 (offen, Pfeil bleibt vorerst, siehe Chat 23b).
   - Nur Bericht, kein Fehler: HT4 Weiche 635804013 (REGELN 2.1).
 - Nach dem Merge von a898887a/59c96b57: 141 Bahnhöfe nochmals gerechnet, nur Bern ändert sich zusätzlich. Dort rückt das Portal von Way 67736432 hinter die Weiche (1018/184, Tunnel beginnt in OSM am Weichenknoten 817895935 und nur auf dem oberen Ast).

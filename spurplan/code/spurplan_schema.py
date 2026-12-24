@@ -3100,6 +3100,28 @@ def LY(l):
     return float(np.interp(l, LY_L, LY_Y))
 build_ly()
 
+# REGELN 2.1 (Daniel 24.12.2026, Pin r9xv Aarau Way 1419400916: «ich glaub das ist ein Flankenschutz und der ginge nach oben»):
+# ein kurzer Stumpen mit Prellbock neben seinem Gleis liegt auf der Seite wie in OSM. Ist die Nachbarebene dort belegt (die
+# Doppelspur bleibt 1 Ebene auseinander, REGELN 1.4), liegt er im halben Abstand dazwischen. Die übrigen Ebenen bleiben.
+def stumpen_seite():
+    grad = collections.Counter(n for sg in segs for n in (sg["nodes"][0], sg["nodes"][-1]))
+    for c in C:
+        if any(sg["pax"] for sg in c["segs"]) or c["s1"] - c["s0"] > 80: continue
+        kn = {n for sg in c["segs"] for n in (sg["nodes"][0], sg["nodes"][-1])}
+        tot = [n for n in kn if grad[n] == 1]; weiche = [n for n in kn if grad[n] >= 3]
+        if len(tot) != 1 or len(weiche) != 1: continue
+        stamm = [o for o in C if o is not c and any(weiche[0] in sg["nodes"] for sg in o["segs"])]
+        if not stamm: continue
+        st = max(stamm, key=lambda o: o["s1"] - o["s0"]); s_, d_ = SD[tot[0]]
+        if not st["s0"] <= s_ <= st["s1"]: continue
+        seite = 1 if d_ > d_at(st, s_) else -1
+        if (c["lane"] - st["lane"]) * seite >= 0: continue
+        tol = CFG.get("lane_gap_m", 15)
+        belegt = any(o is not c and 0 < (o["lane"] - st["lane"]) * seite <= 1
+                     and min(o["s1"], c["s1"]) - max(o["s0"], c["s0"]) > -tol for o in C)
+        c["lane"] = st["lane"] + seite * (0.5 if belegt else 1)
+stumpen_seite()
+
 if os.environ.get("CHAINDBG"):           # Diagnose Schritt E: Ketten mit Ebene
     _a_, _b_ = map(float, os.environ["CHAINDBG"].split(","))
     for c in C:
@@ -4046,14 +4068,14 @@ def port_bearing(sg, n_cut):
     if j_out == i: p0, p1 = P[inner], P[n_cut]
     return math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0])) % 360
 
-def scurve(x0, y0, x1, y1, xc=None):
+def scurve(x0, y0, x1, y1, xc=None, min_run=None):
     """Standard-Weichenverbindung zwischen zwei Gleispunkten.
     Gerade - Ausrundung r - Diagonale (sw_angle) - Ausrundung r - Gerade.
     Die Figur bleibt immer im Intervall [x0, x1]: reicht der Platz nicht,
     wird erst der Radius, dann der Winkel reduziert (nie über den Weichenpunkt hinaus)."""
     dy = y1 - y0; dx = x1 - x0
     if abs(dy) < 0.5 or dx <= 0.5: return f"M{x0:.1f},{y0:.1f}L{x1:.1f},{y1:.1f}"
-    run = max(abs(dy) / math.tan(math.radians(CFG["sw_angle"])), CFG["sw_min_run"])
+    run = max(abs(dy) / math.tan(math.radians(CFG["sw_angle"])), CFG["sw_min_run"] if min_run is None else min_run)
     r = CFG["sw_radius"]
     if run + 2 * r > dx:                      # zu eng: Radius verkleinern
         r = max(0.0, (dx - run) / 2)
@@ -4358,22 +4380,23 @@ for sg in segs:
         _c0 = SCHRAEG_DURCH.get(n0) if (abs(y0 - y) > 0.5 and SCHRAEG_DURCH.get(n0, {}).get("flach") == sg["id"]) else None
         _c1 = SCHRAEG_DURCH.get(n1) if (abs(y1 - y) > 0.5 and SCHRAEG_DURCH.get(n1, {}).get("flach") == sg["id"]) else None
         _t60 = math.tan(math.radians(CFG['sw_angle'])); _r = CFG["sw_radius"]
+        _min, _mr = (14, None) if seglane[sg["id"]] % 1 == 0 else (0, 0)      # halbe Ebene (stumpen_seite): auch die kurze Schräge steht auf 60° (REGELN 1.3)
         if abs(y0 - y) > 0.5:
             if _c0:
                 px_ = x0 - _r; SCHRAEG_DURCH_P.add((round(px_, 1), round(y0, 1))); xr_ = px_ + abs(y - y0) / _t60; Lr_ = math.hypot(xr_ - px_, y - y0); ux_, uy_ = (xr_ - px_) / Lr_, (y - y0) / Lr_
                 d += f"M{px_:.1f},{y0:.1f}L{xr_ - ux_ * _r:.1f},{y - uy_ * _r:.1f}Q{xr_:.1f},{y:.1f} {xr_ + _r:.1f},{y:.1f}"; xa = xr_ + _r
             else:
                 _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y1 - y) <= 0.5) else (x1 - x0) - 2   # r49: ganze Länge nutzen, wenn das andere Ende gerade ist
-                run = min(max(abs(y0 - y) / _t60, 14) + 6, _cap)
+                run = min(max(abs(y0 - y) / _t60, _min) + 6, _cap)
                 if n0 in VOR_WECHSEL and abs(y1 - y) <= 0.5: run = min(abs(y0 - y) / _t60 + 2 * _r, x1 - x0 - 1)     # Wechsel hinter der Weiche: volle Ausrundung
-                d += scurve(x0, y0, x0 + run, y); xa = x0 + run
+                d += scurve(x0, y0, x0 + run, y, min_run=_mr); xa = x0 + run
         if abs(y1 - y) > 0.5:
             if _c1:
                 px_ = x1 + _r; SCHRAEG_DURCH_P.add((round(px_, 1), round(y1, 1))); xr_ = px_ - abs(y - y1) / _t60
                 xb = xr_ - _r
             else:
                 _cap = (x1 - x0) / 2 if not (RU.get("r49", False) and abs(y0 - y) <= 0.5) else (x1 - x0) - 2
-                run = min(max(abs(y1 - y) / _t60, 14) + 6, _cap)
+                run = min(max(abs(y1 - y) / _t60, _min) + 6, _cap)
                 if n1 in VOR_WECHSEL and abs(y0 - y) <= 0.5: run = min(abs(y1 - y) / _t60 + 2 * _r, x1 - x0 - 1)
                 xb = x1 - run
         # R5b: drittes Gleis der Weiche (waagrecht) mündet ausgerundet in die durchgehende Schräge
@@ -4391,7 +4414,7 @@ for sg in segs:
         if _c1:
             Lr_ = math.hypot(px_ - xr_, y1 - y); ux_, uy_ = (px_ - xr_) / Lr_, (y1 - y) / Lr_
             d += f"Q{xr_:.1f},{y:.1f} {xr_ + ux_ * _r:.1f},{y + uy_ * _r:.1f}L{px_:.1f},{y1:.1f}"
-        elif xb < x1 and not _gz: d += scurve(xb, y, x1, y1)
+        elif xb < x1 and not _gz: d += scurve(xb, y, x1, y1, min_run=_mr)
     else:
         g = sg["group"]
         _sd = next(((m_, v_) for m_, v_ in SCHRAEG_DURCH.items() if v_["diag"] == sg["id"] and m_ in (n0, n1)), None) if len(g) == 1 else None
