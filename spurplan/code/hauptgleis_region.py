@@ -265,6 +265,30 @@ def pruefen(svg, netze, osm, key=""):
     _idl = [(LineString([(q_[k_], q_[k_ + 1]) for k_ in range(0, len(q_) - 1, 2)]), [int(w_) for w_ in m_.group(2).split()])
             for m_ in re.finditer(r'<polyline points="([^"]+)" data-ebene="streckengleis"[^>]*data-w="([\d ]+)"', svg)
             for q_ in [[float(v_) for v_ in m_.group(1).split(",")]] if len(q_) >= 4]
+    _anend = collections.defaultdict(list)
+    for w_, ns_ in W.items():
+        if len(ns_) > 1: _anend[ns_[0]].append((w_, ns_[1])); _anend[ns_[-1]].append((w_, ns_[-2]))
+    def _geradeaus(w):
+        """Ways, die den Way w an einem Ende geradeaus (≤ 25°) fortsetzen"""
+        r_ = []
+        for n_ in {W[w][0], W[w][-1]} if len(W.get(w, [])) > 1 else ():
+            if n_ not in K: continue
+            v_ = {u: np.subtract(_xy_m(K[m_], lat0), _xy_m(K[n_], lat0)) for u, m_ in _anend[n_] if m_ in K}
+            if w not in v_: continue
+            r_ += [u for u, q_ in v_.items() if u != w and float(q_ @ v_[w]) < -0.906 * np.linalg.norm(q_) * np.linalg.norm(v_[w])]
+        return r_
+    import osm_ids
+    def _geradeaus_weit(w, max_m=2500.0):
+        """w und seine geraden Fortsetzungen, bis je max_m Ways dazwischen liegen"""
+        d_, st_ = {w: 0.0}, [w]
+        while st_:
+            v_ = st_.pop(0)
+            if d_[v_] >= max_m: continue
+            for u_ in _geradeaus(v_):
+                if u_ in d_: continue
+                g_ = _way_geo(v_); d_[u_] = d_[v_] + (g_.length if g_ is not None and v_ != w else 0.0); st_.append(u_)
+        return list(d_)
+    _idst = [(LineString(l_["pts"]), l_["ways"]) for l_ in osm_ids.lesen(svg)[0] if l_["st"] and l_["ways"] and len(l_["pts"]) > 1]
     def _linie_osm(i):
         k = _kette(i); C = ketten[k]; g0 = _kette_osm(k)[1]
         if _an_port(C.coords[0]) and _an_port(C.coords[-1]): return g0          # beide Enden an einem Abgang: Zuordnung wie bisher
@@ -342,6 +366,11 @@ def pruefen(svg, netze, osm, key=""):
                     # Netzmodell-Gerade eines Bahnhofsgleises liegt neben der gezeichneten Linie (Rothrist Gl. 671 unter der 400):
                     # ohne Gleis ≤ 6 px zählt eines bis 15 px, wenn OSM dort wirklich kreuzt
                     if gw is None and any(t[1] and t[0].distance(P) <= 15 and _kreuzt_osm(osm_cache[i], _way_geo(t[1])) for t in near[:6]): continue
+                    # Netzmodell-Gerade fehlt oder liegt anders (Aarau West, 540 unter der 650): Ways aus der ID-Schicht des Bahnhofs (24.12.2026)
+                    # (die Linie trägt am Abgang den Way der Weiche; der Tunnel selbst liegt geradeaus dahinter, Aarau West rund 2 km)
+                    _hier = [u_ for l_, vs_ in _idl if l_.distance(P) <= 1 for v_ in vs_ for u_ in _geradeaus_weit(v_)] if gw is None else []
+                    if gw is None and any(l_.distance(P) <= 6 and
+                            any(_kreuzt_osm(_way_geo(v_), _way_geo(w_)) for v_ in _hier for w_ in ws_) for l_, ws_ in _idst): continue
                     # ohne Netzmodell des Bahnhofs (Rothrist): kreuzt der OSM-Weg der Linie nahe ihrem Abgang (≤ 40 px vom
                     # Linienende) einen anderen OSM-Way ohne gemeinsamen Knoten (Brücke/Tunnel), ist das der Grund
                     if gw is None and osm_cache[i] is not None and _tree is not None and \

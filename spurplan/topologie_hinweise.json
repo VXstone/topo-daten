@@ -26,22 +26,6 @@
    "y": -295.1
   },
   {
-   "pin": "wvrp8v21eugz9uefje0v",
-   "plan": "region_mob",
-   "art": "Kreuzungen",
-   "text": "Zweisimmen: kreuzt das Gleis wirklich, oder biegt es an der DKW falsch ab?",
-   "x": 107.7,
-   "y": -2249.0
-  },
-  {
-   "pin": "b3j5iaapufv3ki8xrzqx",
-   "plan": "region_mob",
-   "art": "Fahrwege wie OSM",
-   "text": "Zweisimmen: DKW (OSM 1135425225) nicht als DKW",
-   "x": 98.4,
-   "y": -2214.8
-  },
-  {
    "pin": "6gk4wv90y3k15001yh4l",
    "plan": "region_mob",
    "art": "Fahrwege wie OSM",
@@ -74,14 +58,6 @@
    "y": 144.8
   },
   {
-   "pin": "qdtvtpn18155vhxfs0el",
-   "plan": "region_szu",
-   "art": "Gleis auf Gleis",
-   "text": "Giesshübel: viele Überlappungen",
-   "x": 573.9,
-   "y": -17.5
-  },
-  {
    "pin": "c3s3xulyl7f9oemo97hc",
    "plan": "region_szu",
    "art": "Gleis auf Gleis",
@@ -90,36 +66,12 @@
    "y": 6.8
   },
   {
-   "pin": "8pv2o71a3m48k9cmf5jk",
-   "plan": "szu__zurich_giesshubel",
-   "art": "Kreuzungen",
-   "text": "Giesshübel: schneidet durch",
-   "x": 1333,
-   "y": 157.6
-  },
-  {
-   "pin": "3d6h8ove5to3gkvyapj0",
-   "plan": "konolfingen",
-   "art": "Kreuzungen",
-   "text": "Konolfingen: Abstellgleise über Streckengleise (53/54 in OSM darüber)",
-   "x": 390.2,
-   "y": 331.2
-  },
-  {
    "pin": "e003",
    "plan": "region",
    "art": "Gleis auf Gleis",
    "text": "Region Olten bei Aarau: Kreuzung, dazu ein Knubbel unten (Eichung T0b, HT7)",
    "x": 2626.0,
    "y": -458.0
-  },
-  {
-   "pin": "e006",
-   "plan": "konolfingen",
-   "art": "Kreuzungen",
-   "text": "Konolfingen: Überschneidung, links davon ein Knubbel (Eichung T0b, GS)",
-   "x": 396.0,
-   "y": 283.0
   },
   {
    "pin": "e011",
@@ -178,14 +130,6 @@
    "y": 302.0
   },
   {
-   "pin": "e068",
-   "plan": "mob__zweisimmen",
-   "art": "Kreuzungen",
-   "text": "Zweisimmen: Durchschneidung, schon lange gemeldet (Eichung T0b, HT2)",
-   "x": 386.0,
-   "y": 230.0
-  },
-  {
    "pin": "e070",
    "plan": "aarau",
    "art": "Fahrwege wie OSM",
@@ -218,14 +162,6 @@
    "y": 490.0
   },
   {
-   "pin": "64hbofpddqlnvoczomqn",
-   "plan": "region",
-   "art": "Kreuzungen",
-   "text": "Aarau West: Linie 540 (unteres Gleis Schönenwerd–Aarau) geht im Tunnel unter den Eppenberg-Gleisen durch – im Plan kreuzen sich die beiden nicht (bestätigt durch Prüfung OK1 osm_kreuzungen, 2.12.)",
-   "x": 2599.3,
-   "y": -519.7
-  },
-  {
    "pin": "a6108dnnblv61k1zgg2n",
    "plan": "region",
    "art": "Weichen-Orte",
@@ -256,14 +192,6 @@
    "text": "Giesshübel: schwarzer Pfeil nach Uetliberg?",
    "x": 385.5,
    "y": 99.1
-  },
-  {
-   "pin": "cq8yrfm4ma2brd15q2m0",
-   "plan": "szu__zurich_giesshubel",
-   "art": "Kreuzungen",
-   "text": "Giesshübel: Chaos bei den Depotgleisen",
-   "x": 381.0,
-   "y": 187.1
   },
   {
    "pin": "fuyqocrigqz00qtkcehx",
