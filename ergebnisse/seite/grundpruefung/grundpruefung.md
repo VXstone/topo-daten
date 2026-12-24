@@ -20,7 +20,7 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 0 ↓1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 1 ↓8 | 13 ↓22 | 0 ↓2 | 2 ↓3 | 0 ↓3 | 5 ↓6 | 0 ↓27 | 10.08 |
+| region | 1 ↓8 | 13 ↓22 | 0 ↓2 | 2 ↓3 | 0 ↓3 | **7** (Basis 6) | 0 ↓27 | 10.08 |
 | region_mob | 1 ↓3 | **6** (Basis 3) | 0 ↓1 | 3 | · | **2** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 0 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 4 ↓14 | 3 ↓8 | **1** (Basis 0) | · | · | 0 ↓12 | 10.08 |
@@ -116,6 +116,14 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **mob__zweisimmen** GT: 0 → 2
   - 371.2/266.0: Treppe, Versatz 27.7 px
   - 305.5/218.0: Treppe, Versatz 83.2 px
+- **region** GT: 6 → 7
+  - -415.3/556.3: Treppe, Versatz 23.3 px
+  - -167.4/-342.5: Treppe, Versatz 69.8 px
+  - -152.3/-48.7: Treppe, Versatz 11.6 px
+  - -222.9/-3.9: Treppe, Versatz 34.9 px
+  - -212.8/-187.7: Treppe, Versatz 11.6 px
+  - 1159.5/-332.8: Treppe, Versatz 82.1 px
+  - 1165.3/-322.6: Treppe, Versatz 82.1 px
 - **region_mob** GG: 3 → 6
   - 226.5/-2256.5: zwei Gleise 16 px aufeinander
   - 180.5/-2234.1: zwei Gleise 22 px aufeinander
