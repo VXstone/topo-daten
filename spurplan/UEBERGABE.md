@@ -237,7 +237,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - REGELN 2.5 «Reihenfolge am Portal»: Oeschseite (Kreuzungsgleis lag halb im Tunnel), Concise (Portal lag im falschen Spurwechsel), Aarau Gl. 6 (Weiche und Stumpen lagen im Tunnel), Aarau Gl. 1–3 (zwei Klammern übereinander, weil die Gruppen von der Reihenfolge der Gleise abhingen), Valmont (zweites Portal fehlte), Gorgier (Portal liegt jetzt am Bahnhofkopf, im Bahnhofplan und im Regionalplan; abgenommen).
 - Pins gelöst (nach dem Veröffentlichen «behoben» setzen): nj5h (b6kr), jad7 (w40s), ei96 (g4pn); aus der Inventur auch e011 und e049 (Kreuzungsgleis der Meterspur seit 16.12. gezeichnet).
 - Offen: a610 (Olten–Tecknau, «eine Weiche zu viel»): OSM hat im Basistunnel genau die gezeichneten Spurwechsel (137711933, 1332412913, 137711931, 1332571308, 1332575177, 1332575176); Daniel entscheidet.
-- **Rest T0 ausserhalb Basel/Bern:** @REST@
+- **Rest T0 ausserhalb Basel/Bern:** (Bilder am 24.12. angesehen)
+  - Im Bild gelöst, Daniel bestätigt: chat01dez-b (Rothrist–Born läuft parallel), chat01dez-c (Hägendorf hat Mittelperron und Anlage), chat02dez-a (Rothrist West, 4 Gleise bis zum Abzweig seit v202).
+  - Daniel entscheidet: a610 (Olten–Tecknau, siehe oben), r9xv (Aarau, Stummel 0,6 m neben Gl. 3 in OSM), Thun 2 lose Enden (fester, abgenommener Handplan).
+  - Noch zu bauen: dmr7 (Olten Ost, zwei Weichen sehen wie eine DKW aus), e065 (Olten, Pfeil auf Nebengleis 864/302), e058/obvq (Solothurn, Abstand Gl. 2–3) und dort die senkrechte Verbindung bei 1445/366.
+  - Nur Bericht, kein Fehler: HT4 Weiche 635804013 (REGELN 2.1).
+- Nach dem Merge von a898887a/59c96b57: 141 Bahnhöfe nochmals gerechnet, nur Bern ändert sich zusätzlich. Dort rückt das Portal von Way 67736432 hinter die Weiche (1018/184, Tunnel beginnt in OSM am Weichenknoten 817895935 und nur auf dem oberen Ast).
+- Bilder und Hilfsskripte: /mnt/project-files/t0_portale/.
 
 ### 24.12.2026 – T0 Chat 22: Gleis auf Gleis ausserhalb Basel/Bern (Code siehe Commit «T0 Gleis auf Gleis», Seite nach v234 und Daniels Ok)
 - Bestand 13, ausserhalb Basel/Bern 9: 4 gemessen (Solothurn 2, Giesshübel, Region Neuchâtel/Cornaux) und 5 aus Hinweisen. Lokal jetzt 0; offen bleiben Basel 1 und Bern 2 (BB1).
