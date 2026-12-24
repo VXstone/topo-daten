@@ -1281,7 +1281,8 @@ for i, sg in enumerate(segs):
     sg["pax"] = passenger(sg["tags"]) or sg["tags"].get("railway:track_ref") in OVR.get("pax", []) or sg["way"] in OVR.get("pax_ways", [])
     # Perrongleis trotz service-Tag (29.10.2026, Klosters Platz Gl. 2 = service=siding am Perron «2;3»): die Gleisnummer
     # steht in der ref eines Perrons, der bis 15 m neben dem Gleis liegt
-    if not sg["pax"] and RU.get("r_perron_ref", True) and sg["tags"].get("railway:track_ref"):
+    if not sg["pax"] and RU.get("r_perron_ref", True) and sg["tags"].get("railway:track_ref") \
+            and sg["tags"].get("service") != "yard":       # yard mit Gleisnummer am Perron ist ein Abstellgleis (24.12.2026, Pin gojt Konolfingen Gl. 1)
         _tr = sg["tags"]["railway:track_ref"]
         _pts = np.array([P[n] for n in sg["nodes"]], dtype=float)
         for _pl in PLAT:
@@ -1523,6 +1524,37 @@ if _PLM:
             if sum(x["s1"] - x["s0"] for x in weg) > _PLM: continue
             for x in weg: x["pax"] = True; x["ref"] = x["ref"] or R_
             if ARGS.dbg: print("PAXLUECKE", R_, [x["way"] for x in weg])
+# REGELN 1.21 (24.12.2026, Pins 70oo/hfit Aarau Gl. 1/6, cefp/obvq Solothurn Gl. 6/3: «fett, aber gar nicht fett angebunden,
+# müsste beidseitig sein»): ein Perrongleis ist auf beiden Seiten über den kürzesten Fahrweg dick mit dem nächsten
+# Personengleis verbunden, auch wenn OSM die Stücke dazwischen als siding/crossover führt. Nur vorwärts (ohne Richtungswechsel),
+# nie über yard/spur (Abstellanlage) oder Güterverkehr; gibt es auf einer Seite keinen solchen Weg, bleibt sie dünn.
+# Wirkt erst beim Zeichnen (Abschnitt 5, nur Dicke/Farbe): Ebenen und Reihenfolge der Gleise bleiben, wie sie sind.
+_f21 = lambda sg: (sg["pax"] or (sg["tags"].get("service") in (None, "siding", "crossover") and sg["way"] not in OVR.get("kein_pax", [])
+                                 and sg["tags"].get("railway:traffic_mode") != "freight"))
+_an21 = collections.defaultdict(list)
+for sg in segs: _an21[sg["nodes"][0]].append(sg); _an21[sg["nodes"][-1]].append(sg)
+_neu21 = {}
+for sg in segs:
+    # Streckengleis (ohne service), das an einer Weiche nur dünn weitergeht: ebenso (Pins fuyq Sagliains 910, nycu Zweisimmen Gl. 805)
+    if not (sg["pax"] and (sg["tags"].get("service") == "siding" and sg["ref"] or not sg["tags"].get("service"))): continue
+    for e_ in (0, -1):
+        n0 = sg["nodes"][e_]; r_ = -1 if e_ == 0 else 1
+        if n0 not in SD or any(x is not sg and x["pax"] for x in _an21[n0]): continue           # dort geht es schon dick weiter
+        if sg["cut0" if e_ == 0 else "cut1"] or any(w_["id"] != sg["way"] and n0 in w_["nodes"] and not w_["tags"].get("service") for w_ in ways.values()): continue     # läuft am Planrand weiter
+        hq_ = [(0.0, 0, n0, ())]; ges_ = set(); z_ = 0
+        while hq_:
+            L_, _, n_, weg_ = heapq.heappop(hq_)
+            if n_ in ges_: continue
+            ges_.add(n_)
+            if weg_ and any(x["pax"] and x is not sg and (SD[x["nodes"][0] if x["nodes"][-1] == n_ else x["nodes"][-1]][0] - SD[n_][0]) * r_ > 0
+                            for x in _an21[n_] if x["nodes"][0] in SD and x["nodes"][-1] in SD):
+                for x in weg_: _neu21[id(x)] = x
+                if ARGS.dbg: print("PERRONGLEIS DICK", sg["ref"], [x["way"] for x in weg_])
+                break
+            for x in _an21[n_]:
+                m_ = x["nodes"][0] if x["nodes"][-1] == n_ else x["nodes"][-1]
+                if x["pax"] or not _f21(x) or m_ not in SD or (SD[m_][0] - SD[n_][0]) * r_ <= 0: continue
+                z_ += 1; heapq.heappush(hq_, (L_ + x["s1"] - x["s0"], z_, m_, weg_ + (x,)))
 # Kurzes gerades Mittelstück einer Verbindung (beidseitig nur Verbindungsstücke, keine Abzweige)
 _inc = collections.defaultdict(list)
 for sg in segs:
@@ -3889,6 +3921,38 @@ if RU.get("r44", False) and RU.get("r44v", True):
             xt = xn + (1 if xo > xn else -1) * abs(yo - yn) / _t60_
             if 0 < abs(xt - xo) < 25 and not (o in EDGE_NODES if "EDGE_NODES" in globals() else False):
                 xs_over[o] = _Xinv(xt)
+# REGELN 1.14 (24.12.2026, Pins lhm4/klgm/e070 Aarau Gl. 6 West: «Prellbock müsste doch vom Gleis weg als Stummel?»): zweigt ein
+# Stumpen an einer Weiche in dieselbe Richtung ab wie die Verbindung zum Nachbargleis und liegt deren erstes Stück auf seiner
+# Ebene, lagen beide übereinander und der Prellbock mitten auf der Verbindung. Die Weiche rückt zum Fuss der Schräge, die
+# Schräge beginnt an der Weiche und der Stumpen läuft gerade dahinter weiter. Nur, wenn dazwischen keine andere Weiche liegt.
+if not _HAND_KN:
+    _an14 = collections.defaultdict(list)
+    for sg in segs: _an14[sg["nodes"][0]].append(sg); _an14[sg["nodes"][-1]].append(sg)
+    _and = lambda sg, n_: sg["nodes"][0] if sg["nodes"][-1] == n_ else sg["nodes"][-1]
+    for st_ in segs:
+        if not st_["flat"] or st_["pax"] or st_["cut0"] or st_["cut1"]: continue
+        for e_ in (0, -1):
+            w_ = st_["nodes"][e_]; p_ = _and(st_, w_)
+            if len(_an14[p_]) != 1 or len(_an14[w_]) != 3 or any(n_ not in SD or n_ not in home for n_ in (w_, p_)): continue
+            xw, yw, r_ = xpos(w_, SD[w_][0]), ypos(w_), 1 if SD[p_][0] > SD[w_][0] else -1
+            for v_ in _an14[w_]:
+                if v_ is st_ or v_["flat"]: continue
+                m_ = _and(v_, w_)
+                if m_ not in SD or m_ not in home or (SD[m_][0] - SD[w_][0]) * r_ <= 0 or abs(ypos(m_) - yw) > 0.5 or len(_an14[m_]) != 2: continue
+                u_ = next(x for x in _an14[m_] if x is not v_); q_ = _and(u_, m_)
+                if q_ not in SD or q_ not in home or (SD[q_][0] - SD[m_][0]) * r_ <= 0 or abs(ypos(q_) - yw) < 3: continue
+                if (xpos(m_, SD[m_][0]) - xw) * r_ < 8: continue                       # kein gemeinsames Stück
+                xn_ = xpos(q_, SD[q_][0]) - r_ * (abs(ypos(q_) - yw) / math.tan(math.radians(60)) + 14)     # Fuss der 60°-Schräge samt Ausrundung
+                if (xn_ - xw) * r_ <= 0: continue
+                _g14 = next((x for x in _an14[w_] if x is not v_ and x is not st_), None)
+                _L14 = min(max(abs(xpos(p_, SD[p_][0]) - xw), 30), 40)
+                if any(n_ not in (w_, m_, p_) and n_ in home and n_ in SD and abs(ypos(n_) - yw) < 0.5
+                       and min(xw, xn_ + r_ * (_L14 + 6)) < xpos(n_, SD[n_][0]) < max(xw, xn_ + r_ * (_L14 + 6))
+                       for x in segs for n_ in (x["nodes"][0], x["nodes"][-1])): continue
+                _i14 = lambda x_: Xm_inv(x_ - CFG["margin_x"] + Xm(s_lo))
+                xs_over[w_] = xs_over[m_] = _i14(xn_); xs_over[p_] = _i14(xn_ + r_ * _L14)
+                print(f"REGELN 1.14 Stumpen {st_['way']}: Weiche {w_} zum Fuss der Schräge ({xw:.0f} -> {xn_:.0f})")
+for x in _neu21.values(): x["pax"] = True      # REGELN 1.21: Anbindung der Perrongleise dick
 svg_paths = {True: [], False: []}
 _OHNE_LAENGE = []      # Orte der Stücke ohne Länge, die nicht gezeichnet werden (REGELN 1.30)
 R45_TEIL = {}       # T0 18.12.: gerade Kette (R45) → Teilstücke je Gleisstück, nur für die ID-Schicht
@@ -5171,6 +5235,10 @@ if _zn:
             elif isinstance(a_, str) and a_.startswith("x:"): pts.append((PXW(a_[2:]), y_))
             elif isinstance(a_, str) and a_[:1] in "+-" and pts: pts.append((pts[-1][0] + float(a_), y_))   # relativ in px
             else: pts.append((X(float(a_)), y_))
+        if not li.get("pax", True) and _neu21:       # REGELN 1.21: Handlinie zeichnet die Anbindung eines Perrongleises (Neuchâtel Gl. 6): dick
+            from shapely.geometry import LineString as _LSh, Point as _Pth
+            _auf = lambda sg_: all(n_ in SD and _LSh(pts).distance(_Pth(xpos(n_, SD[n_][0]), ypos(n_))) <= 4 for n_ in (sg_["nodes"][0], sg_["nodes"][-1]))
+            if len(pts) > 1 and any(sg_["way"] in _wg and _auf(sg_) for sg_ in _neu21.values()): li["pax"] = True
         svg_paths[bool(li.get("pax", True))].append(_rund(pts, li.get("rund", 7.0)))
         # ID1: Handlinie trägt die OSM-Ways, deren Knoten auf ihr liegen (≤ 8 px), sonst die Ways der Knoten «n:…» der Linie
         try:
@@ -5181,6 +5249,12 @@ if _zn:
             if not _hw:
                 _nn = {int(m_) for t_ in li["pts"] for v_ in t_ if isinstance(v_, str) for m_ in re.findall(r"n:(\d+)", v_)}
                 _hw = sorted({int(sg_["way"]) for sg_ in segs if _nn & set(sg_["nodes"])})
+            # ID1 (24.12.2026, Olten 635801508/2068970968/2696673789/635800896): nennt die Notiz «_osm» einer kurzen Verbindung ihre
+            # Ways, gelten genau diese (über die Knotenlage lasen benachbarte Handlinien bis zu 12 Ways)
+            if _lh is not None and _lh.length <= 100 and li.get("_osm"):
+                _alle_w = {int(sg_["way"]) for sg_ in segs}
+                _hw = sorted({int(z_) for z_ in re.findall(r"\d{6,}", li["_osm"])} & _alle_w) or _hw
+            if li.get("port_way") and _hw and int(li["port_way"]) not in _hw: _hw.append(int(li["port_way"]))   # Ast endet als dieser Way (Olten Süd 783711751)
             D_ID.append(({"data-w": " ".join(map(str, li.get("ways") or _hw)) or None, "data-hand": 1}, _rund(pts, li.get("rund", 7.0))))
         except Exception: pass
         ZEICHNEN_LINIEN.append(pts)
@@ -7021,6 +7095,7 @@ for x, y, a in STUBS:
 # (Hinweise Zofingen/Schönenwerd: "Pfeil direkt auf dem Streckengleis")
 _pax_ends = []
 for sg in segs:
+    if id(sg) in _neu21: continue        # Anbindung eines Perrongleises (1.21): der Pfeil am Nebengleis dahinter bleibt (Neuchâtel Gl. 7)
     if sg["pax"] and sg["id"] in seglane:
         for n_ in (sg["nodes"][0], sg["nodes"][-1]): _pax_ends.append((xpos(n_, SD[n_][0]), Y(seglane[sg["id"]])))
     elif sg["pax"]:     # Gleis ohne eigene Ebene (Olten West, 410 Gl. 2): Knotenhöhe nehmen
@@ -7138,6 +7213,13 @@ for sg in segs:
         elif n in _SEIT_N: continue
         else:
             if sg["way"] in ZEICHNEN_PORT: x, y = ZEICHNEN_PORT[sg["way"]]     # neu gezeichneter Abgang (Thun Gürbetal)
+            # REGELN 1.14 (24.12.2026, Pin 595a Giesshübel 713 «schwarzer Pfeil nach Uetliberg?»): der Abgang mit Beschriftung steht hier;
+            # ein Pfeil desselben Gleises am selben Knoten fällt samt Stummel weg (im Regionalplan seit 23.12.)
+            for _q in [q_ for q_ in PFEILE if q_.get("knoten") == n and q_.get("way") == sg["way"]]:
+                _st14 = r"\s?M[-\d.,]+(?:Q[-\d., ]+)?L%.1f,%.1f(?=[\s\"])" % (_q["x"], _q["y"])
+                out[:] = [re.sub(_st14, "", o_) for o_ in out if f'data-pfeil="{_q["id"]}"' not in o_]
+                D_ID[:] = [r_ for r_ in D_ID if not re.fullmatch(_st14.replace('(?=[\\s\"])', ""), r_[1])]
+                PFEILE.remove(_q)
             _c, _w = (green, 3.6) if sg["pax"] and sg["id"] not in GUETER else (black, 1.6)
             if sg.get("schmal"): _c = MS_BRAUN
             _xs = x - (1 if end else -1) * 22

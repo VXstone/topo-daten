@@ -347,6 +347,36 @@ def beruehrungen(P):
     return J
 
 
+def _ohne_kurzstuecke(P, kurz=12.0):
+    """Für HT (24.12.2026, Neuchâtel 631669669, Zofingen 2055879903, Olten 635801267/12328327452): Linienstücke unter `kurz` px an
+    einer Weiche tragen keinen lesbaren Way. Deckt eine längere Linie das Stück, fällt es weg; sonst wird es mit der Linie
+    verschweisst, die es gerade fortsetzt (die längste). -> Kopie des Plans mit neuen Linien."""
+    import copy
+    lin = [dict(l) for l in P.lin]; weg = set()
+    for i in sorted(range(len(lin)), key=lambda i: P.G[i].length):
+        q = [tuple(p) for p in lin[i]["echt"]]; g = LineString(q)
+        if g.length >= kurz: break
+        nb = [int(j) for j in P.baum.query(g.buffer(3)) if int(j) != i and int(j) not in weg]
+        if any(P.G[j].length > g.length and P.lin[j]["col"] == lin[i]["col"] and P.G[j].buffer(0.6).covers(g) for j in nb):
+            weg.add(i); continue
+        best = None
+        for j in nb:
+            r = [tuple(p) for p in lin[j]["echt"]]
+            if lin[j]["col"] != lin[i]["col"] or LineString(r).length < kurz: continue
+            for a in (0, -1):
+                for b in (0, -1):
+                    if math.dist(q[a], r[b]) > 1.5: continue
+                    u, v = _richt(q, a), _richt(r, b)
+                    if u is None or v is None or float(u @ v) > -0.97: continue
+                    L = LineString(r).length
+                    if best is None or L > best[0]: best = (L, j, (q if a == -1 else q[::-1]) + (r if b == 0 else r[::-1])[1:])
+        if best: lin[best[1]]["echt"] = best[2]; weg.add(i)
+    if not weg: return P
+    Z = copy.copy(P)
+    Z.lin = [l for i, l in enumerate(lin) if i not in weg]; Z.G = [LineString(l["echt"]) for l in Z.lin]; Z.baum = STRtree(Z.G)
+    return Z
+
+
 def _seiten_b(P, j, t, weite=10.0):
     """Punkte und Richtungen auf Linie j beidseits des Parameters t (Richtung weg vom Berührpunkt)."""
     g = P.G[j]; R = []
@@ -437,6 +467,7 @@ def pruefen(svg, O):
                                             text=f"deckend: fremde Gleise {lauf:.0f} px aufeinander (Way {'/'.join(map(str, sorted(wa)))} × {'/'.join(map(str, sorted(wb)))})"))
 
     # ---- HT an Berührungen
+    P = _ohne_kurzstuecke(P); J = beruehrungen(P)
     paare = set()                                      # (frozenset ways A, frozenset ways B, knoten) für HT1
     for b in J:
         i, j = b["a"], b["b"]
@@ -450,6 +481,15 @@ def pruefen(svg, O):
             w_, st2 = P.ways_bei(np.array(ga_.interpolate(t2).coords[0]), b["v"])
             if w_: zaehl_a[frozenset(w_)] += 1; sta = sta or st2
         wa = set(zaehl_a.most_common(1)[0][0]) if zaehl_a else set()
+        # kurze Verbindung zwischen zwei gezeichneten Weichen, die in OSM genau ein Way verbindet: das ist A (24.12.2026, Cornaux
+        # 184653995: die Schicht las auf der Schräge das Nachbargleis)
+        z_ab = None
+        if 16 <= ga_.length <= 40:                       # kürzer: nur die Rundung einer anderen Linie
+            nn = [{n_ for n_, ks_ in P.kn.items() for k_ in ks_ if (k_["st"] or None) == (sta or None)
+                   and math.hypot(k_["x"] - c_[0], k_["y"] - c_[1]) <= 8} for c_ in (ga_.coords[0], ga_.coords[-1])]
+            zw = {w for n0 in nn[0] for n1 in nn[1] if n0 != n1 for w in {w_ for w_, _ in O["an"].get(n0, [])} & {w_ for w_, _ in O["an"].get(n1, [])}
+                  if (O["WT"].get(w) or {}).get("service") in ("crossover", "siding")}
+            if len(zw) == 1: z_ab = zw; wa = set(zw)
         S = _seiten_b(P, j, b["t"])
         wbs = []
         for s in S:
@@ -463,6 +503,7 @@ def pruefen(svg, O):
                 w_, st2 = P.ways_bei(q2, s[1])
                 if w_: zaehl[frozenset(w_)] += 1; st_ = st_ or st2
             wbs.append((set(zaehl.most_common(1)[0][0]) if zaehl else set(), st_))
+        if z_ab: wbs = [(w - z_ab, st_) for w, st_ in wbs]
         wb = set().union(*[w for w, _ in wbs])
         if not wa or not wb: continue
         hand = False
@@ -473,10 +514,17 @@ def pruefen(svg, O):
         if not gem:
             ab = _osm_abstand(O, wa, wb, grenze=2000)
             if ab <= 60: continue                       # über ein kurzes, nicht eigens gezeichnetes Stück verbunden
+            if not b["stoss"]:                          # Gelenk eines durchlaufenden Gleises, keine Einmündung (24.12.2026)
+                eb = min(b["t"], P.G[j].length - b["t"]); sj = next((s_ for s_ in S if s_ is not None and float(s_[1] @ b["v"]) > 0.97), None)
+                if (eb <= 5 and sj is not None and P.lin[i]["col"] == P.lin[j]["col"]) or _anderer_partner(P, i, j, b, r=5.0): continue
             if not b["stoss"]:                          # logische Verbindung (7.12.): ganze gezeichnete Linien, ≤ 300 m fahrbar
                 ga = P.G[i]; ta = ga.project(Point(b["e"]))
                 la_ = _ways_linie(P, i, ta) or wa; lb_ = _ways_linie(P, j, b["t"]) or wb
                 if fahrbar(O, la_, lb_ - la_ or wb) is not None: continue
+            # A hängt am selben Gleis wie B, nur weiter vorn (Aarburg 195005892 am 451er-Gleis, 478 m): die Schicht nennt auf dem langen
+            # Gleis den Nachbarway – geradeaus ab B kommt man an das Ende von A (24.12.2026)
+            enden_a = {w2 for w in wa for n_ in (O["W"].get(w) or [None])[::max(1, len(O["W"].get(w) or [1]) - 1)] for w2, _ in O["an"].get(n_, [])} - wa
+            if not b["stoss"] and enden_a and _geradeaus(O, wb, enden_a, grenze=600.0): continue
             if b["stoss"] and _geradeaus(O, wa, wb): continue   # zwei Stücke desselben Gleises (Bahnhofplan → Strecke)
             if not b["stoss"] and _osm_kreuzen(O, _osm_weiter(O, wa | (_ways_linie(P, i, P.G[i].project(Point(b["e"]))) or set())), wb):
                 continue                                # gezeichnete Kreuzung (Niveautrennung), keine Einmündung (TG1 Teil 3)
@@ -521,6 +569,7 @@ def pruefen(svg, O):
         A = osm_aeste(O, n)
         k0 = stamm(A)
         if k0 is None: continue
+        if len(wa & {w for w, _, _ in A}) > 1: continue     # A trägt zwei Äste derselben Weiche (kurzes Rundungsstück einer Handlinie): unlesbar
         wa1 = next(iter(wa & set(w for w, _, _ in A)), None)
         if wa1 is None: continue
         ast_a = [k for k, (w, s, _) in enumerate(A) if w == wa1]
@@ -555,6 +604,8 @@ def pruefen(svg, O):
             # B = Linie j bis 60 px auf der «weiter»-Seite; an der Weiche ist die ID-Schicht unscharf
             ga_ = P.G[i]; ta_ = ga_.project(Point(b["e"]))
             la_ = _ways_linie(P, i, ta_, seite=-1 if ta_ > ga_.length / 2 else 1) or {wa1}
+            zur_ = [ga_.interpolate(ta_ - d_ if ta_ > ga_.length / 2 else ta_ + d_).coords[0] for d_ in (9, 12, 15) if ga_.length > d_]
+            if any(wb_ in P.ways_bei(np.array(q_))[0] for q_ in zur_): continue                      # B steht auch auf A: Schicht am Planrand hinter der Weiche verschmiert (Müntschemier 29383771)
             lb_ = _ways_linie(P, j, b["t"], seite=s[2]) - la_
             if lb_ and fahrbar(O, la_, lb_, anker=n) is not None: continue
             add("HT5", b["p"], f"Fahrweg falsch an Weiche {n}: im Plan führt Way {wa1} auf Way {A[ast_b][0]} weiter, "
@@ -566,7 +617,12 @@ def pruefen(svg, O):
         so, la, lb = A[k0][2], A[ast_a][2], A[anderer][2]
         osm_x = _kx(la, lb)                 # Nord oben
         # Plan (y nach unten): Ast A = Richtung in A hinein, anderer Ast = Gegenseite von s auf B
-        pa = -b["v"]; pb = -s[1]
+        # Richtungen über 15 px, nicht am Berührpunkt: dort läuft die Ausrundung noch mit (24.12.2026, Zofingen 2055859622, Olten 635804013)
+        pa = -b["v"]; pb = -s[1]; ga_ = P.G[i]; te = ga_.project(Point(b["e"]))
+        q_ = np.array(ga_.interpolate(max(te - 15, 0) if te > ga_.length / 2 else min(te + 15, ga_.length)).coords[0]) - np.asarray(b["p"], float)
+        if np.linalg.norm(q_) > 3: pa = q_ / np.linalg.norm(q_)
+        for o_ in _seiten_b(P, j, b["t"], 15.0):
+            if o_ is not None and o_[2] == -s[2]: pb = o_[1]
         plan_x = -_kx(pa, pb)
         if abs(osm_x) > 0.05 and abs(plan_x) > 0.05 and (osm_x > 0) != (plan_x > 0):
             add("HT4", b["p"], f"Abzweig zur falschen Seite an Weiche {n}: Way {wa1} liegt im Plan auf der anderen Seite als in OSM",
@@ -576,6 +632,21 @@ def pruefen(svg, O):
     gez = collections.defaultdict(set)               # way -> st
     for l in P.idl:
         for w in l["ways"]: gez[w].add(l["st"])
+    # 24.12.2026 (Olten 635801508/2068970968/2696673789/635800896, Handlinien): die Weiche ist gezeichnet, nur neben ihrer Ellipse –
+    # a) ihr Verbindungsgleis steht als eigene Schräge im Plan (ID-Schicht nennt genau diesen Way) und mündet ein, oder
+    # b) die Ellipse liegt auf der Linie, die ≤ 60 px weiter abzweigt, und deren Schräge trägt zwei Äste der Weiche
+    schraeg = []
+    for l, g in zip(P.idl, P.idg):
+        d_ = np.abs(np.asarray(l["pts"][-1], float) - np.asarray(l["pts"][0], float)); m_ = g.interpolate(0.5, normalized=True)
+        if min(d_) < 5: continue
+        for J_ in J:
+            if P.G[J_["a"]].distance(m_) <= 2: schraeg.append((set(l["ways"]), J_, g))
+    def _verbindung_da(k, ws):
+        for w_, J_, g_ in schraeg:
+            if len(w_) == 1 and w_ <= ws and (O["WT"].get(next(iter(w_))) or {}).get("service") in ("crossover", "siding"): return True
+            if len(w_ & ws) >= 2 and P.G[J_["a"]].distance(Point(k["x"], k["y"])) <= 3 and g_.distance(Point(k["x"], k["y"])) <= 40 \
+                    and math.hypot(J_["p"][0] - k["x"], J_["p"][1] - k["y"]) <= 60: return True
+        return False
     for n, ks in P.kn.items():
         if (O["NT"].get(n) or {}).get("railway") != "switch" or n in paare: continue
         A = osm_aeste(O, n)
@@ -587,7 +658,7 @@ def pruefen(svg, O):
             if not any(P.G[int(i)].distance(Point(k["x"], k["y"])) <= 3 for i in P.baum.query(Point(k["x"], k["y"]).buffer(3))):
                 continue                                # Weiche nicht auf einem gezeichneten Gleis: Lage unbekannt
             nahe = [J_ for J_ in J if math.hypot(J_["p"][0] - k["x"], J_["p"][1] - k["y"]) <= 25]
-            if nahe: continue
+            if nahe or _verbindung_da(k, ws): continue
             gr = any(P.gruen(int(i)) for i in P.baum.query(Point(k["x"], k["y"]).buffer(4)))
             if gr:
                 add("HT1", (k["x"], k["y"]), f"OSM-Weiche {n}: alle Äste gezeichnet, im Plan keine Abzweigung", weichen=[n])

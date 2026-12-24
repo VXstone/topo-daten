@@ -46,6 +46,12 @@ Bahnhofpläne: die ersten 2–5 px einer Ausrundung tragen die ID des Streckengl
 den Way des Nachbarn bzw. den verbindenden Way. Ergebnis lokal: Zeichnung gleich, aber Inventur +7/−1 (Zweisimmen/Solothurn GS: die
 richtig beschrifteten Ausrundungen kreuzen sich jetzt «nicht am Linienende»), Zofingen bleibt (60-m-Way auf 9 px gestaucht, Ausrundung
 3 px neben Gl. 2). Erst wieder aufnehmen zusammen mit der Prüfung an Weichen (4–18 px Lesefenster) – beides muss gleichzeitig wechseln.
+24.12.: die genannten Falschmeldungen sind über die Prüfung gelöst (REGELN Kopf «ID», Seit 24.12.), die Schicht blieb, wie sie ist.
+
+## Zwei Verbindungen in einer Flucht sehen aus wie eine DKW (Pin dmr7 Olten Ost, 24.12.2026)
+Münden von beiden Seiten zwei Verbindungen an verschiedenen OSM-Weichen fast an derselben Stelle ein und liegen in einer Flucht, wirkt das wie
+eine DKW. Eine Regel «mindestens 28 px versetzen» träfe sehr viele Stellen in fast allen grösseren Plänen (Zählung lokal: 249 Kandidaten samt
+echter DKW), darum zuerst Zielbild mit Daniel. Zeile bleibt in der Inventur.
 
 ## Umbau des Kerns (Review 6.12.2026, Hebel 2–4) – Entscheid Daniel nach Pilot P0
 Befund 6.12.: die Overrides sind zu drei Vierteln Layout (`overrides_liste.py`: Geometrie 177, Schalter 325, Typvorlage 125 – nur
