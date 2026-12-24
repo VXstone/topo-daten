@@ -232,17 +232,19 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – T0 Chat 23e: Thun zwei lose Enden (Daniel 24.12. 16:50 «Beide Thun Fragen ja»)
+### 24.12.2026 – T0 Chat 23e: Thun zwei lose Enden (Daniel 24.12. 16:50 «Beide Thun Fragen ja»; Seite v237 am 24.12. 17:19, ergebnisse 29d95ad7)
 - Pin clt0thun778: Stumpen nach der DKW (Knoten 3886990647) bleibt kurz und hat einen Prellbock-Punkt.
 - Pin clt0thun825: Gleis 240 (Way 520460314) ist bis zur Weiche 1829799257 ausgezeichnet. Es liegt südlich von Gleis 239 wie in OSM; darum läuft 239 jetzt gerade weiter und mündet vor dem Ende Seite Spiez in 240, der Umweg nach unten ist weg.
 - Thun bleibt fester Plan: von Hand in `thun_spurplan.svg`/`_bare`/`_check` geändert, die Hand-Linien in `thun_override.json` sind gleich nachgeführt (weiterhin 6). Mit dem heutigen Code neu gebaut wäre Thun an anderen Stellen schlechter (Gl. 5).
 - Rothrist–Born (chat01dez-b), Hägendorf (chat01dez-c) und Rothrist West (chat02dez-a) hat Daniel an den Pins bestätigt, Zeilen gelöst.
 - Bild: /mnt/project-files/t0_rest/5_thun_lose_enden.png.
+- Urteil v237: offen 37, neu falsch 0, behoben 4; Sperre nur SP3 Olten wie bisher. Prüfstand rot mit denselben sieben Meldungen ab30/region GE. Pins «behoben»: r9xv, clt0thun778, clt0thun825.
+- Beim Durchsehen der offenen Pins gefunden: 0pgr (Daniel 23.12., Aarau GB «prellbock auf dem Gleis?») fehlte in der Inventur und ist jetzt eine Zeile. Der Stumpen 197776082/1069712061 (rund 100 m) liegt in OSM rund 5 m nördlich neben 109103550, im Plan auf dessen Ebene.
 
 ### 24.12.2026 – T0 Chat 23d: Aarau Stummel nach Norden (Karte Daniel 24.12. 16:22 «Nach Norden, halber Abstand»)
 - r9xv: der Stummel 1419400916 liegt neu nördlich von Gl. 3 im halben Abstand (REGELN 2.1, `stumpen_seite`). Die Zeile ist aus der Inventur gelöst.
 - Verglichen: 141 Bahnhöfe, nur Aarau ändert sich (von 25 kurzen Stumpen lag nur dieser auf der falschen Seite). Regionalplan Olten: nur dieser Stummel, dazu Gleisnummern und Perrons von Gl. 2/3 und 4/5 um rund 1 px; Topologie- und Lageprüfung gleich.
-- Von Daniel fehlt vor F4 nichts mehr (siehe Chat 23e). e065 bleibt vorerst.
+- Antworten von Daniel fehlen keine mehr (siehe Chat 23e). e065 bleibt vorerst.
 
 ### 24.12.2026 – T0 Chat 23c: Daniels Antworten vom 24.12. 14:09 (Code f2c09ed3; ergebnisse 1b419328, Seite v236 am 24.12. 15:38)
 - a610 Olten–Tecknau: OSM hat vier Paare (8 Spurwechsel), gezeichnet waren 9. Der Plan Olten zeichnet 1332412913 als Hand-Linie, die Strecke zeichnete ihn nochmals (REGELN 3.2). Zeile aus der Inventur gelöst.
