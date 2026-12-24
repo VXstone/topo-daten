@@ -109,6 +109,11 @@ def loese(nodes, MAJOR, routes, anchor, ROT, PORTS, S, P, geo_bearing, L0):
 
 
 # ---------------------------------------------------------------- Achsen-Gerüst (Schritt L1, 27.11.2026)
+ACHS_QUER = 100.0       # Gewicht quer zur Achse in der Ausgleichsrechnung der Knoten (längs 1): Richtung hart, Länge weich
+QUER_AB = 75.0          # Kette geht um mehr als diesen Winkel von der Austrittsrichtung weg: zuerst ein Stück geradeaus (QUER_VOR)
+QUER_VOR = 40.0
+AST_MAX = 60.0          # Strecke ohne Bahnhof von einem Abzweig zu einem Abgang: höchstens so schräg von der durchgehenden Achse weg (Rothrist West, Linie 400)
+KNICK_VOR = 30.0        # dasselbe bei einem schrägen Abgang mehrerer Gleise (8–75°): der Knick liegt auf der Achse der Kette, nicht schon vor dem Anschluss
 LETZTE_ACHSEN = []      # für netz_lage (Lagedatei «achsen_auto») und lage_suche (eine Stellschraube je Achse)
 
 def _wink(a, b):
@@ -244,7 +249,7 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
     for n, (si, ci, j, plus) in eigen.items():
         r_ = hubrot(n, S_[si]["phi"], ci, j, plus)
         if r_ is not None: rot[n] = r_
-    dirv = {}
+    dirv, hart = {}, set()                      # hart: Ketten auf einem Abschnitt, nach dem ein Knotenbahnhof gedreht ist
     for si, sg in enumerate(S_):
         # einzelne Kette zu einem Abgang ohne eigenen Knotenbahnhof: keine Achse, es gilt «Abgang gerade aus dem Plan»
         # (abgang_knick, 4.11. Klosters Platz – Abgang 915 Davos; in L1 erst als Haken aufgefallen)
@@ -252,6 +257,7 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
                 and any(nodes[m]["kind"] == "exit" for m in (sg["nl"][0], sg["nl"][-1])): continue
         u = np.array([math.cos(math.radians(sg["phi"])), math.sin(math.radians(sg["phi"]))])
         for ci, fw in sg["cl"]: dirv[id(chains[ci])] = u if fw else -u
+        if sg["fest"] is not None or any(x[0] == si for x in eigen.values()): hart |= {id(chains[ci]) for ci, _ in sg["cl"]}
     LETZTE_ACHSEN = [dict(knoten=[nodes[n]["name"] for n in sg["nl"]], richtung=sg["phi"], geo=sg["roh"], fest=nodes[sg["fest"]]["name"] if sg["fest"] is not None else None,
                           eigen=[nodes[n]["name"] for n, x in eigen.items() if x[0] == si]) for si, sg in enumerate(S_)]
     LETZTE_ACHSEN.append(dict(knoten=[nodes[n]["name"] for n in wechsel], achswechsel=True, richtung=None, fest=None,
@@ -259,7 +265,7 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
     if os.environ.get("ACHSDBG"):
         for a_ in LETZTE_ACHSEN: print("ACHSE", a_)
     print(f"  Achsen: {len(axes)} Achsen, {len(S_)} Abschnitte, {len(rot)} Knotenbahnhöfe aus der Achse gedreht")
-    return dict(rot=rot, dir=dirv, segs=S_)
+    return dict(rot=rot, dir=dirv, segs=S_, hart=hart)
 
 
 # ---------------------------------------------------------------- Ketten-Verfahren (16.10. abends)
@@ -303,9 +309,9 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
     # Drehung der Knoten-Bahnhöfe
     rot = dict(fix)
     # Achsen-Gerüst (REGELN 4.15, Schritt L1, 27.11.2026): durchgehende Strecken über Knoten hinweg sind Achsen; Drehung der
-    # Knotenbahnhöfe und Richtung der Ketten kommen aus der Achse (ein Codeweg für alle Regionen). Der alte Weg (Drehung je
-    # Bahnhof aus seinen Anschlüssen, Kette aus der Luftlinie) nur noch zum Vergleich: Lage auto.achsen false.
-    ACH = achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P) if P.get("achsen", True) else None
+    # Knotenbahnhöfe und Richtung der Ketten kommen aus der Achse (ein Codeweg für alle Regionen, seit 24.12.2026
+    # auch Olten). Nur ein Knoten ohne durchgehende Achse (Chambrelien, Spitzkehre) nimmt seine Drehung unten aus den Anschlüssen.
+    ACH = achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P)
     if ACH:
         for n, r_ in ACH["rot"].items():
             if n not in rot: rot[n] = r_
@@ -364,7 +370,14 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         ex = nodes[a]["kind"] == "exit" or nodes[b]["kind"] == "exit"
         L = max(need(ch), (P["abgang"] if ex and len(ch["seq"]) == 2 else P["c0"] + P["c1"] * ch["km"] ** P["p"]) + (need(ch) if ex else 0))
         d = geo[b] - geo[a]; ch["T"] = d / (np.linalg.norm(d) or 1) * L
-        if ACH and id(ch) in ACH["dir"]: ch["T"] = ACH["dir"][id(ch)] * L; ch["achse"] = True
+        if ACH and id(ch) in ACH["dir"]: ch["T"] = ACH["dir"][id(ch)] * L; ch["achse"] = True; ch["hart"] = id(ch) in ACH["hart"]
+        # Strecke ohne Bahnhof von einem seitlichen Abgang zu einem Abzweig (L1 24.12.2026, Aarburg – Abzweig Kriegsschlaufe): sie läuft in
+        # der Abgangsrichtung weiter, der Knick liegt am Abzweig
+        for h_, o_, sg_ in ((a, b, 1), (b, a, -1)):
+            a_ = anc(ch["ks"][0], h_) if len(ch["seq"]) == 2 else None
+            if a_ is not None and a_.get("side") and h_ not in inner and not nodes[o_]["inset"] and nodes[o_]["kind"] == "junction":
+                u_ = rotv(np.array(a_["v"], float), rot.get(h_, 0)); u_ = sg_ * u_ / (np.linalg.norm(u_) or 1)
+                if float(u_ @ d) > 0: ch["T"] = u_ * L
         # Kettenrichtung von Hand (Lage auto.kette_winkel {Bahnhof: Grad, 0 = rechts, 90 = oben}), Murten–Fribourg 18.10.
         for nm_, wk_ in P.get("kette_winkel", {}).items():
             ix_ = [i_ for i_, n_ in enumerate(ch["seq"]) if nodes[n_]["name"] == nm_]
@@ -405,6 +418,32 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             if float(u_ @ T_) / L_ < math.cos(math.radians(P.get("abgang_knick", 60))):
                 if os.environ.get("KDBG"): print("ABGANG gerade", nodes[h_]["name"], (T_ / L_).round(2), u_.round(2))
                 ch["T"] = u_ * L_
+    # Zwei Ketten zwischen denselben zwei Knoten (REGELN 4.15, L1 24.12.2026, Däniken – Aarau: 540 über Schönenwerd, 650 durch den
+    # Eppenberg): beide liegen auf derselben Achse. Statt sie an den Knoten zu spreizen (beide schräg), bleibt die Kette ohne
+    # Bahnhöfe auf der Achse, die andere läuft parallel daneben, auf der Seite, auf der ihr Anschluss am Knoten liegt.
+    _paarl = collections.defaultdict(list)
+    for ch in chains:
+        if ch["seq"][0] != ch["seq"][-1]: _paarl[frozenset((ch["seq"][0], ch["seq"][-1]))].append(ch)
+    parallel = set()
+    for cs in _paarl.values():
+        if len(cs) != 2 or any(nodes[h_]["kind"] == "exit" for h_ in (cs[0]["seq"][0], cs[0]["seq"][-1])): continue
+        cs.sort(key=lambda c_: sum(boxwh(n)[0] for n in c_["seq"][1:-1]))
+        fest_, frei_ = cs
+        if not frei_["seq"][1:-1] or not (fest_.get("achse") or frei_.get("achse")): continue
+        a, b = frei_["seq"][0], frei_["seq"][-1]
+        T_ = np.asarray(frei_["T"] if frei_.get("achse") else (fest_["T"] if fest_["seq"][0] == a else -fest_["T"]), float)
+        u_ = T_ / (np.linalg.norm(T_) or 1); nv_ = np.array([-u_[1], u_[0]])
+        sg_ = 0.0                                          # Seite: Querlage der Anschlüsse an beiden Knoten
+        for h_, j_ in ((a, 0), (b, -1)):
+            jf_ = 0 if fest_["seq"][0] == h_ else -1
+            sg_ += float((port(h_, frei_["ks"][j_]) - port(h_, fest_["ks"][jf_])) @ nv_)
+        if abs(sg_) < 1e-6: continue
+        qv_ = max(boxwh(n)[1] for n in frei_["seq"][1:-1]) / 2 + max([boxwh(n)[1] / 2 for n in fest_["seq"][1:-1]] or [0]) + 2 * P["rand"]
+        frei_["quer"] = math.copysign(qv_, sg_)
+        L_ = max(float(np.linalg.norm(frei_["T"])), float(np.linalg.norm(fest_["T"])), need(frei_) + 2 * qv_ / math.tan(math.radians(60)))
+        frei_["T"] = u_ * L_; fest_["T"] = frei_["T"] * (1 if fest_["seq"][0] == a else -1); frei_["achse"] = fest_["achse"] = True
+        frei_["hart"] = False                              # die Kette auf der Achse gibt die Höhe vor
+        parallel.add(frozenset((id(frei_), id(fest_))))
     # Ketten, die an einem Knoten fast in dieselbe Richtung abgehen, auf mindestens 28° spreizen (sonst überlagern sie sich)
     for h in hubs:
         cs = [(ch, 1) for ch in chains if ch["seq"][0] == h] + [(ch, -1) for ch in chains if ch["seq"][-1] == h]
@@ -413,21 +452,35 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             ang = sorted(((math.degrees(math.atan2(sg * ch["T"][1], sg * ch["T"][0])), ch, sg) for ch, sg in cs), key=lambda t: t[0])
             done = True
             for (a1, c1, s1), (a2, c2, s2) in zip(ang, ang[1:]):
-                if a2 - a1 < 28:
+                if a2 - a1 < 28 and frozenset((id(c1), id(c2))) not in parallel:
                     dl = (28 - (a2 - a1)) / 2; done = False
                     _f = [(c1, s1, -dl), (c2, s2, dl)]
-                    if bool(c1.get("achse")) != bool(c2.get("achse")):        # Achskette bleibt gerade, die andere spreizt ganz
-                        _f = [(c_, s_, 2 * d_) for c_, s_, d_ in _f if not c_.get("achse")]
+                    for art_ in ("hart", "achse"):        # Achskette bleibt gerade, die andere spreizt ganz (zuerst Achsen mit Knotenbahnhof)
+                        if bool(c1.get(art_)) != bool(c2.get(art_)):
+                            _f = [(c_, s_, 2 * d_) for c_, s_, d_ in _f if not c_.get(art_)]; break
                     for c_, s_, d_ in _f:
                         L_ = np.linalg.norm(c_["T"]); a_ = math.atan2(s_ * c_["T"][1], s_ * c_["T"][0]) + math.radians(d_)
                         c_["T"] = s_ * L_ * np.array([math.cos(a_), math.sin(a_)])
             if done: break
+    # Strecke ohne Bahnhof von einem Abzweig zu einem Abgang (L1 24.12.2026, Rothrist West – Linie 400: ging mit 89° ab): höchstens
+    # AST_MAX von der durchgehenden Achse weg, auf derselben Seite
+    for ch in chains:
+        for h_, o_, sg_ in ((ch["seq"][0], ch["seq"][-1], 1), (ch["seq"][-1], ch["seq"][0], -1)):
+            if len(ch["seq"]) != 2 or nodes[h_]["inset"] or nodes[h_]["kind"] != "junction" or nodes[o_]["kind"] != "exit" or ch.get("achse"): continue
+            t_ = sg_ * np.asarray(ch["T"], float); L_ = float(np.linalg.norm(t_)) or 1.0
+            ax_ = [s_ * np.asarray(c_["T"], float) for c_ in chains if c_ is not ch and c_.get("achse") for n_, s_ in ((c_["seq"][0], 1), (c_["seq"][-1], -1)) if n_ == h_]
+            if not ax_: continue
+            v_ = min((a_ / (np.linalg.norm(a_) or 1) for a_ in ax_), key=lambda a_: _wink(a_, t_))
+            if _wink(v_, t_) <= AST_MAX: continue
+            w_ = math.radians(AST_MAX) * (1 if v_[0] * t_[1] - v_[1] * t_[0] > 0 else -1)
+            ch["T"] = sg_ * L_ * np.array([v_[0] * math.cos(w_) - v_[1] * math.sin(w_), v_[0] * math.sin(w_) + v_[1] * math.cos(w_)])
     # REGELN 4.5 (T0 Parallel 21.12., Daniel wzk4 Sagliains Nord – Sasslatsch «S-Kurve/Schlenker»): endet eine Kette an einem
     # Knotenbahnhof mit mehreren Gleisen, liegt nicht die Mitte des Bündels auf der Kettenachse, sondern das Gleis der Linie,
     # die auch beim Nachbarbahnhof der Kette ankommt (genau ein Gleis dieser Linie im Bündel) – die inneren Bahnhöfe legen ihr
     # durchgehendes Gleis auf die Achse (gerade_kette), mit der Bündelmitte entstand ein halber Gleisabstand Versatz.
     # Lage auto.kette_gleis (Standard an). Gilt in der Ausgleichsrechnung der Knoten und in place().
-    def port_gleis(n, k, nb):
+    def port_gleis(n, k, nb): return _port_gleis(n, k, nb) + vor.get((n, k), 0.0)
+    def _port_gleis(n, k, nb):
         a_ = anc(k, n)
         if not P.get("kette_gleis", True) or a_ is None or n in inner or len(a_.get("pts") or []) < 2: return port(n, k)
         rf_ = a_.get("refs") or []
@@ -436,6 +489,17 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         kand = [r_ for r_ in set(rf_) if r_ and rf_.count(r_) == 1 and r_ in (b_.get("refs") or [])]
         if len(kand) != 1: return port(n, k)
         return rotv(np.array(a_["pts"][rf_.index(kand[0])], float), rot.get(n, 0))
+    # Kette rechtwinklig zur Austrittsrichtung (L1 24.12.2026, Olten – Olten Hammer: Olten steht senkrecht, die Linie 410 geht
+    # waagrecht weg): die Strecke läuft erst ein Stück aus dem Bahnhof und biegt dann ab; ohne diesen Platz entstand eine S-Kurve
+    vor = {}
+    for ch in chains:
+        for j_, h_, sg_ in ((0, ch["seq"][0], 1), (-1, ch["seq"][-1], -1)):
+            a_ = anc(ch["ks"][j_], h_)
+            if a_ is None or h_ in inner or not ch.get("achse"): continue
+            u_ = rotv(np.array(a_["v"], float), rot.get(h_, 0)); u_ = u_ / (np.linalg.norm(u_) or 1)
+            w_ = _wink(u_, sg_ * np.asarray(ch["T"], float))
+            if QUER_AB < w_ < 120: vor[(h_, ch["ks"][j_])] = u_ * QUER_VOR
+            elif 8 < w_ <= QUER_AB and ch.get("hart") and len(a_.get("pts") or []) > 1: vor[(h_, ch["ks"][j_])] = u_ * KNICK_VOR
     hidx = {n: i for i, n in enumerate(hubs)}
     KG = float(np.median([np.linalg.norm(ch["T"]) / max(1.0, np.linalg.norm(geo[ch["seq"][-1]] - geo[ch["seq"][0]])) for ch in chains]))
     def solve(extra):
@@ -444,6 +508,16 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             a, b = ch["seq"][0], ch["seq"][-1]
             oa, ob = port_gleis(a, ch["ks"][0], ch["seq"][1]), port_gleis(b, ch["ks"][-1], ch["seq"][-2])
             w_ = ch.get("w", 1.0)
+            # Achskette (REGELN 4.15, L1 24.12.2026): die Richtung ist hart, die Länge weich – quer zur Achse Gewicht ACHS_QUER,
+            # längs normal; sonst verteilt die Ausgleichsrechnung Widersprüche aus Schleifen (Olten – Rothrist – Aarburg) als
+            # Schrägen und Stufen auf die Achsen
+            if ch.get("hart"):
+                T_ = np.asarray(ch["T"], float); u_ = T_ / (np.linalg.norm(T_) or 1); n_ = np.array([-u_[1], u_[0]])
+                for v_, g_ in ((u_, w_), (n_, w_ * ACHS_QUER)):
+                    r = np.zeros(2 * len(hubs))
+                    for c in range(2): r[2 * hidx[b] + c] += g_ * v_[c]; r[2 * hidx[a] + c] -= g_ * v_[c]
+                    rows.append(r); rhs.append(g_ * float(v_ @ (T_ + oa - ob)))
+                continue
             for c in range(2):
                 r = np.zeros(2 * len(hubs)); r[2 * hidx[b] + c] += w_; r[2 * hidx[a] + c] -= w_
                 rows.append(r); rhs.append(w_ * (ch["T"][c] + oa[c] - ob[c]))
@@ -480,7 +554,7 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             dv = B - A; Ltot = np.linalg.norm(dv) or 1.0; u = dv / Ltot
             # Kette ab einem seitlichen Abgang (seiten_richtung): Bahnhöfe auf der Abgangsrichtung, Knick erst am
             # anderen Ende (D. Eckenstein 28.10.: Müntschemier im Winkel von Kerzers, oben ein Winkel Richtung Ins)
-            _sei = ch.get("seite")
+            _sei = ch.get("seite") or ((0, ch["T"]) if ch.get("quer") else None)        # parallel zur anderen Kette, nicht von Port zu Port
             if _sei: u = np.asarray(_sei[1], float) / (np.linalg.norm(_sei[1]) or 1)
             th = math.degrees(math.atan2(u[1], u[0]))
             ws = [boxwh(n)[0] for n in inn]
@@ -556,6 +630,20 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
                         _d0 = abs(x_ - y_); _vq = float(rotv(np.array(_ah["v"], float), rot.get(a, 0)) @ nv)
                         _kand = [(a1, a2) for a1 in _q1 for a2 in _q2 if abs(abs(a1 - a2) - _d0) < 0.01]
                         if len(_kand) > 1 and abs(_vq) > 0.05: x_, y_ = (min if _vq > 0 else max)(_kand, key=lambda t_: t_[0] + t_[1])      # pos = Achse − nv · q
+                    # sonst entscheidet am ersten Bahnhof der nächste (L1 24.12.2026, Gampelen – Zihlbrücke): hat er nur ein durchgehendes
+                    # Gleis, liegt dieses auf der Achse, und der erste wählt das Gleis, mit dem beide Bündel gegenüberliegen
+                    elif P.get("kette_paarung", True) and j == 0 and len(inn) > 1:
+                        m_ = inn[1]; k2_, k3_ = ch["ks"][1], ch["ks"][2]; _am, _an = anc(k2_, m_), anc(k3_, m_); _ar = anc(k2_, n)
+                        if _am and _an and _ar and _am.get("pts") and _an.get("pts") and _ar.get("pts"):
+                            r2_ = th if _am["v"][0] < 0 else th + 180
+                            _mq = [float(rotv(np.array(p_, float), r2_) @ nv) for p_ in _am["pts"]]; _nq = [float(rotv(np.array(p_, float), r2_) @ nv) for p_ in _an["pts"]]
+                            _dm = min(abs(a1 - a2) for a1 in _mq for a2 in _nq)
+                            _qm = {round((a1 + a2) / 2, 2) for a1 in _mq for a2 in _nq if abs(a1 - a2) < _dm + 0.1}
+                            _d0 = abs(x_ - y_)
+                            _kand = sorted({(round(a1, 3), round(a2, 3)) for a1 in _q1 for a2 in _q2 if abs(abs(a1 - a2) - _d0) < 0.01})
+                            if len(_qm) == 1 and len(_kand) > 1:
+                                _qm = _qm.pop(); _cv = [float(rotv(np.array(p_, float), rot[n]) @ nv) for p_ in _ar["pts"]]
+                                x_, y_ = min(_kand, key=lambda t_: round(sum(min(abs(c_ - (t_[0] + t_[1]) / 2 - v_ + _qm) for v_ in _mq) for c_ in _cv), 1))
                     q = (x_ + y_) / 2
                     # Kippen statt Versatz (4.11.2026, Punkt 4, Château-d'Oex: Einspur links auf Gl. 1, rechts auf Gl. 3):
                     # liegen Ein- und Ausfahrt quer versetzt, wird der Plan um höchstens «kipp_max» Grad (8°) gedreht,
@@ -577,6 +665,23 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
                             rot[n] = rot[n] + best_k[1]
                             q = (float(rotv(np.array(_p1, float), rot[n]) @ nv) + float(rotv(np.array(_p2, float), rot[n]) @ nv)) / 2
                 pos[n] = pos[n] - nv * q; _qn[n] = q
+                if ch.get("quer"): pos[n] = pos[n] + nv * ch["quer"]      # parallel neben der anderen Kette (Däniken – Aarau)
+            # Bündel am geraden Ende (REGELN 4.5, L1 24.12.2026, Olten – Olten Ost – Dulliken – Däniken): kommt die Kette am einen Knoten
+            # seitlich oder geknickt weg und läuft sie am anderen gerade ein, schiebt sich die ganze Kette quer, bis ihre Gleise an die
+            # Gleise dieses Knotens anschliessen (sonst ein kleiner Versatz des ganzen Bündels vor dem Knoten)
+            nv = np.array([-u[1], u[0]])
+            def _gerade(j_, h_):
+                a_ = anc(ch["ks"][j_], h_)
+                if a_ is None or h_ in inner or not a_.get("pts"): return False
+                return _wink(rotv(np.array(a_["v"], float), rot.get(h_, 0)), u if j_ == 0 else -u) < 8
+            g0_, g1_ = _gerade(0, a), _gerade(-1, b)
+            if g0_ != g1_ and not ch.get("quer") and ch.get("achse"):
+                j_, h_, n_ = (0, a, inn[0]) if g0_ else (-1, b, inn[-1])
+                hv_ = [float((hp[h_] + rotv(np.array(p_, float), rot.get(h_, 0))) @ nv) for p_ in anc(ch["ks"][j_], h_)["pts"]]
+                bv_ = [float((pos[n_] + rotv(np.array(p_, float), rot[n_])) @ nv) for p_ in (anc(ch["ks"][j_], n_) or {}).get("pts", [])]
+                if len(hv_) > 1 and bv_:
+                    dq_ = min((x_ - y_ for x_ in hv_ for y_ in bv_), key=lambda d_: (round(sum(min(abs(y_ + d_ - x_) for x_ in hv_) for y_ in bv_), 1), abs(d_)))
+                    for m_ in inn: pos[m_] = pos[m_] + nv * dq_
         return pos
     def bbox(n, p):
         w, h = boxwh(n); a = math.radians(rot.get(n, 0)); c, s = abs(math.cos(a)), abs(math.sin(a))
@@ -605,12 +710,16 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         kurz = []                       # Ketten, die kürzer geraten sind als ihre Bahnhöfe brauchen
         for ch in chains:
             a_, b_ = ch["seq"][0], ch["seq"][-1]
-            if len(ch["seq"]) < 3 or a_ not in hidx or b_ not in hidx: continue
+            # auch eine Kette ohne Bahnhöfe an einem Abzweig (L1 24.12.2026, Kriegsschlaufe Rothrist – Aarburg – Zofingen: die drei
+            # Abzweige lagen sonst aufeinander)
+            abzw_ = [h_ for h_ in (a_, b_) if not nodes[h_]["inset"] and nodes[h_]["kind"] == "junction"]
+            if (len(ch["seq"]) < 3 and not (abzw_ and all(nodes[h_]["kind"] != "exit" for h_ in (a_, b_)))) or a_ not in hidx or b_ not in hidx: continue
             A = hp[a_] + port(a_, ch["ks"][0]); B = hp[b_] + port(b_, ch["ks"][-1])
-            Lt = float(np.linalg.norm(B - A)); nd = need(ch)
+            Lt = float((B - A) @ ch["T"]) / (np.linalg.norm(ch["T"]) or 1.0) if len(ch["seq"]) < 3 else float(np.linalg.norm(B - A))
+            nd = need(ch) if len(ch["seq"]) >= 3 else P["gap"]
             if Lt < nd * 0.98:
                 kurz.append(ch)
-                u_ = (B - A) / (Lt or 1.0)
+                u_ = (B - A) / (Lt or 1.0) if len(ch["seq"]) >= 3 else np.asarray(ch["T"], float) / (np.linalg.norm(ch["T"]) or 1.0)
                 extra.append((a_, b_, hp[b_] - hp[a_] + u_ * (nd * 1.04 - Lt), 3.0))
         if not bad and not kurz: break
         for a, b, ox, oy in bad:        # Ketten-Enden auseinanderschieben (bei gemeinsamem Anfang die anderen Enden)

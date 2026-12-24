@@ -107,11 +107,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   GF-Befunde (Gleissprung oder Strecken-ID falsch – IDEEN_REVIEW «Strecken-IDs nach Linie»). Fertig nur, wenn die Inventur ohne Basel und Bern (→ BB1, Daniel 23.12.) leer oder jede
   Stelle bestätigte Ausnahme ist. Einstieg: «Weiter mit UEBERGABE.md – Schritt T0: Inventur abbauen, Fehlerart Kreuzungen, mit Artefakt
   und Repo schreibend».
-- [ ] **L1 Achsen-Gerüst für alle Regionalpläne** (Daniel 27.11.: «keine Einzelbasteleien»). Reihenfolge im Code: (1) Topologie/HT –
-  (2) Bahnhofpläne/Ports (REGELN 4.11) – (3) Achsen: durchgehende Strecken als lange Geraden, Richtung aus Geografie gerundet, Geografie nur
-  Reihenfolge/Seite – (4) Drehung aus der Achse – (5) Position auf der Achse – (6) Zeichnen fährt nur Achsen nach – (7) Prüfen mit G0/HT,
-  Lagesuche mit denselben Massen. Teil 1 (Schritte 3–4) liegt als Code vor (Commits a57d5c3/b9e1607, nicht veröffentlicht); ein Versuch
-  Olten (L1b) ist zurückgenommen (Branch `l1b-versuch`). Ohne Teil-Einführung: alle Regionen auf einmal, kein Schalter je Region. Nach F4.
+- [ ] **L1 Achsen-Gerüst für alle Regionalpläne** (Daniel 27.11.: «keine Einzelbasteleien») – umgesetzt am 24.12. (REGELN 4.15, alle
+  Regionen inkl. Olten, alter Weg gelöscht), wartet auf Daniels Freigabe. Danach RG1.
 - [ ] **RG1 Lücke Biel schliessen** (Daniel 23.12.) – Twann–Biel–Solothurn verbindet die Regionen Neuchâtel und Olten. Nach L1.
 - [ ] **RG2 Region Killwangen wieder aufnehmen** (Daniel 23.12., «bei Gelegenheit») – Umfang wie P0T2 (bis Mägenwil, Baden, Würenlos). Nach RG1.
   Mit dem normalen Kern, der Pilot bleibt zurückgestellt.
@@ -229,6 +226,15 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Urteil: offen 160 → 141, behoben 20. «Falsch 1» (Giesshübel 555.6/29.1) gab es schon in v227. Sperren SP2 Basel (GS 21 → 22 an 1716/424, Kreuzung war schon da; HT2) und Bern (HT1), SP3 Olten wie bisher; Daniel hat mit diesem Stand freigegeben. Prüfstand gleich wie v227. Pins s7t0 und 0fpo «behoben» v228. Danach alle offenen Pins am Plan v228 angeschaut: h4tg, opsf, xke0, 0bw9, t6x0, obvp «behoben»; Doppel verknüpft (klgm/lhm4, 7ala/aa20, lotw/l2xy, q31m/u13h, cq8y/qdtv, c3s3/ji58), bleiben offen.
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
+
+### 24.12.2026 – L1: Region Olten auf dem Achsen-Gerüst (wartet auf Freigabe Daniel)
+- Olten liegt neu wie alle Regionen aus durchgehenden Achsen (REGELN 4.15 a–f, 2.7, 2.5, 1.17). Lagedatei ohne Handpositionen, `strecke_hand`,
+  `richtung`, `senkrecht`, `kreuzung_tausch`, `tunnel_hand`, `spaet_anteil*`, `stack_aus`, `gleise_strecke`; der Code dazu ist gelöscht.
+- Lagedatei ohne `auto` (feste Punkte) gibt es nur noch für die künstlichen Fälle des Prüfstands. Fest bleiben 5 Drehungen in Olten.
+- Alle Bahnhofpläne unverändert; MOB, SZU, Vereina und Neuchâtel nur kleine Lageunterschiede.
+- Falle: `osm_versatz` in der Lagedatei ist keine Handposition, sondern der Bezugspunkt der Topologie – ohne ihn fehlen Portale.
+- Pins czbp (Aarau) und ldwo (Zweisimmen) betreffen den Bahnhofplan, nicht die Lage im Regionalplan: offen.
+- Hilfsskripte: /mnt/project-files/l1_achsen/hilfe/ (nl.sh/multi.sh = nur netz_lage, idp.sh = ID-Prüfungen, pruef.sh = Seite und Prüfungen lokal).
 
 ### 24.12.2026 – F4: Parallel bleibt parallel überall (Freigabe Daniel 24.12. 19:22, Seite v239, ergebnisse 7f7d77a5)
 - Urteil v239: offen 34, neu falsch 0. Sperren: SP2 Aarau GG 5 → 6 (deckend, unsichtbar), Region Vereina GT 0 → 1 (Schräge bei Sagliains, im Bild richtig), Sagliains HT1 1 → 2 (Daniel gezeigt), SP3 Olten wie bisher.

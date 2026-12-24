@@ -76,17 +76,13 @@ L_aus = json.load(open(os.path.join(TMP, LF)))
 auto_ = L_aus.get("drehung_auto", {})
 # Achsen-Gerüst (REGELN 4.15, L1 27.11.2026): eine Stellschraube je Achsabschnitt – gedreht wird der erste Knotenbahnhof,
 # der seine Drehung aus dem Abschnitt hat; netz_lage dreht damit den ganzen Abschnitt (alle Bahnhöfe und Ketten darauf).
-# Abschnitte mit einem von Hand gedrehten Bahnhof bleiben fest. Ohne Achsen (auto.achsen false): alter Weg je Bahnhof.
-if L_aus.get("achsen_auto"):
-    knoten = []
-    for a_ in L_aus["achsen_auto"]:
-        if a_.get("fest"): continue
-        k_ = [n for n in a_.get("eigen", []) if n not in L0.get("drehung", {})]
-        if a_.get("achswechsel"): knoten += [n for n in k_ if n not in knoten]      # Achswechsel: je Knoten eine Schraube
-        elif k_ and k_[0] not in knoten: knoten.append(k_[0])
-else:
-    knoten = sorted(n for n, w in auto_.items() if abs(w / 30 - round(w / 30)) < 1e-6)
-    knoten = [n for n in knoten if n not in L0.get("drehung", {})]          # von Hand fest: nicht anfassen
+# Abschnitte mit einem von Hand gedrehten Bahnhof bleiben fest.
+knoten = []
+for a_ in L_aus.get("achsen_auto", []):
+    if a_.get("fest"): continue
+    k_ = [n for n in a_.get("eigen", []) if n not in L0.get("drehung", {})]
+    if a_.get("achswechsel"): knoten += [n for n in k_ if n not in knoten]      # Achswechsel: je Knoten eine Schraube
+    elif k_ and k_[0] not in knoten: knoten.append(k_[0])
 best = {n: int(round(auto_.get(n, 0))) for n in knoten}
 best_u, best_k = u0, k0
 proto = [dict(schritt="Ausgang", drehung=dict(best), unruhe=u0, kennzahlen=k0)]
