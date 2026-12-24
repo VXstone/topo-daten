@@ -2870,6 +2870,22 @@ def _nebenebene():
 # die Ebene fällt weg. Sonst blieb zwischen Strecke und Nebengleis eine leere Ebene, und die beiden liefen ausserhalb des Bahnhofs im
 # anderen Abstand weiter als im Bahnhof. Nicht neben Handlinien (feste Ebenen). Kein Schalter.
 VERB_M, VERB_EB = 150.0, 4
+def _mittelperron(la_, lb_):
+    """liegt ein Perron zwischen einem Gleis der Ebene la_ und einem der Ebene lb_? Dann gehört die Ebene dazwischen dem Perron"""
+    def _quer(l_, s_):                                    # Querlagen der Gleise dieser Ebene bei s_
+        for c in C:
+            if c["lane"] != l_: continue
+            for sg in c["segs"]:
+                for a_, b_ in zip(sg["nodes"], sg["nodes"][1:]):
+                    (sa_, da_), (sb_, db_) = SD[a_][:2], SD[b_][:2]
+                    if min(sa_, sb_) <= s_ <= max(sa_, sb_) and sa_ != sb_: yield da_ + (db_ - da_) * (s_ - sa_) / (sb_ - sa_)
+    for e_ in PLAT:
+        q_ = [project(xy(g_)) for g_ in e_.get("geometry", [])]
+        if not q_ or e_["id"] in PLAT_FREMD: continue
+        s_, d_ = (float(np.mean([p_[i_] for p_ in q_])) for i_ in (0, 1))
+        a_, b_ = ([x_ - d_ for x_ in _quer(l_, s_) if abs(x_ - d_) < 12] for l_ in (la_, lb_))
+        if any(x_ * y_ < 0 for x_ in a_ for y_ in b_): return True
+    return False
 def _verbindungsebene():
     kn = collections.defaultdict(list)
     for c in C:
@@ -2895,7 +2911,7 @@ def _verbindungsebene():
                         if not kn[m_]: st_.append(m_)
             e_ = [{o["lane"] - l_ for o in kn[n] if o is not c} for n in (sg["nodes"][0], sg["nodes"][-1])]
             return (1 in e_[0] and -1 in e_[1]) or (-1 in e_[0] and 1 in e_[1])
-        if not all(map(verb, L_)): continue
+        if not all(map(verb, L_)) or _mittelperron(l_ - 1, l_ + 1): continue
         # keine lange Schräge (über VERB_EB Ebenen) läuft über die Ebene hinweg: im Weichenkopf eines grossen Bahnhofs (Bern) schöbe die gesparte Ebene alle
         # diese Schrägen zusammen, und an anderer Stelle entstünde ein loses Ende
         if any(not x["flat"] and o["lane"] < l_ < u["lane"] and u["lane"] - o["lane"] > VERB_EB for x in segs
