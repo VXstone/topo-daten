@@ -76,7 +76,7 @@ Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json`
 6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0; 23.12.: RG1, RG2 nach L1,
 dann BB1; T0 zählt ohne Basel und Bern).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
-V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.), F4 (24.12.).
+V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.), F4 (24.12.), L1 (24.12.).
 
 - [x] **P0 Pilot SAT-Layout** (Daniel 6.12.; erledigt 8.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout»).
 - [x] **P0T2 Pilot Test 2: Region Baden–Limmattal** (Daniel 8.12.; erledigt 9.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout» Abschnitt «Test 2»).
@@ -107,8 +107,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   GF-Befunde (Gleissprung oder Strecken-ID falsch – IDEEN_REVIEW «Strecken-IDs nach Linie»). Fertig nur, wenn die Inventur ohne Basel und Bern (→ BB1, Daniel 23.12.) leer oder jede
   Stelle bestätigte Ausnahme ist. Einstieg: «Weiter mit UEBERGABE.md – Schritt T0: Inventur abbauen, Fehlerart Kreuzungen, mit Artefakt
   und Repo schreibend».
-- [ ] **L1 Achsen-Gerüst für alle Regionalpläne** (Daniel 27.11.: «keine Einzelbasteleien») – umgesetzt am 24.12. (REGELN 4.15, alle
-  Regionen inkl. Olten, alter Weg gelöscht), wartet auf Daniels Freigabe. Danach RG1.
 - [ ] **RG1 Lücke Biel schliessen** (Daniel 23.12.) – Twann–Biel–Solothurn verbindet die Regionen Neuchâtel und Olten. Nach L1.
 - [ ] **RG2 Region Killwangen wieder aufnehmen** (Daniel 23.12., «bei Gelegenheit») – Umfang wie P0T2 (bis Mägenwil, Baden, Würenlos). Nach RG1.
   Mit dem normalen Kern, der Pilot bleibt zurückgestellt.
@@ -227,12 +225,15 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – L1: Region Olten auf dem Achsen-Gerüst (wartet auf Freigabe Daniel)
+### 24.12.2026 – L1: Region Olten auf dem Achsen-Gerüst (Freigabe Daniel 24.12. 22:38, Seite v240, ergebnisse b5eadf7b)
 - Olten liegt neu wie alle Regionen aus durchgehenden Achsen (REGELN 4.15 a–f, 2.7, 2.5, 1.17). Lagedatei ohne Handpositionen, `strecke_hand`,
   `richtung`, `senkrecht`, `kreuzung_tausch`, `tunnel_hand`, `spaet_anteil*`, `stack_aus`, `gleise_strecke`; der Code dazu ist gelöscht.
 - Lagedatei ohne `auto` (feste Punkte) gibt es nur noch für die künstlichen Fälle des Prüfstands. Fest bleiben 5 Drehungen in Olten.
 - Alle Bahnhofpläne unverändert; MOB, SZU, Vereina und Neuchâtel nur kleine Lageunterschiede.
 - Falle: `osm_versatz` in der Lagedatei ist keine Handposition, sondern der Bezugspunkt der Topologie – ohne ihn fehlen Portale.
+- Urteil v240: offen 34, neu falsch 0. Sperren: SP2 Region GT 5 → 7 (Umweg über Schönenwerd), SP3 Olten wie bisher. Die Seite meldet «Fehler? Topologie» (G7) bei Trimbach:
+  Fehlalarm, die Prüfung hält das Perronende für ein Gleisende.
+- Daniel: Läufelfingen ändert sich mit Tecknau–Sissach, Safenwil mit Rupperswil–Lenzburg; die Schräglage dort bleibt bis dahin (REGELN 4.15).
 - Pins czbp (Aarau) und ldwo (Zweisimmen) betreffen den Bahnhofplan, nicht die Lage im Regionalplan: offen.
 - Hilfsskripte: /mnt/project-files/l1_achsen/hilfe/ (nl.sh/multi.sh = nur netz_lage, idp.sh = ID-Prüfungen, pruef.sh = Seite und Prüfungen lokal).
 
