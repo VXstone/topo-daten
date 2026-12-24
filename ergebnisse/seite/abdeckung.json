@@ -1,5 +1,5 @@
 {
- "abgedeckt": 17,
+ "abgedeckt": 19,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -42,7 +42,7 @@
    "text": "Eppenbergtunnel Weichen/Stummel",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 202.0,
+   "naechster": 203.8,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -106,9 +106,11 @@
    "x": -54,
    "y": 763.7,
    "text": "90 Grad, statt 2 Weichen nur eine",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 42.2,
+   "abgedeckt": true,
+   "regeln": [
+    "MZ"
+   ],
+   "naechster": 38.9,
    "naechste_regel": "MZ",
    "plan_da": true
   },
@@ -238,8 +240,8 @@
    "text": "4/5 Hauptachsen gerade",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 149.2,
-   "naechste_regel": "ME",
+   "naechster": 149.3,
+   "naechste_regel": "G7",
    "plan_da": true
   },
   {
@@ -276,7 +278,7 @@
    "text": "Weichen sehen wie DKW aus",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 45.3,
+   "naechster": 46.0,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -328,7 +330,7 @@
    "regeln": [
     "VB1"
    ],
-   "naechster": 30.5,
+   "naechster": 28.0,
    "naechste_regel": "VB1",
    "plan_da": true
   },
@@ -376,7 +378,7 @@
    "text": "Knubbel vom geraden Strang",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 52.7,
+   "naechster": 53.9,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -388,7 +390,7 @@
    "text": "fehlen Weichen",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 62.8,
+   "naechster": 59.5,
    "naechste_regel": "MZ",
    "plan_da": true
   },
@@ -462,7 +464,7 @@
    "text": "Stummel richtige Seite?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 120.5,
+   "naechster": 114.9,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -496,9 +498,11 @@
    "x": 2923.4,
    "y": 391.8,
    "text": "Meterspur-Perron?",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 53.6,
+   "abgedeckt": true,
+   "regeln": [
+    "VD1"
+   ],
+   "naechster": 30.9,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -558,7 +562,7 @@
    "text": "Stummel korrekt?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 41.4,
+   "naechster": 56.0,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -662,7 +666,7 @@
    "regeln": [
     "VD1"
    ],
-   "naechster": 29.2,
+   "naechster": 4.4,
    "naechste_regel": "VD1",
    "plan_da": true
   },

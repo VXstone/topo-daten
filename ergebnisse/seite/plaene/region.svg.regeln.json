@@ -1,5 +1,12 @@
 [
  {
+  "regel": "G3",
+  "x": 3124.2,
+  "y": -422.2,
+  "bahnhof": "Aarau",
+  "text": "Knick 60° ohne Ausrundung"
+ },
+ {
   "regel": "G2",
   "x": 24.3,
   "y": 736.3,
@@ -78,15 +85,15 @@
  },
  {
   "regel": "G2",
-  "x": 3384.7,
-  "y": -535.6,
+  "x": 3379.4,
+  "y": -530.6,
   "bahnhof": "Aarau",
   "text": "Weiche ohne Ausrundung (60°)"
  },
  {
   "regel": "G2",
-  "x": 3104.5,
-  "y": -487.7,
+  "x": 3111.7,
+  "y": -482.7,
   "bahnhof": "Aarau",
   "text": "Weiche ohne Ausrundung (15°)"
  },
@@ -112,31 +119,10 @@
   "text": "Linien stossen mit Knick 120° zusammen (Knubbel)"
  },
  {
-  "regel": "G6",
-  "x": 64.7,
-  "y": -166.7,
-  "bahnhof": "Olten",
-  "text": "Linien stossen mit Knick 150° zusammen (Knubbel)"
- },
- {
-  "regel": "G6",
-  "x": 64.7,
-  "y": -178.5,
-  "bahnhof": "Olten",
-  "text": "Linien stossen mit Knick 150° zusammen (Knubbel)"
- },
- {
-  "regel": "G6",
-  "x": 67.2,
-  "y": -73.5,
-  "bahnhof": null,
-  "text": "Linien stossen mit Knick 150° zusammen (Knubbel)"
- },
- {
-  "regel": "G6",
-  "x": 72.3,
-  "y": -64.7,
-  "bahnhof": null,
-  "text": "Linien stossen mit Knick 151° zusammen (Knubbel)"
+  "regel": "G7",
+  "x": 3115.8,
+  "y": -432.3,
+  "bahnhof": "Aarau",
+  "text": "Gleisende nicht angebunden, nächstes Gleis 1.2 px"
  }
 ]
