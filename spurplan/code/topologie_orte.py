@@ -27,7 +27,7 @@ def plan_weichen(ordner, plan, inc, weichen):
     return {n for n in weichen if len(inc.get(n, set()) & pw) >= 2}
 
 def spurwechsel(ways, weichen):
-    """[(Weiche a, Weiche b)] je Spurwechsel: Way mit service=crossover oder kurzes (< 300 m) Gleis ohne usage/service
+    """[(Weiche a, Weiche b, Way)] je Spurwechsel: Way mit service=crossover oder kurzes (< 300 m) Gleis ohne usage/service
     zwischen zwei Weichen (wie HT8d in topologie_register.py)"""
     import math
     def lang(w):
@@ -38,7 +38,7 @@ def spurwechsel(ways, weichen):
     for w in ways:
         t = w.get("tags", {}); a, b = w["nodes"][0], w["nodes"][-1]
         if a in weichen and b in weichen and (t.get("service") == "crossover" or (not t.get("usage") and not t.get("service") and lang(w) < 300)):
-            out.append((a, b))
+            out.append((a, b, w["id"]))
     return out
 
 def alle_plan_weichen(ordner, plaene, inc, weichen, ways=None):
@@ -50,7 +50,17 @@ def alle_plan_weichen(ordner, plaene, inc, weichen, ways=None):
     for p in plaene:
         for n in plan_weichen(ordner, p, inc, weichen): own[n].append(p)
     if ways is not None:
-        for a, b in spurwechsel(ways, set(weichen)):
+        # von Hand gezeichneter Spurwechsel (Override «zeichnen»): er gehört ganz dem Plan, der ihn zeichnet, auch wenn beide
+        # Weichen im Netzmodell fehlen (24.12.2026, Hinweis a610 Olten–Tecknau: 1332412913 stand im Plan Olten und auf der Strecke)
+        hand = {}
+        for p in plaene:
+            f = os.path.join(ordner, f"{p.replace('_regional', '')}_override.json")
+            if os.path.exists(f): hand[p] = set((json.load(open(f)).get("zeichnen") or {}).get("weg") or [])
+        for a, b, w in spurwechsel(ways, set(weichen)):
+            for p in plaene:
+                if w in hand.get(p, ()):
+                    for n in (a, b):
+                        if p not in own.get(n, []): own[n].append(p)
             for x, y in ((a, b), (b, a)):
                 for p in [p for p in own.get(x, []) if p not in own.get(y, [])]: own[y].append(p)
         own = collections.defaultdict(list, {k: v for k, v in own.items() if v})

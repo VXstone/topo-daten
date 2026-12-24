@@ -2632,8 +2632,13 @@ def _portale_zeichnen():
                         if best_ is None or r_ < best_[0]: best_ = (r_, o_)
             if best_ is None: break
             gq = sorted(gq + [best_[1]])
-        a0, a1 = c_ + n_ * (gq[0] - 4.5), c_ + n_ * (gq[-1] + 4.5)
-        path([a0 + d_ * sg_ * 5 - n_ * 3, a0, a1, a1 + d_ * sg_ * 5 + n_ * 3], PORTAL, 1.2)
+        # Grösse und Strich wie die Klammer im eingesetzten Bahnhofplan (REGELN 2.5, Daniel 24.12.2026: Valmont war doppelt so
+        # gross wie Toveyre): Masse des Bahnhofplans × Regionalmassstab S
+        a0, a1 = c_ + n_ * (gq[0] - 6 * S), c_ + n_ * (gq[-1] + 6 * S)
+        kl_ = [tuple(float(v_) for v_ in q_) for q_ in (a0 + d_ * sg_ * 5 * S - n_ * 3 * S, a0, a1, a1 + d_ * sg_ * 5 * S + n_ * 3 * S)]
+        POLYS.append(kl_)                              # Beschriftung weicht der Klammer aus
+        out.append('<path d="M' + "L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in kl_)
+                   + f'" fill="none" stroke="{PORTAL}" stroke-width="{1.4 * 0.72:.2f}"/>')
 def _portale_ordnen():
     """REGELN 2.5 «Reihenfolge am Portal» (24.12.2026, T0, Hinweise b6kr Oeschseite und e011 Concise): ein Portal der freien
     Strecke liegt auf derselben Seite jedes gezeichneten Spurwechsels und jedes Endes eines Nebengleises wie in OSM. Verschoben
