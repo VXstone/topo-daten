@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 103 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 20; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 2 (SP2 szu__zurich_giesshubel, SP3 olten)",
- "seit": "9955cc8c",
+ "zusammenfassung": "Topologie offen 104 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
+ "seit": "53cfbf51",
  "geeicht": [
   "GE",
   "GGk",
@@ -86,7 +86,7 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 8,
+   "offen": 9,
    "ungeeicht": 1,
    "falsch": 0
   },
@@ -147,28 +147,28 @@
   }
  },
  "plan_geaendert": {
-  "aarau": true,
-  "basel": true,
-  "bern": true,
+  "aarau": false,
+  "basel": false,
+  "bern": false,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
-  "mob__zweisimmen": true,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
-  "region_ne": true,
-  "region_szu": true,
-  "region_vereina": true,
-  "rothrist": true,
-  "solothurn": true,
-  "szu__zurich_giesshubel": true,
+  "region": false,
+  "region_mob": false,
+  "region_ne": false,
+  "region_szu": false,
+  "region_vereina": false,
+  "rothrist": false,
+  "solothurn": false,
+  "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
@@ -249,215 +249,20 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "region_mob:GE:-3019:1005",
-   "plan": "region_mob",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 12 px",
-   "x": -3019.3,
-   "y": 1005.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:GE:503:-1552",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px",
-   "x": 502.6,
-   "y": -1552.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:521:76",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 58 px",
-   "x": 520.6,
-   "y": 76.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:547:65",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.3 px neben einem Gleis (Stoss), Stück 25 px",
-   "x": 547.2,
-   "y": 65.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:561:49",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 11 px",
-   "x": 561.0,
-   "y": 48.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:556:29",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 13 px",
-   "x": 555.6,
-   "y": 29.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:504:76",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 18 px",
-   "x": 503.6,
-   "y": 76.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GE:534:71",
-   "plan": "region_szu",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.8 px neben einem Gleis (Stoss), Stück 8 px",
-   "x": 534.4,
-   "y": 70.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_vereina:GE:-454:22",
-   "plan": "region_vereina",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.5 px neben einem Gleis (Stoss), Stück 32 px",
-   "x": -453.5,
-   "y": 21.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GE:296:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 139 px",
-   "x": 295.7,
-   "y": 200.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GE:255:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 42 px",
-   "x": 255.3,
-   "y": 200.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GS:527:76",
-   "plan": "region_szu",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676793 × 302542005 – kein gemeinsamer Knoten, gleiche Ebene (zurich_giesshubel / zurich_giesshubel)",
-   "x": 526.7,
-   "y": 76.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GS:310:200",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676793 × 302542005 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 310.2,
-   "y": 200.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:q31m0fj39c6p1jm54tpc",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel q31m: Zweisimmen: Meterspur an 6/7 nicht angebunden",
-   "x": 146.8,
-   "y": -2291.7,
-   "bahnhof": null
-  },
+ "neu_pins": [
   {
    "schluessel": "pin:u13hvm3y403lpjp18hvb",
    "plan": "region_mob",
    "regel": "Pin",
    "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel u13h: Zweisimmen: Stumpen Normalspur statt Meterspur?",
+   "text": "Hinweis Daniel u13h: Zweisimmen: Stumpen an Gl. 6/7 Normalspur oder Meterspur? Prellbock schwarz, Gleis braun (an Gl. 6/7 seit v230 angeschlossen)",
    "x": 133.8,
    "y": -2286.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:lotw7vnqxq7t51c29rj2",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel lotw: Chamby: Pfeil wäre Stumpen am Perron, andere Seite",
-   "x": -3237.2,
-   "y": 1390.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:l2xynvi8o26xn72mss30",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel l2xy: Chamby: Knubbel-Fortsatz am Abgang Linie 114 (gleiche Stelle wie lotw)",
-   "x": -3237.2,
-   "y": 1390.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:gd0vivn7y4m21oa2pi34",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel gd0v: Giesshübel 717: was ist hier passiert?",
-   "x": 1654.3,
-   "y": -183.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:e045",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel e045: Region Olten Zofingen: Linie von Aarburg (Gleis links) nicht angebunden, Lücke (Eichung T0b, HT8b)",
-   "x": null,
-   "y": null,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:f5qwakg7fpyfcdqew907",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "lose Enden",
-   "text": "Hinweis Daniel f5qw: Aarau: Pfeil zeigt auf das Nachbargleis",
-   "x": 3462.8,
-   "y": -525.1,
-   "bahnhof": null
+   "bahnhof": "zweisimmen"
   }
  ],
+ "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "szu__zurich_giesshubel",
-   "text": "HT schlechter als veröffentlicht: HT1 0→1"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",

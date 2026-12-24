@@ -67,36 +67,21 @@ Hinweis-Abdeckung: 23/57 (Befund < 40 px, ohne G2)
 · z6f2 konolfingen                  -                         67.8  DKW?
 ✓ zcz3 solothurn                    G7,MQ                     17.5  nicht verbunden
 index.html 3724 KB, 33 Pläne
-Topologie-Inventur: offen 131 (Kreuzungen 41, Gleis auf Gleis 14, Weichen-Orte 5, Fahrwege wie OSM 47, lose Enden 5, Portale 15, Perrons 0), Ausnahmen 1
+Topologie-Inventur: offen 132 (Kreuzungen 41, Gleis auf Gleis 14, Weichen-Orte 5, Fahrwege wie OSM 48, lose Enden 5, Portale 15, Perrons 0), Ausnahmen 1
 index.html 3759 KB, 34 Pläne
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:995: RuntimeWarning: divide by zero encountered in log
-  logarand = log(rand_num / rand_den) if rand_den != 0 else 0
-/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:997: RuntimeWarning: invalid value encountered in scalar multiply
-  gamma * sqrt(c2) * logarand
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:995: RuntimeWarning: divide by zero encountered in log
   logarand = log(rand_num / rand_den) if rand_den != 0 else 0
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:997: RuntimeWarning: invalid value encountered in scalar multiply
   gamma * sqrt(c2) * logarand
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      1 Stellen  Topologie offen: 20  Zahlen: vermutlich besser; G2 15→14, GP 3→2
-region_ne                    veröffentlicht                      0 Stellen  Fehler? Topologie  G6 3→4, GE 1→0
-region_mob                   veröffentlicht                     65 Stellen  Topologie offen: 8  Zahlen: vermutlich besser; G2 19→14, GE 1→0, W53 5→4 (Wunsch-Summe -6)
-region_vereina               veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: vermutlich besser; GE 1→0
-region_szu                   veröffentlicht                      1 Stellen  Topologie offen: 3  Zahlen: vermutlich besser; GE 6→0, GS 3→2
-basel                        veröffentlicht                      1 Stellen  Topologie offen: 23  Zahlen: vermutlich besser; GP 3→2, W56 3→2 (Wunsch-Summe -3)
-bern                         veröffentlicht                      2 Stellen  Topologie offen: 15  Zahlen: vermutlich besser; GP 8→5
-solothurn                    veröffentlicht                      1 Stellen  Topologie offen: 5  Zahlen: vermutlich besser; VD1 6→5
+wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
 olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)    3 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 zofingen                     bestätigt 2026-11-08                8 Stellen  gleichwertig  
-aarau                        veröffentlicht                      1 Stellen  Topologie offen: 3  Zahlen: vermutlich besser; GP 2→1
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-mob__montreux                veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-mob__zweisimmen              veröffentlicht                     21 Stellen  Topologie offen: 1  Zahlen: vermutlich besser; G2 2→3, GS 1→0, T7 0→1, VB2 2→1, W53 1→0 (Wunsch-Summe +2)
-szu__zurich_giesshubel       veröffentlicht                      5 Stellen  Fehler? Topologie  GE 2→0, GS 3→2, VB1 1→2
-Regression: 30 Pläne, 14 geändert {'Topologie offen': 10, 'vermutlich besser': 1, 'gleichwertig': 2, 'Fehler? Topologie': 1}
+Regression: 30 Pläne, 6 geändert {'gleichwertig': 3, 'Topologie offen': 2, 'vermutlich besser': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333
