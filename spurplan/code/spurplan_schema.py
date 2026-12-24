@@ -6346,6 +6346,16 @@ def _stumpf_vor_schnitt(svg_paths, dots):
                 x_ = ax + (yd - ay) * (bx - ax) / (by - ay)
                 if any(math.hypot(x_ - fx, yd - fy) < 12 for fx, fy in _frei): continue
                 if (x_ - xj) * dr > 0.5 and (xd - x_) * dr > -0.5 and (xc is None or (x_ - xc) * dr < 0): xc = x_
+            # 24.12.2026 (Daniel, Pin 0pgr Aarau GB «prellbock auf dem Gleis?»): ein anderes Gleis kommt ohne Weiche schräg auf
+            # die Höhe des Stumpens und läuft über dessen Ende hinaus weiter – der Prellbock läge auf diesem Gleis
+            for Q_ in (P, P[::-1]):
+                i0 = next((i_ for i_, q in enumerate(Q_) if abs(q[1] - yd) < 0.3), None)
+                if not i0 or (Q_[-1][0] - xd) * dr < 0.5 or abs(Q_[-1][1] - yd) > 0.3 or (Q_[i0][0] - xd) * dr > 3: continue
+                st_ = next(((u, w) for u, w in zip(Q_[i0 - 1::-1], Q_[i0::-1]) if abs(u[1] - w[1]) > 1.2 * abs(u[0] - w[0])), None)
+                if st_ is None or (st_[1][0] - st_[0][0]) * dr <= 0: continue
+                (ax, ay), (bx, by) = st_; x_ = ax + (yd - ay) * (bx - ax) / (by - ay)
+                if any(math.hypot(x_ - fx, yd - fy) < 12 for fx, fy in _frei): continue
+                if (x_ - xj) * dr > 0.5 and (xd - x_) * dr > -0.5 and (xc is None or (x_ - xc) * dr < 0): xc = x_
         if xc is None: continue
         xn = xc - dr * _ab
         if (xn - xj) * dr < _mn or (xd - xn) * dr > _mx: continue
