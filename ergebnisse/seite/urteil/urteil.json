@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 35 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 6; Sperre SP: 1 (SP3 olten)",
- "seit": "1b419328",
+ "zusammenfassung": "Topologie offen 35 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 2; Sperre SP: 1 (SP3 olten)",
+ "seit": "29d95ad7",
  "geeicht": [
   "GE",
   "GGk",
@@ -70,7 +70,7 @@
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
-  "thun": true,
+  "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
   "zofingen": false
@@ -81,46 +81,6 @@
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [
-  {
-   "schluessel": "thun:GE:825:434",
-   "plan": "thun",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 6.0 px neben einem Gleis (Stoss), Stück 80 px",
-   "x": 824.9,
-   "y": 434.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "thun:GE:778:408",
-   "plan": "thun",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 55 px",
-   "x": 777.6,
-   "y": 407.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:r9xva9h38qq0t8tavmi0",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel r9xv: Aarau: Stummel korrekt? (Way 1419400916: laut OSM 0,6 m links von Gl. 3, im Plan rechts, weil dort Platz ist – Daniel fragen)",
-   "x": 3341.3,
-   "y": -470.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:chat01dez-b",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel chat: Rothrist Richtung Born: die beiden Gleise der 450 laufen im Regionalplan nicht mehr parallel aus dem Bahnhof (Abgang aus dem Bahnhofplan seit E1) (Daniel 1.12., Chat) – R5 2.12. (",
-   "x": -560.0,
-   "y": 730.0,
-   "bahnhof": null
-  },
   {
    "schluessel": "pin:chat01dez-c",
    "plan": "region",
