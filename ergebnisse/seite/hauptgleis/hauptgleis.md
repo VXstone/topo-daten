@@ -9,10 +9,10 @@
 | bern | **10** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **13** (Basis 0) | · | · | 31 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
+| vereina__sagliains | **2** (Basis 1) | 1 | · | · | 1 | · | · | 4 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
 | szu__zurich_giesshubel | · | 1 ↓2 | · | · | 2 | · | · | 3 |
-| vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | aarau | 2 ↓3 | 0 ↓4 | · | 0 ↓1 | 0 ↓9 | · | · | 2 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | konolfingen | · | 0 ↓2 | · | · | 2 ↓6 | · | · | 2 |
@@ -505,3 +505,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1480.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
   - 1484.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
   - 1570.9/184.4: OSM-Weiche 630418379 ohne Abzweig im Plan
+- **vereina__sagliains** HT1: 1 → 2
+  - 275.9/171.2: OSM-Weiche 2215377126 ohne Abzweig im Plan
+  - 279.2/171.2: OSM-Weiche 2215377129 ohne Abzweig im Plan

@@ -1,8 +1,8 @@
 44 Felder
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
-kappen (REGELN 1.6): 38 Enden ausgerichtet, 9 Enden gekürzt
-index.html 3723 KB, 32 Pläne
+kappen (REGELN 1.6): 37 Enden ausgerichtet, 9 Enden gekürzt
+index.html 3720 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 19/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.0  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -31,7 +31,7 @@ Hinweis-Abdeckung: 19/57 (Befund < 40 px, ohne G2)
 ✓ f3mp olten                        VB1                       36.9  nicht ausgerundeter Knick
 ✓ fmlk aarau                        VB1                       28.0  Zwischengeraden
 · foiy solothurn                    -                        164.8  Gleis nicht mehr lang (Pfeil)
-· fuyq region_vereina               -                        232.6  fettes Gleis endet an Perron/Autoverlad
+· fuyq region_vereina               -                        238.0  fettes Gleis endet an Perron/Autoverlad
 · i06s region_mob                   -                        327.4  Symbol Schiebebühne
 · j57v region                       -                         53.9  Knubbel vom geraden Strang
 · jbs1 region                       -                         59.5  fehlen Weichen
@@ -62,14 +62,18 @@ Hinweis-Abdeckung: 19/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        123.3  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 · zcz3 solothurn                    -                         56.8  nicht verbunden
-index.html 3730 KB, 33 Pläne
+index.html 3725 KB, 33 Pläne
 Topologie-Inventur: offen 35 (Kreuzungen 20, Gleis auf Gleis 3, Weichen-Orte 0, Fahrwege wie OSM 9, lose Enden 3, Portale 0, Perrons 0), Ausnahmen 2
-index.html 3742 KB, 34 Pläne
+index.html 3738 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      5 Stellen  Fehler? Topologie  G3 0→1, G6 5→1, G7 0→1, GQ 2→0, T7 20→18 (Wunsch-Summe -16)
+region_vereina               veröffentlicht                     37 Stellen  vermutlich besser  GG 5→3, GQ 2→0, T7 1→0 (Wunsch-Summe -8)
+region_szu                   veröffentlicht                      1 Stellen  gleichwertig  
 wirkung                      veröffentlicht                     15 Stellen  gleichwertig  
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
+konolfingen                  veröffentlicht                      1 Stellen  gleichwertig  
+solothurn                    veröffentlicht                      1 Stellen  gleichwertig  
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)    1 Stellen  gleichwertig  
@@ -79,6 +83,7 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  sch
 kerzers                      bestätigt 2026-11-07                1 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 30 Pläne, 11 geändert {'Fehler? Topologie': 2, 'gleichwertig': 5, 'vermutlich besser': 3, 'schlechter?': 1}
+vereina__sagliains           veröffentlicht                      8 Stellen  Fehler? Topologie  GG 3→0, VB1 1→2, VD1 3→0
+Regression: 30 Pläne, 16 geändert {'Fehler? Topologie': 3, 'vermutlich besser': 4, 'gleichwertig': 8, 'schlechter?': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333

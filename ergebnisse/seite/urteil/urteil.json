@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 34 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 2 (SP2 aarau, SP3 olten)",
+ "zusammenfassung": "Topologie offen 34 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 4 (SP2 aarau, SP2 region_vereina, SP2 vereina__sagliains, SP3 olten)",
  "seit": "c73444e3",
  "geeicht": [
   "GE",
@@ -48,7 +48,7 @@
   "bern": false,
   "ins": false,
   "kerzers": false,
-  "konolfingen": false,
+  "konolfingen": true,
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
@@ -60,14 +60,14 @@
   "region": true,
   "region_mob": false,
   "region_ne": false,
-  "region_szu": false,
-  "region_vereina": false,
+  "region_szu": true,
+  "region_vereina": true,
   "rothrist": false,
-  "solothurn": false,
+  "solothurn": true,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
-  "vereina__sagliains": false,
+  "vereina__sagliains": true,
   "zofingen": false
  },
  "messlatte": [],
@@ -92,6 +92,16 @@
    "sperre": "SP2",
    "plan": "aarau",
    "text": "G0 schlechter als veröffentlicht: GG 5→6"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GT 0→1"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "vereina__sagliains",
+   "text": "HT schlechter als veröffentlicht: HT1 1→2"
   },
   {
    "sperre": "SP3",

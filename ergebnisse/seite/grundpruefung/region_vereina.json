@@ -2,61 +2,43 @@
  "ebene": 10.08,
  "zaehl": {
   "GS": 1,
-  "GG": 5,
-  "GQ": 2,
+  "GG": 3,
+  "GQ": 0,
   "GP": 0,
   "GW": 0,
-  "GT": 0,
+  "GT": 1,
   "GE": 0
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": -597.7,
-   "y": 52.8,
+   "x": -592.2,
+   "y": 52.4,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GG",
-   "x": -749.4,
-   "y": 42.8,
+   "x": -743.9,
+   "y": 42.4,
    "text": "zwei Gleise 22 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -781.5,
-   "y": 52.9,
+   "x": -776.0,
+   "y": 52.5,
    "text": "zwei Gleise 19 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -780.4,
-   "y": 52.9,
+   "x": -774.9,
+   "y": 52.5,
    "text": "zwei Gleise 22 px aufeinander"
   },
   {
-   "regel": "GG",
-   "x": 1145.0,
-   "y": 109.8,
-   "text": "zwei Gleise 19 px aufeinander"
-  },
-  {
-   "regel": "GG",
-   "x": 1156.0,
-   "y": 99.7,
-   "text": "zwei Gleise 21 px aufeinander"
-  },
-  {
-   "regel": "GQ",
-   "x": 1111.2,
-   "y": 92.0,
-   "text": "Querabstand nach dem Knick 10.1 px statt 15.7 px wie davor"
-  },
-  {
-   "regel": "GQ",
-   "x": -280.1,
-   "y": 16.7,
-   "text": "Querabstand nach dem Knick 19.2 px statt 10.1 px wie davor"
+   "regel": "GT",
+   "x": 1092.6,
+   "y": 71.2,
+   "text": "Treppe, Versatz 65.2 px"
   }
  ]
 }
