@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-12-24 05:55 UTC",
- "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51521378988",
- "code_commit": "3cc42e8701d0af53074e65f9601bfd6279394b01",
+ "erzeugt": "2026-12-24 06:53 UTC",
+ "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51530293626",
+ "code_commit": "e8a2f116ef2a2b25c837300aa7c2fb5cfc8db8c6",
  "bahnhoefe": {
   "neuchatel": {
    "ok": true,
@@ -34,42 +34,40 @@
   "konolfingen": {
    "ok": true,
    "fehler": null,
-   "topologie": "{'B': 2}",
+   "topologie": "{}",
    "verbindungen_abweichungen": 2,
    "gleich_wie_vergleich": null,
    "regeln": {
-    "G2": 3,
-    "G7": 1
+    "G2": 3
    },
    "netz": {
-    "T10": 1,
-    "Z1": 1
+    "T10": 1
    },
    "differenz_stellen": null,
    "qualitaet": {
-    "status": "besser",
-    "schlechter": {},
+    "status": "schlechter",
+    "schlechter": {
+     "boegen_pax": 1
+    },
     "besser": {
-     "boegen_alle": -1,
      "netz_A1": -2,
      "netz_D11": -1,
      "netz_F7": -1,
      "netz_W2": -1,
      "randabstand": -1,
      "regel_G2": -1,
+     "regel_G7": -1,
      "regel_G8": -3,
-     "topo_A": -1
+     "topo_A": -1,
+     "topo_B": -2
     },
-    "topologie_offen": {
-     "topo_B": 2
-    },
+    "topologie_offen": {},
     "neu": {
-     "netz_Z1": 1,
      "ruhe_treppen": 0,
      "ruhe_ecken": 0
     },
-    "unruhe": 120,
-    "unruhe_basis": 196
+    "unruhe": 8,
+    "unruhe_basis": 194
    }
   },
   "neuchatel_vauseyon": {
@@ -189,7 +187,7 @@
     "D11": 5,
     "W2": 8,
     "F2": 1,
-    "A1": 2
+    "A1": 1
    },
    "differenz_stellen": null,
    "qualitaet": {

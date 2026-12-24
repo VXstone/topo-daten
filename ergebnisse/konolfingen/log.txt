@@ -9,52 +9,55 @@ Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perro
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
+REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 chains 19 lanes 13 segs 64 W 1449 H 531
 
 $ spurplan_warp.py konolfingen
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 942 px -> entzerrt 612 px
+Breite linear 942 px -> entzerrt 639 px
 
 $ spurplan_schema.py --src konolfingen.json
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
+REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
 G6: 3 Überstand(e) vor Ausrundung gekürzt
-chains 19 lanes 13 segs 64 W 1018 H 531
+chains 19 lanes 13 segs 64 W 1045 H 539
 
 $ spurplan_warp.py konolfingen
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 942 px -> entzerrt 612 px
+Breite linear 942 px -> entzerrt 639 px
 
 $ spurplan_schema.py --src konolfingen.json
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
+REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
 G6: 3 Überstand(e) vor Ausrundung gekürzt
-chains 19 lanes 13 segs 64 W 1018 H 531
+chains 19 lanes 13 segs 64 W 1045 H 539
 
 $ spurplan_check.py --src konolfingen.json --out /tmp/spurplan_lauf/_check_konolfingen.svg
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
+REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
 G6: 3 Überstand(e) vor Ausrundung gekürzt
-chains 19 lanes 13 segs 64 W 1018 H 531
-Befunde: {'B': 2}
-eindeutig: {'B': 2}
-B x=   397 y=  296  Überlagerung 22px: 11 (way 33390862) / yard (way 739598378)
-B x=   397 y=  296  Überlagerung 22px: Gleis (way 606745360) / yard (way 739598378)
+chains 19 lanes 13 segs 64 W 1045 H 539
+Befunde: {}
+eindeutig: {}
 
 $ spurplan_schema.py --src konolfingen.json --bare --out konolfingen_bare.svg
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
+REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
 G6: 3 Überstand(e) vor Ausrundung gekürzt
-chains 19 lanes 13 segs 64 W 1018 H 449
+chains 19 lanes 13 segs 64 W 1045 H 449
 
 Verbindungsprüfung konolfingen: 2 Perrongleise, 5 Abgänge (Personenverkehr)
   Gleis  2 West OSM 1 / Plan 1  ok
@@ -62,18 +65,16 @@ Verbindungsprüfung konolfingen: 2 Perrongleise, 5 Abgänge (Personenverkehr)
   Gleis  4 West OSM 0 / Plan 0  ok
   Gleis  4 Ost  OSM 3 / Plan 3  ok
   Abgang 460 Bern (edge y200 x177): ok (3 Ziele)
-  Abgang 460 Luzern (edge y200 x788): ABWEICHUNG
-        zu viel im Plan: 430 Hasle-Rüegsau (side y200 x636)
-  Abgang 460 Luzern (edge y224 x788): ok (2 Ziele)
-  Abgang 430 Steffisburg (side y296 x375): ok (3 Ziele)
-  Abgang 430 Hasle-Rüegsau (side y200 x636): ABWEICHUNG
-        zu viel im Plan: 460 Luzern (edge y200 x788)
+  Abgang 460 Luzern (edge y200 x815): ABWEICHUNG
+        zu viel im Plan: 430 Hasle-Rüegsau (side y200 x664)
+  Abgang 460 Luzern (edge y224 x815): ok (2 Ziele)
+  Abgang 430 Steffisburg (side y304 x412): ok (3 Ziele)
+  Abgang 430 Hasle-Rüegsau (side y200 x664): ABWEICHUNG
+        zu viel im Plan: 460 Luzern (edge y200 x815)
 → 2 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 3
-   x375 y296  60°
-   x622 y224  36°
-   x636 y200  37°
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 2
+   x650 y224  36°
+   x664 y200  36°
 
-Netzprüfung konolfingen: {'T10': 1, 'Z1': 1}; Durchfahrgleise 3
-  T10  x=375.5 y=224.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet  (way 23493308)
-  Z1   x=507.8 y=176.0  Gleisnummer 1 53 px neben der Perronmitte
+Netzprüfung konolfingen: {'T10': 1}; Durchfahrgleise 3
+  T10  x=389.1 y=224.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet  (way 23493308)

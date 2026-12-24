@@ -7,16 +7,16 @@
   "5/6 Mittelperron 150.0 [1782] → 1694 1858 OSM-Perron",
   "geschrieben konolfingen_override.json"
  ],
- "topologie": "{'B': 2}",
+ "topologie": "{}",
  "verbindungen_abweichungen": 2,
  "verbindungen": [
-  "Abgang 460 Luzern (edge y200 x788): ABWEICHUNG",
-  "Abgang 430 Hasle-Rüegsau (side y200 x636): ABWEICHUNG"
+  "Abgang 460 Luzern (edge y200 x815): ABWEICHUNG",
+  "Abgang 430 Hasle-Rüegsau (side y200 x664): ABWEICHUNG"
  ],
  "regeln": [
   {
    "regel": "G2",
-   "x": 675.4,
+   "x": 702.6,
    "y": 296.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
@@ -30,50 +30,35 @@
   },
   {
    "regel": "G2",
-   "x": 375.4,
+   "x": 404.5,
    "y": 296.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
-  },
-  {
-   "regel": "G7",
-   "x": 372.1,
-   "y": 296.0,
-   "bahnhof": null,
-   "text": "Gleisende nicht angebunden, nächstes Gleis 2.9 px"
   }
  ],
  "planrand": [],
  "netz": [
   {
    "regel": "T10",
-   "x": 375.5,
+   "x": 389.1,
    "y": 224.0,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 23493308,
    "gleis": "44"
-  },
-  {
-   "regel": "Z1",
-   "x": 507.8,
-   "y": 176.0,
-   "text": "Gleisnummer 1 53 px neben der Perronmitte"
   }
  ],
  "ruhe": [],
  "qualitaet": {
   "topo_A": 0,
-  "topo_B": 2,
+  "topo_B": 0,
   "topo_C": 0,
   "topo_D": 0,
   "topo_E": 0,
   "topo_F": 0,
   "regel_G2": 3,
-  "regel_G7": 1,
   "netz_T10": 1,
-  "netz_Z1": 1,
-  "boegen_pax": 11,
-  "boegen_alle": 50,
+  "boegen_pax": 12,
+  "boegen_alle": 51,
   "ruhe_treppen": 0,
   "ruhe_ecken": 0,
   "randabstand": 0

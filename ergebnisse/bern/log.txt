@@ -14,6 +14,7 @@ Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 122 Weichen, 44 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 … 1713
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
+REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
 REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1238/576 verlängert 10 px; 67736429 bei 1225/594 gekürzt 14 px; 448160780 bei 1450/271 gekürzt 9 px; 1115503300 bei 1246/600 gekürzt 7 px; 1208205263 bei 492/744 Pfeil; 448160780 bei 1454/278 verlängert 2 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 3 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -36,7 +37,7 @@ chains 48 lanes 30 segs 264 W 2070 H 906
 
 $ spurplan_warp.py bern
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1636 px -> entzerrt 2177 px
+Breite linear 1636 px -> entzerrt 2082 px
 
 $ spurplan_schema.py --src bern.json --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 22 Ways [59355734, 64686620, 64686639, 64686643, 64686658, 64778482, 65599798, 65599831, 65599840, 65599855, 65599860, 65599863, 65599878, 65599912, 65599929, 65599937, 65599949, 65599952, 65599986, 739839087, 928434467, 1294570028]
@@ -44,6 +45,7 @@ Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 122 Weichen, 44 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 … 1713
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
+REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
 REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1044/576 gekürzt 76 px; 67736429 bei 1026/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -58,11 +60,11 @@ Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1047,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1083,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 940,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 814,720
-chains 48 lanes 30 segs 264 W 2612 H 906
+chains 48 lanes 30 segs 264 W 2516 H 906
 
 $ spurplan_warp.py bern
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1636 px -> entzerrt 2160 px
+Breite linear 1636 px -> entzerrt 2064 px
 
 $ spurplan_schema.py --src bern.json --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 22 Ways [59355734, 64686620, 64686639, 64686643, 64686658, 64778482, 65599798, 65599831, 65599840, 65599855, 65599860, 65599863, 65599878, 65599912, 65599929, 65599937, 65599949, 65599952, 65599986, 739839087, 928434467, 1294570028]
@@ -70,6 +72,7 @@ Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 122 Weichen, 44 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 … 1713
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
+REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -83,7 +86,7 @@ Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1065,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 922,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 803,720
-chains 48 lanes 30 segs 264 W 2594 H 906
+chains 48 lanes 30 segs 264 W 2499 H 906
 
 $ spurplan_check.py --src bern.json --out /tmp/spurplan_lauf/_check_bern.svg --hauptgleise
 heinverbindung: Gleis (way 65596798) berührt 50 (way 194064494)
@@ -127,6 +130,7 @@ Bahnhof Bern: Achse 2975 m, Ausschnitt s=1130…2908, 122 Weichen, 44 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 … 1713
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
+REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -141,7 +145,7 @@ Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1065,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 922,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 803,720
-chains 48 lanes 30 segs 264 W 2594 H 906
+chains 48 lanes 30 segs 264 W 2499 H 906
 
 Verbindungsprüfung bern: 4 Perrongleise, 9 Abgänge (Personenverkehr)
   Gleis  9 West OSM 0 / Plan 0  ok
@@ -155,21 +159,21 @@ Verbindungsprüfung bern: 4 Perrongleise, 9 Abgänge (Personenverkehr)
         fehlt im Plan: 220 Gümmenen (side y174 x691)
   Gleis 13 Ost  OSM 1 / Plan 1  ok
   Abgang 250 Düdingen (edge y456 x229): ABWEICHUNG
-        fehlt im Plan: 450 Langenthal (edge y206 x2388)
+        fehlt im Plan: 450 Langenthal (edge y206 x2293)
         fehlt im Plan: 250 Düdingen (edge y504 x229)
-  Abgang 450 Langenthal (edge y158 x2388): ok (2 Ziele)
-  Abgang 450 Langenthal (edge y182 x2388): ABWEICHUNG
+  Abgang 450 Langenthal (edge y158 x2293): ok (2 Ziele)
+  Abgang 450 Langenthal (edge y182 x2293): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y504 x229)
-  Abgang 450 Langenthal (edge y206 x2388) Hinweis: Plan grün nach None Lyss (edge y720 x229), in OSM nur über Nebengleis (siding)
-  Abgang 450 Langenthal (edge y206 x2388): ABWEICHUNG
+  Abgang 450 Langenthal (edge y206 x2293) Hinweis: Plan grün nach None Lyss (edge y720 x229), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y206 x2293): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y456 x229)
-  Abgang 450 Langenthal (edge y230 x2388) Hinweis: Plan grün nach 250 Düdingen (edge y504 x229), in OSM nur über Nebengleis (siding)
-  Abgang 450 Langenthal (edge y230 x2388): ok (1 Ziele)
-  Abgang 250 Düdingen (edge y504 x229) Hinweis: Plan grün nach 450 Langenthal (edge y230 x2388), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y230 x2293) Hinweis: Plan grün nach 250 Düdingen (edge y504 x229), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y230 x2293): ok (1 Ziele)
+  Abgang 250 Düdingen (edge y504 x229) Hinweis: Plan grün nach 450 Langenthal (edge y230 x2293), in OSM nur über Nebengleis (siding)
   Abgang 250 Düdingen (edge y504 x229): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y456 x229)
-        fehlt im Plan: 450 Langenthal (edge y182 x2388)
-  Abgang None Lyss (edge y720 x229) Hinweis: Plan grün nach 450 Langenthal (edge y206 x2388), in OSM nur über Nebengleis (siding)
+        fehlt im Plan: 450 Langenthal (edge y182 x2293)
+  Abgang None Lyss (edge y720 x229) Hinweis: Plan grün nach 450 Langenthal (edge y206 x2293), in OSM nur über Nebengleis (siding)
   Abgang None Lyss (edge y720 x229): ok (1 Ziele)
   Abgang 220 Gümmenen (side y198 x677): ok (1 Ziele)
   Abgang 220 Gümmenen (side y174 x691): ok (1 Ziele)
@@ -184,7 +188,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 8
    x1637 y302  36°
    x1637 y552  36°
 
-Netzprüfung bern: {'A1': 2, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 8}; Durchfahrgleise 19
+Netzprüfung bern: {'A1': 1, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 8}; Durchfahrgleise 19
   T10  x=882.8 y=110.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 52284742)
   T10  x=503.2 y=503.6  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 248 m Nebengleis, service=siding) schwarz gezeichnet  (way 64778452)
   T10  x=803.9 y=122.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 65596799)
@@ -199,9 +203,8 @@ Netzprüfung bern: {'A1': 2, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 8}; Durchfahrgle
   W2   x=1709.7 y=218.0  S-Kurve in der Mitte unter 90° (steiler oder flacher als 60°)
   W2   x=1234.4 y=194.0  S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)
   W2   x=1013.1 y=378.8  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
-  W2   x=2027.9 y=378.8  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)
+  W2   x=1958.6 y=378.8  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)
   W2   x=1411.7 y=647.6  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
   W2   x=791.3 y=146.0  Gleisstück unter 153° (nur 0° und 60° erlaubt)
   F2   x=998.8 y=503.6  Knick um 180° ohne Weiche (mehr als 60°)
   A1   x=517.8 y=551.6  zwei Gleise nur 8.9 px auseinander über 105 px (Grenze 9.6 px)
-  A1   x=1816.1 y=241.4  zwei Gleise nur 9.5 px auseinander über 123 px (Grenze 9.6 px)

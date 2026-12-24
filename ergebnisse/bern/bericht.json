@@ -17,15 +17,15 @@
   "Gleis 13 West OSM 1 / Plan 0  ABWEICHUNG",
   "fehlt im Plan: 220 Gümmenen (side y174 x691)",
   "Abgang 250 Düdingen (edge y456 x229): ABWEICHUNG",
-  "fehlt im Plan: 450 Langenthal (edge y206 x2388)",
+  "fehlt im Plan: 450 Langenthal (edge y206 x2293)",
   "fehlt im Plan: 250 Düdingen (edge y504 x229)",
-  "Abgang 450 Langenthal (edge y182 x2388): ABWEICHUNG",
+  "Abgang 450 Langenthal (edge y182 x2293): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y504 x229)",
-  "Abgang 450 Langenthal (edge y206 x2388): ABWEICHUNG",
+  "Abgang 450 Langenthal (edge y206 x2293): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y456 x229)",
   "Abgang 250 Düdingen (edge y504 x229): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y456 x229)",
-  "fehlt im Plan: 450 Langenthal (edge y182 x2388)"
+  "fehlt im Plan: 450 Langenthal (edge y182 x2293)"
  ],
  "regeln": [
   {
@@ -254,7 +254,7 @@
   },
   {
    "regel": "W2",
-   "x": 2027.9,
+   "x": 1958.6,
    "y": 378.8,
    "text": "S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)"
   },
@@ -281,12 +281,6 @@
    "x": 517.8,
    "y": 551.6,
    "text": "zwei Gleise nur 8.9 px auseinander über 105 px (Grenze 9.6 px)"
-  },
-  {
-   "regel": "A1",
-   "x": 1816.1,
-   "y": 241.4,
-   "text": "zwei Gleise nur 9.5 px auseinander über 123 px (Grenze 9.6 px)"
   }
  ],
  "ruhe": [
@@ -324,7 +318,7 @@
   "netz_D11": 5,
   "netz_W2": 8,
   "netz_F2": 1,
-  "netz_A1": 2,
+  "netz_A1": 1,
   "boegen_pax": 56,
   "boegen_alle": 237,
   "ruhe_treppen": 1,
