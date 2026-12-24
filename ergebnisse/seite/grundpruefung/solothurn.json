@@ -3,7 +3,7 @@
  "zaehl": {
   "GS": 0,
   "GG": 4,
-  "GQ": 0,
+  "GQ": 1,
   "GP": 0,
   "GW": 0,
   "GT": 0,
@@ -12,7 +12,7 @@
  "befunde": [
   {
    "regel": "GG",
-   "x": 1453.8,
+   "x": 1405.9,
    "y": 123.2,
    "text": "zwei Gleise 13 px aufeinander"
   },
@@ -24,15 +24,21 @@
   },
   {
    "regel": "GG",
-   "x": 1451.2,
+   "x": 1403.2,
    "y": 160.4,
    "text": "zwei Gleise 26 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 1509.3,
+   "x": 1460.6,
    "y": 184.4,
-   "text": "zwei Gleise 49 px aufeinander"
+   "text": "zwei Gleise 48 px aufeinander"
+  },
+  {
+   "regel": "GQ",
+   "x": 1398.3,
+   "y": 341.6,
+   "text": "Querabstand nach dem Knick 1.8 px statt 26.4 px wie davor"
   }
  ]
 }

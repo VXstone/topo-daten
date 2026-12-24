@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 51 (geeicht) + 17 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 41 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 26; Sperre SP: 5 (SP2 basel, SP2 bern, SP2 solothurn, SP3 olten)",
  "seit": "f20534ab",
  "geeicht": [
   "GE",
@@ -26,13 +26,13 @@
  ],
  "je_plan": {
   "basel": {
-   "offen": 25,
+   "offen": 24,
    "ungeeicht": 0,
    "falsch": 0
   },
   "bern": {
    "offen": 10,
-   "ungeeicht": 1,
+   "ungeeicht": 0,
    "falsch": 0
   },
   "thun": {
@@ -41,38 +41,8 @@
    "falsch": 0
   },
   "region": {
-   "offen": 8,
+   "offen": 4,
    "ungeeicht": 1,
-   "falsch": 0
-  },
-  "aarau": {
-   "offen": 0,
-   "ungeeicht": 2,
-   "falsch": 0
-  },
-  "region_mob": {
-   "offen": 2,
-   "ungeeicht": 3,
-   "falsch": 0
-  },
-  "region_ne": {
-   "offen": 1,
-   "ungeeicht": 6,
-   "falsch": 0
-  },
-  "region_vereina": {
-   "offen": 0,
-   "ungeeicht": 1,
-   "falsch": 0
-  },
-  "rothrist": {
-   "offen": 0,
-   "ungeeicht": 3,
-   "falsch": 0
-  },
-  "solothurn": {
-   "offen": 2,
-   "ungeeicht": 0,
    "falsch": 0
   },
   "olten": {
@@ -100,9 +70,9 @@
   }
  },
  "plan_geaendert": {
-  "aarau": false,
-  "basel": false,
-  "bern": false,
+  "aarau": true,
+  "basel": true,
+  "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
@@ -114,13 +84,13 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
-  "region_mob": false,
-  "region_ne": false,
+  "region": true,
+  "region_mob": true,
+  "region_ne": true,
   "region_szu": false,
-  "region_vereina": false,
+  "region_vereina": true,
   "rothrist": false,
-  "solothurn": false,
+  "solothurn": true,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -132,8 +102,289 @@
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "aarau:PT3:855:347",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 855.4,
+   "y": 346.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:PT3:2066:458",
+   "plan": "aarau",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2065.5,
+   "y": 458.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:PT3:1030:209",
+   "plan": "bern",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 1029.8,
+   "y": 208.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:PT3:-4176:2962",
+   "plan": "region_mob",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -4176.5,
+   "y": 2961.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "rothrist:PT3:538:241",
+   "plan": "rothrist",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 538.2,
+   "y": 241.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "rothrist:PT3:520:224",
+   "plan": "rothrist",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 520.5,
+   "y": 223.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "rothrist:PT3:510:241",
+   "plan": "rothrist",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 510.5,
+   "y": 241.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "basel:HT5:1739:404",
+   "plan": "basel",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 299179118: im Plan führt Way 235199973 auf Way 179634230 weiter, in OSM ist der Weichenanfang Way 899275861",
+   "x": 1739.2,
+   "y": 404.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:PT1:5167577305",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Montreux 389 m (OSM-Knoten 5167577305, Tunnel-Way 39846366) – Gegenstück gezeichnet",
+   "x": -4214.0,
+   "y": 2934.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_mob:PT1:477540881",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet",
+   "x": -3636.2,
+   "y": 2962.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT1:300303705",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 300303705, Tunnel-Way 27354035)",
+   "x": -2415.0,
+   "y": 563.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT1:29385956",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel de Brot 454 m (OSM-Knoten 29385956, Tunnel-Way 27354035)",
+   "x": -2415.0,
+   "y": 563.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT1:29383755",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Faverwaldtunnel 430 m (OSM-Knoten 29383755, Tunnel-Way 52732914)",
+   "x": 2202.0,
+   "y": -305.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT1:305478342",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Faverwaldtunnel 430 m (OSM-Knoten 305478342, Tunnel-Way 52732914)",
+   "x": 2202.0,
+   "y": -305.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT1:240238783",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel 288 m (OSM-Knoten 240238783, Tunnel-Way 184772124) – Gegenstück gezeichnet",
+   "x": -2656.1,
+   "y": 1796.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT1:240238738",
+   "plan": "region_ne",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Tunnel 4672 m (OSM-Knoten 240238738, Tunnel-Way 684645116) – Gegenstück gezeichnet",
+   "x": -2485.2,
+   "y": 1583.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:PT1:266207922",
+   "plan": "region_vereina",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Sasslatsch-Tunnel I 232 m (OSM-Knoten 266207922, Tunnel-Way 24484306) – Gegenstück gezeichnet",
+   "x": 878.6,
+   "y": 198.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:dmr7iutmnhu3tb3dp0nr",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel dmr7: Olten Ost: Weichen sehen wie eine DKW aus",
+   "x": 195.1,
+   "y": -295.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:a6108dnnblv61k1zgg2n",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel a610: Olten–Tecknau: im Tunnel scheint eine Weiche zu viel (Daniel 1.12.)",
+   "x": -11.3,
+   "y": -490,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:w40si1n4ggqf8rfojad7",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel w40s: Aarau: Weiche noch vor dem Tunnel?",
+   "x": 3123.2,
+   "y": -437.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:g4pn98zjta9o2zknei96",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Portale",
+   "text": "Hinweis Daniel g4pn: Aarau: doppeltes Tunnelportal für die unteren beiden Gleise",
+   "x": 3132,
+   "y": -483,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:e011",
+   "plan": "region_ne",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel e011: Region NE: sind zwei einzelne Spurwechsel (nicht eine Kreuzung) (Eichung T0b, HT7)",
+   "x": -2608.0,
+   "y": 1756.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:e049",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel e049: Region MOB Zweisimmen: Meterspur müsste noch raus (Eichung T0b, HT8b)",
+   "x": null,
+   "y": null,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:b6krbwphgnzf8zb7nj5h",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Weichen-Orte",
+   "text": "Hinweis Daniel b6kr: MOB: Kreuzungsgleis vor dem Tunnel, gezeichnet in den Tunnel hinein",
+   "x": 24.6,
+   "y": -2155.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:e058",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel e058: Solothurn: Achsen zu weit auseinander (Eichung T0b, HT5)",
+   "x": 1236.0,
+   "y": 214.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:obvq6sziem32rm9uugbb",
+   "plan": "solothurn",
+   "regel": "Pin",
+   "art": "Fahrwege",
+   "text": "Hinweis Daniel obvq: Solothurn: übergrosser Abstand zwischen Gl. 2 und 3 (dick angebunden seit 24.12.)",
+   "x": 1099.8,
+   "y": 258.7,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "G0 schlechter als veröffentlicht: GS 20→21, GT 3→4"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "bern",
+   "text": "HT schlechter als veröffentlicht: HT5 11→13"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "solothurn",
+   "text": "G0 schlechter als veröffentlicht: GQ 0→1"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "solothurn",
+   "text": "HT schlechter als veröffentlicht: HT1 2→3"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

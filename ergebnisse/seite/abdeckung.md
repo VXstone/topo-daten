@@ -1,10 +1,10 @@
-# Hinweis-Abdeckung 19/57
+# Hinweis-Abdeckung 18/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
 | | Hinweis | Plan | Regeln | nächster px | Text |
 |---|---|---|---|---|---|
-| ✓ | 0bw9 | solothurn | MX | 8.1 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
+| ✓ | 0bw9 | solothurn | MX | 8.0 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
 | · | 0k4j | region |  | 201.9 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
@@ -22,14 +22,14 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | afkt | mob__montreux | MF | 35.8 | Mindestabstand |
 | ✓ | b3j5 | mob__zweisimmen | MQ | 38.4 | DKW? |
 | · | bhlv | aarau |  | 149.2 | 4/5 Hauptachsen gerade |
-| ✓ | ce8r | solothurn | G6 | 4.5 | 90 Grad |
+| ✓ | ce8r | solothurn | G6 | 12.7 | 90 Grad |
 | · | cw2j | aarau |  | 255.8 | Tunnel nur ein Gleis unter den anderen durch |
 | · | dmr7 | region |  | 45.3 | Weichen sehen wie DKW aus |
 | · | es9y | mob__montreux |  | 95.1 | Perronnummern braun Meterspur |
 | · | ezxj | konolfingen |  | 80.9 | grünes Perron? |
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | ✓ | fmlk | aarau | VB1 | 30.6 | Zwischengeraden |
-| · | foiy | solothurn |  | 119.4 | Gleis nicht mehr lang (Pfeil) |
+| · | foiy | solothurn |  | 164.8 | Gleis nicht mehr lang (Pfeil) |
 | · | fuyq | region_vereina |  | 232.6 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 327.4 | Symbol Schiebebühne |
 | · | j57v | region |  | 52.7 | Knubbel vom geraden Strang |
@@ -44,7 +44,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | lotw | mob__chamby |  | 60.4 | Pfeil andere Seite, Stumpen am Perron |
 | ✓ | mkad | aarau | VD1 | 18.6 | Meterspur-Perron? |
 | · | mp8h | mob__montreux |  | 90.9 | 90 Grad? |
-| · | obvp | solothurn |  | 51.8 | 90 Grad Knick? |
+| · | obvp | solothurn |  | 108.0 | 90 Grad Knick? |
 | · | q31m | mob__zweisimmen |  | 53.5 | Meterspur an 6/7 nicht angebunden |
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
 | · | r9xv | aarau |  | 41.3 | Stummel korrekt? |
@@ -53,11 +53,11 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | tnvp | konolfingen | G7, ME | 6.3 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 55.3 | DKW? |
 | · | u13h | mob__zweisimmen |  | 74.0 | Stumpen Normalspur? |
-| · | uyue | solothurn |  | 57.9 | Perron auf Gleis, gerader Knubbel |
+| · | uyue | solothurn |  | 104.5 | Perron auf Gleis, gerader Knubbel |
 | · | v2w8 | region_mob |  | 238.7 | Riesenabstand Schiebebühne |
 | ✓ | vnyq | aarau | VD1 | 29.5 | Zwischengerade |
 | ✓ | wvrp | mob__zweisimmen | VC1, VD1 | 23.9 | kreuzt das andere oder biegt von DKW falsch ab |
 | · | wyu2 | region_mob |  | 262.9 | dieser Perron? |
-| · | xke0 | solothurn |  | 135.5 | Zwischengerade, doppelter Abstand |
+| · | xke0 | solothurn |  | 123.3 | Zwischengerade, doppelter Abstand |
 | · | z6f2 | konolfingen |  | 67.8 | DKW? |
-| ✓ | zcz3 | solothurn | MQ | 23.0 | nicht verbunden |
+| · | zcz3 | solothurn |  | 56.8 | nicht verbunden |

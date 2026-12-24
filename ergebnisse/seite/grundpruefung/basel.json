@@ -1,12 +1,12 @@
 {
  "ebene": 24.0,
  "zaehl": {
-  "GS": 20,
-  "GG": 31,
+  "GS": 21,
+  "GG": 30,
   "GQ": 4,
   "GP": 2,
   "GW": 0,
-  "GT": 3,
+  "GT": 4,
   "GE": 1
  },
  "befunde": [
@@ -54,13 +54,13 @@
   },
   {
    "regel": "GS",
-   "x": 1107.5,
+   "x": 1141.4,
    "y": 309.2,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
-   "x": 1141.4,
+   "x": 1107.5,
    "y": 309.2,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
@@ -93,6 +93,12 @@
    "x": 1586.4,
    "y": 478.6,
    "text": "Gleise kreuzen sich (32°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": 1716.7,
+   "y": 424.8,
+   "text": "Gleise kreuzen sich (42°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GS",
@@ -129,12 +135,6 @@
    "x": 2028.2,
    "y": 287.8,
    "text": "Gleise kreuzen sich (80°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GG",
-   "x": 1614.4,
-   "y": 405.2,
-   "text": "zwei Gleise 84 px aufeinander"
   },
   {
    "regel": "GG",
@@ -357,6 +357,12 @@
    "x": 2054.4,
    "y": 626.7,
    "text": "Treppe, Versatz 18.4 px"
+  },
+  {
+   "regel": "GT",
+   "x": 1701.8,
+   "y": 424.8,
+   "text": "Treppe, Versatz 61.7 px"
   },
   {
    "regel": "GT",

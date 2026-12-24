@@ -4,18 +4,18 @@
 
 | Plan | HT1 | HT2 | HT3 | HT4 | HT5 | HT6 | HT7 | Summe |
 |---|---|---|---|---|---|---|---|---|
-| basel | **10** (Basis 0) | **16** (Basis 0) | **6** (Basis 0) | **1** (Basis 0) | **389** (Basis 0) | · | · | 422 |
+| basel | **9** (Basis 0) | **16** (Basis 0) | **6** (Basis 0) | **1** (Basis 0) | **389** (Basis 0) | · | · | 421 |
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
-| bern | **10** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **11** (Basis 0) | · | · | 29 |
+| bern | **10** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **13** (Basis 0) | · | · | 31 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | aarau | 3 | 0 ↓4 | · | 1 | 0 ↓9 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
+| solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
 | szu__zurich_giesshubel | · | 1 ↓2 | · | · | 2 | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | konolfingen | · | 0 ↓2 | · | · | 2 ↓6 | · | · | 2 |
-| solothurn | 2 | 0 ↓1 | · | · | 0 ↓14 | · | · | 2 |
 | mob__zweisimmen | · | 1 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__chamby | 0 ↓1 | 0 ↓1 | · | 0 ↓1 | 0 ↓1 | · | · | 0 |
@@ -33,10 +33,9 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 
 ## NEUE Befunde
 
-- **basel** HT1: 0 → 10
+- **basel** HT1: 0 → 9
   - 1664.4/285.2: OSM-Weiche 1900449557 ohne Abzweig im Plan
   - 1720.3/610.4: OSM-Weiche 1900275908 ohne Abzweig im Plan
-  - 1572.5/405.2: OSM-Weiche 299145983 ohne Abzweig im Plan
   - 681.7/213.2: OSM-Weiche 299590170 ohne Abzweig im Plan
   - 331.4/682.4: OSM-Weiche 1390731825 ohne Abzweig im Plan
   - 2041.2/381.2: OSM-Weiche 1181348189 ohne Abzweig im Plan
@@ -481,11 +480,13 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1100.7/302.0: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - **bern** HT4: 0 → 1
   - 1553.8/575.6: Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM
-- **bern** HT5: 0 → 11
+- **bern** HT5: 0 → 13
   - 1923.3/390.8: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM
   - 826.8/154.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 13 in OSM, fehlt im Plan
   - 679.2/202.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 299 in OSM, fehlt im Plan
   - 742.5/166.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 33 in OSM, fehlt im Plan
+  - 1236.8/374.9: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan
+  - 1243.7/362.9: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan
   - 1547.1/426.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 2 in OSM, fehlt im Plan
   - 1579.2/414.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 3 in OSM, fehlt im Plan
   - 1904.7/230.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 360 in OSM, fehlt im Plan
@@ -500,3 +501,7 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 245.2/189.8: OSM-Weiche 427804058 ohne Abzweig im Plan
   - 349.7/158.0: OSM-Weiche 6734556938 ohne Abzweig im Plan
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
+- **solothurn** HT1: 2 → 3
+  - 1480.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
+  - 1484.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
+  - 1570.9/184.4: OSM-Weiche 630418379 ohne Abzweig im Plan

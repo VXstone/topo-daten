@@ -2,6 +2,94 @@
  "plan": "region_mob",
  "stellen": [
   {
+   "stelle": 306507969,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    8
+   ],
+   "laenge": 469,
+   "gruppen": [
+    27922698
+   ]
+  },
+  {
+   "stelle": 306507966,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    9
+   ],
+   "laenge": 469,
+   "gruppen": [
+    27922698
+   ]
+  },
+  {
+   "stelle": 187227944,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    11
+   ],
+   "laenge": 478,
+   "gruppen": [
+    27922966
+   ]
+  },
+  {
+   "stelle": 187227978,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    10
+   ],
+   "laenge": 478,
+   "gruppen": [
+    27922966
+   ]
+  },
+  {
+   "stelle": 1426833509,
+   "name": [
+    "Tunnel de Jaman"
+   ],
+   "ort": [
+    -2764.1,
+    608.4
+   ],
+   "orte": 1,
+   "portale": [
+    6
+   ],
+   "laenge": 2423,
+   "gruppen": [
+    129299930
+   ]
+  },
+  {
+   "stelle": 5167383972,
+   "name": [
+    "Tunnel de Jaman"
+   ],
+   "ort": [
+    -2864.8,
+    781.9
+   ],
+   "orte": 1,
+   "portale": [
+    7
+   ],
+   "laenge": 2423,
+   "gruppen": [
+    129299930
+   ]
+  },
+  {
    "stelle": 207308453,
    "name": [
     "Tunnel de Chamby"
@@ -104,58 +192,6 @@
    ]
   },
   {
-   "stelle": 306507969,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [
-    8
-   ],
-   "laenge": 469,
-   "gruppen": [
-    27922698
-   ]
-  },
-  {
-   "stelle": 306507966,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [
-    9
-   ],
-   "laenge": 469,
-   "gruppen": [
-    27922698
-   ]
-  },
-  {
-   "stelle": 187227944,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [
-    11
-   ],
-   "laenge": 478,
-   "gruppen": [
-    27922966
-   ]
-  },
-  {
-   "stelle": 187227978,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [
-    10
-   ],
-   "laenge": 478,
-   "gruppen": [
-    27922966
-   ]
-  },
-  {
    "stelle": 207308640,
    "name": [],
    "ort": [
@@ -252,7 +288,9 @@
     2934.9
    ],
    "orte": 3,
-   "portale": [],
+   "portale": [
+    12
+   ],
    "laenge": 389,
    "gruppen": [
     39846364,
@@ -296,7 +334,9 @@
     2962.1
    ],
    "orte": 2,
-   "portale": [],
+   "portale": [
+    13
+   ],
    "laenge": 390,
    "gruppen": [
     39846376
@@ -385,42 +425,6 @@
    "laenge": 259,
    "gruppen": [
     39847666
-   ]
-  },
-  {
-   "stelle": 1426833509,
-   "name": [
-    "Tunnel de Jaman"
-   ],
-   "ort": [
-    -2764.1,
-    608.4
-   ],
-   "orte": 1,
-   "portale": [
-    6
-   ],
-   "laenge": 2423,
-   "gruppen": [
-    129299930
-   ]
-  },
-  {
-   "stelle": 5167383972,
-   "name": [
-    "Tunnel de Jaman"
-   ],
-   "ort": [
-    -2864.8,
-    781.9
-   ],
-   "orte": 1,
-   "portale": [
-    7
-   ],
-   "laenge": 2423,
-   "gruppen": [
-    129299930
    ]
   },
   {
@@ -651,27 +655,6 @@
    ]
   }
  ],
- "portale": 13,
- "befunde": [
-  {
-   "regel": "PT1",
-   "stelle": 5167577305,
-   "x": -4214.0,
-   "y": 2934.9,
-   "text": "Portal fehlt: Montreux 389 m (OSM-Knoten 5167577305, Tunnel-Way 39846366) – Gegenstück gezeichnet"
-  },
-  {
-   "regel": "PT1",
-   "stelle": 477540881,
-   "x": -3636.2,
-   "y": 2962.1,
-   "text": "Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet"
-  },
-  {
-   "regel": "PT3",
-   "x": -4176.5,
-   "y": 2961.9,
-   "text": "Portal ohne OSM-Portalstelle"
-  }
- ]
+ "portale": 14,
+ "befunde": []
 }

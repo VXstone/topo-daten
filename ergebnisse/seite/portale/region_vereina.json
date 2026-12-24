@@ -2,50 +2,6 @@
  "plan": "region_vereina",
  "stellen": [
   {
-   "stelle": 266207877,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [],
-   "laenge": 135,
-   "gruppen": [
-    24484300
-   ]
-  },
-  {
-   "stelle": 266207879,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [],
-   "laenge": 135,
-   "gruppen": [
-    24484300
-   ]
-  },
-  {
-   "stelle": 266207907,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [],
-   "laenge": 125,
-   "gruppen": [
-    24484304
-   ]
-  },
-  {
-   "stelle": 266207909,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [],
-   "laenge": 125,
-   "gruppen": [
-    24484304
-   ]
-  },
-  {
    "stelle": 2215377073,
    "name": [
     "Sasslatsch II"
@@ -62,19 +18,6 @@
    "gruppen": [
     24484306,
     1046491024
-   ]
-  },
-  {
-   "stelle": 266207922,
-   "name": [
-    "Sasslatsch-Tunnel I"
-   ],
-   "ort": null,
-   "orte": 0,
-   "portale": [],
-   "laenge": 232,
-   "gruppen": [
-    24484306
    ]
   },
   {
@@ -161,16 +104,65 @@
    "gruppen": [
     1046491024
    ]
+  },
+  {
+   "stelle": 266207877,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 135,
+   "gruppen": [
+    24484300
+   ]
+  },
+  {
+   "stelle": 266207879,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 135,
+   "gruppen": [
+    24484300
+   ]
+  },
+  {
+   "stelle": 266207907,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 125,
+   "gruppen": [
+    24484304
+   ]
+  },
+  {
+   "stelle": 266207909,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 125,
+   "gruppen": [
+    24484304
+   ]
+  },
+  {
+   "stelle": 266207922,
+   "name": [
+    "Sasslatsch-Tunnel I"
+   ],
+   "ort": null,
+   "orte": 0,
+   "portale": [],
+   "laenge": 232,
+   "gruppen": [
+    24484306
+   ]
   }
  ],
  "portale": 8,
- "befunde": [
-  {
-   "regel": "PT1",
-   "stelle": 266207922,
-   "x": 878.6,
-   "y": 198.4,
-   "text": "Portal fehlt: Sasslatsch-Tunnel I 232 m (OSM-Knoten 266207922, Tunnel-Way 24484306) – Gegenstück gezeichnet"
-  }
- ]
+ "befunde": []
 }

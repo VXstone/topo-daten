@@ -5,7 +5,7 @@
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
 | aarau | 0 ↓3 | 6 | · | 1 ↓2 | · | **2** (Basis 1) | 0 ↓5 | 24.0 |
-| basel | 20 ↓66 | **31** (Basis 21) | 4 ↓17 | 2 ↓20 | · | 3 ↓4 | 1 ↓13 | 24.0 |
+| basel | 21 ↓66 | **30** (Basis 21) | 4 ↓17 | 2 ↓20 | · | 4 | 1 ↓13 | 24.0 |
 | bern | 11 ↓15 | **31** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
 | blaupause2 | · | · | · | · | · | · | · | 24.0 |
@@ -26,7 +26,7 @@
 | region_szu | 0 ↓12 | 4 ↓14 | 3 ↓8 | **1** (Basis 0) | · | · | 0 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
+| solothurn | 0 ↓12 | 4 | **1** (Basis 0) | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
 | szu__zurich_giesshubel | 0 ↓10 | 6 ↓16 | 6 ↓7 | **1** (Basis 0) | · | 1 | 0 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -40,8 +40,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **aarau** GT: 1 → 2
   - 2005.9/398.0: Treppe, Versatz 27.7 px
   - 3152.9/398.0: Treppe, Versatz 27.7 px
-- **basel** GG: 21 → 31
-  - 1614.4/405.2: zwei Gleise 84 px aufeinander
+- **basel** GG: 21 → 30
   - 565.5/573.2: zwei Gleise 233 px aufeinander
   - 342.1/658.4: zwei Gleise 22 px aufeinander
   - 404.7/682.4: zwei Gleise 14 px aufeinander
@@ -132,5 +131,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -3239.1/1242.3: Treppe, Versatz 98.2 px
 - **region_szu** GP: 0 → 1
   - 519.5/68.1: Pfeilspitze 3.5 px neben einem Gleis (< ½ Ebene)
+- **solothurn** GQ: 0 → 1
+  - 1398.3/341.6: Querabstand nach dem Knick 1.8 px statt 26.4 px wie davor
 - **szu__zurich_giesshubel** GP: 0 → 1
   - 304.0/180.2: Pfeilspitze 8.3 px neben einem Gleis (< ½ Ebene)
