@@ -66,14 +66,18 @@ REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 chains 37 lanes 23 segs 137 W 1856 H 742
 
 Verbindungsprüfung solothurn: 0 Perrongleise, 7 Abgänge (Personenverkehr)
-  Abgang 410 Oensingen (edge y208 x1633): ok (2 Ziele)
+  Abgang 410 Oensingen (edge y208 x1633): ABWEICHUNG
+        fehlt im Plan: 415 Lyss (side y245 x833)
   Abgang 410 Biel/Bienne (edge y160 x227): ok (3 Ziele)
   Abgang 410 Biel/Bienne (edge y184 x227): ok (2 Ziele)
   Abgang 410 Oensingen (edge y160 x1633): ok (1 Ziele)
-  Abgang 410 Oensingen (edge y184 x1633): ok (2 Ziele)
-  Abgang 421 Burgdorf (side y264 x850): ok (0 Ziele)
-  Abgang 415 Lyss (side y245 x833): ok (0 Ziele)
-→ 0 Abweichungen
+  Abgang 410 Oensingen (edge y184 x1633): ABWEICHUNG
+        fehlt im Plan: 415 Lyss (side y245 x833)
+  Abgang 421 Burgdorf (side y264 x850): ok (2 Ziele)
+  Abgang 415 Lyss (side y245 x833): ABWEICHUNG
+        fehlt im Plan: 410 Oensingen (edge y208 x1633)
+        fehlt im Plan: 410 Oensingen (edge y184 x1633)
+→ 3 Abweichungen
 Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 1
    x933 y256  36°
 

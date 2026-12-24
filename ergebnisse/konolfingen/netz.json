@@ -637,7 +637,7 @@
 ],
 "ebene": null,
 "y": null,
-"pax": false,
+"pax": true,
 "service": "siding",
 "usage": null,
 "ref": "430",
@@ -753,7 +753,7 @@
 ],
 "ebene": null,
 "y": null,
-"pax": false,
+"pax": true,
 "service": "siding",
 "usage": null,
 "ref": null,
@@ -933,7 +933,7 @@
 ],
 "ebene": 7,
 "y": 176.0,
-"pax": true,
+"pax": false,
 "service": "yard",
 "usage": null,
 "ref": null,
@@ -1162,7 +1162,7 @@
 ],
 "ebene": 3,
 "y": 272.0,
-"pax": false,
+"pax": true,
 "service": "siding",
 "usage": null,
 "ref": "430",
@@ -2178,7 +2178,7 @@
 "223385024": {
 "lat": 46.8799282,
 "lon": 7.6201572,
-"x": 444.5,
+"x": 432.4,
 "y": 272.0,
 "typ": "switch"
 },
@@ -2721,12 +2721,12 @@
 },
 {
 "text": "5",
-"x": 534.1,
+"x": 529.4,
 "y": 296.0
 },
 {
 "text": "6",
-"x": 534.1,
+"x": 529.4,
 "y": 344.0
 },
 {
@@ -2738,11 +2738,6 @@
 "text": "2",
 "x": 473.1,
 "y": 200.0
-},
-{
-"text": "1",
-"x": 544.1,
-"y": 176.0
 }
 ],
 "perrons_osm": [

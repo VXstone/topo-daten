@@ -107,6 +107,7 @@ R5b Abgang-Kreuzort: [(102315425, 2041, 2080), (525938502, 2016, 2020)] []
 chains 51 lanes 29 segs 259 W 2401 H 811
 
 Verbindungsprüfung basel: 0 Perrongleise, 9 Abgänge (Personenverkehr)
+  Abgang 510 Basel St. Johann (edge y658 x230) Hinweis: Plan grün nach 500 Sissach (side y381 x2080), in OSM nur über Nebengleis (siding)
   Abgang 510 Basel St. Johann (edge y658 x230): ABWEICHUNG
         fehlt im Plan: 230 Delémont (edge y682 x2256)
         fehlt im Plan: 511 Pratteln (side y531 x2025)
@@ -126,13 +127,18 @@ Verbindungsprüfung basel: 0 Perrongleise, 9 Abgänge (Personenverkehr)
         fehlt im Plan: 510 Basel St. Johann (edge y658 x230)
         fehlt im Plan: 510 Basel St. Johann (edge y682 x230)
   Abgang 500 Sissach (side y301 x2020): ok (0 Ziele)
+  Abgang 500 Sissach (side y381 x2080) Hinweis: Plan grün nach 510 Basel St. Johann (edge y658 x230), in OSM nur über Nebengleis (siding)
   Abgang 500 Sissach (side y381 x2080): ABWEICHUNG
         zu viel im Plan: 500 Sissach (side y373 x2084)
 → 7 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 5
-   x1846 y237  37°
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 9
+   x410 y658  37°
+   x424 y634  37°
+   x1043 y477  36°
+   x1079 y357  60°
+   x1804 y405  36°
+   x1929 y381  36°
    x2016 y309  36°
-   x2042 y309  36°
    x2080 y381  60°
    x2103 y682  37°
 
@@ -151,5 +157,5 @@ Netzprüfung basel: {'A1': 4, 'D11': 7, 'T10': 1, 'W2': 4}; Durchfahrgleise 1
   W2   x=1714.1 y=427.2  Gleisstück unter 138° (nur 0° und 60° erlaubt)
   A1   x=798.6 y=371.6  zwei Gleise nur 5.9 px auseinander über 445 px (Grenze 9.6 px)
   A1   x=466.8 y=573.3  zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 9.6 px)
-  A1   x=1625.8 y=543.4  zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)
+  A1   x=1624.3 y=544.2  zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)
   A1   x=1110.2 y=399.3  zwei Gleise nur 12.2 px auseinander über 22 px (Grenze 20 px)

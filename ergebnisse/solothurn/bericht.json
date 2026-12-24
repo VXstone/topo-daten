@@ -8,8 +8,16 @@
   "geschrieben solothurn_override.json"
  ],
  "topologie": "{'B': 5}",
- "verbindungen_abweichungen": 0,
- "verbindungen": [],
+ "verbindungen_abweichungen": 3,
+ "verbindungen": [
+  "Abgang 410 Oensingen (edge y208 x1633): ABWEICHUNG",
+  "fehlt im Plan: 415 Lyss (side y245 x833)",
+  "Abgang 410 Oensingen (edge y184 x1633): ABWEICHUNG",
+  "fehlt im Plan: 415 Lyss (side y245 x833)",
+  "Abgang 415 Lyss (side y245 x833): ABWEICHUNG",
+  "fehlt im Plan: 410 Oensingen (edge y208 x1633)",
+  "fehlt im Plan: 410 Oensingen (edge y184 x1633)"
+ ],
  "regeln": [
   {
    "regel": "G2",
@@ -102,6 +110,15 @@
    "versatz": 48.0,
    "plan": "solothurn",
    "text": "solothurn: Treppe bei x=1260.8, y=280.4"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 975.2,
+   "y": 292.4,
+   "versatz": 20.2,
+   "plan": "solothurn",
+   "text": "solothurn: Treppe bei x=975.2, y=292.4"
   }
  ],
  "qualitaet": {
@@ -115,9 +132,9 @@
   "regel_G6": 4,
   "regel_G7": 1,
   "netz_D11": 1,
-  "boegen_pax": 11,
+  "boegen_pax": 20,
   "boegen_alle": 110,
-  "ruhe_treppen": 2,
+  "ruhe_treppen": 3,
   "ruhe_ecken": 0,
   "randabstand": 0
  },

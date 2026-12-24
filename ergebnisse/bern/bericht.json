@@ -11,17 +11,20 @@
   "9/10 Mittelperron 369.0 [2228, 2159] → 1952 2236 OSM-Perron",
   "geschrieben bern_override.json"
  ],
- "topologie": "{'B': 40, 'C': 3, 'D': 1, 'F': 3}",
- "verbindungen_abweichungen": 5,
+ "topologie": "{'A': 1, 'B': 40, 'C': 3, 'D': 1, 'F': 3}",
+ "verbindungen_abweichungen": 6,
  "verbindungen": [
   "Gleis 13 West OSM 1 / Plan 0  ABWEICHUNG",
   "fehlt im Plan: 220 Gümmenen (side y174 x691)",
   "Abgang 250 Düdingen (edge y456 x229): ABWEICHUNG",
   "fehlt im Plan: 450 Langenthal (edge y206 x2293)",
+  "fehlt im Plan: 450 Langenthal (edge y230 x2293)",
   "fehlt im Plan: 250 Düdingen (edge y504 x229)",
   "Abgang 450 Langenthal (edge y182 x2293): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y504 x229)",
   "Abgang 450 Langenthal (edge y206 x2293): ABWEICHUNG",
+  "fehlt im Plan: 250 Düdingen (edge y456 x229)",
+  "Abgang 450 Langenthal (edge y230 x2293): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y456 x229)",
   "Abgang 250 Düdingen (edge y504 x229): ABWEICHUNG",
   "fehlt im Plan: 250 Düdingen (edge y456 x229)",
@@ -90,6 +93,13 @@
    "y": 158.0,
    "bahnhof": null,
    "text": "Linien stossen mit Knick 78° zusammen (Knubbel)"
+  },
+  {
+   "regel": "G6",
+   "x": 1164.1,
+   "y": 599.6,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 120° zusammen (Knubbel)"
   },
   {
    "regel": "G6",
@@ -298,20 +308,20 @@
    "art": "Ecke",
    "x": 981.5,
    "y": 503.2,
-   "winkel": 59.1,
+   "winkel": 82.4,
    "plan": "bern",
    "text": "bern: Ecke bei x=981.5, y=503.2"
   }
  ],
  "qualitaet": {
-  "topo_A": 0,
+  "topo_A": 1,
   "topo_B": 40,
   "topo_C": 3,
   "topo_D": 1,
   "topo_E": 0,
   "topo_F": 3,
   "regel_G2": 4,
-  "regel_G6": 6,
+  "regel_G6": 7,
   "regel_G7": 6,
   "regel_G8": 2,
   "netz_T10": 4,
@@ -319,8 +329,8 @@
   "netz_W2": 8,
   "netz_F2": 1,
   "netz_A1": 1,
-  "boegen_pax": 56,
-  "boegen_alle": 237,
+  "boegen_pax": 71,
+  "boegen_alle": 236,
   "ruhe_treppen": 1,
   "ruhe_ecken": 1,
   "randabstand": 1

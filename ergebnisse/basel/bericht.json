@@ -35,15 +35,15 @@
  "regeln": [
   {
    "regel": "G2",
-   "x": 1043.3,
-   "y": 477.2,
+   "x": 1552.7,
+   "y": 453.2,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
   {
    "regel": "G2",
-   "x": 1552.7,
-   "y": 453.2,
+   "x": 1043.3,
+   "y": 477.2,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
@@ -84,10 +84,31 @@
   },
   {
    "regel": "G7",
+   "x": 1740.2,
+   "y": 403.4,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 1.8 px"
+  },
+  {
+   "regel": "G7",
    "x": 2085.7,
    "y": 333.2,
    "bahnhof": null,
    "text": "Gleisende nicht angebunden, nächstes Gleis 8.6 px"
+  },
+  {
+   "regel": "G7",
+   "x": 1044.7,
+   "y": 479.6,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 1.4 px"
+  },
+  {
+   "regel": "G7",
+   "x": 1041.9,
+   "y": 474.8,
+   "bahnhof": null,
+   "text": "Gleisende nicht angebunden, nächstes Gleis 2.4 px"
   },
   {
    "regel": "G7",
@@ -115,7 +136,7 @@
    "x": 2014.5,
    "y": 311.6,
    "bahnhof": null,
-   "text": "Gleisende nicht angebunden, nächstes Gleis 2.8 px"
+   "text": "Gleisende nicht angebunden, nächstes Gleis 2.4 px"
   },
   {
    "regel": "G8",
@@ -215,8 +236,8 @@
   },
   {
    "regel": "A1",
-   "x": 1625.8,
-   "y": 543.4,
+   "x": 1624.3,
+   "y": 544.2,
    "text": "zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)"
   },
   {
@@ -230,11 +251,29 @@
   {
    "regel": "T7",
    "art": "Treppe",
+   "x": 1552.8,
+   "y": 453.2,
+   "versatz": 48.0,
+   "plan": "basel",
+   "text": "basel: Treppe bei x=1552.8, y=453.2"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
    "x": 1458.2,
    "y": 635.4,
    "versatz": 50.8,
    "plan": "basel",
    "text": "basel: Treppe bei x=1458.2, y=635.4"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
+   "x": 1699.5,
+   "y": 381.2,
+   "versatz": 48.0,
+   "plan": "basel",
+   "text": "basel: Treppe bei x=1699.5, y=381.2"
   },
   {
    "regel": "T7",
@@ -255,15 +294,15 @@
   "topo_F": 2,
   "regel_G2": 3,
   "regel_G6": 3,
-  "regel_G7": 6,
+  "regel_G7": 9,
   "regel_G8": 1,
   "netz_T10": 1,
   "netz_D11": 7,
   "netz_W2": 4,
   "netz_A1": 4,
-  "boegen_pax": 53,
+  "boegen_pax": 92,
   "boegen_alle": 218,
-  "ruhe_treppen": 2,
+  "ruhe_treppen": 4,
   "ruhe_ecken": 0,
   "randabstand": 0
  },

@@ -1,23 +1,25 @@
 {
- "erzeugt": "2026-12-24 10:46 UTC",
- "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51568169073",
- "code_commit": "9390cc282ae2891df3915a21b63a86c44f1d1706",
+ "erzeugt": "2026-12-24 10:49 UTC",
+ "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51568428148",
+ "code_commit": "93bf60b164c0e69034678ea478e7e4b58458a5dd",
  "bahnhoefe": {
   "neuchatel": {
    "ok": true,
    "fehler": null,
    "topologie": "{}",
-   "verbindungen_abweichungen": 1,
+   "verbindungen_abweichungen": 3,
    "gleich_wie_vergleich": false,
    "regeln": {
     "G2": 4,
     "G6": 1
    },
    "netz": {},
-   "differenz_stellen": 7,
+   "differenz_stellen": 5,
    "qualitaet": {
-    "status": "besser",
-    "schlechter": {},
+    "status": "schlechter",
+    "schlechter": {
+     "boegen_pax": 3
+    },
     "besser": {
      "regel_G2": -10,
      "regel_G8": -1
@@ -38,25 +40,27 @@
    "verbindungen_abweichungen": 2,
    "gleich_wie_vergleich": null,
    "regeln": {
-    "G2": 3
+    "G2": 3,
+    "G7": 2
    },
    "netz": {
-    "T10": 1
+    "T10": 1,
+    "D11": 1,
+    "A1": 1
    },
    "differenz_stellen": null,
    "qualitaet": {
     "status": "schlechter",
     "schlechter": {
-     "boegen_pax": 1
+     "boegen_pax": 6,
+     "regel_G7": 1
     },
     "besser": {
-     "netz_A1": -2,
-     "netz_D11": -1,
+     "netz_A1": -1,
      "netz_F7": -1,
      "netz_W2": -1,
      "randabstand": -1,
      "regel_G2": -1,
-     "regel_G7": -1,
      "regel_G8": -3,
      "topo_A": -1,
      "topo_B": -2
@@ -66,7 +70,7 @@
      "ruhe_treppen": 0,
      "ruhe_ecken": 0
     },
-    "unruhe": 8,
+    "unruhe": 32,
     "unruhe_basis": 194
    }
   },
@@ -109,7 +113,7 @@
    "ok": true,
    "fehler": null,
    "topologie": "{'B': 5}",
-   "verbindungen_abweichungen": 0,
+   "verbindungen_abweichungen": 3,
    "gleich_wie_vergleich": null,
    "regeln": {
     "G2": 4,
@@ -123,7 +127,8 @@
    "qualitaet": {
     "status": "schlechter",
     "schlechter": {
-     "boegen_alle": 33
+     "boegen_alle": 33,
+     "boegen_pax": 9
     },
     "besser": {
      "netz_D11": -1,
@@ -140,11 +145,11 @@
      "topo_B": 5
     },
     "neu": {
-     "ruhe_treppen": 2,
+     "ruhe_treppen": 3,
      "ruhe_ecken": 0
     },
-    "unruhe": 298,
-    "unruhe_basis": 1418
+    "unruhe": 306,
+    "unruhe_basis": 1426
    }
   },
   "basel": {
@@ -156,7 +161,7 @@
    "regeln": {
     "G2": 3,
     "G6": 3,
-    "G7": 6,
+    "G7": 9,
     "G8": 1
    },
    "netz": {
@@ -173,12 +178,12 @@
   "bern": {
    "ok": true,
    "fehler": null,
-   "topologie": "{'B': 40, 'C': 3, 'D': 1, 'F': 3}",
-   "verbindungen_abweichungen": 5,
+   "topologie": "{'A': 1, 'B': 40, 'C': 3, 'D': 1, 'F': 3}",
+   "verbindungen_abweichungen": 6,
    "gleich_wie_vergleich": null,
    "regeln": {
     "G2": 4,
-    "G6": 6,
+    "G6": 7,
     "G7": 6,
     "G8": 2
    },

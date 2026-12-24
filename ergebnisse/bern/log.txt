@@ -46,13 +46,16 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
+REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1043 -> 1085)
 REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1044/576 gekürzt 76 px; 67736429 bei 1026/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (837,194)
 T4 automatisch: Way 65599840 über 1 Gleis(e) bei (668,182)
 T4 automatisch: Way 380132131 über 1 Gleis(e) bei (716,182)
-Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 1047,254
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1118,115
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1089,110
+Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 1043,254
 Portal an OSM-Stelle: Tunnel-Way 67736425 (3 Gleis/e) bei 1065,254
 Portal an OSM-Stelle: Tunnel-Way 67736432 (2 Gleis/e) bei 1058,158
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1016,206
@@ -73,6 +76,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
+REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1025 -> 1068)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -80,8 +84,10 @@ T4 automatisch: Way 64686676 über 1 Gleis(e) bei (818,194)
 T4 automatisch: Way 65596803 über 2 Gleis(e) bei (777,158)
 T4 automatisch: Way 65599840 über 1 Gleis(e) bei (668,182)
 T4 automatisch: Way 380132131 über 1 Gleis(e) bei (713,182)
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1092,110
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1072,110
 Portal an OSM-Stelle: Tunnel-Way 67736432 (2 Gleis/e) bei 1040,158
-Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 998,206
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1002,205
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1065,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 922,720
@@ -131,14 +137,15 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
+REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1025 -> 1068)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (818,194)
 T4 automatisch: Way 65596803 über 2 Gleis(e) bei (777,158)
 T4 automatisch: Way 380132131 über 1 Gleis(e) bei (713,182)
-Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 1025,254
-Portal an OSM-Stelle: Tunnel-Way 67736425 (3 Gleis/e) bei 1047,254
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1092,110
+Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1068,110
 Portal an OSM-Stelle: Tunnel-Way 67736432 (2 Gleis/e) bei 1040,158
 Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 998,206
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
@@ -152,7 +159,7 @@ Verbindungsprüfung bern: 4 Perrongleise, 9 Abgänge (Personenverkehr)
   Gleis  9 Ost  OSM 1 / Plan 1  ok
   Gleis 10 West Hinweis: Plan grün nach 220 Gümmenen (side y198 x677), in OSM nur über Nebengleis (siding)
   Gleis 10 West OSM 0 / Plan 1  ok
-  Gleis 10 Ost  OSM 0 / Plan 0  ok
+  Gleis 10 Ost  OSM 1 / Plan 1  ok
   Gleis 12 West OSM 1 / Plan 1  ok
   Gleis 12 Ost  OSM 1 / Plan 1  ok
   Gleis 13 West OSM 1 / Plan 0  ABWEICHUNG
@@ -160,30 +167,33 @@ Verbindungsprüfung bern: 4 Perrongleise, 9 Abgänge (Personenverkehr)
   Gleis 13 Ost  OSM 1 / Plan 1  ok
   Abgang 250 Düdingen (edge y456 x229): ABWEICHUNG
         fehlt im Plan: 450 Langenthal (edge y206 x2293)
+        fehlt im Plan: 450 Langenthal (edge y230 x2293)
         fehlt im Plan: 250 Düdingen (edge y504 x229)
   Abgang 450 Langenthal (edge y158 x2293): ok (2 Ziele)
+  Abgang 450 Langenthal (edge y182 x2293) Hinweis: Plan grün nach 220 Gümmenen (side y198 x677), in OSM nur über Nebengleis (siding)
   Abgang 450 Langenthal (edge y182 x2293): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y504 x229)
   Abgang 450 Langenthal (edge y206 x2293) Hinweis: Plan grün nach None Lyss (edge y720 x229), in OSM nur über Nebengleis (siding)
   Abgang 450 Langenthal (edge y206 x2293): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y456 x229)
-  Abgang 450 Langenthal (edge y230 x2293) Hinweis: Plan grün nach 250 Düdingen (edge y504 x229), in OSM nur über Nebengleis (siding)
-  Abgang 450 Langenthal (edge y230 x2293): ok (1 Ziele)
-  Abgang 250 Düdingen (edge y504 x229) Hinweis: Plan grün nach 450 Langenthal (edge y230 x2293), in OSM nur über Nebengleis (siding)
+  Abgang 450 Langenthal (edge y230 x2293): ABWEICHUNG
+        fehlt im Plan: 250 Düdingen (edge y456 x229)
   Abgang 250 Düdingen (edge y504 x229): ABWEICHUNG
         fehlt im Plan: 250 Düdingen (edge y456 x229)
         fehlt im Plan: 450 Langenthal (edge y182 x2293)
   Abgang None Lyss (edge y720 x229) Hinweis: Plan grün nach 450 Langenthal (edge y206 x2293), in OSM nur über Nebengleis (siding)
   Abgang None Lyss (edge y720 x229): ok (1 Ziele)
+  Abgang 220 Gümmenen (side y198 x677) Hinweis: Plan grün nach 450 Langenthal (edge y182 x2293), in OSM nur über Nebengleis (siding)
   Abgang 220 Gümmenen (side y198 x677): ok (1 Ziele)
   Abgang 220 Gümmenen (side y174 x691): ok (1 Ziele)
-→ 5 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 8
+→ 6 Abweichungen
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 9
    x436 y456  36°
    x636 y504  36°
    x1102 y576  37°
+   x1144 y504  36°
    x1151 y158  37°
-   x1206 y672  37°
+   x1207 y672  60°
    x1595 y302  36°
    x1637 y302  36°
    x1637 y552  36°

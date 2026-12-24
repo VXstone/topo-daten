@@ -58,17 +58,22 @@ Verbindungsprüfung neuchatel: 7 Perrongleise, 5 Abgänge (Personenverkehr)
         zu viel im Plan: 220 Ins (edge y254 x1560)
         zu viel im Plan: 210 Biel (edge y206 x1560)
   Gleis  6 West OSM 2 / Plan 2  ok
-  Gleis  6 Ost  OSM 0 / Plan 0  ok
+  Gleis  6 Ost  OSM 1 / Plan 3  ABWEICHUNG
+        zu viel im Plan: 220 Ins (edge y254 x1560)
+        zu viel im Plan: 210 Biel (edge y206 x1560)
   Gleis  7 West OSM 2 / Plan 2  ok
-  Gleis  7 Ost  OSM 0 / Plan 0  ok
+  Gleis  7 Ost  OSM 1 / Plan 3  ABWEICHUNG
+        zu viel im Plan: 220 Ins (edge y254 x1560)
+        zu viel im Plan: 210 Biel (edge y206 x1560)
   Abgang 210 Yverdon (edge y158 x327): ok (3 Ziele)
   Abgang 210 Yverdon (edge y182 x327): ok (3 Ziele)
   Abgang 220 Ins (edge y254 x1560): ok (2 Ziele)
   Abgang 210 Biel (edge y206 x1560): ok (2 Ziele)
   Abgang 210 Biel (edge y182 x1560): ok (2 Ziele)
-→ 1 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 2
+→ 3 Abweichungen
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 3
    x783 y254  37°
+   x907 y182  60°
    x1054 y182  60°
 
 Netzprüfung neuchatel: keine Befunde; Durchfahrgleise 3
