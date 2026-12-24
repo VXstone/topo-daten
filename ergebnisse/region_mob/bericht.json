@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-23 22:02 UTC",
- "code_commit": "813c7e267654d5374fbe63d81ff8a4b830d1607a",
+ "erzeugt": "2026-12-24 05:52 UTC",
+ "code_commit": "3cc42e8701d0af53074e65f9601bfd6279394b01",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -72,7 +72,7 @@
   "zweisimmen": {
    "name": "Zweisimmen",
    "ok": true,
-   "befunde": "Befunde: {}",
+   "befunde": "Befunde: {'B': 1}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -109,14 +109,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "jaman": {
-   "name": "Jaman",
+  "chamby": {
+   "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "chamby": {
-   "name": "Chamby",
+  "jaman": {
+   "name": "Jaman",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 308,
-  "ergebnis": 98,
+  "ausgang": 310,
+  "ergebnis": 104,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -301,12 +301,12 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 6,
+  "treppen": 8,
   "ecken": 2
  },
  "regeln": {
   "G1?": 4,
-  "G2": 14
+  "G2": 17
  },
  "planrand": 0,
  "lage": {
@@ -321,18 +321,18 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G1?": 4,
-  "regel_G2": 14,
-  "ruhe_treppen": 6,
+  "regel_G2": 17,
+  "ruhe_treppen": 8,
   "ruhe_ecken": 2,
   "planrand": 0,
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 138,
+ "unruhe": 160,
  "unruhe_teile": {
   "regel_G1?": 4,
-  "regel_G2": 28,
-  "ruhe_treppen": 48,
+  "regel_G2": 34,
+  "ruhe_treppen": 64,
   "ruhe_ecken": 8,
   "lage_L2": 50
  },
@@ -342,10 +342,10 @@
   "besser": {
    "lage_L2": -29,
    "lage_L3": -7,
-   "regel_G2": -9,
+   "regel_G2": -6,
    "regel_G6": -3,
    "ruhe_ecken": -1,
-   "ruhe_treppen": -4,
+   "ruhe_treppen": -2,
    "topo_T6": -3
   },
   "topologie_offen": {},
@@ -353,7 +353,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 138,
+  "unruhe": 160,
   "unruhe_basis": 781
  }
 }
