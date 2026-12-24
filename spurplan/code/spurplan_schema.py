@@ -6031,12 +6031,13 @@ for _ in range(20):
     if not _fv: break
     print("REGELN 2.4 Flucht wie DKW versetzt:", "; ".join(_fv))
 
-# REGELN 2.7 (F4, Selfranga): laufen zwei Gleise nebeneinander und knicken zur selben Seite, behalten sie auch auf der Schräge ihren
+# REGELN 2.7 (F4, Selfranga): läuft ein Nebengleis neben der Strecke und knicken beide zur selben Seite, behalten sie auch auf der Schräge ihren
 # Querabstand. Das Nebengleis rückt samt seiner Weiche am anderen Ende, wenn beide Gleise dort gerade durchlaufen und keine andere
 # Weiche überholt wird oder näher als KNICK_FREI kommt. Sonst bleibt es. Alle Pläne ohne Handlinien, kein Schalter.
 KNICK_FREI = 20.0
 def _knick_neben():
     lane_ = float(CFG["lane_px"]); teile_, enden_, punkte_, gerk_, _gerade = _schraegen_lesen()
+    strecke_ = {t_ for k_, d_, t_ in teile_ if k_}
     for k_, d_, t_ in teile_:
         m_ = VERB_PFAD.fullmatch(t_)
         if k_ or not m_: continue
@@ -6047,7 +6048,7 @@ def _knick_neben():
             xk_, yk_, xw_, yw_ = (qa, y0, qb, y1) if vorn_ else (qb, y1, qa, y0)          # Knick neben dem Nachbarn, Weiche am anderen Ende
             seite_ = 1 if yw_ > yk_ else -1; aus_ = 1 if xk_ > xw_ else -1                 # aus_: wohin das Gleis vor dem Knick läuft
             if not _gerade(yk_, xk_ + aus_ * 7, xk_ + aus_ * 3 * lane_): continue
-            nb_ = [e_ for e_ in enden_ if e_[4] != t_ and 0.4 * lane_ < abs(e_[1] - yk_) < 1.1 * lane_ and e_[3] == seite_ and abs(e_[2] - stg_) < 0.05
+            nb_ = [e_ for e_ in enden_ if e_[4] in strecke_ and 0.4 * lane_ < abs(e_[1] - yk_) < 1.1 * lane_ and e_[3] == seite_ and abs(e_[2] - stg_) < 0.05
                    and abs(e_[0] - xk_) < 3 * lane_
                    and _gerade(e_[1], e_[0] + aus_ * 8, max(aus_ * e_[0], aus_ * xk_) * aus_ + aus_ * 3 * lane_)]
             if len({round(e_[0] - e_[1] * stg_) for e_ in nb_}) != 1: continue
@@ -7931,6 +7932,7 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
             for k_, o_ in zip(ks_, off_): _soll[k_] = x0_ + dx_ * o_
         # REGELN 2.7 (F4, Solothurn 415/421): auch zwei Abgänge verschiedener Strecken, die auf benachbarten Ebenen nebeneinander zur selben
         # Seite knicken, behalten danach ihren Querabstand. Das vordere oder das hintere Gleis (mit seinem Bündel) steigt etwas später.
+        neben_ = set()
         for ka_ in _soll:
             for kb_ in _soll:
                 (_, ya_, ea_, da_, _, _), (_, yb_, eb_, db_, _, _) = SIDE[ka_], SIDE[kb_]
@@ -7940,7 +7942,7 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
                 dx_ = -(1 - 2 * ea_)
                 fehlt_ = dx_ * (_soll[kb_] - _soll[ka_]) - abs(ya_ - yb_) / _TANk          # > 0: hinteres Gleis (b) steigt zu spät
                 if not 1 < abs(fehlt_) < 1.5 * CFG["lane_px"]: continue
-                for k_ in _grp[ga_ if fehlt_ > 0 else gb_]: _soll[k_] += dx_ * abs(fehlt_)
+                for k_ in _grp[ga_ if fehlt_ > 0 else gb_]: _soll[k_] += dx_ * abs(fehlt_); neben_.add(k_)
         # Ebene bis zum neuen Steigpunkt frei? sonst bleibt der Abgang, wo er war
         for k_, xs_ in _soll.items():
             x, y, end, dy, sg, n = SIDE[k_]
@@ -7948,7 +7950,7 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
             if (xs_ - x) * dx_ < 0.5: continue
             lo_, hi_ = sorted((x, xs_))
             if any(abs(y2_ - y) < 0.5 and s2 is not sg and min(xb_, hi_ + 3) - max(xa_, lo_ - 3) > 1 and
-                   not (xa_ >= x - 1.5 if dx_ < 0 else xb_ <= x + 1.5) and          # Gleis hinter dem Steigpunkt belegt die Ebene nicht
+                   not (k_ in neben_ and (xa_ >= x - 1.5 if dx_ < 0 else xb_ <= x + 1.5)) and   # Gleis hinter dem Steigpunkt belegt die Ebene nicht
                    not ({s2["nodes"][0], s2["nodes"][-1]} & {sg["nodes"][0], sg["nodes"][-1]})
                    for y2_, xa_, xb_, s2 in _hor):
                 print(f"R5b Abgang Way {sg['way']}: Ebene bis x {xs_:.0f} belegt, Kreuzungsort nicht verschoben"); continue

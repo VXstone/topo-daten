@@ -62,6 +62,10 @@ for n, ss in inc.items():
     if any(s["way"] in KXW for s in ss): continue
     worst = np.array([max(dist_to(poly[s["id"]], q) for s in ss) for q in near])
     k = worst.argmin()
+    if worst[k] > TOL and n in G.get("NETZ_X", {}):
+        # Weiche mit ihrer Schräge entlang des durchgehenden Gleises gerückt (REGELN 2.4, 2.7): die Schrägen treffen das Gleis am neuen Ort
+        q = np.array([G["NETZ_X"][n], ypos(n)]); fl = [s for s in ss if np.ptp(poly[s["id"]][:, 1]) < 1]; sc = [s for s in ss if s not in fl]
+        if len(fl) == 2 and sc and all(dist_to(poly[s["id"]], q) <= TOL for s in sc) and min(dist_to(poly[s["id"]], q) for s in fl) <= TOL: continue
     if worst[k] > TOL:
         q = near[k]
         far = [label(s) for s in ss if dist_to(poly[s["id"]], q) > TOL]
