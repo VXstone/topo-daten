@@ -238,7 +238,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - GS ohne Basel/Bern: Konolfingen 2 → 0, Aarau 1 → 0, Giesshübel 2 → 0, Region SZU 1 → 0, Olten 1 → 0; Bern nebenbei 4 → 2. SP2 Giesshübel HT1 (Weiche 1263316902) wieder 0: ein schwarzes Stück lag unter dem grünen Gleis.
 - 134 von 141 Plänen byte-gleich; geändert Konolfingen, Aarau, Giesshübel, Zweisimmen, Montreux (nur Symbolfarbe), Bern, Olten (nur ID-Schicht). Kein abgenommener Bahnhof.
 - Falle: wird ein Knotenplan breiter, kann der erste Bahnhof danach im Regionalplan um einen Gleisabstand kippen (Saalsporthalle, 2 Haken T6). Seit heute entscheidet der Abgang, nicht der Rundungsrest (REGELN 4.5). Die Zählung je Bahnhof zeigt das nicht, darum immer die Regionen rechnen.
-- Aus der Inventur: 3d6h, e006, 64hb, wvrp, 8pv2, e068, b3j5, cq8y, qdtv. Offen zur Bestätigung durch Daniel: Unterführungen Rothrist (e013, e020, chat01dez-a) und Aarau West (e066), sie sind mit Portalen gezeichnet.
+- Aus der Inventur: 3d6h, e006, 64hb, wvrp, 8pv2, e068, b3j5, cq8y, qdtv. Unterführungen Rothrist (e013, e020, chat01dez-a) und Aarau West (e066) mit Portalen von Daniel am 24.12. 09:53 bestätigt, auch aus der Inventur.
 
 ### 24.12.2026 – Nachbessern nach v230, Rückmeldung Daniel 06:13 (Code 3cc42e87; ergebnisse 5c28016a, Seite v231 am 24.12. 09:46)
 - REGELN 1.7, 1.14, 1.30, 3.6, 4.12: Stumpen in Bern und Aarau enden gerade, Cornaux ohne Knubbel, Zweisimmen sechs und Montreux ein kurzes Gleis ganz gezeichnet, Montreux 121 bleibt ohne Knick. Schilder weichen nicht mehr auf Gleise aus (die Prüfung im Code lief vorher leer; sichtbar in Montreux 121, Solothurn 415).
