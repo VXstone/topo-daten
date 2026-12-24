@@ -2,12 +2,12 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
 kappen (REGELN 1.6): 31 Enden ausgerichtet, 6 Enden gekürzt
-index.html 3724 KB, 32 Pläne
+index.html 3725 KB, 32 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
 ✓ 0fpo solothurn                    G6                         7.0  sauberes Gleis ins Nichts
-· 0k4j region                       -                        203.5  Eppenbergtunnel Weichen/Stummel
+· 0k4j region                       -                        201.9  Eppenbergtunnel Weichen/Stummel
 ✓ 2vxh mob__chamby                  VD1                       23.2  Perron und Gleis verdreht, Mittelperron?
 ✓ 33fs konolfingen                  MQ                        15.5  Gleis unter Gleis, sehr steil
 · 3ctb mob__montreux                -                        219.7  Knubbel, keine Gegen-S-Kurve
@@ -56,14 +56,14 @@ Hinweis-Abdeckung: 25/57 (Befund < 40 px, ohne G2)
 ✓ u13h mob__zweisimmen              VD1                       21.2  Stumpen Normalspur?
 · uyue solothurn                    -                         53.6  Perron auf Gleis, gerader Knubbel
 · v2w8 region_mob                   -                        240.7  Riesenabstand Schiebebühne
-✓ vnyq aarau                        VD1                       35.0  Zwischengerade
+✓ vnyq aarau                        VD1                       29.5  Zwischengerade
 ✓ wvrp mob__zweisimmen              ME,MQK,MZ                 19.3  kreuzt das andere oder biegt von DKW falsch ab
 · wyu2 region_mob                   -                        266.8  dieser Perron?
 · xke0 solothurn                    -                        135.5  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 ✓ zcz3 solothurn                    G7,MQ                     17.5  nicht verbunden
-index.html 3728 KB, 33 Pläne
-Topologie-Inventur: offen 131 (Kreuzungen 41, Gleis auf Gleis 14, Weichen-Orte 5, Fahrwege wie OSM 47, lose Enden 5, Portale 15, Perrons 0), Ausnahmen 1
+index.html 3732 KB, 33 Pläne
+Topologie-Inventur: offen 118 (Kreuzungen 30, Gleis auf Gleis 13, Weichen-Orte 5, Fahrwege wie OSM 46, lose Enden 5, Portale 15, Perrons 0), Ausnahmen 1
 index.html 3764 KB, 34 Pläne
 /opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/svgpathtools/path.py:995: RuntimeWarning: divide by zero encountered in log
   logarand = log(rand_num / rand_den) if rand_den != 0 else 0
@@ -71,21 +71,21 @@ index.html 3764 KB, 34 Pläne
   gamma * sqrt(c2) * logarand
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      1 Stellen  Topologie offen: 20  Zahlen: gleichwertig
+region                       veröffentlicht                      8 Stellen  Fehler? Topologie  GG 12→13, GS 2→1
 region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 2  Zahlen: gleichwertig
 region_mob                   veröffentlicht                      4 Stellen  Fehler? Topologie  G2 14→17, GG 2→3, GP 3→4, W53 4→7 (Wunsch-Summe +18)
 wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
 bern                         veröffentlicht                      2 Stellen  Topologie offen: 15  Zahlen: gleichwertig
 solothurn                    veröffentlicht                      2 Stellen  Topologie offen: 5  Zahlen: gleichwertig
-olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 6  Zahlen: gleichwertig
+olten                        bestätigt 2026-11-08                2 Stellen  Topologie offen: 5  Zahlen: gleichwertig
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
-rothrist                     Archivbeginn (Abnahme 2026-10-29)    3 Stellen  Topologie offen: 1  Zahlen: gleichwertig
+rothrist                     Archivbeginn (Abnahme 2026-10-29)    1 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 zofingen                     bestätigt 2026-11-08                8 Stellen  gleichwertig  
-aarau                        veröffentlicht                      1 Stellen  Topologie offen: 3  Zahlen: gleichwertig
+aarau                        veröffentlicht                     11 Stellen  Topologie offen: 2  Zahlen: vermutlich besser; GS 1→0, VB1 6→5, VB2 2→1
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
 mob__montreux                veröffentlicht                     18 Stellen  Fehler? Topologie  GP 2→3, GQ 1→0, VB2 0→1
 mob__zweisimmen              veröffentlicht                     10 Stellen  Fehler? Topologie  G2 3→9, GG 1→3, GP 0→1, GQ 1→2, T7 1→3, VD1 3→6, W53 0→1 (Wunsch-Summe +22)
-Regression: 30 Pläne, 13 geändert {'Topologie offen': 6, 'Fehler? Topologie': 3, 'gleichwertig': 3, 'vermutlich besser': 1}
+Regression: 30 Pläne, 13 geändert {'Fehler? Topologie': 4, 'gleichwertig': 3, 'Topologie offen': 5, 'vermutlich besser': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333

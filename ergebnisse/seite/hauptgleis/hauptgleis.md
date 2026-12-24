@@ -7,8 +7,8 @@
 | basel | **9** (Basis 0) | **18** (Basis 0) | **5** (Basis 0) | **1** (Basis 0) | **337** (Basis 0) | · | · | 370 |
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | bern | **10** (Basis 0) | **8** (Basis 0) | · | **1** (Basis 0) | **12** (Basis 0) | · | · | 31 |
-| aarau | **5** (Basis 3) | 1 ↓4 | · | 1 | 0 ↓9 | · | · | 7 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
+| aarau | **4** (Basis 3) | 0 ↓4 | · | 1 | 0 ↓9 | · | · | 5 |
 | konolfingen | · | 2 | · | · | 3 ↓6 | · | · | 5 |
 | szu__zurich_giesshubel | **1** (Basis 0) | 2 | · | · | 2 | · | · | 5 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
@@ -16,7 +16,6 @@
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
-| region | · | · | · | · | · | 0 ↓5 | 2 ↓10 | 2 |
 | solothurn | 2 | 0 ↓1 | · | · | 0 ↓14 | · | · | 2 |
 | mob__zweisimmen | · | 1 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
@@ -24,6 +23,7 @@
 | murten | · | · | · | · | · | · | · | 0 |
 | neuchatel | · | · | · | · | · | · | · | 0 |
 | olten_hammer | · | · | · | · | · | · | · | 0 |
+| region | · | · | · | · | · | 0 ↓5 | 0 ↓10 | 0 |
 | region_mob | · | · | · | · | · | · | · | 0 |
 | region_ne | · | · | · | · | · | · | 0 ↓1 | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
@@ -33,12 +33,11 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 
 ## NEUE Befunde
 
-- **aarau** HT1: 3 → 5
+- **aarau** HT1: 3 → 4
   - 2496.0/290.0: OSM-Weiche 382373779 ohne Abzweig im Plan
+  - 3175.6/314.0: OSM-Weiche 1799626827 ohne Abzweig im Plan
   - 2099.6/458.0: OSM-Weiche 382373821 ohne Abzweig im Plan
-  - 3093.7/290.0: OSM-Weiche 1799626782 ohne Abzweig im Plan
-  - 3095.7/290.0: OSM-Weiche 1799626803 ohne Abzweig im Plan
-  - 2656.0/314.0: OSM-Weiche 10605866262 ohne Abzweig im Plan
+  - 2644.9/314.0: OSM-Weiche 10605866262 ohne Abzweig im Plan
 - **basel** HT1: 0 → 9
   - 1664.4/285.2: OSM-Weiche 1900449557 ohne Abzweig im Plan
   - 1720.3/610.4: OSM-Weiche 1900275908 ohne Abzweig im Plan

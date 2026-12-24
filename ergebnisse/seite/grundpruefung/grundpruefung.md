@@ -4,7 +4,7 @@
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
-| aarau | 1 ↓3 | **7** (Basis 6) | · | 1 ↓2 | · | 1 | 0 ↓5 | 24.0 |
+| aarau | 0 ↓3 | **7** (Basis 6) | · | 1 ↓2 | · | **2** (Basis 1) | 0 ↓5 | 24.0 |
 | basel | 22 ↓66 | **30** (Basis 21) | 5 ↓17 | 2 ↓20 | · | 4 | 1 ↓13 | 24.0 |
 | bern | 13 ↓15 | **32** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
@@ -20,7 +20,7 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 2 ↓8 | 12 ↓22 | 2 | 2 ↓3 | 0 ↓3 | 5 ↓6 | 0 ↓27 | 10.08 |
+| region | 1 ↓8 | 13 ↓22 | 2 | 2 ↓3 | 0 ↓3 | 5 ↓6 | 0 ↓27 | 10.08 |
 | region_mob | 1 ↓3 | 3 | **2** (Basis 1) | **4** (Basis 3) | · | **2** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 0 ↓3 | 10.08 |
 | region_szu | 2 ↓12 | 3 ↓14 | 4 ↓8 | · | · | · | 0 ↓12 | 10.08 |
@@ -39,12 +39,15 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 - **aarau** GG: 6 → 7
   - 2083.6/458.0: zwei Gleise 32 px aufeinander
-  - 3107.6/290.0: zwei Gleise 24 px aufeinander
-  - 3149.3/314.0: zwei Gleise 19 px aufeinander
+  - 3102.1/290.0: zwei Gleise 13 px aufeinander
+  - 3152.4/314.0: zwei Gleise 46 px aufeinander
   - 2968.1/362.0: zwei Gleise 17 px aufeinander
   - 2919.2/409.9: zwei Gleise 12 px aufeinander
   - 2545.3/290.0: zwei Gleise 99 px aufeinander
   - 1290.1/386.0: zwei Gleise 14 px aufeinander
+- **aarau** GT: 1 → 2
+  - 2005.9/398.0: Treppe, Versatz 27.7 px
+  - 3152.9/398.0: Treppe, Versatz 27.7 px
 - **basel** GG: 21 → 30
   - 1614.4/405.2: zwei Gleise 84 px aufeinander
   - 565.5/573.2: zwei Gleise 233 px aufeinander

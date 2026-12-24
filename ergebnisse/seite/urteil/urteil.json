@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 104 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)",
+ "zusammenfassung": "Topologie offen 91 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 14; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region, SP2 region_mob, SP3 olten)",
  "seit": "53cfbf51",
  "geeicht": [
   "GE",
@@ -40,34 +40,29 @@
    "ungeeicht": 0,
    "falsch": 0
   },
-  "region": {
-   "offen": 20,
-   "ungeeicht": 2,
-   "falsch": 0
-  },
-  "aarau": {
-   "offen": 3,
-   "ungeeicht": 2,
-   "falsch": 0
-  },
   "konolfingen": {
+   "offen": 3,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region_szu": {
+   "offen": 2,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "szu__zurich_giesshubel": {
    "offen": 5,
    "ungeeicht": 0,
    "falsch": 0
   },
   "olten": {
-   "offen": 6,
+   "offen": 5,
    "ungeeicht": 0,
    "falsch": 0
   },
-  "region_szu": {
-   "offen": 3,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "szu__zurich_giesshubel": {
-   "offen": 7,
-   "ungeeicht": 0,
+  "region": {
+   "offen": 17,
+   "ungeeicht": 2,
    "falsch": 0
   },
   "region_ne": {
@@ -85,8 +80,13 @@
    "ungeeicht": 1,
    "falsch": 0
   },
+  "aarau": {
+   "offen": 2,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
   "region_mob": {
-   "offen": 9,
+   "offen": 7,
    "ungeeicht": 1,
    "falsch": 0
   },
@@ -101,11 +101,6 @@
    "falsch": 0
   },
   "mob__montreux": {
-   "offen": 1,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "mob__zweisimmen": {
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
@@ -263,6 +258,46 @@
  ],
  "behoben": [
   {
+   "schluessel": "region:HT7:2618:-478",
+   "plan": "region",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
+   "x": 2617.6,
+   "y": -477.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT7:2623:-468",
+   "plan": "region",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
+   "x": 2623.4,
+   "y": -467.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "aarau:GS:3132:410",
+   "plan": "aarau",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 289118753 × 377871836 – Verbindung in OSM an Knoten 3804685632, nicht hier",
+   "x": 3131.8,
+   "y": 410.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "olten:GS:1697:207",
+   "plan": "olten",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 × 10057037/48647120/48647165/181147972/1332412905/1525494919 – Verbindung in OSM an Knoten 61774",
+   "x": 1696.9,
+   "y": 207.0,
+   "bahnhof": null
+  },
+  {
    "schluessel": "bern:HT4:530:279",
    "plan": "bern",
    "regel": "HT4",
@@ -271,9 +306,104 @@
    "x": 530.2,
    "y": 278.9,
    "bahnhof": null
+  },
+  {
+   "schluessel": "pin:wvrp8v21eugz9uefje0v",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel wvrp: Zweisimmen: kreuzt das Gleis wirklich, oder biegt es an der DKW falsch ab?",
+   "x": 107.7,
+   "y": -2249.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:b3j5iaapufv3ki8xrzqx",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel b3j5: Zweisimmen: DKW (OSM 1135425225) nicht als DKW",
+   "x": 98.4,
+   "y": -2214.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:qdtvtpn18155vhxfs0el",
+   "plan": "region_szu",
+   "regel": "Pin",
+   "art": "Gleis auf Gleis",
+   "text": "Hinweis Daniel qdtv: Giesshübel: viele Überlappungen",
+   "x": 573.9,
+   "y": -17.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:8pv2o71a3m48k9cmf5jk",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel 8pv2: Giesshübel: schneidet durch",
+   "x": 1333,
+   "y": 157.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:cq8yrfm4ma2brd15q2m0",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel cq8y: Giesshübel: Chaos bei den Depotgleisen",
+   "x": 381.0,
+   "y": 187.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:3d6h8ove5to3gkvyapj0",
+   "plan": "konolfingen",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel 3d6h: Konolfingen: Abstellgleise über Streckengleise (53/54 in OSM darüber)",
+   "x": 390.2,
+   "y": 331.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:e006",
+   "plan": "konolfingen",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel e006: Konolfingen: Überschneidung, links davon ein Knubbel (Eichung T0b, GS)",
+   "x": 396.0,
+   "y": 283.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:e068",
+   "plan": "mob__zweisimmen",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel e068: Zweisimmen: Durchschneidung, schon lange gemeldet (Eichung T0b, HT2)",
+   "x": 386.0,
+   "y": 230.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:64hbofpddqlnvoczomqn",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel 64hb: Aarau West: Linie 540 (unteres Gleis Schönenwerd–Aarau) geht im Tunnel unter den Eppenberg-Gleisen durch – im Plan kreuzen sich die beiden nicht (bestätigt durch Prüfung OK1 osm_k",
+   "x": 2599.3,
+   "y": -519.7,
+   "bahnhof": null
   }
  ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "aarau",
+   "text": "G0 schlechter als veröffentlicht: GT 1→2"
+  },
   {
    "sperre": "SP2",
    "plan": "mob__montreux",
@@ -283,6 +413,11 @@
    "sperre": "SP2",
    "plan": "mob__zweisimmen",
    "text": "G0 schlechter als veröffentlicht: GG 1→3, GQ 1→2, GP 0→1, GT 0→2"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region",
+   "text": "G0 schlechter als veröffentlicht: GG 12→13"
   },
   {
    "sperre": "SP2",

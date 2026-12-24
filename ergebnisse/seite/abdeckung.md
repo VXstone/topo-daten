@@ -6,7 +6,7 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | MX | 8.1 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
-| · | 0k4j | region |  | 203.5 | Eppenbergtunnel Weichen/Stummel |
+| · | 0k4j | region |  | 201.9 | Eppenbergtunnel Weichen/Stummel |
 | ✓ | 2vxh | mob__chamby | VD1 | 23.2 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MQ | 15.5 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 219.7 | Knubbel, keine Gegen-S-Kurve |
@@ -55,7 +55,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | u13h | mob__zweisimmen | VD1 | 21.2 | Stumpen Normalspur? |
 | · | uyue | solothurn |  | 53.6 | Perron auf Gleis, gerader Knubbel |
 | · | v2w8 | region_mob |  | 240.7 | Riesenabstand Schiebebühne |
-| ✓ | vnyq | aarau | VD1 | 35.0 | Zwischengerade |
+| ✓ | vnyq | aarau | VD1 | 29.5 | Zwischengerade |
 | ✓ | wvrp | mob__zweisimmen | ME, MQK, MZ | 19.3 | kreuzt das andere oder biegt von DKW falsch ab |
 | · | wyu2 | region_mob |  | 266.8 | dieser Perron? |
 | · | xke0 | solothurn |  | 135.5 | Zwischengerade, doppelter Abstand |
