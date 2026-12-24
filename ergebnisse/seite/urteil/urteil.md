@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 84 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 9 (SP2 aarau, SP2 konolfingen, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region, SP2 region_mob, SP2 region_szu, SP2 szu__zurich_giesshubel, SP3 olten)
+Topologie offen 83 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 konolfingen, SP2 region, SP2 region_szu, SP2 szu__zurich_giesshubel, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -8,10 +8,7 @@ Topologie offen 84 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch
 |---|---|---|
 | SP2 | aarau | G0 schlechter als veröffentlicht: GT 1→2 |
 | SP2 | konolfingen | G0 schlechter als veröffentlicht: GT 0→1 |
-| SP2 | mob__montreux | G0 schlechter als veröffentlicht: GP 2→3 |
-| SP2 | mob__zweisimmen | G0 schlechter als veröffentlicht: GG 1→3, GP 0→1, GT 0→1 |
 | SP2 | region | G0 schlechter als veröffentlicht: GG 12→13 |
-| SP2 | region_mob | G0 schlechter als veröffentlicht: GG 2→3, GP 3→4 |
 | SP2 | region_szu | G0 schlechter als veröffentlicht: GG 3→4, GP 0→1 |
 | SP2 | szu__zurich_giesshubel | G0 schlechter als veröffentlicht: GG 4→6, GP 0→1, GT 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
@@ -30,9 +27,9 @@ Topologie offen 84 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch
 - region_szu GS (553.3, 65.5) Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene (zurich_gies
 - szu__zurich_giesshubel GS (373.5, 174.0) Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene
 - szu__zurich_giesshubel GS (365.5, 160.0) Kreuzung ohne OSM-Grund (IDs): Way 110676807 × 302540038 – kein gemeinsamer Knoten, gleiche Ebene
-- bern HT4 (530.2, 278.9) Abzweig zur falschen Seite an Weiche 794139624: Way 65599831 liegt im Plan auf der anderen Seite als in OSM
 - region_mob Pin (107.7, -2249.0) Hinweis Daniel wvrp: Zweisimmen: kreuzt das Gleis wirklich, oder biegt es an der DKW falsch ab?
 - region_mob Pin (98.4, -2214.8) Hinweis Daniel b3j5: Zweisimmen: DKW (OSM 1135425225) nicht als DKW
+- region_mob Pin (133.8, -2286.4) Hinweis Daniel u13h: Zweisimmen: Stumpen an Gl. 6/7 Normalspur oder Meterspur? Prellbock schwarz, Gleis braun 
 - region_szu Pin (573.9, -17.5) Hinweis Daniel qdtv: Giesshübel: viele Überlappungen
 - szu__zurich_giesshubel Pin (1333, 157.6) Hinweis Daniel 8pv2: Giesshübel: schneidet durch
 - szu__zurich_giesshubel Pin (381.0, 187.1) Hinweis Daniel cq8y: Giesshübel: Chaos bei den Depotgleisen
@@ -67,7 +64,7 @@ Topologie offen 84 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | basel | 23 | 1 | 0 |
 | region | 17 | 2 | 0 |
 | bern | 13 | 3 | 0 |
-| region_mob | 7 | 1 | 0 |
+| region_mob | 6 | 1 | 0 |
 | olten | 5 | 0 | 0 |
 | solothurn | 5 | 0 | 0 |
 | szu__zurich_giesshubel | 3 | 0 | 0 |

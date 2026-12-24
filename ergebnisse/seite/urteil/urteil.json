@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 84 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 9 (SP2 aarau, SP2 konolfingen, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region, SP2 region_mob, SP2 region_szu, SP2 szu__zurich_giesshubel, SP3 olten)",
- "seit": "53cfbf51",
+ "zusammenfassung": "Topologie offen 83 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 konolfingen, SP2 region, SP2 region_szu, SP2 szu__zurich_giesshubel, SP3 olten)",
+ "seit": "5c28016a",
  "geeicht": [
   "GE",
   "GGk",
@@ -76,7 +76,7 @@
    "falsch": 0
   },
   "region_mob": {
-   "offen": 7,
+   "offen": 6,
    "ungeeicht": 1,
    "falsch": 0
   },
@@ -158,11 +158,11 @@
   "olten_hammer": false,
   "region": true,
   "region_mob": true,
-  "region_ne": true,
+  "region_ne": false,
   "region_szu": true,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": true,
+  "solothurn": false,
   "szu__zurich_giesshubel": true,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -244,18 +244,7 @@
  "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
- "neu_pins": [
-  {
-   "schluessel": "pin:u13hvm3y403lpjp18hvb",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel u13h: Zweisimmen: Stumpen an Gl. 6/7 Normalspur oder Meterspur? Prellbock schwarz, Gleis braun (an Gl. 6/7 seit v230 angeschlossen)",
-   "x": 133.8,
-   "y": -2286.4,
-   "bahnhof": "zweisimmen"
-  }
- ],
+ "neu_pins": [],
  "behoben": [
   {
    "schluessel": "region:HT7:2618:-478",
@@ -368,16 +357,6 @@
    "bahnhof": null
   },
   {
-   "schluessel": "bern:HT4:530:279",
-   "plan": "bern",
-   "regel": "HT4",
-   "art": "Fahrwege wie OSM",
-   "text": "Abzweig zur falschen Seite an Weiche 794139624: Way 65599831 liegt im Plan auf der anderen Seite als in OSM",
-   "x": 530.2,
-   "y": 278.9,
-   "bahnhof": null
-  },
-  {
    "schluessel": "pin:wvrp8v21eugz9uefje0v",
    "plan": "region_mob",
    "regel": "Pin",
@@ -395,6 +374,16 @@
    "text": "Hinweis Daniel b3j5: Zweisimmen: DKW (OSM 1135425225) nicht als DKW",
    "x": 98.4,
    "y": -2214.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:u13hvm3y403lpjp18hvb",
+   "plan": "region_mob",
+   "regel": "Pin",
+   "art": "Fahrwege wie OSM",
+   "text": "Hinweis Daniel u13h: Zweisimmen: Stumpen an Gl. 6/7 Normalspur oder Meterspur? Prellbock schwarz, Gleis braun (an Gl. 6/7 seit v230 angeschlossen)",
+   "x": 133.8,
+   "y": -2286.4,
    "bahnhof": null
   },
   {
@@ -481,23 +470,8 @@
   },
   {
    "sperre": "SP2",
-   "plan": "mob__montreux",
-   "text": "G0 schlechter als veröffentlicht: GP 2→3"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "mob__zweisimmen",
-   "text": "G0 schlechter als veröffentlicht: GG 1→3, GP 0→1, GT 0→1"
-  },
-  {
-   "sperre": "SP2",
    "plan": "region",
    "text": "G0 schlechter als veröffentlicht: GG 12→13"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_mob",
-   "text": "G0 schlechter als veröffentlicht: GG 2→3, GP 3→4"
   },
   {
    "sperre": "SP2",
