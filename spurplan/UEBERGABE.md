@@ -232,13 +232,15 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – T0 Chat 22: Gleis auf Gleis ausserhalb Basel/Bern (Code siehe Commit «T0 Gleis auf Gleis», Seite nach v234 und Daniels Ok)
+### 24.12.2026 – T0 Chat 22: Gleis auf Gleis ausserhalb Basel/Bern (Code 2742ec9f; ergebnisse f20534ab, Seite v235 am 24.12. 14:58)
 - Bestand 13, ausserhalb Basel/Bern 9: 4 gemessen (Solothurn 2, Giesshübel, Region Neuchâtel/Cornaux) und 5 aus Hinweisen. Lokal jetzt 0; offen bleiben Basel 1 und Bern 2 (BB1).
 - REGELN 2.4: Die kleine Ausrundung im Kreuzungspunkt einer DKW lag dick auf dünnen Gleisen oder neben jedem Gleis; das war der Knubbel in Montreux (Pin 1n5e) und ebenso in Zofingen, Ins, Kerzers, Neuchâtel, Aarburg, Basel und Bern. Die Prüfung GGk sieht ihn nicht (`kappen._lesen` lässt Bögen unter 9 px weg).
 - REGELN 1.6: Überstand vor der Ausrundung und hinter einer Kreuzung gekürzt (Solothurn, Neuchâtel, Travers), Cornaux Prellbock wieder am Gleis und Auslauf auf Gleishöhe. REGELN 1.7: Schwarz unter Grün (Giesshübel 717, Solothurn 923/240).
 - Zweisimmen, 6 statt 3 Stellen «GG» seit v233: Weichenausrundungen genau deckend, gleich dick und farbig, nicht sichtbar, kein Fehler (alte G0-Zählung, zählt seit 30.11. nicht).
 - Kontrolle: 141 Pläne und 5 Regionen gegen Code 1eff0ab1; 13 Bahnhofpläne ändern sich, je um wenige Pixel an diesen Punkten. Abgenommen davon: Aarburg-Oftringen, Cornaux, Ins, Kerzers, Neuchâtel, Travers, Zofingen. **Dagegen:** Basel HT5 0 → 1 (1739/404): dort sind die Linien gleich, nur die Zuordnung liest anders.
-- Pins gelöst (nach dem Veröffentlichen «behoben» setzen): c3s3, ji58, t8hd, 1n5e, tnvp, j57v; aus der Inventur auch afkt und e003. Offen: ce8r (Solothurn, 90° an 1445/366), gehört nicht zu dieser Fehlerart.
+- Urteil: offen 60 → 51 geeicht, 17 ungeeicht (gegen v234), behoben 10. Falsch 1 = Basel 1739/404 (oben), daraus auch Sperre SP2 Basel (HT5 381 → 389); SP3 Olten wie bisher. Prüfstand rot mit denselben sieben GE-Zeilen «osm_ab30» wie in v234.
+- **Thun** (abgenommen, Handplan) änderte im GitHub-Lauf auch: Überstand am Prellbock bei 502/158 und 1094/182 weg. Er fehlte in der Freigabe, darum steht auf der Seite v235 noch das Thun aus 035da376. Frage an Daniel gestellt; ohne sein Ja beim nächsten Veröffentlichen wieder das alte Thun einsetzen. Falle: der Vergleich der 141 Pläne enthält Thun nicht (Datei, nicht aus Code).
+- Pins «behoben» (v235): c3s3, ji58, t8hd, 1n5e, tnvp, j57v; aus der Inventur auch afkt und e003. Offen: ce8r (Solothurn, 90° an 1445/366), gehört nicht zu dieser Fehlerart.
 - Rest T0 ausserhalb Basel/Bern: Portale, Weichen-Orte.
 
 ### 24.12.2026 – T0 Chat 21: Fahrwege ausserhalb Basel/Bern (Code a898887a; ergebnisse 035da376, Seite v234 am 24.12. 14:05)
