@@ -232,12 +232,15 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – T0 Chat 20: Kreuzungen ausserhalb Basel/Bern (Code auf main; Veröffentlichung wartet auf Daniel)
+### 24.12.2026 – T0 Chat 20: Kreuzungen ausserhalb Basel/Bern (Code e8a2f11; ergebnisse e2b1228, Seite v232 am 24.12. 10:11)
 - REGELN 2.3 (Weiche vor dem Ebenenwechsel): Aarau Ost, Bern. REGELN 2.4 (Kreuzungsweiche: flachere Linie gerade durch, steilere als Schräge): Giesshübel, Zweisimmen mit Symbol. REGELN 2.6 (Abgang neben der Abstellgruppe): Konolfingen.
 - Messung berichtigt: Olten K134 (617746807) ist eine echte Kreuzung zweier Handlinien; HT7 liest für Aarau West die ID-Schicht (REGELN Kopf HT7).
 - GS ohne Basel/Bern: Konolfingen 2 → 0, Aarau 1 → 0, Giesshübel 2 → 0, Region SZU 1 → 0, Olten 1 → 0; Bern nebenbei 4 → 2. SP2 Giesshübel HT1 (Weiche 1263316902) wieder 0: ein schwarzes Stück lag unter dem grünen Gleis.
 - 134 von 141 Plänen byte-gleich; geändert Konolfingen, Aarau, Giesshübel, Zweisimmen, Montreux (nur Symbolfarbe), Bern, Olten (nur ID-Schicht). Kein abgenommener Bahnhof.
 - Falle: wird ein Knotenplan breiter, kann der erste Bahnhof danach im Regionalplan um einen Gleisabstand kippen (Saalsporthalle, 2 Haken T6). Seit heute entscheidet der Abgang, nicht der Rundungsrest (REGELN 4.5). Die Zählung je Bahnhof zeigt das nicht, darum immer die Regionen rechnen.
+- Urteil: offen 104 → 83, behoben 21, neu falsch 0. Sperren SP2 Aarau, Konolfingen, Region Olten, Region SZU, Giesshübel (GT/GG/GP: Ebenenwechsel stehen jetzt einzeln, Gleisstücke überlappen, ein Pfeil neben einem Gleis); Daniel vor der Freigabe gesagt, Freigabe 24.12. 09:47 (Karte). SP3 Olten wie bisher.
+- Rest: Giesshübel Depotgleis 6 (Way 110676792, Stumpen rund 200 m) endet mit Pfeil statt Prellbock; gehört zur Pfeil-Regel aus Pin gipm (Daniel 24.12.).
+- Pins 3d6h, b3j5, cq8y, qdtv «behoben» v232.
 - Aus der Inventur: 3d6h, e006, 64hb, wvrp, 8pv2, e068, b3j5, cq8y, qdtv. Unterführungen Rothrist (e013, e020, chat01dez-a) und Aarau West (e066) mit Portalen von Daniel am 24.12. 09:53 bestätigt, auch aus der Inventur.
 
 ### 24.12.2026 – Nachbessern nach v230, Rückmeldung Daniel 06:13 (Code 3cc42e87; ergebnisse 5c28016a, Seite v231 am 24.12. 09:46)
