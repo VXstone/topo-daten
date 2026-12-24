@@ -2,67 +2,85 @@
  "ebene": 10.08,
  "zaehl": {
   "GS": 1,
-  "GG": 2,
+  "GG": 3,
   "GQ": 2,
-  "GP": 3,
+  "GP": 4,
   "GW": 0,
-  "GT": 1,
+  "GT": 2,
   "GE": 0
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": -3479.2,
-   "y": 1734.7,
+   "x": -3479.4,
+   "y": 1734.3,
    "text": "Gleise kreuzen sich (72°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GG",
-   "x": -2369.1,
-   "y": -60.6,
+   "x": 170.6,
+   "y": -2241.7,
+   "text": "zwei Gleise 22 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": -2369.3,
+   "y": -61.1,
    "text": "zwei Gleise 16 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -1851.9,
-   "y": 2944.3,
+   "x": -1853.5,
+   "y": 2956.0,
    "text": "zwei Gleise 50 px aufeinander"
   },
   {
    "regel": "GQ",
-   "x": 105.9,
-   "y": -2234.1,
-   "text": "Querabstand nach dem Knick 19.3 px statt 10.1 px wie davor"
+   "x": 115.0,
+   "y": -2293.7,
+   "text": "Querabstand nach dem Knick 0.0 px statt 10.3 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": -4184.3,
-   "y": 2938.2,
-   "text": "Querabstand nach dem Knick 22.0 px statt 10.1 px wie davor"
+   "x": 102.5,
+   "y": -2231.3,
+   "text": "Querabstand nach dem Knick 27.1 px statt 10.1 px wie davor"
   },
   {
    "regel": "GP",
-   "x": -4200.1,
-   "y": 2970.6,
+   "x": 175.8,
+   "y": -2281.5,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GP",
-   "x": -4167.8,
-   "y": 2950.9,
+   "x": -4215.7,
+   "y": 2969.1,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GP",
-   "x": -4170.8,
-   "y": 2928.7,
-   "text": "Pfeilspitze 4.9 px neben einem Gleis (< ½ Ebene)"
+   "x": -4204.3,
+   "y": 2980.5,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": -4177.0,
+   "y": 2955.8,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GT",
-   "x": -3242.8,
-   "y": 1257.0,
-   "text": "Treppe, Versatz 97.4 px"
+   "x": 88.4,
+   "y": -2231.5,
+   "text": "Treppe, Versatz 11.6 px"
+  },
+  {
+   "regel": "GT",
+   "x": -3243.0,
+   "y": 1256.6,
+   "text": "Treppe, Versatz 97.5 px"
   }
  ]
 }

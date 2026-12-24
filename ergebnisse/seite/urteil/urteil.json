@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 104 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 104 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)",
  "seit": "53cfbf51",
  "geeicht": [
   "GE",
@@ -32,7 +32,7 @@
   },
   "bern": {
    "offen": 15,
-   "ungeeicht": 4,
+   "ungeeicht": 3,
    "falsch": 0
   },
   "thun": {
@@ -149,25 +149,25 @@
  "plan_geaendert": {
   "aarau": true,
   "basel": false,
-  "bern": false,
+  "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": false,
-  "mob__zweisimmen": false,
+  "mob__montreux": true,
+  "mob__zweisimmen": true,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_mob": false,
+  "region_mob": true,
   "region_ne": true,
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": false,
+  "solothurn": true,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -261,8 +261,34 @@
    "bahnhof": "zweisimmen"
   }
  ],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "bern:HT4:530:279",
+   "plan": "bern",
+   "regel": "HT4",
+   "art": "Fahrwege wie OSM",
+   "text": "Abzweig zur falschen Seite an Weiche 794139624: Way 65599831 liegt im Plan auf der anderen Seite als in OSM",
+   "x": 530.2,
+   "y": 278.9,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
+  {
+   "sperre": "SP2",
+   "plan": "mob__montreux",
+   "text": "G0 schlechter als veröffentlicht: GP 2→3"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "mob__zweisimmen",
+   "text": "G0 schlechter als veröffentlicht: GG 1→3, GQ 1→2, GP 0→1, GT 0→2"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_mob",
+   "text": "G0 schlechter als veröffentlicht: GG 2→3, GP 3→4, GT 1→2"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

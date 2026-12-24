@@ -1,13 +1,20 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 104 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
+Topologie offen 104 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 1; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 4 (SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
+| SP2 | mob__montreux | G0 schlechter als veröffentlicht: GP 2→3 |
+| SP2 | mob__zweisimmen | G0 schlechter als veröffentlicht: GG 1→3, GQ 1→2, GP 0→1, GT 0→2 |
+| SP2 | region_mob | G0 schlechter als veröffentlicht: GG 2→3, GP 3→4, GT 1→2 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
+
+## Behoben gegen veröffentlicht: 1
+
+- bern HT4 (530.2, 278.9) Abzweig zur falschen Seite an Weiche 794139624: Way 65599831 liegt im Plan auf der anderen Seite als in OSM
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -34,7 +41,7 @@ Topologie offen 104 (geeicht) + 21 ungeeicht; neu gegen veröffentlicht: 0 falsc
 |---|---|---|---|
 | basel | 23 | 1 | 0 |
 | region | 20 | 2 | 0 |
-| bern | 15 | 4 | 0 |
+| bern | 15 | 3 | 0 |
 | region_mob | 9 | 1 | 0 |
 | szu__zurich_giesshubel | 7 | 0 | 0 |
 | olten | 6 | 0 | 0 |

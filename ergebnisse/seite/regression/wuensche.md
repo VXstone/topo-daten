@@ -3,9 +3,9 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | Plan | Gruppe | W53 | W55 | W56 | Summe |
 |---|---|---|---|---|---|
 | region | Region | 16 | 4 |  | 108 |
+| region_mob | Region | 7 | 7 |  | 63 |
 | aarau | Olten 3 · Olten – Aarau | 0 |  | 20 | 60 |
 | region_ne | Region | 7 | 5 |  | 57 |
-| region_mob | Region | 4 | 7 |  | 45 |
 | region_vereina | Region | 1 | 9 |  | 33 |
 | bern | Grosse Knoten | 4 |  | 3 | 33 |
 | olten | Olten 1 · Knoten Olten | 3 |  | 3 | 27 |
@@ -17,6 +17,7 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 1 |  | 1 | 9 |
 | thun | Bahnhöfe ohne Regionalplan | 1 |  | 0 | 6 |
 | mob__chamby | MOB · Bahnhöfe | 1 |  | 0 | 6 |
+| mob__zweisimmen | MOB · Bahnhöfe | 1 |  | 0 | 6 |
 | vereina__sagliains | Vereina · Bahnhöfe | 0 |  | 2 | 6 |
 | olten_hammer | Olten 1 · Knoten Olten | 0 |  | 1 | 3 |
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | 0 |  | 1 | 3 |
@@ -27,5 +28,4 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | 0 |  | 0 | 0 |
 | mob__montbovon | MOB · Bahnhöfe | 0 |  | 0 | 0 |
 | mob__montreux | MOB · Bahnhöfe | 0 |  | 0 | 0 |
-| mob__zweisimmen | MOB · Bahnhöfe | 0 |  | 0 | 0 |
 | vereina__klosters_platz | Vereina · Bahnhöfe | 0 |  | 0 | 0 |

@@ -643,7 +643,23 @@
   "mob__valmont": [],
   "mob__vernex": [],
   "mob__vuarennes": [],
-  "mob__zweisimmen": [],
+  "mob__zweisimmen": [
+   {
+    "ebenen": [
+     8,
+     5
+    ],
+    "parallel_m": 255,
+    "ref": "320",
+    "regel": "HD",
+    "text": "Doppelspur 24289185/200987562 (320): 3 Ebenen auseinander statt 1, kein Perron dazwischen (255 m parallel)",
+    "ways": [
+     24289185,
+     200987562
+    ],
+    "zwischen": []
+   }
+  ],
   "motiers": [],
   "munchenwiler_courgevaux": [],
   "muntelier_lowenberg": [],
@@ -1494,7 +1510,7 @@
    "HDz": 0
   },
   "mob__zweisimmen": {
-   "HD": 0,
+   "HD": 1,
    "HDz": 0
   },
   "motiers": {

@@ -4,26 +4,40 @@
 {
 "regel": "VA2",
 "x": 481.5,
-"y": 181.4,
+"y": 205.4,
 "text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
 },
 {
 "regel": "VA2",
 "x": 495.4,
-"y": 182.6,
+"y": 206.6,
 "text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
 },
 {
 "regel": "VA2",
 "x": 481.5,
-"y": 206.6,
+"y": 230.6,
 "text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
+},
+{
+"regel": "VB2",
+"x": 586.0,
+"y": 291.2,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+97211346,
+97211363,
+97211377
+],
+"farben": [
+"braun"
+]
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 35,
-"knoten_plan": 17,
+"gleise": 38,
+"knoten_plan": 18,
 "dkw_plan": 3,
 "knoten_osm": 22,
 "versatz_y": 0.0,
