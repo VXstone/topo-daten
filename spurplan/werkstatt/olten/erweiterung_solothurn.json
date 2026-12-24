@@ -1,0 +1,19 @@
+{
+ "_zweck": "RG1 (Daniel 24.12.2026 23:36): Region Olten von Hägendorf über Oensingen und Solothurn bis Selzach. Naht zur Region Neuchâtel zwischen Selzach und Bettlach. Solothurn zeigt den Bahnhofplan (REGELN 4.11).",
+ "region": {"konfig": "region_olten.json", "name": "olten_region", "osm": "olten_region_osm.json"},
+ "naht": "Hägendorf", "naht_ref": "410",
+ "bbox": [47.17, 7.4405, 47.334, 7.846],
+ "linien": ["410"],
+ "betreiber": [],
+ "aeste": {"Solothurn": 1500, "Oensingen": 900},
+ "bp_typen": ["station", "halt"],
+ "weg_namen": ["Gleis 21", "Gleis 9", "Scharnageln", "Buchli", "Dorf", "Holzh"],
+ "weiche_bp_m": 2500,
+ "als_halt": ["Solothurn Allmend"],
+ "radius": 700,
+ "radius_je": {"Solothurn": 900},
+ "repo_bahnhoefe": ["solothurn"],
+ "optionen_je": {"Oensingen": ["--hauptgleise"]},
+ "orte": {"Biel": [47.1325, 7.2433], "Balsthal": [47.3132, 7.6946], "Moutier": [47.2809, 7.3812], "Burgdorf": [47.0607, 7.6218], "Lyss": [47.0742, 7.3063], "Herzogenbuchsee": [47.1881, 7.7011]},
+ "linien_orte": {"410": ["Biel", "Olten"], "412": ["Balsthal"], "415": ["Lyss", "Herzogenbuchsee"], "420": ["Moutier"], "421": ["Burgdorf"]}
+}

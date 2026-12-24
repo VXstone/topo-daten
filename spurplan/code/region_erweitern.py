@@ -1,0 +1,120 @@
+"""Eine Werkstatt-Region (Neuchâtel, Olten) um ein Streckenstück aus der Schweiz-Datei erweitern (RG1, Daniel 24.12.2026).
+
+  python3 spurplan/code/region_erweitern.py <werkstatt-ordner> <erweiterung.json> --daten schweiz_bahn.json.gz
+
+Das Stück wird wie eine Linien-Region vorbereitet (region_vorbereiten.py, straenge.py --topologie) und danach in die Dateien
+der Region eingetragen: Topologie (<name>_topologie.json), OSM-Daten des Regionalplans, je neuem Bahnhof <b>.json und
+<b>_fern.json, Bahnhofliste in region_<x>.json, Orte. Angaben in <erweiterung.json>: alles, was region_vorbereiten.py kennt
+(bbox, linien, aeste, radius_je …), dazu
+  region            {"konfig": "region_ne.json", "name": "ne_region", "osm": "ne_region.json"}
+  naht              Bahnhof, der schon in der Region liegt; an ihm wird angeschlossen (sein Abgang «naht_ref» entfällt)
+  naht_ref          Liniennummer des bisherigen Abgangs an der Naht
+  knoten            [{"haupt": …, "mitglieder": […]}] – Betriebspunkte in einem gemeinsamen Plan
+  optionen_je       {Bahnhof: ["--hauptgleise"]}
+  repo_bahnhoefe    Bahnhöfe, deren Plan aus dem Workflow «plaene» kommt (kein eigener Ausschnitt)
+  orte, linien_orte Zielorte der neuen Abgänge; linien_orte_neu: Linien, deren bisherige Zielorte ersetzt werden
+Mehrfach aufrufen ist erlaubt: ein früher eingetragenes Stück wird zuerst entfernt (Knoten mit "erweiterung": <name>).
+"""
+import gzip, json, math, os, shutil, subprocess, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+WS, EF = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+DATEN = os.path.abspath(sys.argv[sys.argv.index("--daten") + 1])
+K = json.load(open(EF)); STUECK = os.path.splitext(os.path.basename(EF))[0]
+TMP = os.path.join("/tmp/region_erweitern", STUECK); shutil.rmtree(TMP, ignore_errors=True); os.makedirs(TMP)
+lies = lambda p: json.load(open(p))
+def schreib(d, p, **kw): json.dump(d, open(p, "w"), ensure_ascii=False, **kw)
+
+# ---- Vorbereitung wie bei einer Linien-Region, nur Normalspur (Meterspur kommt über «meterspur» im Bahnhofplan, REGELN 2.12)
+D = json.load(gzip.open(DATEN)); D = D["elements"] if "elements" in D else D
+D = [e for e in D if e["type"] != "way" or e.get("tags", {}).get("railway") not in ("narrow_gauge", "funicular", "tram", "light_rail")]
+schreib({"elements": D}, os.path.join(TMP, "_daten.json"))
+schreib(K.get("knoten", []), os.path.join(TMP, "knoten.json"))
+schreib(K.get("orte", {}), os.path.join(TMP, "orte.json")); schreib(K.get("linien_orte", {}), os.path.join(TMP, "region_lines.json"))
+KV = os.path.join(TMP, "_konfig.json"); schreib(dict(K, knotenplaene=False), KV)
+def sh(*a):
+    r = subprocess.run([sys.executable, os.path.join(HERE, a[0]), *a[1:]], cwd=TMP, capture_output=True, text=True)
+    print(r.stdout[-6000:], r.stderr[-1500:])
+    if r.returncode: sys.exit(f"{a[0]} abgebrochen")
+sh("region_vorbereiten.py", "_daten.json", KV, TMP, "knoten.json")
+sh("straenge.py", "region.json", "betriebspunkte.json", KV, "stueck", "--topologie")
+BP = lies(os.path.join(TMP, "betriebspunkte.json")); TN = lies(os.path.join(TMP, "stueck_topologie.json"))
+
+R = K["region"]; NAME = R["name"]
+TF, OF, KF, LF = (os.path.join(WS, f) for f in (f"{NAME}_topologie.json", R["osm"], R["konfig"], f"{NAME}_lage.json"))
+T, O, KR, L = lies(TF), lies(OF), lies(KF), lies(LF)
+
+# ---- Koordinaten: Bezugspunkt = Mitte der OSM-Daten der Region (wie netz_lage.py)
+def bezug(el):
+    la = [g["lat"] for e in el if e["type"] == "way" for g in e["geometry"]]; lo = [g["lon"] for e in el if e["type"] == "way" for g in e["geometry"]]
+    m = ((min(la) + max(la)) / 2, (min(lo) + max(lo)) / 2); return m + (111320 * math.cos(math.radians(m[0])),)
+def ll(p, b, ov=(0, 0)): return (b[0] + (p[1] + ov[1]) / 110540, b[1] + (p[0] + ov[0]) / b[2])
+def xy(q, b): return ((q[1] - b[1]) * b[2], (q[0] - b[0]) * 110540)
+B0, OV = bezug(O["elements"]), L.get("osm_versatz", [0, 0])
+BN = bezug(lies(os.path.join(TMP, "region.json"))["elements"])
+
+# ---- frühere Fassung desselben Stücks entfernen, Abgang an der Naht entfernen
+def ohne(ids):
+    T["nodes"] = [n for n in T["nodes"] if n["id"] not in ids]
+    T["edges"] = [e for e in T["edges"] if e["a"] not in ids and e["b"] not in ids]
+ohne({n["id"] for n in T["nodes"] if n.get("erweiterung") == STUECK})
+naht = next(n for n in T["nodes"] if n["name"] == K["naht"])
+ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") == K["naht_ref"]
+      and any(naht["id"] in (e["a"], e["b"]) and n["id"] in (e["a"], e["b"]) for e in T["edges"])})
+_alt = {w for e in O["elements"] if e.get("erweiterung") == STUECK for w in [(e["type"], e["id"])]}
+O["elements"] = [e for e in O["elements"] if (e["type"], e["id"]) not in _alt]
+
+# ---- OSM-Daten: neue Elemente anhängen, dann alles auf den neuen Bezugspunkt umrechnen
+_da = {(e["type"], e["id"]) for e in O["elements"]}
+O["elements"] += [dict(e, erweiterung=STUECK) for e in lies(os.path.join(TMP, "region.json"))["elements"] if (e["type"], e["id"]) not in _da]
+B1 = bezug(O["elements"])
+def um(p, b, ov=(0, 0)): x, y = xy(ll(p, b, ov), B1); return [round(x, 1), round(y, 1)]
+for n in T["nodes"]: n["x"], n["y"] = um((n["x"], n["y"]), B0, OV)
+for e in T["edges"]:
+    if e.get("geom"): e["geom"] = [um(p, B0, OV) for p in e["geom"]]
+L["osm_versatz"] = [0, 0]
+
+# ---- Topologie des Stücks anhängen
+nah = {n["id"]: n for n in TN["nodes"]}; nj = next(n for n in TN["nodes"] if n["name"] == K["naht"])
+innen = [n for n in TN["nodes"] if n["kind"] != "exit" and n["id"] != nj["id"]]
+# Abgänge, die nur an der Naht hängen, liegen jenseits (dort zeichnet die Region selbst weiter)
+weg = {n["id"] for n in TN["nodes"] if n["kind"] == "exit" and all(nj["id"] in (e["a"], e["b"]) for e in TN["edges"] if n["id"] in (e["a"], e["b"]))}
+nr = max(n["id"] for n in T["nodes"]) + 1; neu = {nj["id"]: naht["id"]}
+for n in TN["nodes"]:
+    if n["id"] in weg or n["id"] == nj["id"]: continue
+    neu[n["id"]] = nr; x, y = um((n["x"], n["y"]), BN)
+    T["nodes"].append(dict(n, id=nr, x=x, y=y, erweiterung=STUECK)); nr += 1
+# OSM-Ways je Strecke: netz_lage ordnet damit den Abgang eines Bahnhofs der richtigen Strecke zu (gleiche Reihenfolge wie "strecken")
+SB = lies(os.path.join(TMP, "stueck_straenge.json"))
+if len(SB["strecken"]) != len(TN["edges"]): sys.exit("Strecken und Topologie passen nicht zusammen")
+for e, st in zip(TN["edges"], SB["strecken"].values()):
+    e["ways"] = sorted({w for i in st["straenge"] for w in SB["straenge"][i]["ways"]})
+for e in TN["edges"]:
+    if e["a"] in weg or e["b"] in weg: continue
+    T["edges"].append(dict(e, a=neu[e["a"]], b=neu[e["b"]], geom=[um(p, BN) for p in e["geom"]]))
+xs = [p for e in T["edges"] for p in e.get("geom") or []]
+T["bbox"] = [min(p[0] for p in xs), min(p[1] for p in xs), max(p[0] for p in xs), max(p[1] for p in xs)]
+
+# ---- Bahnhöfe
+REPO = set(K.get("repo_bahnhoefe", [])); KR["bahnhoefe"] = {b: o for b, o in KR["bahnhoefe"].items() if b not in KR.get("erweiterung", {}).get(STUECK, [])}
+liste = []
+for n in innen:
+    b = next(k for k, v in BP.items() if v["name"] == n["name"])
+    if n["kind"] != "station" or b in REPO: continue
+    liste.append(b); KR["bahnhoefe"][b] = K.get("optionen_je", {}).get(n["name"], [])
+    for f in (f"{b}.json", f"{b}_fern.json"): shutil.copy(os.path.join(TMP, f), WS)
+    ov = os.path.join(EF[:-5], f"{b}_override.json")
+    if os.path.exists(ov): shutil.copy(ov, WS)
+KR.setdefault("erweiterung", {})[STUECK] = liste
+# jeder neue Bahnhof zeigt im Regionalplan seinen eigenen Plan, auch nahe beim Nachbarn (REGELN 4.11; sonst wird er zum Halt)
+L["eigenes_feld"] = L.get("eigenes_feld", []) + [n["name"] for n in innen if n["kind"] == "station" and n["name"] not in L.get("eigenes_feld", [])]
+if REPO: KR["repo_bahnhoefe"] = sorted(set(KR.get("repo_bahnhoefe", [])) | REPO)
+# Orte und Zielorte je Linie: vorhandene Linien der Region behalten ihre Zielorte (Beschriftung bestehender Pläne), ausser «linien_orte_neu»
+for f, d in (("orte.json", K.get("orte", {})), ("region_lines.json", K.get("linien_orte", {}))):
+    p = os.path.join(WS, f); alt = lies(p) if os.path.exists(p) else {}
+    for k, v in d.items():
+        if k not in alt or k in K.get("linien_orte_neu", []): alt[k] = v
+    schreib(alt, p, indent=1)
+schreib(T, TF); schreib(O, OF); schreib(KR, KF, indent=1); schreib(L, LF, indent=1)
+print(f"{STUECK}: {len(liste)} Bahnhöfe, {sum(1 for n in innen if n['kind'] == 'halt')} Halte, Naht {K['naht']}; Abgänge:",
+      [(n["name"], n.get("town")) for n in TN["nodes"] if n["kind"] == "exit" and n["id"] not in weg])

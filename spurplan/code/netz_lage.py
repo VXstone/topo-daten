@@ -199,6 +199,9 @@ for i in [i for i in ids if nodes[i]["inset"]]:
     def _strafe(p, e):
         z_ = p.get("ziel")
         if z_ and _ende(e): return -40 if z_ == _ende(e) else 80
+        # Topologie mit OSM-Ways je Strecke (RG1, Solothurn: das Gleis Richtung Wanzwil hat in OSM keine Liniennummer und lief
+        # sonst in die 410 nach Luterbach): der Way des Abgangs entscheidet, nicht die geratene Nummer
+        if p.get("way") and any(p["way"] in f_.get("ways", ()) for f_ in inc[i]): return 0 if p["way"] in e.get("ways", ()) else 80
         return 0 if p["ref"] in e["refs"] else (12 if p["ref"] is None or p["ref"] not in _refs_hier else 45)
     for e, br in sorted(es, key=lambda t: min([adiff(t[1], p["bearing"]) for p in P] or [999])):
         cand = sorted((adiff(br, p["bearing"]) + _strafe(p, e), k) for k, p in enumerate(P) if k not in taken)
@@ -901,7 +904,17 @@ for n in [n for n in ids if nodes[n]["inset"]]:
     elif a_ and abs(a_) != 180:       # leicht schräg: über dem Kasten, quer zur Achse versetzt
         _h = (P["y_hi"] - P["y_lo"] + 50) * S / 2 + 10; _aa = a_ if abs(a_) < 90 else a_ - math.copysign(180, a_)
         _o = rotv(np.array([0.0, -_h]), _aa); text(pos[n][0] + _o[0], pos[n][1] + _o[1], nodes[n].get("titel", nodes[n]["name"]), 16, weight=700)
-    else: text(pos[n][0], bx_[1] + 4, nodes[n].get("titel", nodes[n]["name"]), 16, weight=700)
+    else:
+        # Name frei von der Schrift des Bahnhofplans und von seitlichen Abgängen nach oben (RG1: Solothurn «Langenthal (asm)», Oensingen 412)
+        _nm = nodes[n].get("titel", nodes[n]["name"]); _nx, _ny, _nh = pos[n][0], bx_[1] + 4, 0.29 * 16 * len(_nm) + 4; _na = "middle"
+        for _t in re.finditer(r'<text x="([-\d.]+)" y="([-\d.]+)" font-size="([\d.]+)"([^>]*)>([^<]{3,})</text>', body if not a_ else ""):
+            _tb = 0.56 * float(_t[3]) * S * len(_t[5]); _tx, _ty = pos[n][0] + (float(_t[1]) - cx) * S, pos[n][1] + (float(_t[2]) - cy) * S
+            _t0 = _tx - (_tb if 'anchor="end"' in _t[4] else _tb / 2 if 'anchor="middle"' in _t[4] else 0)
+            if _t0 < _nx + _nh and _t0 + _tb > _nx - _nh and abs(_ty - _ny) < 15: _ny = min(_ny, _ty - 15)
+        for _q in ([] if a_ else [q_ for q_ in P["ports"] if q_["kind"] == "side" and q_.get("dy", 0) < 0 and any(q_.get("ref") in e_["refs"] for e_ in inc[n])]):
+            _qy = pos[n][1] + (float(_q["y"]) - cy) * S; _qx = pos[n][0] + (float(_q["x"]) - cx) * S + (1 if _q["dx"] > 0 else -1) * max(_qy - _ny, 0) / 1.73
+            if abs(_qx - _nx) < _nh + 6: _na, _nx = ("start", _qx + 14) if _q["dx"] < 0 or _qx < _nx else ("end", _qx - 14); break
+        text(_nx, _ny, _nm, 16, _na, 700)
 # Strecken
 def track_ends(e, n, k):
     """k Anschlusspunkte (SVG) am Knoten n, quer sortiert."""
@@ -2817,6 +2830,9 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
         lab = p + nv * (half + 20)
         if k == 1 and _seite:          # Perronseite fest: liegt der Name dort auf einem Gleis, kommt er auf die andere Seite (Trimbach, L1)
             if _name_hits(n, p, -nv, half) < _name_hits(n, p, nv, half): nv = -nv; lab = p + nv * (half + 20)
+        if k >= 2 and (_hb := _lab_hits(lab + np.array([0, 4]), nodes[n]["name"], "middle")[1]) and any(t_.intersects(_hb) for t_ in LABS):      # Doppelspur: nicht auf den Namen des Nachbarhalts (Bellach – Solothurn Allmend)
+            if _name_hits(n, p, -nv, half) < _name_hits(n, p, nv, half): nv = -nv; lab = p + nv * (half + 20)
+            else: lab = lab + nv * 14
     anc = "middle" if abs(nv[0]) < 0.4 else ("start" if nv[0] > 0 else "end")
     text(lab[0], lab[1] + 4, nodes[n]["name"], 12, anc)
     LABS.append(_lab_hits(lab + np.array([0, 4]), nodes[n]["name"], anc)[1])
@@ -2828,7 +2844,7 @@ for n in [n for n in MAJOR if nodes[n]["kind"] == "exit"]:
     anc = "start" if v[0] > 0.3 else ("end" if v[0] < -0.3 else "middle")
     dy = -5 if abs(v[1]) < 0.7 else (-22 if v[1] < 0 else 14)
     _rl = nodes[n].get("refs") or [nodes[n].get("ref", "")]
-    text(p[0], p[1] + dy, ("Linien " if len(_rl) > 1 else "Linie ") + " / ".join(str(x_) for x_ in _rl), 13, anc)
+    if any(_rl): text(p[0], p[1] + dy, ("Linien " if len(_rl) > 1 else "Linie ") + " / ".join(str(x_) for x_ in _rl), 13, anc)     # Strecke ohne Nummer: nur der Ort
     town = nodes[n].get("town") or ""
     text(p[0], p[1] + dy + 16, (f"{arrow} {town}" if anc == "end" else f"{town} {arrow}").strip(), 13, anc)
 

@@ -146,8 +146,10 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
         nb = ch["seq"][1] if j == 0 else ch["seq"][-2]
         a_ = anc(k, n); g = geo[nb] - geo[n]
         s = 0 if (a_ is None or a_.get("side") or not nodes[n].get("inset")) else (1 if a_["v"][0] > 0 else -1)
-        refs = set(a_.get("refs", [])) if a_ else set()
-        if not refs: refs = set(routes[k]["first" if routes[k]["a"] == n else "last"].get("refs", []))
+        # Strecke ohne Liniennummer (Solothurn–Wanzwil): der Anschluss im Plan trägt die Nummer der Nachbarstrecke, das zählt
+        # nicht als «gleiche Linie» (REGELN 4.15, RG1)
+        refs = set(routes[k]["first" if routes[k]["a"] == n else "last"].get("refs", []))
+        if refs and a_: refs = set(a_.get("refs", [])) or refs
         return dict(g=g, s=s, refs={str(x) for x in refs if x})
     paar = {}                                     # (ci, j) -> (ci2, j2)
     for n in hubs:
@@ -444,6 +446,24 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         frei_["T"] = u_ * L_; fest_["T"] = frei_["T"] * (1 if fest_["seq"][0] == a else -1); frei_["achse"] = fest_["achse"] = True
         frei_["hart"] = False                              # die Kette auf der Achse gibt die Höhe vor
         parallel.add(frozenset((id(frei_), id(fest_))))
+    # Abgang neben der Achse (RG1, Solothurn – Wanzwil): die Achse ist gegenüber der Karte gedreht (410 nach Oensingen: 25° Nordost liegt
+    # waagrecht), ein Abgang ohne eigene Achse auf derselben Bahnhofseite behält seine Seite zur Achse. Mit der Himmelsrichtung allein
+    # lag er auf der falschen Seite und kreuzte die Achse. REGELN 4.15.
+    for ch in chains:
+        for j_, h_, o_, sg_ in ((0, ch["seq"][0], ch["seq"][-1], 1), (-1, ch["seq"][-1], ch["seq"][0], -1)):
+            a_ = anc(ch["ks"][j_], h_)
+            if len(ch["seq"]) != 2 or ch.get("achse") or nodes[o_]["kind"] != "exit" or a_ is None or a_.get("side") or h_ in inner: continue
+            t_ = sg_ * np.asarray(ch["T"], float)
+            for c_ in chains:
+                for i_, n_, m_, s_ in ((0, c_["seq"][0], c_["seq"][-1], 1), (-1, c_["seq"][-1], c_["seq"][0], -1)):
+                    b_ = anc(c_["ks"][i_], h_) if n_ == h_ and c_.get("achse") else None
+                    if b_ is None or b_.get("side") or b_["v"][0] * a_["v"][0] <= 0: continue
+                    x_ = s_ * np.asarray(c_["T"], float); gx_, gt_ = geo[m_] - geo[h_], geo[o_] - geo[h_]
+                    kr_ = lambda p_, q_: float(p_[0] * q_[1] - p_[1] * q_[0])
+                    if kr_(gx_, gt_) * kr_(x_, t_) < 0 and _wink(gx_, gt_) < 60:
+                        w_ = math.copysign(math.radians(_wink(gx_, gt_)), kr_(gx_, gt_)); x_ = x_ / (np.linalg.norm(x_) or 1)
+                        ch["T"] = sg_ * float(np.linalg.norm(t_)) * np.array([x_[0] * math.cos(w_) - x_[1] * math.sin(w_), x_[0] * math.sin(w_) + x_[1] * math.cos(w_)])
+                        print(f"  Abgang {nodes[o_]['name']} bleibt auf seiner Seite der Achse durch {nodes[h_]['name']}")
     # Ketten, die an einem Knoten fast in dieselbe Richtung abgehen, auf mindestens 28° spreizen (sonst überlagern sie sich)
     for h in hubs:
         cs = [(ch, 1) for ch in chains if ch["seq"][0] == h] + [(ch, -1) for ch in chains if ch["seq"][-1] == h]
@@ -681,6 +701,18 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
                 bv_ = [float((pos[n_] + rotv(np.array(p_, float), rot[n_])) @ nv) for p_ in (anc(ch["ks"][j_], n_) or {}).get("pts", [])]
                 if len(hv_) > 1 and bv_:
                     dq_ = min((x_ - y_ for x_ in hv_ for y_ in bv_), key=lambda d_: (round(sum(min(abs(y_ + d_ - x_) for x_ in hv_) for y_ in bv_), 1), abs(d_)))
+                    for m_ in inn: pos[m_] = pos[m_] + nv * dq_
+            # beide Enden gerade (RG1, Oensingen – Solothurn): dieselbe Verschiebung für beide Seiten, bei der die Gleise der äussersten
+            # Bahnhöfe am besten an die Gleise der beiden Knoten anschliessen (sonst halber Gleisabstand Schräge vor jedem Knoten)
+            elif g0_ and g1_ and not ch.get("quer") and ch.get("hart"):
+                en_ = []
+                for j_, h_, n_ in ((0, a, inn[0]), (-1, b, inn[-1])):
+                    hv_ = [float((hp[h_] + rotv(np.array(p_, float), rot.get(h_, 0))) @ nv) for p_ in anc(ch["ks"][j_], h_)["pts"]]
+                    bv_ = [float((pos[n_] + rotv(np.array(p_, float), rot[n_])) @ nv) for p_ in (anc(ch["ks"][j_], n_) or {}).get("pts", [])]
+                    en_.append((hv_, bv_))
+                if all(len(h2_) > 1 and b2_ for h2_, b2_ in en_):
+                    dq_ = min([0.0] + [x_ - y_ for h2_, b2_ in en_ for x_ in h2_ for y_ in b2_],
+                              key=lambda d_: (round(sum(min(abs(y_ + d_ - x_) for x_ in h2_) for h2_, b2_ in en_ for y_ in b2_), 1), abs(d_)))
                     for m_ in inn: pos[m_] = pos[m_] + nv * dq_
         return pos
     def bbox(n, p):

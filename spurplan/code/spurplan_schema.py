@@ -91,6 +91,7 @@ def _herkunft(sg, n, aus=None):
     return h_
 FERN = json.load(open(f"{(ARGS.station or ARGS.src.split('.')[0])}_fern.json")) if os.path.exists(f"{(ARGS.station or ARGS.src.split('.')[0])}_fern.json") else {}   # topologie_linien.py
 LINE_TOWNS = {k: v for k, v in (json.load(open("region_lines.json")).items() if os.path.exists("region_lines.json") else []) if not k.startswith("_")}
+ORTE_R = json.load(open("orte.json")) if os.path.exists("orte.json") else {}      # Orte der Region: Zielort einer Linie, der nicht in cfg.towns steht
 CFG["warp_file"] = ARGS.warp or f"{key}_warp.json"
 CFG["req_file"] = f"{key}_req.json"
 ap.add_argument("--hauptgleise", action="store_true", help="nur Strecken-, Perron- und Überholgleise (ohne yard/spur)")
@@ -1250,6 +1251,20 @@ if OVR.get("kreuzung") and OVR["kreuzung"].get("ohne_nebengleise", True):
         if not _rm: break
         for sg in _rm: _kxn |= {sg["nodes"][0], sg["nodes"][-1]}
         segs = [sg for sg in segs if sg not in _rm]
+# REGELN 1.10 (RG1, Biel Mett: Linie 265 und Vorbahnhof 60 m daneben als lose Pfeile in der Luft): Gleisstücke, die mit keinem anderen
+# Gleis des Plans zusammenhängen, überall mehr als 40 m neben der Achse liegen und keinen Prellbock haben, streifen das Fenster nur
+_ko = {}                                                      # Knoten -> Vertreter (zusammenhängende Gleise)
+def _kf(n_):
+    while _ko.setdefault(n_, n_) != n_: n_ = _ko[n_]
+    return n_
+for sg in segs:
+    for n_ in sg["nodes"][1:]: _ko[_kf(n_)] = _kf(sg["nodes"][0])
+_kg = collections.defaultdict(list)
+for sg in segs: _kg[_kf(sg["nodes"][0])].append(sg)
+_streift = [sg for g_ in _kg.values() if len(_kg) > 1 and all(abs(SD[n_][1]) > 40 and ntag.get(n_, {}).get("railway") != "buffer_stop" for x_ in g_ for n_ in x_["nodes"]) for sg in g_]
+if _streift:
+    print("REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen:", sorted({sg["way"] for sg in _streift}))
+    segs = [sg for sg in segs if not any(sg is x_ for x_ in _streift)]
 for i, sg in enumerate(segs):
     sg["id"] = i
     p = np.array([SD[n] for n in sg["nodes"]])
@@ -3482,6 +3497,12 @@ for sg in segs:
                         c["lane"] == _lc + _sgn * k_ and min(c["s1"], _r1) - max(c["s0"], _r0) > 0 for c in C)), _lc + _sgn)
                     home[cur] = _ziel; NG_SEITLICH.add(cur)
                     print(f"R5b Nebengleis seitlich: Verzweigung {cur} von Ebene {_lc} auf {_ziel} (Way {sg['way']})")
+            # REGELN 2.6 (RG1, Luterbach-Attisholz, Oberbuchsiten, Niederbipp Industrie): die Verzweigung eines Anschlussgleises bekam ihre
+            # Ebene aus der Lage des abgeschnittenen Endes (50 m neben der Strecke) und stand bis 15 Ebenen neben dem Bahnhof in der
+            # Luft – sie liegt höchstens zwei Ebenen ausserhalb der Gleise.
+            if cur not in cand and not sg["pax"] and cur in home and C:
+                _h26 = min(max(home[cur], min(c["lane"] for c in C) - 2), max(c["lane"] for c in C) + 2)
+                if _h26 != home[cur]: home[cur] = _h26; NG_SEITLICH.add(cur)
             for m in chainnodes:
                 LAT_CUT[m] = SD[cur][0]; home[m] = home[cur]; LAT_CUR[m] = cur
 
@@ -3730,6 +3751,9 @@ STUMPEN_DIAG = set()
 # einer Diagonale (eigene Längslage oben gesetzt), rücken die abgeschnittenen Knoten mit (sonst loses Stück dahinter,
 # Rothrist Industriegleis Nord). cfg «nebengleis_seitlich_aus».
 if CFG.get("nebengleis_seitlich_aus", True):
+    if C:                      # REGELN 2.6 (RG1): auch die Verzweigung, die erst mit ihrer Weichenstrasse so weit hinausrückte (Niederbipp Industrie)
+        NG_SEITLICH |= {c_ for c_ in LAT_CUR.values() if c_ not in cand and (home[c_] < min(c["lane"] for c in C) - 1 or home[c_] > max(c["lane"] for c in C) + 1)
+                        and not any(sg["pax"] for sg in segs if c_ in (sg["nodes"][0], sg["nodes"][-1]))}
     for m_, c_ in LAT_CUR.items():
         if c_ in NG_SEITLICH and c_ in xs_over and m_ in xs_over and abs(xs_over[m_] - xs_over[c_]) > 0.5 and xs_over[m_] == LAT_CUT.get(m_):
             xs_over[m_] = xs_over[c_]
@@ -4086,7 +4110,7 @@ def exit_town(sg, n_cut):
     if lt:     # Linientabelle: nur Zielorte dieser Linie, reine Peilung entscheidet
         sc_ = []
         for name in lt:
-            la, lo = CFG["towns"][name]
+            la, lo = CFG["towns"].get(name) or ORTE_R[name]
             if math.hypot(la - lat0, (lo - lon0) * math.cos(math.radians(lat0))) < 0.004 or name == CFG.get("title"): continue
             bt = math.atan2(la - p0[0], (lo - p0[1]) * math.cos(math.radians(lat0)))
             _dd = math.hypot(la - lat0, (lo - lon0) * math.cos(math.radians(lat0)))
@@ -4396,6 +4420,10 @@ def _seitlich15(n_):
                 return ((abs(d_) > d_lim_at(s_) - 25 and not c_["flat"]) or c_["way"] in OVR.get("seitlich", []) or n_ in _LINIE_AB) \
                     and c_["way"] not in OVR.get("als_rand", [])
     return False
+def _zus15(n_):
+    """liegt der Knoten auf einem Weg, der zu einem seitlichen Abgang zusammengezogen wurde (RG1, Oensingen 412: der Weg besteht aus
+    zwei Weichenstrassen, die innere blieb als loses Stück liegen)"""
+    return n_ in LAT_CUR and any(c_ == LAT_CUR[n_] and _seitlich15(m_) for m_, c_ in LAT_CUR.items())
 def _xpos_sg(n, s_def, sg):
     if n in LAT_OWN and LAT_OWN[n] != sg["id"] and xs_over.get(n) == LAT_CUT.get(n): return X(SD[n][0])
     return xpos(n, s_def)
@@ -4534,6 +4562,8 @@ for sg in segs:
                 elif gb in LAT_CUR and _seitlich15(gb):
                     xb = xpos(gb, g[-1]["s1"])
                     if ga == LAT_CUR[gb] and ga in diag_dir: xa = xpos(ga, g[0]["s0"])
+            if abs(ya - yb) < 0.5 and all(_zus15(q_) or q_ in LAT_CUR.values() for q_ in (ga, gb)) and (_zus15(ga) or _zus15(gb)):
+                xa, xb, _eben15 = xpos(ga, g[0]["s0"]), xpos(gb, g[-1]["s1"]), True
             if _eben15 or (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
                 d = f"M{xa:.1f},{ya:.1f}H{xb:.1f}"         # R5b: gekürzter Stumpen auf einer Ebene
             elif "anchors" in sg:
@@ -4593,6 +4623,8 @@ for sg in segs:
         _a15, _b15 = _g15[0]["nodes"][0], _g15[-1]["nodes"][-1]
         if abs(xpos(_a15, _g15[0]["s0"]) - xpos(_b15, _g15[-1]["s1"])) < 1.0 and abs(ypos(_a15) - ypos(_b15)) < 0.5 \
                 and _frei15(_g15, X(_g15[0]["s0"]), X(_g15[-1]["s1"]), ypos(_a15), ypos(_b15)): d = ""
+        elif abs(xpos(_a15, _g15[0]["s0"]) - xpos(_b15, _g15[-1]["s1"])) < 1.0 and abs(ypos(_a15) - ypos(_b15)) < 0.5 and _zus15(_a15) and _zus15(_b15): d = ""
+    if d and _g15 and sg is _g15[0] and not sg["flat"] and re.fullmatch(r"M(-?[\d.]+),-?[\d.]+H\1", d): d = ""       # ganz zusammengezogen
     if d: svg_paths[sg["pax"]].append(d); DBG.append((sg["id"], d)); D_ERST.append((sg["id"], d))
     if ARGS.dbg and d and "200.2" in d: print("DRAW", sg["way"], sg["tags"].get("service"), sg["flat"], d[:120])
     edge0 = SD[sg["nodes"][0]][0] <= CFG["s_min"] + 15
@@ -4656,6 +4688,9 @@ for sg in segs:
             up = -1 if out_d > SD[n_out][1] else 1
             if ARGS.dbg: print("R37", sg["way"], len(far) if RU.get("r37", True) and _nb37 else None, _d_sign_check, round(out_d - SD[n_out][1], 2))
             L = 26; ex, ey = xe + dr * L * 0.5, ye + up * L * 0.866
+            _cd = LAT_CUR.get(n_out)          # REGELN 2.6 (RG1, Niederbipp Industrie): Verzweigung auf einer Schräge, die in dieselbe Richtung läuft –
+            if _cd in diag_dir and not sg["pax"] and dr * diag_dir[_cd][0] * up * diag_dir[_cd][1] > 0:      # der Pfeil geht waagrecht weg, sonst läge er auf ihr
+                ex, ey = xe + dr * 14, ye
             svg_paths[False].append(f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}"); D_ID.append(({"data-w": int(sg["way"])}, f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}"))
             ang = math.atan2(ey - ye, ex - xe)
             STUBS.append((ex, ey, ang)); STUB_SRC.append((sg["way"], f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}", (ex, ey, ang)))
@@ -7750,7 +7785,7 @@ TITLE_X = X(pax_mid)
 json.dump(dict(W=W, H=H, s_lo=s_lo, maxlane=maxlane,
                ends=[(sg["id"], X(sg["s0"]), X(sg["s1"]), ypos(sg["nodes"][0]), ypos(sg["nodes"][-1]), sg["cut0"], sg["cut1"], sg["pax"], sg["tags"].get("ref")) for sg in segs if sg["pax"] and (sg["cut0"] or sg["cut1"])]),
           open("meta.json", "w"))
-SIDE = []; SIDE_INFO = []
+SIDE = []; SIDE_INFO = []; SIDE_INNEN = set()
 # Override "seitlich": endet ein anderes Gleis im selben Randknoten (Weiche am Planrand, Kerzers Gleis 3 nach Lyss),
 # bekommt es keinen eigenen Längsabgang; es mündet in den seitlichen Abgang (Regionalvariante Kerzers 27.10.)
 _SEIT_N = {sg["nodes"][-1 if e_ else 0] for sg in segs if sg["way"] in OVR.get("seitlich", []) for e_ in (0, 1) if sg["cut%d" % e_]}
@@ -7791,6 +7826,15 @@ for sg in segs:
             _end_s = (1 if _LINIE_AB_DX[n] > 0 else 0) if n in _LINIE_AB_DX else end     # 2.15: Richtung des Asts längs
             if n in _LINIE_AB_W:                              # 2.15: Abgang beginnt an der Weiche (Ebene der Weiche)
                 _sw = _LINIE_AB_W[n]; x, y = xpos(_sw, SD[_sw][0]), ypos(_sw)
+            # REGELN 2.6 (RG1, Solothurn West 420): die Weichenstrasse beginnt weiter innen als der Planrand – der Abgang schliesst dort
+            # an (vorher eine Lücke zwischen Abgang und Weiche). Nur wenn auf dieser Höhe nichts in der Lücke gezeichnet ist.
+            if not sg["flat"] and n not in _LINIE_AB_W:
+                _dx = 1 if end == 0 else -1
+                _an = [float(v_) for i_, dd_ in DBG if i_ == sg["id"] for v_ in re.findall(r"(-?[\d.]+),%s(?![\d.])" % re.escape(f"{y:.1f}"), dd_)]
+                _alle = [float(v_) for _, dd_ in DBG for v_ in re.findall(r"(?:^|M)(-?[\d.]+),%s(?![\d.])" % re.escape(f"{y:.1f}"), dd_)]
+                if _an and all((v_ - x) * _dx > 2 for v_ in _an + _alle if abs(v_ - x) < 40):
+                    _xn = min(_an, key=lambda v_: abs(v_ - x))
+                    if 2 < abs(_xn - x) < 40: x = _xn; SIDE_INNEN.add(n)
             SIDE.append([x, y, _end_s, _LINIE_AB.get(n, _KNICK_DY.get(n, -1 if d_ > 0 else 1)), sg, n])
         elif n in _SEIT_N: continue
         else:
@@ -8061,7 +8105,7 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
     PORTS.append(dict(kind="side", x=x, y=y, dx=-(1 - 2 * end), dy=dy, ref=exit_ref(sg), town=exit_town(sg, n),
                       bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"], **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
     if not ARGS.bare:
-        x0_ = x if _fil else xpos(n, sg["s1"] if end else sg["s0"])
+        x0_ = x if _fil or n in SIDE_INNEN else xpos(n, sg["s1"] if end else sg["s0"])
         D_ID.append(({"data-w": int(sg["way"])}, f"M{x0_:.1f},{y:.1f}L{x:.1f},{y:.1f}L{x2:.1f},{y2:.1f}"))
         out.append(f'<path d="M{x0_:.1f},{y:.1f}L{x:.1f},{y:.1f}L{x2:.1f},{y2:.1f}" stroke="{black if sg["id"] in GUETER else green}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" stroke-linecap="round" fill="none"/>')
         if sg["id"] in GUETER: out.append(_gueter_pfeil(x2, y2, math.atan2(y2 - y, x2 - x)))
