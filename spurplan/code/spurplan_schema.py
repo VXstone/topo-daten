@@ -5102,11 +5102,22 @@ if RU.get("r45", True):
             else: _parts.append([x["pax"], [(xline(y0_), y0_), (xline(y1_), y1_)]])
         _first = min(range(len(_parts)), key=lambda k: min(p_[0] for p_ in _parts[k][1]))
         _last = max(range(len(_parts)), key=lambda k: max(p_[0] for p_ in _parts[k][1]))
-        _newd = []
+        _newd = []; _flw = {}
         for k_, (px_, pts_) in enumerate(_parts):
             pts_ = sorted(pts_); pts_ = [pts_[0], pts_[-1]]     # Zwischenknoten liegen auf der Geraden: nicht runden
             if k_ == _first and _links not in _ende_ab: pts_ = [(min(xa, xa2 - 7), ya)] + pts_
             if k_ == _last and ({A_, B_} - {_links}).isdisjoint(_ende_ab): pts_ = pts_ + [(max(xb, xb2 + 7), yb)]
+            # REGELN 1.21: das waagrechte Endstück der Kette ist dünn, die Anbindung danach dick: der Wechsel liegt an der Weiche,
+            # nicht erst am Fuss der Schräge (Bern 817895813, 24.12.2026: dicke Schräge begann an einem dünnen Gleis)
+            for e_, r_ in ((0, 1), (len(g) - 1, -1)):
+                if len(g) < 2 or g[e_]["pax"] or id(g[e_ + r_]) not in _neu21 or abs(_ys[e_] - _ys[e_ + 1]) > 0.5: continue
+                _nw = chain[e_ + (1 if r_ == 1 else 0)]; _xw = xpos(_nw, SD[_nw][0]); _yw = ypos(_nw); _xf = xline(_yw)
+                _xe = xpos(chain[e_ + (0 if r_ == 1 else 1)], SD[chain[e_ + (0 if r_ == 1 else 1)]][0])      # äusseres Ende des Endstücks
+                if abs(_xw - _xf) < 14 or (_xe - _xw) * (_xw - _xf) <= 0: continue        # Weiche muss zwischen Endstück und Schräge liegen
+                if _parts[_first if _xe < _xf else _last][0]: continue        # Endstück wird schon dick gezeichnet (Basel West)
+                _flw[e_] = _flw[e_ + r_] = (_xw, _yw)
+                if not px_ and all(abs(p_[1] - _yw) < 0.5 for p_ in pts_): pts_ = [min(pts_, key=lambda p_: abs(p_[0] - _xw) + 1e4 * (abs(p_[0] - _xf) < 0.5)), (_xw, _yw)]
+                elif px_ and any(abs(p_[0] - _xf) < 0.5 and abs(p_[1] - _yw) < 0.5 for p_ in pts_): pts_ = sorted(pts_ + [(_xw, _yw)])
             dd_ = _rund(pts_); svg_paths[px_].append(dd_); _newd.append(dd_)
         d_ = " ".join(_newd)
         DBG[:] = [(i_, q) for i_, q in DBG if i_ not in _ids] + [(i_, d_) for i_ in _ids]
@@ -5120,6 +5131,8 @@ if RU.get("r45", True):
             for _ye in {_ys[0], _ys[-1]} if (i_ == 0 or i_ == len(g) - 1) else ():
                 if (i_ == 0 and abs(_ye - _ys[0]) < 0.5) or (i_ == len(g) - 1 and abs(_ye - _ys[-1]) < 0.5):
                     _q = sorted(_q + [p_ for p_ in ((min(xa, xa2 - 7), ya), (max(xb, xb2 + 7), yb)) if abs(p_[1] - _ye) < 0.5])
+            if i_ in _flw:                      # Endstück bis zur Weiche, Anbindung ab der Weiche (oben)
+                _q = sorted({_flw[i_], *_q}) if x["pax"] else sorted([_flw[i_], min(_q, key=lambda p_: abs(p_[0] - _flw[i_][0]) + 1e4 * (abs(p_[0] - xline(p_[1])) < 0.5))])
             _tl.append((x["id"], "M" + "L".join(f"{u_:.1f},{v_:.1f}" for u_, v_ in _q)))
         R45_TEIL[d_] = _tl
         KX_WAYS = set(KX_WAYS) | {x["way"] for x in g}
@@ -8496,6 +8509,17 @@ if RU.get("osm_ids", True):
                                 if all(math.dist(p_, y_[0]) > 4 for gg_ in _gr for y_ in gg_): neu_ = (p_, u_, None)
                     if neu_ is None: break
                     g_.append(neu_)
+            # REGELN 2.5 (Bern 1047/1065, 24.12.2026): ein Tunnel beginnt je Gleis nur einmal. Zwei gleich gerichtete Klammern
+            # über dieselben Gleise bis 25 px auseinander sind dieselbe Öffnung (Nachbargleise mit eigenen Tunnel-Ways, im Plan
+            # verschoben): es bleibt die mit dem längeren Tunnel-Way
+            _lw = lambda g_: sum(math.dist((a_["lat"] * 111200, a_["lon"] * 76000), (b_["lat"] * 111200, b_["lon"] * 76000))
+                                 for a_, b_ in zip(_AW[g_[0][2]].get("geometry") or [], (_AW[g_[0][2]].get("geometry") or [])[1:]))
+            for g_ in sorted(_gr, key=_lw):
+                for h_ in _gr:
+                    if h_ is g_ or float(g_[0][1] @ h_[0][1]) < 0.94 or abs(float((g_[0][0] - h_[0][0]) @ h_[0][1])) > 25: continue
+                    qn_ = np.array([-h_[0][1][1], h_[0][1][0]]); qh_ = [float((x_[0] - h_[0][0]) @ qn_) for x_ in h_]
+                    if len(g_) > 1 and all(min(qh_) - 2 <= float((x_[0] - h_[0][0]) @ qn_) <= max(qh_) + 2 for x_ in g_):
+                        print(f"Portal doppelt, weggelassen: Tunnel-Way {g_[0][2]} neben {h_[0][2]}"); _gr = [k_ for k_ in _gr if k_ is not g_]; break
             for g_ in _gr:
                 c_, u_ = g_[0][0], g_[0][1]; n_ = np.array([-u_[1], u_[0]])
                 o_ = [float((x_[0] - c_) @ n_) for x_ in g_]; h_ = 1.8 + 4.2
