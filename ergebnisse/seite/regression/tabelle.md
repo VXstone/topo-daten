@@ -10,7 +10,7 @@
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 1 | gleichwertig |  | GG 2 | – | 2026-12-24T13:40 |
 | thun | Bahnhöfe ohne Regionalplan | Archivbeginn (Abnahme 2026-10-15) | 4 | vermutlich besser | G6 2→1, GE 2→0 | GG 2 · GT 1 | – | 2026-12-24T16:12 |
 | olten_hammer | Olten 1 · Knoten Olten | bestätigt 2026-11-07 | 3 | vermutlich besser | VB1 1→0, W56 2→1 (Wunsch-Summe -3) | 0 | 0 | 2026-12-23T10:21 |
-| aarau | Olten 3 · Olten – Aarau | veröffentlicht | 1 | vermutlich besser | VB2 1→0 | GG 5 · GP 1 · **GT 2 (Basis 1)** | HT1 3 | 2026-12-24T15:54 |
+| aarau | Olten 3 · Olten – Aarau | veröffentlicht | 1 | vermutlich besser | VB2 1→0 | GG 5 · GP 1 · **GT 2 (Basis 1)** | HT1 3 | 2026-12-24T16:47 |
 
 Grundprüfung G0 aller Pläne: `ergebnisse/seite/grundpruefung/grundpruefung.md`
 Hauptgleis-Topologie HT aller Pläne mit Netzmodell: `ergebnisse/seite/hauptgleis/hauptgleis.md`
