@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-24 06:51 UTC",
- "code_commit": "e8a2f116ef2a2b25c837300aa7c2fb5cfc8db8c6",
+ "erzeugt": "2026-12-24 10:02 UTC",
+ "code_commit": "3d47f530dc73b5a64d60550ea6611d8a3fcd3145",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -72,7 +72,7 @@
   "zweisimmen": {
    "name": "Zweisimmen",
    "ok": true,
-   "befunde": "Befunde: {'B': 1}",
+   "befunde": "Befunde: {'A': 1, 'B': 2}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -92,7 +92,7 @@
   "montreux": {
    "name": "Montreux",
    "ok": true,
-   "befunde": "Befunde: {'D': 6}",
+   "befunde": "Befunde: {'B': 2, 'D': 6}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 308,
-  "ergebnis": 104,
+  "ausgang": 304,
+  "ergebnis": 114,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -302,15 +302,15 @@
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 7,
-  "ecken": 2
+  "ecken": 3
  },
  "regeln": {
   "G1?": 4,
-  "G2": 17
+  "G2": 15
  },
  "planrand": 0,
  "lage": {
-  "L2": 5,
+  "L2": 6,
   "L3a": 11
  },
  "kennzahlen": {
@@ -321,30 +321,29 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G1?": 4,
-  "regel_G2": 17,
+  "regel_G2": 15,
   "ruhe_treppen": 7,
-  "ruhe_ecken": 2,
+  "ruhe_ecken": 3,
   "planrand": 0,
-  "lage_L2": 5,
+  "lage_L2": 6,
   "lage_L3a": 11
  },
- "unruhe": 152,
+ "unruhe": 162,
  "unruhe_teile": {
   "regel_G1?": 4,
-  "regel_G2": 34,
+  "regel_G2": 30,
   "ruhe_treppen": 56,
-  "ruhe_ecken": 8,
-  "lage_L2": 50
+  "ruhe_ecken": 12,
+  "lage_L2": 60
  },
  "vergleich": {
   "status": "besser",
   "schlechter": {},
   "besser": {
-   "lage_L2": -29,
+   "lage_L2": -28,
    "lage_L3": -7,
-   "regel_G2": -6,
+   "regel_G2": -8,
    "regel_G6": -3,
-   "ruhe_ecken": -1,
    "ruhe_treppen": -3,
    "topo_T6": -3
   },
@@ -353,7 +352,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 152,
+  "unruhe": 162,
   "unruhe_basis": 781
  }
 }
