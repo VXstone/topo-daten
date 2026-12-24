@@ -1464,7 +1464,8 @@ def _abgang_ohne_stummel(n_, a_, pe, q):
     ms = [m_ for m_ in re.finditer(r"M(-?[\d.]+),(-?[\d.]+)H(-?[\d.]+)(?=[\sM\"])", body) if abs(float(m_.group(2)) - yp) < 0.8 and abs(float(m_.group(3)) - xp) < 0.8]
     if len(ms) != 1: return None
     x0 = float(ms[0].group(1)); sg = 1.0 if xp > x0 else -1.0; kurz = 5.5 / S          # so weit reicht die Ausrundung ins Gleis zurück
-    if abs(xp - x0) < kurz + 1: return None
+    if abs(xp - x0) < 5: return None
+    kurz = min(kurz, abs(xp - x0) - 1)      # Weiche kurz vor dem Anschluss (24.12.2026, Montreux): die Rundung beginnt auf dem Gleis davor
     m = rotv(np.array([sg, 0.0]), r_); u = np.asarray(q, float) - pe; lu = np.linalg.norm(u)
     v = np.asarray(a_["v"], float); v = v / (np.linalg.norm(v) or 1)
     if lu < 4 * CFG["R"]: return None
