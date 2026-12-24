@@ -240,6 +240,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: wird ein Knotenplan breiter, kann der erste Bahnhof danach im Regionalplan um einen Gleisabstand kippen (Saalsporthalle, 2 Haken T6). Seit heute entscheidet der Abgang, nicht der Rundungsrest (REGELN 4.5). Die Zählung je Bahnhof zeigt das nicht, darum immer die Regionen rechnen.
 - Aus der Inventur: 3d6h, e006, 64hb, wvrp, 8pv2, e068, b3j5, cq8y, qdtv. Offen zur Bestätigung durch Daniel: Unterführungen Rothrist (e013, e020, chat01dez-a) und Aarau West (e066), sie sind mit Portalen gezeichnet.
 
+### 24.12.2026 – Nachbessern nach v230, Rückmeldung Daniel 06:13 (Code 3cc42e87; ergebnisse 5c28016a, Seite v231 am 24.12. 09:46)
+- REGELN 1.7, 1.14, 1.30, 3.6, 4.12: Stumpen in Bern und Aarau enden gerade, Cornaux ohne Knubbel, Zweisimmen sechs und Montreux ein kurzes Gleis ganz gezeichnet, Montreux 121 bleibt ohne Knick. Schilder weichen nicht mehr auf Gleise aus (die Prüfung im Code lief vorher leer; sichtbar in Montreux 121, Solothurn 415).
+- Urteil: neu falsch 0, behoben Bern HT4. Sperren SP2 Montreux/Zweisimmen/Region MOB: Linie 120 steigt in Zweisimmen in drei Stufen zu Gl. 6, ein Depotpfeil mehr in Montreux; Daniel vor der Freigabe gesagt, Freigabe 24.12. 09:46 (Karte). SP3 Olten wie bisher.
+- Pins u13h, 6dso «behoben» v231.
+- Bewusst Pfeil geblieben: Montreux Depot und Verbindungsgleis 82 m (ausgezeichnet wurde der Plan unlesbar).
+
 ### 24.12.2026 – T0 Chat 19: Lose Enden, Rest Ursache A ausserhalb Basel/Bern (Code 813c7e26; ergebnisse 53cfbf51, Seite v230 am 24.12. 06:12)
 - REGELN 1.14, 1.30, 2.5, 2.12: Zweisimmen Gl. 6/7 an die MOB angeschlossen, Lenk beide Verbindungen wie OSM, Chamby 114 und Giesshübel 713 ohne doppelten Pfeil, Selfranga Pfeil, Les Avants Prellbock am Gleisende, Cornaux Überstand weg, Giesshübel Depot mit Prellböcken/Pfeil. Aarau, Bern, Basel: Stumpen statt Pfeil auf das Nachbargleis.
 - Urteil: offen 123 → 103, behoben 20, neu falsch 0. Sperren: SP3 Olten wie bisher; neu SP2 Giesshübel HT1 0 → 1 (Weiche 1263316902, 339/224): die Linien an der Stelle sind gleich wie v229, vermutlich ordnet die Prüfung nach dem Wegfall einer falschen Kreuzung (GS 3 → 2) anders zu, nicht bis ins Letzte nachgewiesen. Freigabe Daniel 24.12. 06:12 (Karte, Cornaux abgenommen).
