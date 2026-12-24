@@ -76,7 +76,7 @@ Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json`
 6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0; 23.12.: RG1, RG2 nach L1,
 dann BB1; T0 zählt ohne Basel und Bern).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
-V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.).
+V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.), F4 (24.12.).
 
 - [x] **P0 Pilot SAT-Layout** (Daniel 6.12.; erledigt 8.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout»).
 - [x] **P0T2 Pilot Test 2: Region Baden–Limmattal** (Daniel 8.12.; erledigt 9.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout» Abschnitt «Test 2»).
@@ -107,8 +107,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   GF-Befunde (Gleissprung oder Strecken-ID falsch – IDEEN_REVIEW «Strecken-IDs nach Linie»). Fertig nur, wenn die Inventur ohne Basel und Bern (→ BB1, Daniel 23.12.) leer oder jede
   Stelle bestätigte Ausnahme ist. Einstieg: «Weiter mit UEBERGABE.md – Schritt T0: Inventur abbauen, Fehlerart Kreuzungen, mit Artefakt
   und Repo schreibend».
-- [ ] **F4 Parallel bleibt parallel überall (REGELN 2.7)** – Prüfung über die ganze Länge (Giesshübel–Selnau qzk1, Sagliains, Olten), ein
-  Codeweg für Bahnhofplan, Stummel und Regionalstrecke. Nach T0.
 - [ ] **L1 Achsen-Gerüst für alle Regionalpläne** (Daniel 27.11.: «keine Einzelbasteleien»). Reihenfolge im Code: (1) Topologie/HT –
   (2) Bahnhofpläne/Ports (REGELN 4.11) – (3) Achsen: durchgehende Strecken als lange Geraden, Richtung aus Geografie gerundet, Geografie nur
   Reihenfolge/Seite – (4) Drehung aus der Achse – (5) Position auf der Achse – (6) Zeichnen fährt nur Achsen nach – (7) Prüfen mit G0/HT,
@@ -232,11 +230,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – F4: Parallel bleibt parallel überall
+### 24.12.2026 – F4: Parallel bleibt parallel überall (Freigabe Daniel 24.12. 19:22, Seite v239, ergebnisse 7f7d77a5)
+- Urteil v239: offen 34, neu falsch 0. Sperren: SP2 Aarau GG 5 → 6 (deckend, unsichtbar), Region Vereina GT 0 → 1 (Schräge bei Sagliains, im Bild richtig), Sagliains HT1 1 → 2 (Daniel gezeigt), SP3 Olten wie bisher.
 - Neue Prüfung `parallel_pruefung.py` misst REGELN 2.7 über die ganze Gleislänge, für Bahnhofplan, Stummel und Regionalplan gleich (Bericht im Workflow seite, Selbsttest). v238 hatte 9 Stellen, jetzt 0.
-- Behoben: Olten Nord (Handlinie, Pin f3mp), Olten–Olten Ost, Däniken–Schönenwerd, Selfranga, Sagliains, Solothurn 415/421 (REGELN 2.7).
+- Behoben: Olten Nord (Handlinie, Pin f3mp), Konolfingen Gl. 3/4 (Pin 8tp8), Olten–Olten Ost, Däniken–Schönenwerd, Selfranga, Sagliains, Solothurn 415/421 (REGELN 2.7).
 - Aarau: Gl. 6 liegt neben Gl. 5, die leere Ebene dazwischen ist weg (Pin f57n, REGELN 1.4 `_verbindungsebene`). Eine gemeinsame Portalklammer statt zwei (REGELN 2.5). Der Abgang Lenzburg bleibt gerade (netz_lage: Abgang bis 3 Gleisabstände neben der Anschlusslinie).
-- Verglichen: 142 Bahnhöfe, anders sind Aarau, Olten, Konolfingen, Solothurn, Selfranga, Sagliains; keiner abgenommen. Neuchâtel, MOB, SZU, Basel, Bern unverändert.
+- Verglichen: 142 Bahnhöfe, anders sind Aarau, Olten, Konolfingen, Solothurn, Selfranga, Sagliains; keiner abgenommen. Neuchâtel, MOB, Basel, Bern unverändert; Region SZU nur ein Linienstummel am unteren Rand senkrecht statt schräg. Pin czbp (Aarau, Abstand von Gl. 1 nach oben) bleibt offen.
 - Dagegen: alte Prüfung Sagliains HT1 1 → 2 (zwei Weichen auf Gl. 4 liegen 3 px auseinander, im Bild richtig). `spurplan_check.py` Prüfung A kennt jetzt Weichen, die samt Schräge gerückt sind.
 - Versucht und verworfen: Ebene sparen in Bern (loses Ende) und Montbovon (Platz für den Perron).
 
