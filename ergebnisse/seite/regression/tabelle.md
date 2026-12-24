@@ -1,4 +1,4 @@
-30 Pläne, 20 geändert: 5 Topologie offen, 6 Fehler? Topologie, 2 schlechter?, 1 falsch, 2 vermutlich besser, 4 gleichwertig
+30 Pläne, 21 geändert: 5 Topologie offen, 6 Fehler? Topologie, 2 schlechter?, 5 gleichwertig, 1 falsch, 2 vermutlich besser
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
@@ -6,7 +6,7 @@
 | region_mob | Region | veröffentlicht | 37 | Fehler? Topologie | GG 4→6 | GS 1 · **GG 6 (Basis 3)** · GP 3 · **GT 2 (Basis 0)** | 0 | 2026-12-24T11:26 |
 | bern | Grosse Knoten | veröffentlicht | 12 | Fehler? Topologie | G6 6→7, VA1 10→9, VA2 2→1, VB1 12→13, VB2 15→16, VD1 29→28, W53 4→5 (Wunsch-Summe +6) | GS 11 · **GG 32 (Basis 25)** · GP 5 · GW 1 · GT 1 · GE 2 | **HT1 11 (Basis 0)** · **HT2 8 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 11 (Basis 0)** | 2026-12-24T11:26 |
 | konolfingen | Bahnhöfe ohne Regionalplan | veröffentlicht | 7 | Fehler? Topologie | G7 0→1 | GG 2 · **GT 1 (Basis 0)** | HT5 2 | 2026-12-24T11:26 |
-| aarau | Olten 3 · Olten – Aarau | veröffentlicht | 2 | Fehler? Topologie | G2 1→2, GG 7→6, T7 1→3, VB1 5→4, VD1 8→9, W53 0→1 (Wunsch-Summe +22) | GG 6 · GP 1 · **GT 2 (Basis 1)** | HT1 3 · HT4 1 | 2026-12-24T11:26 |
+| aarau | Olten 3 · Olten – Aarau | veröffentlicht | 3 | Fehler? Topologie | G2 1→2, GG 7→6, T7 1→3, VB1 5→4, VD1 8→9, W53 0→1 (Wunsch-Summe +22) | GG 6 · GP 1 · **GT 2 (Basis 1)** | HT1 3 · HT4 1 | 2026-12-24T11:26 |
 | mob__montreux | MOB · Bahnhöfe | veröffentlicht | 2 | Fehler? Topologie | GG 0→2 | GG 2 · **GP 3 (Basis 1)** | 0 | 2026-12-24T11:26 |
 | mob__zweisimmen | MOB · Bahnhöfe | veröffentlicht | 2 | Fehler? Topologie | VC1 0→1 | **GG 6 (Basis 1)** · **GT 2 (Basis 0)** | HT2 1 | 2026-12-24T11:26 |
 | region_ne | Region | veröffentlicht | 13 | Topologie offen: 2 | Zahlen: vermutlich besser; G2 33→31 | GG 2 · GQ 1 | 0 | 2026-12-24T11:26 |
@@ -19,6 +19,7 @@
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 8 | gleichwertig |  | GG 1 | HT1 1 | 2026-12-22T19:34 |
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | Archivbeginn (Abnahme 2026-10-29) | 1 | gleichwertig |  | GT 1 | HT1 1 · HT2 1 · HT5 5 | 2026-12-23T22:25 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-08 | 1 | gleichwertig |  | GG 1 · GT 1 | 0 | 2026-12-24T11:26 |
+| wirkung | Werkzeugkasten | veröffentlicht | 8 | gleichwertig |  |  | – | 2026-12-24T05:25 |
 | vereina__klosters_platz | Vereina · Bahnhöfe | veröffentlicht | 1 | gleichwertig |  | GG 4 | HT1 3 · HT5 1 | 2026-12-24T11:26 |
 | olten_hammer | Olten 1 · Knoten Olten | bestätigt 2026-11-07 | 3 | vermutlich besser | VB1 1→0, W56 2→1 (Wunsch-Summe -3) | 0 | 0 | 2026-12-23T10:21 |
 | mob__chamby | MOB · Bahnhöfe | veröffentlicht | 2 | vermutlich besser | T7 0→1, VB2 1→0, W53 0→1 (Wunsch-Summe +14) | GG 1 | 0 | 2026-12-24T11:26 |

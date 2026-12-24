@@ -1,14 +1,14 @@
 {
- "erzeugt": "2026-12-24 11:47 UTC",
+ "erzeugt": "2026-12-24 12:24 UTC",
  "plaene": 30,
- "geaendert": 20,
+ "geaendert": 21,
  "einordnung": {
   "Topologie offen": 5,
   "Fehler? Topologie": 6,
   "schlechter?": 2,
+  "gleichwertig": 5,
   "falsch": 1,
-  "vermutlich besser": 2,
-  "gleichwertig": 4
+  "vermutlich besser": 2
  },
  "zeilen": [
   {
@@ -177,7 +177,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 0
   },
   {
@@ -186,7 +186,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 0
   },
   {
@@ -195,7 +195,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 0
   },
   {
@@ -205,7 +205,20 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "e83dcf0",
-   "stellen": 0
+   "stellen": 8,
+   "letzte_aenderung": "2026-12-24T05:25",
+   "einordnung": "gleichwertig",
+   "delta": "",
+   "alt": {
+    "T7": 0,
+    "W53": 0,
+    "W59": 0
+   },
+   "neu": {
+    "T7": 0,
+    "W53": 0,
+    "W59": 0
+   }
   },
   {
    "key": "basel",
@@ -321,7 +334,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 0
   },
   {
@@ -399,7 +412,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": false,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 2,
    "letzte_aenderung": "2026-12-24T11:26",
    "einordnung": "Topologie offen: 1",
@@ -443,7 +456,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 3,
    "letzte_aenderung": "2026-12-23T10:21",
    "einordnung": "vermutlich besser",
@@ -468,7 +481,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 1,
    "letzte_aenderung": "2026-12-23T22:25",
    "einordnung": "gleichwertig",
@@ -502,7 +515,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 8,
    "letzte_aenderung": "2026-12-22T19:34",
    "einordnung": "gleichwertig",
@@ -533,7 +546,7 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "ed4c537",
-   "stellen": 2,
+   "stellen": 3,
    "letzte_aenderung": "2026-12-24T11:26",
    "einordnung": "Fehler? Topologie",
    "delta": "G2 1→2, GG 7→6, T7 1→3, VB1 5→4, VD1 8→9, W53 0→1 (Wunsch-Summe +22)",
@@ -568,7 +581,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 6,
    "letzte_aenderung": "2026-12-24T11:26",
    "einordnung": "schlechter?",
@@ -598,7 +611,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 0
   },
   {
@@ -607,7 +620,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 1,
    "letzte_aenderung": "2026-12-24T11:26",
    "einordnung": "gleichwertig",
@@ -639,7 +652,7 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "d070388",
+   "basis_commit": "5a61bfc",
    "stellen": 0,
    "letzte_aenderung": "2026-12-23T14:22",
    "einordnung": "gleichwertig",
