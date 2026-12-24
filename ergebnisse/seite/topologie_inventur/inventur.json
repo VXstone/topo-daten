@@ -1,25 +1,23 @@
 {
- "offen": 36,
- "ausnahmen": 1,
+ "offen": 35,
+ "ausnahmen": 2,
  "je_art": {
   "lose Enden": 3,
   "Kreuzungen": 20,
   "Gleis auf Gleis": 3,
-  "Fahrwege wie OSM": 10
+  "Fahrwege wie OSM": 9
  },
  "je_regel": {
   "GE": 3,
   "GS": 20,
   "GGk": 3,
   "HT2": 8,
-  "HT4": 1,
-  "Pin": 1
+  "HT4": 1
  },
  "je_plan": {
   "basel": 24,
   "bern": 10,
-  "region": 1,
-  "olten": 1
+  "region": 1
  },
  "zeilen": [
   {
@@ -342,7 +340,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 26
+   "nr": 25
   },
   {
    "schluessel": "basel:HT2:1099:382",
@@ -358,7 +356,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 29
+   "nr": 28
   },
   {
    "schluessel": "basel:HT2:1044:478",
@@ -374,7 +372,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 28
+   "nr": 27
   },
   {
    "schluessel": "basel:HT2:934:533",
@@ -390,7 +388,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 27
+   "nr": 26
   },
   {
    "schluessel": "basel:HT2:2111:381",
@@ -406,7 +404,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 30
+   "nr": 29
   },
   {
    "schluessel": "bern:GGk:1271:134",
@@ -448,7 +446,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 31
+   "nr": 30
   },
   {
    "schluessel": "bern:HT2:807:132",
@@ -464,7 +462,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 32
+   "nr": 31
   },
   {
    "schluessel": "bern:HT2:824:206",
@@ -480,7 +478,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 33
+   "nr": 32
   },
   {
    "schluessel": "region:HT4:-16:-191",
@@ -496,7 +494,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 34
+   "nr": 33
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -528,8 +526,9 @@
    "x": 864.0,
    "y": 302.0,
    "pin": "e065",
-   "status": "offen",
-   "nr": 25
+   "status": "ausnahme",
+   "ausnahme": "Olten: Pfeil 864/302 statt der drei Abstellgleise Gl. 60–62 (50062930, 50062929, 313260121); neben Handlinien mit festen Ebenen bleibt der Pfeil (REGELN 3.6), bis die Handlinien dort weg sind",
+   "nr": 34
   }
  ]
 }

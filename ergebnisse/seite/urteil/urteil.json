@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 35 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 2; Sperre SP: 1 (SP3 olten)",
- "seit": "29d95ad7",
+ "zusammenfassung": "Topologie offen 34 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 1 (SP3 olten)",
+ "seit": "c73444e3",
  "geeicht": [
   "GE",
   "GGk",
@@ -39,16 +39,11 @@
    "offen": 0,
    "ungeeicht": 1,
    "falsch": 0
-  },
-  "olten": {
-   "offen": 1,
-   "ungeeicht": 0,
-   "falsch": 0
   }
  },
  "abgenommen": {},
  "plan_geaendert": {
-  "aarau": true,
+  "aarau": false,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -62,7 +57,7 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
+  "region": false,
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
@@ -82,23 +77,13 @@
  "neu_pins": [],
  "behoben": [
   {
-   "schluessel": "pin:chat01dez-c",
-   "plan": "region",
+   "schluessel": "pin:e065",
+   "plan": "olten",
    "regel": "Pin",
    "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel chat: Hägendorf: im Regionalplan als Halt mit zwei Seitenperrons gezeichnet, in OSM Mittelperron Gl. 3/4 (railway=station); die Abstellanlage/Anschlüsse nur als ein Stummel – braucht ei",
-   "x": -1250.0,
-   "y": 490.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:chat02dez-a",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel chat: Rothrist West Richtung Bern: Linie 400 doppelt – die Strecke Rothrist–Abzweig #31 hat im Netz 4 Gleise (2×450 + 2×400), gezeichnet nur die 2 Gleise der 450 (Planrand); die 400 (Gl",
-   "x": -1238.0,
-   "y": 985.0,
+   "text": "Hinweis Daniel e065: Olten: Pfeil auf Nebengleis (Eichung T0b, HT2)",
+   "x": 864.0,
+   "y": 302.0,
    "bahnhof": null
   }
  ],
