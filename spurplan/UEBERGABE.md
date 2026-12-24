@@ -232,6 +232,14 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
+### 24.12.2026 – T0 Chat 19: Lose Enden, Rest Ursache A ausserhalb Basel/Bern (Code 813c7e26; ergebnisse 53cfbf51, Seite v230 am 24.12. 06:12)
+- REGELN 1.14, 1.30, 2.5, 2.12: Zweisimmen Gl. 6/7 an die MOB angeschlossen, Lenk beide Verbindungen wie OSM, Chamby 114 und Giesshübel 713 ohne doppelten Pfeil, Selfranga Pfeil, Les Avants Prellbock am Gleisende, Cornaux Überstand weg, Giesshübel Depot mit Prellböcken/Pfeil. Aarau, Bern, Basel: Stumpen statt Pfeil auf das Nachbargleis.
+- Urteil: offen 123 → 103, behoben 20, neu falsch 0. Sperren: SP3 Olten wie bisher; neu SP2 Giesshübel HT1 0 → 1 (Weiche 1263316902, 339/224): die Linien an der Stelle sind gleich wie v229, vermutlich ordnet die Prüfung nach dem Wegfall einer falschen Kreuzung (GS 3 → 2) anders zu, nicht bis ins Letzte nachgewiesen. Freigabe Daniel 24.12. 06:12 (Karte, Cornaux abgenommen).
+- Prüfstand rot ist alt: G0 meldet lose Enden in sieben Testplänen `osm_ab30_*`, gleich seit 23.12. 10:18.
+- Pins iygx, f5qw, l2xy, lotw, q31m «behoben» v230; u13h bleibt offen (Stumpen braun, Prellbock schwarz). e045 und gd0v aus der Inventur, fuyq neu bei «Fahrwege wie OSM».
+- Falle: ein Schalter, der überall neu gilt (`pfeil_aussen`), nahm in Bern einen Anschluss weg, weil Regel 47 die Stumpen nicht kannte. Nur das Bild gegen die Seite zeigte es. Reste: IDEEN_REVIEW «Reste aus T0 lose Enden A».
+- Nächster Teil: Kreuzungen (Inventur 41, davon Pins 11), eigener Chat.
+
 ### 23.12.2026 – T0 Chat 18: Lose Enden, Ursache D (Meterspur) (Code 4a2448a, 412d785, 9b989b0; ergebnisse 9955cc8c, Seite v229 am 23.12. 22:12)
 - Meterspur ohne «bezug» im Override kommt aus der Topologie (REGELN 2.12, `_ms_netz`): Bern RBS mit Gl. 21–24, allen Weichen und Prellböcken; Solothurn Gl. 9/10 beidseits verbunden, 9 liegt nach OSM oben; asm nach links. Handangaben `bezug`/`ebenen` gelöscht. Ins (`bezug`) byte-gleich.
 - Solothurn RBS: 30 OSM-Gleisstücke (yard) fehlten in `solothurn_meter.json` (Hinweis Daniel 23.12. 21:00), nachgetragen; Depot als drei Pfeile.
