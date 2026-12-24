@@ -105,6 +105,7 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **Werkstatt-Ausschnitte mit Perrons und Nummern** (T0 Chat 13, 22.12.): Olten (`olten.json` ohne Eintrag in `osm_bbox`) und die NE-Ausschnitte haben keine oder nur einzelne Perrons/Gleisnummern;
   mit frischem Ausschnitt und `gleisnummern.json` (Release `vorbereitung`) könnten die Hand-Perrons in Olten, Ins, Auvernier, Colombier, Corcelles, Cornaux, Marin, Chambrelien wegfallen (REGELN 1.17/1.20).
 - **Gleisnummern der MOB** (T0 Chat 14, 23.12.): Chamby, Glion, Jaman, Rochers-de-Naye zeigen «?» (REGELN 1.20), weil OSM und SBB-Kanten nichts haben. Quelle suchen (atlas «traffic point»: Haltekanten aller Bahnen) oder Daniel nennt sie. Lenk: zwei Gleise am Perron, nur eines davon ist im Plan ein durchgehendes Gleis, darum noch kein «?».
+- **Olten Gl. 60–62 auszeichnen** (T0, 24.12., Ausnahme e065): der Pfeil 864/302 bleibt, bis die Handlinien dort weg sind; dann nach REGELN 3.6 auszeichnen und die Ausnahme löschen.
 - **Olten mit OSM-Perrons** (T0 Chat 14, 23.12.): liegen die Perrons im Ausschnitt, rücken am Westkopf zwei Gleise eine Ebene (`randstueck_lokal`), die 59 Handlinien gehen nicht mit und der Spurwechsel 4–7 endet lose. Erst mit «Olten Nord ohne Hand-Override» lösbar.
 - **Randknoten am Planfenster** (H1g Hägendorf, 2.12.): Streckengleis-Way ohne Knoten bis hinter den Planrand fällt weg; heute je Bahnhof
   über das Fenster (`hagendorf_override.json` `s_max_fix`). Allgemeiner Randknoten änderte 8 abgenommene Pläne Olten – nicht umgesetzt.

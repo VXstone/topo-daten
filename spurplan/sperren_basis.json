@@ -18,6 +18,13 @@
    },
    "daniel": "17.12.2026 08:23 (Basel/Bern aus dem Code: ja), 17.12.2026 ~10:45 (Basis-Eintrag: ja)",
    "anlass": "Basel und Bern neu aus dem Code (T0 Chat 2): Repo-Bahnhöfe ohne Layout-Overrides; Bern nur Meterspur-Datei RBS (meterspur, meterspur_cfg) wie Solothurn"
+  },
+  {
+   "feld": "ausnahmen.topologie",
+   "von": 1,
+   "auf": 2,
+   "daniel": "24.12.2026 18:05 (Karte «Ja, vorerst lassen»: wird als deine Ausnahme notiert)",
+   "anlass": "Olten e065, Pfeil 864/302 bei Gl. 60–62 neben Handlinien (T0 Chat 23f)"
   }
  ],
  "schalter_ohne_regel": [
@@ -224,7 +231,7 @@
  },
  "ausnahmen": {
   "hauptgleis": 1,
-  "topologie": 1,
+  "topologie": 2,
   "osm": 0
  },
  "handlinien_gezeichnet": {

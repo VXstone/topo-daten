@@ -236,7 +236,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Urteil v238: offen 35 (Basel 24, Bern 10, Olten 1 = e065), neu falsch 0; Sperre nur SP3 Olten wie bisher, Prüfstand mit denselben sieben Meldungen ab30/region GE.
 - Der Stumpen 197776082/1069712061 reichte in das Gleis 34243285 hinein, das von unten auf dieselbe Ebene kommt. Er endet jetzt 8 px davor (REGELN 2.10, `_stumpf_vor_schnitt`, kein Schalter).
 - Verglichen: 141 Bahnhöfe, nur Aarau ändert sich, nur an dieser Stelle; Regionalplan Olten ebenso, Topologie- und Lageprüfung gleich. Zeile 0pgr gelöst.
-- Danach bleibt in T0 ausserhalb Basel/Bern nur e065 (Olten, Pfeil neben Handlinien, bleibt vorerst).
+- **T0 abgeschlossen** (Karte Daniel 24.12. 18:05 «Ja, vorerst lassen»): e065 (Olten, Pfeil neben Handlinien) steht als Ausnahme in `topologie_ausnahmen.json` (REGELN 3.6), der Rest von Basel/Bern gehört zu BB1. Kennzahlen: Handlinien 147, Override-Schlüssel 333 (6.12.: 372). Nächster Schritt: F4.
 
 ### 24.12.2026 – T0 Chat 23e: Thun zwei lose Enden (Daniel 24.12. 16:50 «Beide Thun Fragen ja»; Seite v237 am 24.12. 17:19, ergebnisse 29d95ad7)
 - Pin clt0thun778: Stumpen nach der DKW (Knoten 3886990647) bleibt kurz und hat einen Prellbock-Punkt.
