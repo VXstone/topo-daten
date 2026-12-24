@@ -15,7 +15,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1238/576 verlängert 10 px; 67736429 bei 1225/594 gekürzt 14 px; 448160780 bei 1450/271 gekürzt 9 px; 1115503300 bei 1246/600 gekürzt 7 px; 1208205263 bei 492/744 Pfeil; 448160780 bei 1454/278 verlängert 2 px
-G6: 5 Überstand(e) vor Ausrundung gekürzt
+G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 3 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (947,194)
 T4 automatisch: Way 64778516 über 1 Gleis(e) bei (1386,159)
@@ -45,7 +45,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1044/576 gekürzt 76 px; 67736429 bei 1026/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
-G6: 5 Überstand(e) vor Ausrundung gekürzt
+G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (837,194)
 T4 automatisch: Way 65599840 über 1 Gleis(e) bei (668,182)
@@ -71,7 +71,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
-G6: 5 Überstand(e) vor Ausrundung gekürzt
+G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (818,194)
 T4 automatisch: Way 65596803 über 2 Gleis(e) bei (777,158)
@@ -128,7 +128,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1612 
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
-G6: 5 Überstand(e) vor Ausrundung gekürzt
+G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (818,194)
 T4 automatisch: Way 65596803 über 2 Gleis(e) bei (777,158)
