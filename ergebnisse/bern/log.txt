@@ -30,7 +30,7 @@ T4 automatisch: Way 1349798014 über 2 Gleis(e) bei (1317,504)
 Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 1234,254
 Portal an OSM-Stelle: Tunnel-Way 67736425 (3 Gleis/e) bei 1244,254
 Portal an OSM-Stelle: Tunnel-Way 67736432 (2 Gleis/e) bei 1243,158
-Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1199,206
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1221,184
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1234,208
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 1083,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 897,720
@@ -49,6 +49,7 @@ R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randst
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
 REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1043 -> 1085)
 REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1044/576 gekürzt 76 px; 67736429 bei 1026/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
+REGELN 2.4 Flucht wie DKW versetzt: 1287/158 samt Weiche um 15 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (837,194)
@@ -77,6 +78,7 @@ R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randst
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
 REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1025 -> 1068)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
+REGELN 2.4 Flucht wie DKW versetzt: 1270/158 samt Weiche um 15 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (818,194)
@@ -88,7 +90,7 @@ Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1092,110
 Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1068,110
 Portal an OSM-Stelle: Tunnel-Way 67736425 (1 Gleis/e) bei 1025,254
 Portal an OSM-Stelle: Tunnel-Way 67736432 (2 Gleis/e) bei 1040,158
-Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 998,206
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1018,184
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1065,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 922,720
@@ -140,6 +142,7 @@ R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randst
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
 REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1025 -> 1068)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
+REGELN 2.4 Flucht wie DKW versetzt: 1270/158 samt Weiche um 15 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (818,194)
@@ -148,7 +151,7 @@ T4 automatisch: Way 380132131 über 1 Gleis(e) bei (713,182)
 Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1092,110
 Portal an OSM-Stelle: Tunnel-Way 64778484 (1 Gleis/e) bei 1068,110
 Portal an OSM-Stelle: Tunnel-Way 67736432 (2 Gleis/e) bei 1040,158
-Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 998,206
+Portal an OSM-Stelle: Tunnel-Way 67736432 (1 Gleis/e) bei 1018,184
 Portal an OSM-Stelle: Tunnel-Way 67736438 (1 Gleis/e) bei 1030,209
 Portal an OSM-Stelle: Tunnel-Way 67736438 (3 Gleis/e) bei 1065,230
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 922,720
@@ -194,7 +197,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 4
    x1144 y504  36°
    x1207 y672  60°
 
-Netzprüfung bern: {'A1': 1, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 8}; Durchfahrgleise 19
+Netzprüfung bern: {'A1': 1, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 6}; Durchfahrgleise 19
   T10  x=882.8 y=110.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 52284742)
   T10  x=503.2 y=503.6  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 248 m Nebengleis, service=siding) schwarz gezeichnet  (way 64778452)
   T10  x=803.9 y=122.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 65596799)
@@ -204,9 +207,7 @@ Netzprüfung bern: {'A1': 1, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 8}; Durchfahrgle
   D11  x=891.8 y=206.0  Gleisnummer 10 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=None y=None  OSM-Perron ref 49 hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref 50 hat keine gleichnamige Gleisnummer im Plan
-  W2   x=647.3 y=443.6  S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)
   W2   x=1396.9 y=402.8  S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)
-  W2   x=1709.7 y=218.0  S-Kurve in der Mitte unter 90° (steiler oder flacher als 60°)
   W2   x=1234.4 y=194.0  S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)
   W2   x=1013.1 y=378.8  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
   W2   x=1958.6 y=378.8  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)

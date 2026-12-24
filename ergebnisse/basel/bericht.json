@@ -55,27 +55,6 @@
    "text": "Weiche ohne Ausrundung (60°)"
   },
   {
-   "regel": "G6",
-   "x": 1762.8,
-   "y": 429.2,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 136° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 1761.8,
-   "y": 429.2,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 136° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 1762.8,
-   "y": 453.2,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 44° zusammen (Knubbel)"
-  },
-  {
    "regel": "G7",
    "x": 2112.8,
    "y": 381.2,
@@ -158,12 +137,6 @@
   },
   {
    "regel": "W2",
-   "x": 1762.3,
-   "y": 441.2,
-   "text": "S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
    "x": 2025.5,
    "y": 261.2,
    "text": "S-Kurve in der Mitte unter 105° (steiler oder flacher als 60°)"
@@ -179,6 +152,12 @@
    "x": 1714.1,
    "y": 427.2,
    "text": "Gleisstück unter 138° (nur 0° und 60° erlaubt)"
+  },
+  {
+   "regel": "F7",
+   "x": 1701.8,
+   "y": 424.8,
+   "text": "Zwischengerade 48 px im Spurwechsel ohne Perron und Nummer (eine Diagonale)"
   },
   {
    "regel": "A1",
@@ -251,12 +230,12 @@
   "topo_E": 0,
   "topo_F": 2,
   "regel_G2": 3,
-  "regel_G6": 3,
   "regel_G7": 3,
   "regel_G8": 1,
   "netz_T10": 1,
   "netz_D11": 7,
-  "netz_W2": 4,
+  "netz_W2": 3,
+  "netz_F7": 1,
   "netz_A1": 4,
   "boegen_pax": 76,
   "boegen_alle": 195,

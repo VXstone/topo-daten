@@ -11,7 +11,7 @@
   "9/10 Mittelperron 369.0 [2228, 2159] → 1952 2236 OSM-Perron",
   "geschrieben bern_override.json"
  ],
- "topologie": "{'A': 1, 'B': 40, 'C': 3, 'D': 1, 'F': 3}",
+ "topologie": "{'A': 2, 'B': 40, 'C': 3, 'D': 1, 'F': 3}",
  "verbindungen_abweichungen": 6,
  "verbindungen": [
   "Gleis 13 West OSM 1 / Plan 0  ABWEICHUNG",
@@ -58,48 +58,6 @@
    "y": 132.9,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (27°)"
-  },
-  {
-   "regel": "G6",
-   "x": 646.8,
-   "y": 431.6,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 136° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 647.8,
-   "y": 455.6,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 44° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 1710.2,
-   "y": 278.0,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 102° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 1709.2,
-   "y": 278.0,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 102° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 1710.2,
-   "y": 158.0,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 78° zusammen (Knubbel)"
-  },
-  {
-   "regel": "G6",
-   "x": 647.8,
-   "y": 431.6,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 136° zusammen (Knubbel)"
   },
   {
    "regel": "G7",
@@ -192,21 +150,9 @@
   },
   {
    "regel": "W2",
-   "x": 647.3,
-   "y": 443.6,
-   "text": "S-Kurve in der Mitte unter 89° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
    "x": 1396.9,
    "y": 402.8,
    "text": "S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
-   "x": 1709.7,
-   "y": 218.0,
-   "text": "S-Kurve in der Mitte unter 90° (steiler oder flacher als 60°)"
   },
   {
    "regel": "W2",
@@ -272,23 +218,22 @@
   }
  ],
  "qualitaet": {
-  "topo_A": 1,
+  "topo_A": 2,
   "topo_B": 40,
   "topo_C": 3,
   "topo_D": 1,
   "topo_E": 0,
   "topo_F": 3,
   "regel_G2": 4,
-  "regel_G6": 6,
   "regel_G7": 1,
   "regel_G8": 2,
   "netz_T10": 4,
   "netz_D11": 5,
-  "netz_W2": 8,
+  "netz_W2": 6,
   "netz_F2": 1,
   "netz_A1": 1,
   "boegen_pax": 57,
-  "boegen_alle": 223,
+  "boegen_alle": 227,
   "ruhe_treppen": 1,
   "ruhe_ecken": 1,
   "randabstand": 1

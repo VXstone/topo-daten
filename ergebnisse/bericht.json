@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-12-24 14:02 UTC",
- "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51599783264",
- "code_commit": "206c54533254b26af3093acd58d8b2679ac38580",
+ "erzeugt": "2026-12-24 14:05 UTC",
+ "lauf": "https://github.com/VXstone/topo-daten/actions/runs/51599884406",
+ "code_commit": "f2c09ed3588336d57d3ac1544dbe12182aefad1d",
  "bahnhoefe": {
   "neuchatel": {
    "ok": true,
@@ -113,44 +113,42 @@
   "solothurn": {
    "ok": true,
    "fehler": null,
-   "topologie": "{'B': 5}",
+   "topologie": "{'B': 6}",
    "verbindungen_abweichungen": 3,
    "gleich_wie_vergleich": null,
    "regeln": {
-    "G2": 4,
-    "G6": 4,
+    "G2": 3,
+    "G6": 1,
     "G7": 1
    },
-   "netz": {
-    "D11": 1
-   },
+   "netz": {},
    "differenz_stellen": null,
    "qualitaet": {
     "status": "schlechter",
     "schlechter": {
-     "boegen_alle": 30,
+     "boegen_alle": 32,
      "boegen_pax": 9
     },
     "besser": {
-     "netz_D11": -1,
+     "netz_D11": -2,
      "netz_W1": -2,
      "netz_W2": -6,
-     "regel_G2": -1,
-     "regel_G6": -3,
+     "regel_G2": -2,
+     "regel_G6": -6,
      "regel_G7": -2,
      "regel_G8": -7,
      "topo_A": -3,
-     "topo_B": -18
+     "topo_B": -17
     },
     "topologie_offen": {
-     "topo_B": 5
+     "topo_B": 6
     },
     "neu": {
-     "ruhe_treppen": 3,
+     "ruhe_treppen": 5,
      "ruhe_ecken": 0
     },
-    "unruhe": 306,
-    "unruhe_basis": 1426
+    "unruhe": 359,
+    "unruhe_basis": 1442
    }
   },
   "basel": {
@@ -161,14 +159,14 @@
    "gleich_wie_vergleich": null,
    "regeln": {
     "G2": 3,
-    "G6": 3,
     "G7": 3,
     "G8": 1
    },
    "netz": {
     "T10": 1,
     "D11": 7,
-    "W2": 4,
+    "W2": 3,
+    "F7": 1,
     "A1": 4
    },
    "differenz_stellen": null,
@@ -179,19 +177,18 @@
   "bern": {
    "ok": true,
    "fehler": null,
-   "topologie": "{'A': 1, 'B': 40, 'C': 3, 'D': 1, 'F': 3}",
+   "topologie": "{'A': 2, 'B': 40, 'C': 3, 'D': 1, 'F': 3}",
    "verbindungen_abweichungen": 6,
    "gleich_wie_vergleich": null,
    "regeln": {
     "G2": 4,
-    "G6": 6,
     "G7": 1,
     "G8": 2
    },
    "netz": {
     "T10": 4,
     "D11": 5,
-    "W2": 8,
+    "W2": 6,
     "F2": 1,
     "A1": 1
    },
