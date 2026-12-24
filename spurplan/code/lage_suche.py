@@ -30,6 +30,8 @@ if AUTO.get("suche") is False:
     print("Lagesuche aus (auto.suche false)"); sys.exit(0)
 SCHRITTE = AUTO.get("suche_schritte", [30, -30, 60, -60, 90, -90])
 MINGEWINN = AUTO.get("suche_min", 6)      # Drehung nur bei spürbarem Gewinn (Vereina: Klosters für 2 Punkte gedreht)
+MINGEWINN_START = 20                      # von der veröffentlichten Lage weg nur für einen deutlichen Gewinn (24.12.2026, MOB: Montreux
+                                          # kippte für 16 Punkte von 45° auf 15°, die Linie 120 bekam dort einen Haken, den das Mass nicht zählt)
 
 # eigener Arbeitsordner: netz_lage schreibt Lage und Prüfdateien in den aktuellen Ordner
 TMP = tempfile.mkdtemp(prefix="lage_suche_")
@@ -122,7 +124,7 @@ while (besser or not fein) and time.time() - t0 < MAXS and runde < 6:
             if fein and not vom_start:      # Feinschliff: jeder Gewinn, Gleichstand nach _ab
                 ok_ = u < best_u or (u == best_u and _ab(v[n]) < _ab(best[n]))
             else:
-                ok_ = u <= best_u - MINGEWINN
+                ok_ = u <= best_u - (MINGEWINN_START if vom_start else MINGEWINN)
             if ok_ and (kand is None or u < kand[1] or (u == kand[1] and _ab(v[n]) < _ab(kand[0][n]))): kand = (v, u, k)
         if kand:
             print(f"  {n}: {best[n]} -> {kand[0][n]}  Unruhe {best_u} -> {kand[1]}")
