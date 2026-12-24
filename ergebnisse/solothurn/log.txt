@@ -10,77 +10,72 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
 REGELN 1.30: Anschluss nachgeführt: 49715373 bei 1080/227 verlängert 6 px; 251195478 bei 1819/400 verlängert 7 px; 251195480 bei 1758/445 Pfeil; 251195480 bei 1786/445 Pfeil schräg
-Portal an OSM-Stelle: Tunnel-Way 1000749677 (3 Gleis/e) bei 2089,432
 chains 37 lanes 23 segs 137 W 2384 H 742
 
 $ spurplan_warp.py solothurn
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1934 px -> entzerrt 1412 px
+Breite linear 1934 px -> entzerrt 1425 px
 
 $ spurplan_schema.py --src solothurn.json
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1363/445 Pfeil; 1529724775 bei 1122/418 verlängert 23 px; 251195480 bei 1390/445 Prellbock; 251195480 bei 1455/379 herangeführt, 10 px weg
+REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1376/445 Pfeil; 251195480 bei 1403/445 Prellbock; 251195480 bei 1468/379 herangeführt, 10 px weg
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1603,445
-chains 37 lanes 23 segs 137 W 1862 H 742
+chains 37 lanes 23 segs 137 W 1876 H 742
 
 $ spurplan_warp.py solothurn
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1934 px -> entzerrt 1393 px
+Breite linear 1934 px -> entzerrt 1406 px
 
 $ spurplan_schema.py --src solothurn.json
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei 1382/445 Pfeil schräg; 251195480 bei 1434/379 herangeführt, 10 px weg
+REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1384/445 Pfeil; 1529724775 bei 1134/418 verlängert 23 px; 251195480 bei 1395/445 Pfeil schräg; 251195480 bei 1448/379 herangeführt, 10 px weg
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1584,445
-chains 37 lanes 23 segs 137 W 1843 H 742
+chains 37 lanes 23 segs 137 W 1856 H 742
 
 $ spurplan_check.py --src solothurn.json --out /tmp/spurplan_lauf/_check_solothurn.svg
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei 1382/445 Pfeil schräg; 251195480 bei 1434/379 herangeführt, 10 px weg
+REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1384/445 Pfeil; 1529724775 bei 1134/418 verlängert 23 px; 251195480 bei 1395/445 Pfeil schräg; 251195480 bei 1448/379 herangeführt, 10 px weg
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1584,445
-chains 37 lanes 23 segs 137 W 1843 H 742
+chains 37 lanes 23 segs 137 W 1856 H 742
 Befunde: {'B': 5}
 eindeutig: {'B': 3}
-B x=  1456 y=  329  Überlagerung 61px: 959 (way 49565840) / 956 (way 1534903300)
-B x=  1514 y=  458  Scheinverbindung: 904 (way 49565917) berührt yard (way 251195479)
-B x=  1514 y=  458  Scheinverbindung: yard (way 251195476) berührt yard (way 251195479)
+B x=  1470 y=  329  Überlagerung 61px: 959 (way 49565840) / 956 (way 1534903300)
+B x=  1527 y=  458  Scheinverbindung: 904 (way 49565917) berührt yard (way 251195479)
+B x=  1527 y=  458  Scheinverbindung: yard (way 251195476) berührt yard (way 251195479)
 
 $ spurplan_schema.py --src solothurn.json --bare --out solothurn_bare.svg
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1371/445 Pfeil; 251195480 bei 1382/445 Pfeil schräg; 251195480 bei 1434/379 herangeführt, 10 px weg
+REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1384/445 Pfeil; 1529724775 bei 1134/418 verlängert 23 px; 251195480 bei 1395/445 Pfeil schräg; 251195480 bei 1448/379 herangeführt, 10 px weg
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-Portal an OSM-Stelle: Tunnel-Way 1000749678 (3 Gleis/e) bei 1579,445
-chains 37 lanes 23 segs 137 W 1843 H 742
+chains 37 lanes 23 segs 137 W 1856 H 742
 
 Verbindungsprüfung solothurn: 0 Perrongleise, 7 Abgänge (Personenverkehr)
-  Abgang 410 Oensingen (edge y208 x1619): ok (2 Ziele)
+  Abgang 410 Oensingen (edge y208 x1633): ok (2 Ziele)
   Abgang 410 Biel/Bienne (edge y160 x227): ok (3 Ziele)
   Abgang 410 Biel/Bienne (edge y184 x227): ok (2 Ziele)
-  Abgang 410 Oensingen (edge y160 x1619): ok (1 Ziele)
-  Abgang 410 Oensingen (edge y184 x1619): ok (2 Ziele)
-  Abgang 421 Burgdorf (side y264 x858): ok (0 Ziele)
-  Abgang 415 Lyss (side y245 x841): ok (0 Ziele)
+  Abgang 410 Oensingen (edge y160 x1633): ok (1 Ziele)
+  Abgang 410 Oensingen (edge y184 x1633): ok (2 Ziele)
+  Abgang 421 Burgdorf (side y264 x850): ok (0 Ziele)
+  Abgang 415 Lyss (side y245 x833): ok (0 Ziele)
 → 0 Abweichungen
 Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 1
-   x920 y256  37°
+   x933 y256  36°
 
 Netzprüfung solothurn: {'D11': 1}; Durchfahrgleise 0
-  D11  x=1073.9 y=256.4  Gleisnummer 3 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
+  D11  x=1087.1 y=256.4  Gleisnummer 3 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
