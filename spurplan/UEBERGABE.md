@@ -236,13 +236,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Pin clt0thun778: Stumpen nach der DKW (Knoten 3886990647) bleibt kurz und hat einen Prellbock-Punkt.
 - Pin clt0thun825: Gleis 240 (Way 520460314) ist bis zur Weiche 1829799257 ausgezeichnet. Es liegt südlich von Gleis 239 wie in OSM; darum läuft 239 jetzt gerade weiter und mündet vor dem Ende Seite Spiez in 240, der Umweg nach unten ist weg.
 - Thun bleibt fester Plan: von Hand in `thun_spurplan.svg`/`_bare`/`_check` geändert, die Hand-Linien in `thun_override.json` sind gleich nachgeführt (weiterhin 6). Mit dem heutigen Code neu gebaut wäre Thun an anderen Stellen schlechter (Gl. 5).
-- Rothrist–Born (chat01dez-b) hat Daniel am Pin bestätigt, Zeile gelöst.
+- Rothrist–Born (chat01dez-b), Hägendorf (chat01dez-c) und Rothrist West (chat02dez-a) hat Daniel an den Pins bestätigt, Zeilen gelöst.
 - Bild: /mnt/project-files/t0_rest/5_thun_lose_enden.png.
 
 ### 24.12.2026 – T0 Chat 23d: Aarau Stummel nach Norden (Karte Daniel 24.12. 16:22 «Nach Norden, halber Abstand»)
 - r9xv: der Stummel 1419400916 liegt neu nördlich von Gl. 3 im halben Abstand (REGELN 2.1, `stumpen_seite`). Die Zeile ist aus der Inventur gelöst.
 - Verglichen: 141 Bahnhöfe, nur Aarau ändert sich (von 25 kurzen Stumpen lag nur dieser auf der falschen Seite). Regionalplan Olten: nur dieser Stummel, dazu Gleisnummern und Perrons von Gl. 2/3 und 4/5 um rund 1 px; Topologie- und Lageprüfung gleich.
-- Vor F4 fehlen nur noch Daniels Antworten auf die Pins Hägendorf und Rothrist West (siehe Chat 23c). e065 bleibt vorerst.
+- Von Daniel fehlt vor F4 nichts mehr (siehe Chat 23e). e065 bleibt vorerst.
 
 ### 24.12.2026 – T0 Chat 23c: Daniels Antworten vom 24.12. 14:09 (Code f2c09ed3; ergebnisse 1b419328, Seite v236 am 24.12. 15:38)
 - a610 Olten–Tecknau: OSM hat vier Paare (8 Spurwechsel), gezeichnet waren 9. Der Plan Olten zeichnet 1332412913 als Hand-Linie, die Strecke zeichnete ihn nochmals (REGELN 3.2). Zeile aus der Inventur gelöst.
