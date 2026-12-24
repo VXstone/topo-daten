@@ -1,4 +1,4 @@
-# Prüfstand – Bausteine × Drehungen (2026-12-24 18:32 UTC)
+# Prüfstand – Bausteine × Drehungen (2026-12-24 21:55 UTC)
 
 Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF, X, E, K, Q, P, QK, F, Z, D, G2, G3, G4, G5, G6, G7, G8
 
@@ -8,7 +8,7 @@ Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF
 | osm | r5_halt |  |  |  |  |  |  |  |  |
 | osm | r7_ueberholung |  |  |  |  |  |  |  |  |
 | osm | ab30 | T 2 | T 2 | T 2 | T 2 | T 2 | T 2 | T 2 | T 2 |
-| osm | ab60 | T 1 Q 1 | T 1 Q 1 | T 1 | T 1 | T 1 Q 1 | T 1 Q 1 | T 1 Q 1 | T 1 |
+| osm | ab60 | T 1 | T 1 Q 1 | T 1 | T 1 | T 1 Q 1 | T 1 | T 1 Q 1 | T 1 |
 | osm | sagliains |  |  |  |  |  |  |  |  |
 | osm | unterwerfung | X 2 | X 2 | X 2 | X 2 | X 2 | X 2 |  |  |
 | osm | zwischengerade |  |  |  |  |  | D 1 |  |  |
@@ -38,11 +38,12 @@ Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF
 
 ## Befunde je Regel (Summe über alle Fälle)
 
-T 24 · PF 16 · X 12 · E 126 · Q 85 · Z 113 · D 1
+T 24 · PF 16 · X 12 · E 126 · Q 83 · Z 113 · D 1
 
 ## Gegen die Basis
 
-- keine Verschlechterung
+- osm/ab60/d0: Q 1 → 0 (besser)
+- osm/ab60/d90: Q 1 → 0 (besser)
 
 ## Befundliste
 
@@ -54,7 +55,6 @@ T 24 · PF 16 · X 12 · E 126 · Q 85 · Z 113 · D 1
 - osm ab30 d90: **T** 4 statt 6 freie Gleisenden am Planrand (Strecke oder Gleis fehlt)
 - osm ab30 a30: **T** 4 statt 6 freie Gleisenden am Planrand (Strecke oder Gleis fehlt)
 - osm ab30 a60: **T** 4 statt 6 freie Gleisenden am Planrand (Strecke oder Gleis fehlt)
-- osm ab60 d0: **Q** Querabstand 6.1 px statt 10.1
 - osm ab60 d0: **T** 7 statt 6 freie Gleisenden am Planrand (lose Gleisstücke)
 - osm ab60 d30: **Q** Querabstand 6.0 px statt 10.1
 - osm ab60 d30: **T** 7 statt 6 freie Gleisenden am Planrand (lose Gleisstücke)
@@ -62,7 +62,6 @@ T 24 · PF 16 · X 12 · E 126 · Q 85 · Z 113 · D 1
 - osm ab60 d60: **T** 5 statt 6 freie Gleisenden am Planrand (Strecke oder Gleis fehlt)
 - osm ab60 dm60: **Q** Querabstand 6.0 px statt 10.1
 - osm ab60 dm60: **T** 7 statt 6 freie Gleisenden am Planrand (lose Gleisstücke)
-- osm ab60 d90: **Q** Querabstand 6.1 px statt 10.1
 - osm ab60 d90: **T** 7 statt 6 freie Gleisenden am Planrand (lose Gleisstücke)
 - osm ab60 a30: **Q** Querabstand 5.8 px statt 10.1
 - osm ab60 a30: **T** 7 statt 6 freie Gleisenden am Planrand (lose Gleisstücke)

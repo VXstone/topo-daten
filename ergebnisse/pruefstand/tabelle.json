@@ -1,6 +1,6 @@
 {
- "stand": "2026-12-24 18:32 UTC",
- "sekunden": 585,
+ "stand": "2026-12-24 21:55 UTC",
+ "sekunden": 969,
  "varianten": [
   "d0",
   "d30",
@@ -81,8 +81,7 @@
    "T": 2
   },
   "osm/ab60/d0": {
-   "T": 1,
-   "Q": 1
+   "T": 1
   },
   "osm/ab60/d30": {
    "T": 1,
@@ -99,8 +98,7 @@
    "Q": 1
   },
   "osm/ab60/d90": {
-   "T": 1,
-   "Q": 1
+   "T": 1
   },
   "osm/ab60/a30": {
    "T": 1,
@@ -535,7 +533,7 @@
  "fehler": {},
  "summe": {
   "T": 24,
-  "Q": 85,
+  "Q": 83,
   "X": 12,
   "D": 1,
   "PF": 16,
@@ -543,13 +541,16 @@
   "Z": 113
  },
  "schlechter": [],
- "vergleich": [],
+ "vergleich": [
+  "osm/ab60/d0: Q 1 → 0 (besser)",
+  "osm/ab60/d90: Q 1 → 0 (besser)"
+ ],
  "ergebnisse": [
   {
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "d0",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -584,7 +585,7 @@
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "d30",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -619,7 +620,7 @@
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "dm30",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -654,7 +655,7 @@
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "d60",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -689,7 +690,7 @@
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "dm60",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -724,7 +725,7 @@
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "d90",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -759,7 +760,7 @@
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "a30",
-   "sekunden": 19,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -794,7 +795,7 @@
    "stufe": "osm",
    "baustein": "r3_kreuzung",
    "variante": "a60",
-   "sekunden": 19,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -829,7 +830,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "d0",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -864,7 +865,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -899,7 +900,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "dm30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -934,7 +935,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "d60",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -969,7 +970,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1004,7 +1005,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1039,7 +1040,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1074,7 +1075,7 @@
    "stufe": "osm",
    "baustein": "r5_halt",
    "variante": "a60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1109,7 +1110,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "d0",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1144,7 +1145,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1179,7 +1180,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "dm30",
-   "sekunden": 19,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1214,7 +1215,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "d60",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1239,8 +1240,8 @@
    },
    "strecken": {
     "900": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "osm_r7_ueberholung_d60"
@@ -1249,7 +1250,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1284,7 +1285,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1319,7 +1320,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1344,8 +1345,8 @@
    },
    "strecken": {
     "900": [
-     2,
-     2
+     0,
+     0
     ]
    },
    "ordner": "osm_r7_ueberholung_a30"
@@ -1354,7 +1355,7 @@
    "stufe": "osm",
    "baustein": "r7_ueberholung",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -1389,7 +1390,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "d0",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {
     "T": 2
    },
@@ -1433,7 +1434,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "T": 2
    },
@@ -1477,7 +1478,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "dm30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "T": 2
    },
@@ -1521,7 +1522,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "d60",
-   "sekunden": 20,
+   "sekunden": 35,
    "zaehl": {
     "T": 2
    },
@@ -1565,7 +1566,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "dm60",
-   "sekunden": 22,
+   "sekunden": 35,
    "zaehl": {
     "T": 2
    },
@@ -1609,7 +1610,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "T": 2
    },
@@ -1653,7 +1654,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "T": 2
    },
@@ -1697,7 +1698,7 @@
    "stufe": "osm",
    "baustein": "ab30",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {
     "T": 2
    },
@@ -1741,19 +1742,11 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "d0",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
-    "T": 1,
-    "Q": 1
+    "T": 1
    },
    "befunde": [
-    {
-     "regel": "Q",
-     "x": -40.5,
-     "y": -12.4,
-     "text": "Querabstand 6.1 px statt 10.1",
-     "wert": 6.07
-    },
     {
      "regel": "T",
      "x": null,
@@ -1796,7 +1789,7 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "T": 1,
     "Q": 1
@@ -1851,7 +1844,7 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "dm30",
-   "sekunden": 23,
+   "sekunden": 34,
    "zaehl": {
     "T": 1
    },
@@ -1895,7 +1888,7 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "d60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "T": 1
    },
@@ -1939,7 +1932,7 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "T": 1,
     "Q": 1
@@ -1994,19 +1987,11 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "d90",
-   "sekunden": 22,
+   "sekunden": 35,
    "zaehl": {
-    "T": 1,
-    "Q": 1
+    "T": 1
    },
    "befunde": [
-    {
-     "regel": "Q",
-     "x": -12.4,
-     "y": 40.5,
-     "text": "Querabstand 6.1 px statt 10.1",
-     "wert": 6.07
-    },
     {
      "regel": "T",
      "x": null,
@@ -2049,7 +2034,7 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "a30",
-   "sekunden": 20,
+   "sekunden": 35,
    "zaehl": {
     "T": 1,
     "Q": 1
@@ -2104,7 +2089,7 @@
    "stufe": "osm",
    "baustein": "ab60",
    "variante": "a60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "T": 1
    },
@@ -2148,7 +2133,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "d0",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2183,7 +2168,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2218,7 +2203,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "dm30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2253,7 +2238,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "d60",
-   "sekunden": 19,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2288,7 +2273,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2323,7 +2308,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "d90",
-   "sekunden": 20,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2358,7 +2343,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "a30",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2393,7 +2378,7 @@
    "stufe": "osm",
    "baustein": "sagliains",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2428,7 +2413,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "d0",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "X": 2
    },
@@ -2482,7 +2467,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "X": 2
    },
@@ -2536,7 +2521,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "dm30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "X": 2
    },
@@ -2590,7 +2575,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "d60",
-   "sekunden": 20,
+   "sekunden": 35,
    "zaehl": {
     "X": 2
    },
@@ -2644,7 +2629,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "dm60",
-   "sekunden": 20,
+   "sekunden": 35,
    "zaehl": {
     "X": 2
    },
@@ -2698,7 +2683,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "X": 2
    },
@@ -2752,7 +2737,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2791,7 +2776,7 @@
    "stufe": "osm",
    "baustein": "unterwerfung",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2830,7 +2815,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "d0",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2865,7 +2850,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "d30",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2900,7 +2885,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "dm30",
-   "sekunden": 20,
+   "sekunden": 32,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2935,7 +2920,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "d60",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -2970,7 +2955,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "dm60",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3005,7 +2990,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "D": 1
    },
@@ -3050,7 +3035,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3085,7 +3070,7 @@
    "stufe": "osm",
    "baustein": "zwischengerade",
    "variante": "a60",
-   "sekunden": 19,
+   "sekunden": 32,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3120,7 +3105,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "d0",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3155,7 +3140,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3190,7 +3175,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "dm30",
-   "sekunden": 22,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3225,7 +3210,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "d60",
-   "sekunden": 21,
+   "sekunden": 36,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3260,7 +3245,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 36,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3295,7 +3280,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3330,7 +3315,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3365,7 +3350,7 @@
    "stufe": "osm",
    "baustein": "gleissprung",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {},
    "befunde": [],
    "bahnhof": {
@@ -3400,7 +3385,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "d0",
-   "sekunden": 20,
+   "sekunden": 33,
    "zaehl": {
     "PF": 2
    },
@@ -3443,7 +3428,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "PF": 2
    },
@@ -3476,8 +3461,8 @@
    },
    "strecken": {
     "900": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "osm_perronformen_d30"
@@ -3486,7 +3471,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "dm30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "PF": 2
    },
@@ -3529,7 +3514,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "d60",
-   "sekunden": 20,
+   "sekunden": 36,
    "zaehl": {
     "PF": 2
    },
@@ -3572,7 +3557,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "PF": 2
    },
@@ -3615,7 +3600,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "d90",
-   "sekunden": 20,
+   "sekunden": 34,
    "zaehl": {
     "PF": 2
    },
@@ -3658,7 +3643,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "PF": 2
    },
@@ -3701,7 +3686,7 @@
    "stufe": "osm",
    "baustein": "perronformen",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 32,
    "zaehl": {
     "PF": 2
    },
@@ -3744,7 +3729,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "d0",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "Q": 4
    },
@@ -3829,7 +3814,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "Q": 4
    },
@@ -3914,7 +3899,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "dm30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "Q": 4
    },
@@ -3999,7 +3984,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "d60",
-   "sekunden": 21,
+   "sekunden": 36,
    "zaehl": {
     "Q": 4
    },
@@ -4084,7 +4069,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "Q": 4
    },
@@ -4169,7 +4154,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 33,
    "zaehl": {
     "Q": 4
    },
@@ -4254,7 +4239,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "Q": 4
    },
@@ -4262,14 +4247,14 @@
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -11.1,
+     "y": -11.2,
      "text": "Querabstand 5.5 px statt 10.1",
      "wert": 5.54
     },
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -16.6,
+     "y": -16.7,
      "text": "Querabstand 15.6 px statt 10.1",
      "wert": 15.62
     },
@@ -4339,7 +4324,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 37,
    "zaehl": {
     "Q": 4
    },
@@ -4347,14 +4332,14 @@
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -11.1,
+     "y": -11.2,
      "text": "Querabstand 5.5 px statt 10.1",
      "wert": 5.54
     },
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -16.6,
+     "y": -16.7,
      "text": "Querabstand 15.6 px statt 10.1",
      "wert": 15.62
     },
@@ -4424,7 +4409,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "d0",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "Q": 4
    },
@@ -4509,7 +4494,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "Q": 4
    },
@@ -4594,7 +4579,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "dm30",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "Q": 4
    },
@@ -4669,8 +4654,8 @@
    },
    "strecken": {
     "900": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "osm_buendel_knick_eng_dm30"
@@ -4679,7 +4664,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "d60",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "Q": 4
    },
@@ -4764,7 +4749,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "dm60",
-   "sekunden": 21,
+   "sekunden": 35,
    "zaehl": {
     "Q": 4
    },
@@ -4849,7 +4834,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "d90",
-   "sekunden": 21,
+   "sekunden": 36,
    "zaehl": {
     "Q": 4
    },
@@ -4934,7 +4919,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "a30",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "Q": 4
    },
@@ -4942,14 +4927,14 @@
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -11.1,
+     "y": -11.2,
      "text": "Querabstand 5.5 px statt 10.1",
      "wert": 5.54
     },
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -16.6,
+     "y": -16.7,
      "text": "Querabstand 15.6 px statt 10.1",
      "wert": 15.62
     },
@@ -5019,7 +5004,7 @@
    "stufe": "osm",
    "baustein": "buendel_knick_eng",
    "variante": "a60",
-   "sekunden": 20,
+   "sekunden": 32,
    "zaehl": {
     "Q": 4
    },
@@ -5027,14 +5012,14 @@
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -11.1,
+     "y": -11.2,
      "text": "Querabstand 5.5 px statt 10.1",
      "wert": 5.54
     },
     {
      "regel": "Q",
      "x": -239.8,
-     "y": -16.6,
+     "y": -16.7,
      "text": "Querabstand 15.6 px statt 10.1",
      "wert": 15.62
     },
@@ -5104,7 +5089,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "d0",
-   "sekunden": 23,
+   "sekunden": 38,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5175,7 +5160,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "d30",
-   "sekunden": 21,
+   "sekunden": 38,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5246,7 +5231,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "dm30",
-   "sekunden": 23,
+   "sekunden": 38,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5317,7 +5302,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "d60",
-   "sekunden": 24,
+   "sekunden": 37,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5388,7 +5373,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "dm60",
-   "sekunden": 22,
+   "sekunden": 38,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5459,7 +5444,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "d90",
-   "sekunden": 23,
+   "sekunden": 38,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5530,7 +5515,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "a30",
-   "sekunden": 22,
+   "sekunden": 37,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5601,7 +5586,7 @@
    "stufe": "osm",
    "baustein": "buendel_versatz",
    "variante": "a60",
-   "sekunden": 21,
+   "sekunden": 34,
    "zaehl": {
     "E": 2,
     "Z": 2
@@ -5657,13 +5642,9 @@
     }
    },
    "strecken": {
-    "900": [
-     4,
-     4
-    ],
-    "901": [
-     4,
-     4
+    "?": [
+     0,
+     0
     ]
    },
    "ordner": "osm_buendel_versatz_a60"
@@ -6062,8 +6043,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     1,
+     1
     ]
    },
    "ordner": "vorlage_R3_d0"
@@ -6224,8 +6205,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     1,
+     1
     ]
    },
    "ordner": "vorlage_R3_a60"
@@ -6313,8 +6294,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     1,
+     1
     ]
    },
    "ordner": "vorlage_R4_d60"
@@ -6354,8 +6335,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     1,
+     1
     ]
    },
    "ordner": "vorlage_R4_dm60"
@@ -6386,8 +6367,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     1,
+     1
     ]
    },
    "ordner": "vorlage_R4_a30"
@@ -6418,8 +6399,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R5_d0"
@@ -6450,8 +6431,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R5_dm30"
@@ -6602,8 +6583,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R5_dm60"
@@ -6634,8 +6615,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R5_a30"
@@ -6698,8 +6679,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R6_dm30"
@@ -6850,8 +6831,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R6_dm60"
@@ -6882,8 +6863,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R6_a30"
@@ -6914,8 +6895,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R7_d0"
@@ -7022,8 +7003,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R7_d60"
@@ -7098,8 +7079,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R7_dm60"
@@ -7130,8 +7111,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R7_a30"
@@ -7162,8 +7143,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R8_d0"
@@ -7194,8 +7175,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R8_dm30"
@@ -7256,8 +7237,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R8_d60"
@@ -7350,8 +7331,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_R8_a30"
@@ -7510,8 +7491,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     1,
-     1
+     0,
+     0
     ]
    },
    "ordner": "vorlage_L1_dm60"
@@ -7936,8 +7917,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     2,
-     2
+     0,
+     0
     ]
    },
    "ordner": "vorlage_Z1_dm60"
@@ -8200,8 +8181,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_Z2_d90"
@@ -8248,8 +8229,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_Z3_d0"
@@ -8432,8 +8413,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_Z3_dm60"
@@ -8480,8 +8461,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     2,
-     2
+     0,
+     0
     ]
    },
    "ordner": "vorlage_Z3_a60"
@@ -8640,8 +8621,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     1,
+     1
     ]
    },
    "ordner": "vorlage_Z4_d90"
@@ -9012,8 +8993,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0
+     2,
+     2
     ]
    },
    "ordner": "vorlage_Z6_d0"
@@ -9120,8 +9101,8 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     2,
-     2
+     0,
+     0
     ]
    },
    "ordner": "vorlage_Z6_d60"
@@ -9433,9 +9414,9 @@
    "bahnhof": {},
    "strecken": {
     "?": [
-     0,
-     0,
-     0
+     1,
+     1,
+     1
     ]
    },
    "ordner": "vorlage_Z7_d90"

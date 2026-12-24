@@ -469,8 +469,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -65.4/-20.6: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 55 px
   - -65.4/-10.5: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 9 px
 - **osm_ab30_a60/region** GE: 0 → 2
-  - -65.4/-20.5: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 55 px
-  - -65.4/-10.4: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 9 px
+  - -65.4/-20.6: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 55 px
+  - -65.4/-10.5: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 9 px
 - **osm_ab30_d0/region** GE: 0 → 2
   - -65.6/16.5: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 55 px
   - -65.6/26.6: Gleisende 0.0 px neben einem Gleis (Stoss), Stück 9 px
