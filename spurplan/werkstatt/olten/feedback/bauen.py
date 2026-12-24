@@ -208,10 +208,10 @@ _GRP_OLTEN = {"olten": "Olten 1 · Knoten Olten", "olten_hammer": "Olten 1 · Kn
               "aarburg_oftringen": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil", "rothrist": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
               "zofingen": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil", "safenwil": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
               "dulliken": "Olten 3 · Olten – Aarau", "daniken": "Olten 3 · Olten – Aarau", "schonenwerd": "Olten 3 · Olten – Aarau", "aarau": "Olten 3 · Olten – Aarau",
-              "laufelfingen": "Olten 4 · Hauenstein", "tecknau": "Olten 4 · Hauenstein", "wangen_bei_olten": "Olten 5 · Olten – Solothurn"}
+              "laufelfingen": "Olten 4 · Hauenstein", "tecknau": "Olten 4 · Hauenstein", "wangen_bei_olten": "Olten 5 · Olten – Solothurn", "solothurn": "Olten 5 · Olten – Solothurn"}
 _GRP_NE = {"ins": "NE 1 · Neuchâtel – Ins – Kerzers – Bern", "kerzers": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
            "murten": "NE 3 · Lyss – Kerzers – Murten – Payerne", "neuchatel_vauseyon": "NE 8 · Neuchâtel – La Chaux-de-Fonds"}
-_OHNE = {"thun", "konolfingen", "solothurn"}
+_OHNE = {"thun", "konolfingen"}
 def _gruppe(p_):
     k_, g_ = p_["key"], p_.get("gruppe") or ""
     if g_ == "Region": return "Region"

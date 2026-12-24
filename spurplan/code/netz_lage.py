@@ -15,7 +15,7 @@ Netzplan mit eingebetteten Spurplänen (Prinzip Dreieck Kerzers–Ins–Murten, 
    Abgänge.
 Aufruf: python3 netz_plan.py olten_region "Region Olten" ausgabe.svg
 """
-import json, math, sys, os, re, unicodedata, collections, heapq
+import json, math, sys, os, re, unicodedata, collections, heapq, itertools
 import numpy as np
 def _cr(a, b): return float(a[0] * b[1] - a[1] * b[0])
 
@@ -256,7 +256,7 @@ for i in [i for i in ids if nodes[i]["inset"]]:
                     grp = grp + [k]; _zu.append(dict(pt=vp_, sp=sp_, vs=vs_))
                 print(f"  {nodes[i]['name']}: seitliche Abgänge {[P[k]['ref'] for k in zu_]} laufen ins Bündel ({len(pts)} Gleise)")
             anchor[(id(e), i)] = dict(off=np.mean(pts, axis=0), v=v0, pts=pts, pax=all(P[k]["pax"] for k in grp), ext=pp, refs=[P[k]["ref"] for k in grp], side=all(P[k]["kind"] == "side" for k in grp),
-                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], port_way=[P[k].get("way") for k in grp], zu=_zu,
+                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], port_way=[P[k].get("way") for k in grp], gueter=[bool(P[k].get("gueter")) for k in grp], zu=_zu,
                                       vk=[port_vec(P[k]) for k in grp])          # eigene Austrittsrichtung je Gleis (ungedreht)
         elif [k for k in range(len(P)) if k not in taken and P[k]["ref"] in e["refs"]]:
             # Fallback: freier Anschluss derselben Linie
@@ -269,7 +269,7 @@ for i in [i for i in ids if nodes[i]["inset"]]:
                 pp = [(a + vn * (fr - float(a @ vn)), b) for a, b in pp]
             pts = [a for a, b in pp]
             anchor[(id(e), i)] = dict(off=np.mean(pts, axis=0), v=v0, pts=pts, pax=all(P[k]["pax"] for k in grp), ext=pp, refs=[P[k]["ref"] for k in grp], side=all(P[k]["kind"] == "side" for k in grp),
-                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], port_way=[P[k].get("way") for k in grp])
+                                      strang=[P[k].get("strang") for k in grp], port_plan=[(float(P[k]["x"]), float(P[k]["y"])) for k in grp], port_way=[P[k].get("way") for k in grp], gueter=[bool(P[k].get("gueter")) for k in grp])
         else:     # kein passender Anschluss: Kastenende in Streckenrichtung
             right = math.cos(math.radians(br)) >= 0
             off = np.array([((PORTS[i]["x_hi"] - cx) if right else (PORTS[i]["x_lo"] - cx)) * S, 0.0])
@@ -287,6 +287,61 @@ for i in [i for i in ids if nodes[i]["inset"]]:
         if add: a_["off"] = np.mean(a_["pts"], axis=0)
     free = [k for k in range(len(P)) if k not in taken]; FREI[i] = free
     if free: print(f"  {nodes[i]['name']}: freie Anschlüsse {[(P[k]['ref'], round(P[k]['bearing'])) for k in free]}")
+
+# REGELN 4.1 (RG1, 25.12.2026, Biel – Biel Mett: das Gütergleis 265 unterquert die 410 und liegt in Biel unten, in Mett oben):
+# Strecken mit drei und mehr Gleisen ohne Strang-Nummern (Regionen aus der Werkstatt) – welche Anschlüsse zusammengehören,
+# sagt der Weg im OSM-Gleisnetz. Eindeutig heisst: jedes Gleis hat seinen Partner, und jede andere Paarung ist mindestens
+# 300 m «teurer» (Spurwechsel zählen 400 m).
+def _strang_aus_osm():
+    faelle = []
+    for e in edges:
+        a_, b_ = anchor.get((id(e), e["a"])), anchor.get((id(e), e["b"]))
+        if not a_ or not b_ or not nodes[e["a"]]["inset"] or not nodes[e["b"]]["inset"]: continue
+        if len({len(d_[x]) for d_ in (a_, b_) for x in ("pts", "port_way")}) > 1 or len(a_["pts"]) < 3: continue
+        if any(x is not None for d_ in (a_, b_) for x in d_.get("strang", [])) or None in a_.get("port_way", [None]) + b_.get("port_way", [None]): continue
+        faelle.append((e, a_, b_))
+    f_ = L0.get("osm", "region.json")
+    if not faelle or not os.path.exists(f_): return
+    W_ = {w["id"]: w for w in json.load(open(f_))["elements"] if w["type"] == "way" and w.get("nodes") and w.get("geometry") and len(w["nodes"]) == len(w["geometry"])}
+    xy_ = {}; nb_ = collections.defaultdict(list)
+    for w in W_.values():
+        z_ = 400.0 if w.get("tags", {}).get("service") == "crossover" else 0.0
+        for n_, g_ in zip(w["nodes"], w["geometry"]): xy_[n_] = np.array([g_["lon"] * 75000.0, g_["lat"] * 110540.0])
+        for i_, (u_, v_) in enumerate(zip(w["nodes"], w["nodes"][1:])):
+            c_ = float(np.linalg.norm(xy_[u_] - xy_[v_])) + z_ / (len(w["nodes"]) - 1)
+            nb_[u_].append((v_, c_)); nb_[v_].append((u_, c_))
+    def weg(w0, w1):
+        """kürzester fahrbarer Weg (ohne Spitzkehre) zwischen zwei Ways"""
+        if w0 not in W_ or w1 not in W_: return None
+        if w0 == w1: return 0.0
+        ziel = set(W_[w1]["nodes"]); q_ = []; fertig = set()
+        for l_ in (W_[w0]["nodes"], W_[w0]["nodes"][::-1]): heapq.heappush(q_, (0.0, l_[-1], l_[-2]))
+        while q_:
+            c_, n_, v_ = heapq.heappop(q_)
+            if n_ in ziel: return c_
+            if (n_, v_) in fertig or c_ > 8000: continue
+            fertig.add((n_, v_)); d0_ = xy_[n_] - xy_[v_]
+            for m_, l_ in nb_[n_]:
+                d1_ = xy_[m_] - xy_[n_]
+                if m_ != v_ and float(d0_ @ d1_) > 0.5 * float(np.linalg.norm(d0_) * np.linalg.norm(d1_)): heapq.heappush(q_, (c_ + l_, m_, n_))
+        return None
+    for e, a_, b_ in faelle:
+        k_ = len(a_["pts"]); M_ = [[weg(x, y) for y in b_["port_way"]] for x in a_["port_way"]]
+        P_ = sorted((sum(9999.0 if M_[i_][j_] is None else M_[i_][j_] for i_, j_ in enumerate(p_)), p_) for p_ in itertools.permutations(range(k_)))
+        if P_[0][0] >= 9999 or P_[1][0] - P_[0][0] < 300: continue
+        # liegen die Gleise in den beiden Plänen in anderer Reihenfolge, braucht die Strecke Platz für die Querung (lage_auto need)
+        qa_, qb_ = ([float(p_[1]) for p_ in d_["pts"]] for d_ in (a_, b_)); v_ = [qb_[P_[0][1][i_]] - qa_[i_] for i_ in range(k_)]
+        if list(P_[0][1]) not in (list(range(k_)), list(range(k_))[::-1]):
+            e["quer_platz"] = (max(v_) - min(v_)) / TAN60 + 4 * CFG["R"]
+            # die grösste Gruppe, die ihre Reihenfolge behält, läuft gerade durch (Bezug der Lage); nur der Rest wechselt die Seite
+            for z_ in range(k_ - 1, 0, -1):
+                g_ = [c_ for c_ in itertools.combinations(range(k_), z_) if len({round(v_[i_], 1) for i_ in c_}) == 1]
+                if g_:
+                    for d_, m_ in ((a_, g_[0]), (b_, [P_[0][1][i_] for i_ in g_[0]])): d_["off"] = np.mean([d_["pts"][i_] for i_ in m_], axis=0)
+                    break
+        a_["strang"] = [f"osm{i_}" for i_ in range(k_)]; b_["strang"] = [f"osm{P_[0][1].index(j_)}" for j_ in range(k_)]
+        print(f"  Gleise nach OSM gepaart: {nodes[e['a']]['name']} – {nodes[e['b']]['name']}, {k_} Gleise")
+_strang_aus_osm()
 
 # ------------------------------------------------------------------ Drehung: aus dem Achsen-Gerüst (lage_auto, REGELN 4.15), Lage «drehung» nur als feste Vorgabe.
 # Lagedatei ohne «auto»: feste Punkte, nur noch für die künstlichen Fälle des Prüfstands (L1, 24.12.2026)
@@ -407,7 +462,8 @@ if AUTO:
 # Regel F11 (früher S1; 27.10.2026, Hinweis c8i4 Region Olten: «solche S-Kurven vermeiden, da passiert ja nichts»): liegen die
 # Anschlüsse zweier Bahnhöfe auf einer geraden Strecke fast auf einer Linie (Versatz unter einer halben Gleisachse),
 # wird ein Bahnhof quer verschoben, damit die Gleise ohne Versatz durchlaufen. Verschoben wird der Bahnhof mit weniger
-# Strecken (bei Gleichstand der zweite); jeder Bahnhof höchstens einmal
+# Strecken (bei Gleichstand der zweite). Seit 25.12. (RG1, Tüscherz – Biel – Lengnau) bis zu zwei Ebenen; angenommen wird
+# nur, was die Zahl der Strecken mit Versatz senkt
 _S1 = {}; _S1_EXIT = set()
 def _s1_q(r_):
     """Querversatz einer geraden Strecke zwischen zwei Kästen (None, wenn nicht gerade gegenüber)"""
@@ -426,17 +482,16 @@ def _s1_schlecht(n_):
     for r_ in routes:
         if n_ not in (r_["a"], r_["b"]): continue
         q_ = _s1_q(r_)
-        if q_ and 0.3 < abs(q_[0]) <= 0.5 * TG + 0.05: k_ += 1
+        if q_ and 0.3 < abs(q_[0]) <= 3 * TG: k_ += 1          # auch grössere Versätze: sonst gilt ein verdoppelter Versatz als behoben (RG1, Biel – Biel Mett)
     return k_
 for _ in range(3):
     for _r in routes:
         _qq = _s1_q(_r)
-        if not _qq or not (0.3 < abs(_qq[0]) <= 0.5 * TG + 0.05): continue
+        if not _qq or not (0.3 < abs(_qq[0]) <= 2 * TG + 0.05): continue
         _q, _nrm = _qq; _a, _b = _r["a"], _r["b"]
         # Verschiebung nur, wenn dabei am verschobenen Bahnhof keine neue S-Kurve entsteht (Hinweis l4t5 28.10.:
         # «nun sind die S-Kurven hier entstanden?» – Dulliken auf der Seite Richtung Olten)
         for _m, _sg in ((_b, -1), (_a, 1)):
-            if _m in _S1: continue
             # mitverschieben: Bahnhöfe, die über gerade Strecken weiter in derselben Richtung folgen (Kette), damit der
             # Versatz nicht nur auf die andere Seite wandert; angenommen wird nur, wenn es insgesamt weniger S-Kurven gibt
             _kette, _pr, _cur = [_m], _r, _m
@@ -444,13 +499,14 @@ for _ in range(3):
                 _nx = [r_ for r_ in routes if _cur in (r_["a"], r_["b"]) and r_ is not _pr and _s1_q(r_)]
                 if len(_nx) != 1: break
                 _o = _nx[0]["b"] if _nx[0]["a"] == _cur else _nx[0]["a"]
-                if _o in _kette or _o in (_a, _b) or sum(1 for r_ in routes if _o in (r_["a"], r_["b"])) > 2: break
+                if _o in _kette or _o in (_a, _b) or sum(1 for r_ in routes if _o in (r_["a"], r_["b"]) and nodes[r_["a"]]["kind"] != "exit" and nodes[r_["b"]]["kind"] != "exit") > 2: break
                 _kette.append(_o); _pr, _cur = _nx[0], _o
+            _kette += [k_ for r_ in routes for k_, o_ in ((r_["a"], r_["b"]), (r_["b"], r_["a"])) if o_ in _kette and nodes[k_]["kind"] == "exit"]      # Abgänge gehen mit
             _ns = set(_kette) | {(r_["b"] if r_["a"] == k_ else r_["a"]) for k_ in _kette for r_ in routes if k_ in (r_["a"], r_["b"])}
             _vor = sum(_s1_schlecht(k_) for k_ in _ns); _alt = {k_: pos[k_].copy() for k_ in _kette}
             for k_ in _kette: pos[k_] = pos[k_] + _sg * _q * _nrm
             if sum(_s1_schlecht(k_) for k_ in _ns) < _vor:
-                for k_ in _kette: _S1[k_] = round(_q, 1)
+                for k_ in _kette: _S1[k_] = round(_S1.get(k_, 0) + _sg * _q, 1)
                 break
             for k_ in _kette: pos[k_] = _alt[k_]
 # F11b – Bündel docken an (R1b, 11.11.2026, Prüfstand «buendel_versatz»): liegen die Anschlüsse an beiden Enden einer
@@ -463,6 +519,8 @@ def _b_lats(r_):
     aa_ = anchor[(id(r_["first"]), a_)]; ab_ = anchor[(id(r_["last"]), b_)]
     if len(aa_["pts"]) != len(ab_["pts"]) or len(aa_["pts"]) < 2: return None
     va_ = np.asarray(aa_["v"], float); nrm_ = np.array([-va_[1], va_[0]])
+    if r_["edges"][0].get("quer_platz"):         # Paare nach OSM (4.1), nicht nach der Querlage
+        return [float((pos[b_] + ab_["pts"][ab_["strang"].index(x)] - pos[a_] - p) @ nrm_) for x, p in zip(aa_["strang"], aa_["pts"])], nrm_
     qa = sorted(float((pos[a_] + p) @ nrm_) for p in aa_["pts"]); qb = sorted(float((pos[b_] + p) @ nrm_) for p in ab_["pts"])
     return [y - x for x, y in zip(qa, qb)], nrm_
 def _b_schlecht(n_):
@@ -870,6 +928,7 @@ if L0.get("pfeile_verbinden", True):
             # Chamby Pin lotw/l2xy, Giesshübel 713; REGELN 1.30)
             if q.get("doppelt") and _p: PF_STUMMEL[n_].append((q["x"], q["y"]))
 # Spurpläne
+from shapely.geometry import LineString, box as shapely_box
 STOUT = {}
 for n in [n for n in ids if nodes[n]["inset"]]:
     P = PORTS[n]; cx = (P["x_lo"] + P["x_hi"]) / 2; cy = (P["y_lo"] + P["y_hi"]) / 2
@@ -903,7 +962,17 @@ for n in [n for n in ids if nodes[n]["inset"]]:
     elif a_ and abs(a_) != 180 and 40 < abs(a_) % 180 < 140: text(pos[n][0] + 34, pos[n][1] + 6, nodes[n].get("titel", nodes[n]["name"]), 16, "start", 700)   # steil: rechts neben der Mitte
     elif a_ and abs(a_) != 180:       # leicht schräg: über dem Kasten, quer zur Achse versetzt
         _h = (P["y_hi"] - P["y_lo"] + 50) * S / 2 + 10; _aa = a_ if abs(a_) < 90 else a_ - math.copysign(180, a_)
-        _o = rotv(np.array([0.0, -_h]), _aa); text(pos[n][0] + _o[0], pos[n][1] + _o[1], nodes[n].get("titel", nodes[n]["name"]), 16, weight=700)
+        _o = rotv(np.array([0.0, -_h]), _aa); _nm = nodes[n].get("titel", nodes[n]["name"]); _nh, _dx = 0.29 * 16 * len(_nm) + 4, 0.0
+        # lange Namen liegen sonst auf Gleisen und Perrons (RG1, Bözingenfeld): längs auf die freie Seite rücken, bis nichts mehr darunter liegt
+        _tr = lambda x, y: tuple(pos[n] + rotv(np.array([(float(x) - cx) * S, (float(y) - cy) * S]), a_))
+        _bel = [LineString([_tr(*q_) for q_ in zip(z_[::2], z_[1::2])]) for z_ in (l_.replace(",", " ").split() for l_ in re.findall(r'<polyline points="([^"]+)"', svg)) if len(z_) > 3]
+        _bel += [LineString([_tr(float(x), float(y) + 4), _tr(float(x) + float(w), float(y) + 4)]) for x, y, w in re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8"', body)]
+        while _dx < 2 * _nh:
+            _tx = pos[n][0] + _o[0] - math.copysign(_dx, -_aa); _tb = shapely_box(_tx - _nh, pos[n][1] + _o[1] - 14, _tx + _nh, pos[n][1] + _o[1] + 6)
+            if not any(b_.intersects(_tb) for b_ in _bel): break
+            _dx += 6
+        else: _dx = 0.0
+        text(pos[n][0] + _o[0] - math.copysign(_dx, -_aa), pos[n][1] + _o[1], _nm, 16, weight=700)
     else:
         # Name frei von der Schrift des Bahnhofplans und von seitlichen Abgängen nach oben (RG1: Solothurn «Langenthal (asm)», Oensingen 412)
         _nm = nodes[n].get("titel", nodes[n]["name"]); _nx, _ny, _nh = pos[n][0], bx_[1] + 4, 0.29 * 16 * len(_nm) + 4; _na = "middle"
@@ -1590,6 +1659,13 @@ for r in routes:
     _CUR[0] = r
     na, nb = r["a"], r["b"]
     g_ = route_geom(r); core, k, col, w = g_["core"], g_["k"], g_["col"], g_["w"]
+    # REGELN 1.21 (RG1, Biel – Biel Mett 265): ein reines Gütergleis bleibt auch zwischen zwei Plänen schwarz
+    def _guet(l_):
+        def _e(n_, e_, q_):
+            a_ = anchor.get((id(e_), n_)) or {}
+            return any(gu_ and np.linalg.norm(pos[n_] + p_ - np.asarray(q_, float)) < 1.5 for p_, gu_ in zip(a_.get("pts", []), a_.get("gueter", [])))
+        return (_e(na, r["first"], l_[0]) and _e(nb, r["last"], l_[-1])) or (_e(na, r["first"], l_[-1]) and _e(nb, r["last"], l_[0]))
+    _schwarz = [_guet(l_) for l_ in g_["lines"]]
     ROUTE_X[(r["a"], r["b"])] = g_["nx"]
     for n_j in (na, nb):
         if (n_j, id(r)) not in JMERGE: continue
@@ -1682,7 +1758,7 @@ for r in routes:
                 l = L_ if end_ == 0 else L_[::-1]
                 print(f"  R5 Abgang gerade: {nodes[na]['name']}–{nodes[nb]['name']} Gleis {li_}: Versatz {quer_:.1f} px weg")
             g_["lines"][li_] = l
-    for l in g_["lines"]: DEFER_L.append((r, l, col, w))      # gezeichnet nach der Schleife (Stösse glätten, 20.10.)
+    for li_, l in enumerate(g_["lines"]): DEFER_L.append((r, l, *((BK, 1.3) if _schwarz[li_] else (col, w))))      # gezeichnet nach der Schleife (Stösse glätten, 20.10.)
     RLINES.append((r, [np.asarray(l, float) for l in g_["lines"]], col, w))
     # Gleiszahl von Hand kleiner als Abgänge des Spurplans: überzählige Gleise laufen mit 60° in das durchgehende Gleis ein
     for n_, e_ in ((na, r["first"]), (nb, r["last"])):
@@ -2738,10 +2814,11 @@ _CUR[0] = None
 for (eid_, n_), a_ in anchor.items():
     if n_ not in pos: continue
     _CUR[0] = next((r for r in routes if id(r["first"]) == eid_ or id(r["last"]) == eid_), None)   # Schmalspur braun (4.14, Chamby)
-    for p, q in a_.get("ext", []):
+    for (p, q), gu_ in zip(a_.get("ext", []), a_.get("gueter", []) + [False] * len(a_.get("ext", []))):
         if np.linalg.norm(p - q) > 1:
-            path([pos[n_] + q, pos[n_] + p], G if a_["pax"] else BK, 2.4 if a_["pax"] else 1.3)
-            EINM_L.append((n_, None, [pos[n_] + q, pos[n_] + p], G if a_["pax"] else BK, 2.4 if a_["pax"] else 1.3))   # T0 20.12.
+            cw_ = (G, 2.4) if a_["pax"] and not gu_ else (BK, 1.3)          # reines Gütergleis schwarz (1.21)
+            path([pos[n_] + q, pos[n_] + p], *cw_)
+            EINM_L.append((n_, None, [pos[n_] + q, pos[n_] + p], *cw_))   # T0 20.12.
 _CUR[0] = None
 def _einm_kreuzungen():
     # T0 20.12.2026 (Aarau West, Daniel: «Tunnel gehört zum unteren Gleis und zur Unterführung»): eine Einmündungslinie eines
