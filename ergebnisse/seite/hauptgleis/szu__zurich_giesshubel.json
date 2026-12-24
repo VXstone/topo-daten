@@ -1,6 +1,6 @@
 {
  "zaehl": {
-  "HT1": 1,
+  "HT1": 0,
   "HT2": 2,
   "HT3": 0,
   "HT4": 0,
@@ -9,13 +9,6 @@
   "HT7": 0
  },
  "befunde": [
-  {
-   "regel": "HT1",
-   "x": 339.1,
-   "y": 224.0,
-   "text": "OSM-Weiche 1263316902 ohne Abzweig im Plan",
-   "osm": 1263316902
-  },
   {
    "regel": "HT2",
    "x": 257.2,
@@ -34,7 +27,7 @@
   },
   {
    "regel": "HT2",
-   "x": 398.0,
+   "x": 392.3,
    "y": 110.0,
    "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
@@ -44,7 +37,7 @@
   },
   {
    "regel": "HT5",
-   "x": 506.8,
+   "x": 513.8,
    "y": 179.0,
    "text": "Fahrweg Abgang 713 Uetliberg (11465267216) ↔ Gl. 2 in OSM, fehlt im Plan",
    "von": "Abgang 713 Uetliberg (11465267216)",
@@ -53,7 +46,7 @@
   },
   {
    "regel": "HT5",
-   "x": 654.3,
+   "x": 679.0,
    "y": 232.1,
    "text": "Fahrweg Abgang 717 Zürich Wiedikon (258325981) ↔ Gl. 2 in OSM, fehlt im Plan",
    "von": "Abgang 717 Zürich Wiedikon (258325981)",
@@ -68,11 +61,11 @@
    "ohne_lage": []
   }
  ],
- "auf_plan": 3,
+ "auf_plan": 1,
  "osm_abgleich": {
   "VA2": 1,
-  "VB1": 2,
-  "VB2": 5,
-  "VD1": 5
+  "VB1": 3,
+  "VB2": 2,
+  "VD1": 9
  }
 }

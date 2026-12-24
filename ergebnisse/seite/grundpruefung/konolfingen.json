@@ -1,50 +1,32 @@
 {
  "ebene": 24.0,
  "zaehl": {
-  "GS": 3,
-  "GG": 3,
+  "GS": 0,
+  "GG": 2,
   "GQ": 0,
   "GP": 0,
   "GW": 0,
-  "GT": 0,
+  "GT": 1,
   "GE": 0
  },
  "befunde": [
   {
-   "regel": "GS",
-   "x": 361.5,
-   "y": 320.0,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 347.7,
-   "y": 344.0,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 396.6,
-   "y": 296.0,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
    "regel": "GG",
-   "x": 595.0,
+   "x": 622.1,
    "y": 224.0,
    "text": "zwei Gleise 49 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 602.5,
+   "x": 629.7,
    "y": 320.0,
    "text": "zwei Gleise 15 px aufeinander"
   },
   {
-   "regel": "GG",
-   "x": 408.5,
-   "y": 272.0,
-   "text": "zwei Gleise 18 px aufeinander"
+   "regel": "GT",
+   "x": 404.5,
+   "y": 296.0,
+   "text": "Treppe, Versatz 55.5 px"
   }
  ]
 }

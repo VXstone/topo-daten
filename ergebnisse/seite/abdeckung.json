@@ -1,5 +1,5 @@
 {
- "abgedeckt": 25,
+ "abgedeckt": 21,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -63,7 +63,7 @@
   {
    "id": "33fs1o9c5jw7adqa8kbo",
    "plan": "konolfingen",
-   "x": 575.7,
+   "x": 602.8,
    "y": 283.9,
    "text": "Gleis unter Gleis, sehr steil",
    "abgedeckt": true,
@@ -94,13 +94,10 @@
    "text": "Abstellgleise über Streckengleise",
    "abgedeckt": true,
    "regeln": [
-    "G6",
-    "MX",
-    "VB2",
-    "VC1"
+    "ME"
    ],
-   "naechster": 16.1,
-   "naechste_regel": "G6",
+   "naechster": 24.6,
+   "naechste_regel": "ME",
    "plan_da": true
   },
   {
@@ -150,7 +147,7 @@
    "text": "noch ein Gleis links raus",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 62.2,
+   "naechster": 52.8,
    "naechste_regel": "MQK",
    "plan_da": true
   },
@@ -183,7 +180,7 @@
   {
    "id": "8bce2usmmz5hf4zrkuyo",
    "plan": "konolfingen",
-   "x": 674.3,
+   "x": 701.5,
    "y": 294.5,
    "text": "Gleise hin und her, Pfeile retour",
    "abgedeckt": false,
@@ -224,14 +221,10 @@
    "x": 340.5,
    "y": 233.8,
    "text": "DKW?",
-   "abgedeckt": true,
-   "regeln": [
-    "ME",
-    "MQK",
-    "MZ"
-   ],
-   "naechster": 30.8,
-   "naechste_regel": "MZ",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 54.9,
+   "naechste_regel": "MX",
    "plan_da": true
   },
   {
@@ -301,15 +294,13 @@
   {
    "id": "ezxju35sv6pzpjgvpfud",
    "plan": "konolfingen",
-   "x": 523.4,
+   "x": 559.0,
    "y": 173.4,
    "text": "grünes Perron?",
-   "abgedeckt": true,
-   "regeln": [
-    "Z1"
-   ],
-   "naechster": 15.8,
-   "naechste_regel": "Z1",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 80.9,
+   "naechste_regel": "VD1",
    "plan_da": true
   },
   {
@@ -372,7 +363,7 @@
    "text": "Symbol Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 317.8,
+   "naechster": 315.9,
    "naechste_regel": "G1?",
    "plan_da": true
   },
@@ -420,7 +411,7 @@
    "text": "Zwischengerade?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 57.1,
+   "naechster": 64.8,
    "naechste_regel": "MZ",
    "plan_da": true
   },
@@ -432,7 +423,7 @@
    "text": "Stumpen?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 182.8,
+   "naechster": 182.7,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -456,7 +447,7 @@
    "text": "Versatz?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 73.2,
+   "naechster": 72.6,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -549,11 +540,9 @@
    "x": 536.7,
    "y": 178.3,
    "text": "Meterspur an 6/7 nicht angebunden",
-   "abgedeckt": true,
-   "regeln": [
-    "VD1"
-   ],
-   "naechster": 36.3,
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 63.4,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -589,7 +578,7 @@
    "text": "Nebengleis nicht fett",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 647.5,
+   "naechster": 647.9,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -611,24 +600,21 @@
   {
    "id": "tnvp35kihgn0yhzk5wmn",
    "plan": "konolfingen",
-   "x": 369.5,
+   "x": 410.8,
    "y": 296.6,
    "text": "Knubbel kurz gerade",
    "abgedeckt": true,
    "regeln": [
-    "G6",
-    "MX",
-    "VB2",
-    "VC1"
+    "ME"
    ],
-   "naechster": 5.9,
-   "naechste_regel": "G6",
+   "naechster": 6.3,
+   "naechste_regel": "ME",
    "plan_da": true
   },
   {
    "id": "ttv8jrr9c8gqpc23h0sj",
    "plan": "konolfingen",
-   "x": 644.7,
+   "x": 671.8,
    "y": 199.8,
    "text": "DKW?",
    "abgedeckt": false,
@@ -643,11 +629,9 @@
    "x": 517.3,
    "y": 168.9,
    "text": "Stumpen Normalspur?",
-   "abgedeckt": true,
-   "regeln": [
-    "VD1"
-   ],
-   "naechster": 21.2,
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 58.2,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -671,7 +655,7 @@
    "text": "Riesenabstand Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 240.7,
+   "naechster": 239.9,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -699,10 +683,11 @@
    "regeln": [
     "ME",
     "MQK",
-    "MZ"
+    "MZ",
+    "VD1"
    ],
-   "naechster": 19.3,
-   "naechste_regel": "MZ",
+   "naechster": 4.7,
+   "naechste_regel": "MQK",
    "plan_da": true
   },
   {
@@ -713,7 +698,7 @@
    "text": "dieser Perron?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 266.8,
+   "naechster": 266.1,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -732,7 +717,7 @@
   {
    "id": "z6f23710rz65dpwpq6ky",
    "plan": "konolfingen",
-   "x": 659.1,
+   "x": 686.3,
    "y": 282.7,
    "text": "DKW?",
    "abgedeckt": false,

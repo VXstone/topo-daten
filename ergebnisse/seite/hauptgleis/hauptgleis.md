@@ -6,16 +6,16 @@
 |---|---|---|---|---|---|---|---|---|
 | basel | **9** (Basis 0) | **18** (Basis 0) | **5** (Basis 0) | **1** (Basis 0) | **337** (Basis 0) | · | · | 370 |
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
-| bern | **10** (Basis 0) | **8** (Basis 0) | · | **1** (Basis 0) | **12** (Basis 0) | · | · | 31 |
+| bern | **9** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **12** (Basis 0) | · | · | 29 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | aarau | **4** (Basis 3) | 0 ↓4 | · | 1 | 0 ↓9 | · | · | 5 |
-| konolfingen | · | 2 | · | · | 3 ↓6 | · | · | 5 |
-| szu__zurich_giesshubel | **1** (Basis 0) | 2 | · | · | 2 | · | · | 5 |
 | mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
+| szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | vereina__sagliains | 1 | 1 | · | · | 1 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
+| konolfingen | · | 0 ↓2 | · | · | 2 ↓6 | · | · | 2 |
 | solothurn | 2 | 0 ↓1 | · | · | 0 ↓14 | · | · | 2 |
 | mob__zweisimmen | · | 1 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
@@ -413,7 +413,7 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1659.0/297.2: Fahrweg Gleisende 12303088143 ↔ Gleisende 1900400004 in OSM, fehlt im Plan
   - 1594.6/471.8: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360074 in OSM, fehlt im Plan
   - 1594.8/453.2: Fahrweg Gleisende 1900400004 ↔ Gleisende 287360126 in OSM, fehlt im Plan
-- **bern** HT1: 0 → 10
+- **bern** HT1: 0 → 9
   - 1331.0/719.6: OSM-Weiche 794609741 ohne Abzweig im Plan
   - 591.8/455.6: OSM-Weiche 708528151 ohne Abzweig im Plan
   - 757.2/719.6: OSM-Weiche 794139824 ohne Abzweig im Plan
@@ -421,33 +421,31 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 798.9/134.0: OSM-Weiche 708527455 ohne Abzweig im Plan
   - 805.6/134.0: OSM-Weiche 794139644 ohne Abzweig im Plan
   - 1553.8/575.6: OSM-Weiche 794609850 ohne Abzweig im Plan
-  - 1802.1/551.6: OSM-Weiche 794609722 ohne Abzweig im Plan
   - 998.2/599.6: OSM-Weiche 817895944 ohne Abzweig im Plan
   - 970.3/503.6: OSM-Weiche 817895873 ohne Abzweig im Plan
-- **bern** HT2: 0 → 8
+- **bern** HT2: 0 → 7
   - 791.9/145.7: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 646.8/431.6: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
   - 1619.5/271.9: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1781.1/302.0: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1921.1/551.6: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 2030.8/361.5: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1961.5/361.6: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1851.8/551.6: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 1219.6/695.6: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 690.4/206.0: Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung
 - **bern** HT4: 0 → 1
   - 1553.8/575.6: Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM
 - **bern** HT5: 0 → 12
-  - 1971.0/390.8: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM
+  - 1923.3/390.8: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM
   - 826.8/154.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 13 in OSM, fehlt im Plan
   - 679.2/202.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 299 in OSM, fehlt im Plan
   - 742.5/166.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 33 in OSM, fehlt im Plan
-  - 1239.5/374.9: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan
-  - 1246.4/362.9: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan
-  - 1594.8/426.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 2 in OSM, fehlt im Plan
-  - 1626.9/414.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 3 in OSM, fehlt im Plan
-  - 1952.4/230.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 360 in OSM, fehlt im Plan
-  - 1769.6/366.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 405 in OSM, fehlt im Plan
-  - 1845.4/366.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 425 in OSM, fehlt im Plan
-  - 1912.6/354.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 430 in OSM, fehlt im Plan
+  - 1236.8/374.9: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan
+  - 1243.7/362.9: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan
+  - 1547.1/426.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 2 in OSM, fehlt im Plan
+  - 1579.2/414.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 3 in OSM, fehlt im Plan
+  - 1904.7/230.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 360 in OSM, fehlt im Plan
+  - 1721.9/366.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 405 in OSM, fehlt im Plan
+  - 1797.7/366.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 425 in OSM, fehlt im Plan
+  - 1864.9/354.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 430 in OSM, fehlt im Plan
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan
@@ -455,5 +453,3 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 245.2/189.8: OSM-Weiche 427804058 ohne Abzweig im Plan
   - 349.7/158.0: OSM-Weiche 6734556938 ohne Abzweig im Plan
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
-- **szu__zurich_giesshubel** HT1: 0 → 1
-  - 339.1/224.0: OSM-Weiche 1263316902 ohne Abzweig im Plan

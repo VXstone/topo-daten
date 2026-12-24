@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 91 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 14; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region, SP2 region_mob, SP3 olten)",
+ "zusammenfassung": "Topologie offen 84 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 1 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 9 (SP2 aarau, SP2 konolfingen, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region, SP2 region_mob, SP2 region_szu, SP2 szu__zurich_giesshubel, SP3 olten)",
  "seit": "53cfbf51",
  "geeicht": [
   "GE",
@@ -31,27 +31,12 @@
    "falsch": 0
   },
   "bern": {
-   "offen": 15,
+   "offen": 13,
    "ungeeicht": 3,
    "falsch": 0
   },
   "thun": {
    "offen": 2,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "konolfingen": {
-   "offen": 3,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "region_szu": {
-   "offen": 2,
-   "ungeeicht": 0,
-   "falsch": 0
-  },
-  "szu__zurich_giesshubel": {
-   "offen": 5,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -72,6 +57,11 @@
   },
   "solothurn": {
    "offen": 5,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "szu__zurich_giesshubel": {
+   "offen": 3,
    "ungeeicht": 0,
    "falsch": 0
   },
@@ -101,6 +91,16 @@
    "falsch": 0
   },
   "mob__montreux": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region_szu": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "konolfingen": {
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
@@ -147,7 +147,7 @@
   "bern": true,
   "ins": false,
   "kerzers": false,
-  "konolfingen": false,
+  "konolfingen": true,
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": true,
@@ -159,11 +159,11 @@
   "region": true,
   "region_mob": true,
   "region_ne": true,
-  "region_szu": false,
+  "region_szu": true,
   "region_vereina": false,
   "rothrist": false,
   "solothurn": true,
-  "szu__zurich_giesshubel": false,
+  "szu__zurich_giesshubel": true,
   "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
@@ -288,6 +288,46 @@
    "bahnhof": null
   },
   {
+   "schluessel": "bern:GS:1781:302",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 65596814 × 49138781 – Verbindung in OSM an Knoten 794609638, nicht hier",
+   "x": 1781.3,
+   "y": 302.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:GS:1709:427",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 65596814 × 64778516 – Verbindung in OSM an Knoten 794609856, nicht hier",
+   "x": 1709.3,
+   "y": 427.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "konolfingen:GS:361:320",
+   "plan": "konolfingen",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 156704997 × 33390862 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 361.1,
+   "y": 320.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "konolfingen:GS:396:296",
+   "plan": "konolfingen",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 739598378 × 33390862 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 395.9,
+   "y": 296.0,
+   "bahnhof": null
+  },
+  {
    "schluessel": "olten:GS:1697:207",
    "plan": "olten",
    "regel": "GS",
@@ -295,6 +335,36 @@
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 × 10057037/48647120/48647165/181147972/1332412905/1525494919 – Verbindung in OSM an Knoten 61774",
    "x": 1696.9,
    "y": 207.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_szu:GS:553:66",
+   "plan": "region_szu",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene (zurich_giesshubel / zurich_giesshubel)",
+   "x": 553.3,
+   "y": 65.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GS:374:174",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 373.5,
+   "y": 174.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "szu__zurich_giesshubel:GS:366:160",
+   "plan": "szu__zurich_giesshubel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676807 × 302540038 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 365.5,
+   "y": 160.0,
    "bahnhof": null
   },
   {
@@ -406,13 +476,18 @@
   },
   {
    "sperre": "SP2",
+   "plan": "konolfingen",
+   "text": "G0 schlechter als veröffentlicht: GT 0→1"
+  },
+  {
+   "sperre": "SP2",
    "plan": "mob__montreux",
    "text": "G0 schlechter als veröffentlicht: GP 2→3"
   },
   {
    "sperre": "SP2",
    "plan": "mob__zweisimmen",
-   "text": "G0 schlechter als veröffentlicht: GG 1→3, GQ 1→2, GP 0→1, GT 0→2"
+   "text": "G0 schlechter als veröffentlicht: GG 1→3, GP 0→1, GT 0→1"
   },
   {
    "sperre": "SP2",
@@ -422,7 +497,17 @@
   {
    "sperre": "SP2",
    "plan": "region_mob",
-   "text": "G0 schlechter als veröffentlicht: GG 2→3, GP 3→4, GT 1→2"
+   "text": "G0 schlechter als veröffentlicht: GG 2→3, GP 3→4"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_szu",
+   "text": "G0 schlechter als veröffentlicht: GG 3→4, GP 0→1"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "szu__zurich_giesshubel",
+   "text": "G0 schlechter als veröffentlicht: GG 4→6, GP 0→1, GT 0→1"
   },
   {
    "sperre": "SP3",

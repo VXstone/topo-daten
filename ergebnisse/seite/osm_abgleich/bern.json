@@ -141,13 +141,6 @@
 },
 {
 "regel": "VB1",
-"x": 1802.1,
-"y": 551.6,
-"text": "OSM-Weiche 794609722 ohne Abzweig im Plan",
-"osm": 794609722
-},
-{
-"regel": "VB1",
 "x": 998.2,
 "y": 599.6,
 "text": "OSM-Weiche 817895944 ohne Abzweig im Plan",
@@ -214,6 +207,7 @@
 "ways": [
 49138781,
 64778516,
+65596814,
 318715165,
 378151864,
 448160780,
@@ -228,37 +222,16 @@
 },
 {
 "regel": "VB2",
-"x": 1781.1,
-"y": 302.0,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-49138781,
-64778462,
-64778474,
-64778516,
-65596801,
-65596808,
-65596814,
-318715165,
-378143239,
-1115503299,
-1175258377
-],
-"farben": [
-"gruen",
-"schwarz"
-]
-},
-{
-"regel": "VB2",
-"x": 1921.1,
-"y": 551.6,
+"x": 1961.5,
+"y": 361.6,
 "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 49138782,
 64778462,
 64778474,
+64778516,
 65596808,
+318715165,
 1090311223,
 1115503297,
 1115503298
@@ -269,14 +242,16 @@
 },
 {
 "regel": "VB2",
-"x": 2030.8,
-"y": 361.5,
+"x": 1851.8,
+"y": 551.6,
 "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 49138782,
 64778462,
 64778474,
+64778516,
 65596808,
+318715165,
 1090311223,
 1115503297,
 1115503298
@@ -551,9 +526,9 @@
 },
 {
 "regel": "VD1",
-"x": 1825.1,
-"y": 551.6,
-"text": "zwei Gleise 82 px aufeinander"
+"x": 1790.5,
+"y": 551.5,
+"text": "zwei Gleise 12 px aufeinander"
 },
 {
 "regel": "VD1",

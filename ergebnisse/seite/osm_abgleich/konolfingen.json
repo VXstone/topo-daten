@@ -2,85 +2,27 @@
 "plan": "konolfingen",
 "befunde": [
 {
-"regel": "VB2",
-"x": 361.5,
-"y": 320.0,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-33390862,
-156704997,
-156705020,
-176136318,
-176184228,
-606745360,
-739598378
-],
-"farben": [
-"gruen",
-"schwarz"
-]
-},
-{
-"regel": "VB2",
-"x": 347.7,
-"y": 344.0,
-"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-33390862,
-156704997,
-156705020,
-176184228,
-606745360,
-739598378
-],
-"farben": [
-"gruen",
-"schwarz"
-]
-},
-{
-"regel": "VC1",
-"x": 396.6,
-"y": 296.0,
-"text": "Gleis (Way 156704997) im Plan an Knoten 4694358196 angebunden, in OSM nicht",
-"osm": 4694358196,
-"ways": [
-156704997,
-156705020,
-176184228,
-739598378,
-739598379,
-1290597221
-]
-},
-{
 "regel": "VD1",
-"x": 595.0,
+"x": 622.1,
 "y": 224.0,
 "text": "zwei Gleise 49 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 602.5,
+"x": 629.7,
 "y": 320.0,
 "text": "zwei Gleise 15 px aufeinander"
-},
-{
-"regel": "VD1",
-"x": 408.5,
-"y": 272.0,
-"text": "zwei Gleise 18 px aufeinander"
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [
 1689231106
 ],
-"gleise": 57,
-"knoten_plan": 28,
+"gleise": 58,
+"knoten_plan": 27,
 "dkw_plan": 4,
 "knoten_osm": 29,
 "versatz_y": 0.0,
-"netz_auf_plan": 1.0
+"netz_auf_plan": 0.96
 }
 }

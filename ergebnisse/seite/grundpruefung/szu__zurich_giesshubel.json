@@ -1,86 +1,98 @@
 {
  "ebene": 24.0,
  "zaehl": {
-  "GS": 2,
-  "GG": 4,
+  "GS": 0,
+  "GG": 6,
   "GQ": 6,
-  "GP": 0,
+  "GP": 1,
   "GW": 0,
-  "GT": 0,
+  "GT": 1,
   "GE": 0
  },
  "befunde": [
   {
-   "regel": "GS",
-   "x": 373.7,
-   "y": 173.6,
-   "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
-   "regel": "GS",
-   "x": 367.4,
-   "y": 162.8,
-   "text": "Gleise kreuzen sich (21°) ohne DKW, Kreuzung oder Niveautrennung"
-  },
-  {
    "regel": "GG",
-   "x": 413.7,
+   "x": 426.7,
    "y": 200.0,
-   "text": "zwei Gleise 41 px aufeinander"
+   "text": "zwei Gleise 31 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 397.7,
-   "y": 147.2,
-   "text": "zwei Gleise 75 px aufeinander"
+   "x": 405.6,
+   "y": 200.0,
+   "text": "zwei Gleise 74 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 359.7,
-   "y": 224.0,
-   "text": "zwei Gleise 65 px aufeinander"
+   "x": 427.4,
+   "y": 200.0,
+   "text": "zwei Gleise 33 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 469.1,
+   "x": 458.3,
+   "y": 186.8,
+   "text": "zwei Gleise 15 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": 478.7,
    "y": 248.0,
    "text": "zwei Gleise 71 px aufeinander"
   },
   {
+   "regel": "GG",
+   "x": 400.6,
+   "y": 110.0,
+   "text": "zwei Gleise 16 px aufeinander"
+  },
+  {
    "regel": "GQ",
-   "x": 358.4,
+   "x": 358.6,
    "y": 167.0,
-   "text": "Querabstand nach dem Knick 47.3 px statt 13.2 px wie davor"
+   "text": "Querabstand nach dem Knick 21.3 px statt 13.2 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 318.8,
+   "x": 326.3,
    "y": 180.2,
-   "text": "Querabstand nach dem Knick 34.6 px statt 13.2 px wie davor"
+   "text": "Querabstand nach dem Knick 47.8 px statt 13.2 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 370.0,
+   "x": 373.9,
+   "y": 193.4,
+   "text": "Querabstand nach dem Knick 13.2 px statt 21.2 px wie davor"
+  },
+  {
+   "regel": "GQ",
+   "x": 386.5,
    "y": 200.0,
-   "text": "Querabstand nach dem Knick 0.0 px statt 34.5 px wie davor"
+   "text": "Querabstand nach dem Knick 0.0 px statt 36.6 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 337.1,
-   "y": 212.0,
-   "text": "Querabstand nach dem Knick 24.0 px statt 34.5 px wie davor"
-  },
-  {
-   "regel": "GQ",
-   "x": 334.8,
-   "y": 173.6,
-   "text": "Querabstand nach dem Knick 69.0 px statt 26.4 px wie davor"
-  },
-  {
-   "regel": "GQ",
-   "x": 366.4,
+   "x": 368.4,
    "y": 147.2,
-   "text": "Querabstand nach dem Knick 13.7 px statt 26.4 px wie davor"
+   "text": "Querabstand nach dem Knick 15.3 px statt 26.4 px wie davor"
+  },
+  {
+   "regel": "GQ",
+   "x": 395.0,
+   "y": 193.4,
+   "text": "Querabstand nach dem Knick 13.2 px statt 15.4 px wie davor"
+  },
+  {
+   "regel": "GP",
+   "x": 304.0,
+   "y": 180.2,
+   "text": "Pfeilspitze 8.3 px neben einem Gleis (< ½ Ebene)"
+  },
+  {
+   "regel": "GT",
+   "x": 374.7,
+   "y": 173.6,
+   "text": "Treppe, Versatz 30.5 px"
   }
  ]
 }
