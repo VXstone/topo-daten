@@ -1,12 +1,12 @@
 {
- "offen": 106,
+ "offen": 108,
  "ausnahmen": 1,
  "je_art": {
   "lose Enden": 5,
   "Kreuzungen": 19,
   "Gleis auf Gleis": 13,
   "Fahrwege wie OSM": 45,
-  "Portale": 15,
+  "Portale": 17,
   "Weichen-Orte": 5,
   "Fahrwege": 4
  },
@@ -19,8 +19,8 @@
   "HT5": 6,
   "HT1": 4,
   "HT3": 1,
-  "PT3": 6,
-  "PT1": 8,
+  "PT3": 7,
+  "PT1": 9,
   "Pin": 30
  },
  "je_plan": {
@@ -35,7 +35,7 @@
   "szu__zurich_giesshubel": 3,
   "zofingen": 3,
   "aarau": 3,
-  "region_mob": 7,
+  "region_mob": 9,
   "region_vereina": 2,
   "rothrist": 3,
   "mob__montreux": 1,
@@ -864,12 +864,12 @@
    "nr": 80
   },
   {
-   "schluessel": "solothurn:GGk:1087:474",
+   "schluessel": "solothurn:GGk:1100:474",
    "plan": "solothurn",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
    "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1087.0,
+   "x": 1100.2,
    "y": 474.2,
    "ways": null,
    "quelle": "id_topologie",
@@ -877,12 +877,12 @@
    "nr": 31
   },
   {
-   "schluessel": "solothurn:GGk:863:256",
+   "schluessel": "solothurn:GGk:855:256",
    "plan": "solothurn",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 3.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": 863.1,
+   "text": "Knubbel: Gleisende sticht 3.4 px² neben dem Gleis heraus, in das es mündet",
+   "x": 855.3,
    "y": 256.4,
    "ways": null,
    "quelle": "id_topologie",
@@ -987,16 +987,40 @@
    "nr": 92
   },
   {
+   "schluessel": "region_mob:PT1:5167577305",
+   "plan": "region_mob",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Montreux 389 m (OSM-Knoten 5167577305, Tunnel-Way 39846366) – Gegenstück gezeichnet",
+   "x": -4214.6,
+   "y": 2935.5,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 93
+  },
+  {
    "schluessel": "region_mob:PT1:477540881",
    "plan": "region_mob",
    "regel": "PT1",
    "art": "Portale",
    "text": "Portal fehlt: Valmont 390 m (OSM-Knoten 477540881, Tunnel-Way 39846376) – Gegenstück gezeichnet",
-   "x": -3628.8,
-   "y": 2952.2,
+   "x": -3637.0,
+   "y": 2962.9,
    "quelle": "portale",
    "status": "offen",
-   "nr": 93
+   "nr": 94
+  },
+  {
+   "schluessel": "region_mob:PT3:-4177:2962",
+   "plan": "region_mob",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -4177.1,
+   "y": 2962.5,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 95
   },
   {
    "schluessel": "region_ne:PT1:300303705",
@@ -1008,7 +1032,7 @@
    "y": 564.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 96
+   "nr": 98
   },
   {
    "schluessel": "region_ne:PT1:29385956",
@@ -1020,7 +1044,7 @@
    "y": 564.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 97
+   "nr": 99
   },
   {
    "schluessel": "region_ne:PT1:29383755",
@@ -1032,7 +1056,7 @@
    "y": -304.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 98
+   "nr": 100
   },
   {
    "schluessel": "region_ne:PT1:305478342",
@@ -1044,7 +1068,7 @@
    "y": -304.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 99
+   "nr": 101
   },
   {
    "schluessel": "region_ne:PT1:240238783",
@@ -1056,7 +1080,7 @@
    "y": 1767.2,
    "quelle": "portale",
    "status": "offen",
-   "nr": 94
+   "nr": 96
   },
   {
    "schluessel": "region_ne:PT1:240238738",
@@ -1068,7 +1092,7 @@
    "y": 1553.9,
    "quelle": "portale",
    "status": "offen",
-   "nr": 95
+   "nr": 97
   },
   {
    "schluessel": "region_vereina:PT1:266207922",
@@ -1080,7 +1104,7 @@
    "y": 198.4,
    "quelle": "portale",
    "status": "offen",
-   "nr": 100
+   "nr": 102
   },
   {
    "schluessel": "rothrist:PT3:538:241",
@@ -1092,7 +1116,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 103
+   "nr": 105
   },
   {
    "schluessel": "rothrist:PT3:520:224",
@@ -1104,7 +1128,7 @@
    "y": 223.7,
    "quelle": "portale",
    "status": "offen",
-   "nr": 102
+   "nr": 104
   },
   {
    "schluessel": "rothrist:PT3:510:241",
@@ -1116,7 +1140,7 @@
    "y": 241.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 101
+   "nr": 103
   },
   {
    "schluessel": "region:HT8b:635800748",

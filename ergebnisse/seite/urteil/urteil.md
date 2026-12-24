@@ -1,13 +1,20 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 79 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
+Topologie offen 79 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
+| SP2 | mob__zweisimmen | G0 schlechter als veröffentlicht: GG 3→6 |
+| SP2 | region_mob | G0 schlechter als veröffentlicht: GG 3→4 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
+
+## Neu, ungeeicht (zum Ansehen): 2
+
+- region_mob PT1 (-4214.6, 2935.5) Portal fehlt: Montreux 389 m (OSM-Knoten 5167577305, Tunnel-Way 39846366) – Gegenstück gezeichnet
+- region_mob PT3 (-4177.1, 2962.5) Portal ohne OSM-Portalstelle
 
 ## Behoben gegen veröffentlicht: 4
 
@@ -42,7 +49,7 @@ Topologie offen 79 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | basel | 23 | 1 | 0 |
 | region | 15 | 2 | 0 |
 | bern | 13 | 3 | 0 |
-| region_mob | 6 | 1 | 0 |
+| region_mob | 6 | 3 | 0 |
 | olten | 5 | 0 | 0 |
 | solothurn | 5 | 0 | 0 |
 | szu__zurich_giesshubel | 3 | 0 | 0 |

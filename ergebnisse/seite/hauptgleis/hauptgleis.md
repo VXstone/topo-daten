@@ -9,7 +9,6 @@
 | bern | **9** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **12** (Basis 0) | · | · | 29 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | aarau | **4** (Basis 3) | 0 ↓4 | · | 1 | 0 ↓9 | · | · | 5 |
-| mob__chamby | 1 | 1 | · | 1 | 1 | · | · | 4 |
 | szu__zurich_giesshubel | · | 2 | · | · | 2 | · | · | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
@@ -17,6 +16,7 @@
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | konolfingen | · | 0 ↓2 | · | · | 2 ↓6 | · | · | 2 |
 | solothurn | 2 | 0 ↓1 | · | · | 0 ↓14 | · | · | 2 |
+| mob__chamby | 0 ↓1 | 1 | · | 0 ↓1 | 0 ↓1 | · | · | 1 |
 | mob__zweisimmen | · | 1 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |

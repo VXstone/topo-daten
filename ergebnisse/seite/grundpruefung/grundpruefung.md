@@ -15,13 +15,13 @@
 | mob__chamby | · | 1 | · | · | · | · | · | 24.0 |
 | mob__montbovon | · | 1 | · | · | · | · | 0 ↓1 | 24.0 |
 | mob__montreux | 0 ↓1 | 0 ↓2 | 0 ↓1 | **3** (Basis 1) | · | · | · | 24.0 |
-| mob__zweisimmen | 0 ↓2 | **3** (Basis 1) | **1** (Basis 0) | **1** (Basis 0) | · | **1** (Basis 0) | · | 24.0 |
+| mob__zweisimmen | 0 ↓2 | **6** (Basis 1) | · | · | · | **1** (Basis 0) | · | 24.0 |
 | murten | · | · | · | · | · | · | · | 24.0 |
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | region | 1 ↓8 | 13 ↓22 | 2 | 2 ↓3 | 0 ↓3 | 5 ↓6 | 0 ↓27 | 10.08 |
-| region_mob | 1 ↓3 | 3 | 1 | **4** (Basis 3) | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
+| region_mob | 1 ↓3 | **4** (Basis 3) | 0 ↓1 | 3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 0 ↓1 | 2 | 1 | · | · | · | 0 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 4 ↓14 | 3 ↓8 | **1** (Basis 0) | · | · | 0 ↓12 | 10.08 |
 | region_vereina | 1 | 5 | 2 | · | · | 0 ↓2 | 0 ↓2 | 10.08 |
@@ -115,26 +115,25 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **konolfingen** GT: 0 → 1
   - 404.5/296.0: Treppe, Versatz 55.5 px
 - **mob__montreux** GP: 1 → 3
-  - 533.1/251.2: Pfeil zeigt innert 36 px auf ein Gleis
-  - 571.6/251.2: Pfeil zeigt innert 36 px auf ein Gleis
-  - 576.0/163.7: Pfeil zeigt innert 36 px auf ein Gleis
-- **mob__zweisimmen** GG: 1 → 3
-  - 460.6/182.0: zwei Gleise 43 px aufeinander
-  - 413.8/363.2: zwei Gleise 51 px aufeinander
+  - 598.1/275.2: Pfeil zeigt innert 36 px auf ein Gleis
+  - 641.4/275.2: Pfeil zeigt innert 36 px auf ein Gleis
+  - 612.1/275.2: Pfeil zeigt innert 36 px auf ein Gleis
+- **mob__zweisimmen** GG: 1 → 6
+  - 694.3/387.2: zwei Gleise 42 px aufeinander
+  - 490.3/400.4: zwei Gleise 25 px aufeinander
+  - 542.8/426.8: zwei Gleise 36 px aufeinander
+  - 427.7/387.2: zwei Gleise 51 px aufeinander
+  - 431.3/182.0: zwei Gleise 46 px aufeinander
   - 241.6/254.0: zwei Gleise 15 px aufeinander
-- **mob__zweisimmen** GQ: 0 → 1
-  - 406.7/182.0: Querabstand nach dem Knick 0.0 px statt 24.6 px wie davor
-- **mob__zweisimmen** GP: 0 → 1
-  - 488.6/304.8: Pfeil zeigt innert 36 px auf ein Gleis
 - **mob__zweisimmen** GT: 0 → 1
-  - 385.6/194.0: Treppe, Versatz 27.7 px
-- **region_mob** GP: 3 → 4
-  - 165.5/-2271.3: Pfeil zeigt innert 15 px auf ein Gleis
-  - -4214.1/2967.4: Pfeil zeigt innert 15 px auf ein Gleis
-  - -4202.7/2978.8: Pfeil zeigt innert 15 px auf ein Gleis
-  - -4175.4/2954.1: Pfeil zeigt innert 15 px auf ein Gleis
+  - 371.2/266.0: Treppe, Versatz 27.7 px
+- **region_mob** GG: 3 → 4
+  - 228.1/-2258.1: zwei Gleise 16 px aufeinander
+  - 182.1/-2235.7: zwei Gleise 22 px aufeinander
+  - -2357.1/-70.0: zwei Gleise 16 px aufeinander
+  - -1854.5/2963.7: zwei Gleise 50 px aufeinander
 - **region_mob** GT: 0 → 1
-  - -3241.3/1255.0: Treppe, Versatz 97.4 px
+  - -3239.8/1243.0: Treppe, Versatz 98.2 px
 - **region_szu** GP: 0 → 1
   - 519.5/68.1: Pfeilspitze 3.5 px neben einem Gleis (< ½ Ebene)
 - **szu__zurich_giesshubel** GP: 0 → 1

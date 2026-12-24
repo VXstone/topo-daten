@@ -40,6 +40,17 @@
   "text": "Zürich Giesshübel: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 1/2 · OSM 1)"
  },
  {
+  "code": "OZ",
+  "abk": "chamby",
+  "text": "Plan chamby: Gleis 532529613 endet offen an Knoten 361187530 (r27b, 6.52 m neben Gleis 97681168) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen",
+  "ll": [
+   46.448948,
+   6.9138327
+  ],
+  "way": 532529613,
+  "knoten": 361187530
+ },
+ {
   "code": "OB",
   "abk": "ALLI",
   "text": "Region mob: Betriebspunkt Allières (ALLI) im Perimeter ohne Plan",

@@ -66,12 +66,11 @@
   "netz_auf_plan": 0.96
  },
  "mob__chamby": {
-  "VB1": 1,
   "VB2": 1,
-  "VD1": 2,
+  "VD1": 1,
   "dkw_osm_unvollstaendig": [],
-  "gleise": 9,
-  "knoten_plan": 5,
+  "gleise": 11,
+  "knoten_plan": 6,
   "dkw_plan": 0,
   "knoten_osm": 5,
   "versatz_y": 0.0,
@@ -90,25 +89,27 @@
  },
  "mob__montreux": {
   "VA2": 3,
-  "VB2": 1,
   "dkw_osm_unvollstaendig": [],
-  "gleise": 38,
-  "knoten_plan": 18,
+  "gleise": 37,
+  "knoten_plan": 20,
   "dkw_plan": 3,
-  "knoten_osm": 22,
+  "knoten_osm": 23,
   "versatz_y": 0.0,
-  "netz_auf_plan": 0.98
+  "netz_auf_plan": 1.0
  },
  "mob__zweisimmen": {
+  "VA1": 2,
+  "VA2": 1,
+  "VB1": 2,
   "VB2": 1,
-  "VD1": 6,
+  "VD1": 7,
   "dkw_osm_unvollstaendig": [],
-  "gleise": 52,
-  "knoten_plan": 21,
-  "dkw_plan": 1,
-  "knoten_osm": 24,
+  "gleise": 60,
+  "knoten_plan": 24,
+  "dkw_plan": 2,
+  "knoten_osm": 29,
   "versatz_y": 0.0,
-  "netz_auf_plan": 0.96
+  "netz_auf_plan": 0.98
  },
  "murten": {
   "dkw_osm_unvollstaendig": [],
@@ -183,7 +184,7 @@
  "solothurn": {
   "VB1": 3,
   "VB2": 8,
-  "VD1": 5,
+  "VD1": 6,
   "dkw_osm_unvollstaendig": [],
   "gleise": 127,
   "knoten_plan": 55,

@@ -45,7 +45,7 @@
 - **mob__paccot** (1)
   - HD Doppelspur 228124359/1307327985 (122): 0 Ebenen auseinander statt 1, kein Perron dazwischen (80 m parallel)
 - **mob__zweisimmen** (1)
-  - HD Doppelspur 24289185/200987562 (320): 3 Ebenen auseinander statt 1, kein Perron dazwischen (255 m parallel)
+  - HD Doppelspur 24289185/200987562 (320): 2 Ebenen auseinander statt 1, kein Perron dazwischen (255 m parallel)
 - **neuchatel** (9)
   - HDz Doppelspur 32113628/579953618 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (45 m parallel), Gleis dazwischen [184331539]
   - HD Doppelspur 32113628/1222936431 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (58 m parallel)
