@@ -548,6 +548,14 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
                         if len(_kand) > 1:
                             x_, y_ = min(_kand, key=_miss)
                             if os.environ.get("KIPPDBG"): print("PAAR", nodes[n]["name"], _kand, round(_miss((x_, y_)), 1))
+                    # Erster Bahnhof nach einem seitlichen Abgang (24.12.2026, SZU Giesshübel – Saalsporthalle): bei Doppelspur sind Gl. 1
+                    # und Gl. 2 gleich gerade, zwischen ihnen entschieden Rundungsreste – das Ergebnis kippte mit der Breite des Knotenplans
+                    # (S-Kurve, 2 Haken T6). Der Abgang läuft noch ein Stück in seiner Richtung weiter, bevor er zur Kette abbiegt: der
+                    # Bahnhof liegt auf dieser Seite der Kettenachse. REGELN 4.5.
+                    elif P.get("kette_paarung", True) and j == 0 and a not in inner and (_ah := anc(prev_k, a)) is not None and _ah.get("side"):
+                        _d0 = abs(x_ - y_); _vq = float(rotv(np.array(_ah["v"], float), rot.get(a, 0)) @ nv)
+                        _kand = [(a1, a2) for a1 in _q1 for a2 in _q2 if abs(abs(a1 - a2) - _d0) < 0.01]
+                        if len(_kand) > 1 and abs(_vq) > 0.05: x_, y_ = (min if _vq > 0 else max)(_kand, key=lambda t_: t_[0] + t_[1])      # pos = Achse − nv · q
                     q = (x_ + y_) / 2
                     # Kippen statt Versatz (4.11.2026, Punkt 4, Château-d'Oex: Einspur links auf Gl. 1, rechts auf Gl. 3):
                     # liegen Ein- und Ausfahrt quer versetzt, wird der Plan um höchstens «kipp_max» Grad (8°) gedreht,
