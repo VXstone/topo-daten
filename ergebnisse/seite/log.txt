@@ -67,23 +67,15 @@ Topologie-Inventur: offen 35 (Kreuzungen 20, Gleis auf Gleis 3, Weichen-Orte 0, 
 index.html 3738 KB, 34 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      5 Stellen  Fehler? Topologie  G3 0→1, G6 5→1, G7 0→1, GQ 2→0, T7 20→18 (Wunsch-Summe -16)
-region_vereina               veröffentlicht                     37 Stellen  vermutlich besser  GG 5→3, GQ 2→0, T7 1→0 (Wunsch-Summe -8)
-region_szu                   veröffentlicht                      1 Stellen  gleichwertig  
-wirkung                      veröffentlicht                     15 Stellen  gleichwertig  
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
-konolfingen                  veröffentlicht                      1 Stellen  gleichwertig  
-solothurn                    veröffentlicht                      1 Stellen  gleichwertig  
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)    1 Stellen  gleichwertig  
 zofingen                     bestätigt 2026-11-08               10 Stellen  gleichwertig  
-aarau                        veröffentlicht                     12 Stellen  Fehler? Topologie  G3 0→1, G7 0→1, GG 5→6, T7 3→1, VB1 4→3, VD1 8→9, W53 1→0 (Wunsch-Summe -22)
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  schlechter?  T7 1→2 (Wunsch-Summe +8)
 kerzers                      bestätigt 2026-11-07                1 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-vereina__sagliains           veröffentlicht                      8 Stellen  Fehler? Topologie  GG 3→0, VB1 1→2, VD1 3→0
-Regression: 30 Pläne, 16 geändert {'Fehler? Topologie': 3, 'vermutlich besser': 4, 'gleichwertig': 8, 'schlechter?': 1}
+Regression: 30 Pläne, 8 geändert {'vermutlich besser': 3, 'gleichwertig': 4, 'schlechter?': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333
