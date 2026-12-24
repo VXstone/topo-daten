@@ -606,8 +606,12 @@ def connector(A, a, B, b, direkt=False, pfeil=False):
             M = np.array([w, u]).T
             if abs(np.linalg.det(M)) < 1e-6: continue
             t, m = np.linalg.solve(M, d)
-            if t < -0.5 or m < -0.5: continue
+            if t < -0.4 * st or m < -0.5: continue
             P1 = A1 + a * t; P2 = P1 + u * m
+            if t < -0.5:
+                # REGELN 2.7 (F4): die eine Schräge passt, wenn beide Stummel etwas kürzer sind (Däniken – Schönenwerd 2 px). Vorher
+                # kam ein kurzer zweiter Schenkel dazu, und die Doppelspur lief auf der Schräge auseinander.
+                cands.append((score([a, u, -b], [m]) - 0.5, [A, P1, P2, B])); continue
             cands.append((score([a, a, u, -b, -b], [t, m, t]) - 0.5, [A, A1, P1, P2, B1, B]))
     if np.linalg.norm(d) < 1e-6: return [A, B]
     # Ruhiger Versatz (3.11.2026, Selfranga – Selfranga Süd): gegenüberliegende Anschlüsse mit kleinem Seitenversatz ->
@@ -708,6 +712,9 @@ def track_line(core, ps, pe, o, defer_px=250, stub=6, defer_s=True, defer_e=True
     for c in core[1:]:
         c = np.array(c, float)
         if np.linalg.norm(c - C[-1]) > 0.5: C.append(c)
+    # REGELN 2.7 (F4): zuerst Punkte auf der Geraden weglassen, sonst fällt unten die echte Ecke neben einem kurzen Stück weg, und
+    # die Gleise laufen schief zum Knick (Dulliken – Olten Ost)
+    C = [c_ for i_, c_ in enumerate(C) if i_ in (0, len(C) - 1) or turn((c_ - C[i_ - 1]) / np.linalg.norm(c_ - C[i_ - 1]), (C[i_ + 1] - c_) / np.linalg.norm(C[i_ + 1] - c_)) > 0.5]
     _ch = True                      # Mini-Schenkel (< 3 px) und fast gerade Knicke (< 4°) entfernen
     while _ch and len(C) > 2:
         _ch = False
