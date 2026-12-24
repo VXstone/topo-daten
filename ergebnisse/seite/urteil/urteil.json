@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 51 (geeicht) + 17 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 10; Sperre SP: 2 (SP2 basel, SP3 olten)",
- "seit": "035da376",
+ "zusammenfassung": "Topologie offen 51 (geeicht) + 17 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "seit": "f20534ab",
  "geeicht": [
   "GE",
   "GGk",
@@ -28,7 +28,7 @@
   "basel": {
    "offen": 25,
    "ungeeicht": 0,
-   "falsch": 1
+   "falsch": 0
   },
   "bern": {
    "offen": 10,
@@ -100,157 +100,40 @@
   }
  },
  "plan_geaendert": {
-  "basel": true,
   "aarau": false,
-  "bern": true,
-  "ins": true,
-  "kerzers": true,
-  "konolfingen": true,
+  "basel": false,
+  "bern": false,
+  "ins": false,
+  "kerzers": false,
+  "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
+  "mob__montreux": false,
   "mob__zweisimmen": false,
   "murten": false,
-  "neuchatel": true,
+  "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
-  "region_ne": true,
-  "region_szu": true,
+  "region": false,
+  "region_mob": false,
+  "region_ne": false,
+  "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": true,
-  "szu__zurich_giesshubel": true,
-  "thun": true,
+  "solothurn": false,
+  "szu__zurich_giesshubel": false,
+  "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
-  "zofingen": true
+  "zofingen": false
  },
  "messlatte": [],
- "neu_falsch": [
-  {
-   "schluessel": "basel:HT5:1739:404",
-   "plan": "basel",
-   "regel": "HT5",
-   "art": "Fahrwege wie OSM",
-   "text": "Fahrweg falsch an Weiche 299179118: im Plan führt Way 235199973 auf Way 179634230 weiter, in OSM ist der Weichenanfang Way 899275861",
-   "x": 1739.2,
-   "y": 404.0,
-   "bahnhof": "basel"
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "basel:GGk:950:110",
-   "plan": "basel",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet",
-   "x": 949.6,
-   "y": 110.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:GGk:428:-1502",
-   "plan": "region_ne",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": 427.6,
-   "y": -1501.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "solothurn:GGk:1100:474",
-   "plan": "solothurn",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 1.0 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1100.2,
-   "y": 474.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "solothurn:GGk:855:256",
-   "plan": "solothurn",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 3.4 px² neben dem Gleis heraus, in das es mündet",
-   "x": 855.3,
-   "y": 256.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GGk:361:195",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": 361.3,
-   "y": 194.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:afktn50f0mufp2165915",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel afkt: Montreux: Anschlussgleis Meterspur/Normalspur übereinander",
-   "x": -4167.1,
-   "y": 3027.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:t8hd913yw4u0ig2z9z2h",
-   "plan": "mob__montreux",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel t8hd: Montreux: Überlappungen",
-   "x": 512,
-   "y": 144.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:c3s3xulyl7f9oemo97hc",
-   "plan": "region_szu",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel c3s3: Giesshübel: Schwarz über Grün",
-   "x": 702.9,
-   "y": 6.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:e003",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel e003: Region Olten bei Aarau: Kreuzung, dazu ein Knubbel unten (Eichung T0b, HT7)",
-   "x": 2626.0,
-   "y": -458.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:ji58nr95s0l41i3r39x4",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel ji58: Giesshübel: schwarz über grün",
-   "x": 682.0,
-   "y": 224.0,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "basel",
-   "text": "HT schlechter als veröffentlicht: HT5 381→389"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
