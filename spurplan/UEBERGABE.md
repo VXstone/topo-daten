@@ -232,6 +232,14 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
+### 24.12.2026 – T0 Chat 21: Fahrwege ausserhalb Basel/Bern (Code siehe Commits «T0 Fahrwege», Seite nach v233 und Daniels Ok)
+- Von den 16 gemessenen Stellen waren 15 falsch gelesen, die Prüfung ist berichtigt (REGELN Kopf ID/HT: kurze Stücke, kurze Verbindung zwischen zwei Weichen, Richtung über 15 px). Olten: alle vier Verbindungen sind gezeichnet und stimmen mit OSM. Wirklich falsch war nur Bevaix (Regionalplan, Anschluss auf der falschen Seite), behoben in der Typvorlage.
+- REGELN 1.21: ein Perrongleis ist beidseitig dick bis zum nächsten Personengleis angebunden (Aarau 1/6, Solothurn 3/5/6, Konolfingen 4/6, Neuchâtel 6/7, Ins 1, Sagliains, Zweisimmen 805 und weitere). Nur die Dicke ändert, keine Ebene. Ein Abstellgleis mit Nummer zählt erst ab 25 m am Perron als Perrongleis (Konolfingen Gl. 1 schwarz, Zweisimmen Gl. 4 bleibt).
+- REGELN 1.14: Aarau Gl. 6 West Prellbock gerade am Fuss der Schräge; ein schwarzer Pfeil am gleichen Gleis wie ein beschrifteter Streckenabgang fällt weg (Giesshübel 713, Chamby 114, Le Landeron, Les Hauts-Geneveys, Riedbach). Rossinière: Stumpen statt zweiter Verbindung (Eintrag aus osm_luecken.json gestrichen).
+- Kontrolle: 141 Pläne neu gegen main 3d47f530, 25 ändern sich, 4 davon nur in der ID-Schicht. Gemessen weg: Olten HT1 2 → 0, Les Hauts-Geneveys HT5 2 → 0, Region Neuchâtel HT5 1 → 0. **Dagegen:** Basel HT2 3 → 5, dort wird nur die Dicke anders gelesen, die Linien sind gleich (gehört zu BB1).
+- Falle: `next(iter(ids_))` in der Kreuzungsanlage gab der ganzen Schrägen einen zufälligen Way, die Kreuzung Montreux 475/218 galt dann als grundlos. Jetzt Teilstücke wie bei der geraden Kette (REGELN Kopf ID).
+- Pins gelöst (nach dem Veröffentlichen «behoben» setzen): 70oo, hfit, cefp, lhm4, klgm, k4qi, 595a, fuyq, gojt, nycu; aus der Inventur auch 6gk4, e070. Offen: r9xv (Weichenseite, 0,6 m in OSM), dmr7 (Bild der Kreuzungsweiche, IDEEN_REVIEW), obvq/e058 (Abstand Solothurn), e065 (Olten, Handlinie), chat01dez-b, chat01dez-c, chat02dez-a.
+
 ### 24.12.2026 – Hinweise k6rc, lotw, 6dso, gipm (Daniel nach v231/v232) (Code siehe Commit «Hinweise vom 24.12.», Seite v233 nach Daniels Ok)
 - **Zweisimmen (k6rc):** zwischen Gl. 6 und 7 nur noch ein Gleisabstand Luft (REGELN 1.4); Kreuzungsweiche unter Gl. 8 gerade (REGELN 2.4).
 - **Pfeile (gipm):** Pfeil erst bei grossem Gleisfeld oder sehr langem Anschlussgleis (REGELN 3.6). Montreux und Zweisimmen sind dadurch ausgezeichnet,

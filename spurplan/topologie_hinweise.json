@@ -2,18 +2,10 @@
  "_zweck": "Hinweise Daniels zur Topologie als Zeilen der Topologie-Inventur (CLAUDE.md Punkt 6: nie «eingeplant», immer Zeile). Schlüssel = Pin-ID der Feedback-Seite; erledigt, wenn Daniel den Pin auf erledigt setzt (dann hier löschen).",
  "hinweise": [
   {
-   "pin": "lhm4v13k2f7vl5lbeq5n",
-   "plan": "region",
-   "art": "Fahrwege wie OSM",
-   "text": "Aarau: Stummel auf der richtigen Seite?",
-   "x": 3160.9,
-   "y": -419.9
-  },
-  {
    "pin": "r9xva9h38qq0t8tavmi0",
    "plan": "region",
    "art": "Fahrwege wie OSM",
-   "text": "Aarau: Stummel korrekt?",
+   "text": "Aarau: Stummel korrekt? (Way 1419400916: laut OSM 0,6 m links von Gl. 3, im Plan rechts, weil dort Platz ist – Daniel fragen)",
    "x": 3341.3,
    "y": -470.6
   },
@@ -24,22 +16,6 @@
    "text": "Olten Ost: Weichen sehen wie eine DKW aus",
    "x": 195.1,
    "y": -295.1
-  },
-  {
-   "pin": "6gk4wv90y3k15001yh4l",
-   "plan": "region_mob",
-   "art": "Fahrwege wie OSM",
-   "text": "Zweisimmen: noch ein Gleis links raus vor der Einmündung?",
-   "x": 92.5,
-   "y": -2265.9
-  },
-  {
-   "pin": "k4qi1w5enz2zcmznepym",
-   "plan": "region_mob",
-   "art": "Fahrwege wie OSM",
-   "text": "Rossinière: eines der beiden Gleise ist ein Stumpen",
-   "x": -1933.4,
-   "y": -226.1
   },
   {
    "pin": "afktn50f0mufp2165915",
@@ -106,14 +82,6 @@
    "y": 302.0
   },
   {
-   "pin": "e070",
-   "plan": "aarau",
-   "art": "Fahrwege wie OSM",
-   "text": "Aarau: da geht ein Stummel raus (Eichung T0b, HT1)",
-   "x": 2145.0,
-   "y": 379.0
-  },
-  {
    "pin": "chat01dez-b",
    "plan": "region",
    "art": "Fahrwege wie OSM",
@@ -144,38 +112,6 @@
    "text": "Rothrist West Richtung Bern: Linie 400 doppelt – die Strecke Rothrist–Abzweig #31 hat im Netz 4 Gleise (2×450 + 2×400), gezeichnet nur die 2 Gleise der 450 (Planrand); die 400 (Gl. 763/864, Tunnel unter Gl. 671) endet als zwei freie Pfeile «Linie 400 ← Bern», und am Abzweig verzweigt sich die 450 scheinbar in 450 und 400. Richtig: 4 Gleise bis zum Abzweig, dort 450 und 400 getrennt weiter, Verbindungen 400↔450 an den Weichen 360472204/1016003731 (Daniel 2.12., Chat) – R5c 2.12. (v202): 4 Gleise bis zum Abzweig, 400 aus den seitlichen Abgängen ins Bündel, am Abzweig getrennt ohne Weiche, keine freien 400-Pfeile mehr (REGELN 4.16); wartet auf Daniel",
    "x": -1238.0,
    "y": 985.0
-  },
-  {
-   "pin": "nycupe19qyoimt9fh7wr",
-   "plan": "region_mob",
-   "art": "Fahrwege wie OSM",
-   "text": "Zweisimmen Gl. 805: Abfolge dick–dünn–dick",
-   "x": 81.7,
-   "y": -2222.5
-  },
-  {
-   "pin": "595an2sq94l7bbe840b4",
-   "plan": "szu__zurich_giesshubel",
-   "art": "Fahrwege wie OSM",
-   "text": "Giesshübel: schwarzer Pfeil nach Uetliberg?",
-   "x": 385.5,
-   "y": 99.1
-  },
-  {
-   "pin": "fuyqocrigqz00qtkcehx",
-   "plan": "region_vereina",
-   "art": "Fahrwege wie OSM",
-   "text": "Sagliains: dickes Gleis endet ohne Perron/Stumpen",
-   "x": 661.7,
-   "y": 209.6
-  },
-  {
-   "pin": "gojth6lhm3xnx122bfj0",
-   "plan": "konolfingen",
-   "art": "Fahrwege wie OSM",
-   "text": "Konolfingen Gl. 1: Nebengleis am Perron, keine Nummer, nicht grün",
-   "x": 521.0,
-   "y": 163.0
   },
   {
    "pin": "ji58nr95s0l41i3r39x4",
@@ -210,34 +146,10 @@
    "y": -483
   },
   {
-   "pin": "70oo0a0dihrjwzv57hbv",
-   "plan": "region",
-   "art": "Fahrwege",
-   "text": "Aarau Gl. 1: dickes Perrongleis dünn angebunden",
-   "x": 3193.0,
-   "y": -498.7
-  },
-  {
-   "pin": "hfit1a0prwl6i26vsa0c",
-   "plan": "region",
-   "art": "Fahrwege",
-   "text": "Aarau Gl. 6: dickes Perrongleis dünn angebunden",
-   "x": 3235.3,
-   "y": -417.0
-  },
-  {
-   "pin": "cefpj4ws335vsecniab6",
-   "plan": "solothurn",
-   "art": "Fahrwege",
-   "text": "Solothurn Gl. 6: dickes Perrongleis dünn angebunden",
-   "x": 1186.8,
-   "y": 328.4
-  },
-  {
    "pin": "obvq6sziem32rm9uugbb",
    "plan": "solothurn",
    "art": "Fahrwege",
-   "text": "Solothurn Gl. 3 nicht fett eingebunden, übergrosser Abstand zwischen Gl. 2 und 3",
+   "text": "Solothurn: übergrosser Abstand zwischen Gl. 2 und 3 (dick angebunden seit 24.12.)",
    "x": 1099.8,
    "y": 258.7
   }

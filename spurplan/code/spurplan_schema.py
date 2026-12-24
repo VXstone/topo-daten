@@ -1307,15 +1307,24 @@ for i, sg in enumerate(segs):
     sg["pax"] = passenger(sg["tags"]) or sg["tags"].get("railway:track_ref") in OVR.get("pax", []) or sg["way"] in OVR.get("pax_ways", [])
     # Perrongleis trotz service-Tag (29.10.2026, Klosters Platz Gl. 2 = service=siding am Perron «2;3»): die Gleisnummer
     # steht in der ref eines Perrons, der bis 15 m neben dem Gleis liegt
-    if not sg["pax"] and RU.get("r_perron_ref", True) and sg["tags"].get("railway:track_ref") \
-            and sg["tags"].get("service") != "yard":       # yard mit Gleisnummer am Perron ist ein Abstellgleis (24.12.2026, Pin gojt Konolfingen Gl. 1)
+    if not sg["pax"] and RU.get("r_perron_ref", True) and sg["tags"].get("railway:track_ref"):
         _tr = sg["tags"]["railway:track_ref"]
         _pts = np.array([P[n] for n in sg["nodes"]], dtype=float)
         for _pl in PLAT:
             if _tr not in [x.strip() for x in re.split(r"[;,/]", _pl["tags"].get("ref", ""))]: continue
             _pp_ = np.array([xy(g) for g in _pl["geometry"]], dtype=float)
             _d = min(np.min(np.hypot(*(_pts - q).T)) for q in _pp_)
-            if _d < 15 or min(_seg_dist(q, _pts) for q in _pp_) < 15: sg["pax"] = True; break
+            if not (_d < 15 or min(_seg_dist(q, _pts) for q in _pp_) < 15): continue
+            # Abstellgleis (yard): nur Perrongleis, wenn es mindestens 25 m am Perron liegt (24.12.2026, Pin gojt: Konolfingen
+            # Gl. 1 berührt ihn auf 10 m und ist schwarz ohne Nummer; Zweisimmen Gl. 4 liegt auf 118 m daran)
+            if sg["tags"].get("service") == "yard":
+                _lg = 0.0
+                for a_, b_ in zip(_pts[:-1], _pts[1:]):
+                    _l = float(np.hypot(*(b_ - a_))); _k = max(1, int(_l // 5) + 1)
+                    _lg += _l / _k * sum(_seg_dist(a_ + (j_ + .5) / _k * (b_ - a_), _pp_) < 15 for j_ in range(_k))
+                if ARGS.dbg: print("YARD AM PERRON", _tr, sg["way"], round(_lg), "m")
+                if _lg < 25: continue
+            sg["pax"] = True; break
     if sg["way"] in OVR.get("kein_pax", []): sg["pax"] = False      # Override "kein_pax": Way schwarz (Twann Bauphasen, 15.10.)
     if ARGS.dbg and sg["way"] == 263977262: print("FLATDBG", _thru(sg["nodes"][0], sg["way"]), _thru(sg["nodes"][-1], sg["way"]), round(_par_run(p)), sg["flat"], round(sg["slope"], 4), round(L), sg["nodes"][0], sg["nodes"][-1], use[sg["nodes"][0]], use[sg["nodes"][-1]])
     sg["ref"] = sg["tags"].get("railway:track_ref")
@@ -5374,6 +5383,15 @@ if CFG.get("dkw_auto", False) and X_GITTER:
         px_ = any(x["id"] in V5_FETT for x in lauf)
         for k_ in (True, False): svg_paths[k_] = [q for q in svg_paths[k_] if q not in {d0 for i_, d0 in DBG if i_ in ids_}]
         svg_paths[px_].append(d_); DBG[:] = [(i_, q) for i_, q in DBG if i_ not in ids_] + [(next(iter(ids_)), d_)]
+        # ID-Schicht wie bei der geraden Kette (R45_TEIL): jedes Teilstück mit seinem eigenen Way, die Enden dem äussersten Stück
+        # (24.12.2026, Montreux 1112528290 → 97211377: sonst zählt die Kreuzung mit 97211375 als Kreuzung ohne OSM-Grund)
+        _tl = []
+        for x in lauf:
+            _q = sorted((_P(x["nodes"][0]), _P(x["nodes"][-1])))
+            if min(kn.index(n_) for n_ in (x["nodes"][0], x["nodes"][-1])) == 0: _q = [p_ for p_ in pts if p_[0] < _q[0][0] - 0.05] + _q
+            if max(kn.index(n_) for n_ in (x["nodes"][0], x["nodes"][-1])) == len(kn) - 1: _q = _q + [p_ for p_ in pts if p_[0] > _q[-1][0] + 0.05]
+            _tl.append((x["id"], "M" + "L".join(f"{u_:.1f},{v_:.1f}" for u_, v_ in _q)))
+        R45_TEIL[d_] = _tl
         ANLAGE_IDS |= ids_
         if ARGS.dbg or os.environ.get("DKWDBG"): print("ANLAGE-LAUF", [x["way"] for x in lauf], kn, [tuple(round(v, 1) for v in p_) for p_ in pts])
     for i_, (o, d_) in _flach_neu.items():
