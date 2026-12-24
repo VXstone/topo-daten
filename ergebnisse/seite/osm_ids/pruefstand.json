@@ -3,7 +3,7 @@
  "abdeckung": {
   "schicht": true,
   "gruppen": 456,
-  "laenge_mit_id": 470161,
+  "laenge_mit_id": 470167,
   "laenge_nur_strecke": 0,
   "laenge_ohne_id": 199455,
   "anteil_mit_id": 0.702,
@@ -2963,17 +2963,7 @@
   },
   {
    "regel": "GS",
-   "x": -57.0,
-   "y": -3.0,
-   "ways": [
-    12,
-    16
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 12 × 16 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": -73.4,
+   "x": -58.7,
    "y": -3.0,
    "ways": [
     12,
@@ -2992,7 +2982,7 @@
   },
   {
    "regel": "GS",
-   "x": -54.7,
+   "x": -64.5,
    "y": 7.0,
    "ways": [
     14,
@@ -3051,25 +3041,6 @@
   },
   {
    "regel": "GS",
-   "x": -39.5,
-   "y": -14.2,
-   "ways": [
-    14,
-    15,
-    16,
-    17,
-    25,
-    29,
-    30,
-    31,
-    32,
-    40,
-    41
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 25 × 14/15/16/17/29/30/31/32/40/41 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
    "x": 42.6,
    "y": 33.0,
    "ways": [
@@ -3090,8 +3061,8 @@
   },
   {
    "regel": "GS",
-   "x": -20.2,
-   "y": -41.0,
+   "x": -28.4,
+   "y": -55.4,
    "ways": [
     12,
     14,
@@ -3119,24 +3090,14 @@
   },
   {
    "regel": "GS",
-   "x": 7.0,
-   "y": -41.7,
+   "x": -3.0,
+   "y": 58.7,
    "ways": [
-    25,
-    29
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 25 × 29 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": 7.0,
-   "y": 54.7,
-   "ways": [
+    12,
     14,
     15,
     16,
     17,
-    25,
     29,
     30,
     31,
@@ -3144,7 +3105,17 @@
     40,
     41
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 25 × 14/15/16/17/29/30/31/32/40/41 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 12 × 14/15/16/17/29/30/31/32/40/41 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 7.0,
+   "y": -41.7,
+   "ways": [
+    25,
+    29
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 25 × 29 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -3584,22 +3555,13 @@
   },
   {
    "regel": "GS",
-   "x": -21.6,
-   "y": -39.1,
+   "x": -22.7,
+   "y": -40.8,
    "ways": [
-    14,
-    15,
     16,
-    17,
-    18,
-    29,
-    30,
-    31,
-    32,
-    40,
-    41
+    18
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 18 × 14/15/16/17/29/30/31/32/40/41 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 18 × 16 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -3638,6 +3600,25 @@
   },
   {
    "regel": "GS",
+   "x": -35.7,
+   "y": -42.8,
+   "ways": [
+    14,
+    15,
+    16,
+    17,
+    29,
+    30,
+    31,
+    32,
+    33,
+    40,
+    41
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 33 × 14/15/16/17/29/30/31/32/40/41 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
    "x": 12.0,
    "y": 39.6,
    "ways": [
@@ -3648,16 +3629,6 @@
   },
   {
    "regel": "GS",
-   "x": -34.4,
-   "y": -40.6,
-   "ways": [
-    25,
-    33
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 33 × 25 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
    "x": 31.0,
    "y": 72.4,
    "ways": [
@@ -3665,6 +3636,25 @@
     33
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 33 × 17 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 36.2,
+   "y": 81.4,
+   "ways": [
+    14,
+    15,
+    16,
+    17,
+    29,
+    30,
+    31,
+    32,
+    33,
+    40,
+    41
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 33 × 14/15/16/17/29/30/31/32/40/41 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -4083,7 +4073,7 @@
   {
    "regel": "GS",
    "x": -6.0,
-   "y": -60.8,
+   "y": -91.5,
    "ways": [
     14,
     15,
@@ -4101,8 +4091,8 @@
   },
   {
    "regel": "GS",
-   "x": 2.0,
-   "y": -72.0,
+   "x": 4.0,
+   "y": -99.7,
    "ways": [
     14,
     15,
@@ -4112,34 +4102,53 @@
     30,
     31,
     32,
+    33,
     40,
-    41,
-    63
+    41
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 63 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 33 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
-   "x": 12.0,
-   "y": -85.9,
+   "x": -40.2,
+   "y": -35.0,
    "ways": [
     14,
     15,
     16,
     17,
+    18,
     29,
     30,
     31,
     32,
     40,
-    41,
-    82
+    41
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 82 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 18 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
-   "x": -43.9,
+   "x": -18.0,
+   "y": -73.4,
+   "ways": [
+    14,
+    15,
+    16,
+    17,
+    25,
+    29,
+    30,
+    31,
+    32,
+    40,
+    41
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 25 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": -55.8,
    "y": -8.0,
    "ways": [
     14,
@@ -4158,10 +4167,9 @@
   },
   {
    "regel": "GS",
-   "x": 7.0,
-   "y": -78.9,
+   "x": -25.0,
+   "y": -61.3,
    "ways": [
-    2,
     14,
     15,
     16,
@@ -4170,34 +4178,16 @@
     30,
     31,
     32,
+    33,
     40,
     41
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 2 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 33 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
-   "x": -10.7,
-   "y": -54.3,
-   "ways": [
-    14,
-    15,
-    16,
-    17,
-    25,
-    29,
-    30,
-    31,
-    32,
-    40,
-    41
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 25 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": -16.7,
-   "y": -45.9,
+   "x": -51.3,
+   "y": -15.8,
    "ways": [
     14,
     15,
@@ -4209,9 +4199,9 @@
     32,
     40,
     41,
-    44
+    63
    ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 44 – kein gemeinsamer Knoten, gleiche Ebene"
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 63 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -4375,25 +4365,6 @@
   },
   {
    "regel": "GS",
-   "x": 16.7,
-   "y": 61.7,
-   "ways": [
-    14,
-    15,
-    16,
-    17,
-    18,
-    29,
-    30,
-    31,
-    32,
-    40,
-    41
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 18 × 14/15/16/17/29/30/31/32/40/41 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
    "x": -50.1,
    "y": -35.0,
    "ways": [
@@ -4549,6 +4520,25 @@
     63
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 63 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 12.0,
+   "y": -84.0,
+   "ways": [
+    14,
+    15,
+    16,
+    17,
+    29,
+    30,
+    31,
+    32,
+    40,
+    41,
+    82
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 82 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -4836,27 +4826,8 @@
   },
   {
    "regel": "GS",
-   "x": 12.0,
-   "y": 58.3,
-   "ways": [
-    14,
-    15,
-    16,
-    17,
-    29,
-    30,
-    31,
-    32,
-    40,
-    41,
-    63
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 63 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": -45.9,
-   "y": 16.7,
+   "x": -8.0,
+   "y": 55.8,
    "ways": [
     14,
     15,
@@ -4874,27 +4845,8 @@
   },
   {
    "regel": "GS",
-   "x": 24.7,
-   "y": 67.4,
-   "ways": [
-    14,
-    15,
-    16,
-    17,
-    29,
-    30,
-    31,
-    32,
-    40,
-    41,
-    82
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 82 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": 60.6,
-   "y": 93.2,
+   "x": 62.6,
+   "y": 96.7,
    "ways": [
     14,
     15,
@@ -4909,6 +4861,25 @@
     41
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 18 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 44.7,
+   "y": 86.3,
+   "ways": [
+    14,
+    15,
+    16,
+    17,
+    29,
+    30,
+    31,
+    32,
+    33,
+    40,
+    41
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/16/17/29/30/31/32/40/41 × 33 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -5061,16 +5032,6 @@
   },
   {
    "regel": "GS",
-   "x": -41.4,
-   "y": -35.0,
-   "ways": [
-    18,
-    29
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 18 × 29 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
    "x": 68.0,
    "y": -25.0,
    "ways": [
@@ -5129,16 +5090,6 @@
   {
    "regel": "GS",
    "x": -25.0,
-   "y": -57.0,
-   "ways": [
-    16,
-    33
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 33 × 16 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": -25.0,
    "y": -67.0,
    "ways": [
     14,
@@ -5175,6 +5126,21 @@
     16
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 3 × 16 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": -7.5,
+   "y": -57.0,
+   "ways": [
+    14,
+    15,
+    16,
+    27,
+    28,
+    37,
+    38
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 16 × 14/15/27/28/37/38 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -5358,6 +5324,16 @@
   },
   {
    "regel": "GS",
+   "x": -18.0,
+   "y": -47.0,
+   "ways": [
+    25,
+    29
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 29 × 25 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
    "x": 40.9,
    "y": -47.0,
    "ways": [
@@ -5520,6 +5496,21 @@
     29
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 29 × 17 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": -18.0,
+   "y": -41.1,
+   "ways": [
+    14,
+    15,
+    25,
+    27,
+    28,
+    37,
+    38
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 25 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -5705,6 +5696,21 @@
   },
   {
    "regel": "GS",
+   "x": -50.6,
+   "y": 18.0,
+   "ways": [
+    14,
+    15,
+    17,
+    27,
+    28,
+    37,
+    38
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 17 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
    "x": -63.8,
    "y": 41.0,
    "ways": [
@@ -5717,6 +5723,16 @@
     38
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 31 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 12.0,
+   "y": 57.2,
+   "ways": [
+    29,
+    63
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 29 × 63 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -5825,6 +5841,21 @@
   },
   {
    "regel": "GS",
+   "x": -39.5,
+   "y": -8.0,
+   "ways": [
+    14,
+    15,
+    27,
+    28,
+    37,
+    38,
+    44
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 44 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
    "x": -15.0,
    "y": -42.8,
    "ways": [
@@ -5875,6 +5906,21 @@
   },
   {
    "regel": "GS",
+   "x": 4.0,
+   "y": -76.9,
+   "ways": [
+    14,
+    15,
+    27,
+    28,
+    33,
+    37,
+    38
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 33 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
    "x": 10.0,
    "y": -87.2,
    "ways": [
@@ -5887,6 +5933,36 @@
     38
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 29 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": 2.0,
+   "y": -73.4,
+   "ways": [
+    14,
+    15,
+    27,
+    28,
+    37,
+    38,
+    63
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 63 – kein gemeinsamer Knoten, gleiche Ebene"
+  },
+  {
+   "regel": "GS",
+   "x": -9.9,
+   "y": -52.9,
+   "ways": [
+    14,
+    15,
+    25,
+    27,
+    28,
+    37,
+    38
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 14/15/27/28/37/38 × 25 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",
@@ -6019,16 +6095,6 @@
     37
    ],
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 37 × 11 – kein gemeinsamer Knoten, gleiche Ebene"
-  },
-  {
-   "regel": "GS",
-   "x": -51.4,
-   "y": -18.0,
-   "ways": [
-    25,
-    29
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 29 × 25 – kein gemeinsamer Knoten, gleiche Ebene"
   },
   {
    "regel": "GS",

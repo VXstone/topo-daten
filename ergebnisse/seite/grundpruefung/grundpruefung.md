@@ -125,15 +125,15 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 1159.5/-332.8: Treppe, Versatz 82.1 px
   - 1165.3/-322.6: Treppe, Versatz 82.1 px
 - **region_mob** GG: 3 → 6
-  - 226.5/-2256.5: zwei Gleise 16 px aufeinander
-  - 180.5/-2234.1: zwei Gleise 22 px aufeinander
-  - -4241.8/2979.7: zwei Gleise 26 px aufeinander
-  - -4237.1/2960.5: zwei Gleise 15 px aufeinander
-  - -2356.5/-70.6: zwei Gleise 16 px aufeinander
-  - -1853.9/2963.1: zwei Gleise 50 px aufeinander
+  - 212.0/-2269.8: zwei Gleise 16 px aufeinander
+  - 166.0/-2247.4: zwei Gleise 22 px aufeinander
+  - -4234.3/2986.1: zwei Gleise 26 px aufeinander
+  - -4229.6/2966.9: zwei Gleise 15 px aufeinander
+  - -2354.6/-67.4: zwei Gleise 16 px aufeinander
+  - -1846.5/2968.3: zwei Gleise 50 px aufeinander
 - **region_mob** GT: 0 → 2
-  - 94.3/-2248.4: Treppe, Versatz 34.9 px
-  - -3239.1/1242.3: Treppe, Versatz 98.2 px
+  - 79.8/-2261.7: Treppe, Versatz 34.9 px
+  - -3233.9/1247.5: Treppe, Versatz 98.2 px
 - **region_szu** GP: 0 → 1
   - 519.5/68.1: Pfeilspitze 3.5 px neben einem Gleis (< ½ Ebene)
 - **solothurn** GQ: 0 → 1
