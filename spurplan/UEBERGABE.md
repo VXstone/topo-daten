@@ -232,7 +232,8 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – T0 Chat 23f: Aarau GB, Prellbock auf dem Gleis (Pin 0pgr)
+### 24.12.2026 – T0 Chat 23f: Aarau GB, Prellbock auf dem Gleis (Pin 0pgr; Freigabe Daniel 24.12. 18:01, Seite v238, ergebnisse c73444e3)
+- Urteil v238: offen 35 (Basel 24, Bern 10, Olten 1 = e065), neu falsch 0; Sperre nur SP3 Olten wie bisher, Prüfstand mit denselben sieben Meldungen ab30/region GE.
 - Der Stumpen 197776082/1069712061 reichte in das Gleis 34243285 hinein, das von unten auf dieselbe Ebene kommt. Er endet jetzt 8 px davor (REGELN 2.10, `_stumpf_vor_schnitt`, kein Schalter).
 - Verglichen: 141 Bahnhöfe, nur Aarau ändert sich, nur an dieser Stelle; Regionalplan Olten ebenso, Topologie- und Lageprüfung gleich. Zeile 0pgr gelöst.
 - Danach bleibt in T0 ausserhalb Basel/Bern nur e065 (Olten, Pfeil neben Handlinien, bleibt vorerst).
