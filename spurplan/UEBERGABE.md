@@ -232,6 +232,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
+### 24.12.2026 – T0 Chat 23b: Rest vor F4 (getrennt vom Stand «T0 Portale» 25f77917, kommt nach ihm auf main; noch keine Freigabe)
+- Solothurn: Abstand Gl. 2–3 eine Ebene kleiner (REGELN 1.4), senkrechte Verbindung am Gleisfeld weg (REGELN 1.3; nebenbei zweimal in Bern, einmal in Basel). Olten Ost: Weichen nicht mehr in einer Flucht (REGELN 2.4; nebenbei Bern 1270/158).
+- Verglichen: 141 Bahnhöfe, es ändern nur Solothurn, Bern und Basel, dazu Olten Ost (nur im Regionalplan). Zählung GE/HT/GGk/GS gleich, Basel HT5 1 → 0. Regionalpläne: nur Olten ändert, dort nur Olten Ost (Zählung gleich); SZU, Vereina, MOB und Neuchâtel byte-gleich.
+- Pins gelöst (nach dem Veröffentlichen «behoben» setzen): dmr7, obvq, ce8r; aus der Inventur auch e058.
+- e065 (Olten, Pfeil 864/302): am Pfeil hängen in OSM drei Abstellgleise (50062930, 50062929, 313260121; Gl. 60–62) mit zwei Enden. Neben Hand-Linien bleibt der Pfeil (REGELN 3.6); auszeichnen ginge nur mit neuen Handlinien oder nach deren Abbau. Daniel entscheidet.
+
 ### 24.12.2026 – T0 Chat 23: Portale und Weichen-Orte ausserhalb Basel/Bern (Code siehe Commit «T0 Portale», Seite nach Chat 22 und Daniels Ok)
 - Bestand 16 Portale (15 gemessen, Pin g4pn) und 5 Weichen-Orte (nur Pins). In Basel/Bern liegt keine davon. 12 der 15 gemessenen Portale standen richtig und wurden falsch gelesen (Prüfung berichtigt, Kopf von `portale_pruefung.py`: Unterführungen T4, lange Tunnel zuerst, 60 px neben dem Ort, Gegenstück je Tunnel). Lokal jetzt 0.
 - REGELN 2.5 «Reihenfolge am Portal»: Oeschseite (Kreuzungsgleis lag halb im Tunnel), Concise (Portal lag im falschen Spurwechsel), Aarau Gl. 6 (Weiche und Stumpen lagen im Tunnel), Aarau Gl. 1–3 (zwei Klammern übereinander, weil die Gruppen von der Reihenfolge der Gleise abhingen), Valmont (zweites Portal fehlte), Gorgier (Portal liegt jetzt am Bahnhofkopf, im Bahnhofplan und im Regionalplan; abgenommen).
@@ -240,7 +246,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - **Rest T0 ausserhalb Basel/Bern:** (Bilder am 24.12. angesehen)
   - Im Bild gelöst, Daniel bestätigt: chat01dez-b (Rothrist–Born läuft parallel), chat01dez-c (Hägendorf hat Mittelperron und Anlage), chat02dez-a (Rothrist West, 4 Gleise bis zum Abzweig seit v202).
   - Daniel entscheidet: a610 (Olten–Tecknau, siehe oben), r9xv (Aarau, Stummel 0,6 m neben Gl. 3 in OSM), Thun 2 lose Enden (fester, abgenommener Handplan).
-  - Noch zu bauen: dmr7 (Olten Ost, zwei Weichen sehen wie eine DKW aus), e065 (Olten, Pfeil auf Nebengleis 864/302), e058/obvq (Solothurn, Abstand Gl. 2–3) und dort die senkrechte Verbindung bei 1445/366.
+  - Zu bauen waren: dmr7, e058/obvq, ce8r (gebaut, siehe Chat 23b) und e065 (Daniel entscheidet, siehe Chat 23b).
   - Nur Bericht, kein Fehler: HT4 Weiche 635804013 (REGELN 2.1).
 - Nach dem Merge von a898887a/59c96b57: 141 Bahnhöfe nochmals gerechnet, nur Bern ändert sich zusätzlich. Dort rückt das Portal von Way 67736432 hinter die Weiche (1018/184, Tunnel beginnt in OSM am Weichenknoten 817895935 und nur auf dem oberen Ast).
 - Bilder und Hilfsskripte: /mnt/project-files/t0_portale/.

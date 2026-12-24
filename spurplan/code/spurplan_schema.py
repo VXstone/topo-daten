@@ -2819,8 +2819,56 @@ def _leere_ebene():
         print(f"REGELN 1.4 leere Ebene {l_} eingespart: Ways {sorted({sg['way'] for c in L_ for sg in c['segs']})}")
         return True
     return False
+# REGELN 1.4 (Daniel, Solothurn obvq/e058: «übergrosser Abstand zwischen Gl. 2 und 3»): liegt zwischen zwei Perrongleisen mehr als die
+# eine Ebene für Perron oder Nebengleis, wird eine Ebene mit nur Nebengleisen eingespart, wenn jedes ihrer Gleise neben den
+# Gleisen der Nachbarebene Platz hat. Nicht neben Handlinien (feste Ebenen). Kein Schalter.
+def _nebenebene():
+    perr = [c for c in C if c["s1"] - c["s0"] > 100 and any(sg["pax"] and sg["ref"] and not sg["cut0"] and not sg["cut1"] for sg in c["segs"])]
+    haengt = collections.defaultdict(set)                 # Ketten, die über Schrägen zusammenhängen
+    kn = collections.defaultdict(list)
+    for c in C:
+        for sg in c["segs"]:
+            for n in (sg["nodes"][0], sg["nodes"][-1]): kn[n].append(c)
+    an = collections.defaultdict(list)
+    for sg in segs:
+        if not sg["flat"]: an[sg["nodes"][0]].append(sg["nodes"][-1]); an[sg["nodes"][-1]].append(sg["nodes"][0])
+    for c in C:
+        st_, ges_ = [n for sg in c["segs"] for n in (sg["nodes"][0], sg["nodes"][-1])], set()
+        while st_:
+            n = st_.pop()
+            if n in ges_: continue
+            ges_.add(n); haengt[id(c)] |= {id(o) for o in kn[n]}; st_ += an[n]
+    _enden = lambda c: (min(c["segs"], key=lambda x: x["s0"])["nodes"][0], max(c["segs"], key=lambda x: x["s1"])["nodes"][-1])
+    # kurzes Stück einer Weichenverbindung: beidseits angeschlossen (Solothurn 251195483, Gl. 3 → 2)
+    _stueck = lambda o: len(o["segs"]) == 1 and o["s1"] - o["s0"] <= 80 and not (o["segs"][0]["cut0"] or o["segs"][0]["cut1"]) and all(an.get(n) or any(k is not o for k in kn[n]) for n in _enden(o))
+    for l_ in sorted({c["lane"] for c in C}):
+        L_ = [c for c in C if c["lane"] == l_]
+        if any(sg["pax"] for c in L_ for sg in c["segs"]): continue
+        paar = [(a, b) for a in perr for b in perr if a["lane"] < l_ < b["lane"] and b["lane"] - a["lane"] >= 3
+                and min(a["s1"], b["s1"]) - max(a["s0"], b["s0"]) > 100
+                and not any(a["lane"] < c["lane"] < b["lane"] and c in perr and min(c["s1"], b["s1"], a["s1"]) - max(c["s0"], b["s0"], a["s0"]) > 0 for c in C)]
+        if not paar: continue
+        ziel, schraege_ = {}, []
+        for c in L_:
+            for z_ in (l_ - 1, l_ + 1):
+                eng_ = [o for o in C if o is not c and o["lane"] == z_ and min(o["s1"], c["s1"]) - max(o["s0"], c["s0"]) >= (0 if id(o) in haengt[id(c)] else -CFG["lane_gap_m"])]
+                if all(_stueck(o) and set(_enden(o)) & set(_enden(c)) for o in eng_):
+                    ziel[id(c)] = z_; schraege_ += eng_; break
+            else: break
+        if ARGS.dbg: print("1.4 Nebenebene", l_, len(L_), len(ziel))
+        if len(ziel) < len(L_): continue
+        for o in schraege_:                               # das Verbindungsstück läuft als Schräge durch, das Nebengleis zweigt daran ab
+            for sg in o["segs"]: sg["flat"] = False
+        C[:] = [c for c in C if not any(c is o for o in schraege_)]
+        for c in L_: c["lane"] = ziel[id(c)]
+        for c in C: c["lane"] -= c["lane"] > l_
+        for n, v in list(KOMPAKT_HOME.items()): KOMPAKT_HOME[n] = v - (v > l_)
+        print(f"REGELN 1.4 Ebene {l_} zwischen Perrongleisen eingespart: Ways {sorted({sg['way'] for c in L_ for sg in c['segs']})}")
+        return True
+    return False
 if not _HAND_KN:
     while _leere_ebene(): pass
+    while _nebenebene(): pass
 
 # REGELN 2.3 (24.12.2026, Depot Montreux): zwei Stumpengleise auf benachbarten Ebenen tauschen, wenn die Schräge des einen sonst
 # über das andere liefe, obwohl sich die Gleise in OSM nicht kreuzen. In der Kurve stimmt die Reihenfolge nach Abstand zur Achse
@@ -4282,9 +4330,15 @@ for sg in segs:
         xn, yn = (x0, y0) if on0 else (x1, y1)
         xt, yt = (x1, y1) if on0 else (x0, y0)
         if sg["flat"]: yt = Y(seglane[sg["id"]])
-        d = from_diag(xn, yn, diag_dir[n], xt, yt)
-        if sg["flat"] and abs(yt - (y1 if on0 else y0)) > 0.5:
-            d += scurve(*( (xt - 1, yt, xt, y1) if on0 else (x0, y0, x0 + 1, yt)))
+        yz_ = y1 if on0 else y0
+        if sg["flat"] and abs(yt - yz_) > 0.5:
+            # REGELN 1.3 (Daniel, Solothurn ce8r «und hier 90 Grad»): das andere Ende mündet auf der Nachbarebene ein. Die Schräge
+            # bekommt 60° und ihre Länge vom geraden Stück (vorher 1 px, also senkrecht); fehlt der Platz, so viel wie da ist
+            r_ = CFG["sw_radius"]; lg_ = abs(xt - xn) - abs(yt - yn) / math.tan(math.radians(CFG["sw_angle"])) - 2 * r_ - 1
+            run_ = max(min(abs(yt - yz_) / math.tan(math.radians(CFG["sw_angle"])) + 2 * r_, lg_), 1)
+            xr_ = xt - run_ if on0 else xt + run_
+            d = from_diag(xn, yn, diag_dir[n], xr_, yt) + scurve(*((xr_, yt, xt, yz_) if on0 else (xt, yz_, xr_, yt)))
+        else: d = from_diag(xn, yn, diag_dir[n], xt, yt)
     elif sg["flat"] and RU.get("r49", False) and min(y0, y1) + 0.5 < Y(seglane[sg["id"]]) < max(y0, y1) - 0.5 \
             and sum(len(c_["segs"]) for c_ in C if any(x_ is sg for x_ in c_["segs"])) == 1:
         # Regel 49 (Neuchâtel 19.10., "Zwischengerade"): ein einzelnes flaches Stück, dessen Ebene zwischen seinen beiden
@@ -5810,6 +5864,102 @@ _npb = _prellbock_nachfuehren()
 if _npb: print("REGELN 1.30: Prellbock ans Ende der Schräge:", "; ".join(_npb))
 _nan = _anschluss_nachfuehren()
 if _nan: print("REGELN 1.30: Anschluss nachgeführt:", "; ".join(_nan))
+
+# REGELN 2.4 (Daniel, Olten Ost dmr7: «diese sehen nun wie eine DKW aus … Regel, die merkt, dass Weichen fast zur DKW werden»): münden
+# an einem Gleis von beiden Seiten zwei Verbindungen an verschiedenen Weichen fast in einer Flucht (unter FLUCHT_MIN), sieht das wie
+# eine DKW aus. Die Verbindung, die auf ihrer Länge Spiel hat, rückt zu ihrer eigenen Weiche hin, bis FLUCHT_ZIEL Abstand ist oder das
+# Spiel aufgebraucht ist. Liegt auf dem Weg eine andere Weiche, rückt stattdessen die Verbindung gegenüber samt ihrer Weiche in die
+# andere Richtung, wenn dort auf beiden Gleisen Platz ist. Sonst bleibt alles. Alle Pläne, kein Schalter.
+FLUCHT_MIN, FLUCHT_ZIEL = 14.0, 28.0
+def _flucht_versetzen():
+    Z_ = r"(-?[\d.]+)"
+    VERB = re.compile(rf"M{Z_},{Z_}H{Z_}Q{Z_},{Z_} {Z_},{Z_}L{Z_},{Z_}Q{Z_},{Z_} {Z_},{Z_}H{Z_}\s*")
+    slip_ = [(xpos(n_, SD[n_][0]), ypos(n_)) for n_, t_ in ntag.items() if "slip" in t_.get("railway:switch", "") and n_ in SD and n_ in home]
+    erg_ = []
+    teile_ = [(k_, d_, t_.strip()) for k_ in (True, False) for d_ in svg_paths[k_] for t_ in re.split(r"(?=M)", d_) if t_.strip()]
+    enden_ = []                                  # Schrägen mit ihrem Knick am waagrechten Gleis: (x, y, Steigung dx/dy, Seite, Teilpfad)
+    punkte_ = []                                 # alle Knicke und Enden (Weichen) auf den Gleisen
+    for k_, d_, t_ in teile_:
+        P_ = []
+        for c_, a_ in re.findall(r"([MLHQ])([^MLHQ]*)", t_):
+            v_ = [float(q_) for q_ in re.findall(r"-?\d+\.?\d*", a_)]
+            if c_ == "H": P_.append((v_[-1], P_[-1][1]))
+            elif c_ == "Q": P_.append((v_[0], v_[1]))            # Knick statt Ausrundung
+            else: P_ += [(v_[i_], v_[i_ + 1]) for i_ in range(0, len(v_) - 1, 2)]
+        P_ = [p_ for i_, p_ in enumerate(P_) if i_ == 0 or math.dist(p_, P_[i_ - 1]) > 0.3]
+        # Zwischenpunkte auf der Geraden (Ende der Schräge vor der Ausrundung) weglassen
+        P_ = [p_ for i_, p_ in enumerate(P_) if i_ in (0, len(P_) - 1) or abs((p_[0] - P_[i_ - 1][0]) * (P_[i_ + 1][1] - p_[1]) - (p_[1] - P_[i_ - 1][1]) * (P_[i_ + 1][0] - p_[0]))
+              > 0.05 * math.dist(p_, P_[i_ - 1]) * math.dist(p_, P_[i_ + 1])]
+        if len(P_) < 2: continue
+        for (xa_, ya_), (xb_, yb_) in zip(P_, P_[1:]):
+            if abs(yb_ - ya_) < 8 or not 0.4 < abs(xb_ - xa_) / abs(yb_ - ya_) < 0.75: continue
+            m_ = (xb_ - xa_) / (yb_ - ya_)
+            enden_ += [(xa_, ya_, m_, 1 if yb_ > ya_ else -1, t_), (xb_, yb_, m_, 1 if ya_ > yb_ else -1, t_)]
+        for p_ in (P_[0], P_[-1]): punkte_.append((p_[0], p_[1], t_))
+        punkte_ += [(p_[0], p_[1], t_) for p_ in P_[1:-1]]
+    ger_ = [(float(a_), float(y_), float(b_)) for _, _, t_ in teile_ for a_, y_, b_ in re.findall(rf"^M{Z_},{Z_}H{Z_}$", t_)]
+    ger_ += [(float(a_), float(y_), float(b_)) for _, _, t_ in teile_ for a_, y_, b_ in re.findall(rf"^M{Z_},{Z_}L{Z_},\2$", t_)]      # Handlinie
+    gerk_ = [(k_, float(a_), float(y_), float(b_)) for k_, _, t_ in teile_ for a_, y_, b_ in re.findall(rf"M{Z_},{Z_}H{Z_}", t_)] + \
+            [(k_, float(a_), float(y_), float(b_)) for k_, _, t_ in teile_ for a_, y_, b_ in re.findall(rf"M{Z_},{Z_}L{Z_},\2(?=$|[QL])", t_)]
+    def _gerade(y_, xa_, xb_):                   # läuft das Gleis auf der Höhe y von xa bis xb gerade durch?
+        lo_, hi_ = min(xa_, xb_), max(xa_, xb_)
+        for a_, _, b_ in sorted((min(g_[0], g_[2]), g_[1], max(g_[0], g_[2])) for g_ in ger_ if abs(g_[1] - y_) < 0.6):
+            if a_ <= lo_ + 0.6 and b_ > lo_: lo_ = b_
+        return lo_ >= hi_ - 0.6
+    for k_, d_, t_ in teile_:
+        m_ = VERB.fullmatch(t_)
+        if not m_: continue
+        x0, y0, h0, qa, _, a2, ay, b1, by, qb, y1, b2, _, h1 = map(float, m_.groups())
+        if abs(y1 - y0) < 8: continue
+        for vorn_ in (True, False):
+            xk_, yk_ = (qa, y0) if vorn_ else (qb, y1)
+            seite_ = 1 if (y1 - y0 if vorn_ else y0 - y1) > 0 else -1
+            stg_ = (qb - qa) / (y1 - y0)
+            gegen_ = [e_ for e_ in enden_ if e_[4] != t_ and abs(e_[1] - yk_) < 0.6 and e_[3] == -seite_ and e_[2] * stg_ > 0 and abs(e_[0] - xk_) < FLUCHT_MIN]
+            if not gegen_ or any(math.dist((xk_, yk_), z_) < 20 for z_ in slip_): continue
+            g_ = min(gegen_, key=lambda e_: abs(e_[0] - xk_))
+            if not _gerade(yk_, xk_, g_[0]): continue           # nicht dasselbe Gleis
+            def _tausch(alt_, neu_):
+                for d2_ in [z_ for q_ in (True, False) for z_ in svg_paths[q_] if alt_ in z_]:
+                    dn_ = d2_.replace(alt_, neu_)
+                    for q_ in (True, False): svg_paths[q_] = [dn_ if z_ == d2_ else z_ for z_ in svg_paths[q_]]
+                    DBG[:] = [(i_, dn_ if z_ == d2_ else z_) for i_, z_ in DBG]; D_ID[:] = [(i_, dn_ if z_ == d2_ else z_) for i_, z_ in D_ID]
+                    if d2_ in R45_TEIL: R45_TEIL[dn_] = R45_TEIL[d2_]
+            def _frei(y_, xa_, xb_, *ohne_):                       # keine andere Weiche zwischen xa und xb auf der Höhe y
+                return not any(q_[2] not in ohne_ and abs(q_[1] - y_) < 0.6 and min(xa_, xb_) + 1 < q_[0] < max(xa_, xb_) - 1 for q_ in punkte_)
+            r_ = -1 if vorn_ else 1                       # zur eigenen Weiche hin
+            v_ = min((h0 - x0) if vorn_ else (h1 - b2), FLUCHT_ZIEL - abs(xk_ - g_[0]))
+            if (xk_ - g_[0]) * r_ >= -0.5 and v_ >= 6 and _frei(y0, qa, qa + r_ * (v_ + 8), t_) and _frei(y1, qb, qb + r_ * (v_ + 8), t_):
+                s_ = r_ * v_
+                _tausch(t_, f"M{x0:.1f},{y0:.1f}H{h0 + s_:.1f}Q{qa + s_:.1f},{y0:.1f} {a2 + s_:.1f},{ay:.1f}L{b1 + s_:.1f},{by:.1f}Q{qb + s_:.1f},{y1:.1f} {b2 + s_:.1f},{y1:.1f}H{h1:.1f}")
+                return [f"{xk_:.0f}/{yk_:.0f} um {s_:.0f} px"]
+            # gegenüber: ganze Verbindung samt Weiche am gemeinsamen Gleis, ihr eigenes Gleis wird länger
+            m2_ = VERB.fullmatch(g_[4])
+            if not m2_: continue
+            X0, Y0, H0, QA, _, A2, AY, B1, BY, QB, Y1, B2, _, H1 = map(float, m2_.groups())
+            r_ = 1 if g_[0] > xk_ else -1; v_ = FLUCHT_ZIEL - abs(xk_ - g_[0]); s_ = r_ * v_
+            anf_ = abs(Y0 - yk_) < 0.6                            # gemeinsames Gleis am Anfang der Verbindung
+            if (r_ > 0) == anf_: continue                         # das eigene Gleis müsste kürzer werden
+            wx_ = X0 if anf_ else H1; ex_ = H1 if anf_ else X0     # Weiche am gemeinsamen Gleis, Anschluss am eigenen
+            if not _gerade(yk_, wx_, wx_ + s_ * 1.3) or not _frei(yk_, wx_, wx_ + s_ * 1.3, g_[4]) or not _frei(Y1 if anf_ else Y0, ex_, ex_ + s_ * 1.3, g_[4]): continue
+            kn_ = {n_ for i_, z_ in DBG if g_[4] in z_ for x_ in segs if x_["id"] == i_ for n_ in (x_["nodes"][0], x_["nodes"][-1])
+                   if n_ in SD and n_ in home and abs(xpos(n_, SD[n_][0]) - wx_) < 1 and abs(ypos(n_) - yk_) < 0.6}
+            if len(kn_) != 1: continue
+            # wechselt das gemeinsame Gleis an der Weiche die Dicke, bliebe ein dicker Rest stehen (Bern Gl. 10)
+            dick_ = lambda x_: any(k2_ and abs(y_ - yk_) < 0.6 and min(a_, b_) - 0.6 <= x_ <= max(a_, b_) + 0.6 for k2_, a_, y_, b_ in gerk_)
+            if dick_(wx_ - 4) != dick_(wx_ + 4) or dick_(wx_ + s_) != dick_(wx_ + 4): continue
+            # der Knick am eigenen Gleis bekommt die volle Ausrundung, das Gleis davor ist jetzt lang genug
+            rr_ = min(CFG["sw_radius"], v_); lq_ = math.dist((QA, Y0), (QB, Y1)); ux_, uy_ = (QB - QA) / lq_, (Y1 - Y0) / lq_
+            if anf_: B1, BY, B2 = QB - rr_ * ux_, Y1 - rr_ * uy_, QB + rr_; H1 = min(H1, B2 + s_)
+            else: A2, AY, H0 = QA + rr_ * ux_, Y0 + rr_ * uy_, QA - rr_
+            _tausch(g_[4], f"M{X0 + (s_ if anf_ else 0):.1f},{Y0:.1f}H{H0 + s_:.1f}Q{QA + s_:.1f},{Y0:.1f} {A2 + s_:.1f},{AY:.1f}L{B1 + s_:.1f},{BY:.1f}Q{QB + s_:.1f},{Y1:.1f} {B2 + s_:.1f},{Y1:.1f}H{H1 + (0 if anf_ else s_):.1f}")
+            NETZ_X[next(iter(kn_))] = wx_ + s_
+            return [f"{g_[0]:.0f}/{yk_:.0f} samt Weiche um {s_:.0f} px"]
+    return erg_
+for _ in range(20):
+    _fv = _flucht_versetzen()
+    if not _fv: break
+    print("REGELN 2.4 Flucht wie DKW versetzt:", "; ".join(_fv))
 
 out = []
 EXITS = list(KX_EXITS)
