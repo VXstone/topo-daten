@@ -1313,7 +1313,7 @@ if os.path.exists(_OSM_F):
         XO[best[1]].append(dict(t=sm / ln.length, sa=sa, sb=sb, la=la_, lb=lb_, n=len(lanes_), way=w_["id"]))
     print(f"  Spurwechsel auf freier Strecke: {sum(len(v) for v in XO.values())}")
     # Tunnel auf freier Strecke (Hinweis Hauenstein 15.10.: "Tunnelportal mitnehmen"): Anteile der Strecke im Tunnel
-    TUN = collections.defaultdict(list)
+    TUN = collections.defaultdict(list); _TUN_K = {}
     _tw = collections.defaultdict(set)                 # Knoten -> Tunnel ja/nein der Streckengleise, die dort enden/beginnen
     for w_ in _R:
         if w_["tags"].get("service") or len(w_["nodes"]) < 2: continue
@@ -1369,6 +1369,9 @@ if os.path.exists(_OSM_F):
             q_ = ln.interpolate(t_); return any(math.dist((q_.x, q_.y), pp_) < 150 for pp_ in _PORTALE_OSM)
         # kurze Stücke (< 400 m) nur, wenn sie Fortsetzung eines Tunnels aus dem Bahnhof sind (914 Sagliains Sasslatsch –
         # Sasslatsch: Portal vor dem Einmünden in die Linie nach Susch)
+        # Länge aus OSM, nicht als Projektion auf die Strecke (24.12.2026); kurze Tunnel mit zwei Portalen nur, wenn ein Bahnhofplan
+        # das eine zeichnet («jedes Portal hat ein Gegenstück», Valmont 390 m) – _TUN_K, geprüft beim Zeichnen
+        _TUN_K[rid] = [(a_ / ln.length, b_ / ln.length, wa_, wb_) for a_, b_, wa_, wb_ in mg if 60 < b_ - a_ <= 400 and _echt(a_) and _echt(b_)]
         TUN[rid] = [((a_ / ln.length) if _echt(a_) else -1.0, (b_ / ln.length) if _echt(b_) else 2.0, wa_, wb_)
                     for a_, b_, wa_, wb_ in mg if b_ - a_ > 400 or (b_ - a_ > 60 and (_echt(a_) != _echt(b_)))]
         for a_, b_, *_ in mg:
@@ -1381,6 +1384,8 @@ if os.path.exists(_OSM_F):
             if TUN.get(id(r_)): print("TUN", nodes[r_["a"]]["name"], nodes[r_["b"]]["name"], [(round(a,3),round(b,3)) for a,b,*_ in TUN[id(r_)]], round(_RLT[id(r_)].length))
 XO_N = [0]
 XO_T = {}
+_ORD_F = collections.defaultdict(list)     # je Strecke: beide Enden (Lage in OSM in m, gezeichneter Ort) der Spurwechsel und Nebengleise
+_PORTAL_O = {}                             # Nummer in _PORTAL_Q -> (Strecke, Lage in OSM in m)
 def _at(l, t_):
     """Punkt auf Polylinie l bei Anteil t_ der Länge"""
     l = np.asarray(l, float); seg_ = np.hypot(*np.diff(l, axis=0).T); cum = np.concatenate([[0], np.cumsum(seg_)])
@@ -1723,6 +1728,7 @@ for r in routes:
             # kein gerader Platz abseits Abzweig: weglassen statt als 90°-Strich (Nebengleise zeichnet ihn sonst senkrecht)
             xo["gez"] = True; print(f"  Spurwechsel ohne Platz weggelassen: {nodes[na]['name']}–{nodes[nb]['name']}"); _zfs("weggelassen", [xo["way"]], r); continue
         path([np.array(q_.coords[0]) for q_ in (gi.interpolate(a_ - _sg * 7), gi.interpolate(a_), gj.interpolate(b_), gj.interpolate(b_ + _SGJ * 7))], BK, 1.3)
+        _ORD_F[id(r)].append(((xo["sa"], pa_), (xo["sb"], pb_)))
         XO_N[0] += 1; xo["gez"] = True; _zfs("spurwechsel", [xo["way"]], r, weg="XO", xy=[round(float(v_), 1) for v_ in (pa_ + pb_) / 2])
     # Tunnelportale (Blaupause E7): Klammer quer über alle Gleise, öffnet nach aussen
     _tun_ = TUN.get(id(r), []) if "TUN" in globals() else []
@@ -1733,7 +1739,11 @@ for r in routes:
         _tun_ = [(a_, b_, None, None) for a_, b_ in _th_[f'{nodes[na]["name"]}|{nodes[nb]["name"]}']]
     elif f'{nodes[nb]["name"]}|{nodes[na]["name"]}' in _th_:
         _tun_ = [(1 - b_, 1 - a_, None, None) for a_, b_ in _th_[f'{nodes[nb]["name"]}|{nodes[na]["name"]}']]
+    _hand_ = any(f'{nodes[x_]["name"]}|{nodes[y_]["name"]}' in _th_ for x_, y_ in ((na, nb), (nb, na)))
+    if not _hand_ and "TUN" in globals():
+        _tun_ = list(_tun_) + [t_ for t_ in _TUN_K.get(id(r), []) if _portal_im_plan(na, t_[2]) != _portal_im_plan(nb, t_[3])]
     for ta_, tb_, wa_, wb_ in _tun_:
+        _s0_ = {-1: ta_, 1: tb_}
         _K_ = {-1: _PORTAL_K.get((id(r), round(ta_, 5)), 0), 1: _PORTAL_K.get((id(r), round(tb_, 5)), 0)}
         # kurzer Tunnel: Portale mindestens 18 px auseinander, sonst liegen sie aufeinander (Kerzers–Gümmenen 20.10.)
         _Lp_ = float(np.sum(np.hypot(*np.diff(np.asarray(g_["lines"][0], float), axis=0).T))) or 1
@@ -1795,6 +1805,7 @@ for r in routes:
                 else: grp_.append([o_])
             for gq in grp_:
                 _PORTAL_Q.append((c_.copy(), d_.copy(), n_.copy(), list(gq), sg_, _K_[sg_] if len(grp_) == 1 else 0))
+                if not _hand_ and id(r) in _RLT and len(grp_) == 1: _PORTAL_O[len(_PORTAL_Q) - 1] = (id(r), _s0_[sg_] * _RLT[id(r)].length)
     # manuelle Spurwechsel (Ortskenntnis, z. B. Abzweig Zofingen Nord): Lage "xo_manuell" [{"a","b","t"}]
     for xm in OVR_LAGE.get("xo_manuell", []):
         nm_a, nm_b = nodes[na]["name"], nodes[nb]["name"]
@@ -2470,6 +2481,7 @@ def _nebengleise():
                         if np.linalg.norm(_mid(q2_) - xm_) >= run + TG + 7 and rel_ * sg_ > 0:
                             pts_, a1 = q2_, a2_; break
                 path([np.array(q_.coords[0]) for q_ in pts_], BK, 1.3)
+                _ORD_F[id(r)].append(tuple(zip(sorted((s_r, s_l)), [np.array(q_.coords[0]) for q_ in pts_[1:3]])))
                 NEBEN_N[0] += 1; _zfs("spurwechsel", comp, r, weg="NB", xy=[round(float(v_), 1) for v_ in np.mean([q_.coords[0] for q_ in pts_], axis=0)]); continue
             # Nebengleis / Anschluss: parallel neben dem äussersten Gleis auf seiner Seite
             sd = np.sign(np.mean([geo_side(q_, G.project(_P5(q_))) for q_ in pts_all])) or 1.0
@@ -2588,6 +2600,7 @@ def _nebengleise():
             _nbc = next((L0.get("linienfarbe", {})[wby[y_]["tags"]["ref"]] for y_ in sorted(tracks_att) if y_ in wby
                          and wby[y_]["tags"].get("ref") in L0.get("linienfarbe", {})), BK)
             path(seq, _nbc, 1.3)
+            _ORD_F[id(r)].append(((min(s_att) if a_att else sa_, np.asarray(seq[0], float)), (max(s_att) if b_att else sb_, np.asarray(seq[-1], float))))
             if not (a_att and b_att):          # Stumpengleis: Endpunkt
                 q_ = seq[-1] if a_att else seq[0]
                 out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="2.4" fill="{_nbc}"/>')
@@ -2621,6 +2634,51 @@ def _portale_zeichnen():
             gq = sorted(gq + [best_[1]])
         a0, a1 = c_ + n_ * (gq[0] - 4.5), c_ + n_ * (gq[-1] + 4.5)
         path([a0 + d_ * sg_ * 5 - n_ * 3, a0, a1, a1 + d_ * sg_ * 5 + n_ * 3], PORTAL, 1.2)
+def _portale_ordnen():
+    """REGELN 2.5 «Reihenfolge am Portal» (24.12.2026, T0, Hinweise b6kr Oeschseite und e011 Concise): ein Portal der freien
+    Strecke liegt auf derselben Seite jedes gezeichneten Spurwechsels und jedes Endes eines Nebengleises wie in OSM. Verschoben
+    wird nur, wo die Reihenfolge nicht stimmt, und so wenig wie möglich: 9 px neben die Weiche, mindestens 18 px im Tunnel und
+    14 px zwischen zwei Tunneln. Beginnt ein Spurwechsel höchstens 10 m neben dem Portal, zählt seine Mitte."""
+    je_ = collections.defaultdict(list)
+    for i_, (rid_, s_) in _PORTAL_O.items(): je_[rid_].append((s_, i_))
+    for r in routes:
+        P = sorted(je_.get(id(r), [])); F = list(_ORD_F.get(id(r), []))
+        for nid_ in r["seq"][1:-1]:                    # auch der Perron eines Halts liegt vor oder hinter dem Portal wie in OSM (Valmont)
+            if HALT_RT.get(nid_) != id(r): continue
+            hp_, hu_ = np.asarray(HALT_AT[nid_][0], float), np.asarray(HALT_AT[nid_][1], float)
+            sh_ = _RLT[id(r)].project(_Ptg((nodes[nid_]["x"], nodes[nid_]["y"]))); F.append(((sh_, hp_ - hu_ * 15), (sh_, hp_ + hu_ * 15)))
+        if not P or not F: continue
+        ls_ = next(L_ for r_, L_, _c, _w in RLINES if r_ is r)
+        LS_ = [_LSg([tuple(map(float, q_)) for q_ in l_]) for l_ in ls_ if len(l_) > 1]; LL_ = LS_[0]; Lp = LL_.length
+        vor = math.dist(ls_[0][0], pos[r["a"]]) <= math.dist(ls_[0][-1], pos[r["a"]])      # gezeichnete Linie läuft von a nach b
+        def _u(p_):
+            t_ = LL_.project(_Ptg(tuple(map(float, p_)))); return t_ if vor else Lp - t_
+        def _seite(sp_):
+            """Weichen vor und hinter dem Portal (gezeichnete Lage)."""
+            v_, h_ = [-14.0], [Lp + 14.0]
+            for (s1_, p1_), (s2_, p2_) in F:
+                if min(abs(s1_ - sp_), abs(s2_ - sp_)) <= 10: s1_ = s2_ = (s1_ + s2_) / 2
+                for s_, p_ in ((s1_, p1_), (s2_, p2_)): (v_.append(_u(p_) + 9) if s_ < sp_ else h_.append(_u(p_) - 9))
+            return max(v_), min(h_)
+        def _richtung(L_, t_):
+            a_, b_ = L_.interpolate(max(t_ - 3, 0)), L_.interpolate(min(t_ + 3, L_.length))
+            v_ = np.array([b_.x - a_.x, b_.y - a_.y]); return v_ / (np.linalg.norm(v_) or 1)
+        u0 = [_u(_PORTAL_Q[i_][0]) for _, i_ in P]; gr_ = [_seite(s_) for s_, _i in P]
+        if os.environ.get("PORTDBG"): print("PORTORD", nodes[r["a"]]["name"], nodes[r["b"]]["name"], round(Lp), [(round(p_[0]), round(u_, 1), round(g_[0], 1), round(g_[1], 1)) for p_, u_, g_ in zip(P, u0, gr_)], [(round(s_), round(_u(p_), 1)) for f_ in F for s_, p_ in f_])
+        if all(a_ <= u_ <= b_ for u_, (a_, b_) in zip(u0, gr_)): continue
+        sg = [_PORTAL_Q[i_][4] * (1 if vor else -1) for _, i_ in P]                     # -1 = Tunnelanfang (von a her), 1 = Ende
+        gap = [18.0 if x_ < 0 < y_ else 14.0 for x_, y_ in zip(sg, sg[1:])]
+        u = [min(max(u_, a_), b_) if a_ <= b_ else (a_ + b_) / 2 for u_, (a_, b_) in zip(u0, gr_)]
+        for k_ in range(len(u) - 2, -1, -1): u[k_] = min(u[k_], u[k_ + 1] - gap[k_])
+        for k_ in range(1, len(u)): u[k_] = max(u[k_], u[k_ - 1] + gap[k_ - 1])
+        for (s_, i_), un_, ua_ in zip(P, u, u0):
+            if abs(un_ - ua_) < 0.5: continue
+            t_ = min(max(un_ if vor else Lp - un_, 3.0), Lp - 3.0)
+            c_ = np.array(LL_.interpolate(t_).coords[0]); d_ = _richtung(LL_, t_); nn_ = np.array([-d_[1], d_[0]]); alt_ = _PORTAL_Q[i_]
+            ofs_ = [float((np.array(L_.interpolate(L_.project(_Ptg(tuple(c_)))).coords[0]) - c_) @ nn_) for L_ in LS_]
+            _PORTAL_Q[i_] = (c_, d_, nn_, sorted(ofs_), alt_[4], alt_[5])
+            print(f"  Portal {nodes[r['a']]['name']}–{nodes[r['b']]['name']}: Reihenfolge wie OSM, {un_ - ua_:+.0f} px verschoben")
+_portale_ordnen()
 _portale_zeichnen()
 _CUR[0] = None
 for (eid_, n_), a_ in anchor.items():

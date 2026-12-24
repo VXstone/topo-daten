@@ -232,6 +232,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
+### 24.12.2026 – T0 Chat 23: Portale und Weichen-Orte ausserhalb Basel/Bern (Code siehe Commit «T0 Portale», Seite nach Chat 22 und Daniels Ok)
+- Bestand 16 Portale (15 gemessen, Pin g4pn) und 5 Weichen-Orte (nur Pins). In Basel/Bern liegt keine davon. 12 der 15 gemessenen Portale standen richtig und wurden falsch gelesen (Prüfung berichtigt, Kopf von `portale_pruefung.py`: Unterführungen T4, lange Tunnel zuerst, 60 px neben dem Ort, Gegenstück je Tunnel). Lokal jetzt 0.
+- REGELN 2.5 «Reihenfolge am Portal»: Oeschseite (Kreuzungsgleis lag halb im Tunnel), Concise (Portal lag im falschen Spurwechsel), Aarau Gl. 6 (Weiche und Stumpen lagen im Tunnel), Aarau Gl. 1–3 (zwei Klammern übereinander, weil die Gruppen von der Reihenfolge der Gleise abhingen), Valmont (zweites Portal fehlte), Gorgier (Portal liegt jetzt am Bahnhofkopf, im Bahnhofplan und im Regionalplan; abgenommen).
+- Pins gelöst (nach dem Veröffentlichen «behoben» setzen): nj5h (b6kr), jad7 (w40s), ei96 (g4pn); aus der Inventur auch e011 und e049 (Kreuzungsgleis der Meterspur seit 16.12. gezeichnet).
+- Offen: a610 (Olten–Tecknau, «eine Weiche zu viel»): OSM hat im Basistunnel genau die gezeichneten Spurwechsel (137711933, 1332412913, 137711931, 1332571308, 1332575177, 1332575176); Daniel entscheidet.
+- **Rest T0 ausserhalb Basel/Bern:** @REST@
+
 ### 24.12.2026 – T0 Chat 22: Gleis auf Gleis ausserhalb Basel/Bern (Code siehe Commit «T0 Gleis auf Gleis», Seite nach v234 und Daniels Ok)
 - Bestand 13, ausserhalb Basel/Bern 9: 4 gemessen (Solothurn 2, Giesshübel, Region Neuchâtel/Cornaux) und 5 aus Hinweisen. Lokal jetzt 0; offen bleiben Basel 1 und Bern 2 (BB1).
 - REGELN 2.4: Die kleine Ausrundung im Kreuzungspunkt einer DKW lag dick auf dünnen Gleisen oder neben jedem Gleis; das war der Knubbel in Montreux (Pin 1n5e) und ebenso in Zofingen, Ins, Kerzers, Neuchâtel, Aarburg, Basel und Bern. Die Prüfung GGk sieht ihn nicht (`kappen._lesen` lässt Bögen unter 9 px weg).

@@ -11,6 +11,12 @@ Je Plan (ID-Schicht aus osm_ids.py, gezeichnete Portale = graue Klammern #8a8a8a
        für Tunnel ab 400 m (Detailgrad der freien Strecke) und für jeden Tunnel, von dem ein anderes Portal gezeichnet ist
   PT3  Portal ohne OSM-Portalstelle: Klammer, zu der keine gezeichnete Portalstelle passt (z. B. Portal von Hand)
   PT4  Portal doppelt: zwei Klammern an derselben Stelle
+Seit 24.12. (T0, 12 von 15 Stellen waren falsch gelesen): (a) Klammern einer Unterführung (REGELN 2.5 T4, Rothrist und Aarau West
+von Daniel bestätigt) sind Portale des gezeichneten Tunnel-Ways, wenn ihn dort ein anderes Gleis kreuzt und beide Klammern stehen;
+(b) auf der freien Strecke bekommen die Tunnel ab 400 m ihre Klammern zuerst, kürzere danach; (c) bis 60 px neben dem Ort gilt eine
+Klammer, die auf dem Tunnel-Way selbst oder auf der Linie der freien Strecke liegt (Reihenfolge am Portal); (d) «Gegenstück gezeichnet»
+zählt nur für den Tunnel, auf dessen Gleis die Klammer liegt (Sasslatsch: zwei Tunnel, Portale 11 m nebeneinander);
+(e) liegen beide Klammern eines Tunnels auf derselben Linie beim Ort des einen Portals, gehört die entferntere zum anderen (Concise).
 Ort: wo die ID-Schicht die Ways einzeln trägt (Bahnhofpläne), muss die Klammer an der Stelle stehen (≤ 25 px); auf der freien
 Strecke eines Regionalplans (Linie mit mehreren Ways) genügt eine Klammer auf dieser Linie.
 Ausgabe: <out>/<plan>.json {plan, stellen, befunde[{regel, text, x, y, stelle}]}, <out>/zusammenfassung.json.
@@ -75,8 +81,9 @@ def osm_stellen(f):
         ns = [n for n in ways[w]["nodes"] if n in ll]
         laenge[f_(w)] += sum(m(a, b) for a, b in zip(ns, ns[1:]))
     for s in st:
-        s["id"] = min(s["knoten"]); s["gruppen"] = {f_(w) for w in s["tunnel"]}
+        s["id"] = min(s["knoten"]); s["gr"] = {w: f_(w) for w in s["tunnel"]}; s["gruppen"] = set(s["gr"].values())
         s["laenge"] = max(laenge[g] for g in s["gruppen"])
+    st[0]["alle_tunnel"] = set(tw)                   # für die Unterführungen (T4)
     return st
 
 
@@ -112,6 +119,21 @@ def plan_pruefen(name, svg, ST):
     L, _ = OI.lesen(svg)
     D = set().union(*[l["ways"] for l in L]) if L else set()
     P = portale(svg); frei = list(range(len(P))); bef = []; stellen = []; fehl = []
+    # (a) Unterführung: zwei Klammern am selben Tunnel-Way, dazwischen kreuzt ein anderes Gleis ohne diesen Way
+    from shapely.geometry import LineString
+    TW = set().union(*[s.get("alle_tunnel", set()) | s["aussen"] for s in ST])      # auch das Gleis gleich vor dem Portal: ein gestauchter Tunnel liegt im Plan auf ihm (Aarau West)
+    def _unterfuehrungen():
+        lt = [(l, LineString(l["pts"])) for l in L if len(l["ways"]) == 1 and l["ways"] <= TW and len(l["pts"]) > 1]
+        la = [(l, LineString(l["pts"])) for l in L if len(l["pts"]) > 1]
+        for l, g in lt:
+            k = [i for i in range(len(P)) if _dist_pl((P[i]["x"], P[i]["y"]), l["pts"]) <= 2]
+            for i in k:
+                for j in k:
+                    if j == i or i not in frei: continue
+                    a, b = (P[i]["x"], P[i]["y"]), (P[j]["x"], P[j]["y"])
+                    if math.dist(a, b) > 60: continue
+                    q = LineString([a, b])
+                    if any(not (m["ways"] & l["ways"]) and q.crosses(h) for m, h in la): frei.remove(i)
     SD = []                                          # gezeichnete Stellen mit ihren Orten
     for s in ST:
         if not (s["tunnel"] & D and s["aussen"] & D): continue
@@ -148,12 +170,30 @@ def plan_pruefen(name, svg, ST):
                 dd = math.dist((pp["x"], pp["y"]), o)
                 if dd <= 25 and (best is None or dd < best[0]): best = (dd, k)
         if best: zu[best[1]].append(i); frei.remove(i)
-    for k, (s, orte, lin) in enumerate(SD):
+    for i in list(frei):                              # (c) bis 60 px neben dem Ort
+        pp = (P[i]["x"], P[i]["y"]); best = None
+        for k, (s, orte, lin) in enumerate(SD):
+            dd = min((math.dist(pp, o) for o in orte), default=99)
+            if dd > 60 or (best and dd >= best[0]): continue
+            if any(_dist_pl(pp, l["pts"]) <= 3 for l in lin if (l["attrs"] or {}).get("data-ebene") == "streckengleis" or (len(l["ways"]) == 1 and l["ways"] & s["tunnel"])): best = (dd, k)
+        if best: zu[best[1]].append(i); frei.remove(i)
+    _unterfuehrungen()
+    for k, (s, orte, lin) in sorted(enumerate(SD), key=lambda t: t[1][0]["laenge"] < 400):      # (b)
         nimm = zu.get(k, [])
         if not nimm and not orte and lin:
             kand = sorted((min(_dist_pl((P[i]["x"], P[i]["y"]), l["pts"]) for l in lin), i) for i in frei)
             kand = [t for t in kand if t[0] <= 12]
             if kand: nimm = [kand[0][1]]; frei.remove(kand[0][1])
+            else:                                     # (e) das andere Portal desselben Tunnels hat zwei Klammern hintereinander auf der Linie
+                for k2, (s2, _, _) in enumerate(SD):
+                    zw = zu.get(k2, [])
+                    if k2 == k or len(zw) < 2 or not (s2["gruppen"] & s["gruppen"]): continue
+                    paar = [(i, j) for i in zw for j in zw if i < j and math.dist((P[i]["x"], P[i]["y"]), (P[j]["x"], P[j]["y"])) > 16
+                            and any(max(_dist_pl((P[q]["x"], P[q]["y"]), l["pts"]) for q in (i, j)) <= 8 for l in lin)]
+                    if not paar: continue
+                    o2 = SD[k2][1][0] if SD[k2][1] else None
+                    if o2 is None: continue
+                    nimm = [max(paar[0], key=lambda i: math.dist((P[i]["x"], P[i]["y"]), o2))]; zw.remove(nimm[0]); break
         e = dict(stelle=s["id"], name=sorted(s["name"])[:1], ort=[round(v, 1) for v in orte[0]] if orte else None, orte=len(orte),
                  portale=nimm, laenge=round(s["laenge"]), gruppen=sorted(s["gruppen"]))
         stellen.append(e)
@@ -164,7 +204,13 @@ def plan_pruefen(name, svg, ST):
                 bef.append(dict(regel="PT4", stelle=s["id"], x=round(P[i]["x"], 1), y=round(P[i]["y"], 1), text=f'Portal doppelt an OSM-Knoten {s["id"]}'))
     # PT1 nur für Tunnel, die der Plan zeichnen soll: ab 400 m (Detailgrad wie netz_lage) oder ein anderes Portal desselben
     # Tunnels ist gezeichnet («jedes Portal hat ein Gegenstück», Daniel 20.12.)
-    gez = {g for e in stellen if e["portale"] for g in e["gruppen"]}
+    gez = set()
+    von = {s["id"]: s["gr"] for s, _, _ in SD}
+    for e in stellen:
+        if not e["portale"]: continue
+        gr = von.get(e["stelle"], {})                 # (d)
+        hier = {gr[w] for i in e["portale"] for l in L for w in l["ways"] & set(gr) if len(l["ways"]) <= 2 and _dist_pl((P[i]["x"], P[i]["y"]), l["pts"]) <= 3}
+        gez |= hier or set(e["gruppen"])
     for s, e, xy in fehl:
         if s["laenge"] < 400 and not (s["gruppen"] & gez): continue
         bef.append(dict(regel="PT1", stelle=s["id"], x=round(xy[0], 1) if xy[0] is not None else None, y=round(xy[1], 1) if xy[1] is not None else None,

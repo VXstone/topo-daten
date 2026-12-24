@@ -633,6 +633,51 @@ def weichen_festlegen(key):
     print(key, f"Netzmodell: {n_} von {len(W_)} Weichen an die Hand-Linien gelegt, {len(zusatz)} OSM-Verbindungen ergänzt")
 
 
+def portale_osm(key, ways):
+    """REGELN 2.5 Grundsatz Portale auch in Typvorlagen (24.12.2026, T0, Gorgier-Saint-Aubin): liegt das Ende eines Tunnels ab
+    400 m zwischen Gleisen dieses Plans, zeichnet ihn die Vorlage (der Regionalplan setzte ihn sonst weit auf die Strecke).
+    Ort aus dem Netzmodell, aber 15 px (mit Ausrundung) von der nächsten Weiche im Tunnel, damit die Reihenfolge zu sehen ist.
+    -> (SVG-Klammern, [OSM-Knoten])"""
+    import collections, math
+    D = json.load(open(f"{key}.json")); D = D["elements"] if isinstance(D, dict) else D
+    W = {e["id"]: e for e in D if e["type"] == "way" and e.get("nodes") and (e.get("tags") or {}).get("railway") in ("rail", "narrow_gauge")}
+    tun = {w for w, e in W.items() if e["tags"].get("tunnel") in ("yes", "building_passage")}
+    N = json.load(open(f"{key}_netz.json")); KN = {int(k): v for k, v in N["knoten"].items() if v.get("x") is not None and v.get("y") is not None}
+    an = collections.defaultdict(set); LL = {}
+    for w, e in W.items():
+        for n, g in zip(e["nodes"], e.get("geometry") or []):
+            an[n].add(w)
+            if g: LL[n] = (g["lat"], g["lon"])
+    m = lambda a, b: math.hypot((LL[a][0] - LL[b][0]) * 111320, (LL[a][1] - LL[b][1]) * 111320 * math.cos(math.radians(LL[a][0])))
+    def laenge(w0):
+        gs, neu, L = {w0}, [w0], 0.0
+        while neu:
+            w = neu.pop(); ns = [n for n in W[w]["nodes"] if n in LL]; L += sum(m(a, b) for a, b in zip(ns, ns[1:]))
+            for n in W[w]["nodes"]:
+                for v in (an[n] & tun) - gs: gs.add(v); neu.append(v)
+        return L
+    kand = []
+    for w in sorted(tun & set(ways)):
+        for n, m2 in ((W[w]["nodes"][0], W[w]["nodes"][-1]), (W[w]["nodes"][-1], W[w]["nodes"][0])):
+            aussen = (an[n] - tun) & set(ways)
+            if n not in KN or m2 not in KN or not aussen or (an[n] & tun) - {w} or laenge(w) < 400: continue
+            if abs(KN[n]["x"] - KN[m2]["x"]) < 1 or abs(KN[n]["y"] - KN[m2]["y"]) > 1: continue      # nur auf geradem Gleis
+            kand.append((n, 1 if KN[m2]["x"] > KN[n]["x"] else -1))                                    # Richtung in den Tunnel
+    out, kn = [], []
+    while kand:
+        g = [kand.pop(0)]
+        for k in list(kand):
+            if k[1] == g[0][1] and any(m(k[0], q[0]) < 60 for q in g): g.append(k); kand.remove(k)
+        r = g[0][1]; ys = [KN[n]["y"] for n, _ in g]
+        x = sum(KN[n]["x"] for n, _ in g) / len(g)
+        innen = [v["x"] for n, v in KN.items() if v.get("typ") == "switch" and an[n] & tun and any(abs(v["y"] - y) < 1 for y in ys)]
+        if innen: x = max(x, max(innen) + 15) if r < 0 else min(x, min(innen) - 15)
+        y0, y1, a = min(ys) - 6, max(ys) + 6, -5 * r
+        out.append(f'<path d="M{x + a:.1f},{y0 - 3:.1f}L{x:.1f},{y0:.1f}L{x:.1f},{y1:.1f}L{x + a:.1f},{y1 + 3:.1f}" fill="none" stroke="#8a8a8a" stroke-width="1.4" data-portal="osm"/>')
+        kn += [n for n, _ in g]
+    return out, sorted(kn)
+
+
 def run(key):
     ov = json.load(open(f"{key}_override.json"))
     V = ov.get("vorlage")
@@ -665,6 +710,13 @@ def run(key):
         if nb: bef.append(nb)
     except Exception as ex:
         bef.append(f"Netzmodell nicht mitgeschrieben: {ex}")
+    try:
+        kl, pn = portale_osm(key, P.get("ways") or [])
+        if kl:
+            full, bare = (t.replace("</svg>", "\n".join(kl) + "\n</svg>") for t in (full, bare)); P["portale"] = pn
+            print(f"{key}: Portal an OSM-Stelle {pn}")
+    except Exception as ex:
+        bef.append(f"Portale nicht geprüft: {ex}")
     # ID1b (30.11.2026, REGELN Kopf «ID»): unsichtbare OSM-ID-Schicht auch in den Typvorlagen – Referenz ist das eben auf den
     # gezeichneten Plan gelegte Netzmodell (osm_ids.aus_netz); Zeichnung unverändert. cfg «osm_ids» (Override), Standard an.
     if ov.get("osm_ids", True) and os.path.exists(f"{key}_netz.json"):

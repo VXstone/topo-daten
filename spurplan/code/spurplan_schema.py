@@ -8398,8 +8398,28 @@ if RU.get("osm_ids", True):
                 pk_ = {e_ for e_ in pk_ if not any(_tn(x_) and x_ not in gs_ for x_ in _AN.get(e_, ()))}
                 return pk_ <= _kn_k
             _kand = [k_ for k_ in _kand if _alle_portale_hier(k_[2])]
+            def _vor_weiche(p_, u_, wt_, n_):
+                """Reihenfolge wie OSM (24.12.2026, Aarau Gl. 6, Hinweis w40s): zweigt am Gleis vor dem Portal ein Gleis ab, dessen
+                gezeichnetes Stück hinter der Klammer läge (Stumpen am Fuss der Schräge), rückt die Klammer auf das schräge
+                Tunnelstück davor – Weiche und Stumpen bleiben ausserhalb des Tunnels."""
+                aus_ = {w_ for w_ in _AN[n_] if not _tn(w_)}
+                mk_ = {m_ for w_ in aus_ for m_ in _AW[w_]["nodes"] if m_ != n_}
+                zw_ = {w_ for m_ in mk_ for w_ in _AN[m_] if w_ not in aus_ and not _tn(w_)}
+                q90_ = np.array([-u_[1], u_[0]])
+                if not any(float((np.array(q_) - p_) @ u_) > 6 and abs(float((np.array(q_) - p_) @ q90_)) < 3
+                           for w_, L_ in _abw if w_ in zw_ for q_ in L_): return p_, u_
+                best_ = None
+                for w_, L_ in _abw:
+                    if w_ != wt_: continue
+                    for a_, b_ in zip(L_, L_[1:]):
+                        a_, b_ = np.array(a_, float), np.array(b_, float); l_ = float(np.linalg.norm(b_ - a_))
+                        if l_ < 12: continue
+                        v_ = (b_ - a_) / l_; v_ = v_ if float(v_ @ u_) >= 0 else -v_
+                        if abs(float(v_ @ q90_)) > 0.5 and (best_ is None or l_ > best_[0]): best_ = (l_, (a_ + b_) / 2, v_)
+                return (best_[1], best_[2]) if best_ else (p_, u_)
             _gr = []; _pn = set()
             for p_, u_, wt_, n_ in _kand:
+                p_, u_ = _vor_weiche(p_, u_, wt_, n_)
                 # Tunnel mit Unterführungs-Symbol (T4: Lücke + Portale an der Kreuzung, Rothrist abgenommen) bleibt wie er ist
                 if wt_ in _t4w or any(math.dist(p_, v_) <= 8 for v_ in _vorh): continue
                 _pn.add(int(n_))
@@ -8407,6 +8427,19 @@ if RU.get("osm_ids", True):
                            and any(abs(float((p_ - x_[0]) @ np.array([-g_[0][1][1], g_[0][1][0]]))) <= 30 for x_ in g_)), None)
                 if g_ is None: _gr.append([(p_, u_, wt_, n_)])
                 elif all(math.dist(p_, x_[0]) > 2 for x_ in g_): g_.append((p_, u_, wt_, n_))
+            # Gruppen desselben Portals zusammenlegen (24.12.2026, Aarau Gl. 1–3, Hinweis g4pn: zwei Klammern übereinander): die
+            # Gruppen hingen von der Reihenfolge der Gleise ab (Gl. 3, dann 1, dann 2). Die Klammer steht quer zum geradesten
+            # Gleis beim äussersten der Portalknoten, dort sind alle Gleise schon gerade
+            i_ = 0
+            while i_ < len(_gr):
+                g_ = _gr[i_]; q90_ = np.array([-g_[0][1][1], g_[0][1][0]])
+                h_ = next((h_ for h_ in _gr[i_ + 1:] if float(g_[0][1] @ h_[0][1]) > 0.8 and any(
+                    abs(float((y_[0] - x_[0]) @ g_[0][1])) <= 12 and abs(float((y_[0] - x_[0]) @ q90_)) <= 30 for x_ in g_ for y_ in h_)), None)
+                if h_ is None: i_ += 1; continue
+                _gr = [x_ for x_ in _gr if x_ is not h_]
+                alle_ = sorted(g_ + h_, key=lambda x_: -abs(float(x_[1][0]))); u_ = alle_[0][1]
+                aussen_ = min(float(x_[0] @ u_) for x_ in alle_)
+                g_[:] = [(x_[0] + u_ * (aussen_ - float(x_[0] @ u_)), u_, *x_[2:]) for x_ in alle_]
             # gezeichnete Portalknoten in die Anschlüsse: der Regionalplan zeichnet dort auf der freien Strecke kein zweites Portal
             if _pn and (ARGS.bare or ARGS.out in (None, f"{key}_spurplan.svg")) and os.path.exists(f"{key}_ports.json"):
                 _pj = json.load(open(f"{key}_ports.json")); _pj["portale"] = sorted(_pn); json.dump(_pj, open(f"{key}_ports.json", "w"))
