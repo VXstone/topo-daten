@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-24 05:52 UTC",
- "code_commit": "3cc42e8701d0af53074e65f9601bfd6279394b01",
+ "erzeugt": "2026-12-24 06:51 UTC",
+ "code_commit": "e8a2f116ef2a2b25c837300aa7c2fb5cfc8db8c6",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -287,7 +287,7 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 310,
+  "ausgang": 308,
   "ergebnis": 104,
   "drehung": {
    "Lenk im Simmental": 90,
@@ -301,7 +301,7 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 8,
+  "treppen": 7,
   "ecken": 2
  },
  "regeln": {
@@ -322,17 +322,17 @@
   "verk_S3": 0,
   "regel_G1?": 4,
   "regel_G2": 17,
-  "ruhe_treppen": 8,
+  "ruhe_treppen": 7,
   "ruhe_ecken": 2,
   "planrand": 0,
   "lage_L2": 5,
   "lage_L3a": 11
  },
- "unruhe": 160,
+ "unruhe": 152,
  "unruhe_teile": {
   "regel_G1?": 4,
   "regel_G2": 34,
-  "ruhe_treppen": 64,
+  "ruhe_treppen": 56,
   "ruhe_ecken": 8,
   "lage_L2": 50
  },
@@ -345,7 +345,7 @@
    "regel_G2": -6,
    "regel_G6": -3,
    "ruhe_ecken": -1,
-   "ruhe_treppen": -2,
+   "ruhe_treppen": -3,
    "topo_T6": -3
   },
   "topologie_offen": {},
@@ -353,7 +353,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 160,
+  "unruhe": 152,
   "unruhe_basis": 781
  }
 }
