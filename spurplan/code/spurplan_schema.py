@@ -6018,6 +6018,25 @@ svg_paths = {k_: [z_ for z_ in (_z0.sub("", d_).strip() for d_ in v_) if z_] for
 # _stub_buendel nachgezogen) als «Mx,yHx2» schreiben, sonst finden Kürzen am Knick und G6 den Überstand nicht (Sagliains: 6 px)
 _hl = re.compile(r"(?:^|(?<=\s))M(-?[\d.]+),(-?[\d.]+)L(-?[\d.]+),\2(?=\s|M|$)")
 svg_paths = {k_: [_hl.sub(lambda m: m[0] if m[1] == m[3] else f"M{m[1]},{m[2]}H{m[3]}", d_) for d_ in v_] for k_, v_ in svg_paths.items()}
+def _auslauf_auf_gleis(svg_paths):
+    """REGELN 1.6 (24.12.2026, Cornaux 154866177): eine Schräge läuft waagrecht auf einem Gleis aus. Liegt ihre Weiche am Anfang von dessen
+    Ausrundung, ist die Höhe des Knotens schon 0,3–1,5 px daneben; der Auslauf kommt auf die Höhe des Gleises (sonst Knubbel)."""
+    alle_ = [d_ for v_ in svg_paths.values() for d_ in v_]
+    waag_ = [(float(y_), *sorted((float(a_), float(b_))), d_) for d_ in alle_ for a_, y_, b_ in re.findall(r"M(-?[\d.]+),(-?[\d.]+)H(-?[\d.]+)", d_) if abs(float(a_) - float(b_)) > 12]
+    n_ = []
+    def _neu(d_):
+        for m_ in re.finditer(r"Q-?[\d.]+,(-?[\d.]+) (-?[\d.]+),\1(?:H(-?[\d.]+))?(?=[\sM]|$)|M(-?[\d.]+),(-?[\d.]+)(?:H(-?[\d.]+))?Q-?[\d.]+,\5 ", d_):
+            y_ = m_[1] or m_[5]; xs_ = [float(v_) for v_ in (m_[2], m_[3], m_[4], m_[6]) if v_]
+            if any(abs(w_[0] - float(y_)) < 0.3 and w_[1] - 1 <= min(xs_) and max(xs_) <= w_[2] + 1 for w_ in waag_): continue
+            z_ = {w_[0] for w_ in waag_ if w_[3] != d_ and 0.3 <= abs(w_[0] - float(y_)) <= 1.5 and any(w_[1] - 2 <= x_ <= w_[2] + 2 for x_ in xs_)}
+            if len(z_) != 1: continue
+            d_ = re.sub(r",%s(?![\d.])" % re.escape(y_), f",{z_.pop():.1f}", d_); n_.append(f"{xs_[0]:.0f}/{y_}")
+            return d_
+        return d_
+    for k_ in svg_paths: svg_paths[k_] = [_neu(d_) for d_ in svg_paths[k_]]
+    return n_
+_nau = _auslauf_auf_gleis(svg_paths)
+if _nau: print("REGELN 1.6: Auslauf der Schräge auf die Höhe des Gleises:", "; ".join(_nau))
 # Gerades Gleis, das genau am Knick eines ausgerundeten Pfeils endet: bis zum Beginn der Ausrundung kürzen (kein Überstand)
 _all_d =" ".join(svg_paths[True] + svg_paths[False])
 for xs_, xk_, ys_ in _RS:
@@ -6047,6 +6066,7 @@ def _knubbel(svg_paths):
         for qx_, qy_ in qstarts:
             if abs(qy_ - y_) > 0.3: continue
             for frei_, anf_ in ((x1_, x0_), (x0_, x1_)):
+                if any(abs(d_[0] - frei_) < 0.6 and abs(d_[1] - y_) < 0.6 for d_ in dots): continue      # Prellbock ist kein freies Ende (Cornaux)
                 if 0.5 < abs(frei_ - qx_) <= 9 and (qx_ - anf_) * (frei_ - anf_) > 0 and abs(qx_ - anf_) < abs(frei_ - anf_):
                     anz_ = sum(1 for (a_, b_) in starts + ends if abs(a_ - frei_) < 0.6 and abs(b_ - y_) < 0.6)
                     if anz_ <= 1:
@@ -8146,6 +8166,34 @@ if ARGS.bare or ARGS.out in (None, f"{key}_spurplan.svg"):
                    W=W, H=H, title=CFG["title"], x_lo=CFG["margin_x"], x_hi=W - CFG["margin_x"],
                    y_lo=CFG["margin_y"] - 40, y_hi=Y(0) + 20, ways=sorted({int(sg["way"]) for sg in segs})), open(f"{key}_ports.json", "w"))
 H = max(H, ty + 30)
+def _fillet_wie_gleis(fl_):
+    """REGELN 1.6 (24.12.2026, Pin 1n5e Montreux, Solothurn 1100/474): die kleine Ausrundung einer DKW liegt auf den gezeichneten
+    Gleisen. Ist ein Schenkel nur dünn gezeichnet, ist auch sie dünn; liegt ein Schenkel auf keinem Gleis, entfällt sie (sonst Knubbel)."""
+    from shapely.geometry import LineString as _LSf, Point as _Ptf
+    from svgpathtools import parse_path as _ppf
+    dick_, duenn_ = [], []
+    for o_ in out:
+        m_ = re.match(r'<path d="([^"]*)"[^>]*?stroke="([^"]*)"[^>]*?stroke-width="(3\.6|1\.6)"', o_) if o_.startswith("<path") else None
+        if not m_ or "stroke-dasharray" in o_ or "stroke-opacity" in o_: continue
+        for sp_ in re.split(r"(?=M)", m_[1]):
+            if not sp_.strip(): continue
+            try: P_ = _ppf(sp_)
+            except Exception: continue
+            q_ = [z_ for sg_ in P_ for z_ in ([sg_.start, sg_.end] if type(sg_).__name__ == "Line" else [sg_.point(t_ / 8) for t_ in range(9)])]
+            if len(q_) > 1: (dick_ if m_[3] == "3.6" else duenn_).append((_LSf([(z_.real, z_.imag) for z_ in q_]), m_[2]))
+    neu_ = []
+    for f_ in fl_:
+        m_ = re.search(r'd="M(-?[\d.]+),(-?[\d.]+)Q\S+ (-?[\d.]+),(-?[\d.]+)"', f_)
+        if not m_: neu_.append(f_); continue
+        E_ = [_Ptf(float(m_[1]), float(m_[2])), _Ptf(float(m_[3]), float(m_[4]))]
+        auf_ = lambda L_, p_: [c_ for g_, c_ in L_ if g_.distance(p_) <= 0.6]
+        if not all(auf_(dick_, p_) or auf_(duenn_, p_) for p_ in E_): continue
+        if 'stroke-width="3.6"' in f_ and not all(auf_(dick_, p_) for p_ in E_):
+            c_ = next((q_[0] for q_ in (auf_(duenn_, p_) for p_ in E_ if not auf_(dick_, p_)) if q_), black)
+            f_ = re.sub(r'stroke="[^"]*"', f'stroke="{c_}"', f_.replace('stroke-width="3.6"', 'stroke-width="1.6"'), count=1)
+        neu_.append(f_)
+    return neu_
+DKW_FILLET = _fillet_wie_gleis(DKW_FILLET)
 if DKW_FILLET:
     _gi = next((i_ for i_, o_ in enumerate(out) if f'stroke="{green}" stroke-width="3.6"/>' in o_ and o_.startswith('<path d="M')), None)
     if _gi is not None:
@@ -8185,6 +8233,15 @@ if GUETER:
             out = [o_ for o_ in out if o_]
     except Exception as e_:
         print("GUETER-Farbe:", e_)
+# REGELN 1.7 (24.12.2026, Pins c3s3/ji58 Giesshübel 717, Solothurn): die Ausrundung eines schwarzen Abgangs liegt unter dem grünen
+# Gleis, in das sie mündet («schwarz hinter grün» wie bei der DKW). Nur Pfade ohne weissen Unterstrich (keine Brücke).
+_gi = next((i_ for i_, o_ in enumerate(out) if f'stroke="{green}" stroke-width="3.6"/>' in o_ and o_.startswith('<path d="M')), None)
+if _gi is not None:
+    _ab = [i_ for i_, o_ in enumerate(out) if i_ > _gi and re.fullmatch(r'<path d="M[^"]*Q[^"]*" stroke="%s" stroke-width="1.6" fill="none"/>' % re.escape(black), o_)
+           and 'stroke="#fff"' not in out[i_ - 1]]
+    _vor = [out[i_] for i_ in _ab]
+    for i_ in reversed(_ab): del out[i_]
+    out[_gi:_gi] = _vor
 _ty = [float(v) for o_ in out if o_.startswith("<text") for v in re.findall(r' y="(-?[\d.]+)"', o_)]
 _py = [float(v) for o_ in out if o_.startswith("<path") for v in re.findall(r"-?[\d.]+,(-?[\d.]+)", o_.split('d="', 1)[1].split('"', 1)[0])] if out else []
 _Y0 = min(0.0, min(_ty, default=0.0) - 26, min(_py, default=0.0) - 10)   # Beschriftung/Linien oberhalb des Plans nicht abschneiden (Bern Westkopf)

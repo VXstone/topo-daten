@@ -84,6 +84,13 @@ def _lesen(root):
     return lin, punkte, pfeile, weichen
 
 
+def _rest_weg(sub, seg, k):
+    """Stücke ohne Länge vor dem neuen Ende entfernen (mit runder Kappe blieben sie als Punkt stehen, Solothurn 1100/474)"""
+    i = next(n for n, s_ in enumerate(sub) if s_ is seg)
+    if k == 0: del sub[:i]
+    else: del sub[i + 1:]
+
+
 def _knubbel(e, i, wA, G, lin, baum, eigen):
     """Fläche der Kappe am Punkt e, die weder auf dem eigenen Strich noch auf einem Nachbarstrich liegt (GGk)."""
     disc = Point(e).buffer(wA / 2, 32)
@@ -111,19 +118,23 @@ def kuerzen(svg_text):
             e = q[k]
             if any(np.linalg.norm(e - p) < 4.5 for p in punkte): continue                  # Prellbock
             if any(np.linalg.norm(e - p) < 7 for p in pfeile): continue                    # Pfeil
-            E = Point(e); ziel = None; stoss = False
+            E = Point(e); ziel = None; stoss = False; dicker = False
             for j in baum.query(E.buffer(8)):
                 j = int(j)
                 if j == i: continue
                 if G[j].distance(E) > (wA + lin[j]["w"]) / 2 + 0.3: continue
                 qb = lin[j]["echt"]
                 if min(np.linalg.norm(e - qb[0]), np.linalg.norm(e - qb[-1])) <= 1.5: stoss = True
-                ziel = j if ziel is None else ziel
-            if ziel is None or stoss: continue
+                if lin[j]["w"] >= wA - 0.3: dicker = True
+                ziel = j if ziel is None or G[j].distance(E) < G[ziel].distance(E) - 1e-6 else ziel
+            # Stoss zweier Enden: die Kappe liegt sonst auf dem Folgestück; steht sie frei (24.12.2026, Solothurn 1446/366), wird gekürzt.
+            # Dickenwechsel (nur dünnere Gleise am Ende) ist zulässig (REGELN 1.6).
+            if ziel is None or not dicker or (stoss and not _knubbel(e, i, wA, G, lin, baum, G[i])): continue
             # nur die sichtbare Kappe: das Ende liegt schon auf dem Gleis (≤ 1 px, REGELN 1.6) und an einer OSM-Weiche (≤ 8 px).
             # Liegt es weiter daneben oder ohne Weiche, ist es ein Gleisende neben dem Gleis (Topologie) – bleibt Befund.
-            if G[ziel].distance(E) > 1.0: continue
-            if not any(np.linalg.norm(e - w_) <= 8.0 for w_ in weichen): continue
+            # Ausnahme (24.12.2026, Solothurn 1100/474): läuft das Gleis selbst durch das andere hindurch und endet gleich dahinter, ist das Überstand.
+            if G[ziel].distance(E) > 1.0 and not (G[ziel].distance(E) <= 2.5 and G[i].intersects(G[ziel])): continue
+            if not stoss and not any(np.linalg.norm(e - w_) <= 8.0 for w_ in weichen): continue
             if not _knubbel(e, i, wA, G, lin, baum, G[i]): continue
             # letztes Segment des Subpfads am Ende k muss gerade sein
             el = l["el"]
@@ -152,6 +163,7 @@ def kuerzen(svg_text):
             idx = sub.index(seg)
             if isinstance(seg, Line): sub[idx] = Line(seg.point(gut), seg.end) if k == 0 else Line(seg.start, seg.point(gut))
             else: sub[idx] = seg.cropped(gut, 1.0) if k == 0 else seg.cropped(0.0, gut)
+            _rest_weg(sub, sub[idx], k)
             n += 1
     if not n: return svg_text, 0
     # nur d der geänderten Pfade ersetzen (k-tes Vorkommen eines d-Textes = k-tes Element mit diesem d in Dokumentreihenfolge)
@@ -209,7 +221,8 @@ def ausrichten(svg_text, max_m=15.0):
         segs = [s_ for s_ in sub if s_.length() >= 0.05]
         seg = segs[0] if k_ == 0 else segs[-1]
         Mi = np.linalg.inv(l_["M"]); t_ = Mi @ np.array([T[0], T[1], 1.0]); z = complex(t_[0], t_[1])
-        sub[sub.index(seg)] = Line(z, seg.end) if k_ == 0 else Line(seg.start, z)
+        ns = Line(z, seg.end) if k_ == 0 else Line(seg.start, z)
+        sub[sub.index(seg)] = ns; _rest_weg(sub, ns, k_)
         belegt.add((i_, k_))
 
     for i, l in enumerate(lin):
@@ -247,6 +260,35 @@ def ausrichten(svg_text, max_m=15.0):
                             if esj is not None and frei_ende(T) and np.linalg.norm(esj[1] - esj[0]) > laengs + 0.5: tausch = (j, kj)
             if best is not None: setzen(i, k, best[0]); n += 1
             elif tausch is not None: setzen(tausch[0], tausch[1], e); n += 1
+    # Überstand (24.12.2026, Solothurn 855/256, Neuchâtel 765/230): das gerade Ende läuft über den Anfang der Ausrundung eines
+    # anderen, gleich dicken Gleises hinaus, das auf derselben Achse beginnt und sich dort abwendet. Das Ende wird auf den Anfang der Ausrundung gekürzt
+    # (≤ 12 px) – nur mit sichtbarer Kappe und nur, wenn auf dem wegfallenden Stück kein anderes Gleis endet oder kreuzt.
+    for i, l in enumerate(lin):
+        for k in (0, -1):
+            if (i, k) in belegt: continue
+            e = l["echt"][k]; E = Point(e)
+            if not frei_ende(e) or not _knubbel(e, i, l["w"], G, lin, baum, G[i]): continue
+            es = end_seg(i, k)
+            if es is None: continue
+            u = einheit(es[1] - es[0]); Lu = float(np.linalg.norm(es[1] - es[0]))
+            if u is None: continue
+            best = None
+            for j in baum.query(E.buffer(14)):
+                j = int(j)
+                if j == i or abs(lin[j]["w"] - l["w"]) > 0.3 or G[j].distance(E) > l["w"] + 0.3: continue
+                qj = lin[j]["echt"]
+                for q_ in (qj, qj[::-1]):
+                    # q_: Anfang auf der Achse, erst gerade gegen das Ende hin, dann weg
+                    if kreuz(u, q_[0] - e) > 0.35: continue
+                    m = 0
+                    while m + 1 < len(q_) - 1 and kreuz(u, q_[m + 1] - e) <= 0.06: m += 1
+                    T = e + u * float(u @ (q_[m] - e)); s_ = float(u @ (T - e))
+                    if not 0.5 < s_ <= min(12.0, Lu - 0.5) or float(einheit(q_[m + 1] - q_[m]) @ u) > -0.5: continue
+                    if best is None or s_ < best[1]: best = (T, s_, j)
+            if best is None: continue
+            T, s_, j0 = best; weg = LineString([e, T - u * 0.3])
+            if any(G[int(m)].distance(weg) <= 1.0 for m in baum.query(weg.buffer(2)) if int(m) not in (i, j0)): continue
+            setzen(i, k, T); n += 1
     # Rest: Ende an einer OSM-Weiche (≤ 8 px), genau ein Gleis 1–2,5 px daneben, das es schon berührt (Striche überlappen):
     # Ende auf die nächste Stelle der Mittellinie dieses Gleises legen (Ecke einer Ausrundung, an der die Weiche sitzt –
     # Zofingen, Olten Hammer). Verschiebung ≤ 2,5 px, letztes Stück bleibt (gerade oder Bogen, nur sein Endpunkt wandert).
@@ -259,11 +301,16 @@ def ausrichten(svg_text, max_m=15.0):
             if len(nah) != 1: continue
             j = nah[0]; d_ = G[j].distance(E)
             if l["w"] > lin[j]["w"] + 0.3: continue                                              # Dickenwechsel
-            if not 1.0 < d_ <= min(2.5, (l["w"] + lin[j]["w"]) / 2 + 0.3): continue
+            if not 0.5 < d_ <= min(2.5, (l["w"] + lin[j]["w"]) / 2 + 0.3): continue      # ab 0,5 px seit 24.12. (Giesshübel 361/195), dann nur in Laufrichtung
             qj = lin[j]["echt"]
             if min(np.linalg.norm(e - qj[0]), np.linalg.norm(e - qj[-1])) <= 1.5: continue     # Stoss
             if not _knubbel(e, i, l["w"], G, lin, baum, G[i]): continue                  # nur wo die Kappe sichtbar heraussticht (GGk)
             T = np.array(G[j].interpolate(G[j].project(E)).coords[0])
+            if d_ <= 1.0:                                     # knapp daneben: in Laufrichtung verlängern, sonst entstünde ein Haken
+                r_ = l["echt"][k] - l["echt"][1 if k == 0 else -2]; r_ = r_ / np.linalg.norm(r_)
+                c_ = LineString([e, e + r_ * 2.5]).intersection(G[j])
+                if c_.geom_type != "Point": continue
+                T = np.array(c_.coords[0])
             q_ = l["echt"]; stueck = LineString([q_[0], q_[1]] if k == 0 else [q_[-1], q_[-2]])
             if any(min(stueck.distance(Point(lin[m]["echt"][0])), stueck.distance(Point(lin[m]["echt"][-1]))) <= 1.0
                    for m in baum.query(stueck.buffer(2)) if int(m) != i): continue   # ein anderes Gleis endet auf dem Stück: es
@@ -281,7 +328,7 @@ def ausrichten(svg_text, max_m=15.0):
             else:
                 pk = list(seg.bpoints()); pk[0 if k == 0 else -1] = z
                 ns = type(seg)(*pk)
-            sub[sub.index(seg)] = ns; belegt.add((i, k)); n += 1
+            sub[sub.index(seg)] = ns; _rest_weg(sub, ns, k); belegt.add((i, k)); n += 1
     # Schnitt (18.12., T0 Einmündungen GGk/Stoss, Konolfingen 372/283, Bern 805/591): das gerade letzte Stück endet 1–6 px vor
     # oder hinter einem schräg (≥ 20°) laufenden Gleis, in das es mündet (jedes Ende ohne Prellbock/Pfeil mündet, REGELN 1.6). Das Ende wird auf den
     # Schnittpunkt seiner Achse mit der Mittellinie dieses Gleises gelegt (kürzen oder verlängern ≤ 6 px). Danach liegt es genau
