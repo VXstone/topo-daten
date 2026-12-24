@@ -232,19 +232,21 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
 
-### 24.12.2026 – T0 Chat 23c: Daniels Antworten vom 24.12. 14:09 (kommt mit 23 und 23b auf die Seite)
+### 24.12.2026 – T0 Chat 23c: Daniels Antworten vom 24.12. 14:09 (Code f2c09ed3; ergebnisse 1b419328, Seite v236 am 24.12. 15:38)
 - a610 Olten–Tecknau: OSM hat vier Paare (8 Spurwechsel), gezeichnet waren 9. Der Plan Olten zeichnet 1332412913 als Hand-Linie, die Strecke zeichnete ihn nochmals (REGELN 3.2). Zeile aus der Inventur gelöst.
 - Portalklammern der freien Strecke waren doppelt so gross wie die aus Bahnhofplänen (Valmont gegen Toveyre): alle gleich gross (REGELN 2.5).
 - r9xv Aarau: der Stummel 1419400916 geht in OSM nach Norden (19 m, 0,6 m neben Gl. 3; nach Süden wären es 4 m bis zum Nachbargleis). Zwischen Gl. 2 und 3 ist keine Ebene frei (REGELN 1.4); Karte an Daniel, Vorschlag halber Abstand.
+- Pins «behoben» mit v236: a610, nj5h, ei96, ce8r, dmr7, obvq (jad7 hat Daniel schon erledigt). Thun steht auf der Seite noch in der Fassung v234 (Frage im Thread «Gleis auf Gleis»): ohne Daniels Ja beim Veröffentlichen das Objekt «thun» aus ergebnisse 035da376 in index.html einsetzen.
+- Urteil v236: offen 41, neu falsch 0, behoben 26. Die Sperren SP2 sind am Bild geklärt: Bern HT5 11 → 13 (Gümmenen–C30; der senkrechte Strich bei 1710/158 liess beide Richtungen zu, die Weiche 794609833 führt in OSM nur nach Osten, der Plan stimmt), Solothurn HT1 630418303 (Abzweig und Gleis liegen jetzt auf derselben Ebene, Verbindungen richtig), Solothurn GQ 1398/342 und Basel GS 1717/425 (Kreuzung war schon da, vorher nicht gezählt). SP3 Olten wie bisher. Prüfstand rot mit denselben sieben Meldungen ab30/region GE wie vor v234.
 - Pins mit Fragen von Claude (Schritt T0): clt0thun778, clt0thun825 (Thun, zwei lose Enden), clt0regborn, clt0reghagendorf, clt0regrothristwest. Antworten gehören zu chat01dez-b, chat01dez-c und chat02dez-a.
 
-### 24.12.2026 – T0 Chat 23b: Rest vor F4 (Freigabe Daniel 24.12. 14:05, zusammen mit Chat 23 als v236)
+### 24.12.2026 – T0 Chat 23b: Rest vor F4 (Freigabe Daniel 24.12. 14:05; Seite v236)
 - Solothurn: Abstand Gl. 2–3 eine Ebene kleiner (REGELN 1.4), senkrechte Verbindung am Gleisfeld weg (REGELN 1.3; nebenbei zweimal in Bern, einmal in Basel). Olten Ost: Weichen nicht mehr in einer Flucht (REGELN 2.4; nebenbei Bern 1270/158).
 - Verglichen: 141 Bahnhöfe, es ändern nur Solothurn, Bern und Basel, dazu Olten Ost (nur im Regionalplan). Zählung GE/HT/GGk/GS gleich, Basel HT5 1 → 0. Regionalpläne: nur Olten ändert, dort nur Olten Ost (Zählung gleich); SZU, Vereina, MOB und Neuchâtel byte-gleich.
 - Pins gelöst (nach dem Veröffentlichen «behoben» setzen): dmr7, obvq, ce8r; aus der Inventur auch e058.
 - e065 (Olten, Pfeil 864/302): am Pfeil hängen in OSM drei Abstellgleise (50062930, 50062929, 313260121; Gl. 60–62) mit zwei Enden. Neben Hand-Linien bleibt der Pfeil (REGELN 3.6); auszeichnen ginge nur mit neuen Handlinien oder nach deren Abbau. **Offen:** Der Pfeil bleibt vorerst, bis die Handlinien dort weg sind (Vorschlag Claude, vom Koordinator am 24.12. so gewählt, kein Entscheid von Daniel, er kann es ändern). Die Zeile e065 bleibt in der Inventur.
 
-### 24.12.2026 – T0 Chat 23: Portale und Weichen-Orte ausserhalb Basel/Bern (Code siehe Commit «T0 Portale», Seite nach Chat 22 und Daniels Ok)
+### 24.12.2026 – T0 Chat 23: Portale und Weichen-Orte ausserhalb Basel/Bern (Freigabe Daniel 24.12. 14:05; Seite v236)
 - Bestand 16 Portale (15 gemessen, Pin g4pn) und 5 Weichen-Orte (nur Pins). In Basel/Bern liegt keine davon. 12 der 15 gemessenen Portale standen richtig und wurden falsch gelesen (Prüfung berichtigt, Kopf von `portale_pruefung.py`: Unterführungen T4, lange Tunnel zuerst, 60 px neben dem Ort, Gegenstück je Tunnel). Lokal jetzt 0.
 - REGELN 2.5 «Reihenfolge am Portal»: Oeschseite (Kreuzungsgleis lag halb im Tunnel), Concise (Portal lag im falschen Spurwechsel), Aarau Gl. 6 (Weiche und Stumpen lagen im Tunnel), Aarau Gl. 1–3 (zwei Klammern übereinander, weil die Gruppen von der Reihenfolge der Gleise abhingen), Valmont (zweites Portal fehlte), Gorgier (Portal liegt jetzt am Bahnhofkopf, im Bahnhofplan und im Regionalplan; abgenommen).
 - Pins gelöst (nach dem Veröffentlichen «behoben» setzen): nj5h (b6kr), jad7 (w40s), ei96 (g4pn); aus der Inventur auch e011 und e049 (Kreuzungsgleis der Meterspur seit 16.12. gezeichnet).
