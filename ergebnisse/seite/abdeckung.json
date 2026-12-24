@@ -1,5 +1,5 @@
 {
- "abgedeckt": 20,
+ "abgedeckt": 19,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -252,7 +252,7 @@
    "regeln": [
     "G6"
    ],
-   "naechster": 5.0,
+   "naechster": 4.5,
    "naechste_regel": "G6",
    "plan_da": true
   },
@@ -522,12 +522,10 @@
    "x": 1099.7,
    "y": 473.7,
    "text": "90 Grad Knick?",
-   "abgedeckt": true,
-   "regeln": [
-    "VB1"
-   ],
-   "naechster": 0.7,
-   "naechste_regel": "VB1",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 51.8,
+   "naechste_regel": "VD1",
    "plan_da": true
   },
   {
@@ -640,8 +638,8 @@
    "text": "Perron auf Gleis, gerader Knubbel",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 55.6,
-   "naechste_regel": "VB1",
+   "naechster": 57.9,
+   "naechste_regel": "VD1",
    "plan_da": true
   },
   {
@@ -731,7 +729,7 @@
    "regeln": [
     "MQ"
    ],
-   "naechster": 26.8,
+   "naechster": 23.0,
    "naechste_regel": "MQ",
    "plan_da": true
   }

@@ -17,8 +17,8 @@
     "topo_E": 0,
     "topo_F": 0,
     "netz_T10": 1,
-    "boegen_pax": 7,
-    "boegen_alle": 13,
+    "boegen_pax": 6,
+    "boegen_alle": 12,
     "randabstand": 0
    }
   },
@@ -189,7 +189,7 @@
     "topo_F": 0,
     "netz_D11": 1,
     "netz_A1": 1,
-    "boegen_pax": 10,
+    "boegen_pax": 6,
     "boegen_alle": 46,
     "randabstand": 0
    }
@@ -449,8 +449,8 @@
    "topo_E": 0,
    "topo_F": 0,
    "netz_T10": 1,
-   "boegen_pax": 7,
-   "boegen_alle": 13,
+   "boegen_pax": 6,
+   "boegen_alle": 12,
    "randabstand": 0
   },
   "dulliken": {
@@ -545,7 +545,7 @@
    "topo_F": 0,
    "netz_D11": 1,
    "netz_A1": 1,
-   "boegen_pax": 10,
+   "boegen_pax": 6,
    "boegen_alle": 46,
    "randabstand": 0
   },
@@ -617,9 +617,12 @@
    "status": "neu"
   },
   "aarburg_oftringen": {
-   "status": "gleich",
+   "status": "besser",
    "schlechter": {},
-   "besser": {},
+   "besser": {
+    "boegen_alle": -1,
+    "boegen_pax": -1
+   },
    "topologie_offen": {},
    "neu": {},
    "unruhe": 2,
@@ -731,10 +734,10 @@
   "zofingen": {
    "status": "schlechter",
    "schlechter": {
-    "boegen_alle": 4,
-    "boegen_pax": 2
+    "boegen_alle": 4
    },
    "besser": {
+    "boegen_pax": -2,
     "netz_D11": -1
    },
    "topologie_offen": {},

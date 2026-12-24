@@ -66,14 +66,8 @@
 },
 {
 "regel": "VA2",
-"x": 410.1,
-"y": 657.8,
-"text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
-},
-{
-"regel": "VA2",
-"x": 1901.1,
-"y": 333.8,
+"x": 410.9,
+"y": 659.0,
 "text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
 },
 {
@@ -86,6 +80,12 @@
 "regel": "VA2",
 "x": 1887.2,
 "y": 309.8,
+"text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
+},
+{
+"regel": "VA2",
+"x": 1901.1,
+"y": 333.8,
 "text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
 },
 {
@@ -478,25 +478,6 @@
 },
 {
 "regel": "VB2",
-"x": 1061.3,
-"y": 477.2,
-"text": "Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-"ways": [
-27256068,
-27290881,
-137354588,
-182403039,
-509569722,
-1424166108,
-1451248472
-],
-"farben": [
-"gruen",
-"schwarz"
-]
-},
-{
-"regel": "VB2",
 "x": 1586.4,
 "y": 478.6,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -634,6 +615,18 @@
 "regel": "VC1",
 "x": 1929.2,
 "y": 381.2,
+"text": "Gleis (Way 182405579) im Plan an Knoten 1390731760 angebunden, in OSM nicht",
+"osm": 1390731760,
+"ways": [
+182405579,
+182405583,
+684919344
+]
+},
+{
+"regel": "VC1",
+"x": 1929.2,
+"y": 381.2,
 "text": "Gleis (Way 27256074) im Plan an Knoten 1390731760 angebunden, in OSM nicht",
 "osm": 1390731760,
 "ways": [
@@ -646,18 +639,6 @@
 319060424,
 378441268,
 1304769299
-]
-},
-{
-"regel": "VC1",
-"x": 1929.2,
-"y": 381.2,
-"text": "Gleis (Way 182405579) im Plan an Knoten 1390731760 angebunden, in OSM nicht",
-"osm": 1390731760,
-"ways": [
-182405579,
-182405583,
-684919344
 ]
 },
 {
@@ -889,7 +870,7 @@
 "dkw_osm_unvollstaendig": [],
 "gleise": 203,
 "knoten_plan": 111,
-"dkw_plan": 29,
+"dkw_plan": 31,
 "knoten_osm": 116,
 "versatz_y": 0.0,
 "netz_auf_plan": 0.99

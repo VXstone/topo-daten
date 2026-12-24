@@ -3,12 +3,6 @@
  "befunde": [
   {
    "regel": "GGk",
-   "x": 949.6,
-   "y": 110.0,
-   "text": "Knubbel: Gleisende sticht 0.7 px² neben dem Gleis heraus, in das es mündet"
-  },
-  {
-   "regel": "GGk",
    "x": 2112.8,
    "y": 381.2,
    "text": "Knubbel: Gleisende sticht 5.1 px² neben dem Gleis heraus, in das es mündet"
@@ -108,6 +102,19 @@
    ],
    "stoss": false,
    "osm_m": 100
+  },
+  {
+   "regel": "HT5",
+   "x": 1739.2,
+   "y": 404.0,
+   "text": "Fahrweg falsch an Weiche 299179118: im Plan führt Way 235199973 auf Way 179634230 weiter, in OSM ist der Weichenanfang Way 899275861",
+   "weichen": [
+    299179118
+   ],
+   "ways": [
+    179634230,
+    235199973
+   ]
   },
   {
    "regel": "GF",

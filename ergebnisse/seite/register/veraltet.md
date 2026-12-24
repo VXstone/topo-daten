@@ -1,4 +1,4 @@
-# Veraltet gegen Code-Stand a898887
+# Veraltet gegen Code-Stand 59c96b5
 
 - thun: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
 - ins: Referenz (Werkstatt-Datei olten/reg), Commit c401dc7
