@@ -25,6 +25,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1328/421 Pfeil; 251195480 bei 1356/421 Prellbock; 251195480 bei 1420/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
+R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
 chains 36 lanes 22 segs 137 W 1814 H 718
 
 $ spurplan_warp.py solothurn
@@ -39,6 +40,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1336/421 Pfeil; 251195480 bei 1347/421 Pfeil schräg; 251195480 bei 1400/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
+R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
 chains 36 lanes 22 segs 137 W 1795 H 718
 
 $ spurplan_check.py --src solothurn.json --out /tmp/spurplan_lauf/_check_solothurn.svg
@@ -49,6 +51,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1336/421 Pfeil; 251195480 bei 1347/421 Pfeil schräg; 251195480 bei 1400/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
+R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
 chains 36 lanes 22 segs 137 W 1795 H 718
 Befunde: {'B': 6}
 eindeutig: {'B': 4}
@@ -65,6 +68,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1336/421 Pfeil; 251195480 bei 1347/421 Pfeil schräg; 251195480 bei 1400/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
+R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
 chains 36 lanes 22 segs 137 W 1795 H 718
 
 Verbindungsprüfung solothurn: 0 Perrongleise, 7 Abgänge (Personenverkehr)
@@ -75,7 +79,7 @@ Verbindungsprüfung solothurn: 0 Perrongleise, 7 Abgänge (Personenverkehr)
   Abgang 410 Oensingen (edge y160 x1571): ok (1 Ziele)
   Abgang 410 Oensingen (edge y184 x1571): ABWEICHUNG
         fehlt im Plan: 415 Lyss (side y227 x830)
-  Abgang 421 Burgdorf (side y240 x850): ok (2 Ziele)
+  Abgang 421 Burgdorf (side y240 x837): ok (2 Ziele)
   Abgang 415 Lyss (side y227 x830): ABWEICHUNG
         fehlt im Plan: 410 Oensingen (edge y208 x1571)
         fehlt im Plan: 410 Oensingen (edge y184 x1571)

@@ -23,6 +23,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
+REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 332/248 um -20 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 chains 19 lanes 13 segs 64 W 1045 H 539
 
@@ -36,6 +37,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
+REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 332/248 um -20 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 chains 19 lanes 13 segs 64 W 1045 H 539
 
@@ -45,6 +47,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
+REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 332/248 um -20 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 chains 19 lanes 13 segs 64 W 1045 H 539
 Befunde: {}
@@ -56,6 +59,7 @@ REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
 R1c Bündel kompakt: [('verbindung_schraeg', 156705005, 6, 1884, 1964), ('ebene_leer', 6)]
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
+REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 332/248 um -20 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 chains 19 lanes 13 segs 64 W 1045 H 449
 
@@ -77,6 +81,6 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 2
    x664 y200  36°
 
 Netzprüfung konolfingen: {'A1': 1, 'D11': 1, 'T10': 1}; Durchfahrgleise 3
-  T10  x=389.1 y=224.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet  (way 23493308)
+  T10  x=379.2 y=224.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet  (way 23493308)
   D11  x=None y=None  OSM-Perron ref 1 hat keine gleichnamige Gleisnummer im Plan
   A1   x=605.0 y=272.0  zwei Gleise nur 14.7 px auseinander über 49 px (Grenze 20 px)
