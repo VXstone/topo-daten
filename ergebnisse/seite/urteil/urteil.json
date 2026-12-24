@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 34 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 2 (SP2 region, SP3 olten)",
- "seit": "7f7d77a5",
+ "zusammenfassung": "Topologie offen 34 (geeicht) + 1 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "seit": "b5eadf7b",
  "geeicht": [
   "GE",
   "GGk",
@@ -57,11 +57,11 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
-  "region_ne": true,
-  "region_szu": true,
-  "region_vereina": true,
+  "region": false,
+  "region_mob": false,
+  "region_ne": false,
+  "region_szu": false,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -77,11 +77,6 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "region",
-   "text": "G0 schlechter als veröffentlicht: GT 5→7"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
