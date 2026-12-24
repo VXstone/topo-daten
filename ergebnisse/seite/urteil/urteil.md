@@ -1,42 +1,20 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 83 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 konolfingen, SP2 region, SP2 region_szu, SP2 szu__zurich_giesshubel, SP3 olten)
+Topologie offen 79 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | aarau | G0 schlechter als veröffentlicht: GT 1→2 |
-| SP2 | konolfingen | G0 schlechter als veröffentlicht: GT 0→1 |
-| SP2 | region | G0 schlechter als veröffentlicht: GG 12→13 |
-| SP2 | region_szu | G0 schlechter als veröffentlicht: GG 3→4, GP 0→1 |
-| SP2 | szu__zurich_giesshubel | G0 schlechter als veröffentlicht: GG 4→6, GP 0→1, GT 0→1 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
 
-## Behoben gegen veröffentlicht: 21
+## Behoben gegen veröffentlicht: 4
 
-- region HT7 (2617.6, -477.6) Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
-- region HT7 (2623.4, -467.5) Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung
-- aarau GS (3131.8, 410.0) Kreuzung ohne OSM-Grund (IDs): Way 289118753 × 377871836 – Verbindung in OSM an Knoten 3804685632, nicht hier
-- bern GS (1781.3, 302.0) Kreuzung ohne OSM-Grund (IDs): Way 65596814 × 49138781 – Verbindung in OSM an Knoten 794609638, nicht hier
-- bern GS (1709.3, 427.0) Kreuzung ohne OSM-Grund (IDs): Way 65596814 × 64778516 – Verbindung in OSM an Knoten 794609856, nicht hier
-- konolfingen GS (361.1, 320.0) Kreuzung ohne OSM-Grund (IDs): Way 156704997 × 33390862 – kein gemeinsamer Knoten, gleiche Ebene
-- konolfingen GS (395.9, 296.0) Kreuzung ohne OSM-Grund (IDs): Way 739598378 × 33390862 – kein gemeinsamer Knoten, gleiche Ebene
-- olten GS (1696.9, 207.0) Kreuzung ohne OSM-Grund (IDs): Way 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 × 1005
-- region_szu GS (553.3, 65.5) Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene (zurich_gies
-- szu__zurich_giesshubel GS (373.5, 174.0) Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene
-- szu__zurich_giesshubel GS (365.5, 160.0) Kreuzung ohne OSM-Grund (IDs): Way 110676807 × 302540038 – kein gemeinsamer Knoten, gleiche Ebene
-- region_mob Pin (107.7, -2249.0) Hinweis Daniel wvrp: Zweisimmen: kreuzt das Gleis wirklich, oder biegt es an der DKW falsch ab?
-- region_mob Pin (98.4, -2214.8) Hinweis Daniel b3j5: Zweisimmen: DKW (OSM 1135425225) nicht als DKW
-- region_mob Pin (133.8, -2286.4) Hinweis Daniel u13h: Zweisimmen: Stumpen an Gl. 6/7 Normalspur oder Meterspur? Prellbock schwarz, Gleis braun 
-- region_szu Pin (573.9, -17.5) Hinweis Daniel qdtv: Giesshübel: viele Überlappungen
-- szu__zurich_giesshubel Pin (1333, 157.6) Hinweis Daniel 8pv2: Giesshübel: schneidet durch
-- szu__zurich_giesshubel Pin (381.0, 187.1) Hinweis Daniel cq8y: Giesshübel: Chaos bei den Depotgleisen
-- konolfingen Pin (390.2, 331.2) Hinweis Daniel 3d6h: Konolfingen: Abstellgleise über Streckengleise (53/54 in OSM darüber)
-- konolfingen Pin (396.0, 283.0) Hinweis Daniel e006: Konolfingen: Überschneidung, links davon ein Knubbel (Eichung T0b, GS)
-- mob__zweisimmen Pin (386.0, 230.0) Hinweis Daniel e068: Zweisimmen: Durchschneidung, schon lange gemeldet (Eichung T0b, HT2)
-- region Pin (2599.3, -519.7) Hinweis Daniel 64hb: Aarau West: Linie 540 (unteres Gleis Schönenwerd–Aarau) geht im Tunnel unter den Eppenber
+- rothrist Pin (1668.0, 160.0) Hinweis Daniel e013: Rothrist: Unterwerfung (als Unterwerfung zeichnen) (Eichung T0b, GS) – R5 2.12. (v201): G
+- aarau Pin (887.0, 307.0) Hinweis Daniel e066: Aarau: Unterwerfung, und das Gleis links davon nicht eingebunden (Eichung T0b, HT2)
+- region Pin (-1233.0, 1014.0) Hinweis Daniel e020: Region Olten bei Rothrist: hier müsste eine Unterführung gezeigt werden (Eichung T0b, HT7
+- region Pin (-600.0, 745.0) Hinweis Daniel chat: Rothrist Richtung Born: Linie 450 über 453 (OSM tunnel 45838707) ohne Brückensymbol – im 
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
@@ -54,7 +32,7 @@ Topologie offen 83 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch
 |---|---|---|---|---|
 | concise | 2026-10-20 | 1 | region_ne 1 | 0 |
 | cornaux | 2026-10-15 | 1 | region_ne 1 | 0 |
-| rothrist | 2026-10-29 | 3 | rothrist 1, region 2 | 0 |
+| rothrist | 2026-10-29 | 1 | region 1 | 0 |
 | thun | 2026-10-15 | 2 | thun 2 | 0 |
 
 ## Pläne
@@ -62,7 +40,7 @@ Topologie offen 83 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
 | basel | 23 | 1 | 0 |
-| region | 17 | 2 | 0 |
+| region | 15 | 2 | 0 |
 | bern | 13 | 3 | 0 |
 | region_mob | 6 | 1 | 0 |
 | olten | 5 | 0 | 0 |
@@ -70,10 +48,10 @@ Topologie offen 83 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch
 | szu__zurich_giesshubel | 3 | 0 | 0 |
 | thun | 2 | 0 | 0 |
 | region_ne | 2 | 6 | 0 |
-| aarau | 2 | 2 | 0 |
+| aarau | 1 | 2 | 0 |
 | region_vereina | 1 | 1 | 0 |
-| rothrist | 1 | 3 | 0 |
 | mob__montreux | 1 | 0 | 0 |
 | region_szu | 1 | 0 | 0 |
 | konolfingen | 1 | 0 | 0 |
 | zofingen | 0 | 1 | 0 |
+| rothrist | 0 | 3 | 0 |

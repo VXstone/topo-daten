@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 83 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 21; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 6 (SP2 aarau, SP2 konolfingen, SP2 region, SP2 region_szu, SP2 szu__zurich_giesshubel, SP3 olten)",
- "seit": "5c28016a",
+ "zusammenfassung": "Topologie offen 79 (geeicht) + 20 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
+ "seit": "e2b1228",
  "geeicht": [
   "GE",
   "GGk",
@@ -46,7 +46,7 @@
    "falsch": 0
   },
   "region": {
-   "offen": 17,
+   "offen": 15,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -71,7 +71,7 @@
    "falsch": 0
   },
   "aarau": {
-   "offen": 2,
+   "offen": 1,
    "ungeeicht": 2,
    "falsch": 0
   },
@@ -86,7 +86,7 @@
    "falsch": 0
   },
   "rothrist": {
-   "offen": 1,
+   "offen": 0,
    "ungeeicht": 3,
    "falsch": 0
   },
@@ -125,10 +125,9 @@
   },
   "rothrist": {
    "am": "2026-10-29T20:01:28.854Z",
-   "offen": 3,
+   "offen": 1,
    "je_plan": {
-    "rothrist": 1,
-    "region": 2
+    "region": 1
    },
    "falsch": []
   },
@@ -142,28 +141,28 @@
   }
  },
  "plan_geaendert": {
-  "aarau": true,
+  "aarau": false,
   "basel": false,
-  "bern": true,
+  "bern": false,
   "ins": false,
   "kerzers": false,
-  "konolfingen": true,
+  "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
-  "mob__zweisimmen": true,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_mob": true,
+  "region": false,
+  "region_mob": false,
   "region_ne": false,
-  "region_szu": true,
+  "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
-  "szu__zurich_giesshubel": true,
+  "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
@@ -247,242 +246,47 @@
  "neu_pins": [],
  "behoben": [
   {
-   "schluessel": "region:HT7:2618:-478",
-   "plan": "region",
-   "regel": "HT7",
+   "schluessel": "pin:e013",
+   "plan": "rothrist",
+   "regel": "Pin",
    "art": "Kreuzungen",
-   "text": "Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
-   "x": 2617.6,
-   "y": -477.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region:HT7:2623:-468",
-   "plan": "region",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (540) kreuzt einem Bahnhofsgleis ohne OSM-Kreuzung",
-   "x": 2623.4,
-   "y": -467.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "aarau:GS:3132:410",
-   "plan": "aarau",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 289118753 × 377871836 – Verbindung in OSM an Knoten 3804685632, nicht hier",
-   "x": 3131.8,
-   "y": 410.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:GS:1781:302",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 65596814 × 49138781 – Verbindung in OSM an Knoten 794609638, nicht hier",
-   "x": 1781.3,
-   "y": 302.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "bern:GS:1709:427",
-   "plan": "bern",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 65596814 × 64778516 – Verbindung in OSM an Knoten 794609856, nicht hier",
-   "x": 1709.3,
-   "y": 427.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "konolfingen:GS:361:320",
-   "plan": "konolfingen",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 156704997 × 33390862 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 361.1,
-   "y": 320.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "konolfingen:GS:396:296",
-   "plan": "konolfingen",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 739598378 × 33390862 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 395.9,
-   "y": 296.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "olten:GS:1697:207",
-   "plan": "olten",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 10057037/48647165/48647246/50062969/1332412902/1332412905/1525494919 × 10057037/48647120/48647165/181147972/1332412905/1525494919 – Verbindung in OSM an Knoten 61774",
-   "x": 1696.9,
-   "y": 207.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_szu:GS:553:66",
-   "plan": "region_szu",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene (zurich_giesshubel / zurich_giesshubel)",
-   "x": 553.3,
-   "y": 65.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GS:374:174",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676802 × 110676807 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 373.5,
-   "y": 174.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "szu__zurich_giesshubel:GS:366:160",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 110676807 × 302540038 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 365.5,
+   "text": "Hinweis Daniel e013: Rothrist: Unterwerfung (als Unterwerfung zeichnen) (Eichung T0b, GS) – R5 2.12. (v201): Gl. 4 → Zofingen jetzt mit Lücke unter beiden 450er-Gleisen (bitte bestätigen)",
+   "x": 1668.0,
    "y": 160.0,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:wvrp8v21eugz9uefje0v",
-   "plan": "region_mob",
+   "schluessel": "pin:e066",
+   "plan": "aarau",
    "regel": "Pin",
    "art": "Kreuzungen",
-   "text": "Hinweis Daniel wvrp: Zweisimmen: kreuzt das Gleis wirklich, oder biegt es an der DKW falsch ab?",
-   "x": 107.7,
-   "y": -2249.0,
+   "text": "Hinweis Daniel e066: Aarau: Unterwerfung, und das Gleis links davon nicht eingebunden (Eichung T0b, HT2)",
+   "x": 887.0,
+   "y": 307.0,
    "bahnhof": null
   },
   {
-   "schluessel": "pin:b3j5iaapufv3ki8xrzqx",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel b3j5: Zweisimmen: DKW (OSM 1135425225) nicht als DKW",
-   "x": 98.4,
-   "y": -2214.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:u13hvm3y403lpjp18hvb",
-   "plan": "region_mob",
-   "regel": "Pin",
-   "art": "Fahrwege wie OSM",
-   "text": "Hinweis Daniel u13h: Zweisimmen: Stumpen an Gl. 6/7 Normalspur oder Meterspur? Prellbock schwarz, Gleis braun (an Gl. 6/7 seit v230 angeschlossen)",
-   "x": 133.8,
-   "y": -2286.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:qdtvtpn18155vhxfs0el",
-   "plan": "region_szu",
-   "regel": "Pin",
-   "art": "Gleis auf Gleis",
-   "text": "Hinweis Daniel qdtv: Giesshübel: viele Überlappungen",
-   "x": 573.9,
-   "y": -17.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:8pv2o71a3m48k9cmf5jk",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel 8pv2: Giesshübel: schneidet durch",
-   "x": 1333,
-   "y": 157.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:cq8yrfm4ma2brd15q2m0",
-   "plan": "szu__zurich_giesshubel",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel cq8y: Giesshübel: Chaos bei den Depotgleisen",
-   "x": 381.0,
-   "y": 187.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:3d6h8ove5to3gkvyapj0",
-   "plan": "konolfingen",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel 3d6h: Konolfingen: Abstellgleise über Streckengleise (53/54 in OSM darüber)",
-   "x": 390.2,
-   "y": 331.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:e006",
-   "plan": "konolfingen",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel e006: Konolfingen: Überschneidung, links davon ein Knubbel (Eichung T0b, GS)",
-   "x": 396.0,
-   "y": 283.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:e068",
-   "plan": "mob__zweisimmen",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel e068: Zweisimmen: Durchschneidung, schon lange gemeldet (Eichung T0b, HT2)",
-   "x": 386.0,
-   "y": 230.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:64hbofpddqlnvoczomqn",
+   "schluessel": "pin:e020",
    "plan": "region",
    "regel": "Pin",
    "art": "Kreuzungen",
-   "text": "Hinweis Daniel 64hb: Aarau West: Linie 540 (unteres Gleis Schönenwerd–Aarau) geht im Tunnel unter den Eppenberg-Gleisen durch – im Plan kreuzen sich die beiden nicht (bestätigt durch Prüfung OK1 osm_k",
-   "x": 2599.3,
-   "y": -519.7,
+   "text": "Hinweis Daniel e020: Region Olten bei Rothrist: hier müsste eine Unterführung gezeigt werden (Eichung T0b, HT7) – R5 2.12. (v201): Linie 400 im Regionalplan mit Lücke unter Gl. 671 (bitte bestätigen)",
+   "x": -1233.0,
+   "y": 1014.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "pin:chat01dez-a",
+   "plan": "region",
+   "regel": "Pin",
+   "art": "Kreuzungen",
+   "text": "Hinweis Daniel chat: Rothrist Richtung Born: Linie 450 über 453 (OSM tunnel 45838707) ohne Brückensymbol – im Regionalplan seit E1 (v194) verloren, im Bahnhofplan schon bei der Abnahme 29.10. ohne (T4",
+   "x": -600.0,
+   "y": 745.0,
    "bahnhof": null
   }
  ],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "aarau",
-   "text": "G0 schlechter als veröffentlicht: GT 1→2"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "konolfingen",
-   "text": "G0 schlechter als veröffentlicht: GT 0→1"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region",
-   "text": "G0 schlechter als veröffentlicht: GG 12→13"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_szu",
-   "text": "G0 schlechter als veröffentlicht: GG 3→4, GP 0→1"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "szu__zurich_giesshubel",
-   "text": "G0 schlechter als veröffentlicht: GG 4→6, GP 0→1, GT 0→1"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
