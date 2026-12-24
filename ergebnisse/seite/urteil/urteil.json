@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 79 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)",
- "seit": "e2b1228",
+ "zusammenfassung": "Topologie offen 79 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)",
+ "seit": "2c4600e4",
  "geeicht": [
   "GE",
   "GGk",
@@ -147,21 +147,21 @@
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
-  "mob__chamby": true,
+  "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
-  "mob__zweisimmen": true,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_mob": true,
+  "region_mob": false,
   "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
-  "solothurn": true,
+  "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -242,82 +242,10 @@
  ],
  "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [
-  {
-   "schluessel": "region_mob:PT1:5167577305",
-   "plan": "region_mob",
-   "regel": "PT1",
-   "art": "Portale",
-   "text": "Portal fehlt: Montreux 389 m (OSM-Knoten 5167577305, Tunnel-Way 39846366) – Gegenstück gezeichnet",
-   "x": -4214.6,
-   "y": 2935.5,
-   "bahnhof": "montreux"
-  },
-  {
-   "schluessel": "region_mob:PT3:-4177:2962",
-   "plan": "region_mob",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -4177.1,
-   "y": 2962.5,
-   "bahnhof": "montreux"
-  }
- ],
+ "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "pin:e013",
-   "plan": "rothrist",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel e013: Rothrist: Unterwerfung (als Unterwerfung zeichnen) (Eichung T0b, GS) – R5 2.12. (v201): Gl. 4 → Zofingen jetzt mit Lücke unter beiden 450er-Gleisen (bitte bestätigen)",
-   "x": 1668.0,
-   "y": 160.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:e066",
-   "plan": "aarau",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel e066: Aarau: Unterwerfung, und das Gleis links davon nicht eingebunden (Eichung T0b, HT2)",
-   "x": 887.0,
-   "y": 307.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:e020",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel e020: Region Olten bei Rothrist: hier müsste eine Unterführung gezeigt werden (Eichung T0b, HT7) – R5 2.12. (v201): Linie 400 im Regionalplan mit Lücke unter Gl. 671 (bitte bestätigen)",
-   "x": -1233.0,
-   "y": 1014.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "pin:chat01dez-a",
-   "plan": "region",
-   "regel": "Pin",
-   "art": "Kreuzungen",
-   "text": "Hinweis Daniel chat: Rothrist Richtung Born: Linie 450 über 453 (OSM tunnel 45838707) ohne Brückensymbol – im Regionalplan seit E1 (v194) verloren, im Bahnhofplan schon bei der Abnahme 29.10. ohne (T4",
-   "x": -600.0,
-   "y": 745.0,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP2",
-   "plan": "mob__zweisimmen",
-   "text": "G0 schlechter als veröffentlicht: GG 3→6"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_mob",
-   "text": "G0 schlechter als veröffentlicht: GG 3→4"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",

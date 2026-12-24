@@ -1,27 +1,13 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 79 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 4; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 3 (SP2 mob__zweisimmen, SP2 region_mob, SP3 olten)
+Topologie offen 79 (geeicht) + 22 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Messfehler-Kandidaten in abgenommenen Bahnhöfen (für Claude): 7; Sperre SP: 1 (SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
-| SP2 | mob__zweisimmen | G0 schlechter als veröffentlicht: GG 3→6 |
-| SP2 | region_mob | G0 schlechter als veröffentlicht: GG 3→4 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
-
-## Neu, ungeeicht (zum Ansehen): 2
-
-- region_mob PT1 (-4214.6, 2935.5) Portal fehlt: Montreux 389 m (OSM-Knoten 5167577305, Tunnel-Way 39846366) – Gegenstück gezeichnet
-- region_mob PT3 (-4177.1, 2962.5) Portal ohne OSM-Portalstelle
-
-## Behoben gegen veröffentlicht: 4
-
-- rothrist Pin (1668.0, 160.0) Hinweis Daniel e013: Rothrist: Unterwerfung (als Unterwerfung zeichnen) (Eichung T0b, GS) – R5 2.12. (v201): G
-- aarau Pin (887.0, 307.0) Hinweis Daniel e066: Aarau: Unterwerfung, und das Gleis links davon nicht eingebunden (Eichung T0b, HT2)
-- region Pin (-1233.0, 1014.0) Hinweis Daniel e020: Region Olten bei Rothrist: hier müsste eine Unterführung gezeigt werden (Eichung T0b, HT7
-- region Pin (-600.0, 745.0) Hinweis Daniel chat: Rothrist Richtung Born: Linie 450 über 453 (OSM tunnel 45838707) ohne Brückensymbol – im 
 
 ## Messfehler-Kandidaten: HT in abgenommenen Bahnhöfen (7) – Prüfung anpassen, nicht Daniel fragen (7.12.)
 
