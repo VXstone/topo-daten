@@ -340,9 +340,10 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 25.12.2026 – Pins Runde 2: Pfeile fertig zeichnen (noch nicht veröffentlicht)
+### 25.12.2026 – Pins Runde 2: Pfeile fertig zeichnen (Freigabe 25.12. 14:40, Seite v245, main 18746f48, ergebnisse 668f6e56)
 Pins 82zv, m8gc, 7klq, qzx5. Regeln dazu: REGELN 1.7, 1.20, 1.24, 3.6. Depot Giesshübel (hlj0, cq70, gedh, hyhv, cq8y): der Planrand `d_lim` schneidet es ab, Frage an Daniel offen.
 Mitbetroffen: Baden Oberstadt (3.6), Nummern in Bern, Däniken, Kerzers und Sagliains (1.20).
+Urteil: neu falsch 0. SP2 Aarau HT1 2→4 (Weichen gezeichnet, nur rund 29 px verschoben), GQ 0→1 und Region Olten GG 15→16 im Bild angesehen, kein sichtbarer Fehler; SP3 Olten wie vorher.
 
 ### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; Freigabe 25.12. 12:11, Seite v243, main 199145e7, ergebnisse 3a78ec8f)
 Pins es9y, gvea, gel1, yu7h, 7ala, 8ne5, 49e3, rap4. Regeln dazu: REGELN 0.8, 1.13, 1.20, 1.22, 1.24, 2.14.
