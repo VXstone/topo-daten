@@ -1,1 +1,82 @@
-{"_l1": "24.12.2026 (L1, REGELN 4.15): Lage aus dem Achsen-Ger\u00fcst wie alle Regionen; Handpositionen, strecke_hand, richtung, senkrecht, kreuzung_tausch, tunnel_hand, spaet_anteil*, stack_aus und gleise_strecke gestrichen", "auto": {"c0": 30, "c1": 36, "p": 0.6, "gap": 58, "wg": 0.01}, "drehung": {"Olten": -90, "D\u00e4niken": 0, "Rothrist": 0, "Aarau": 0, "Olten Hammer": 0}, "merge_radius": {"Aarburg-Oftringen": 450, "Olten Ost": 150}, "xo_manuell": [{"a": "Abzweig", "b": "Zofingen", "t": 0.2, "kehren": true, "pax": true, "_t_1_12": "0.1 -> 0.3 (1.12.2026, HT9, REGELN 2.1): Abzweig Kriegsschlaufe, dann Anschluss P21 (OSM 2055108113), dann dieser Spurwechsel \u2013 je ausserhalb der Ausrundung der vorigen Weiche (OSM-Way 195005894 von Hand)", "way": 195005894}], "eigenes_feld": ["Olten Hammer"], "buendel_zusatz": ["Olten|Dulliken", "Olten|Olten Ost"], "frueh": ["Rothrist|Olten"], "osm": "olten_region_osm.json", "nebengleis_hand": [{"weg": [57016117, 137216908], "pts": [], "_anlass": "24.11. D. Eckenstein (Ortskenntnis, Hinweis lld9): keine solchen Gleise zwischen Knick und Bornlinie. OSM taggt hier Hauptgleis-/Verbindungsst\u00fccke als siding/yard (57016117 siding mit passenger_lines=2, 137216908 yard Gl. 480) \u2013 im Regionalplan schon als Hauptgleise gezeichnet, darum weglassen (REGELN 4.7)"}, {"weg": [137216810], "pts": [], "_anlass": "24.11. D. Eckenstein (Ortskenntnis, Hinweis lld9): keine solchen Gleise zwischen Knick und Bornlinie. OSM taggt hier Hauptgleis-/Verbindungsst\u00fccke als siding/yard (137216810 siding ref 450, 87 m l\u00e4ngs Hauptgleis 450) \u2013 im Regionalplan schon als Hauptgleise gezeichnet, darum weglassen (REGELN 4.7)"}, {"weg": [137216805, 137713015], "pts": [], "_anlass": "24.11. D. Eckenstein (Ortskenntnis, Hinweis lld9): keine solchen Gleise zwischen Knick und Bornlinie. OSM taggt hier Hauptgleis-/Verbindungsst\u00fccke als siding/yard (137216805 siding 4 m neben Gl. 486, Linie 500 Seite Rothrist) \u2013 im Regionalplan schon als Hauptgleise gezeichnet, darum weglassen (REGELN 4.7)"}], "osm_versatz": [-3676.2, 0.0]}
+{
+ "_l1": "24.12.2026 (L1, REGELN 4.15): Lage aus dem Achsen-Gerüst wie alle Regionen; Handpositionen, strecke_hand, richtung, senkrecht, kreuzung_tausch, tunnel_hand, spaet_anteil*, stack_aus und gleise_strecke gestrichen",
+ "auto": {
+  "c0": 30,
+  "c1": 36,
+  "p": 0.6,
+  "gap": 58,
+  "wg": 0.01
+ },
+ "drehung": {
+  "Olten": -90,
+  "Däniken": 0,
+  "Rothrist": 0,
+  "Aarau": 0,
+  "Olten Hammer": 0
+ },
+ "merge_radius": {
+  "Aarburg-Oftringen": 450,
+  "Olten Ost": 150
+ },
+ "xo_manuell": [
+  {
+   "a": "Abzweig",
+   "b": "Zofingen",
+   "t": 0.2,
+   "kehren": true,
+   "pax": true,
+   "_t_1_12": "0.1 -> 0.3 (1.12.2026, HT9, REGELN 2.1): Abzweig Kriegsschlaufe, dann Anschluss P21 (OSM 2055108113), dann dieser Spurwechsel – je ausserhalb der Ausrundung der vorigen Weiche (OSM-Way 195005894 von Hand)",
+   "way": 195005894
+  }
+ ],
+ "eigenes_feld": [
+  "Olten Hammer",
+  "Selzach",
+  "Egerkingen",
+  "Luterbach-Attisholz",
+  "Niederbipp",
+  "Oberbuchsiten",
+  "Oensingen",
+  "Solothurn",
+  "Wangen an der Aare",
+  "Solothurn West",
+  "Niederbipp Industrie"
+ ],
+ "buendel_zusatz": [
+  "Olten|Dulliken",
+  "Olten|Olten Ost"
+ ],
+ "frueh": [
+  "Rothrist|Olten"
+ ],
+ "osm": "olten_region_osm.json",
+ "nebengleis_hand": [
+  {
+   "weg": [
+    57016117,
+    137216908
+   ],
+   "pts": [],
+   "_anlass": "24.11. D. Eckenstein (Ortskenntnis, Hinweis lld9): keine solchen Gleise zwischen Knick und Bornlinie. OSM taggt hier Hauptgleis-/Verbindungsstücke als siding/yard (57016117 siding mit passenger_lines=2, 137216908 yard Gl. 480) – im Regionalplan schon als Hauptgleise gezeichnet, darum weglassen (REGELN 4.7)"
+  },
+  {
+   "weg": [
+    137216810
+   ],
+   "pts": [],
+   "_anlass": "24.11. D. Eckenstein (Ortskenntnis, Hinweis lld9): keine solchen Gleise zwischen Knick und Bornlinie. OSM taggt hier Hauptgleis-/Verbindungsstücke als siding/yard (137216810 siding ref 450, 87 m längs Hauptgleis 450) – im Regionalplan schon als Hauptgleise gezeichnet, darum weglassen (REGELN 4.7)"
+  },
+  {
+   "weg": [
+    137216805,
+    137713015
+   ],
+   "pts": [],
+   "_anlass": "24.11. D. Eckenstein (Ortskenntnis, Hinweis lld9): keine solchen Gleise zwischen Knick und Bornlinie. OSM taggt hier Hauptgleis-/Verbindungsstücke als siding/yard (137216805 siding 4 m neben Gl. 486, Linie 500 Seite Rothrist) – im Regionalplan schon als Hauptgleise gezeichnet, darum weglassen (REGELN 4.7)"
+  }
+ ],
+ "osm_versatz": [
+  0,
+  0
+ ]
+}

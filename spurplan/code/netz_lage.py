@@ -292,6 +292,9 @@ for i in [i for i in ids if nodes[i]["inset"]]:
 # Strecken mit drei und mehr Gleisen ohne Strang-Nummern (Regionen aus der Werkstatt) – welche Anschlüsse zusammengehören,
 # sagt der Weg im OSM-Gleisnetz. Eindeutig heisst: jedes Gleis hat seinen Partner, und jede andere Paarung ist mindestens
 # 300 m «teurer» (Spurwechsel zählen 400 m).
+def _niveau(t_):
+    """Ebene eines Gleises in OSM: Brücke +1, Tunnel -1, dazu layer"""
+    return (1 if t_.get("bridge") not in (None, "no") else 0) - (1 if t_.get("tunnel") not in (None, "no") else 0) + float(t_.get("layer", 0) or 0)
 def _strang_aus_osm():
     faelle = []
     for e in edges:
@@ -310,20 +313,37 @@ def _strang_aus_osm():
         for i_, (u_, v_) in enumerate(zip(w["nodes"], w["nodes"][1:])):
             c_ = float(np.linalg.norm(xy_[u_] - xy_[v_])) + z_ / (len(w["nodes"]) - 1)
             nb_[u_].append((v_, c_)); nb_[v_].append((u_, c_))
+    WEG_ = {}; kante_ = {}; tun_ = set()
+    for w in W_.values():
+        for u_, v_ in zip(w["nodes"], w["nodes"][1:]): 
+            kante_[(u_, v_)] = kante_[(v_, u_)] = _niveau(w.get("tags", {}))
+            if w.get("tags", {}).get("tunnel") not in (None, "no"): tun_ |= {(u_, v_), (v_, u_)}
+    def unten(k1, k2):
+        """liegt der Weg k1 an der Stelle, wo er k2 kreuzt, in OSM tiefer? 2 = im Tunnel"""
+        for u_, v_ in k1:
+            for x_, y_ in k2:
+                if {u_, v_} & {x_, y_} or kante_.get((u_, v_), 0) >= kante_.get((x_, y_), 0): continue
+                if _LSg([xy_[u_], xy_[v_]]).crosses(_LSg([xy_[x_], xy_[y_]])): return 2 if (u_, v_) in tun_ else 1
+        return 0
     def weg(w0, w1):
         """kürzester fahrbarer Weg (ohne Spitzkehre) zwischen zwei Ways"""
         if w0 not in W_ or w1 not in W_: return None
         if w0 == w1: return 0.0
-        ziel = set(W_[w1]["nodes"]); q_ = []; fertig = set()
+        ziel = set(W_[w1]["nodes"]); q_ = []; fertig = set(); her_ = {}
         for l_ in (W_[w0]["nodes"], W_[w0]["nodes"][::-1]): heapq.heappush(q_, (0.0, l_[-1], l_[-2]))
         while q_:
             c_, n_, v_ = heapq.heappop(q_)
-            if n_ in ziel: return c_
+            if n_ in ziel:
+                k_ = [n_, v_]
+                while (k_[-2], k_[-1]) in her_ and len(k_) < 5000: k_.append(her_[(k_[-2], k_[-1])])
+                WEG_[(w0, w1)] = k_
+                return c_
             if (n_, v_) in fertig or c_ > 8000: continue
             fertig.add((n_, v_)); d0_ = xy_[n_] - xy_[v_]
             for m_, l_ in nb_[n_]:
                 d1_ = xy_[m_] - xy_[n_]
-                if m_ != v_ and float(d0_ @ d1_) > 0.5 * float(np.linalg.norm(d0_) * np.linalg.norm(d1_)): heapq.heappush(q_, (c_ + l_, m_, n_))
+                if m_ != v_ and float(d0_ @ d1_) > 0.5 * float(np.linalg.norm(d0_) * np.linalg.norm(d1_)):
+                    heapq.heappush(q_, (c_ + l_, m_, n_)); her_.setdefault((m_, n_), v_)
         return None
     for e, a_, b_ in faelle:
         k_ = len(a_["pts"]); M_ = [[weg(x, y) for y in b_["port_way"]] for x in a_["port_way"]]
@@ -339,6 +359,12 @@ def _strang_aus_osm():
                 if g_:
                     for d_, m_ in ((a_, g_[0]), (b_, [P_[0][1][i_] for i_ in g_[0]])): d_["off"] = np.mean([d_["pts"][i_] for i_ in m_], axis=0)
                     break
+        w_ = []                     # Kanten je Gleis: Way am einen Anschluss, Weg dazwischen, Way am anderen
+        for i_, j_ in enumerate(P_[0][1]):
+            x, y = a_["port_way"][i_], b_["port_way"][j_]
+            w_.append([z_ for l_ in (W_[x]["nodes"], WEG_.get((x, y), []), W_[y]["nodes"]) for z_ in zip(l_, l_[1:])])
+        e["unten"] = [i_ for i_ in range(k_) if any(j_ != i_ and unten(w_[i_], w_[j_]) for j_ in range(k_))]
+        e["unten_tunnel"] = any(unten(w_[i_], w_[j_]) == 2 for i_ in e["unten"] for j_ in range(k_) if j_ != i_)
         a_["strang"] = [f"osm{i_}" for i_ in range(k_)]; b_["strang"] = [f"osm{P_[0][1].index(j_)}" for j_ in range(k_)]
         print(f"  Gleise nach OSM gepaart: {nodes[e['a']]['name']} – {nodes[e['b']]['name']}, {k_} Gleise")
 _strang_aus_osm()
@@ -2126,6 +2152,52 @@ for (a_n, b_n), pts_ in PF_LINIEN:
 _CUR[0] = None
 # Kreuzungen ohne Verbindung (Hinweis Region Olten 15.10.: "Unterführungssymbol?"): obere Strecke mit Brückenflügeln,
 # untere unterbrochen. Oben/unten aus OSM (bridge/tunnel/layer der Gleise am Kreuzungspunkt).
+def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False):
+    """untere Strecke Lu mit Lücke, obere Lo durchgezogen mit Brückenflügeln (REGELN 2.5);
+    tunnel: keine Flügel, dafür an der unteren Strecke beidseits das Portal (Daniel 3.12.2026)"""
+    from shapely.geometry import LineString as _L2, Point as _Pt2
+    from shapely.ops import substring as _sub
+    def richtung(Ls):      # Sehne über ±12 px: eine Stufe genau an der Kreuzung zählt nicht (RG1, Lengnau 232)
+        l = min((_L2(l_) for l_ in Ls if len(l_) > 1), key=lambda l_: l_.distance(_Pt2(X))); t = l.project(_Pt2(X))
+        a, b = (l.interpolate(min(max(t + d_, 0), l.length)) for d_ in (-12, 12)); v = np.array([b.x - a.x, b.y - a.y])
+        return v / (np.linalg.norm(v) or 1)
+    uo = richtung(Lo); no = np.array([-uo[1], uo[0]])
+    uu = richtung(Lu)
+    # Breite der oberen Strecke am Kreuzungspunkt
+    offs = []
+    for l in Lo:
+        p_ = _L2(l).interpolate(_L2(l).project(_Pt2(X)))
+        offs.append(float((np.array([p_.x, p_.y]) - X) @ no))
+    lo_, hi_ = min(offs) - 5, max(offs) + 5
+    sn = abs(float(uu @ no)) or 1.0
+    half = (hi_ - lo_) / 2 / sn + 3; cm = X + no * (lo_ + hi_) / 2
+    for l in Lu:      # untere Strecke: Lücke (nur Gleise, die die obere Strecke wirklich kreuzen; Rothrist 20.10.)
+        if len(l) < 2 or not any(len(l2_) > 1 and _L2(l).intersects(_L2(l2_)) for l2_ in Lo): continue
+        # Lücke am Schnittpunkt dieses Gleises, dem Gleis entlang (vorher am Lot der Mitte: bei schräger Querung mehrerer Gleise daneben)
+        l_ = _L2(l); t_ = np.mean([l_.project(g_) for l2_ in Lo if len(l2_) > 1 for x_ in [l_.intersection(_L2(l2_))] for g_ in getattr(x_, "geoms", [x_]) if g_.geom_type == "Point" and not g_.is_empty] or [l_.project(_Pt2(cm))])
+        out.append('<path d="M' + "L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in _sub(l_, max(t_ - half, 0), min(t_ + half, l_.length)).coords) + f'" stroke="#fff" stroke-width="{wu + 3.5:.1f}" fill="none"/>')
+    for l in Lo:      # obere Strecke darüber neu
+        p_ = _L2(l).project(_Pt2(cm)); Ll = _L2(l)
+        # Knick in der Nähe ganz mitnehmen (gleiche Ausrundung wie das Original, Rothrist 20.10.: Knubbel/Kerbe)
+        _cum = np.r_[0, np.cumsum(np.hypot(*np.diff(np.asarray(l, float), axis=0).T))][1:-1]
+        _q0, _q1 = p_ - half - 3, p_ + half + 3
+        for _ in range(4):
+            _q0 = min([_q0] + [v_ - 15 for v_ in _cum if _q0 - 15 < v_ < p_])
+            _q1 = max([_q1] + [v_ + 15 for v_ in _cum if p_ < v_ < _q1 + 15])
+        q = _sub(Ll, max(0, _q0), min(Ll.length, _q1))
+        path([np.array(c_) for c_ in q.coords], co, wo)
+    if tunnel:
+        nu = np.array([-uu[1], uu[0]])
+        for l in Lu:
+            p_ = _L2(l).interpolate(_L2(l).project(_Pt2(cm))); pc = np.array([p_.x, p_.y])
+            for sg_ in (-1, 1):
+                e_ = pc + sg_ * uu * half
+                out.append('<path d="M' + "L".join(f"{q_[0]:.1f},{q_[1]:.1f}" for q_ in (e_ - sg_ * uu * 2.1 - nu * 3.8, e_ - nu * 2.5, e_ + nu * 2.5, e_ - sg_ * uu * 2.1 + nu * 3.8)) + '" fill="none" stroke="#8a8a8a" stroke-width="1" data-portal="osm"/>')
+        return
+    ln_ = half * abs(float(uu @ uo)) + 6      # Brückenflügel beidseits der oberen Strecke
+    for sg_, o_ in ((-1, lo_ - 1), (1, hi_ + 1)):
+        b0 = X + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
+        path([a0 + no * sg_ * 4 - uo * 3, a0, a1, a1 + no * sg_ * 4 + uo * 3], BK, 1.2)
 def _kreuzungen():
     from shapely.geometry import LineString as _L2, Point as _Pt2
     n_br = 0
@@ -2159,7 +2231,7 @@ def _kreuzungen():
                 gp = [g for g in getattr(gx, "geoms", [gx]) if not g.is_empty and g.geom_type == "Point"]
                 if not gp: continue
                 s1 = s2 = 0
-                def _lev(t_): return (1 if t_.get("bridge") not in (None, "no") else 0) - (1 if t_.get("tunnel") not in (None, "no") else 0) + float(t_.get("layer", 0) or 0)
+                _lev = _niveau
                 for G_ in gp:
                     near = []
                     for w_ in _R:
@@ -2179,48 +2251,30 @@ def _kreuzungen():
                             if da < db: s1, s2 = va, vb
                             else: s1, s2 = vb, va
                             if os.environ.get("KRDBG"): print("    Paar", wa["id"], wb["id"], va, vb, round(da), round(db))
+                if s1 == s2:        # die Kreuzung liegt ausserhalb der Daten (Abgang): Ebene der Rampe, die nur die eine Strecke trägt (RG1, Lengnau 232)
+                    tg_ = {w_["id"]: w_["tags"] for w_ in _R}
+                    def _rampe(r_):
+                        n_ = next((x_ for x_, y_ in ((r_["a"], r_["b"]), (r_["b"], r_["a"])) if nodes[y_]["kind"] == "exit"), None)
+                        an_ = anchor.get((id(r_["first"] if n_ == r_["a"] else r_["last"]), n_)) if n_ is not None else None
+                        return max([_lev(tg_.get(x_, {})) for x_ in (an_ or {}).get("port_way", [])] or [0], key=abs)
+                    s1, s2 = _rampe(r1), _rampe(r2)
+                    if os.environ.get("KRDBG"): print("  Rampe", s1, s2)
                 if s1 == s2:
                     if os.environ.get("KRDBG"): print("  Kreuzung ohne OSM-Ebene", nodes[r1["a"]]["name"], nodes[r1["b"]]["name"], "/", nodes[r2["a"]]["name"], nodes[r2["b"]]["name"], X.round())
                     continue
                 (ro, Lo, co, wo), (ru, Lu, cu, wu) = (RLINES[i1], RLINES[i2]) if s1 > s2 else (RLINES[i2], RLINES[i1])
-                def richtung(Ls):
-                    best = None
-                    for l in Ls:
-                        for a, b in zip(l, l[1:]):
-                            sg = _L2([a, b]); d = sg.distance(_Pt2(X))
-                            if best is None or d < best[0]: best = (d, (b - a) / (np.linalg.norm(b - a) or 1))
-                    return best[1]
-                uo = richtung(Lo); no = np.array([-uo[1], uo[0]])
-                uu = richtung(Lu)
-                # Breite der oberen Strecke am Kreuzungspunkt
-                offs = []
-                for l in Lo:
-                    p_ = _L2(l).interpolate(_L2(l).project(_Pt2(X)))
-                    offs.append(float((np.array([p_.x, p_.y]) - X) @ no))
-                lo_, hi_ = min(offs) - 5, max(offs) + 5
-                sn = abs(float(uu @ no)) or 1.0
-                half = (hi_ - lo_) / 2 / sn + 3; cm = X + no * (lo_ + hi_) / 2
-                for l in Lu:      # untere Strecke: Lücke (nur Gleise, die die obere Strecke wirklich kreuzen; Rothrist 20.10.)
-                    if len(l) < 2 or not any(len(l2_) > 1 and _L2(l).intersects(_L2(l2_)) for l2_ in Lo): continue
-                    p_ = _L2(l).interpolate(_L2(l).project(_Pt2(cm)))
-                    pc = np.array([p_.x, p_.y])
-                    out.append(f'<path d="M{(pc - uu * half)[0]:.1f},{(pc - uu * half)[1]:.1f}L{(pc + uu * half)[0]:.1f},{(pc + uu * half)[1]:.1f}" stroke="#fff" stroke-width="{wu + 3.5:.1f}" fill="none"/>')
-                for l in Lo:      # obere Strecke darüber neu
-                    p_ = _L2(l).project(_Pt2(cm)); Ll = _L2(l)
-                    from shapely.ops import substring as _sub
-                    # Knick in der Nähe ganz mitnehmen (gleiche Ausrundung wie das Original, Rothrist 20.10.: Knubbel/Kerbe)
-                    _cum = np.r_[0, np.cumsum(np.hypot(*np.diff(np.asarray(l, float), axis=0).T))][1:-1]
-                    _q0, _q1 = p_ - half - 3, p_ + half + 3
-                    for _ in range(4):
-                        _q0 = min([_q0] + [v_ - 15 for v_ in _cum if _q0 - 15 < v_ < p_])
-                        _q1 = max([_q1] + [v_ + 15 for v_ in _cum if p_ < v_ < _q1 + 15])
-                    q = _sub(Ll, max(0, _q0), min(Ll.length, _q1))
-                    path([np.array(c_) for c_ in q.coords], co, wo)
-                ln_ = half * abs(float(uu @ uo)) + 6      # Brückenflügel beidseits der oberen Strecke
-                for sg_, o_ in ((-1, lo_ - 1), (1, hi_ + 1)):
-                    b0 = X + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
-                    path([a0 + no * sg_ * 4 - uo * 3, a0, a1, a1 + no * sg_ * 4 + uo * 3], BK, 1.2)
+                _bruecke(X, Lo, co, wo, Lu, wu)
                 n_br += 1
+    # Gleise derselben Strecke, die die Seite wechseln (4.1, Biel 265 unter 410)
+    for r_, L_, c_, w_ in RLINES:
+        u_ = r_["edges"][0].get("unten") if len(r_["edges"]) == 1 else None
+        an_ = anchor.get((id(r_["first"]), r_["a"])) if u_ else None
+        if not an_: continue
+        q_ = [pos[r_["a"]] + np.asarray(p_, float) for p_ in an_["pts"]]
+        tief = {k_ for k_, l_ in enumerate(L_) for i_ in u_ if min(np.linalg.norm(q_[i_] - l_[0]), np.linalg.norm(q_[i_] - l_[-1])) < 1.5}
+        Lu, Lo = [L_[k_] for k_ in sorted(tief)], [l_ for k_, l_ in enumerate(L_) if k_ not in tief]
+        P_ = [np.array([g_.x, g_.y]) for a_ in Lu for b_ in Lo for x_ in [_L2(a_).intersection(_L2(b_))] for g_ in getattr(x_, "geoms", [x_]) if g_.geom_type == "Point" and not g_.is_empty]
+        if P_: _bruecke(np.mean(P_, axis=0), Lo, c_, w_, Lu, 1.6, r_["edges"][0].get("unten_tunnel")); n_br += 1
     print(f"  Kreuzungen mit Brücke: {n_br}")
 if not os.environ.get("OHNE_KREUZUNG") and not OVR_LAGE.get("ohne_kreuzungen"): _kreuzungen()
 # U-Abgang (Schritt M, 7.11.2026, Montreux): das U liegt im Bahnhofplan, eine Strecke desselben Bahnhofs kreuzt es
@@ -2486,9 +2540,12 @@ def _nebengleise():
         lines = [np.asarray(l_, float)[::-1] if math.dist(l_[0], pos[r["a"]]) > math.dist(l_[-1], pos[r["a"]]) else np.asarray(l_, float)
                  for l_ in lines]                     # jede Linie von a nach b
         # Hauptgleise dieser Strecke (OSM), ausserhalb der Spurpläne
-        mains = []
+        _pf_kn = {q_.get("knoten") for x_ in (r["a"], r["b"]) for q_ in (PORTS.get(x_) or {}).get("pfeile", [])}
+        mains = []; _rf = {f_ for e_ in r["edges"] for f_ in e_["refs"] if f_}
+        def _fremd(w_): return bool(_rf and w_["tags"].get("ref") and not _rf & set(re.split(r"[;,/ ]+", w_["tags"]["ref"])))
         for w_ in _R:
             if w_["tags"].get("service"): continue
+            if _fremd(w_): continue      # Gleis einer anderen Linie (Biel 266): Anschluss dort ist keiner an dieser Strecke
             ln = wl.get(w_["id"])
             if ln is None or ln.length < 50 or ln.distance(G) > 40: continue
             pp = [_P[n_] for n_ in w_["nodes"]]
@@ -2541,8 +2598,8 @@ def _nebengleise():
             # dieser Strecke erkannt ist (Ausweichgleis neben dem Streckengleis) – sonst wird die Schleife zum Stumpen
             for x_ in comp:
                 for n_ in wby[x_]["nodes"]:
-                    if n_ not in main_n and n_ in _SWN and any((_sp is None or _spur(wby[y_]) & _sp) for y_ in _thru.get(n_, ())):
-                        main_n[n_] = min(y_ for y_ in _thru[n_] if _sp is None or _spur(wby[y_]) & _sp); att.append(n_)
+                    if n_ not in main_n and n_ in _SWN and any((_sp is None or _spur(wby[y_]) & _sp) and not _fremd(wby[y_]) for y_ in _thru.get(n_, ())):
+                        main_n[n_] = min(y_ for y_ in _thru[n_] if (_sp is None or _spur(wby[y_]) & _sp) and not _fremd(wby[y_])); att.append(n_)
             # TG1 (16.12.2026, Selnau 259699992): endet die Anlage an einer Weiche, deren weitere Gleise nicht in den Daten der
             # Region liegen, führt sie aus dem Plan hinaus – kein Prellbock; bleibt «unsicher» (Befund HT8b), statt falsch gezeichnet
             # ... und eine Anlage, die an einem Hauptgleis einer anderen Strecke hängt (Weiche > 40 m neben dieser Strecke,
@@ -2553,6 +2610,10 @@ def _nebengleise():
             if any(c_ == 1 and n_ in _SWN and n_ not in main_n and not (_inc_R.get(n_, set()) - comp) for n_, c_ in _deg.items()):
                 NEBEN_DONE.update(comp); _zfs("unsicher", comp, r); continue
             if not att: continue
+            # läuft die Anlage in ein Gleis weiter, das ein Bahnhofplan als Pfeil zeichnet, ist sie kein Stumpen (Biel 697/698): nicht
+            # erfinden, der Pfeil steht im Plan
+            if any(c_ == 1 and n_ not in main_n and any(wby[y_]["tags"].get("service") and _pf_kn & set(wby[y_]["nodes"]) for y_ in _inc_R.get(n_, set()) - comp if y_ in wby) for n_, c_ in _deg.items()):
+                NEBEN_DONE.update(comp); _zfs("unsicher", comp, r); continue
             pts_all = [_P[n_] for x_ in comp for n_ in wby[x_]["nodes"]]
             if any(in_plan(_P5(_P[n_])) for n_ in att): continue           # Anschluss liegt im Spurplan: dort gezeichnet
             if any(n_ in _OWN for x_ in comp for n_ in wby[x_]["nodes"]): continue   # T0: eine Weiche davon zeichnet ein Bahnhofplan

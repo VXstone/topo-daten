@@ -22,7 +22,18 @@
   "aarau": [
    "--hauptgleise"
   ],
-  "hagendorf": []
+  "hagendorf": [],
+  "selzach": [],
+  "egerkingen": [],
+  "luterbach_attisholz": [],
+  "niederbipp": [],
+  "oberbuchsiten": [],
+  "oensingen": [
+   "--hauptgleise"
+  ],
+  "wangen_an_der_aare": [],
+  "solothurn_west": [],
+  "niederbipp_industrie": []
  },
  "fest": {},
  "region": {
@@ -124,5 +135,21 @@
  },
  "_osm_bbox": "26.10.2026: Ausschnitte aus dem Release «daten» (Workflow seite, --osm). bbox so bestimmt, dass alle Gleise des bisherigen Werkstatt-Ausschnitts drin sind. Nicht umgestellt: olten (Handzeichnung Olten Nord hängt an den alten OSM-Knoten, neue Daten geben Lücken im Fächer) und rothrist (Werkstatt-Ausschnitt ist ein Regionsausschnitt; mit Rechteck wird Roggwil-Wynau als Bahnhof gewählt).",
  "_aarau": "8.11.2026 (Wunsch D. Eckenstein, Testfall Schritt P): Aarau bis in den Wald vor Rupperswil, angehängt an den Regionalplan (aarau_anhaengen.py: Abgänge #36/#42 → Aarau #36, Abgang 650 Lenzburg #42).",
- "_hagendorf": "2.12.2026 (Daniel: «Hägendorf im Regionalplan richtig zeichnen», Mittelperron, ganze Abstellanlage): Bahnhofplan aus dem gemeinsamen Bauweg statt Halt (als_halt weg)."
+ "_hagendorf": "2.12.2026 (Daniel: «Hägendorf im Regionalplan richtig zeichnen», Mittelperron, ganze Abstellanlage): Bahnhofplan aus dem gemeinsamen Bauweg statt Halt (als_halt weg).",
+ "erweiterung": {
+  "erweiterung_solothurn": [
+   "selzach",
+   "egerkingen",
+   "luterbach_attisholz",
+   "niederbipp",
+   "oberbuchsiten",
+   "oensingen",
+   "wangen_an_der_aare",
+   "solothurn_west",
+   "niederbipp_industrie"
+  ]
+ },
+ "repo_bahnhoefe": [
+  "solothurn"
+ ]
 }

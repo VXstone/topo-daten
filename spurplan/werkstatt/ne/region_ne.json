@@ -54,7 +54,14 @@
   "chambrelien": [],
   "les_geneveys_sur_coffrane": [],
   "les_hauts_geneveys": [],
-  "murten": []
+  "murten": [],
+  "grenchen_sud": [],
+  "lengnau_be": [],
+  "biel_bienne": [
+   "--hauptgleise"
+  ],
+  "bozingenfeld_champs_de_boujean": [],
+  "biel_mett_bienne_mache": []
  },
  "region": {
   "name": "ne_region",
@@ -80,5 +87,14 @@
  "repo_bahnhoefe": [
   "neuchatel_vauseyon",
   "neuchatel"
- ]
+ ],
+ "erweiterung": {
+  "erweiterung_biel": [
+   "grenchen_sud",
+   "lengnau_be",
+   "biel_bienne",
+   "bozingenfeld_champs_de_boujean",
+   "biel_mett_bienne_mache"
+  ]
+ }
 }

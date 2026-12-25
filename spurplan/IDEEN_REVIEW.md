@@ -150,6 +150,11 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Workflow baut und den Daniel abgenommen hat; nur er entscheidet, ob daran etwas geändert wird. (b) Pfeile neben Hand-Linien (Olten,
   Neuchâtel) bleiben Pfeile, bis die Hand-Linien gelöscht sind (REGELN 1.14). (c) Giesshübel: der Pfeil am Gleis 19 liegt im Bahnhofplan
   unter dem Schild «Linie 713». (d) Basel/Bern (BB1): Basel 1790/309, Bern 409/278 und 469/302 offen.
+- **Reste aus RG1 (25.12.2026):** (a) Biel: ein Spurwechsel auf Gl. 698 mündet in Wirklichkeit in die Strecke nach Mett, gezeichnet
+  ist ein Pfeil (REGELN 4.7). (b) Solothurn und Solothurn West zeichnen denselben Spurwechsel (HT8a, 3 Weichen): das Fenster des
+  Bahnhofplans Solothurn reicht über Solothurn West hinaus. (c) Oensingen: Gl. 1 – Linie 412 läuft in OSM über yard-Gleise, darum
+  dünn (REGELN 1.21). (d) Meterspur in Biel, Oensingen und Niederbipp fehlt. (e) Lengnau – Grenchen Süd: kleiner Versatz an der
+  Kreuzung mit der 232, weil Grenchen die Gleise zwei Ebenen auseinander zeichnet.
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
