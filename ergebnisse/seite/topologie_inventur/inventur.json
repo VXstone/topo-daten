@@ -64,13 +64,13 @@
    "nr": 57
   },
   {
-   "schluessel": "region:GE:-1086:450",
+   "schluessel": "region:GE:-1087:451",
    "plan": "region",
    "regel": "GE",
    "art": "lose Enden",
    "text": "Gleisende 2.2 px neben einem Gleis (Stoss), Stück 11 px",
-   "x": -1086.5,
-   "y": 450.5,
+   "x": -1087.0,
+   "y": 450.7,
    "status": "offen",
    "nr": 58
   },
@@ -406,8 +406,8 @@
    "regel": "HT8a",
    "art": "Weichen-Orte",
    "text": "Weiche 631898919 2× gezeichnet (IDs): solothurn, solothurn_west",
-   "x": -3347.8,
-   "y": 490.6,
+   "x": -3348.3,
+   "y": 490.9,
    "weichen": [
     631898919
    ],
@@ -421,8 +421,8 @@
    "regel": "HT8a",
    "art": "Weichen-Orte",
    "text": "Weiche 1139244757 2× gezeichnet (IDs): solothurn, solothurn_west",
-   "x": -3442.3,
-   "y": 490.6,
+   "x": -3442.8,
+   "y": 490.9,
    "weichen": [
     1139244757
    ],
@@ -436,8 +436,8 @@
    "regel": "HT8a",
    "art": "Weichen-Orte",
    "text": "Weiche 2574514003 2× gezeichnet (IDs): solothurn, solothurn_west",
-   "x": -3336.0,
-   "y": 480.5,
+   "x": -3336.5,
+   "y": 480.8,
    "weichen": [
     2574514003
    ],
@@ -639,26 +639,26 @@
    "nr": 50
   },
   {
-   "schluessel": "region:GGk:-3070:579",
+   "schluessel": "region:GGk:-3071:579",
    "plan": "region",
    "regel": "GGk",
    "art": "Gleis auf Gleis",
    "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
-   "x": -3070.3,
-   "y": 578.9,
+   "x": -3070.8,
+   "y": 579.2,
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
    "nr": 27
   },
   {
-   "schluessel": "region:HT4:1718:-199",
+   "schluessel": "region:HT4:1717:-198",
    "plan": "region",
    "regel": "HT4",
    "art": "Fahrwege wie OSM",
    "text": "Abzweig zur falschen Seite an Weiche 635804013: Way 136910725 liegt im Plan auf der anderen Seite als in OSM",
-   "x": 1717.9,
-   "y": -198.7,
+   "x": 1717.4,
+   "y": -198.5,
    "ways": [
     136910725,
     378516509
@@ -744,20 +744,20 @@
    "regel": "HT8a",
    "art": "Weichen-Orte",
    "text": "Weiche an zwei Orten gezeichnet: Solothurn–Solothurn West plan:solothurn, plan:solothurn_west  (OSM 631898919, 2574514003)",
-   "x": -3347.8,
-   "y": 490.7,
+   "x": -3348.3,
+   "y": 491.0,
    "weichen": [
     631898919,
     2574514003
    ],
    "lagen": [
     [
-     -3347.8,
-     490.7
+     -3348.3,
+     491.0
     ],
     [
-     -3336.1,
-     480.7
+     -3336.6,
+     481.0
     ]
    ],
    "status": "offen",
@@ -769,15 +769,15 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)",
-   "x": 1718.0,
-   "y": 466.9,
+   "x": 1717.5,
+   "y": 467.1,
    "weichen": [
     635800748
    ],
    "lagen": [
     [
-     1718.0,
-     466.9
+     1717.5,
+     467.1
     ]
    ],
    "status": "ausnahme",
@@ -790,15 +790,15 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Luterbach-Attisholz–Solothurn  an keinem Ort gezeichnet (OSM 663608703)",
-   "x": -2803.2,
-   "y": 490.8,
+   "x": -2803.7,
+   "y": 491.0,
    "weichen": [
     663608703
    ],
    "lagen": [
     [
-     -2803.2,
-     490.8
+     -2803.7,
+     491.0
     ]
    ],
    "status": "offen",
@@ -810,15 +810,15 @@
    "regel": "HT8a",
    "art": "Weichen-Orte",
    "text": "Weiche an zwei Orten gezeichnet: Selzach–Solothurn West plan:solothurn, plan:solothurn_west  (OSM 1139244757)",
-   "x": -3442.4,
-   "y": 490.7,
+   "x": -3442.9,
+   "y": 491.0,
    "weichen": [
     1139244757
    ],
    "lagen": [
     [
-     -3442.4,
-     490.7
+     -3442.9,
+     491.0
     ]
    ],
    "status": "offen",
@@ -830,15 +830,15 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Selzach–Solothurn West  unsicher auf Selzach–Solothurn West (OSM 1534496664)",
-   "x": -3911.7,
-   "y": 480.8,
+   "x": -3912.2,
+   "y": 481.0,
    "weichen": [
     1534496664
    ],
    "lagen": [
     [
-     -3911.7,
-     480.8
+     -3912.2,
+     481.0
     ]
    ],
    "status": "offen",
@@ -850,8 +850,8 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Hägendorf–Egerkingen  unsicher auf Hägendorf–Egerkingen (OSM 1551002522, 1551002524, 1589994411)",
-   "x": 110.0,
-   "y": 490.8,
+   "x": 109.4,
+   "y": 491.0,
    "weichen": [
     1551002522,
     1551002524,
@@ -859,16 +859,16 @@
    ],
    "lagen": [
     [
-     110.0,
-     490.8
+     109.4,
+     491.0
     ],
     [
-     122.9,
-     490.8
+     122.4,
+     491.0
     ],
     [
-     108.1,
-     490.8
+     107.5,
+     491.0
     ]
    ],
    "status": "offen",
@@ -879,8 +879,8 @@
    "plan": "region",
    "regel": "HT9",
    "art": "Weichen-Orte",
-   "text": "Weichen in falscher Reihenfolge längs der Strecke: Hägendorf–Egerkingen strecke:Hägendorf–Egerkingen 1589994432 (spurwechsel) und 1589994455 (spurwechsel) vertauscht: OSM 1225 m Abstand, Plan umgekehrt; 1589994426 (spurwechsel) und 1589994408 (spurwechsel) vertauscht: OSM 108 m Abstand, Plan umgekehrt; 1589994455 (spurwechsel) und 1589994408 (spurwechsel) vertauscht: OSM 1420 m Abstand, Plan umgekehrt (OSM 1589994408, 1589994426, 1589994432)",
-   "x": 121.0,
+   "text": "Weichen in falscher Reihenfolge längs der Strecke: Hägendorf–Egerkingen strecke:Hägendorf–Egerkingen 1589994432 (spurwechsel) und 1589994455 (spurwechsel) vertauscht: OSM 1225 m Abstand, Plan umgekehrt; 1589994426 (spurwechsel) und 1589994408 (spurwechsel) vertauscht: OSM 108 m Abstand, Plan umgekehrt (OSM 1589994408, 1589994426, 1589994432)",
+   "x": 120.0,
    "y": 491.0,
    "weichen": [
     1589994408,
@@ -890,7 +890,7 @@
    ],
    "lagen": [
     [
-     121.0,
+     120.0,
      491.0
     ],
     [
@@ -902,7 +902,7 @@
      491.0
     ],
     [
-     119.0,
+     118.0,
      491.0
     ]
    ],

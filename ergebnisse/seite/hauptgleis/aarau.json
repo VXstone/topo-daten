@@ -1,6 +1,6 @@
 {
  "zaehl": {
-  "HT1": 2,
+  "HT1": 4,
   "HT2": 0,
   "HT3": 0,
   "HT4": 0,
@@ -12,16 +12,30 @@
   {
    "regel": "HT1",
    "x": 2471.3,
-   "y": 290.0,
+   "y": 316.4,
    "text": "OSM-Weiche 382373779 ohne Abzweig im Plan",
    "osm": 382373779
   },
   {
    "regel": "HT1",
-   "x": 3136.9,
-   "y": 314.0,
+   "x": 3157.6,
+   "y": 340.4,
    "text": "OSM-Weiche 1799626827 ohne Abzweig im Plan",
    "osm": 1799626827
+  },
+  {
+   "regel": "HT1",
+   "x": 2602.8,
+   "y": 436.4,
+   "text": "OSM-Weiche 390523655 ohne Abzweig im Plan",
+   "osm": 390523655
+  },
+  {
+   "regel": "HT1",
+   "x": 2647.3,
+   "y": 340.4,
+   "text": "OSM-Weiche 10605866262 ohne Abzweig im Plan",
+   "osm": 10605866262
   },
   {
    "regel": "_info",
@@ -34,7 +48,7 @@
  "auf_plan": 5,
  "osm_abgleich": {
   "VA2": 2,
-  "VB1": 3,
+  "VB1": 5,
   "VD1": 9
  }
 }

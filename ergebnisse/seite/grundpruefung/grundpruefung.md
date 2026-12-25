@@ -4,7 +4,7 @@
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
-| aarau | 0 ↓3 | 6 | · | 1 ↓2 | · | 1 | 0 ↓5 | 24.0 |
+| aarau | 0 ↓3 | 6 | **1** (Basis 0) | 0 ↓2 | · | 1 | 0 ↓5 | 24.0 |
 | basel | 21 ↓66 | **30** (Basis 21) | 4 ↓17 | 2 ↓20 | · | 4 | 1 ↓13 | 24.0 |
 | bern | 11 ↓15 | **31** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
@@ -20,7 +20,7 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 0 ↓1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 1 ↓8 | 15 ↓22 | 0 ↓2 | 3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
+| region | 1 ↓8 | 16 ↓22 | 0 ↓2 | 2 ↓3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
 | region_killwangen | **4** (Basis 0) | **22** (Basis 0) | · | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 1 ↓3 | **6** (Basis 3) | 0 ↓1 | 3 | · | **2** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 1 | **11** (Basis 2) | 1 | · | **1** (Basis 0) | **1** (Basis 0) | **4** (Basis 3) | 10.08 |
@@ -38,6 +38,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
+- **aarau** GQ: 0 → 1
+  - 2780.2/209.0: Querabstand nach dem Knick 13.2 px statt 19.5 px wie davor
 - **basel** GG: 21 → 30
   - 565.5/573.2: zwei Gleise 233 px aufeinander
   - 342.1/658.4: zwei Gleise 22 px aufeinander
@@ -118,13 +120,13 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 371.2/266.0: Treppe, Versatz 27.7 px
   - 305.5/218.0: Treppe, Versatz 83.2 px
 - **region** GT: 6 → 7
-  - 1510.4/717.9: Treppe, Versatz 23.3 px
-  - 1758.3/-180.6: Treppe, Versatz 69.8 px
-  - 1773.4/113.2: Treppe, Versatz 11.6 px
-  - 1702.8/158.0: Treppe, Versatz 34.9 px
-  - 1712.9/-25.8: Treppe, Versatz 11.6 px
-  - 3085.1/-170.8: Treppe, Versatz 82.1 px
-  - 3090.9/-160.8: Treppe, Versatz 82.1 px
+  - 1509.9/718.2: Treppe, Versatz 23.3 px
+  - 1757.8/-180.4: Treppe, Versatz 69.8 px
+  - 1772.9/113.4: Treppe, Versatz 11.6 px
+  - 1702.3/158.2: Treppe, Versatz 34.9 px
+  - 1712.4/-25.6: Treppe, Versatz 11.6 px
+  - 3084.6/-170.6: Treppe, Versatz 82.1 px
+  - 3090.4/-160.4: Treppe, Versatz 82.1 px
 - **region_killwangen** GS: 0 → 4
   - 25.4/-121.1: Gleise kreuzen sich (61°) ohne DKW, Kreuzung oder Niveautrennung
   - 507.5/311.0: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
