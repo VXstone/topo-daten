@@ -1,11 +1,12 @@
 {
  "ausgang": {
-  "unruhe": 57,
+  "unruhe": 73,
   "kennzahlen": {
    "lage_L4": 1,
    "lage_L3": 1,
    "regel_G2": 2,
-   "regel_G8": 1
+   "regel_G8": 1,
+   "ruhe_ecken": 4
   }
  },
  "ergebnis": {
@@ -30,12 +31,13 @@
     "Sagliains": -30,
     "Sasslatsch": 105
    },
-   "unruhe": 57,
+   "unruhe": 73,
    "kennzahlen": {
     "lage_L4": 1,
     "lage_L3": 1,
     "regel_G2": 2,
-    "regel_G8": 1
+    "regel_G8": 1,
+    "ruhe_ecken": 4
    }
   },
   {
@@ -58,12 +60,13 @@
    "drehung": {
     "Klosters Platz": 30
    },
-   "unruhe": 61,
+   "unruhe": 77,
    "kennzahlen": {
     "lage_L4": 1,
     "lage_L3": 1,
     "regel_G2": 4,
-    "regel_G8": 1
+    "regel_G8": 1,
+    "ruhe_ecken": 4
    }
   },
   {
@@ -133,15 +136,15 @@
    "drehung": {
     "Klosters Platz": -90
    },
-   "unruhe": 879,
+   "unruhe": 897,
    "kennzahlen": {
     "topo_T6": 2,
     "lage_L2": 68,
     "lage_L4": 2,
     "lage_L3a": 8,
-    "regel_G2": 4,
+    "regel_G2": 5,
     "regel_G8": 1,
-    "ruhe_ecken": 7
+    "ruhe_ecken": 11
    }
   },
   {
@@ -323,15 +326,15 @@
    "drehung": {
     "Sasslatsch": 15
    },
-   "unruhe": 101,
+   "unruhe": 105,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L3a": 3,
     "lage_L3": 1,
     "regel_G2": 2,
     "regel_G8": 1,
-    "ruhe_treppen": 2,
-    "ruhe_ecken": 2
+    "ruhe_ecken": 3,
+    "ruhe_treppen": 2
    }
   }
  ]
