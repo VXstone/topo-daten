@@ -300,7 +300,7 @@ def _strang_aus_osm():
     for e in edges:
         a_, b_ = anchor.get((id(e), e["a"])), anchor.get((id(e), e["b"]))
         if not a_ or not b_ or not nodes[e["a"]]["inset"] or not nodes[e["b"]]["inset"]: continue
-        if len({len(d_[x]) for d_ in (a_, b_) for x in ("pts", "port_way")}) > 1 or len(a_["pts"]) < 3: continue
+        if len({len(d_.get(x, [])) for d_ in (a_, b_) for x in ("pts", "port_way")}) > 1 or len(a_["pts"]) < 3: continue
         if any(x is not None for d_ in (a_, b_) for x in d_.get("strang", [])) or None in a_.get("port_way", [None]) + b_.get("port_way", [None]): continue
         faelle.append((e, a_, b_))
     f_ = L0.get("osm", "region.json")

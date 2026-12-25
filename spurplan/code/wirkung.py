@@ -38,7 +38,7 @@ UMFANG = [  # (Muster am Anfang des Segments, Spalten, Teil?)  – längere zuer
     (r"lr\b|linien-regionen", ["LB", "LR"], False),
     (r"o\b|olten", ["OB", "OR"], False),
     (r"ne\b|neuch", ["NB", "NR"], False),
-    (r"mob\b|vereina\b|szu\b", ["LB", "LR"], True),
+    (r"mob\b|vereina\b|szu\b|killwangen\b", ["LB", "LR"], True),
     (r"stummel", ALLE, True),
     (r"regionalstrecke|strecke", REG, True),
     (r"bahnhofplan|bahnhof\b", BF, True),

@@ -393,10 +393,10 @@ def pruefen(svg, netze, osm, key=""):
 
 def netze_fuer(key, svg, netz_dir):
     """data-st -> Netzmodell; Region SZU/MOB/Vereina: Präfix <region>__, Werkstatt-Regionen ohne Präfix"""
-    pref = {"region_szu": "szu__", "region_mob": "mob__", "region_vereina": "vereina__"}.get(os.path.basename(key), "")
+    pref = {"region_szu": "szu__", "region_mob": "mob__", "region_vereina": "vereina__", "region_killwangen": "killwangen__"}.get(os.path.basename(key), "")
     out = {}
     for st in set(re.findall(r'<g data-st="([^"]+)"', svg)):
-        for k in (pref + st, st, pref + st + "_regional", "szu__" + st, "mob__" + st, "vereina__" + st):
+        for k in (pref + st, st, pref + st + "_regional", "szu__" + st, "mob__" + st, "vereina__" + st, "killwangen__" + st):
             for f in (k + "_netz.json", k + ".json"):
                 p = os.path.join(netz_dir, f)
                 if os.path.exists(p):

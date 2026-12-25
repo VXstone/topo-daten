@@ -201,12 +201,36 @@ def _durchgehend(ln, r, s_, pt):
     return ln, s_
 
 
+GX = nx.Graph()                                                       # alle Gleise samt Weichenverbindungen
+for w in D:
+    if w["type"] == "way" and w["tags"].get("railway") == "rail":
+        for n_, g_ in zip(w["nodes"], w["geometry"]): P.setdefault(n_, xy(g_["lat"], g_["lon"]))
+        for a_, b_ in zip(w["nodes"], w["nodes"][1:]):
+            if a_ != b_: GX.add_edge(a_, b_, way=w["id"], l=math.dist(P[a_], P[b_]))
 for n in nodes:
     if n["kind"] != "station" or n["id"] not in used: continue
     pt = Point(n["x"], n["y"])
-    r = K.get("achse_linie", {}).get(n["name"]) or min(SP, key=lambda r_: SP[r_].distance(pt))
+    # Liegen mehrere Linien am Bahnhof (≤ 60 m), folgt die Achse der mehrgleisigen (RG2 25.12.2026, Wettingen: die zweigleisige 710
+    # läuft beidseits weiter, die einspurige 703 lag 5 m näher am Stationsknoten und bog die 710 zum seitlichen Abgang; REGELN 1.27)
+    # Nur Linien, die am Bahnhof mit dem nächsten Gleis verbunden sind (Baden Oberstadt: die 710 kreuzt nur, Brücke)
+    _r0 = min(SP, key=lambda r_: SP[r_].distance(pt)); _k0 = [k_ for k_ in GX if math.dist(P[k_], (pt.x, pt.y)) <= 80 and any(wref.get(GX[k_][m_]["way"]) == _r0 for m_ in GX[k_])]
+    _err = nx.multi_source_dijkstra_path_length(GX, set(_k0), cutoff=800, weight="l") if _k0 else {}
+    _verb = {wref.get(GX[k_][m_]["way"]) for k_ in _err for m_ in GX[k_]} | {_r0}
+    _nah = [r_ for r_ in SP if SP[r_].distance(pt) <= 60 and r_ in _verb]
+    def _mehrgleisig(r_):
+        l_ = SP[r_]; s0_ = l_.project(pt)
+        q_ = [max(s0_ - 800, 30), min(s0_ + 800, l_.length - 30)]      # höchstens bis zum Datenrand, mindestens 300 m vom Bahnhof
+        return all(abs(x_ - s0_) >= 300 and tracks_at(l_, x_, ref=r_) >= 2 for x_ in q_)
+    r = K.get("achse_linie", {}).get(n["name"]) or min(_nah or SP, key=lambda r_: (not _mehrgleisig(r_) if len(_nah) > 1 else 0, SP[r_].distance(pt)))
     ln = SP[r]; s_ = ln.project(pt)
     ln, s_ = _durchgehend(ln, r, s_, pt)
     sub = substring(ln, max(s_ - 3000, 0), min(s_ + 3000, ln.length))
-    json.dump(dict(ref=r, coords=[to_ll(x, y) for x, y in sub.coords]), open(slug(n["name"]) + "_axis.json", "w"))
+    # Achse der mehrgleisigen Linie neben einer anderen: nur an deren Gleise anschmiegen (spurplan_schema Regel 26)
+    # (auch wenn die andere Linie erst am Bahnhofskopf abzweigt und dort ≥ 100 m dicht daneben läuft: Mägenwil West, 646)
+    def _neben(x):
+        return SP[x].intersection(SP[r].buffer(12)).length >= 100 and SP[x].intersection(SP[r].buffer(12)).distance(pt) <= 700
+    # Knickt die Strecke am Bahnhof (REGELN 2.15, knick_abgaenge.json: Giesshübel 712), bleibt das Anschmiegen an alle Gleise
+    _kn = {k_["bahnhof"] for k_ in (json.load(open("knick_abgaenge.json")) if os.path.exists("knick_abgaenge.json") else [])}
+    _mg = {"nur_linie": True} if slug(n["name"]) not in _kn and _mehrgleisig(r) and any(x != r and not _mehrgleisig(x) and (x in _nah or _neben(x)) for x in SP) else {}
+    json.dump(dict(**_mg, ref=r, coords=[to_ll(x, y) for x, y in sub.coords]), open(slug(n["name"]) + "_axis.json", "w"))
 

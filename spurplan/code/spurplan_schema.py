@@ -731,7 +731,7 @@ path = path[::-1]
 R = np.array([P[n] for n in path[::-1]])
 # Regel 25: Achse aus der Netz-Topologie (Streckenachse durch den Bahnhof), falls vorhanden
 if os.path.exists(f"{key}_axis.json") and not CFG.get("axis_auto"):
-    _ax = json.load(open(f"{key}_axis.json"))["coords"]
+    _axj = json.load(open(f"{key}_axis.json")); _ax = _axj["coords"]
     R = np.array([xy({"lat": la, "lon": lo}) for la, lo in _ax])
     if R[0, 0] > R[-1, 0]: R = R[::-1]
     for _ in range(2):                                   # Enden um 1.5 km verlängern (Projektion ausserhalb)
@@ -758,8 +758,14 @@ def _proj_all(Q):
 # Regel 26: Topologie-Achse an das Gleisbündel anschmiegen (grobe Achse lag in Kurven bis 50 m daneben)
 if os.path.exists(f"{key}_axis.json") and not CFG.get("axis_auto") and CFG.get("axis_snap", True):
     _mn = list({n for w in ways.values() if not w["tags"].get("service") and (not CFG.get("snap_main_only") or w["tags"].get("usage") == "main")
+                and (not _axj.get("nur_linie") or w["tags"].get("ref") == _axj["ref"])      # RG2 Wettingen: 703 zweigt ab, die Achse bleibt auf der 710
                 for n in w["nodes"] if n in P})
     _Q = np.array([P[n] for n in _mn])
+    if _axj.get("nur_linie"):         # wenige Gleise: alle 10 m ein Punkt statt nur OSM-Knoten (lange Gerade ohne Knoten, Killwangen Perrons)
+        _Q = np.array([np.array(P[a_]) + (np.array(P[b_]) - np.array(P[a_])) * t_ for w in ways.values()
+                       if not w["tags"].get("service") and w["tags"].get("ref") == _axj["ref"]
+                       for a_, b_ in zip(w["nodes"], w["nodes"][1:]) if a_ in P and b_ in P
+                       for t_ in np.arange(0, 1, 10 / max(10, math.dist(P[a_], P[b_])))])
     for _it in range(3):
         _sd = _proj_all(_Q); lim = (90, 60, 40)[_it]
         _sd = _sd[np.abs(_sd[:, 1]) < lim]
@@ -936,8 +942,16 @@ def _linie_abgang():
             L_ += float(np.linalg.norm(np.subtract(P[q], P[cur]))); prev, cur = cur, q
         return np.subtract(P[cur], P[n_]), L_
     kand = []
+    # Linie, die sich vor der Strecke teilt und mit einem Way als Weichenverbindung (service=crossover, gleiche Liniennummer) einmündet:
+    # sie geht dort ab, wo beide Verbindungen zusammenlaufen (Würenlos, 704 nach Killwangen; RG2, 25.12.2026)
+    kreuz = collections.defaultdict(set); ref_ = collections.defaultdict(set)
+    for w in ways.values():
+        for a_, b_ in zip(w["nodes"], w["nodes"][1:]):
+            for q_ in (a_, b_): ref_[q_].add(w["tags"].get("ref"))
+            if w["tags"].get("service") == "crossover": kreuz[a_].add(b_); kreuz[b_].add(a_)
     for n_ in list(pxn):
-        if len(pxn[n_]) < 3 or n_ not in SD or n_ not in P: continue
+        teilt = len(pxn[n_]) == 2 and len(nb[n_]) == 3 and nb[n_] == pxn[n_] | kreuz[n_] and len(ref_[n_]) == 1 and ref_[n_] != {None}
+        if (len(pxn[n_]) < 3 and not teilt) or n_ not in SD or n_ not in P: continue
         s_, d_ = SD[n_]
         if not (CFG["s_min"] <= s_ <= CFG["s_max"] and abs(d_) <= d_lim_at(s_)): continue
         t_ = tang(s_); arme = []
@@ -955,13 +969,13 @@ def _linie_abgang():
         if os.environ.get("LADBG"): print("LA", n_, round(s_), round(d_), [(a_[0], round(a_[1]), round(a_[3])) for a_ in arme])
         # die Strecke läuft an der Weiche nach beiden Seiten weiter (zwei Arme ±15° zur Achse); sonst ist der Arm > 30° die
         # Strecke selbst im Bogen (MOB Jaman/Gstaad/Glion, Prüfung 24.11. abends)
-        _durch = [a_ for a_ in arme if a_[1] <= 15]
-        if len(_durch) < 2: continue
+        _durch = [a_ for a_ in arme if a_[1] <= (25 if teilt else 15)]
+        if len(_durch) < (1 if teilt else 2): continue
         _wref = lambda q: {ways[w2]["tags"].get("ref") for w2 in ways if passenger(ways[w2]["tags"]) and n_ in ways[w2]["nodes"] and q in ways[w2]["nodes"]} - {None}
         _rd = set().union(*[_wref(a_[0]) for a_ in _durch])
         for m_, w_, u_, L_ in arme:
             if not (grad < w_ < 180 - grad): continue
-            if _wref(m_) and _wref(m_) <= _rd: continue           # gleiche Linie wie die durchgehende Strecke: kein Abgang
+            if _wref(m_) and _wref(m_) <= _rd and not teilt: continue           # gleiche Linie wie die durchgehende Strecke: kein Abgang
             kand.append((n_, m_, w_, u_, t_))
     for n_, m_, w_, u_, t_ in kand:
         # alles hinter dem Abgang: von m_ aus erreichbar ohne n_; läuft es zum Bahnhof zurück, nur die Linie selbst
@@ -5798,7 +5812,18 @@ def _anschluss_nachfuehren():
                     if key_ in versucht: continue
                     E_ = _Pt(e_)
                     if any(math.dist(e_, f_) < 8 for f_ in _fest): continue
-                    if any(g_.distance(E_) <= 1.5 for k_, g_ in geo_.items() if k_ != (d_, j_)): continue
+                    _da = [k_ for k_, g_ in geo_.items() if k_ != (d_, j_) and g_.distance(E_) <= 1.5]
+                    if _da:
+                        # Weiche, an der die gezeichneten Gleise von derselben Seite her zusammenlaufen, das gemeinsame Gleis geht in eine
+                        # weggelassene Anlage weiter: der Pfeil steht an der Weiche (Killwangen 356909998 zum RB Limmattal; RG2, 25.12.2026)
+                        def _hier(g_):
+                            c_ = list(g_.coords); c_ = c_ if math.dist(c_[0], e_) <= 1.5 else c_[::-1]
+                            return math.dist(c_[0], e_) <= 1.5 and (c_[1][0] - c_[0][0]) * (P_[1][0] - e_[0]) > 0
+                        _wn = [n_ for n_ in kn_ if abs(xpos(n_, SD[n_][0]) - e_[0]) < 1.5 and abs(ypos(n_) - e_[1]) < 1]
+                        if _wn and all(_hier(geo_[k_]) for k_ in _da):
+                            versucht.add(key_)
+                            if _weiter_pfeil(i_, _wn[0], e_, P_, {k_: g_ for k_, g_ in geo_.items() if k_ not in _da}, (d_, j_)): getan = True; break
+                        continue
                     versucht.add(key_)
                     nk_ = sorted(kn_, key=lambda n_: abs(xpos(n_, SD[n_][0]) - e_[0]) + abs(ypos(n_) - e_[1]))[:1]
                     if not nk_: continue
@@ -7933,7 +7958,7 @@ def _u_abgang(x, y, end, dy, sg, n):
 # früher; nur wenn die Ebene bis dorthin frei ist). Abgänge derselben Strecke zur selben Seite (Bündel) steigen parallel im
 # Abstand ihrer Ebenen (Querabstand = Ebenenabstand davor). Der Warp gibt dem gekreuzten Stück Platz für alle Schrägen
 # (SIDE_KREUZ_REQ). cfg «abgang_kreuzort» (Standard an).
-SIDE_SHIFT = {}; SIDE_KREUZ = []; SIDE_KREUZ_REQ = []; SIDE_LPLUS = {}
+SIDE_SHIFT = {}; SIDE_KREUZ = []; SIDE_KREUZ_REQ = []; SIDE_LPLUS = {}; SIDE_LKREUZ = {}
 if CFG.get("abgang_kreuzort", True) and SIDE:
     try:
         from shapely.geometry import LineString as _LSk
@@ -7956,18 +7981,27 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
         _soll = {}
         for k_, (x, y, end, dy, sg, n) in enumerate(SIDE):
             if n in U_ABGANG or sg["way"] in ZEICHNEN_PORT: continue
-            dx_ = -(1 - 2 * end); g_ = _wgeo(sg["way"])
-            if g_ is None: continue
+            dx_ = -(1 - 2 * end)
+            # auch die nächsten Ways desselben Gleises auf der Ebene des Abgangs: Killwangen 698 kreuzt die 710 erst auf der Brücke
+            # hinter dem Tunnelende, gezeichnet liegt dieses Stück schon auf der Seite, von der der Abgang kommt (RG2, 25.12.2026)
+            kette_ = [sg]; m_ = sg["nodes"][0 if end else -1]
+            for _ in range(4):
+                nx_ = [s3 for s3 in segs if m_ in (s3["nodes"][0], s3["nodes"][-1]) and s3 not in kette_]
+                if len(nx_) != 1 or nx_[0]["tags"].get("ref") != sg["tags"].get("ref") \
+                        or any(q_ not in SD or abs(ypos(q_) - y) > 0.5 for q_ in (nx_[0]["nodes"][0], nx_[0]["nodes"][-1])): break
+                kette_.append(nx_[0]); m_ = nx_[0]["nodes"][0] if nx_[0]["nodes"][-1] == m_ else nx_[0]["nodes"][-1]
             x_req = x
-            for y2_, xa_, xb_, s2 in _hor:
-                if (y2_ - y) * dy < 1 or s2["way"] == sg["way"]: continue
-                if set(ways.get(s2["way"], {}).get("nodes", [])) & set(ways[sg["way"]]["nodes"]): continue
+            for (y2_, xa_, xb_, s2), s1 in ((h_, s1_) for h_ in _hor for s1_ in kette_):
+                g_ = _wgeo(s1["way"])
+                if g_ is None or (y2_ - y) * dy < 1 or s2["way"] == s1["way"]: continue
+                if set(ways.get(s2["way"], {}).get("nodes", [])) & set(ways[s1["way"]]["nodes"]): continue
                 g2_ = _wgeo(s2["way"])
                 if g2_ is None or not g_.crosses(g2_): continue
+                if s1 is not sg: SIDE_LKREUZ[k_] = max(SIDE_LKREUZ.get(k_, 0.0), abs(y2_ - y))
                 xc_ = x_req + dx_ * abs(y2_ - y) / _TANk
                 lo_, hi_ = xa_ + _mk, xb_ - _mk
-                SIDE_KREUZ.append(dict(k=k_, way=sg["way"], ueber=s2["way"], y=y2_, xa=xa_, xb=xb_,
-                                       niveau=(_lag(sg["tags"]), _lag(s2["tags"]))))
+                SIDE_KREUZ.append(dict(k=k_, way=s1["way"], ueber=s2["way"], y=y2_, xa=xa_, xb=xb_,
+                                       niveau=(_lag(s1["tags"]), _lag(s2["tags"]))))
                 if dx_ > 0 and xc_ < lo_: x_req = lo_ - abs(y2_ - y) / _TANk
                 if dx_ < 0 and xc_ > hi_: x_req = hi_ + abs(y2_ - y) / _TANk
             _soll[k_] = x_req
@@ -8076,6 +8110,8 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
             x0_, xe_ = float(m_.group(1)), float(m_.group(3))
             if abs(xe_ - x) > 1.5 or _starts: return m_.group(0)
             if m_.string[m_.end():m_.end() + 1] in ("L", "Q"): return m_.group(0)   # Gerade gehört zu einer Kurve: nicht anfassen
+            # kommt das Gerade von der Seite des Abgangs her, ist es ein anderes Gleis, das hier mündet (Killwangen 356909298): bleibt
+            if (x0_ - x) * dx_ > 2 * r_: return m_.group(0)
             if (_xe - x0_) * dx_ <= 0.5: return ""
             return f"M{x0_:.1f},{y:.1f}{m_.group(2)}H{_xe:.1f}"
         new_, k_ = pat_.subn(_cut, out[_GREEN_IDX])
@@ -8102,7 +8138,9 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
                 out[i_] = re.sub(r"M%s,%s(?:H%s)?(?=Q)" % (re.escape(f"{x:.1f}"), re.escape(f"{y:.1f}"), re.escape(f"{x:.1f}")),
                                  f"M{_mx:.1f},{_my:.1f}", out[i_])
             x, y = xf_, yf_; _fil = True
-    L = 105 + SIDE_LPLUS.get(_k_side, 0.0); x2, y2 = x - (1 - 2 * end) * L * 0.5, y + dy * L * 0.866
+    L = 105 + SIDE_LPLUS.get(_k_side, 0.0)
+    if _k_side in SIDE_LKREUZ: L = max(L, (SIDE_LKREUZ[_k_side] + 2.5 * CFG["lane_px"]) / 0.866)      # über das gekreuzte Gleis hinaus
+    x2, y2 = x - (1 - 2 * end) * L * 0.5, y + dy * L * 0.866
     PORTS.append(dict(kind="side", x=x, y=y, dx=-(1 - 2 * end), dy=dy, ref=exit_ref(sg), town=exit_town(sg, n),
                       bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"], **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
     if not ARGS.bare:
@@ -8351,6 +8389,19 @@ def _t4_auto():
                       if _osm_ls(wa_).crosses(_osm_ls(wb_)): return la_, lb_
                   except Exception: pass
           return va_, vb_
+      _kurz = collections.defaultdict(set)           # Knoten -> kurze Verbindungen (Ways ohne Gleisnummer bis 80 m)
+      for w_, z_ in ways.items():
+          q_ = [P[n_] for n_ in z_["nodes"] if n_ in P]
+          if z_["tags"].get("service") and sum(math.dist(a_, b_) for a_, b_ in zip(q_, q_[1:])) <= 80:
+              for n_ in z_["nodes"]: _kurz[n_].add(w_)
+      def _weichenstrasse(wa_, wb_):
+          """Hängt die Weichenverbindung wa_ (service=crossover) über höchstens sechs kurze Verbindungen an wb_, ohne es in OSM zu kreuzen?"""
+          if ways[wa_]["tags"].get("service") != "crossover" or _osm_ls(wa_).crosses(_osm_ls(wb_)): return False
+          da_ = {wa_}; ziel_ = set(ways[wb_]["nodes"])
+          for _ in range(6):
+              da_ |= {w_ for v_ in da_ for n_ in ways[v_]["nodes"] for w_ in _kurz.get(n_, ())}
+              if any(ziel_ & set(ways[v_]["nodes"]) for v_ in da_): return True
+          return False
       _gesehen = set(); _TW_AUTO = {}
       for i_ in range(len(_pl)):
           sa_, la_ = _pl[i_]
@@ -8360,6 +8411,9 @@ def _t4_auto():
               wa_, wb_ = ways[sa_["way"]], ways[sb_["way"]]
               if set(wa_["nodes"]) & set(wb_["nodes"]): continue
               if not la_.crosses(lb_): continue
+              # Weichenstrasse, die in OSM über Weichen am andern Gleis hängt, ohne es zu kreuzen: eine Weiche, keine Brücke (Wettingen
+              # West: die Weichen liegen auf der Limmatbrücke, nur das erste Stück der Weichenstrasse trägt bridge=yes; RG2, 25.12.2026)
+              if _weichenstrasse(sa_["way"], sb_["way"]) or _weichenstrasse(sb_["way"], sa_["way"]): continue
               X_ = la_.intersection(lb_)
               for q_ in getattr(X_, "geoms", [X_]):
                   if q_.geom_type != "Point": continue

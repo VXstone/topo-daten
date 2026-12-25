@@ -26,7 +26,7 @@ ap.add_argument("--regel", action="store_true"); ap.add_argument("--messen", act
 A = ap.parse_args()
 OHNE = {r for r in A.ohne.split(",") if r}
 KEYS = {f[:-4] for f in os.listdir(A.plaene) if f.endswith(".svg")}
-PRAEFIX = {"region_mob": "mob__", "region_vereina": "vereina__", "region": "", "region_ne": ""}
+PRAEFIX = {"region_mob": "mob__", "region_vereina": "vereina__", "region_killwangen": "killwangen__", "region": "", "region_ne": ""}
 
 
 def netz_knoten(key):

@@ -10,6 +10,9 @@ Konfig (Beispiel spurplan/regionen/mob/region.json):
   normalspur      {"Bahnhof": m} – Normalspur nur in diesem Umkreis (Spurplan dort mit --hauptgleise)
   radius          Standard-Ausschnitt je Betriebspunkt (m), "radius_je" {Bahnhof: m}
   integriert      {"Halt": "Bahnhof"} – kein eigener Plan, liegt im Spurplan des Bahnhofs (R14)
+  perimeter       [[lat, lon], …] – Vieleck der Region (REGELN 4.10): Gleise werden an seinem Rand geschnitten (offenes Ende =
+                  Abgang), alles ausserhalb fehlt; ohne Angabe gilt nur bbox
+  betriebspunkte  {"Name": [lat, lon]} – SBB-Betriebspunkte (atlas), die in OSM keinen benannten Knoten haben (REGELN 3.4)
   weg_namen       Teilstrings von Stationsnamen, die nicht gezeichnet werden (z. B. "(funi)")
 
 Schmalspur wird für die Skripte als railway=rail / gauge=1435 geführt, die echte Spurweite steht im Tag "spur"
@@ -47,6 +50,8 @@ stations = {e["tags"]["name"]: e for e in nodes if e.get("tags", {}).get("railwa
 
 _DEG_D = collections.Counter(n for e in D if e["type"] == "way" and e.get("tags", {}).get("railway") not in (None, "platform")
                              for n in e["nodes"])     # Knotengrad in den vollständigen Daten (Gleisenden)
+# Ausstellungsstück ohne Anschluss (railway:preserved, kein Knoten mit einem andern Gleis gemeinsam: Otelfingen, 5 m): nicht zeichnen (REGELN 3.6)
+ways = [w for w in ways if not (w.get("tags", {}).get("railway:preserved") == "yes" and w["tags"].get("service") and all(_DEG_D[n] == 1 for n in w["nodes"]))]
 RAND = {}        # künstlicher Randknoten -> (innerer Knoten, äusserer Knoten), für die Fernpunkte
 def kreis_runs(w, c, R, innen=None):
     """Teilstücke eines Ways im Kreis R um c (oder im Bereich innen(p)). Am Rand wird ein Punkt eingefügt (29.10.2026,
@@ -98,6 +103,23 @@ def kreis(w, name, R):
         v["nodes"] = [n for n, _ in r]; v["geometry"] = [g for _, g in r]; out.append(v)
     return out
 
+# Perimeter = Vieleck (REGELN 4.10, RG2 25.12.2026 Region Killwangen: RBL und Brugg liegen im Rahmen, gehören aber nicht dazu).
+# Geschnitten wird wie am Kreis eines Astes: künstlicher Randknoten, der die Richtung nach aussen kennt (RAND).
+if K.get("perimeter"):
+    from shapely.geometry import Polygon
+    from shapely.prepared import prep
+    _pp = prep(Polygon([xy(dict(lat=a, lon=b)) for a, b in K["perimeter"]])); _pin = lambda p_: _pp.contains(Point(p_))
+    _wn = []
+    for w in ways:
+        if all(_pin(xy(g)) for g in w["geometry"]): _wn.append(w); continue
+        for k, r in enumerate(kreis_runs(w, None, None, _pin)):
+            v = dict(w); v["id"] = w["id"] if k == 0 else w["id"] * 100 + k
+            v["nodes"] = [n for n, _ in r]; v["geometry"] = [g for _, g in r]; _wn.append(v)
+    ways = _wn; nodes = [e for e in nodes if _pin(xy(e))]
+    stations = {n_: e for n_, e in stations.items() if _pin(xy(e))}
+# SBB-Betriebspunkte ohne OSM-Knoten (REGELN 3.4), Ortswissen aus atlas
+for i_, (n_, (la_, lo_)) in enumerate(K.get("betriebspunkte", {}).items()):
+    nodes.append(dict(type="node", id=-(1001 + i_), lat=la_, lon=lo_, tags=dict(railway="junction", name=n_)))
 keep = []
 LIN, BET = set(K["linien"]), set(K.get("betreiber", []))
 # Spurweite der Linien aus den Linien selbst (18.11.2026, Testregion SZU: Normalspur-Linien 712/713/727 fielen weg, weil
@@ -268,8 +290,26 @@ _npos = {n: xy(g) for w in out_w if w["tags"].get("railway") == "rail" for n, g 
 _verzw = [n for n in _npos if _dg_all[n] >= 3 or ntag_.get(n, {}).get("railway") == "switch"]
 _KERN = {i_: [c_] for i_, c_, R_ in _KR}
 _ZU = {}
+# Weiche nur zum Betriebspunkt, den sie auf dem Gleis ohne grossen Umweg erreicht (RG2 25.12.2026, Baden Oberstadt kreuzt die 710
+# nur; ≤ 5 × Luftlinie, mindestens 1500 m; gleich in straenge.py «_erreichbar», REGELN 3.2)
+import networkx as _nx0
+_GA0 = _nx0.Graph()
+for w in out_w:
+    if w["tags"].get("railway") == "rail":
+        for a_, b_ in zip(w["nodes"], w["nodes"][1:]):
+            if a_ != b_: _GA0.add_edge(a_, b_, l=math.dist(_npos[a_], _npos[b_]))
+_GWEG = {}
+def _erreichbar(n, c, luft):
+    if c not in _GWEG:
+        n0 = min(_GA0, key=lambda m: math.dist(_npos[m], c))      # eigene Gleise: vom nächsten aus
+        nah_ = {m for m in _nx0.single_source_dijkstra_path_length(_GA0, n0, cutoff=800, weight="l") if math.dist(_npos[m], c) < 80} | {n0}
+        _GWEG[c] = _nx0.multi_source_dijkstra_path_length(_GA0, nah_, cutoff=8000, weight="l") if math.dist(_npos[n0], c) < 80 else None
+    return _GWEG[c] is None or _GWEG[c].get(n, 0) <= max(1500, 5 * luft)      # nicht verbunden (andere Spur): kein Urteil
 for n in _verzw:
-    _cov = [(math.dist(_npos[n], c_), i_) for i_, c_, R_ in _KR if math.dist(_npos[n], c_) <= R_]
+    _cov = [(math.dist(_npos[n], c_), i_, c_) for i_, c_, R_ in _KR if math.dist(_npos[n], c_) <= R_]
+    _ce = [x for x in _cov if _erreichbar(n, x[2], x[0])]
+    if _ce and min(_ce)[0] <= 1.6 * min(_cov)[0]: _cov = _ce       # nur, wenn der andere Betriebspunkt fast gleich nah liegt
+    _cov = [x[:2] for x in _cov]
     if _cov: _ZU[n] = min(_cov)
 # Kreuzungsgleis (5.11.2026, Belmont – Châtelard): Nebengleis bis «kreuzungsgleis_m» (600 m) mit beiden Enden auf demselben
 # Streckengleis - beide Weichen zum Betriebspunkt des näheren Endes (sonst schneidet die Bereichsgrenze das Gleis)
@@ -314,7 +354,9 @@ def _dk(p_, i_): return float(_np.min(_np.hypot(*(_KERN[i_] - _np.array(p_, floa
 def _bereich(sid, c, R):
     eigen = [(c1, R1) for i1, c1, R1 in _KR if i1 == sid] or [(c, R)]
     andere = [(i2, c2, R2) for i2, c2, R2 in _KR if i2 != sid and any(math.dist(c1, c2) < R1 + R2 + 200 for c1, R1 in eigen)]
-    drin = lambda p_: any(math.dist(p_, c1) <= R1 for c1, R1 in eigen)
+    # Knotenplan: zwischen zwei Mitgliedern bleibt nichts weg (RG2, Heitersberglinie Ost – Killwangen West: 15 m Lücke zwischen den Kreisen)
+    _zw = [LineString([c1, c2]).buffer(150) for i_, (c1, R1) in enumerate(eigen) for c2, R2 in eigen[i_ + 1:] if R1 + R2 < math.dist(c1, c2) + 300 and math.dist(c1, c2) <= 1200]
+    drin = lambda p_: any(math.dist(p_, c1) <= R1 for c1, R1 in eigen) or any(z_.contains(Point(p_)) for z_ in _zw)
     if not _VOR or not andere: return drin
     return lambda p_: drin(p_) and all(_dk(p_, sid) <= _dk(p_, i2) + _VTOL for i2, c2, R2 in andere if math.dist(p_, c2) <= R2)
 for st in betr:

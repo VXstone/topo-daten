@@ -150,7 +150,7 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
         # nicht als «gleiche Linie» (REGELN 4.15, RG1)
         refs = set(routes[k]["first" if routes[k]["a"] == n else "last"].get("refs", []))
         if refs and a_: refs = set(a_.get("refs", [])) or refs
-        return dict(g=g, s=s, refs={str(x) for x in refs if x})
+        return dict(g=g, s=s, refs={str(x) for x in refs if x}, gl=len(a_["pts"]) if a_ else 0)
     paar = {}                                     # (ci, j) -> (ci2, j2)
     for n in hubs:
         if n in inner or nodes[n]["kind"] == "exit": continue
@@ -166,6 +166,8 @@ def achsen(nodes, MAJOR, routes, anchor, chains, inner, hubs, geo, fix, P):
                     if i1["s"] * i2["s"] != -1 or w < PMIN: continue
                 elif w < JMIN: continue
                 sc = (1.0 if i1["refs"] & i2["refs"] else 0.0) + w / 180.0
+                # zwei Linien laufen fast gleich gerade durch (bis 20°): die mehrgleisige ist die Achse (Wettingen: 710 vor 703, RG2)
+                if min(i1["gl"], i2["gl"]) >= 2: sc += 20 / 180.0
                 if best is None or sc > best[0]: best = (sc, e1, e2)
         if best: paar[best[1]] = best[2]; paar[best[2]] = best[1]
         if os.environ.get("ACHSDBG"):

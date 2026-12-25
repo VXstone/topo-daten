@@ -52,7 +52,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 WUNSCH = tuple(wuensche.GEWICHT)        # T7, W53, W55, W56 (REGELN 5)
 _RT = {"region": "spurplan/werkstatt/olten/olten_region_topologie.json", "region_ne": "spurplan/werkstatt/ne/ne_region_topologie.json",
-       "region_mob": "ergebnisse/region_mob/mob_region_topologie.json", "region_vereina": "ergebnisse/region_vereina/vereina_region_topologie.json"}
+       "region_mob": "ergebnisse/region_mob/mob_region_topologie.json", "region_vereina": "ergebnisse/region_vereina/vereina_region_topologie.json",
+       "region_killwangen": "ergebnisse/region_killwangen/killwangen_region_topologie.json"}
 TOPO = ("G5", "G6", "G7", "G8", "VA1", "VA2", "VB1", "VB2", "VC1", "VD1", "VD2", "GS", "GG")   # V*: OSM-Abgleich (V1, 12.11.), GS/GG: G0
 
 

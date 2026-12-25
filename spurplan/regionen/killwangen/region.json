@@ -1,0 +1,203 @@
+{
+ "_zweck": "Region Killwangen (RG2, Daniel 23.12.2026; Umfang wie P0T2 vom 9.12.2026 «So rechnen»): Turgi – Baden – Wettingen – Killwangen, Mägenwil – Heitersberg – Killwangen, Gruemet – Baden Oberstadt – Wettingen, Wettingen – Würenlos – Otelfingen, Würenlos – Killwangen. RB Limmattal nicht (Daniel 8.12.), Planrand östlich von Killwangen-Spreitenbach. Normaler Kern, kein Override.",
+ "titel": "Region Killwangen (Turgi – Baden – Limmattal – Mägenwil)",
+ "bbox": [
+  47.4095,
+  8.222,
+  47.498,
+  8.396
+ ],
+ "perimeter": [
+  [
+   47.4965,
+   8.2435
+  ],
+  [
+   47.4965,
+   8.27
+  ],
+  [
+   47.482,
+   8.32
+  ],
+  [
+   47.464,
+   8.34
+  ],
+  [
+   47.459,
+   8.3935
+  ],
+  [
+   47.449,
+   8.3935
+  ],
+  [
+   47.44,
+   8.37
+  ],
+  [
+   47.43265,
+   8.36105
+  ],
+  [
+   47.42935,
+   8.35735
+  ],
+  [
+   47.4295,
+   8.33
+  ],
+  [
+   47.4095,
+   8.25
+  ],
+  [
+   47.4095,
+   8.2262
+  ],
+  [
+   47.417,
+   8.2262
+  ],
+  [
+   47.44,
+   8.255
+  ],
+  [
+   47.486,
+   8.2435
+  ]
+ ],
+ "linien": [
+  "710",
+  "650",
+  "703",
+  "704",
+  "698",
+  "702",
+  "646"
+ ],
+ "betreiber": [
+  "SBB"
+ ],
+ "betriebspunkte": {
+  "Langacher": [
+   47.4375,
+   8.3331
+  ],
+  "Heitersberglinie Ost": [
+   47.43806,
+   8.33764
+  ],
+  "Killwangen West": [
+   47.43529,
+   8.34965
+  ],
+  "Gruemet": [
+   47.42681,
+   8.26869
+  ],
+  "Dättwil": [
+   47.44968,
+   8.29093
+  ]
+ },
+ "radius": 700,
+ "radius_je": {
+  "Turgi": 1000,
+  "Killwangen-Spreitenbach": 900,
+  "Mägenwil": 1400
+ },
+ "name": "killwangen_region",
+ "override_standard": {
+  "cfg": {
+   "sw_search_m": 350,
+   "min_half_window_m": 150,
+   "s_pad": 60,
+   "lt_dist_w": 2.0,
+   "margin_x": 230,
+   "towns": {
+    "Brugg AG": [
+     47.4808,
+     8.2087
+    ],
+    "Koblenz": [
+     47.6006,
+     8.2266
+    ],
+    "Lenzburg": [
+     47.3909,
+     8.1699
+    ],
+    "Birr": [
+     47.4365,
+     8.2175
+    ],
+    "Dietikon": [
+     47.4058,
+     8.4049
+    ],
+    "Buchs-Dällikon": [
+     47.4581,
+     8.437
+    ],
+    "Turgi": [
+     47.4921,
+     8.2529
+    ],
+    "Baden": [
+     47.4764,
+     8.3078
+    ],
+    "Baden Oberstadt": [
+     47.4697,
+     8.3044
+    ],
+    "Wettingen": [
+     47.4597,
+     8.3161
+    ],
+    "Killwangen-Spreitenbach": [
+     47.4333,
+     8.3541
+    ],
+    "Mägenwil": [
+     47.4145,
+     8.2352
+    ],
+    "Mellingen Heitersberg": [
+     47.4281,
+     8.2759
+    ],
+    "Würenlos": [
+     47.4457,
+     8.3578
+    ],
+    "Otelfingen": [
+     47.455,
+     8.3883
+    ]
+   }
+  }
+ },
+ "lage": {
+  "auto": {
+   "c0": 30,
+   "c1": 32,
+   "p": 0.6,
+   "gap": 58,
+   "wg": 0.01
+  },
+  "osm": "region.json",
+  "cfg": {
+   "cover_m": 200,
+   "merge_station_m": 300,
+   "merge_junction_m": 200
+  }
+ },
+ "integriert": {
+  "Mägenwil West (Abzw)": "Mägenwil"
+ },
+ "weiche_bp_m": 1400
+}

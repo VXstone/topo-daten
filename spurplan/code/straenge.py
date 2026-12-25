@@ -59,6 +59,17 @@ for k, v in BP.items():
 def kreuzung(n):
     """Kreuzung ohne Weiche: zwei Gleise teilen einen Knoten, ohne verbunden zu sein."""
     return ntag.get(n, {}).get("railway") in ("railway_crossing", "crossing") and ntag.get(n, {}).get("railway") != "switch"
+# Weiche einer Strecke, die den Betriebspunkt nur kreuzt (RG2 25.12.2026, Baden Oberstadt: die 710 läuft unter der 703 durch, ihre
+# Weichen am Südkopf von Baden liegen näher bei Baden Oberstadt, sind von dort aber erst über Wettingen erreichbar): eine Weiche
+# gehört nur zu einem Betriebspunkt, den sie auf dem Gleis ohne grossen Umweg erreicht (≤ 5 × Luftlinie, mindestens 1500 m), wenn ein anderer fast gleich nah liegt (≤ 1,6 ×;
+# gleich in region_vorbereiten.py, REGELN 3.2)
+_GWEG = {}
+def _erreichbar(n, k, luft):
+    if k not in _GWEG:
+        _l = lambda u, v, d: math.dist(P[u], P[v]); n0 = min(GA, key=lambda m: math.dist(P[m], BPX[k]))      # eigene Gleise: vom nächsten aus
+        nah_ = {m for m in nx.single_source_dijkstra_path_length(GA, n0, cutoff=800, weight=_l) if math.dist(P[m], BPX[k]) < 80} | {n0}
+        _GWEG[k] = nx.multi_source_dijkstra_path_length(GA, nah_, cutoff=8000, weight=_l) if math.dist(P[n0], BPX[k]) < 80 else None
+    return _GWEG[k] is None or _GWEG[k].get(n, 0) <= max(1500, 5 * luft)      # nicht verbunden (andere Spur): kein Urteil
 ANKER = {}                                                           # Knoten -> Betriebspunkt
 for n in GM:
     if kreuzung(n): continue
@@ -67,6 +78,8 @@ for n in GM:
     # (Selfranga, Sagliains Nord: zweites Streckengleis nur über Weichenverbindungen angeschlossen)
     if not (GA.degree(n) >= 3 or (GM.degree(n) == 1 and GA.degree(n) >= 2)): continue
     cov = [(math.dist(P[n], c), k) for k, c in BPX.items() if math.dist(P[n], c) <= BP[k].get("radius", 700)]
+    _ce = [x for x in cov if _erreichbar(n, x[1], x[0])]
+    if _ce and min(_ce)[0] <= 1.6 * min(cov)[0]: cov = _ce          # nur, wenn der andere Betriebspunkt fast gleich nah liegt
     if cov: ANKER[n] = min(cov)[1]
     elif GM.degree(n) >= 3: ANKER[n] = f"_abzweig_{n}"               # Abzweig zweier Strecken ohne Betriebspunkt (Befund S0)
 # Kreuzungsgleis auf freier Strecke (5.11.2026, Belmont – Châtelard: Nebengleis 250 m, beide Enden Weichen auf der
@@ -126,6 +139,7 @@ for w in RAIL:
 from shapely.geometry import LineString as _LS, Point as _Pt
 for e in D:
     if e["type"] != "way" or not (e["tags"].get("railway") == "platform" or e["tags"].get("public_transport") == "platform"): continue
+    if e["tags"].get("railway") != "platform" and e["tags"].get("bus") == "yes" and e["tags"].get("train") != "yes": continue   # Buskante neben der Strecke (Baden Lindenplatz, RG2)
     pts = [xy(g["lat"], g["lon"]) for g in e.get("geometry", [])]
     if len(pts) < 2: continue
     pl = _LS(pts); cx, cy = pl.centroid.x, pl.centroid.y
@@ -307,9 +321,15 @@ def _knick_zwischen(a, b):
     «knoten_knick»: Standard aus (24.11., T-SZU2: Regionalplan SZU bekäme 6 × 90° an der Sihltal-Verbindung, G0 GW)."""
     if not K.get("knoten_knick", True): return None
     import numpy as _np
+    _lw = lambda u, v, d: math.dist(P[u], P[v])
     try:
         na = min(GM.nodes, key=lambda n: math.dist(P[n], BPX[a])); nb = min(GM.nodes, key=lambda n: math.dist(P[n], BPX[b]))
-        pth = nx.shortest_path(GM, na, nb, weight=lambda u, v, d: math.dist(P[u], P[v]))
+        pth = nx.shortest_path(GM, na, nb, weight=_lw)
+        # RG2 (25.12.2026, Killwangen, Baden): die nächsten Gleise der zwei Betriebspunkte hängen nur über eine
+        # Spitzkehre zusammen – dann den Strang zwischen ihnen selbst ansehen, die Kehre ist kein Knick
+        _spitz = any((P[v][0] - P[u][0]) * (P[w][0] - P[v][0]) + (P[v][1] - P[u][1]) * (P[w][1] - P[v][1]) < 0 for u, v, w in zip(pth, pth[1:], pth[2:]))
+        if _spitz:
+            pth = STR[min(STRECKE[(a, b)] if (a, b) in STRECKE else STRECKE[(b, a)], key=lambda i: STR[i]["laenge"])]["knoten"]
     except Exception: return None
     Q = _np.array([P[n] for n in pth], float)
     if len(Q) < 3: return None

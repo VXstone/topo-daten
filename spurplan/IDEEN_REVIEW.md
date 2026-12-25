@@ -155,6 +155,9 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Bahnhofplans Solothurn reicht über Solothurn West hinaus. (c) Oensingen: Gl. 1 – Linie 412 läuft in OSM über yard-Gleise, darum
   dünn (REGELN 1.21). (d) Meterspur in Biel, Oensingen und Niederbipp fehlt. (e) Lengnau – Grenchen Süd: kleiner Versatz an der
   Kreuzung mit der 232, weil Grenchen die Gleise zwei Ebenen auseinander zeichnet.
+- **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
+  114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
+  Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
