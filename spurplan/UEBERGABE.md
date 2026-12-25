@@ -341,7 +341,7 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 25.12.2026 – Pins Runde 2, Depot Giesshübel ganz gezeichnet (Entscheid Daniel 25.12. 14:36, Freigabe 25.12. 21:47, noch nicht auf der Seite)
+### 25.12.2026 – Pins Runde 2, Depot Giesshübel ganz gezeichnet (Entscheid Daniel 25.12. 14:36, Freigabe 25.12. 21:47, Seite v247, main d7a5a910, ergebnisse 5e9e6237)
 Pins hlj0, cq70, gedh, hyhv, cq8y. Regeln dazu: REGELN 1.4, 2.4, 2.5, 3.6 und Abschnitt 6 «Schalter je Ort». Es ändern sich nur Zürich Giesshübel und der Regionalplan SZU.
 Falle: `d_lim` 160 lässt die Linie 713 schräg abgehen, die Lagesuche dreht dann Selnau; mit 180 bleibt sie waagrecht.
 Urteil lokal gegen v245: neu falsch 0 in SZU, SP2 region_szu GQ 3→4 (Fächer). Alle 165 anderen Bahnhöfe gleich.
