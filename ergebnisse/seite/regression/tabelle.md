@@ -1,7 +1,8 @@
-31 Pläne, 8 geändert: 3 vermutlich besser, 4 gleichwertig, 1 schlechter?
+31 Pläne, 9 geändert: 1 Topologie offen, 3 vermutlich besser, 4 gleichwertig, 1 schlechter?
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
+| region_ne | Region | veröffentlicht | 1 | Topologie offen: 11 | Zahlen: gleichwertig | GS 1 · **GG 11 (Basis 2)** · GQ 1 · **GP 1 (Basis 0)** · **GW 1 (Basis 0)** · **GT 1 (Basis 0)** · GE 2 | **HT6 2 (Basis 0)** · **HT7 2 (Basis 1)** | 2026-12-25T06:10 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 6 | schlechter? | T7 1→2 (Wunsch-Summe +8) | GQ 1 | **HT5 2 (Basis 0)** | 2026-12-24T13:40 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 10 | gleichwertig |  | GG 1 | HT1 1 | 2026-12-24T13:40 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-08 | 2 | gleichwertig |  | GG 1 · GT 1 | 0 | 2026-12-24T13:40 |

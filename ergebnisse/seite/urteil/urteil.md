@@ -1,11 +1,14 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 58 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)
+Topologie offen 58 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 4 (SP1 aarau, SP1 region, SP1 region_ne, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
+| SP1 | aarau | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP1 | region | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP1 | region_ne | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
 

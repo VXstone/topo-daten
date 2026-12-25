@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 58 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 58 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 4 (SP1 aarau, SP1 region, SP1 region_ne, SP3 olten)",
  "seit": "169d119d",
  "geeicht": [
   "GE",
@@ -53,7 +53,7 @@
  },
  "abgenommen": {},
  "plan_geaendert": {
-  "aarau": false,
+  "aarau": true,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -67,10 +67,10 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
+  "region": true,
   "region_killwangen": false,
   "region_mob": false,
-  "region_ne": false,
+  "region_ne": true,
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
@@ -88,6 +88,21 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "aarau",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_ne",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",
