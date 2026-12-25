@@ -18,10 +18,11 @@ geschrieben basel_override.json
 $ spurplan_schema.py --src basel.json --nowarp --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
+REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.30: Anschluss nachgeführt: 137354588 bei 616/477 herangeführt, 2 px weg; 235199973 bei 1484/349 herangeführt, 24 px weg; 378441264 bei 450/640 herangeführt, 8 px weg; 899275860 bei 1491/309 gekürzt 16 px; 1195941506 bei 686/381 verlängert 16 px
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
 R5b Abgang Way 1304230210: Ebene bis x 1629 belegt, Kreuzungsort nicht verschoben
@@ -35,10 +36,11 @@ Breite linear 1735 px -> entzerrt 2011 px
 $ spurplan_schema.py --src basel.json --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
+REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.30: Anschluss nachgeführt: 235199973 bei 1768/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 R5b Abgang Way 1304230210: Ebene bis x 2023 belegt, Kreuzungsort nicht verschoben
@@ -52,10 +54,11 @@ Breite linear 1735 px -> entzerrt 2026 px
 $ spurplan_schema.py --src basel.json --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
+REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.30: Anschluss nachgeführt: 137354588 bei 982/477 verlängert 8 px; 235199973 bei 1784/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg; 1195941506 bei 1060/357 verlängert 18 px
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 R5b Abgang Way 1304230210: Ebene bis x 2038 belegt, Kreuzungsort nicht verschoben
@@ -103,10 +106,11 @@ F x=  1733 y=  405  Weiche falsch herum: Weichenanfang in OSM siding (way 899275
 $ spurplan_schema.py --src basel.json --bare --out basel_bare.svg --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2716 … 2795
+REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.30: Anschluss nachgeführt: 137354588 bei 982/477 verlängert 8 px; 235199973 bei 1784/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg; 1195941506 bei 1060/357 verlängert 18 px
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 R5b Abgang Way 1304230210: Ebene bis x 2038 belegt, Kreuzungsort nicht verschoben
