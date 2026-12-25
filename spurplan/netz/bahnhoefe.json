@@ -1600,7 +1600,9 @@
    "plaene": [
     "solothurn"
    ],
-   "regionen": [],
+   "regionen": [
+    "olten"
+   ],
    "linien": [
     "410",
     "415",
@@ -1649,7 +1651,9 @@
    "plaene": [
     "solothurn"
    ],
-   "regionen": [],
+   "regionen": [
+    "olten"
+   ],
    "linien": [],
    "zuordnung": "teil",
    "osm": {
@@ -1679,7 +1683,9 @@
    "plaene": [
     "solothurn"
    ],
-   "regionen": [],
+   "regionen": [
+    "olten"
+   ],
    "linien": [],
    "zuordnung": "teil",
    "linie_sbb": "421",
@@ -1718,7 +1724,9 @@
    "plaene": [
     "solothurn"
    ],
-   "regionen": [],
+   "regionen": [
+    "olten"
+   ],
    "linien": [],
    "zuordnung": "teil",
    "osm": {
@@ -1748,7 +1756,9 @@
    "plaene": [
     "solothurn"
    ],
-   "regionen": [],
+   "regionen": [
+    "olten"
+   ],
    "linien": [],
    "zuordnung": "teil",
    "linie_sbb": "410",
@@ -2088,26 +2098,6 @@
     7.619776
    ]
   },
-  "solothurn": {
-   "key": "solothurn",
-   "name": "Solothurn",
-   "gruppe": "Bahnhöfe ohne Regionalplan",
-   "region": null,
-   "quelle": "Repo-Bahnhof",
-   "workflow": "plaene",
-   "art": "code",
-   "abk": [
-    "SO",
-    "SW",
-    "SOST",
-    "SOBT",
-    "SORM"
-   ],
-   "ort": [
-    47.204427,
-    7.546046
-   ]
-  },
   "olten": {
    "key": "olten",
    "name": "Olten",
@@ -2189,6 +2179,26 @@
    "ort": [
     47.39152,
     8.054596
+   ]
+  },
+  "solothurn": {
+   "key": "solothurn",
+   "name": "Solothurn",
+   "gruppe": "Olten 5 · Olten – Solothurn",
+   "region": "olten",
+   "quelle": "Repo-Bahnhof",
+   "workflow": "plaene",
+   "art": "code",
+   "abk": [
+    "SO",
+    "SW",
+    "SOST",
+    "SOBT",
+    "SORM"
+   ],
+   "ort": [
+    47.204427,
+    7.546046
    ]
   },
   "ins": {
@@ -2383,6 +2393,10 @@
  "mehrfach": {
   "bern": [
    "werkstatt/ne",
+   "bahnhoefe"
+  ],
+  "solothurn": [
+   "werkstatt/olten",
    "bahnhoefe"
   ],
   "neuchatel": [
