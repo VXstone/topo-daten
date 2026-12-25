@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-25 12:35 UTC",
- "code_commit": "62eb01ab84f3ece9d9f4e17fd81ce9f97c84fe36",
+ "erzeugt": "2026-12-25 13:43 UTC",
+ "code_commit": "18746f4825ef5c54f65abe68125f6cc79c8de29e",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -72,7 +72,7 @@
   "zweisimmen": {
    "name": "Zweisimmen",
    "ok": true,
-   "befunde": "Befunde: {'A': 1, 'B': 2}",
+   "befunde": "Befunde: {'A': 1, 'B': 8, 'C': 1, 'F': 1}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -92,7 +92,7 @@
   "montreux": {
    "name": "Montreux",
    "ok": true,
-   "befunde": "Befunde: {'B': 2, 'D': 6}",
+   "befunde": "Befunde: {'B': 2, 'D': 5, 'F': 1}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -217,14 +217,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sendy_sollard": {
-   "name": "Sendy-Sollard",
+  "montreux_les_planches": {
+   "name": "Montreux-Les Planches",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "montreux_les_planches": {
-   "name": "Montreux-Les Planches",
+  "sendy_sollard": {
+   "name": "Sendy-Sollard",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 234,
-  "ergebnis": 114,
+  "ausgang": 241,
+  "ergebnis": 121,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -301,12 +301,13 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 7,
+  "treppen": 6,
   "ecken": 3
  },
  "regeln": {
   "G1?": 4,
-  "G2": 15
+  "G2": 17,
+  "G6": 1
  },
  "planrand": 0,
  "lage": {
@@ -321,18 +322,20 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G1?": 4,
-  "regel_G2": 15,
-  "ruhe_treppen": 7,
+  "regel_G2": 17,
+  "regel_G6": 1,
+  "ruhe_treppen": 6,
   "ruhe_ecken": 3,
   "planrand": 0,
   "lage_L2": 6,
   "lage_L3a": 11
  },
- "unruhe": 162,
+ "unruhe": 161,
  "unruhe_teile": {
   "regel_G1?": 4,
-  "regel_G2": 30,
-  "ruhe_treppen": 56,
+  "regel_G2": 34,
+  "regel_G6": 3,
+  "ruhe_treppen": 48,
   "ruhe_ecken": 12,
   "lage_L2": 60
  },
@@ -342,9 +345,9 @@
   "besser": {
    "lage_L2": -28,
    "lage_L3": -7,
-   "regel_G2": -8,
-   "regel_G6": -3,
-   "ruhe_treppen": -3,
+   "regel_G2": -6,
+   "regel_G6": -2,
+   "ruhe_treppen": -4,
    "topo_T6": -3
   },
   "topologie_offen": {},
@@ -352,7 +355,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 162,
+  "unruhe": 161,
   "unruhe_basis": 781
  }
 }

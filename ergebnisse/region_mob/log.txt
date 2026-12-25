@@ -1,4 +1,4 @@
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/region_vorbereiten.py /home/runner/work/topo-daten/topo-daten/schweiz_bahn.json.gz /home/runner/work/topo-daten/topo-daten/spurplan/regionen/mob/region.json /tmp/spurplan_region/mob  (19.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/region_vorbereiten.py /home/runner/work/topo-daten/topo-daten/schweiz_bahn.json.gz /home/runner/work/topo-daten/topo-daten/spurplan/regionen/mob/region.json /tmp/spurplan_region/mob  (19.5 s, rc 0)
 e_tremblex                  Le Tremblex                  Weichen  1 Spur 800
   caux                         Caux                         Weichen  4 Spur 800
   les_avants                   Les Avants                   Weichen  5 Spur 1000
@@ -227,14 +227,14 @@ REGELN 1.30: Prellbock ans Ende der Schräge: 429/110 -> 413
 chains 5 lanes 5 segs 13 W 799 H 289
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py schonried  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chateau_d_oex.json  (1.1 s, rc 0)
 Bahnhof Château-d'Oex: Achse 8970 m, Ausschnitt s=4235…4705, 7 Weichen, 2 Perrons
 chains 6 lanes 6 segs 17 W 957 H 314
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py schonried  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py la_tine  (0.4 s, rc 0)
@@ -268,7 +268,7 @@ REGELN 1.30: Prellbock ans Ende der Schräge: 429/110 -> 413
 chains 5 lanes 5 segs 13 W 799 H 289
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chateau_d_oex.json  (1.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chateau_d_oex.json  (1.1 s, rc 0)
 Bahnhof Château-d'Oex: Achse 8970 m, Ausschnitt s=4235…4705, 7 Weichen, 2 Perrons
 chains 6 lanes 6 segs 17 W 957 H 314
 
@@ -384,14 +384,14 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 413 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src rochers_de_naye.json  (0.9 s, rc 0)
-Bahnhof Rochers de Naye: Achse 5970 m, Ausschnitt s=4284…4704, 1 Weichen, 1 Perrons
-chains 2 lanes 2 segs 4 W 670 H 240
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_sciernes.json  (1.1 s, rc 0)
 Bahnhof Les Sciernes: Achse 8975 m, Ausschnitt s=4148…4699, 2 Weichen, 2 Perrons
 chains 2 lanes 2 segs 4 W 947 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src rochers_de_naye.json  (0.9 s, rc 0)
+Bahnhof Rochers de Naye: Achse 5970 m, Ausschnitt s=4284…4704, 1 Weichen, 1 Perrons
+chains 2 lanes 2 segs 4 W 670 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src flendruz.json  (0.9 s, rc 0)
@@ -399,14 +399,14 @@ Bahnhof Flendruz: Achse 8965 m, Ausschnitt s=4276…4696, 3 Weichen, 1 Perrons
 chains 3 lanes 3 segs 6 W 828 H 253
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py rochers_de_naye  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 440 px
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py les_sciernes  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 506 px -> entzerrt 506 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py rochers_de_naye  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 440 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src rougemont.json  (1.0 s, rc 0)
@@ -438,7 +438,7 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src flendruz.json --bare --out flendruz_bare.svg  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src flendruz.json --bare --out flendruz_bare.svg  (0.9 s, rc 0)
 Bahnhof Flendruz: Achse 8965 m, Ausschnitt s=4276…4696, 3 Weichen, 1 Perrons
 chains 3 lanes 3 segs 6 W 828 H 252
 
@@ -497,14 +497,14 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 378 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src matten.json  (0.9 s, rc 0)
-Bahnhof Matten: Achse 8985 m, Ausschnitt s=4283…4703, 2 Weichen, 1 Perrons
-chains 2 lanes 2 segs 8 W 733 H 239
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py blankenburg  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src matten.json  (0.9 s, rc 0)
+Bahnhof Matten: Achse 8985 m, Ausschnitt s=4283…4703, 2 Weichen, 1 Perrons
+chains 2 lanes 2 segs 8 W 733 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py matten  (0.4 s, rc 0)
@@ -527,39 +527,39 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 378 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src matten.json  (0.9 s, rc 0)
-Bahnhof Matten: Achse 8985 m, Ausschnitt s=4283…4703, 2 Weichen, 1 Perrons
-chains 2 lanes 2 segs 8 W 733 H 239
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py blankenburg  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise --nowarp  (2.3 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 20 Ways [24289241, 154217537, 154217545, 154217563, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113]
-Hauptgleis aus Funktion: [24289106, 548732851, 548732852, 548740275, 959792635]
-Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 32 Weichen, 3 Perrons
-R2.15 Abgang 262531776->5300983921 (38°): läuft zur Achse zurück (Knoten 187227895) – nicht angewendet
-REGELN 2.4 DKW 1135425225: Way 548732852 setzt die Schräge 548740275 fort
-REGELN 1.4 leere Ebene 12 eingespart: Ways [154217570, 400546207]
-REGELN 2.4 DKW 2752093562: Way 154217597 zweigt neben der Schräge 270134484 ab, eigener Platz
-REGELN 2.4 DKW 2752093562: Way 270134485 setzt die Schräge 270134484 gerade fort
-REGELN 1.30: Anschluss nachgeführt: 154217570 bei 357/182 gekürzt 37 px; 959792638 bei 332/302 herangeführt, 4 px weg; 548740275 bei 361/254 herangeführt, 10 px weg
-REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
-REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
-chains 21 lanes 16 segs 71 W 1155 H 532
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py zweisimmen  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 705 px -> entzerrt 808 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src matten.json  (0.9 s, rc 0)
+Bahnhof Matten: Achse 8985 m, Ausschnitt s=4283…4703, 2 Weichen, 1 Perrons
+chains 2 lanes 2 segs 8 W 733 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src st_stephan.json  (1.0 s, rc 0)
 Bahnhof St. Stephan: Achse 8975 m, Ausschnitt s=4282…4702, 7 Weichen, 1 Perrons
 chains 4 lanes 4 segs 14 W 809 H 276
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise --nowarp  (2.9 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 32 Ways [19587957, 24289056, 24289241, 154217524, 154217531, 154217537, 154217545, 154217557, 154217559, 154217563, 154217567, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 204052921, 260727895, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113, 959792640, 959792643, 959792644]
+Hauptgleis aus Funktion: [24289106, 548732851, 548732852, 548740275, 959792635]
+Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 39 Weichen, 3 Perrons
+R2.15 Abgang 262531776->5300983921 (38°): läuft zur Achse zurück (Knoten 187227895) – nicht angewendet
+REGELN 2.4 DKW 1135425225: Way 548732852 setzt die Schräge 548740275 fort
+REGELN 1.4 leere Ebene 12 eingespart: Ways [154217570, 400546207]
+REGELN 2.4 DKW 2752093562: Way 154217597 zweigt neben der Schräge 270134484 ab, eigener Platz
+REGELN 2.4 DKW 2752093562: Way 270134485 setzt die Schräge 270134484 gerade fort
+REGELN 1.30: Anschluss nachgeführt: 959792638 bei 332/392 herangeführt, 4 px weg
+REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+T4 automatisch: Way 23908942 über 1 Gleis(e) bei (368,272)
+chains 28 lanes 22 segs 89 W 1155 H 622
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src blankenburg.json  (0.9 s, rc 0)
+Bahnhof Blankenburg: Achse 7310 m, Ausschnitt s=2611…3031, 2 Weichen, 1 Perrons
+chains 2 lanes 2 segs 4 W 761 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src matten.json --out /tmp/_chk_matten.svg  (1.0 s, rc 0)
@@ -569,9 +569,9 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src blankenburg.json  (0.9 s, rc 0)
-Bahnhof Blankenburg: Achse 7310 m, Ausschnitt s=2611…3031, 2 Weichen, 1 Perrons
-chains 2 lanes 2 segs 4 W 761 H 240
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py zweisimmen  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 705 px -> entzerrt 832 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src st_stephan.json --out /tmp/_chk_st_stephan.svg  (1.0 s, rc 0)
@@ -581,34 +581,16 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src matten.json --bare --out matten_bare.svg  (0.9 s, rc 0)
-Bahnhof Matten: Achse 8985 m, Ausschnitt s=4283…4703, 2 Weichen, 1 Perrons
-chains 2 lanes 2 segs 8 W 733 H 239
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src blankenburg.json --out /tmp/_chk_blankenburg.svg  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src blankenburg.json --out /tmp/_chk_blankenburg.svg  (1.0 s, rc 0)
 Bahnhof Blankenburg: Achse 7310 m, Ausschnitt s=2611…3031, 2 Weichen, 1 Perrons
 chains 2 lanes 2 segs 4 W 761 H 240
 Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise  (1.6 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 20 Ways [24289241, 154217537, 154217545, 154217563, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113]
-Hauptgleis aus Funktion: [24289106, 548732851, 548732852, 548740275, 959792635]
-Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 32 Weichen, 3 Perrons
-R2.15 Abgang 262531776->5300983921 (38°): läuft zur Achse zurück (Knoten 187227895) – nicht angewendet
-REGELN 2.4 DKW 1135425225: Way 548732852 setzt die Schräge 548740275 fort
-REGELN 1.4 leere Ebene 12 eingespart: Ways [154217570, 400546207]
-REGELN 2.4 DKW 2752093562: Way 154217597 zweigt neben der Schräge 270134484 ab, eigener Platz
-REGELN 2.4 DKW 2752093562: Way 270134485 setzt die Schräge 270134484 gerade fort
-REGELN 1.9: 2 Zwischengerade(n) zu einer Schräge zusammengelegt
-chains 21 lanes 16 segs 71 W 1258 H 532
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py zweisimmen  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 705 px -> entzerrt 808 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src matten.json --bare --out matten_bare.svg  (0.9 s, rc 0)
+Bahnhof Matten: Achse 8985 m, Ausschnitt s=4283…4703, 2 Weichen, 1 Perrons
+chains 2 lanes 2 segs 8 W 733 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src st_stephan.json --bare --out st_stephan_bare.svg  (1.0 s, rc 0)
@@ -621,33 +603,41 @@ Bahnhof Blankenburg: Achse 7310 m, Ausschnitt s=2611…3031, 2 Weichen, 1 Perron
 chains 2 lanes 2 segs 4 W 761 H 239
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux.json --hauptgleise --nowarp  (1.4 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 8 Ways [274706714, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
-Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 23 Weichen, 5 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 3 Anschlüsse, s 2619 … 2697
-Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
-REGELN 2.3 Stumpen getauscht: Ways [275079043] und [97211377]
-REGELN 1.30: Anschluss nachgeführt: 1517084788 bei 470/182 gekürzt 17 px
-Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 544,155
-chains 16 lanes 13 segs 58 W 1004 H 482
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise  (1.6 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 20 Ways [24289241, 154217537, 154217545, 154217563, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113]
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise  (1.7 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 32 Ways [19587957, 24289056, 24289241, 154217524, 154217531, 154217537, 154217545, 154217557, 154217559, 154217563, 154217567, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 204052921, 260727895, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113, 959792640, 959792643, 959792644]
 Hauptgleis aus Funktion: [24289106, 548732851, 548732852, 548740275, 959792635]
-Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 32 Weichen, 3 Perrons
+Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 39 Weichen, 3 Perrons
 R2.15 Abgang 262531776->5300983921 (38°): läuft zur Achse zurück (Knoten 187227895) – nicht angewendet
 REGELN 2.4 DKW 1135425225: Way 548732852 setzt die Schräge 548740275 fort
 REGELN 1.4 leere Ebene 12 eingespart: Ways [154217570, 400546207]
 REGELN 2.4 DKW 2752093562: Way 154217597 zweigt neben der Schräge 270134484 ab, eigener Platz
 REGELN 2.4 DKW 2752093562: Way 270134485 setzt die Schräge 270134484 gerade fort
-REGELN 1.9: 2 Zwischengerade(n) zu einer Schräge zusammengelegt
-chains 21 lanes 16 segs 71 W 1258 H 532
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [23908942, 959792640, 204052921, 204052921]
+REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+REGELN 1.20 Nummer 3 neben die Weiche: 560 -> 570
+chains 28 lanes 22 segs 89 W 1282 H 622
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montreux  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py zweisimmen  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 563 px -> entzerrt 606 px
+Breite linear 705 px -> entzerrt 832 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux.json --hauptgleise --nowarp  (1.5 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 17 Ways [97211327, 97211373, 97211385, 97211390, 274706707, 274706708, 274706714, 275079037, 275079040, 275079045, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
+REGELN 3.6 Gleisfächer neben dem Bogen, Lage aus der Richtung am Anschluss: 8914106524 68 Knoten, Faktor 0.47
+Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 24 Weichen, 5 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 4 Anschlüsse, s 2643 … 2660
+Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
+REGELN 1.30: Anschluss nachgeführt: 97211346 bei 651/364 herangeführt, 11 px weg; 1517084788 bei 470/182 gekürzt 17 px
+Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 544,155
+chains 21 lanes 19 segs 68 W 1004 H 551
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src caux.json --nowarp  (1.1 s, rc 0)
+Bahnhof Caux: Achse 8955 m, Ausschnitt s=4271…4691, 4 Weichen, 3 Perrons
+chains 4 lanes 4 segs 12 W 815 H 287
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion.json --nowarp  (1.1 s, rc 0)
@@ -657,9 +647,9 @@ Portal an OSM-Stelle: Tunnel-Way 39847654 (1 Gleis/e) bei 492,134
 chains 15 lanes 11 segs 33 W 839 H 444
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src caux.json --nowarp  (1.1 s, rc 0)
-Bahnhof Caux: Achse 8955 m, Ausschnitt s=4271…4691, 4 Weichen, 3 Perrons
-chains 4 lanes 4 segs 12 W 815 H 287
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montreux  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 563 px -> entzerrt 644 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py glion  (0.4 s, rc 0)
@@ -672,32 +662,20 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 455 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux.json --hauptgleise  (1.5 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 8 Ways [274706714, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
-Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 23 Weichen, 5 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 3 Anschlüsse, s 2619 … 2697
-Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
-REGELN 2.3 Stumpen getauscht: Ways [275079043] und [97211377]
-Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 621,155
-chains 16 lanes 13 segs 58 W 1049 H 482
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zweisimmen.json --hauptgleise --out /tmp/_chk_zweisimmen.svg  (1.7 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 20 Ways [24289241, 154217537, 154217545, 154217563, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113]
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise  (1.7 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 32 Ways [19587957, 24289056, 24289241, 154217524, 154217531, 154217537, 154217545, 154217557, 154217559, 154217563, 154217567, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 204052921, 260727895, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113, 959792640, 959792643, 959792644]
 Hauptgleis aus Funktion: [24289106, 548732851, 548732852, 548740275, 959792635]
-Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 32 Weichen, 3 Perrons
+Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 39 Weichen, 3 Perrons
 R2.15 Abgang 262531776->5300983921 (38°): läuft zur Achse zurück (Knoten 187227895) – nicht angewendet
 REGELN 2.4 DKW 1135425225: Way 548732852 setzt die Schräge 548740275 fort
 REGELN 1.4 leere Ebene 12 eingespart: Ways [154217570, 400546207]
 REGELN 2.4 DKW 2752093562: Way 154217597 zweigt neben der Schräge 270134484 ab, eigener Platz
 REGELN 2.4 DKW 2752093562: Way 270134485 setzt die Schräge 270134484 gerade fort
-REGELN 1.9: 2 Zwischengerade(n) zu einer Schräge zusammengelegt
-chains 21 lanes 16 segs 71 W 1258 H 532
-Befunde: {'A': 1, 'B': 2}
-eindeutig: {'A': 1, 'B': 2}
-A x=   428 y=  302  Verbindung nicht geschlossen (14px): yard (way 270134484), yard (way 270134485), yard (way 548732853)
-B x=   362 y=  206  Scheinverbindung: 85 (way 154217575) berührt crossover (way 400546215)
-B x=   429 y=  182  Überlagerung 30px: yard (way 400546207) / Gleis (way 400546218)
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [23908942, 959792640, 204052921, 204052921]
+REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+REGELN 1.20 Nummer 3 neben die Weiche: 560 -> 570
+chains 28 lanes 22 segs 89 W 1282 H 622
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src caux.json  (1.1 s, rc 0)
@@ -710,34 +688,57 @@ Bahnhof Glion: Achse 8815 m, Ausschnitt s=4127…4551, 13 Weichen, 3 Perrons
 Portal an OSM-Stelle: Tunnel-Way 39847654 (1 Gleis/e) bei 470,134
 Portal an OSM-Stelle: Tunnel-Way 39847654 (1 Gleis/e) bei 507,134
 chains 15 lanes 11 segs 33 W 878 H 444
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux.json --hauptgleise  (1.5 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 17 Ways [97211327, 97211373, 97211385, 97211390, 274706707, 274706708, 274706714, 275079037, 275079040, 275079045, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
+REGELN 3.6 Gleisfächer neben dem Bogen, Lage aus der Richtung am Anschluss: 8914106524 68 Knoten, Faktor 0.47
+Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 24 Weichen, 5 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 4 Anschlüsse, s 2643 … 2660
+Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
+REGELN 1.30: Anschluss nachgeführt: 97211346 bei 756/364 herangeführt, 9 px weg
+Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 605,155
+chains 21 lanes 19 segs 68 W 1087 H 551
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py caux  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 455 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py glion  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 390 px -> entzerrt 429 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montreux  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 563 px -> entzerrt 605 px
+Breite linear 563 px -> entzerrt 603 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py caux  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 455 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py glion  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 390 px -> entzerrt 429 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise --bare --out zweisimmen_bare.svg  (1.6 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 20 Ways [24289241, 154217537, 154217545, 154217563, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113]
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src zweisimmen.json --hauptgleise --out /tmp/_chk_zweisimmen.svg  (1.9 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 32 Ways [19587957, 24289056, 24289241, 154217524, 154217531, 154217537, 154217545, 154217557, 154217559, 154217563, 154217567, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 204052921, 260727895, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113, 959792640, 959792643, 959792644]
 Hauptgleis aus Funktion: [24289106, 548732851, 548732852, 548740275, 959792635]
-Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 32 Weichen, 3 Perrons
+Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 39 Weichen, 3 Perrons
 R2.15 Abgang 262531776->5300983921 (38°): läuft zur Achse zurück (Knoten 187227895) – nicht angewendet
 REGELN 2.4 DKW 1135425225: Way 548732852 setzt die Schräge 548740275 fort
 REGELN 1.4 leere Ebene 12 eingespart: Ways [154217570, 400546207]
 REGELN 2.4 DKW 2752093562: Way 154217597 zweigt neben der Schräge 270134484 ab, eigener Platz
 REGELN 2.4 DKW 2752093562: Way 270134485 setzt die Schräge 270134484 gerade fort
-REGELN 1.9: 2 Zwischengerade(n) zu einer Schräge zusammengelegt
-chains 21 lanes 16 segs 71 W 1258 H 532
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [23908942, 959792640, 204052921, 204052921]
+REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+REGELN 1.20 Nummer 3 neben die Weiche: 560 -> 570
+chains 28 lanes 22 segs 89 W 1282 H 622
+Befunde: {'A': 1, 'B': 8, 'C': 1, 'F': 1}
+eindeutig: {'A': 1, 'B': 4, 'C': 1, 'F': 1}
+A x=   461 y=  392  Verbindung nicht geschlossen (5px): yard (way 270134484), yard (way 270134485), yard (way 548732853)
+B x=   412 y=  123  Scheinverbindung: yard (way 19587957) berührt yard (way 204052921)
+B x=   454 y=  272  Überlagerung 30px: yard (way 400546207) / Gleis (way 400546218)
+B x=   480 y=  176  Überlagerung 94px: yard (way 204052921) / 13 (way 260727895)
+B x=   484 y=  176  Überlagerung 95px: yard (way 204052921) / 14 (way 959792643)
+C x=   384 y=  296  Kreuzung ohne OSM-Knoten: 85 (way 154217575) × crossover (way 400546215)
+F x=   412 y=  123  Weiche falsch herum: Weichenanfang in OSM yard (way 204052921), gezeichnet yard (way 19587957)
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src caux.json  (1.1 s, rc 0)
@@ -753,13 +754,13 @@ chains 15 lanes 11 segs 33 W 878 H 444
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux.json --hauptgleise  (1.5 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 8 Ways [274706714, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
-Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 23 Weichen, 5 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 3 Anschlüsse, s 2619 … 2697
+REGELN 3.6 ausgezeichnet statt Pfeil: 17 Ways [97211327, 97211373, 97211385, 97211390, 274706707, 274706708, 274706714, 275079037, 275079040, 275079045, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
+REGELN 3.6 Gleisfächer neben dem Bogen, Lage aus der Richtung am Anschluss: 8914106524 68 Knoten, Faktor 0.47
+Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 24 Weichen, 5 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 4 Anschlüsse, s 2643 … 2660
 Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
-REGELN 2.3 Stumpen getauscht: Ways [275079043] und [97211377]
-Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 621,155
-chains 16 lanes 13 segs 58 W 1049 H 482
+Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 605,155
+chains 21 lanes 19 segs 68 W 1046 H 551
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src caux.json --out /tmp/_chk_caux.svg  (1.1 s, rc 0)
@@ -767,6 +768,22 @@ Bahnhof Caux: Achse 8955 m, Ausschnitt s=4271…4691, 4 Weichen, 3 Perrons
 chains 4 lanes 4 segs 12 W 884 H 287
 Befunde: {}
 eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src zweisimmen.json --hauptgleise --bare --out zweisimmen_bare.svg  (1.6 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 32 Ways [19587957, 24289056, 24289241, 154217524, 154217531, 154217537, 154217545, 154217557, 154217559, 154217563, 154217567, 154217575, 154217597, 200982464, 201320844, 201320846, 201320848, 201320850, 204052921, 260727895, 270134484, 270134485, 400546207, 548732848, 548732849, 548732853, 548735775, 548735778, 548739113, 959792640, 959792643, 959792644]
+Hauptgleis aus Funktion: [24289106, 548732851, 548732852, 548740275, 959792635]
+Bahnhof Zweisimmen: Achse 4200 m, Ausschnitt s=1387…2153, 39 Weichen, 3 Perrons
+R2.15 Abgang 262531776->5300983921 (38°): läuft zur Achse zurück (Knoten 187227895) – nicht angewendet
+REGELN 2.4 DKW 1135425225: Way 548732852 setzt die Schräge 548740275 fort
+REGELN 1.4 leere Ebene 12 eingespart: Ways [154217570, 400546207]
+REGELN 2.4 DKW 2752093562: Way 154217597 zweigt neben der Schräge 270134484 ab, eigener Platz
+REGELN 2.4 DKW 2752093562: Way 270134485 setzt die Schräge 270134484 gerade fort
+REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [23908942, 959792640, 204052921, 204052921]
+REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
+REGELN 1.20 Nummer 3 neben die Weiche: 560 -> 570
+chains 28 lanes 22 segs 89 W 1282 H 622
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src glion.json --out /tmp/_chk_glion.svg  (1.2 s, rc 0)
@@ -778,39 +795,29 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src montreux.json --hauptgleise --out /tmp/_chk_montreux.svg  (1.5 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 8 Ways [274706714, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
-Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 23 Weichen, 5 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 3 Anschlüsse, s 2619 … 2697
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src montreux.json --hauptgleise --out /tmp/_chk_montreux.svg  (1.6 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 17 Ways [97211327, 97211373, 97211385, 97211390, 274706707, 274706708, 274706714, 275079037, 275079040, 275079045, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
+REGELN 3.6 Gleisfächer neben dem Bogen, Lage aus der Richtung am Anschluss: 8914106524 68 Knoten, Faktor 0.47
+Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 24 Weichen, 5 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 4 Anschlüsse, s 2643 … 2660
 Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
-REGELN 2.3 Stumpen getauscht: Ways [275079043] und [97211377]
-Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 621,155
-chains 16 lanes 13 segs 58 W 1049 H 482
-Befunde: {'B': 2, 'D': 6}
-eindeutig: {'B': 2, 'D': 6}
-B x=   525 y=  158  Scheinverbindung: yard (way 274706714) berührt Gleis (way 532556697)
-B x=   573 y=  254  Überlagerung 104px: Gleis (way 28566931) / Gleis (way 28566932)
-D x=   629 y=  302  Reihenfolge vertauscht bei s=2568: Lane 4 über 0, real umgekehrt
-D x=   651 y=  302  Reihenfolge vertauscht bei s=2618: Lane 4 über 2, real umgekehrt
-D x=   651 y=  328  Reihenfolge vertauscht bei s=2618: Lane 2 über 0, real umgekehrt
-D x=   666 y=  302  Reihenfolge vertauscht bei s=2668: Lane 4 über 2, real umgekehrt
-D x=   666 y=  328  Reihenfolge vertauscht bei s=2668: Lane 2 über 0, real umgekehrt
-D x=   704 y=  328  Reihenfolge vertauscht bei s=2718: Lane 2 über 0, real umgekehrt
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chernex.json --nowarp  (1.2 s, rc 0)
-Bahnhof Chernex: Achse 8970 m, Ausschnitt s=4279…4699, 14 Weichen, 3 Perrons
-chains 11 lanes 10 segs 34 W 827 H 355
+Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 605,155
+chains 21 lanes 19 segs 68 W 1046 H 551
+Befunde: {'B': 2, 'D': 5, 'F': 1}
+eindeutig: {'B': 2, 'D': 5, 'F': 1}
+B x=   545 y=  158  Scheinverbindung: yard (way 274706714) berührt Gleis (way 532556697)
+B x=   593 y=  254  Überlagerung 113px: Gleis (way 28566931) / Gleis (way 28566932)
+D x=   545 y=  397  Reihenfolge vertauscht bei s=2518: Lane 2 über 1, real umgekehrt
+D x=   605 y=  370  Reihenfolge vertauscht bei s=2568: Lane 4 über 0, real umgekehrt
+D x=   665 y=  304  Reihenfolge vertauscht bei s=2618: Lane 9 über 0, real umgekehrt
+D x=   665 y=  291  Reihenfolge vertauscht bei s=2618: Lane 10 über 1, real umgekehrt
+D x=   695 y=  357  Reihenfolge vertauscht bei s=2668: Lane 5 über 0, real umgekehrt
+F x=   712 y=  304  Weiche falsch herum: Weichenanfang in OSM yard (way 97211373), gezeichnet yard (way 274706708)
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src caux.json --bare --out caux_bare.svg  (1.1 s, rc 0)
 Bahnhof Caux: Achse 8955 m, Ausschnitt s=4271…4691, 4 Weichen, 3 Perrons
 chains 4 lanes 4 segs 12 W 884 H 287
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py chernex  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 312 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion.json --bare --out glion_bare.svg  (1.1 s, rc 0)
@@ -820,18 +827,18 @@ Portal an OSM-Stelle: Tunnel-Way 39847654 (1 Gleis/e) bei 507,134
 chains 15 lanes 11 segs 33 W 878 H 444
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux.json --hauptgleise --bare --out montreux_bare.svg  (1.4 s, rc 0)
-REGELN 3.6 ausgezeichnet statt Pfeil: 8 Ways [274706714, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
-Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 23 Weichen, 5 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 3 Anschlüsse, s 2619 … 2697
-Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
-REGELN 2.3 Stumpen getauscht: Ways [275079043] und [97211377]
-chains 16 lanes 13 segs 58 W 1049 H 481
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chernex.json  (1.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chernex.json --nowarp  (1.2 s, rc 0)
 Bahnhof Chernex: Achse 8970 m, Ausschnitt s=4279…4699, 14 Weichen, 3 Perrons
-chains 11 lanes 10 segs 34 W 752 H 355
+chains 11 lanes 10 segs 34 W 827 H 355
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux.json --hauptgleise --bare --out montreux_bare.svg  (1.5 s, rc 0)
+REGELN 3.6 ausgezeichnet statt Pfeil: 17 Ways [97211327, 97211373, 97211385, 97211390, 274706707, 274706708, 274706714, 275079037, 275079040, 275079045, 532556696, 636949429, 963691447, 963691449, 963691450, 1517084788, 1517084789]
+REGELN 3.6 Gleisfächer neben dem Bogen, Lage aus der Richtung am Anschluss: 8914106524 68 Knoten, Faktor 0.47
+Bahnhof Montreux: Achse 4920 m, Ausschnitt s=2218…2830, 24 Weichen, 5 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 4 Anschlüsse, s 2643 … 2660
+Gleisnummer vom Perron (REGELN 1.20, intern): 214 -> 1
+chains 21 lanes 19 segs 68 W 1046 H 550
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py chernex  (0.4 s, rc 0)
@@ -861,19 +868,19 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 460 px -> entzerrt 460 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jaman.json --nowarp  (1.0 s, rc 0)
-Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
-chains 2 lanes 2 segs 7 W 819 H 240
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chernex.json  (1.2 s, rc 0)
 Bahnhof Chernex: Achse 8970 m, Ausschnitt s=4279…4699, 14 Weichen, 3 Perrons
 chains 11 lanes 10 segs 34 W 752 H 355
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py jaman  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py chernex  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 441 px
+Breite linear 386 px -> entzerrt 312 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jaman.json --nowarp  (1.0 s, rc 0)
+Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
+chains 2 lanes 2 segs 7 W 819 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src allieres.json  (1.0 s, rc 0)
@@ -886,6 +893,11 @@ OSM-BEFUND Lücke nicht in osm_luecken.json, bleibt offen: r27b 532529613 361187
 TG1-LUECKE {"regel": "r27b", "way": 532529613, "ende": 361187530, "auf_way": 97681168, "zwischen": [1130904143, 8914570395], "f": 0.8102, "seitenabstand_m": 6.52, "geschlossen": false, "plan": "chamby", "hauptgleise": false, "ll": [46.448948, 6.9138327]}
 Bahnhof Chamby: Achse 8955 m, Ausschnitt s=4273…4693, 5 Weichen, 2 Perrons
 chains 4 lanes 4 segs 11 W 854 H 287
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py jaman  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 441 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py allieres  (0.4 s, rc 0)
@@ -898,23 +910,14 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 405 px
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chernex.json  (1.2 s, rc 0)
+Bahnhof Chernex: Achse 8970 m, Ausschnitt s=4279…4699, 14 Weichen, 3 Perrons
+chains 11 lanes 10 segs 34 W 752 H 355
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jaman.json  (1.0 s, rc 0)
 Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
 chains 2 lanes 2 segs 7 W 874 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src chernex.json --out /tmp/_chk_chernex.svg  (1.2 s, rc 0)
-Bahnhof Chernex: Achse 8970 m, Ausschnitt s=4279…4699, 14 Weichen, 3 Perrons
-chains 11 lanes 10 segs 34 W 752 H 355
-Befunde: {'B': 1, 'F': 1}
-eindeutig: {'B': 1, 'F': 1}
-B x=   284 y=  124  Überlagerung 36px: yard (way 97681152) / yard (way 532530101)
-F x=   289 y=  123  Weiche falsch herum: Weichenanfang in OSM yard (way 97681150), gezeichnet yard (way 97681152)
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py jaman  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 441 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src allieres.json  (1.0 s, rc 0)
@@ -929,14 +932,18 @@ Bahnhof Chamby: Achse 8955 m, Ausschnitt s=4273…4693, 5 Weichen, 2 Perrons
 chains 4 lanes 4 segs 11 W 854 H 287
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chernex.json --bare --out chernex_bare.svg  (1.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py jaman  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 441 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src chernex.json --out /tmp/_chk_chernex.svg  (1.3 s, rc 0)
 Bahnhof Chernex: Achse 8970 m, Ausschnitt s=4279…4699, 14 Weichen, 3 Perrons
 chains 11 lanes 10 segs 34 W 752 H 355
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jaman.json  (1.0 s, rc 0)
-Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
-chains 2 lanes 2 segs 7 W 874 H 240
+Befunde: {'B': 1, 'F': 1}
+eindeutig: {'B': 1, 'F': 1}
+B x=   284 y=  124  Überlagerung 36px: yard (way 97681152) / yard (way 532530101)
+F x=   289 y=  123  Weiche falsch herum: Weichenanfang in OSM yard (way 97681150), gezeichnet yard (way 97681152)
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src allieres.json --out /tmp/_chk_allieres.svg  (1.0 s, rc 0)
@@ -944,6 +951,11 @@ Bahnhof Allières: Achse 8975 m, Ausschnitt s=4200…4700, 3 Weichen, 1 Perrons
 chains 3 lanes 3 segs 8 W 899 H 252
 Befunde: {}
 eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jaman.json  (1.0 s, rc 0)
+Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
+chains 2 lanes 2 segs 7 W 874 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src chamby.json --out /tmp/_chk_chamby.svg  (1.2 s, rc 0)
@@ -955,11 +967,9 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src jaman.json --out /tmp/_chk_jaman.svg  (1.0 s, rc 0)
-Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
-chains 2 lanes 2 segs 7 W 874 H 240
-Befunde: {}
-eindeutig: {}
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chernex.json --bare --out chernex_bare.svg  (1.2 s, rc 0)
+Bahnhof Chernex: Achse 8970 m, Ausschnitt s=4279…4699, 14 Weichen, 3 Perrons
+chains 11 lanes 10 segs 34 W 752 H 355
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src allieres.json --bare --out allieres_bare.svg  (1.0 s, rc 0)
@@ -967,10 +977,11 @@ Bahnhof Allières: Achse 8975 m, Ausschnitt s=4200…4700, 3 Weichen, 1 Perrons
 chains 3 lanes 3 segs 8 W 899 H 252
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json --nowarp  (1.0 s, rc 0)
-TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
-Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
-chains 4 lanes 4 segs 13 W 857 H 276
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src jaman.json --out /tmp/_chk_jaman.svg  (1.0 s, rc 0)
+Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
+chains 2 lanes 2 segs 7 W 874 H 240
+Befunde: {}
+eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chamby.json --bare --out chamby_bare.svg  (1.1 s, rc 0)
@@ -985,9 +996,10 @@ Bahnhof Jaman: Achse 7680 m, Ausschnitt s=4277…4697, 2 Weichen, 2 Perrons
 chains 2 lanes 2 segs 7 W 874 H 239
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py saanen  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 442 px -> entzerrt 440 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json --nowarp  (1.0 s, rc 0)
+TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
+Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
+chains 4 lanes 4 segs 13 W 857 H 276
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanenmoser.json --nowarp  (1.0 s, rc 0)
@@ -995,10 +1007,9 @@ Bahnhof Saanenmöser: Achse 8970 m, Ausschnitt s=4280…4752, 5 Weichen, 2 Perro
 chains 3 lanes 3 segs 10 W 884 H 263
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json  (1.0 s, rc 0)
-TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
-Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
-chains 4 lanes 4 segs 13 W 856 H 276
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py saanen  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 442 px -> entzerrt 440 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py saanenmoser  (0.4 s, rc 0)
@@ -1006,19 +1017,9 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 435 px -> entzerrt 431 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py saanen  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 442 px -> entzerrt 440 px
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src oeschseite.json --nowarp  (1.0 s, rc 0)
 Bahnhof Oeschseite: Achse 8975 m, Ausschnitt s=4279…4771, 3 Weichen, 2 Perrons
 chains 2 lanes 2 segs 6 W 892 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gstaad.json --nowarp  (1.1 s, rc 0)
-Bahnhof Gstaad: Achse 8975 m, Ausschnitt s=4002…4705, 6 Weichen, 2 Perrons
-chains 5 lanes 5 segs 15 W 1050 H 300
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py oeschseite  (0.4 s, rc 0)
@@ -1026,9 +1027,15 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 452 px -> entzerrt 426 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gstaad  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 647 px -> entzerrt 678 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gstaad.json --nowarp  (1.1 s, rc 0)
+Bahnhof Gstaad: Achse 8975 m, Ausschnitt s=4002…4705, 6 Weichen, 2 Perrons
+chains 5 lanes 5 segs 15 W 1050 H 300
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json  (1.0 s, rc 0)
+TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
+Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
+chains 4 lanes 4 segs 13 W 856 H 276
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanenmoser.json  (1.0 s, rc 0)
@@ -1036,10 +1043,14 @@ Bahnhof Saanenmöser: Achse 8970 m, Ausschnitt s=4280…4752, 5 Weichen, 2 Perro
 chains 3 lanes 3 segs 10 W 880 H 263
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json  (1.0 s, rc 0)
-TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
-Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
-chains 4 lanes 4 segs 13 W 856 H 276
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gstaad  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 647 px -> entzerrt 678 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py saanen  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 442 px -> entzerrt 440 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py saanenmoser  (0.4 s, rc 0)
@@ -1052,9 +1063,35 @@ Bahnhof Oeschseite: Achse 8975 m, Ausschnitt s=4279…4771, 3 Weichen, 2 Perrons
 chains 2 lanes 2 segs 6 W 867 H 240
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py oeschseite  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 452 px -> entzerrt 426 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json  (1.0 s, rc 0)
+TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
+Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
+chains 4 lanes 4 segs 13 W 856 H 276
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gstaad.json  (1.1 s, rc 0)
 Bahnhof Gstaad: Achse 8975 m, Ausschnitt s=4002…4705, 6 Weichen, 2 Perrons
 chains 5 lanes 5 segs 15 W 1081 H 300
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanenmoser.json  (1.0 s, rc 0)
+Bahnhof Saanenmöser: Achse 8970 m, Ausschnitt s=4280…4752, 5 Weichen, 2 Perrons
+chains 3 lanes 3 segs 10 W 880 H 263
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gstaad  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 647 px -> entzerrt 678 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src oeschseite.json  (1.0 s, rc 0)
+Bahnhof Oeschseite: Achse 8975 m, Ausschnitt s=4279…4771, 3 Weichen, 2 Perrons
+chains 2 lanes 2 segs 6 W 867 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src saanen.json --out /tmp/_chk_saanen.svg  (1.0 s, rc 0)
@@ -1063,32 +1100,6 @@ Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
 chains 4 lanes 4 segs 13 W 856 H 276
 Befunde: {}
 eindeutig: {}
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py oeschseite  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 452 px -> entzerrt 426 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gstaad  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 647 px -> entzerrt 678 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanenmoser.json  (1.0 s, rc 0)
-Bahnhof Saanenmöser: Achse 8970 m, Ausschnitt s=4280…4752, 5 Weichen, 2 Perrons
-chains 3 lanes 3 segs 10 W 880 H 263
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json --bare --out saanen_bare.svg  (1.0 s, rc 0)
-TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
-Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
-chains 4 lanes 4 segs 13 W 856 H 276
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src oeschseite.json  (1.0 s, rc 0)
-Bahnhof Oeschseite: Achse 8975 m, Ausschnitt s=4279…4771, 3 Weichen, 2 Perrons
-chains 2 lanes 2 segs 6 W 867 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src saanenmoser.json --out /tmp/_chk_saanenmoser.svg  (1.1 s, rc 0)
@@ -1103,11 +1114,17 @@ Bahnhof Gstaad: Achse 8975 m, Ausschnitt s=4002…4705, 6 Weichen, 2 Perrons
 chains 5 lanes 5 segs 15 W 1081 H 300
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src oeschseite.json --out /tmp/_chk_oeschseite.svg  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src oeschseite.json --out /tmp/_chk_oeschseite.svg  (1.0 s, rc 0)
 Bahnhof Oeschseite: Achse 8975 m, Ausschnitt s=4279…4771, 3 Weichen, 2 Perrons
 chains 2 lanes 2 segs 6 W 867 H 240
 Befunde: {}
 eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanen.json --bare --out saanen_bare.svg  (1.0 s, rc 0)
+TG1-LUECKE {"regel": "r27b", "way": 230346928, "ende": 2388599614, "auf_way": 675509488, "zwischen": [2074222659, 306507987], "f": 0.6811, "seitenabstand_m": 4.54, "geschlossen": true, "plan": "saanen", "hauptgleise": false, "ll": [46.4881799, 7.2630225]}
+Bahnhof Saanen: Achse 8975 m, Ausschnitt s=4284…4764, 8 Weichen, 1 Perrons
+chains 4 lanes 4 segs 13 W 856 H 276
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src saanenmoser.json --bare --out saanenmoser_bare.svg  (1.0 s, rc 0)
@@ -1115,9 +1132,9 @@ Bahnhof Saanenmöser: Achse 8970 m, Ausschnitt s=4280…4752, 5 Weichen, 2 Perro
 chains 3 lanes 3 segs 10 W 880 H 263
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruben.json --nowarp  (1.0 s, rc 0)
-Bahnhof Gruben: Achse 8970 m, Ausschnitt s=4278…4698, 2 Weichen, 2 Perrons
-chains 2 lanes 2 segs 3 W 760 H 240
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src oeschseite.json --bare --out oeschseite_bare.svg  (1.0 s, rc 0)
+Bahnhof Oeschseite: Achse 8975 m, Ausschnitt s=4279…4771, 3 Weichen, 2 Perrons
+chains 2 lanes 2 segs 6 W 867 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src gstaad.json --out /tmp/_chk_gstaad.svg  (1.2 s, rc 0)
@@ -1127,24 +1144,14 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gruben  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src oeschseite.json --bare --out oeschseite_bare.svg  (1.0 s, rc 0)
-Bahnhof Oeschseite: Achse 8975 m, Ausschnitt s=4279…4771, 3 Weichen, 2 Perrons
-chains 2 lanes 2 segs 6 W 867 H 239
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gstaad.json --bare --out gstaad_bare.svg  (1.2 s, rc 0)
-Bahnhof Gstaad: Achse 8975 m, Ausschnitt s=4002…4705, 6 Weichen, 2 Perrons
-chains 5 lanes 5 segs 15 W 1081 H 300
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruben.json  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruben.json --nowarp  (1.0 s, rc 0)
 Bahnhof Gruben: Achse 8970 m, Ausschnitt s=4278…4698, 2 Weichen, 2 Perrons
 chains 2 lanes 2 segs 3 W 760 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gstaad.json --bare --out gstaad_bare.svg  (1.1 s, rc 0)
+Bahnhof Gstaad: Achse 8975 m, Ausschnitt s=4002…4705, 6 Weichen, 2 Perrons
+chains 5 lanes 5 segs 15 W 1081 H 300
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src lenk_im_simmental.json --nowarp  (1.0 s, rc 0)
@@ -1188,15 +1195,49 @@ Kein Perrongleis, dünn (REGELN 1.24 a): [230501864, 230501865, 230501866, 23050
 chains 3 lanes 3 segs 17 W 813 H 264
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gruben  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py lenk_im_simmental  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 493 px -> entzerrt 464 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montbovon.json --nowarp  (1.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src rossiniere.json  (1.0 s, rc 0)
+OSM-BEFUND Lücke nicht in osm_luecken.json, bleibt offen: r27b 230610188 2390971342
+TG1-LUECKE {"regel": "r27b", "way": 230610188, "ende": 2390971342, "auf_way": 96700327, "zwischen": [1119860936, 9936150313], "f": 0.7046, "seitenabstand_m": 4.61, "geschlossen": false, "plan": "rossiniere", "hauptgleise": false, "ll": [46.4648258, 7.0819826]}
+Bahnhof Rossinière: Achse 8980 m, Ausschnitt s=4282…4702, 5 Weichen, 2 Perrons
+chains 3 lanes 3 segs 10 W 827 H 263
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montbovon.json --nowarp  (1.4 s, rc 0)
 Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
 REGELN 1.30: Anschluss nachgeführt: 168816770 bei 410/-10 Pfeil
 chains 4 lanes 4 segs 15 W 1058 H 425
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py rossiniere  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 381 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruben.json  (1.0 s, rc 0)
+Bahnhof Gruben: Achse 8970 m, Ausschnitt s=4278…4698, 2 Weichen, 2 Perrons
+chains 2 lanes 2 segs 3 W 760 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montbovon  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 622 px -> entzerrt 486 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src lenk_im_simmental.json  (1.0 s, rc 0)
+Hauptgleis aus Funktion: [97945362, 230501864, 230501865, 230501866, 230501867, 230501868]
+Bahnhof Lenk im Simmental: Achse 5990 m, Ausschnitt s=4435…4971, 9 Weichen, 2 Perrons
+Kein Perrongleis, dünn (REGELN 1.24 a): [230501864, 230501865, 230501866, 230501867]
+chains 3 lanes 3 segs 17 W 813 H 264
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src rossiniere.json  (1.0 s, rc 0)
@@ -1213,42 +1254,6 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montbovon  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 622 px -> entzerrt 486 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py rossiniere  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 381 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src lenk_im_simmental.json  (1.0 s, rc 0)
-Hauptgleis aus Funktion: [97945362, 230501864, 230501865, 230501866, 230501867, 230501868]
-Bahnhof Lenk im Simmental: Achse 5990 m, Ausschnitt s=4435…4971, 9 Weichen, 2 Perrons
-Kein Perrongleis, dünn (REGELN 1.24 a): [230501864, 230501865, 230501866, 230501867]
-chains 3 lanes 3 segs 17 W 813 H 264
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruben.json --bare --out gruben_bare.svg  (1.0 s, rc 0)
-Bahnhof Gruben: Achse 8970 m, Ausschnitt s=4278…4698, 2 Weichen, 2 Perrons
-chains 2 lanes 2 segs 3 W 760 H 239
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montbovon.json  (1.2 s, rc 0)
-Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
-REGELN 1.30: Anschluss nachgeführt: 168816770 bei 323/-10 Pfeil
-W8 Abgang Les Avants: Schräge durchgezogen bis zum Abgang (218 -> 245 px)
-chains 4 lanes 4 segs 15 W 937 H 425
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src rossiniere.json  (1.0 s, rc 0)
-OSM-BEFUND Lücke nicht in osm_luecken.json, bleibt offen: r27b 230610188 2390971342
-TG1-LUECKE {"regel": "r27b", "way": 230610188, "ende": 2390971342, "auf_way": 96700327, "zwischen": [1119860936, 9936150313], "f": 0.7046, "seitenabstand_m": 4.61, "geschlossen": false, "plan": "rossiniere", "hauptgleise": false, "ll": [46.4648258, 7.0819826]}
-Bahnhof Rossinière: Achse 8980 m, Ausschnitt s=4282…4702, 5 Weichen, 2 Perrons
-chains 3 lanes 3 segs 10 W 827 H 263
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src lenk_im_simmental.json --out /tmp/_chk_lenk_im_simmental.svg  (1.0 s, rc 0)
 Hauptgleis aus Funktion: [97945362, 230501864, 230501865, 230501866, 230501867, 230501868]
 Bahnhof Lenk im Simmental: Achse 5990 m, Ausschnitt s=4435…4971, 9 Weichen, 2 Perrons
@@ -1258,9 +1263,21 @@ Befunde: {}
 eindeutig: {}
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montbovon.json  (1.2 s, rc 0)
+Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
+REGELN 1.30: Anschluss nachgeführt: 168816770 bei 323/-10 Pfeil
+W8 Abgang Les Avants: Schräge durchgezogen bis zum Abgang (218 -> 245 px)
+chains 4 lanes 4 segs 15 W 937 H 425
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montbovon  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 622 px -> entzerrt 486 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruben.json --bare --out gruben_bare.svg  (1.0 s, rc 0)
+Bahnhof Gruben: Achse 8970 m, Ausschnitt s=4278…4698, 2 Weichen, 2 Perrons
+chains 2 lanes 2 segs 3 W 760 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src rossiniere.json --out /tmp/_chk_rossiniere.svg  (1.0 s, rc 0)
@@ -1279,21 +1296,11 @@ Kein Perrongleis, dünn (REGELN 1.24 a): [230501864, 230501865, 230501866, 23050
 chains 3 lanes 3 segs 17 W 813 H 263
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src belmont_sur_montreux.json --nowarp  (0.9 s, rc 0)
-Bahnhof Belmont-sur-Montreux: Achse 7535 m, Ausschnitt s=2849…3471, 2 Weichen, 1 Perrons
-chains 2 lanes 2 segs 4 W 1012 H 239
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montbovon.json  (1.2 s, rc 0)
 Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
 REGELN 1.30: Anschluss nachgeführt: 168816770 bei 323/-10 Pfeil
 W8 Abgang Les Avants: Schräge durchgezogen bis zum Abgang (218 -> 245 px)
 chains 4 lanes 4 segs 15 W 937 H 425
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py belmont_sur_montreux  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 573 px -> entzerrt 573 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src rossiniere.json --bare --out rossiniere_bare.svg  (1.0 s, rc 0)
@@ -1303,18 +1310,9 @@ Bahnhof Rossinière: Achse 8980 m, Ausschnitt s=4282…4702, 5 Weichen, 2 Perron
 chains 3 lanes 3 segs 10 W 827 H 263
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src belmont_sur_montreux.json  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src belmont_sur_montreux.json --nowarp  (0.9 s, rc 0)
 Bahnhof Belmont-sur-Montreux: Achse 7535 m, Ausschnitt s=2849…3471, 2 Weichen, 1 Perrons
 chains 2 lanes 2 segs 4 W 1012 H 239
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src montbovon.json --out /tmp/_chk_montbovon.svg  (1.2 s, rc 0)
-Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
-REGELN 1.30: Anschluss nachgeführt: 168816770 bei 323/-10 Pfeil
-W8 Abgang Les Avants: Schräge durchgezogen bis zum Abgang (218 -> 245 px)
-chains 4 lanes 4 segs 15 W 937 H 425
-Befunde: {}
-eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src vuarennes.json --nowarp  (0.9 s, rc 0)
@@ -1327,7 +1325,16 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 573 px -> entzerrt 573 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py vuarennes  (0.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src montbovon.json --out /tmp/_chk_montbovon.svg  (1.2 s, rc 0)
+Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
+REGELN 1.30: Anschluss nachgeführt: 168816770 bei 323/-10 Pfeil
+W8 Abgang Les Avants: Schräge durchgezogen bis zum Abgang (218 -> 245 px)
+chains 4 lanes 4 segs 15 W 937 H 425
+Befunde: {}
+eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py vuarennes  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
@@ -1335,13 +1342,6 @@ Breite linear 386 px -> entzerrt 386 px
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chatelard.json --nowarp  (0.9 s, rc 0)
 Bahnhof Châtelard: Achse 8190 m, Ausschnitt s=3501…3921, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 3 W 784 H 216
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montbovon.json --bare --out montbovon_bare.svg  (1.2 s, rc 0)
-Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
-REGELN 1.30: Anschluss nachgeführt: 168816770 bei 323/-10 Pfeil
-W8 Abgang Les Avants: Schräge durchgezogen bis zum Abgang (218 -> 245 px)
-chains 4 lanes 4 segs 15 W 937 H 287
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src belmont_sur_montreux.json  (0.9 s, rc 0)
@@ -1359,6 +1359,18 @@ Bahnhof Vuarennes: Achse 7015 m, Ausschnitt s=4278…4698, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 3 W 783 H 216
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montbovon.json --bare --out montbovon_bare.svg  (1.2 s, rc 0)
+Bahnhof Montbovon: Achse 9030 m, Ausschnitt s=4337…5012, 9 Weichen, 2 Perrons
+REGELN 1.30: Anschluss nachgeführt: 168816770 bei 323/-10 Pfeil
+W8 Abgang Les Avants: Schräge durchgezogen bis zum Abgang (218 -> 245 px)
+chains 4 lanes 4 segs 15 W 937 H 287
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py belmont_sur_montreux  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 573 px -> entzerrt 573 px
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py vuarennes  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
@@ -1369,11 +1381,9 @@ Bahnhof Châtelard: Achse 8190 m, Ausschnitt s=3501…3921, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 3 W 784 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src belmont_sur_montreux.json --out /tmp/_chk_belmont_sur_montreux.svg  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src belmont_sur_montreux.json  (0.9 s, rc 0)
 Bahnhof Belmont-sur-Montreux: Achse 7535 m, Ausschnitt s=2849…3471, 2 Weichen, 1 Perrons
 chains 2 lanes 2 segs 4 W 1012 H 239
-Befunde: {}
-eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py chatelard  (0.4 s, rc 0)
@@ -1391,14 +1401,11 @@ Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 4 W 832 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src belmont_sur_montreux.json --bare --out belmont_sur_montreux_bare.svg  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src belmont_sur_montreux.json --out /tmp/_chk_belmont_sur_montreux.svg  (1.0 s, rc 0)
 Bahnhof Belmont-sur-Montreux: Achse 7535 m, Ausschnitt s=2849…3471, 2 Weichen, 1 Perrons
 chains 2 lanes 2 segs 4 W 1012 H 239
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py la_perche  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
+Befunde: {}
+eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src chatelard.json  (0.9 s, rc 0)
@@ -1413,9 +1420,14 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src la_perche.json  (0.9 s, rc 0)
-Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 4 W 832 H 216
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py la_perche  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src belmont_sur_montreux.json --bare --out belmont_sur_montreux_bare.svg  (0.9 s, rc 0)
+Bahnhof Belmont-sur-Montreux: Achse 7535 m, Ausschnitt s=2849…3471, 2 Weichen, 1 Perrons
+chains 2 lanes 2 segs 4 W 1012 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src chatelard.json --out /tmp/_chk_chatelard.svg  (0.9 s, rc 0)
@@ -1430,17 +1442,12 @@ Bahnhof Vuarennes: Achse 7015 m, Ausschnitt s=4278…4698, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 3 W 783 H 215
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src la_perche.json  (0.9 s, rc 0)
+Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 4 W 832 H 216
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py la_perche  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src cret_d_y_bau.json --nowarp  (0.9 s, rc 0)
-Bahnhof Crêt-d'y-Bau: Achse 8960 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 1 W 833 H 216
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py cret_d_y_bau  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
@@ -1455,7 +1462,7 @@ Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 4 W 832 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src cret_d_y_bau.json  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src cret_d_y_bau.json --nowarp  (0.9 s, rc 0)
 Bahnhof Crêt-d'y-Bau: Achse 8960 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 1 W 833 H 216
 
@@ -1465,11 +1472,9 @@ Bahnhof Les Echets: Achse 8955 m, Ausschnitt s=4274…4694, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 1 W 804 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src la_perche.json --out /tmp/_chk_la_perche.svg  (0.9 s, rc 0)
-Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 4 W 832 H 216
-Befunde: {}
-eindeutig: {}
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py cret_d_y_bau  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py les_echets  (0.4 s, rc 0)
@@ -1477,24 +1482,16 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py cret_d_y_bau  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src la_perche.json --out /tmp/_chk_la_perche.svg  (0.9 s, rc 0)
+Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 4 W 832 H 216
+Befunde: {}
+eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src paccot.json --nowarp  (1.0 s, rc 0)
 Bahnhof Paccot: Achse 8955 m, Ausschnitt s=4271…4693, 2 Weichen, 1 Perrons
 chains 2 lanes 1 segs 4 W 831 H 216
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src la_perche.json --bare --out la_perche_bare.svg  (0.9 s, rc 0)
-Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 4 W 832 H 215
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_echets.json  (0.9 s, rc 0)
-Bahnhof Les Echets: Achse 8955 m, Ausschnitt s=4274…4694, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 1 W 804 H 216
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src cret_d_y_bau.json  (0.9 s, rc 0)
@@ -1507,21 +1504,34 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 389 px -> entzerrt 389 px
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_echets.json  (0.9 s, rc 0)
+Bahnhof Les Echets: Achse 8955 m, Ausschnitt s=4274…4694, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 1 W 804 H 216
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src la_perche.json --bare --out la_perche_bare.svg  (0.9 s, rc 0)
+Bahnhof La Perche: Achse 7060 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 4 W 832 H 215
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py cret_d_y_bau  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py les_echets  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src cret_d_y_bau.json --out /tmp/_chk_cret_d_y_bau.svg  (0.9 s, rc 0)
-Bahnhof Crêt-d'y-Bau: Achse 8960 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 1 W 833 H 216
-Befunde: {}
-eindeutig: {}
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src paccot.json  (1.0 s, rc 0)
 Bahnhof Paccot: Achse 8955 m, Ausschnitt s=4271…4693, 2 Weichen, 1 Perrons
 chains 2 lanes 1 segs 4 W 831 H 216
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src cret_d_y_bau.json  (0.9 s, rc 0)
+Bahnhof Crêt-d'y-Bau: Achse 8960 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 1 W 833 H 216
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_echets.json  (0.9 s, rc 0)
@@ -1539,14 +1549,11 @@ Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 2 W 765 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src cret_d_y_bau.json --bare --out cret_d_y_bau_bare.svg  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src cret_d_y_bau.json --out /tmp/_chk_cret_d_y_bau.svg  (0.9 s, rc 0)
 Bahnhof Crêt-d'y-Bau: Achse 8960 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 1 W 833 H 215
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py planchamp  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
+chains 1 lanes 1 segs 1 W 833 H 216
+Befunde: {}
+eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src les_echets.json --out /tmp/_chk_les_echets.svg  (0.9 s, rc 0)
@@ -1561,9 +1568,14 @@ Bahnhof Paccot: Achse 8955 m, Ausschnitt s=4271…4693, 2 Weichen, 1 Perrons
 chains 2 lanes 1 segs 4 W 831 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src planchamp.json  (0.9 s, rc 0)
-Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 2 W 765 H 216
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py planchamp  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src cret_d_y_bau.json --bare --out cret_d_y_bau_bare.svg  (0.9 s, rc 0)
+Bahnhof Crêt-d'y-Bau: Achse 8960 m, Ausschnitt s=4272…4692, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 1 W 833 H 215
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_echets.json --bare --out les_echets_bare.svg  (0.9 s, rc 0)
@@ -1571,9 +1583,9 @@ Bahnhof Les Echets: Achse 8955 m, Ausschnitt s=4274…4694, 0 Weichen, 1 Perrons
 chains 1 lanes 1 segs 1 W 804 H 215
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py planchamp  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src planchamp.json  (0.9 s, rc 0)
+Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 2 W 765 H 216
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src paccot.json --out /tmp/_chk_paccot.svg  (1.0 s, rc 0)
@@ -1583,24 +1595,19 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src sendy_sollard.json --nowarp  (1.0 s, rc 0)
-Bahnhof Sendy-Sollard: Achse 8950 m, Ausschnitt s=4217…4691, 2 Weichen, 0 Perrons
-chains 2 lanes 2 segs 7 W 838 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py sendy_sollard  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py planchamp  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 436 px -> entzerrt 436 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src planchamp.json  (0.9 s, rc 0)
-Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 2 W 765 H 216
+Breite linear 386 px -> entzerrt 386 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src paccot.json --bare --out paccot_bare.svg  (1.0 s, rc 0)
 Bahnhof Paccot: Achse 8955 m, Ausschnitt s=4271…4693, 2 Weichen, 1 Perrons
 chains 2 lanes 1 segs 4 W 831 H 215
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src planchamp.json  (0.9 s, rc 0)
+Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 2 W 765 H 216
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux_les_planches.json --nowarp  (0.9 s, rc 0)
@@ -1609,16 +1616,9 @@ Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 328,110
 chains 1 lanes 1 segs 4 W 804 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src sendy_sollard.json  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src sendy_sollard.json --nowarp  (1.0 s, rc 0)
 Bahnhof Sendy-Sollard: Achse 8950 m, Ausschnitt s=4217…4691, 2 Weichen, 0 Perrons
 chains 2 lanes 2 segs 7 W 838 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src planchamp.json --out /tmp/_chk_planchamp.svg  (0.9 s, rc 0)
-Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 2 W 765 H 216
-Befunde: {}
-eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montreux_les_planches  (0.4 s, rc 0)
@@ -1631,9 +1631,11 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 436 px -> entzerrt 436 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src planchamp.json --bare --out planchamp_bare.svg  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src planchamp.json --out /tmp/_chk_planchamp.svg  (0.9 s, rc 0)
 Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
-chains 1 lanes 1 segs 2 W 765 H 215
+chains 1 lanes 1 segs 2 W 765 H 216
+Befunde: {}
+eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src toveyre.json --nowarp  (0.9 s, rc 0)
@@ -1660,9 +1662,19 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src planchamp.json --bare --out planchamp_bare.svg  (0.9 s, rc 0)
+Bahnhof Planchamp: Achse 8655 m, Ausschnitt s=3977…4397, 0 Weichen, 1 Perrons
+chains 1 lanes 1 segs 2 W 765 H 215
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py montreux_les_planches  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py sendy_sollard  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 436 px -> entzerrt 436 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src toveyre.json  (0.9 s, rc 0)
@@ -1673,23 +1685,15 @@ Portal an OSM-Stelle: Tunnel-Way 727584092 (1 Gleis/e) bei 344,110
 chains 1 lanes 1 segs 7 W 836 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src sendy_sollard.json --out /tmp/_chk_sendy_sollard.svg  (1.0 s, rc 0)
-Bahnhof Sendy-Sollard: Achse 8950 m, Ausschnitt s=4217…4691, 2 Weichen, 0 Perrons
-chains 2 lanes 2 segs 7 W 838 H 240
-Befunde: {}
-eindeutig: {}
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux_les_planches.json  (0.9 s, rc 0)
 Bahnhof Montreux-Les Planches: Achse 6700 m, Ausschnitt s=2008…2428, 0 Weichen, 1 Perrons
 Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 328,110
 chains 1 lanes 1 segs 4 W 804 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src valmont.json --nowarp  (0.9 s, rc 0)
-Bahnhof Valmont: Achse 8235 m, Ausschnitt s=3554…3974, 0 Weichen, 1 Perrons
-Portal an OSM-Stelle: Tunnel-Way 39846376 (1 Gleis/e) bei 389,110
-chains 1 lanes 1 segs 2 W 770 H 216
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src sendy_sollard.json  (1.0 s, rc 0)
+Bahnhof Sendy-Sollard: Achse 8950 m, Ausschnitt s=4217…4691, 2 Weichen, 0 Perrons
+chains 2 lanes 2 segs 7 W 838 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py toveyre  (0.4 s, rc 0)
@@ -1697,9 +1701,10 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py valmont  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src valmont.json --nowarp  (0.9 s, rc 0)
+Bahnhof Valmont: Achse 8235 m, Ausschnitt s=3554…3974, 0 Weichen, 1 Perrons
+Portal an OSM-Stelle: Tunnel-Way 39846376 (1 Gleis/e) bei 389,110
+chains 1 lanes 1 segs 2 W 770 H 216
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src montreux_les_planches.json --out /tmp/_chk_montreux_les_planches.svg  (0.9 s, rc 0)
@@ -1710,9 +1715,16 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src sendy_sollard.json --bare --out sendy_sollard_bare.svg  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py valmont  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src sendy_sollard.json --out /tmp/_chk_sendy_sollard.svg  (1.0 s, rc 0)
 Bahnhof Sendy-Sollard: Achse 8950 m, Ausschnitt s=4217…4691, 2 Weichen, 0 Perrons
-chains 2 lanes 2 segs 7 W 838 H 239
+chains 2 lanes 2 segs 7 W 838 H 240
+Befunde: {}
+eindeutig: {}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src toveyre.json  (0.9 s, rc 0)
@@ -1723,21 +1735,16 @@ Portal an OSM-Stelle: Tunnel-Way 727584092 (1 Gleis/e) bei 344,110
 chains 1 lanes 1 segs 7 W 836 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src valmont.json  (0.9 s, rc 0)
-Bahnhof Valmont: Achse 8235 m, Ausschnitt s=3554…3974, 0 Weichen, 1 Perrons
-Portal an OSM-Stelle: Tunnel-Way 39846376 (1 Gleis/e) bei 389,110
-chains 1 lanes 1 segs 2 W 770 H 216
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src montreux_les_planches.json --bare --out montreux_les_planches_bare.svg  (0.9 s, rc 0)
 Bahnhof Montreux-Les Planches: Achse 6700 m, Ausschnitt s=2008…2428, 0 Weichen, 1 Perrons
 Portal an OSM-Stelle: Tunnel-Way 39846366 (1 Gleis/e) bei 328,110
 chains 1 lanes 1 segs 4 W 804 H 215
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py valmont  (0.5 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src valmont.json  (0.9 s, rc 0)
+Bahnhof Valmont: Achse 8235 m, Ausschnitt s=3554…3974, 0 Weichen, 1 Perrons
+Portal an OSM-Stelle: Tunnel-Way 39846376 (1 Gleis/e) bei 389,110
+chains 1 lanes 1 segs 2 W 770 H 216
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src toveyre.json --out /tmp/_chk_toveyre.svg  (0.9 s, rc 0)
@@ -1750,19 +1757,12 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src le_tremblex.json --nowarp  (1.0 s, rc 0)
-Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
-Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
-chains 2 lanes 2 segs 5 W 801 H 240
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src sendy_sollard.json --bare --out sendy_sollard_bare.svg  (1.0 s, rc 0)
+Bahnhof Sendy-Sollard: Achse 8950 m, Ausschnitt s=4217…4691, 2 Weichen, 0 Perrons
+chains 2 lanes 2 segs 7 W 838 H 239
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src valmont.json  (0.9 s, rc 0)
-Bahnhof Valmont: Achse 8235 m, Ausschnitt s=3554…3974, 0 Weichen, 1 Perrons
-Portal an OSM-Stelle: Tunnel-Way 39846376 (1 Gleis/e) bei 389,110
-chains 1 lanes 1 segs 2 W 770 H 216
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py le_tremblex  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py valmont  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
@@ -1775,9 +1775,31 @@ Portal an OSM-Stelle: Tunnel-Way 727584092 (1 Gleis/e) bei 344,110
 chains 1 lanes 1 segs 7 W 836 H 215
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src valmont.json  (0.9 s, rc 0)
+Bahnhof Valmont: Achse 8235 m, Ausschnitt s=3554…3974, 0 Weichen, 1 Perrons
+Portal an OSM-Stelle: Tunnel-Way 39846376 (1 Gleis/e) bei 389,110
+chains 1 lanes 1 segs 2 W 770 H 216
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src le_tremblex.json --nowarp  (1.0 s, rc 0)
+Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
+Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
+chains 2 lanes 2 segs 5 W 801 H 240
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src fontanivent.json --nowarp  (1.0 s, rc 0)
 Bahnhof Fontanivent: Achse 8965 m, Ausschnitt s=4278…4698, 3 Weichen, 1 Perrons
 chains 3 lanes 3 segs 6 W 782 H 253
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py le_tremblex  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py fontanivent  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 402 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src valmont.json --out /tmp/_chk_valmont.svg  (0.9 s, rc 0)
@@ -1788,20 +1810,21 @@ Befunde: {}
 eindeutig: {}
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_cases.json --nowarp  (1.0 s, rc 0)
+Bahnhof Les Cases: Achse 8980 m, Ausschnitt s=4286…4706, 3 Weichen, 1 Perrons
+Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 347,147
+chains 3 lanes 3 segs 6 W 793 H 253
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src le_tremblex.json  (1.0 s, rc 0)
 Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
 Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
 chains 2 lanes 2 segs 5 W 801 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py fontanivent  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 402 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py le_tremblex  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src fontanivent.json  (1.0 s, rc 0)
+Bahnhof Fontanivent: Achse 8965 m, Ausschnitt s=4278…4698, 3 Weichen, 1 Perrons
+chains 3 lanes 3 segs 6 W 797 H 253
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src valmont.json --bare --out valmont_bare.svg  (0.9 s, rc 0)
@@ -1810,26 +1833,14 @@ Portal an OSM-Stelle: Tunnel-Way 39846376 (1 Gleis/e) bei 389,110
 chains 1 lanes 1 segs 2 W 770 H 215
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_cases.json --nowarp  (1.0 s, rc 0)
-Bahnhof Les Cases: Achse 8980 m, Ausschnitt s=4286…4706, 3 Weichen, 1 Perrons
-Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 347,147
-chains 3 lanes 3 segs 6 W 793 H 253
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src fontanivent.json  (1.0 s, rc 0)
-Bahnhof Fontanivent: Achse 8965 m, Ausschnitt s=4278…4698, 3 Weichen, 1 Perrons
-chains 3 lanes 3 segs 6 W 797 H 253
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src le_tremblex.json  (1.0 s, rc 0)
-Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
-Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
-chains 2 lanes 2 segs 5 W 801 H 240
-
-
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py les_cases  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 366 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py le_tremblex  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py fontanivent  (0.4 s, rc 0)
@@ -1843,18 +1854,10 @@ Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 347,147
 chains 3 lanes 3 segs 6 W 772 H 253
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src le_tremblex.json --out /tmp/_chk_le_tremblex.svg  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src le_tremblex.json  (1.0 s, rc 0)
 Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
 Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
 chains 2 lanes 2 segs 5 W 801 H 240
-Befunde: {}
-eindeutig: {}
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jor.json --nowarp  (1.0 s, rc 0)
-Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
-Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 454,134
-chains 4 lanes 4 segs 10 W 813 H 276
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src fontanivent.json  (1.0 s, rc 0)
@@ -1867,15 +1870,23 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 366 px
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jor.json --nowarp  (1.0 s, rc 0)
+Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
+Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 454,134
+chains 4 lanes 4 segs 10 W 813 H 276
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src le_tremblex.json --out /tmp/_chk_le_tremblex.svg  (1.0 s, rc 0)
+Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
+Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
+chains 2 lanes 2 segs 5 W 801 H 240
+Befunde: {}
+eindeutig: {}
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py jor  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 391 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src le_tremblex.json --bare --out le_tremblex_bare.svg  (1.0 s, rc 0)
-Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
-Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
-chains 2 lanes 2 segs 5 W 801 H 239
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src fontanivent.json --out /tmp/_chk_fontanivent.svg  (1.0 s, rc 0)
@@ -1891,15 +1902,16 @@ Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 347,147
 chains 3 lanes 3 segs 6 W 772 H 253
 
 
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src le_tremblex.json --bare --out le_tremblex_bare.svg  (1.0 s, rc 0)
+Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e): 275099043
+Bahnhof Le Tremblex: Achse 8970 m, Ausschnitt s=4277…4697, 1 Weichen, 1 Perrons
+chains 2 lanes 2 segs 5 W 801 H 239
+
+
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jor.json  (1.0 s, rc 0)
 Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
 Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 459,134
 chains 4 lanes 4 segs 10 W 818 H 276
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py jor  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 391 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src fontanivent.json --bare --out fontanivent_bare.svg  (1.0 s, rc 0)
@@ -1915,20 +1927,9 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion_college.json --nowarp  (0.9 s, rc 0)
-Bahnhof Glion-Collège: Achse 8950 m, Ausschnitt s=4175…4695, 0 Weichen, 2 Perrons
-chains 1 lanes 1 segs 3 W 787 H 216
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jor.json  (1.0 s, rc 0)
-Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
-Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 459,134
-chains 4 lanes 4 segs 10 W 818 H 276
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py glion_college  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py jor  (0.4 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 478 px -> entzerrt 478 px
+Breite linear 386 px -> entzerrt 391 px
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src les_cases.json --bare --out les_cases_bare.svg  (1.0 s, rc 0)
@@ -1937,27 +1938,20 @@ Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 347,147
 chains 3 lanes 3 segs 6 W 772 H 252
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src vernex.json --nowarp  (0.9 s, rc 0)
-Bahnhof Vernex: Achse 4860 m, Ausschnitt s=1566…1986, 4 Weichen, 0 Perrons
-chains 2 lanes 2 segs 8 W 837 H 240
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jor.json  (1.0 s, rc 0)
+Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
+Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 459,134
+chains 4 lanes 4 segs 10 W 818 H 276
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion_college.json  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion_college.json --nowarp  (0.9 s, rc 0)
 Bahnhof Glion-Collège: Achse 8950 m, Ausschnitt s=4175…4695, 0 Weichen, 2 Perrons
 chains 1 lanes 1 segs 3 W 787 H 216
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src jor.json --out /tmp/_chk_jor.svg  (1.0 s, rc 0)
-Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
-Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 459,134
-chains 4 lanes 4 segs 10 W 818 H 276
-Befunde: {}
-eindeutig: {}
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py vernex  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 227 px
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src vernex.json --nowarp  (0.9 s, rc 0)
+Bahnhof Vernex: Achse 4860 m, Ausschnitt s=1566…1986, 4 Weichen, 0 Perrons
+chains 2 lanes 2 segs 8 W 837 H 240
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py glion_college  (0.4 s, rc 0)
@@ -1965,18 +1959,41 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 478 px -> entzerrt 478 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jor.json --bare --out jor_bare.svg  (0.8 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py vernex  (0.4 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 227 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src jor.json --out /tmp/_chk_jor.svg  (0.9 s, rc 0)
+Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
+Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 459,134
+chains 4 lanes 4 segs 10 W 818 H 276
+Befunde: {}
+eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion_college.json  (0.7 s, rc 0)
+Bahnhof Glion-Collège: Achse 8950 m, Ausschnitt s=4175…4695, 0 Weichen, 2 Perrons
+chains 1 lanes 1 segs 3 W 787 H 216
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py glion_college  (0.3 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 478 px -> entzerrt 478 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src vernex.json  (0.9 s, rc 0)
+Bahnhof Vernex: Achse 4860 m, Ausschnitt s=1566…1986, 4 Weichen, 0 Perrons
+chains 2 lanes 2 segs 8 W 678 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src jor.json --bare --out jor_bare.svg  (1.0 s, rc 0)
 Bahnhof Jor: Achse 8970 m, Ausschnitt s=4276…4696, 4 Weichen, 1 Perrons
 Portal an OSM-Stelle: Tunnel-Way 129299930 (1 Gleis/e) bei 459,134
 chains 4 lanes 4 segs 10 W 818 H 276
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src vernex.json  (0.8 s, rc 0)
-Bahnhof Vernex: Achse 4860 m, Ausschnitt s=1566…1986, 4 Weichen, 0 Perrons
-chains 2 lanes 2 segs 8 W 678 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion_college.json  (0.8 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src glion_college.json  (0.6 s, rc 0)
 Bahnhof Glion-Collège: Achse 8950 m, Ausschnitt s=4175…4695, 0 Weichen, 2 Perrons
 chains 1 lanes 1 segs 3 W 787 H 216
 
@@ -1986,14 +2003,14 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 227 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src glion_college.json --out /tmp/_chk_glion_college.svg  (0.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src glion_college.json --out /tmp/_chk_glion_college.svg  (0.7 s, rc 0)
 Bahnhof Glion-Collège: Achse 8950 m, Ausschnitt s=4175…4695, 0 Weichen, 2 Perrons
 chains 1 lanes 1 segs 3 W 787 H 216
 Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src vernex.json  (0.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src vernex.json  (0.7 s, rc 0)
 Bahnhof Vernex: Achse 4860 m, Ausschnitt s=1566…1986, 4 Weichen, 0 Perrons
 chains 2 lanes 2 segs 8 W 678 H 240
 
@@ -2065,18 +2082,18 @@ F11 quer ausgerichtet: {'La Perche': 3.4, 'Rochers de Naye': 3.4}
   REGELN 4.12: Montreux Abgang ohne Stummel 60° + 15° -> 45°
   Spurwechsel gezeichnet: 0
   Kreuzungen mit Brücke: 0
-  U-Abgang-Kreuzungen: 1
   Nebengleise/Spurwechsel freie Strecke gezeichnet: 2
   Portal Glion–Toveyre: Reihenfolge wie OSM, +13 px verschoben
-  Name Montreux: um 12/-36 px verschoben (lag auf Linien, REGELN 0.8)
+  Name Montreux: um 30/-36 px verschoben (lag auf Linien, REGELN 0.8)
   Name Montbovon: um 24/-54 px verschoben (lag auf Linien, REGELN 0.8)
-ok 7916 3179
+  Name Montreux-Les Planches: liegt auf einer Strecke, daneben kein Platz
+ok 7947 3230
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/lage_suche.py mob_region --max-sek 1500 --json lage_suche.json --start {"Lenk im Simmental": 90, "Zweisimmen": -45, "Chamby": -60, "Montbovon": 30}  (167.7 s, rc 0)
-Lagesuche mob_region: Ausgang Unruhe 234 {'topo_T6': 2, 'lage_L2': 3, 'lage_L4': 1, 'lage_L3a': 13, 'lage_L3': 1, 'regel_G1?': 4, 'regel_G2': 15, 'ruhe_ecken': 5}; Knotenbahnhöfe ['Rochers de Naye', 'Lenk im Simmental', 'Zweisimmen', 'Montreux', 'Chamby', 'Montbovon']
-  Start von der veröffentlichten Lage {'Lenk im Simmental': 90, 'Zweisimmen': -45, 'Chamby': -60, 'Montbovon': 30}: Unruhe 114
-Lagesuche mob_region: Unruhe 234 -> 114 in 168 s, 38 Varianten
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/lage_suche.py mob_region --max-sek 1500 --json lage_suche.json --start {"Lenk im Simmental": 90, "Zweisimmen": -45, "Chamby": -60, "Montbovon": 30}  (167.1 s, rc 0)
+Lagesuche mob_region: Ausgang Unruhe 241 {'topo_T6': 2, 'lage_L2': 3, 'lage_L4': 1, 'lage_L3a': 13, 'lage_L3': 1, 'regel_G1?': 4, 'regel_G2': 17, 'regel_G6': 1, 'ruhe_ecken': 5}; Knotenbahnhöfe ['Rochers de Naye', 'Lenk im Simmental', 'Zweisimmen', 'Montreux', 'Chamby', 'Montbovon']
+  Start von der veröffentlichten Lage {'Lenk im Simmental': 90, 'Zweisimmen': -45, 'Chamby': -60, 'Montbovon': 30}: Unruhe 121
+Lagesuche mob_region: Unruhe 241 -> 121 in 167 s, 38 Varianten
 Lage übernommen: {'Lenk im Simmental': 90, 'Zweisimmen': -45, 'Chamby': -60, 'Montbovon': 30}
 
 
@@ -2098,12 +2115,13 @@ F11 quer ausgerichtet: {'La Perche': 3.7, 'Rochers de Naye': 3.7}
   Portal Zweisimmen–Oeschseite: Reihenfolge wie OSM, -10 px verschoben
   Portal Zweisimmen–Oeschseite: Reihenfolge wie OSM, -10 px verschoben
   Portal Glion–Toveyre: Reihenfolge wie OSM, +13 px verschoben
-  Name Zweisimmen: um 42/0 px verschoben (lag auf Linien, REGELN 0.8)
-  Name Montreux: um 12/-42 px verschoben (lag auf Linien, REGELN 0.8)
+  Name Zweisimmen: um 60/6 px verschoben (lag auf Linien, REGELN 0.8)
+  Name Montreux: um 30/-42 px verschoben (lag auf Linien, REGELN 0.8)
   Name Chernex: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)
   Name Saanenmöser: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)
   Name Gstaad: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)
-ok 6004 6120
+  Name Montreux-Les Planches: um 32 px verschoben (lag auf einer Strecke, REGELN 0.8)
+ok 6050 6139
 
 == Topologie Region (T1–T6) ==
   keine Befunde
@@ -2148,26 +2166,29 @@ Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, St
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/regel_pruefung.py region.svg --json regeln.json  (0.6 s, rc 0)
-G1?	-1107.7,2915.7	Rochers de Naye	2 Gleisnummer(n) offen (?) – von Hand eintragen
-G1?	-3602.3,2932.8	Glion	2 Gleisnummer(n) offen (?) – von Hand eintragen
-G1?	-3394.3,1577.3	Chamby	2 Gleisnummer(n) offen (?) – von Hand eintragen
-G1?	-1652.4,2907.0	Jaman	2 Gleisnummer(n) offen (?) – von Hand eintragen
-G2	-985.3,2972.0	Rochers de Naye	Weiche ohne Ausrundung (19°)
-G2	-4215.9,3017.2	Montreux	Weiche ohne Ausrundung (13°)
-G2	-4237.1,2996.0	Montreux	Weiche ohne Ausrundung (32°)
-G2	-4212.7,2963.4	Montreux	Weiche ohne Ausrundung (31°)
-G2	-4222.8,2981.8	Montreux	Weiche ohne Ausrundung (32°)
-G2	-4248.8,2884.5	Montreux	Weiche ohne Ausrundung (13°)
-G2	-4226.9,2977.7	Montreux	Weiche ohne Ausrundung (31°)
-G2	-3352.2,2961.5	Glion	Weiche ohne Ausrundung (60°)
-G2	-3445.7,1768.0	Chernex	Weiche ohne Ausrundung (13°)
-G2	-3443.6,1753.3	Chernex	Weiche ohne Ausrundung (15°)
-G2	81.3,-1193.4	Lenk im Simmental	Weiche ohne Ausrundung (15°)
-G2	-3515.8,1900.4	Fontanivent	Weiche ohne Ausrundung (26°)
-G2	-1100.1,-1060.5	-	Weiche ohne Ausrundung (60°)
-G2	33.8,-2194.4	-	Weiche ohne Ausrundung (60°)
-G2	20.2,-2180.7	-	Weiche ohne Ausrundung (60°)
-Regelprüfung: {'G1?': 4, 'G2': 15}
+G1?	-1100.5,2903.5	Rochers de Naye	2 Gleisnummer(n) offen (?) – von Hand eintragen
+G1?	-3605.4,2920.7	Glion	2 Gleisnummer(n) offen (?) – von Hand eintragen
+G1?	-3387.0,1578.6	Chamby	2 Gleisnummer(n) offen (?) – von Hand eintragen
+G1?	-1648.2,2894.8	Jaman	2 Gleisnummer(n) offen (?) – von Hand eintragen
+G2	-978.1,2959.8	Rochers de Naye	Weiche ohne Ausrundung (19°)
+G2	-4230.4,3037.8	Montreux	Weiche ohne Ausrundung (60°)
+G2	-4211.6,3052.1	Montreux	Weiche ohne Ausrundung (49°)
+G2	-4204.3,3059.4	Montreux	Weiche ohne Ausrundung (15°)
+G2	-4208.2,2961.9	Montreux	Weiche ohne Ausrundung (31°)
+G2	-4244.5,3038.9	Montreux	Weiche ohne Ausrundung (31°)
+G2	-4218.3,2980.3	Montreux	Weiche ohne Ausrundung (31°)
+G2	-4250.2,2877.1	Montreux	Weiche ohne Ausrundung (13°)
+G2	-4222.4,2976.1	Montreux	Weiche ohne Ausrundung (31°)
+G2	-3355.3,2949.3	Glion	Weiche ohne Ausrundung (60°)
+G2	-3438.4,1769.2	Chernex	Weiche ohne Ausrundung (13°)
+G2	-3436.3,1754.5	Chernex	Weiche ohne Ausrundung (15°)
+G2	88.7,-1192.1	Lenk im Simmental	Weiche ohne Ausrundung (15°)
+G2	-3508.4,1901.7	Fontanivent	Weiche ohne Ausrundung (26°)
+G2	-1092.8,-1059.2	-	Weiche ohne Ausrundung (60°)
+G2	41.2,-2193.1	-	Weiche ohne Ausrundung (60°)
+G2	27.5,-2179.4	-	Weiche ohne Ausrundung (60°)
+G6	80.1,-2274.7	Zweisimmen	Linien stossen mit Knick 60° zusammen (Knubbel)
+Regelprüfung: {'G1?': 4, 'G2': 17, 'G6': 1}
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/ruhe.py . --json ruhe_plaene.json  (0.4 s, rc 0)
@@ -2175,17 +2196,16 @@ T7 chamby: Treppe bei x=391.5, y=134.0
 T7 glion: Treppe bei x=521.5, y=146.0
 T7 gstaad: Treppe bei x=479.9, y=146.0
 T7 montbovon: Treppe bei x=566.4, y=134.0
-T7 zweisimmen: Treppe bei x=369.8, y=266.6
-T7 zweisimmen: Treppe bei x=399.7, y=170.0
-T7: 6 Befunde (6 Treppen, 0 Ecken)
+T7 zweisimmen: Treppe bei x=423.9, y=260.0
+T7: 5 Befunde (5 Treppen, 0 Ecken)
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/ruhe.py . --region region.svg --json ruhe_region.json  (0.4 s, rc 0)
-T7 Regionalplan: Ecke bei x=-4177.6, y=3023.2
-T7 Regionalplan: Ecke bei x=-4155.2, y=3020.1
-T7 Regionalplan: Treppe bei x=-3232.7, y=1251.7
-T7 Regionalplan: Ecke bei x=25.9, y=-2196.4 (Nebengleis)
+T7 Regionalplan: Ecke bei x=-4170.2, y=3024.5
+T7 Regionalplan: Ecke bei x=-4147.9, y=3021.4
+T7 Regionalplan: Treppe bei x=-3225.4, y=1252.8
+T7 Regionalplan: Ecke bei x=32.7, y=-2195.3 (Nebengleis)
 T7 Regionalplan: 4 Befunde (1 Treppen)
 
 
-== Unruhe 162 (Basis 781) besser: schlechter {} besser {'lage_L2': -28, 'lage_L3': -7, 'regel_G2': -8, 'regel_G6': -3, 'ruhe_treppen': -3, 'topo_T6': -3}
+== Unruhe 161 (Basis 781) besser: schlechter {} besser {'lage_L2': -28, 'lage_L3': -7, 'regel_G2': -6, 'regel_G6': -2, 'ruhe_treppen': -4, 'topo_T6': -3}
