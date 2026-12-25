@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2026-12-25 14:19 UTC",
- "code_commit": "9b71d9cf7a7614a8f592d688c141941220eef6aa",
+ "erzeugt": "2026-12-25 20:57 UTC",
+ "code_commit": "d7a5a9104821250d6387ec3a998ad24906786000",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -21,10 +21,10 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zurich_giesshubel": {
-   "name": "Zürich Giesshübel",
+  "zurich_saalsporthalle": {
+   "name": "Zürich Saalsporthalle",
    "ok": true,
-   "befunde": "Befunde: {'A': 1, 'B': 7, 'F': 1}",
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "zurich_binz": {
@@ -33,14 +33,20 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zurich_saalsporthalle": {
-   "name": "Zürich Saalsporthalle",
+  "zurich_friesenberg": {
+   "name": "Zürich Friesenberg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zurich_friesenberg": {
-   "name": "Zürich Friesenberg",
+  "zurich_giesshubel": {
+   "name": "Zürich Giesshübel",
+   "ok": true,
+   "befunde": "Befunde: {'B': 1, 'D': 2, 'F': 3}",
+   "optionen": []
+  },
+  "berghof": {
+   "name": "Berghof",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -56,12 +62,6 @@
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
-  },
-  "berghof": {
-   "name": "Berghof",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
   }
  },
  "verkettung": {
@@ -73,8 +73,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 6,
-  "ergebnis": 6,
+  "ausgang": 18,
+  "ergebnis": 18,
   "drehung": {},
   "varianten": 1
  },
@@ -82,14 +82,15 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_szu: 34 Weichen, Orte {'plan': 31}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 3,
+  "treppen": 4,
   "ecken": 0
  },
  "regeln": {
-  "G2": 3
+  "G2": 4
  },
  "planrand": 0,
  "lage": {
+  "L2": 1,
   "L3a": 1
  },
  "kennzahlen": {
@@ -99,15 +100,17 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 3,
-  "ruhe_treppen": 3,
+  "regel_G2": 4,
+  "ruhe_treppen": 4,
   "ruhe_ecken": 0,
   "planrand": 0,
+  "lage_L2": 1,
   "lage_L3a": 1
  },
- "unruhe": 30,
+ "unruhe": 50,
  "unruhe_teile": {
-  "regel_G2": 6,
-  "ruhe_treppen": 24
+  "regel_G2": 8,
+  "ruhe_treppen": 32,
+  "lage_L2": 10
  }
 }
