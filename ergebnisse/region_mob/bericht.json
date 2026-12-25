@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-25 13:43 UTC",
- "code_commit": "18746f4825ef5c54f65abe68125f6cc79c8de29e",
+ "erzeugt": "2026-12-25 14:12 UTC",
+ "code_commit": "9b71d9cf7a7614a8f592d688c141941220eef6aa",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -97,16 +97,16 @@
     "--hauptgleise"
    ]
   },
-  "chernex": {
-   "name": "Chernex",
-   "ok": true,
-   "befunde": "Befunde: {'B': 1, 'F': 1}",
-   "optionen": []
-  },
   "allieres": {
    "name": "Allières",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "chernex": {
+   "name": "Chernex",
+   "ok": true,
+   "befunde": "Befunde: {'B': 1, 'F': 1}",
    "optionen": []
   },
   "chamby": {
@@ -217,14 +217,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "montreux_les_planches": {
-   "name": "Montreux-Les Planches",
+  "sendy_sollard": {
+   "name": "Sendy-Sollard",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sendy_sollard": {
-   "name": "Sendy-Sollard",
+  "montreux_les_planches": {
+   "name": "Montreux-Les Planches",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
