@@ -155,6 +155,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Bahnhofplans Solothurn reicht über Solothurn West hinaus. (c) Oensingen: Gl. 1 – Linie 412 läuft in OSM über yard-Gleise, darum
   dünn (REGELN 1.21). (d) Meterspur in Biel, Oensingen und Niederbipp fehlt. (e) Lengnau – Grenchen Süd: kleiner Versatz an der
   Kreuzung mit der 232, weil Grenchen die Gleise zwei Ebenen auseinander zeichnet.
+  (f) Weichen der freien Strecke fehlen oder sind unsicher (HT8b, REGELN 4.7): Hägendorf – Egerkingen (dazu zwei Spurwechsel in
+  falscher Reihenfolge, HT9), Selzach – Solothurn West, Luterbach-Attisholz – Solothurn, Biel – Abgang 260, Biel – Biel Mett (2 Stellen).
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
