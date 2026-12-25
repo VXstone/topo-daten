@@ -363,6 +363,7 @@ def _strang_aus_osm():
         for i_, j_ in enumerate(P_[0][1]):
             x, y = a_["port_way"][i_], b_["port_way"][j_]
             w_.append([z_ for l_ in (W_[x]["nodes"], WEG_.get((x, y), []), W_[y]["nodes"]) for z_ in zip(l_, l_[1:])])
+        e["osm_knoten"] = [{n_ for k2_ in l_ for n_ in k2_} for l_ in w_]
         e["unten"] = [i_ for i_ in range(k_) if any(j_ != i_ and unten(w_[i_], w_[j_]) for j_ in range(k_))]
         e["unten_tunnel"] = any(unten(w_[i_], w_[j_]) == 2 for i_ in e["unten"] for j_ in range(k_) if j_ != i_)
         a_["strang"] = [f"osm{i_}" for i_ in range(k_)]; b_["strang"] = [f"osm{P_[0][1].index(j_)}" for j_ in range(k_)]
@@ -966,8 +967,8 @@ def _pf_gerade(n, q):
     b_ = open(PORTS[n]["_inset"] + "_bare.svg").read()
     m = re.search(r"M([-\d.]+),([-\d.]+)Q([-\d.]+),([-\d.]+) [-\d.]+,[-\d.]+L%.1f,%.1f(?=[\s\"])" % (q["x"], q["y"]), b_)
     if not m: return q
-    x0, y0, x1, y1 = map(float, m.groups()); PF_STUMMEL[n].append((q["x"], q["y"]))
-    return dict(q, x=x0, y=y0, a=math.atan2(y1 - y0, x1 - x0))
+    x0, y0, x1, y1 = map(float, m.groups())
+    return dict(q, spitze=(q["x"], q["y"]), x=x0, y=y0, a=math.atan2(y1 - y0, x1 - x0))
 if L0.get("pfeile_verbinden", True):
     _key = {nodes[n]["inset"]: n for n in ids if nodes[n]["inset"]}
     _pf = {n: [q for q in PORTS[n].get("pfeile", []) if q.get("ziel") and not q.get("doppelt")] for n in _key.values()}
@@ -977,7 +978,15 @@ if L0.get("pfeile_verbinden", True):
             pa = [q for q in _pf[a_n] if q["ziel"] == nodes[b_n]["inset"] and q.get("gegen") is not None]
             pb = [q for q in _pf[b_n] if q["ziel"] == nodes[a_n]["inset"] and q.get("gegen") is not None]
             if not pa or not pb: continue
-            pa = [_pf_gerade(a_n, q) for q in pa]; pb = [_pf_gerade(b_n, q) for q in pb]
+            ga, gb = [_pf_gerade(a_n, q) for q in pa], [_pf_gerade(b_n, q) for q in pb]
+            # nur wenn die geraden Gleise in einer Flucht liegen; sonst braucht der Versatz die Schräge (Sagliains – Sasslatsch)
+            _fl = []
+            for q in ga:
+                (p1, u1), g_ = _pf_reg(a_n, q), next((g_ for g_ in gb if g_["id"] == q["gegen"]), None)
+                if g_: d_ = _pf_reg(b_n, g_)[0] - p1; _fl.append(abs(float(d_[0] * u1[1] - d_[1] * u1[0])))
+            if _fl and max(_fl) < 12:
+                pa, pb = ga, gb
+                for n_, l_ in ((a_n, pa), (b_n, pb)): PF_STUMMEL[n_] += [q["spitze"] for q in l_ if q.get("spitze")]
             A_ = [(q, *_pf_reg(a_n, q)) for q in pa]; B_ = [(q, *_pf_reg(b_n, q)) for q in pb]
             # Paarung in Querreihenfolge (4.11.2026, Sagliains Sasslatsch – Autoverlad: nächste Spitze zuerst kreuzte die
             # beiden Ladegleise, Treppen): beide Seiten quer zur Verbindungsrichtung sortiert, das k-te mit dem k-ten
@@ -2422,9 +2431,10 @@ def _kreuzungen():
     # Gleise derselben Strecke, die die Seite wechseln (4.1, Biel 265 unter 410)
     for r_, L_, c_, w_ in RLINES:
         u_ = r_["edges"][0].get("unten") if len(r_["edges"]) == 1 else None
-        an_ = anchor.get((id(r_["first"]), r_["a"])) if u_ else None
+        ea_ = r_["edges"][0]["a"]              # «unten» zählt am Bahnhof a der Kante; die Strecke kann andersherum laufen (Biel Ost)
+        an_ = anchor.get((id(r_["edges"][0]), ea_)) if u_ else None
         if not an_: continue
-        q_ = [pos[r_["a"]] + np.asarray(p_, float) for p_ in an_["pts"]]
+        q_ = [pos[ea_] + np.asarray(p_, float) for p_ in an_["pts"]]
         tief = {k_ for k_, l_ in enumerate(L_) for i_ in u_ if min(np.linalg.norm(q_[i_] - l_[0]), np.linalg.norm(q_[i_] - l_[-1])) < 1.5}
         Lu, Lo = [L_[k_] for k_ in sorted(tief)], [l_ for k_, l_ in enumerate(L_) if k_ not in tief]
         P_ = [np.array([g_.x, g_.y]) for a_ in Lu for b_ in Lo for x_ in [_L2(a_).intersection(_L2(b_))] for g_ in getattr(x_, "geoms", [x_]) if g_.geom_type == "Point" and not g_.is_empty]
@@ -2853,6 +2863,14 @@ def _nebengleise():
             j_out = max(range(len(lines)), key=lambda j: float((np.array(_L5([tuple(q_) for q_ in lines[j]]).interpolate(
                 _L5([tuple(q_) for q_ in lines[j]]).project(_pmP)).coords[0]) - pm) @ nv))
             Lo = lines[j_out]
+            # wechselt ein Gleis der Strecke die Seite, liegt aussen nicht immer das Gleis mit der Weiche (Biel Ost – Mett, 265 unter 410)
+            _ek = r["edges"][0] if len(r["edges"]) == 1 else {}
+            _an = anchor.get((id(_ek), _ek["a"])) if _ek.get("unten") else None
+            _gl = [i_ for i_, k_ in enumerate(_ek.get("osm_knoten", [])) if set(att) & k_] if _an else []
+            if len(_gl) == 1:
+                _q0 = pos[_ek["a"]] + np.asarray(_an["pts"][_gl[0]], float)
+                j_out = min(range(len(lines)), key=lambda j: min(np.linalg.norm(_q0 - lines[j][0]), np.linalg.norm(_q0 - lines[j][-1])))
+                Lo = lines[j_out]
             Lpx = float(np.sum(np.hypot(*np.diff(np.asarray(Lo, float), axis=0).T))) or 1
             off = 0.8 * TG; run = (off / TAN60) / Lpx
             def offp(t_):

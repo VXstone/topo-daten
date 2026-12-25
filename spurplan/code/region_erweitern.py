@@ -12,6 +12,7 @@ der Region eingetragen: Topologie (<name>_topologie.json), OSM-Daten des Regiona
   knoten            [{"haupt": …, "mitglieder": […]}] – Betriebspunkte in einem gemeinsamen Plan
   optionen_je       {Bahnhof: ["--hauptgleise"]}
   repo_bahnhoefe    Bahnhöfe, deren Plan aus dem Workflow «plaene» kommt (kein eigener Ausschnitt)
+  meterspur         {Bahnhof: Ziel} oder {Bahnhof: {"links": Ziel, "rechts": Ziel}} – Meterspur im Bahnhofplan (REGELN 2.12)
   orte, linien_orte Zielorte der neuen Abgänge; linien_orte_neu: Linien, deren bisherige Zielorte ersetzt werden
 Mehrfach aufrufen ist erlaubt: ein früher eingetragenes Stück wird zuerst entfernt (Knoten mit "erweiterung": <name>).
 """
@@ -27,6 +28,7 @@ def schreib(d, p, **kw): json.dump(d, open(p, "w"), ensure_ascii=False, **kw)
 
 # ---- Vorbereitung wie bei einer Linien-Region, nur Normalspur (Meterspur kommt über «meterspur» im Bahnhofplan, REGELN 2.12)
 D = json.load(gzip.open(DATEN)); D = D["elements"] if "elements" in D else D
+METER = [e for e in D if e["type"] == "way" and e.get("tags", {}).get("railway") == "narrow_gauge"]
 D = [e for e in D if e["type"] != "way" or e.get("tags", {}).get("railway") not in ("narrow_gauge", "funicular", "tram", "light_rail")]
 schreib({"elements": D}, os.path.join(TMP, "_daten.json"))
 schreib(K.get("knoten", []), os.path.join(TMP, "knoten.json"))
@@ -108,6 +110,15 @@ for n in innen:
     for f in (f"{b}.json", f"{b}_fern.json"): shutil.copy(os.path.join(TMP, f), WS)
     ov = os.path.join(EF[:-5], f"{b}_override.json")
     if os.path.exists(ov): shutil.copy(ov, WS)
+    # Meterspur neben oder unter dem Bahnhof (REGELN 2.12, Daniel 25.12.2026): «meterspur» {Name: Ziel oder {"links", "rechts"}} –
+    # die Gleise kommen aus den Bahndaten, gezeichnet wird nach der Topologie (spurplan_schema _ms_netz)
+    if n["name"] in K.get("meterspur", {}):
+        la_, lo_ = BP[b]["lat"], BP[b]["lon"]; kx_ = 111320 * math.cos(math.radians(la_))
+        ms_ = [e for e in METER if any(math.hypot((p_["lat"] - la_) * 110540, (p_["lon"] - lo_) * kx_) < 700 for p_ in e.get("geometry", []) if p_)]
+        schreib({"elements": ms_}, os.path.join(WS, f"{b}_meter.json"))
+        o_ = lies(os.path.join(WS, f"{b}_override.json")) if os.path.exists(os.path.join(WS, f"{b}_override.json")) else {}
+        o_.update(meterspur=f"{b}_meter.json", meterspur_cfg={"ziel": K["meterspur"][n["name"]]})
+        schreib(o_, os.path.join(WS, f"{b}_override.json"), indent=1)
 KR.setdefault("erweiterung", {})[STUECK] = liste
 # jeder neue Bahnhof zeigt im Regionalplan seinen eigenen Plan, auch nahe beim Nachbarn (REGELN 4.11; sonst wird er zum Halt)
 L["eigenes_feld"] = L.get("eigenes_feld", []) + [n["name"] for n in innen if n["kind"] == "station" and n["name"] not in L.get("eigenes_feld", [])]

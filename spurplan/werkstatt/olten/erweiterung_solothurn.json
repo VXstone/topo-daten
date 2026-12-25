@@ -15,5 +15,6 @@
  "repo_bahnhoefe": ["solothurn"],
  "optionen_je": {"Oensingen": ["--hauptgleise"]},
  "orte": {"Biel": [47.1325, 7.2433], "Balsthal": [47.3132, 7.6946], "Moutier": [47.2809, 7.3812], "Burgdorf": [47.0607, 7.6218], "Lyss": [47.0742, 7.3063], "Herzogenbuchsee": [47.1881, 7.7011]},
- "linien_orte": {"410": ["Biel", "Olten"], "412": ["Balsthal"], "415": ["Lyss", "Herzogenbuchsee"], "420": ["Moutier"], "421": ["Burgdorf"]}
+ "linien_orte": {"410": ["Biel", "Olten"], "412": ["Balsthal"], "415": ["Lyss", "Herzogenbuchsee"], "420": ["Moutier"], "421": ["Burgdorf"]},
+ "meterspur": {"Oensingen": "Niederbipp (asm)", "Niederbipp": {"links": "Solothurn (asm)|Langenthal (asm)", "rechts": "Oensingen (asm)"}}
 }

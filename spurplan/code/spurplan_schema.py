@@ -1469,7 +1469,8 @@ for sg in segs:
     for n_ in sg["nodes"][1:]: _ko[_kf(n_)] = _kf(sg["nodes"][0])
 _kg = collections.defaultdict(list)
 for sg in segs: _kg[_kf(sg["nodes"][0])].append(sg)
-_streift = [sg for g_ in _kg.values() if len(_kg) > 1 and all(abs(SD[n_][1]) > 40 and ntag.get(n_, {}).get("railway") != "buffer_stop" for x_ in g_ for n_ in x_["nodes"]) for sg in g_]
+# reine Abstellgleise ab 30 m: das Gleisfeld eines anderen Bahnhofs läuft auf die Strecke zu (Rangierbahnhof neben Biel Ost, 25.12.2026)
+_streift = [sg for g_ in _kg.values() if len(_kg) > 1 and all(abs(SD[n_][1]) > (30 if all(y_["tags"].get("service") == "yard" for y_ in g_) else 40) and ntag.get(n_, {}).get("railway") != "buffer_stop" for x_ in g_ for n_ in x_["nodes"]) for sg in g_]
 if _streift:
     print("REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen:", sorted({sg["way"] for sg in _streift}))
     segs = [sg for sg in segs if not any(sg is x_ for x_ in _streift)]
@@ -1480,6 +1481,26 @@ _kway = collections.defaultdict(set)
 for k_, g_ in _kg.items():
     for x_ in g_: _kway[x_["way"]].add(k_)
 _kehrt = [x_ for k_, g_ in _kg.items() if k_ not in _kpax and any(_kway[y_["way"]] & _kpax for y_ in g_) for x_ in g_]
+# REGELN 1.10 (25.12.2026, Abzweig Madretsch: Depotgleise von Biel im Keil zwischen 260 und 266): reine Abstellgleise zwischen zwei
+# Linien, die an keinem Gleis des Plans hängen und erst ausserhalb des Planfensters weitergehen, gehören zu einem anderen Betriebspunkt.
+def _im_keil(g_):
+    """liegt die Anlage zwischen den Gleisen zweier verschiedener Linien?"""
+    q_ = [SD[n_] for y_ in g_ for n_ in y_["nodes"] if n_ in SD]; n_ja = 0
+    for s_, d_ in q_:
+        ob, un = [], []
+        for y_ in segs:
+            if not y_["tags"].get("ref") or y_["tags"].get("service"): continue
+            z_ = sorted(SD[n_] for n_ in y_["nodes"] if n_ in SD)
+            if len(z_) < 2 or not z_[0][0] <= s_ <= z_[-1][0]: continue
+            v_ = float(np.interp(s_, [a_ for a_, _ in z_], [b_ for _, b_ in z_])) - d_
+            (ob if v_ > 0 else un).append((abs(v_), y_["tags"]["ref"]))
+        n_ja += bool(ob and un and min(ob)[1] != min(un)[1])
+    return n_ja >= max(1, len(q_) / 4)          # der Keil öffnet sich vom Abzweig weg, aussen fehlt die andere Linie im Fenster
+_kfremd = [x_ for k_, g_ in _kg.items() if k_ not in _kpax and _kpax and _im_keil(g_) and all(y_["tags"].get("service") == "yard" for y_ in g_)
+           and any(y_.get("cut0") or y_.get("cut1") for y_ in g_) for x_ in g_ if not any(x_ is z_ for z_ in _streift + _kehrt)]
+if _kfremd:
+    print("REGELN 1.10: Abstellgleise eines anderen Betriebspunkts, weggelassen:", sorted({x_["way"] for x_ in _kfremd}))
+    segs = [sg for sg in segs if not any(sg is x_ for x_ in _kfremd)]
 if _kehrt:
     print("REGELN 1.10: Gleis hinter seinem Pfeil nochmals im Fenster, weggelassen:", sorted({x_["way"] for x_ in _kehrt}))
     segs = [sg for sg in segs if not any(sg is x_ for x_ in _kehrt)]
@@ -7399,6 +7420,7 @@ if ZEICHNEN_UEBER:                  # auch im Regionalplan (bare): "Unterführun
 # verschiedener Höhe (bridge/tunnel/layer), bekommt das untere Gleis eine Lücke und das obere Brückenflügel.
 # Nur, wenn das Override keine Über-/Unterführung von Hand hat (Olten, Aarburg) oder cfg ueber_auto true ist.
 # Meterspur (Override "meterspur": Overpass-Datei mit gauge=1000) als eigene, braune Schicht ohne Verbindung zur Normalspur
+_MS_BLOCK = []         # [von, bis in out, Längslage, Linien] je schematisch gezeichneter Meterspurgruppe
 MS_COL = "#9a5b1e"; MS_LEG = False; MS_YMAX = None     # MS_YMAX: unterste Meterspur-Zeichnung (Titel darunter)
 if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare or OVR.get("meterspur_cfg", {}).get("regional", True)):   # auch im Regionalplan (Hinweis Region NE 20.10. "Wo ist die Meterspur?")
     _msd = []
@@ -7407,6 +7429,16 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         _msd.append((e["id"], e["tags"], [project(xy(g)) for g in e["geometry"]], e.get("nodes", [None] * len(e["geometry"]))))
     if os.environ.get("MS_DBG"):
         for i_, t_, sd_, _ in _msd: print("MS", i_, t_.get("railway:track_ref"), [(round(a), round(b)) for a, b in sd_])
+    # Nummern von Strecken- und Depotgleisen (Biel 1/2/3 vor dem Tunnel, Oensingen 623) sind keine Perrongleise (REGELN 1.20): es zählen
+    # nur Nummern, die an einem Perron mit dieser Nummer liegen (25.12.2026); liegt keines dort, alle wie bisher
+    if not any("bezug" in g_ for g_ in [OVR.get("meterspur_cfg", {})] + OVR.get("meterspur_cfg", {}).get("gruppen", [])):
+        _nrp = set()
+        for e in PLAT:
+            _rp = set(re.split(r"[;,/ ]+", e["tags"].get("ref", ""))); _pp = [project(xy(g)) for g in e["geometry"]]
+            for _, t_, sd_, _ in _msd:
+                if t_.get("railway:track_ref") in _rp and min(abs(a_ - x_) + abs(b_ - y_) for (x_, y_) in _pp for (a_, b_) in
+                        [(x1 + (x2 - x1) * f_, y1 + (y2 - y1) * f_) for (x1, y1), (x2, y2) in zip(sd_, sd_[1:]) for f_ in (0, 0.25, 0.5, 0.75, 1)]) < 15: _nrp.add(t_["railway:track_ref"])
+        if _nrp: _msd = [(i_, {k_: v_ for k_, v_ in t_.items() if k_ != "railway:track_ref" or v_ in _nrp}, sd_, nn_) for i_, t_, sd_, nn_ in _msd]
     # Mehrere Meterspur-Gruppen (Solothurn 26.10.2026: RBS südlich, asm nördlich): meterspur_cfg {"gruppen": [{…, "operator": "RBS"}, …]};
     # jede Gruppe hat ihr Bezugsgleis und liegt auf ihrer Seite der Normalspur. Ohne «gruppen» wie bisher eine Gruppe.
     def _ms_netz(_msd, _ms_cfg, _oben, _y0):
@@ -7505,7 +7537,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                 qs = sorted((a_ * ex + b_ * ey, -a_ * ey + b_ * ex) for k_ in NR if k_[2] == r_ for a_, b_ in k_[4])
                 dq = mq - float(np.interp(mu, [a_ for a_, _ in qs], [b_ for _, b_ in qs]))
                 if abs(dq) < 12 and qs[0][0] - 30 <= mu <= qs[-1][0] + 30: nah.append((abs(dq), eb[r_], dq))
-            if nah: PM.append(mu)
+            if nah: PM.append(mu); PLAT_FREMD.add(e["id"])      # steht im Meterspurbild, nicht nochmals an der Normalspur
             if nah: PF.append(([(i_, dq) for _, i_, dq in sorted(nah)[:2]], min(CFG.get("perron_px", 110) or 110, max(pu) - min(pu))))
         HP = max([w_ for _, w_ in PF] + [40.0]) / 2 + 8; um = float(np.mean(PM or [(U[k_[0]] + U[k_[1]]) / 2 for k_ in NR]))
         xm = X(min(max(float(np.mean([p_[0] for k_ in NR for p_ in (k_[4][0], k_[4][-1])])), CFG["s_min"]), CFG["s_max"]))
@@ -7517,7 +7549,11 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         dick, duenn, pfeile, txt, prell = [], [], [], [], []
         mitte = (len(refs) - 1) / 2
         # Bahnhofkopf (links -1, rechts 1) je Knoten und Weglänge nach aussen, vom Ende der nummerierten Gleise her
-        SG = {n_: (1 if U[n_] > um else -1) for k_ in NR for n_ in k_[:2]}; D = {n_: abs(U[n_] - um) for n_ in SG}
+        SG = {n_: (1 if U[n_] > um else -1) for k_ in NR for n_ in k_[:2]}
+        for k_ in NR:                                         # Stumpengleis am Perron: läuft am Perron vorbei, Prellbock dahinter (Niederbipp Gl. 12)
+            for a_, b_ in (k_[:2], k_[1::-1]):
+                if grad[b_] == 1 and grad[a_] > 1 and SG[a_] == SG[b_]: SG[b_] = -SG[a_]
+        D = {n_: abs(U[n_] - um) for n_ in SG}
         for _ in da:
             for k_ in K:
                 if k_[2]: continue
@@ -7585,7 +7621,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                     elif dl and x_[n_] - dl > xa + 1: q_.append((x_[n_] - dl, YE(g_)))
                     LI.append([a_, n_, k_, q_ + [(x_[n_], YE(LA[n_]))]])
                 if grad[n_] == 1 and n_ not in AB: prell.append((xr(x_[n_]), YE(LA[n_]), not all(k_[3] for k_ in inn[n_])))
-            ab_ = sorted((n_ for n_ in Kn if n_ in AB), key=lambda n_: LA[n_], reverse=not _oben); zi = str(_ms_cfg.get("ziel", "")).split("|"); s_ = -1 if _oben else 1
+            ab_ = sorted((n_ for n_ in Kn if n_ in AB), key=lambda n_: LA[n_], reverse=not _oben); zi = _ms_cfg.get("ziel", ""); zi = str(zi.get("links" if sg_ < 0 else "rechts", "") if isinstance(zi, dict) else zi).split("|"); s_ = -1 if _oben else 1
             for j_, n_ in enumerate(ab_):                     # Abgänge: parallel, Pfeil, Ziel
                 a_ = gegen(AB[n_], n_); xa, ya = x_.get(a_, 0.0), YE(LA[n_])
                 if quer_:
@@ -7617,7 +7653,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                 if nx: r_ = _ri(*nx[3][:2]); q2.append((q_[-1][0] + 5.0 * r_[0], q_[-1][1] + 5.0 * r_[1]))
                 if vor: r_ = _ri(*vor[3][-2:]); q2.insert(0, (q_[0][0] - 5.0 * r_[0], q_[0][1] - 5.0 * r_[1]))
                 (duenn if k_[3] else dick).append([(xr(a), b) for a, b in q2])
-        MS_LEG = True
+        MS_LEG = True; _MS_BLOCK.append([len(out), None, float(np.mean([p_[0] for k_ in NR for p_ in k_[4]])), d0, dick + duenn])
         MS_YMAX = max([MS_YMAX or -1e9] + [p_[1] for q_ in dick + duenn for p_ in q_] + [float(v) + 8 for t_ in txt for v in re.findall(r' y="(-?[\d.]+)"', t_)])
         if duenn: out.append(f'<path d="{" ".join(_rund(q_, 6.0) for q_ in duenn)}" stroke="{MS_COL}" stroke-width="1.6"/>')
         out.append(f'<path d="{" ".join(_rund(q_, 6.0) for q_ in dick)}" stroke="{MS_COL}" stroke-width="3.6"/>'); out.extend(pfeile)
@@ -7630,6 +7666,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
             txt.append(f'<rect x="{xm - 13:.1f}" y="{YE(eb[r_]) - 8:.1f}" width="26" height="16" fill="#fff" stroke="none"/>'
                        f'<text x="{xm:.1f}" y="{YE(eb[r_]) + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{MS_COL}">{r_}</text>')
         out.append('</g>'); out.extend(txt); out.append('<g fill="none" stroke-linecap="round" stroke-linejoin="round">')
+        _MS_BLOCK[-1][1] = len(out)
         return True
 
     def _ms_gruppe(_msd, _ms_cfg):
@@ -8681,6 +8718,39 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
     EXITS.append((x2, y2 + (-40 if dy < 0 else 44), exit_ref(sg), "middle", exit_town(sg, n)))
     if sg["id"] in GUETER: GUETER_LBL.add((exit_ref(sg), exit_town(sg, n)))
     SIDE_INFO.append(dict(port=len(PORTS) - 1, exit=len(EXITS) - 1, x=x, y=y, x2=x2, y2=y2, ex=(len(out) - 1) if not ARGS.bare else None, sg=sg, n=n, r45=_r45f))
+
+# REGELN 2.12 (25.12.2026, Oensingen Gl. 7/8 unter dem Abgang 412): liegt die Meterspur im Weg eines seitlichen Abgangs, rückt sie als
+# Ganzes auf die Seite, auf der sie in OSM liegt
+def _ms_schieben():
+    global MS_YMAX
+    for von, bis, sm, dm, li_ in _MS_BLOCK:
+        xs = [p_[0] for q_ in li_ for p_ in q_]; ys = [p_[1] for q_ in li_ for p_ in q_]; dx = 0.0
+        for si in SIDE_INFO:
+            ux, uy = si["x2"] - si["x"], si["y2"] - si["y"]
+            if abs(uy) < 1 or (min(ys) - si["y"]) * uy < 0 and (max(ys) - si["y"]) * uy < 0: continue
+            xk = [si["x"] + ux * max((y_ - si["y"]) / uy, 0) for y_ in (min(ys) - 14, max(ys) + 14)]
+            if max(xk) < min(xs) - 24 or min(xk) > max(xs) + 24: continue
+            # Seite aus OSM: wo ist die abgehende Linie auf der Höhe (quer) der Meterspur?
+            q_ = [project(xy(g_)) for w_ in ways.values() if w_["tags"].get("ref") and w_["tags"].get("ref") == ways[si["sg"]["way"]]["tags"].get("ref") for g_ in w_["geometry"]]
+            links = sm < min(q_, key=lambda p_: abs(p_[1] - dm))[0] if q_ else X(sm) < si["x"]
+            dx = min(dx, min(xk) - 24 - max(xs)) if links else max(dx, max(xk) + 24 - min(xs))
+        # Pfeile der Normalspur ragen in das Meterspurbild (Biel Gl. 11 unter den Gleisen): weiter von der Normalspur weg
+        ob_ = np.mean(ys) < Y(0) and np.mean(ys) < min(ypos(n_) for sg in segs for n_ in sg["nodes"] if n_ in home and n_ in SD) + 1
+        sp_ = [y_ for x_, y_, _ in STUBS if min(xs) + dx - 12 < x_ < max(xs) + dx + 12]; dy = 0.0
+        if sp_: dy = min(0.0, min(sp_) - 9 - 24 - max(ys)) if ob_ else max(0.0, max(sp_) + 9 + 24 - min(ys))
+        if abs(dy) > 2 * CFG["lane_px"]: dy = 0.0             # Pfeil auf der anderen Seite der Normalspur
+        if not dx and not dy: continue
+        def _zahl(m_, d_): return f"{m_[1]}{float(m_[2]) + d_:.1f}"
+        def _pfad(m_):
+            t_ = re.sub(r"([MLQ ])(-?[\d.]+),(-?[\d.]+)", lambda k_: f"{k_[1]}{float(k_[2]) + dx:.1f},{float(k_[3]) + dy:.1f}", m_[2])
+            return m_[1] + re.sub(r"(H)(-?[\d.]+)", lambda k_: _zahl(k_, dx), t_)
+        for i_ in range(von, bis):
+            z_ = re.sub(r'(<path d=")([^"]*)', _pfad, out[i_])
+            z_ = re.sub(r'( c?x=")(-?[\d.]+)', lambda k_: _zahl(k_, dx), z_)
+            out[i_] = re.sub(r'( c?y=")(-?[\d.]+)', lambda k_: _zahl(k_, dy), z_)
+        if MS_YMAX is not None: MS_YMAX += max(dy, 0)
+        print(f"REGELN 2.12: Meterspur gerückt um {dx:.0f}/{dy:.0f} px (seitlicher Abgang, Pfeile)")
+if _MS_BLOCK: _ms_schieben()
 
 def _treppe_abgang():
     """Regel W8 im Bahnhofplan (28.10.2026, Vauseyon Hinweis 8jv1: «hier braucht es doch keinen Knick / Treppenstufe»):

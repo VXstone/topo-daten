@@ -153,9 +153,11 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Workflow baut und den Daniel abgenommen hat; nur er entscheidet, ob daran etwas geändert wird. (b) Pfeile neben Hand-Linien (Olten,
   Neuchâtel) bleiben Pfeile, bis die Hand-Linien gelöscht sind (REGELN 1.14). (c) Giesshübel: der Pfeil am Gleis 19 liegt im Bahnhofplan
   unter dem Schild «Linie 713». (d) Basel/Bern (BB1): Basel 1790/309, Bern 409/278 und 469/302 offen.
-- **Reste aus RG1 (25.12.2026):** (a) Meterspur in Biel, Oensingen und Niederbipp fehlt. (b) Oensingen: der direkte Weg Solothurn – Balsthal (410 – Gl. 65 – Gl. 45 – 412) bleibt
+- **Reste aus RG1 (25.12.2026):** (a) Oensingen: der direkte Weg Solothurn – Balsthal (410 – Gl. 65 – Gl. 45 – 412) bleibt
   dünn, REGELN 1.21 gilt (Daniel 25.12. 21:46: Personenverkehr läuft nicht durch, nur Güterverkehr); siehe «Güterverkehr gegenüber OSM».
-  (c) Biel Ost: das zweite Gleis zum Rangierbahnhof (Gl. 396, ohne Liniennummer) endet als Pfeil. Übriges erledigt (REGELN 3.2, 4.7).
+  Übriges erledigt (REGELN 1.10, 2.12, 3.2, 4.7).
+- **Meterspur Biel – Ins durchzeichnen (Idee Daniel 25.12.2026 22:07, «irgendwann»):** die Linie nach Ins (asm) endet in Biel als Pfeil
+  (REGELN 2.12); später als Strecke bis Ins mit ihren Halten. Noch kein Auftrag.
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
   114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».
