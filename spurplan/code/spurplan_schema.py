@@ -7990,6 +7990,9 @@ if CFG.get("abgang_kreuzort", True) and SIDE:
                 if len(nx_) != 1 or nx_[0]["tags"].get("ref") != sg["tags"].get("ref") \
                         or any(q_ not in SD or abs(ypos(q_) - y) > 0.5 for q_ in (nx_[0]["nodes"][0], nx_[0]["nodes"][-1])): break
                 kette_.append(nx_[0]); m_ = nx_[0]["nodes"][0] if nx_[0]["nodes"][-1] == m_ else nx_[0]["nodes"][-1]
+            # nur wo der normale Abgangsstrich (105 px) nicht über das gekreuzte Gleis hinausreicht (Aarau 540 unter der 650: er reicht)
+            if not any((h_[0] - y) * dy > 105 * 0.866 - CFG["lane_px"] / 2 and _wgeo(s1_["way"]) is not None and _wgeo(h_[3]["way"]) is not None
+                       and _wgeo(s1_["way"]).crosses(_wgeo(h_[3]["way"])) for h_ in _hor for s1_ in kette_[1:]): kette_ = [sg]
             x_req = x
             for (y2_, xa_, xb_, s2), s1 in ((h_, s1_) for h_ in _hor for s1_ in kette_):
                 g_ = _wgeo(s1["way"])

@@ -315,6 +315,12 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: ein seite-Lauf kann noch alte Pläne enthalten (9658465c hatte den alten Bern-Plan). Vor dem Veröffentlichen den letzten Lauf abwarten und gegen den gezeigten Stand vergleichen.
 - Pins «behoben» (v234): 70oo, hfit, cefp, lhm4, klgm, k4qi, 595a, fuyq, gojt, nycu; aus der Inventur auch 6gk4, e070. Offen: r9xv (Weichenseite, 0,6 m in OSM), dmr7 (Bild der Kreuzungsweiche, IDEEN_REVIEW), obvq/e058 (Abstand Solothurn), e065 (Olten, Handlinie), chat01dez-b, chat01dez-c, chat02dez-a.
 
+### 25.12.2026 – RG2 Region Killwangen, erste Fassung (Branch claude/project-thread-3ds5sa, noch nicht auf der Seite)
+Neu `spurplan/regionen/killwangen` (Turgi–Baden–Wettingen–Killwangen-Spreitenbach, Mägenwil–Heitersberg, Mellingen–Baden Oberstadt, Würenlos).
+Der Knoten Killwangen ist aus zwei Betriebspunkten zusammengesetzt, darum in region.json `perimeter` und `betriebspunkte`.
+Regeln dazu: REGELN 1.27, 1.30, 2.5, 2.6, 2.15, 3.2, 3.4, 3.6, 4.10, 4.15 (Vermerk RG2). Reste: IDEEN_REVIEW «Reste aus RG2».
+Beim Veröffentlichen zuerst Workflow «regionen», dann «seite»: ohne `region_killwangen.svg` auf ergebnisse bricht bauen.py ab.
+
 ### 24.12.2026 – Hinweise k6rc, lotw, 6dso, gipm (Daniel nach v231/v232) (Code 3d47f530; ergebnisse 2c4600e4, Seite v233 am 24.12. 11:42)
 - **Zweisimmen (k6rc):** zwischen Gl. 6 und 7 nur noch ein Gleisabstand Luft (REGELN 1.4); Kreuzungsweiche unter Gl. 8 gerade (REGELN 2.4).
 - **Pfeile (gipm):** Pfeil erst bei grossem Gleisfeld oder sehr langem Anschlussgleis (REGELN 3.6). Montreux und Zweisimmen sind dadurch ausgezeichnet,
