@@ -386,7 +386,7 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             elif a_ is not None and a_.get("side") and h_ not in inner and nodes[o_]["kind"] == "exit":
                 u_ = rotv(np.array(a_["v"], float), rot.get(h_, 0)); u_ = sg_ * u_ / (np.linalg.norm(u_) or 1)
                 if os.environ.get("KIPPDBG"): print("EXIT", nodes[h_]["name"], nodes[o_]["name"], round(float(u_ @ (d / (np.linalg.norm(d) or 1))), 2))
-                if float(u_ @ (d / (np.linalg.norm(d) or 1))) < 0.35: ch["T"] = u_ * L
+                if float(u_ @ (d / (np.linalg.norm(d) or 1))) < 0.5: ch["T"] = u_ * L
         # Kettenrichtung von Hand (Lage auto.kette_winkel {Bahnhof: Grad, 0 = rechts, 90 = oben}), Murten–Fribourg 18.10.
         for nm_, wk_ in P.get("kette_winkel", {}).items():
             ix_ = [i_ for i_, n_ in enumerate(ch["seq"]) if nodes[n_]["name"] == nm_]
