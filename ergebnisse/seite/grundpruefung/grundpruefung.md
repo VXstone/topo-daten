@@ -20,9 +20,9 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 0 ↓1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 1 ↓8 | 13 ↓22 | 0 ↓2 | 2 ↓3 | 0 ↓3 | **7** (Basis 6) | 0 ↓27 | 10.08 |
+| region | 1 ↓8 | 15 ↓22 | 0 ↓2 | 3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
 | region_mob | 1 ↓3 | **6** (Basis 3) | 0 ↓1 | 3 | · | **2** (Basis 0) | 0 ↓24 | 10.08 |
-| region_ne | 0 ↓1 | 2 | 1 | · | · | · | 0 ↓3 | 10.08 |
+| region_ne | 1 | **11** (Basis 2) | 1 | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 2 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 4 ↓14 | 3 ↓8 | **1** (Basis 0) | · | · | 0 ↓12 | 10.08 |
 | region_vereina | 1 | 3 ↓5 | 0 ↓2 | · | · | 1 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
@@ -117,13 +117,13 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 371.2/266.0: Treppe, Versatz 27.7 px
   - 305.5/218.0: Treppe, Versatz 83.2 px
 - **region** GT: 6 → 7
-  - -415.3/556.3: Treppe, Versatz 23.3 px
-  - -167.4/-342.5: Treppe, Versatz 69.8 px
-  - -152.3/-48.7: Treppe, Versatz 11.6 px
-  - -222.9/-3.9: Treppe, Versatz 34.9 px
-  - -212.8/-187.7: Treppe, Versatz 11.6 px
-  - 1159.5/-332.8: Treppe, Versatz 82.1 px
-  - 1165.3/-322.6: Treppe, Versatz 82.1 px
+  - 1517.8/718.1: Treppe, Versatz 23.3 px
+  - 1765.7/-180.4: Treppe, Versatz 69.8 px
+  - 1780.8/113.4: Treppe, Versatz 11.6 px
+  - 1710.2/158.2: Treppe, Versatz 34.9 px
+  - 1720.3/-25.6: Treppe, Versatz 11.6 px
+  - 3092.5/-170.6: Treppe, Versatz 82.1 px
+  - 3098.3/-160.6: Treppe, Versatz 82.1 px
 - **region_mob** GG: 3 → 6
   - 212.0/-2269.8: zwei Gleise 16 px aufeinander
   - 166.0/-2247.4: zwei Gleise 22 px aufeinander
@@ -134,6 +134,24 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **region_mob** GT: 0 → 2
   - 79.8/-2261.7: Treppe, Versatz 34.9 px
   - -3233.9/1247.5: Treppe, Versatz 98.2 px
+- **region_ne** GG: 2 → 11
+  - -1891.9/430.8: zwei Gleise 12 px aufeinander
+  - 386.7/-849.9: zwei Gleise 15 px aufeinander
+  - 2474.8/-2056.0: zwei Gleise 18 px aufeinander
+  - 2296.2/-1976.2: zwei Gleise 33 px aufeinander
+  - 2295.3/-1975.7: zwei Gleise 39 px aufeinander
+  - 2296.2/-1976.2: zwei Gleise 33 px aufeinander
+  - 2433.1/-2043.5: zwei Gleise 18 px aufeinander
+  - 2454.1/-2067.3: zwei Gleise 18 px aufeinander
+  - 3466.6/-2656.6: zwei Gleise 13 px aufeinander
+  - 2633.4/-2159.1: zwei Gleise 53 px aufeinander
+  - 2638.4/-2150.4: zwei Gleise 53 px aufeinander
+- **region_ne** GP: 0 → 1
+  - 4074.6/-3000.0: Pfeil zeigt innert 15 px auf ein Gleis
+- **region_ne** GW: 0 → 1
+  - 2584.9/-2084.6: Gleis stösst unter 80° auf ein anderes Gleis
+- **region_ne** GT: 0 → 1
+  - 2640.9/-2163.4: Treppe, Versatz 80.7 px
 - **region_szu** GP: 0 → 1
   - 519.5/68.1: Pfeilspitze 3.5 px neben einem Gleis (< ½ Ebene)
 - **solothurn** GQ: 0 → 1

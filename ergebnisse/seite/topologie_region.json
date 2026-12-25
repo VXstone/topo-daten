@@ -1,14 +1,49 @@
 {
  "region": "region",
  "plan": "region.svg",
- "weichen": 286,
+ "weichen": 359,
  "orte": {
-  "plan": 244,
-  "strecke": 14,
+  "plan": 305,
+  "strecke": 23,
   "knoten": 2
  },
- "offen": 0,
+ "offen": 6,
  "stellen": [
+  {
+   "schluessel": "region:HT8a:631898919",
+   "region": "region",
+   "regel": "HT8a",
+   "text": "Weiche an zwei Orten gezeichnet",
+   "weichen": [
+    631898919,
+    2574514003
+   ],
+   "orte": [
+    "plan:solothurn",
+    "plan:solothurn_west"
+   ],
+   "strecke": "Solothurn–Solothurn West",
+   "grund": null,
+   "lage": [
+    -3368.9,
+    490.9
+   ],
+   "lagen": [
+    [
+     -3368.9,
+     490.9
+    ],
+    [
+     -3355.5,
+     480.9
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/631898919",
+    "https://www.openstreetmap.org/node/2574514003"
+   ],
+   "status": "offen"
+  },
   {
    "schluessel": "region:HT8b:635800748",
    "region": "region",
@@ -23,13 +58,13 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    -207.8,
-    305.1
+    1725.4,
+    467.1
    ],
    "lagen": [
     [
-     -207.8,
-     305.1
+     1725.4,
+     467.1
     ]
    ],
    "osm": [
@@ -37,6 +72,186 @@
    ],
    "status": "ausnahme",
    "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)"
+  },
+  {
+   "schluessel": "region:HT8b:663608703",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    663608703,
+    2274757076
+   ],
+   "orte": [],
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    -2830.7,
+    496.1
+   ],
+   "lagen": [
+    [
+     -2830.7,
+     496.1
+    ],
+    [
+     -2829.6,
+     496.1
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/663608703",
+    "https://www.openstreetmap.org/node/2274757076"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8a:1139244757",
+   "region": "region",
+   "regel": "HT8a",
+   "text": "Weiche an zwei Orten gezeichnet",
+   "weichen": [
+    1139244757
+   ],
+   "orte": [
+    "plan:solothurn",
+    "plan:solothurn_west"
+   ],
+   "strecke": "Selzach–Solothurn West",
+   "grund": null,
+   "lage": [
+    -3463.5,
+    490.9
+   ],
+   "lagen": [
+    [
+     -3463.5,
+     490.9
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1139244757"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8b:1534496664",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    1534496664
+   ],
+   "orte": [],
+   "strecke": "Selzach–Solothurn West",
+   "grund": [
+    "unsicher auf Selzach–Solothurn West"
+   ],
+   "lage": [
+    -3932.8,
+    480.9
+   ],
+   "lagen": [
+    [
+     -3932.8,
+     480.9
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1534496664"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT8b:1551002522",
+   "region": "region",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    1551002522,
+    1551002524,
+    1589994411
+   ],
+   "orte": [],
+   "strecke": "Hägendorf–Egerkingen",
+   "grund": [
+    "unsicher auf Hägendorf–Egerkingen"
+   ],
+   "lage": [
+    115.7,
+    491.0
+   ],
+   "lagen": [
+    [
+     115.7,
+     491.0
+    ],
+    [
+     128.6,
+     491.0
+    ],
+    [
+     113.8,
+     491.0
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1551002522",
+    "https://www.openstreetmap.org/node/1551002524",
+    "https://www.openstreetmap.org/node/1589994411"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region:HT9:1589994408",
+   "region": "region",
+   "regel": "HT9",
+   "text": "Weichen in falscher Reihenfolge längs der Strecke",
+   "weichen": [
+    1589994408,
+    1589994426,
+    1589994432,
+    1589994455
+   ],
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
+   "strecke": "Hägendorf–Egerkingen",
+   "grund": [
+    "1589994432 (spurwechsel) und 1589994455 (spurwechsel) vertauscht: OSM 1225 m Abstand, Plan umgekehrt",
+    "1589994426 (spurwechsel) und 1589994408 (spurwechsel) vertauscht: OSM 108 m Abstand, Plan umgekehrt"
+   ],
+   "lage": [
+    127.0,
+    491.0
+   ],
+   "lagen": [
+    [
+     127.0,
+     491.0
+    ],
+    [
+     107.0,
+     481.0
+    ],
+    [
+     123.0,
+     491.0
+    ],
+    [
+     124.0,
+     491.0
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1589994408",
+    "https://www.openstreetmap.org/node/1589994426",
+    "https://www.openstreetmap.org/node/1589994432",
+    "https://www.openstreetmap.org/node/1589994455"
+   ],
+   "status": "offen"
   }
  ],
  "register": [
@@ -89,6 +304,39 @@
    "abstand_strecke_m": 1484
   },
   {
+   "id": 80923902,
+   "lat": 47.2342318,
+   "lon": 7.6596646,
+   "orte": [
+    "plan:wangen_an_der_aare"
+   ],
+   "gleise": [
+    31888798,
+    145258067
+   ],
+   "hauptgleis": true,
+   "strecke": "Niederbipp–Wangen an der Aare",
+   "_si": 33,
+   "abstand_strecke_m": 18
+  },
+  {
+   "id": 80923911,
+   "lat": 47.2191232,
+   "lon": 7.5886576,
+   "orte": [
+    "plan:luterbach_attisholz"
+   ],
+   "gleise": [
+    24344696,
+    749919278,
+    749919279
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Wangen an der Aare",
+   "_si": 31,
+   "abstand_strecke_m": 4
+  },
+  {
    "id": 81955697,
    "lat": 47.3675474,
    "lon": 7.9148084,
@@ -121,6 +369,23 @@
    "strecke": "Abzweig–Abgang 450",
    "_si": 26,
    "abstand_strecke_m": 0
+  },
+  {
+   "id": 250607736,
+   "lat": 47.2081531,
+   "lon": 7.5294046,
+   "orte": [
+    "plan:solothurn_west"
+   ],
+   "gleise": [
+    27991964,
+    750373275,
+    1491452384
+   ],
+   "hauptgleis": true,
+   "strecke": "Selzach–Solothurn West",
+   "_si": 28,
+   "abstand_strecke_m": 4
   },
   {
    "id": 251694977,
@@ -187,6 +452,23 @@
    "strecke": "Aarburg-Oftringen–Abzweig",
    "_si": 5,
    "abstand_strecke_m": 1
+  },
+  {
+   "id": 289414107,
+   "lat": 47.2079922,
+   "lon": 7.5297525,
+   "orte": [
+    "plan:solothurn_west"
+   ],
+   "gleise": [
+    98467649,
+    140047981,
+    750373275
+   ],
+   "hauptgleis": true,
+   "strecke": "Selzach–Solothurn West",
+   "_si": 28,
+   "abstand_strecke_m": 4
   },
   {
    "id": 292639010,
@@ -354,9 +636,9 @@
     384362242
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 41861
   },
   {
    "id": 389697690,
@@ -494,6 +776,23 @@
    "abstand_strecke_m": 33
   },
   {
+   "id": 582290335,
+   "lat": 47.2145106,
+   "lon": 7.576345,
+   "orte": [
+    "plan:luterbach_attisholz"
+   ],
+   "gleise": [
+    45705267,
+    1223956847,
+    1223956848
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 5
+  },
+  {
    "id": 583411591,
    "lat": 47.3071828,
    "lon": 7.8816842,
@@ -552,9 +851,212 @@
     384391044
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 43543
+  },
+  {
+   "id": 630417262,
+   "lat": 47.2036007,
+   "lon": 7.5395957,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    98466480,
+    173428900,
+    1256915381
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Solothurn West",
+   "_si": 38,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 630417302,
+   "lat": 47.2035178,
+   "lon": 7.5395933,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    49565847
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang 421",
+   "_si": 40,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 630417304,
+   "lat": 47.2036776,
+   "lon": 7.5405495,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    49565863,
+    49715372,
+    1273524863
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang 415",
+   "_si": 41,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 630417306,
+   "lat": 47.2036112,
+   "lon": 7.5396777,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    49565863,
+    190037242,
+    1256915381
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Solothurn West",
+   "_si": 38,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 630417346,
+   "lat": 47.203695,
+   "lon": 7.5408795,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    49565847,
+    49565852,
+    1273524863,
+    1529724779
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang 421",
+   "_si": 40,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 630418196,
+   "lat": 47.2048678,
+   "lon": 7.5488311,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    251195483,
+    1257920628,
+    1529724783
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 630418274,
+   "lat": 47.2052291,
+   "lon": 7.5511696,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    176323323,
+    251195475
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 630418342,
+   "lat": 47.2055855,
+   "lon": 7.5540739,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    98466476,
+    1019072063,
+    1257920631
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 630418352,
+   "lat": 47.2056204,
+   "lon": 7.5543308,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    28708038,
+    98466476,
+    1534903296
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 630418379,
+   "lat": 47.2057574,
+   "lon": 7.555319,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    251194164,
+    1534903296
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 630418403,
+   "lat": 47.2059667,
+   "lon": 7.5564521,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    251194164,
+    750266421,
+    1534903297
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 631898919,
+   "lat": 47.2059945,
+   "lon": 7.5328643,
+   "orte": [
+    "plan:solothurn",
+    "plan:solothurn_west"
+   ],
+   "gleise": [
+    98467641,
+    251194165,
+    750373274
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Solothurn West",
+   "_si": 38,
+   "abstand_strecke_m": 0,
+   "befund": "HT8a"
   },
   {
    "id": 635800687,
@@ -1563,7 +2065,60 @@
    "hauptgleis": true,
    "strecke": "Däniken–Schönenwerd",
    "_si": 19,
-   "abstand_strecke_m": 5
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 660166575,
+   "lat": 47.2005751,
+   "lon": 7.4565549,
+   "orte": [
+    "plan:selzach"
+   ],
+   "gleise": [
+    51727802,
+    51727907,
+    132976540
+   ],
+   "hauptgleis": true,
+   "strecke": "Selzach–Solothurn West",
+   "_si": 28,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 663608270,
+   "lat": 47.2099523,
+   "lon": 7.5655725,
+   "orte": [
+    "strecke:Luterbach-Attisholz–Solothurn"
+   ],
+   "gleise": [
+    30568328,
+    750263538,
+    750263539
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 663608703,
+   "lat": 47.2139034,
+   "lon": 7.5749025,
+   "orte": [],
+   "gleise": [
+    136878976,
+    136878978,
+    251213820
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
   },
   {
    "id": 667976537,
@@ -1582,6 +2137,23 @@
    "abstand_strecke_m": 5
   },
   {
+   "id": 685983458,
+   "lat": 47.2736215,
+   "lon": 7.6982884,
+   "orte": [
+    "plan:niederbipp"
+   ],
+   "gleise": [
+    54450084,
+    55952579,
+    172643714
+   ],
+   "hauptgleis": true,
+   "strecke": "Niederbipp–Niederbipp Industrie",
+   "_si": 34,
+   "abstand_strecke_m": 5
+  },
+  {
    "id": 712911716,
    "lat": 47.3764313,
    "lon": 8.0861317,
@@ -1592,9 +2164,9 @@
     396449513
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 43781
   },
   {
    "id": 1016003731,
@@ -1691,9 +2263,9 @@
     200326155
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 43645
   },
   {
    "id": 1106363587,
@@ -1724,6 +2296,25 @@
    "strecke": "Aarau–Abgang 650",
    "_si": 27,
    "abstand_strecke_m": 2131
+  },
+  {
+   "id": 1139244757,
+   "lat": 47.2074927,
+   "lon": 7.5305465,
+   "orte": [
+    "plan:solothurn",
+    "plan:solothurn_west"
+   ],
+   "gleise": [
+    140047981,
+    155433654,
+    1491452385
+   ],
+   "hauptgleis": true,
+   "strecke": "Selzach–Solothurn West",
+   "_si": 28,
+   "abstand_strecke_m": 0,
+   "befund": "HT8a"
   },
   {
    "id": 1222190288,
@@ -1767,7 +2358,7 @@
    "hauptgleis": true,
    "strecke": "Safenwil–Abgang 504",
    "_si": 7,
-   "abstand_strecke_m": 7422
+   "abstand_strecke_m": 7421
   },
   {
    "id": 1222190439,
@@ -2135,6 +2726,40 @@
    "abstand_strecke_m": 143
   },
   {
+   "id": 1510491048,
+   "lat": 47.2049238,
+   "lon": 7.5492441,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    137733187,
+    230328457,
+    1257920628
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1510491068,
+   "lat": 47.2051001,
+   "lon": 7.5502248,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    137733187,
+    176323323,
+    1529724782
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 4
+  },
+  {
    "id": 1511866352,
    "lat": 47.3575464,
    "lon": 7.9814308,
@@ -2287,6 +2912,158 @@
    "abstand_strecke_m": 1062
   },
   {
+   "id": 1534496664,
+   "lat": 47.2079152,
+   "lon": 7.4927521,
+   "orte": [],
+   "gleise": [
+    50345878,
+    172643725,
+    251132815
+   ],
+   "hauptgleis": true,
+   "strecke": "Selzach–Solothurn West",
+   "_si": 28,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Selzach–Solothurn West"
+   ]
+  },
+  {
+   "id": 1534496701,
+   "lat": 47.2084728,
+   "lon": 7.5287074,
+   "orte": [
+    "plan:solothurn_west"
+   ],
+   "gleise": [
+    27991964,
+    140047982
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn West–Abgang 420",
+   "_si": 42,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1550692922,
+   "lat": 47.2349009,
+   "lon": 7.6602667,
+   "orte": [
+    "plan:wangen_an_der_aare"
+   ],
+   "gleise": [
+    141658450,
+    145258067,
+    749919276
+   ],
+   "hauptgleis": true,
+   "strecke": "Niederbipp–Wangen an der Aare",
+   "_si": 33,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1550741741,
+   "lat": 47.2807099,
+   "lon": 7.705615,
+   "orte": [
+    "plan:niederbipp_industrie"
+   ],
+   "gleise": [
+    173169835,
+    616568219,
+    1001348794
+   ],
+   "hauptgleis": true,
+   "strecke": "Oensingen–Niederbipp Industrie",
+   "_si": 36,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1550741763,
+   "lat": 47.2812722,
+   "lon": 7.706125,
+   "orte": [
+    "plan:niederbipp_industrie"
+   ],
+   "gleise": [
+    141669733,
+    173169843,
+    1534979116
+   ],
+   "hauptgleis": true,
+   "strecke": "Oensingen–Niederbipp Industrie",
+   "_si": 36,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1550741939,
+   "lat": 47.2862647,
+   "lon": 7.7136403,
+   "orte": [
+    "plan:oensingen"
+   ],
+   "gleise": [
+    141673578,
+    929594339,
+    1534979120
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 1550741943,
+   "lat": 47.2863971,
+   "lon": 7.7140567,
+   "orte": [
+    "plan:oensingen"
+   ],
+   "gleise": [
+    414935912,
+    1534979119
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 1550756047,
+   "lat": 47.2806162,
+   "lon": 7.7055208,
+   "orte": [
+    "plan:niederbipp_industrie"
+   ],
+   "gleise": [
+    141670641,
+    616568219
+   ],
+   "hauptgleis": true,
+   "strecke": "Niederbipp–Niederbipp Industrie",
+   "_si": 34,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1550798563,
+   "lat": 47.2867885,
+   "lon": 7.7162181,
+   "orte": [
+    "plan:oensingen"
+   ],
+   "gleise": [
+    141673576,
+    141673579,
+    929594338
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 4
+  },
+  {
    "id": 1550888321,
    "lat": 47.3516296,
    "lon": 7.9657665,
@@ -2337,6 +3114,111 @@
    "abstand_strecke_m": 437
   },
   {
+   "id": 1550974806,
+   "lat": 47.3033796,
+   "lon": 7.7669432,
+   "orte": [
+    "plan:oberbuchsiten"
+   ],
+   "gleise": [
+    25389408,
+    141691597,
+    1316464368
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1550974851,
+   "lat": 47.3067486,
+   "lon": 7.776215,
+   "orte": [
+    "plan:oberbuchsiten"
+   ],
+   "gleise": [
+    902000556,
+    902000558,
+    1316464369
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1550995082,
+   "lat": 47.3070942,
+   "lon": 7.7772832,
+   "orte": [
+    "plan:oberbuchsiten"
+   ],
+   "gleise": [
+    141693580,
+    1316464370
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1550995384,
+   "lat": 47.3139495,
+   "lon": 7.796635,
+   "orte": [
+    "plan:egerkingen"
+   ],
+   "gleise": [
+    141693566,
+    172643724,
+    1316475002
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1551002522,
+   "lat": 47.319173,
+   "lon": 7.8115788,
+   "orte": [],
+   "gleise": [
+    141694128,
+    141694132,
+    170935430
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 4,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Hägendorf–Egerkingen"
+   ]
+  },
+  {
+   "id": 1551002524,
+   "lat": 47.3239819,
+   "lon": 7.8252472,
+   "orte": [],
+   "gleise": [
+    141694132,
+    145619358,
+    1316475008
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 4,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Hägendorf–Egerkingen"
+   ]
+  },
+  {
    "id": 1551030532,
    "lat": 47.3490816,
    "lon": 7.8954495,
@@ -2351,6 +3233,138 @@
    "strecke": "Wangen bei Olten–Olten Hammer",
    "_si": 12,
    "abstand_strecke_m": 3
+  },
+  {
+   "id": 1589994386,
+   "lat": 47.3179537,
+   "lon": 7.8080033,
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
+   "gleise": [
+    42261267,
+    145619361
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1589994408,
+   "lat": 47.3182667,
+   "lon": 7.8090021,
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
+   "gleise": [
+    141694128,
+    145619361
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1589994411,
+   "lat": 47.3183444,
+   "lon": 7.8092246,
+   "orte": [],
+   "gleise": [
+    141694128,
+    170935075
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 4,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Hägendorf–Egerkingen"
+   ]
+  },
+  {
+   "id": 1589994426,
+   "lat": 47.3187437,
+   "lon": 7.810248,
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
+   "gleise": [
+    42261267,
+    145619359
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1589994432,
+   "lat": 47.3190747,
+   "lon": 7.8112993,
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
+   "gleise": [
+    141694128,
+    145619359
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1589994455,
+   "lat": 47.3241524,
+   "lon": 7.8257295,
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
+   "gleise": [
+    145619360,
+    1316475008
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1589994456,
+   "lat": 47.3244918,
+   "lon": 7.8265889,
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
+   "gleise": [
+    45757094,
+    145619360,
+    1316475007
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1590028912,
+   "lat": 47.3287247,
+   "lon": 7.8393836,
+   "orte": [
+    "plan:hagendorf"
+   ],
+   "gleise": [
+    607458365,
+    934674775,
+    934682932
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 2
   },
   {
    "id": 1590028943,
@@ -2402,6 +3416,108 @@
    "strecke": "Wangen bei Olten–Olten Hammer",
    "_si": 12,
    "abstand_strecke_m": 1
+  },
+  {
+   "id": 1599104174,
+   "lat": 47.2281204,
+   "lon": 7.6499089,
+   "orte": [
+    "plan:wangen_an_der_aare"
+   ],
+   "gleise": [
+    146642808,
+    749919283,
+    1316739235
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Wangen an der Aare",
+   "_si": 31,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1599104176,
+   "lat": 47.2286172,
+   "lon": 7.6509474,
+   "orte": [
+    "plan:wangen_an_der_aare"
+   ],
+   "gleise": [
+    146642808,
+    749919284,
+    1316739234
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Wangen an der Aare",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1599104177,
+   "lat": 47.228658,
+   "lon": 7.6510415,
+   "orte": [
+    "plan:wangen_an_der_aare"
+   ],
+   "gleise": [
+    141658440,
+    749919284,
+    749919285
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Wangen an der Aare",
+   "_si": 31,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1599161049,
+   "lat": 47.2052525,
+   "lon": 7.5513428,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    146649245,
+    176323323,
+    750266421
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1599161050,
+   "lat": 47.2054884,
+   "lon": 7.5533557,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    146649245,
+    230328457,
+    1257920631
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1691826715,
+   "lat": 47.2035115,
+   "lon": 7.5383333,
+   "orte": [
+    "plan:solothurn"
+   ],
+   "gleise": [
+    25115650,
+    173428900,
+    173428904
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Solothurn West",
+   "_si": 38,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1699843135,
@@ -2670,7 +3786,7 @@
    "hauptgleis": true,
    "strecke": "Aarau–Abgang 650",
    "_si": 27,
-   "abstand_strecke_m": 11
+   "abstand_strecke_m": 10
   },
   {
    "id": 1799639073,
@@ -2918,6 +4034,40 @@
    "strecke": "Läufelfingen–Abgang 503",
    "_si": 22,
    "abstand_strecke_m": 1
+  },
+  {
+   "id": 2015796344,
+   "lat": 47.2797415,
+   "lon": 7.7045143,
+   "orte": [
+    "plan:niederbipp_industrie"
+   ],
+   "gleise": [
+    263100376,
+    616568229,
+    616568232
+   ],
+   "hauptgleis": true,
+   "strecke": "Niederbipp–Niederbipp Industrie",
+   "_si": 34,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2015796412,
+   "lat": 47.2865884,
+   "lon": 7.7149749,
+   "orte": [
+    "plan:oensingen"
+   ],
+   "gleise": [
+    45757070,
+    1001360516,
+    1001360517
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 0
   },
   {
    "id": 2023056388,
@@ -3186,7 +4336,7 @@
    "hauptgleis": true,
    "strecke": "Zofingen–Abzweig",
    "_si": 9,
-   "abstand_strecke_m": 118
+   "abstand_strecke_m": 119
   },
   {
    "id": 2055879903,
@@ -3517,9 +4667,9 @@
     197751778
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 41765
   },
   {
    "id": 2079515478,
@@ -3550,9 +4700,9 @@
     197751778
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 41855
   },
   {
    "id": 2102033093,
@@ -3580,9 +4730,9 @@
     545662593
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 44413
   },
   {
    "id": 2103162195,
@@ -3595,9 +4745,9 @@
     384391044
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 43607
   },
   {
    "id": 2103162196,
@@ -3609,9 +4759,9 @@
     396449512
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 43671
   },
   {
    "id": 2107770178,
@@ -3660,6 +4810,275 @@
    "strecke": "Safenwil–Zofingen",
    "_si": 6,
    "abstand_strecke_m": 4
+  },
+  {
+   "id": 2274757076,
+   "lat": 47.2140924,
+   "lon": 7.5753982,
+   "orte": [],
+   "gleise": [
+    136878987,
+    218206501
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
+  },
+  {
+   "id": 2422159481,
+   "lat": 47.2187394,
+   "lon": 7.5875192,
+   "orte": [
+    "plan:luterbach_attisholz"
+   ],
+   "gleise": [
+    52064692,
+    52064797,
+    749919280
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Wangen an der Aare",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2422159487,
+   "lat": 47.2195146,
+   "lon": 7.5963582,
+   "orte": [
+    "strecke:Luterbach-Attisholz–Wangen an der Aare"
+   ],
+   "gleise": [
+    146642062,
+    233899152,
+    749919282
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Wangen an der Aare",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2422159494,
+   "lat": 47.2196338,
+   "lon": 7.594777,
+   "orte": [
+    "strecke:Luterbach-Attisholz–Wangen an der Aare"
+   ],
+   "gleise": [
+    32438100,
+    233899152,
+    749919281
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Wangen an der Aare",
+   "_si": 31,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2574514003,
+   "lat": 47.2054621,
+   "lon": 7.5337692,
+   "orte": [
+    "plan:solothurn",
+    "plan:solothurn_west"
+   ],
+   "gleise": [
+    98467649,
+    251194165
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Solothurn West",
+   "_si": 38,
+   "abstand_strecke_m": 4,
+   "befund": "HT8a"
+  },
+  {
+   "id": 2574678361,
+   "lat": 47.2143283,
+   "lon": 7.5758859,
+   "orte": [
+    "plan:luterbach_attisholz"
+   ],
+   "gleise": [
+    45705268,
+    251213823
+   ],
+   "hauptgleis": true,
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2677511391,
+   "lat": 47.2339979,
+   "lon": 7.6594029,
+   "orte": [
+    "plan:wangen_an_der_aare"
+   ],
+   "gleise": [
+    31888798,
+    141658453,
+    749919277
+   ],
+   "hauptgleis": true,
+   "strecke": "Niederbipp–Wangen an der Aare",
+   "_si": 33,
+   "abstand_strecke_m": 22
+  },
+  {
+   "id": 2687331708,
+   "lat": 47.2865533,
+   "lon": 7.7148022,
+   "orte": [
+    "plan:oensingen"
+   ],
+   "gleise": [
+    45757070,
+    263105508
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2696489669,
+   "lat": 47.3029139,
+   "lon": 7.7657391,
+   "orte": [
+    "plan:oberbuchsiten"
+   ],
+   "gleise": [
+    141674729,
+    263967628,
+    1316464367
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2696489673,
+   "lat": 47.3033473,
+   "lon": 7.7668491,
+   "orte": [
+    "plan:oberbuchsiten"
+   ],
+   "gleise": [
+    25389408,
+    263967628
+   ],
+   "hauptgleis": true,
+   "strecke": "Oberbuchsiten–Oensingen",
+   "_si": 35,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2696489713,
+   "lat": 47.3067846,
+   "lon": 7.7763125,
+   "orte": [
+    "plan:oberbuchsiten"
+   ],
+   "gleise": [
+    263967624,
+    902000556
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2696489719,
+   "lat": 47.3070781,
+   "lon": 7.777239,
+   "orte": [
+    "plan:oberbuchsiten"
+   ],
+   "gleise": [
+    263967624,
+    902000554,
+    1316464370
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2696505543,
+   "lat": 47.3138287,
+   "lon": 7.7964217,
+   "orte": [
+    "plan:egerkingen"
+   ],
+   "gleise": [
+    172643717,
+    263969099,
+    1536640069
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2696505547,
+   "lat": 47.3141659,
+   "lon": 7.7972492,
+   "orte": [
+    "plan:egerkingen"
+   ],
+   "gleise": [
+    172643724,
+    263969099
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2696541395,
+   "lat": 47.3282099,
+   "lon": 7.8378684,
+   "orte": [
+    "plan:hagendorf"
+   ],
+   "gleise": [
+    263973422,
+    934674776,
+    1257920646
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2696541401,
+   "lat": 47.3285853,
+   "lon": 7.838944,
+   "orte": [
+    "plan:hagendorf"
+   ],
+   "gleise": [
+    263973422,
+    607458365,
+    1257920645
+   ],
+   "hauptgleis": true,
+   "strecke": "Hägendorf–Egerkingen",
+   "_si": 11,
+   "abstand_strecke_m": 0
   },
   {
    "id": 2696569320,
@@ -4364,7 +5783,7 @@
    "hauptgleis": true,
    "strecke": "Olten–Olten Ost",
    "_si": 13,
-   "abstand_strecke_m": 292
+   "abstand_strecke_m": 293
   },
   {
    "id": 7026304028,
@@ -4414,7 +5833,7 @@
    "hauptgleis": true,
    "strecke": "Dulliken–Olten Ost",
    "_si": 18,
-   "abstand_strecke_m": 9
+   "abstand_strecke_m": 10
   },
   {
    "id": 7026304036,
@@ -4448,7 +5867,7 @@
    "hauptgleis": true,
    "strecke": "Dulliken–Olten Ost",
    "_si": 18,
-   "abstand_strecke_m": 15
+   "abstand_strecke_m": 16
   },
   {
    "id": 7026304039,
@@ -4601,6 +6020,23 @@
    "strecke": "Rothrist–Olten",
    "_si": 0,
    "abstand_strecke_m": 358
+  },
+  {
+   "id": 9242730011,
+   "lat": 47.2812199,
+   "lon": 7.7060712,
+   "orte": [
+    "plan:niederbipp_industrie"
+   ],
+   "gleise": [
+    616568232,
+    1001348794,
+    1534979116
+   ],
+   "hauptgleis": true,
+   "strecke": "Oensingen–Niederbipp Industrie",
+   "_si": 36,
+   "abstand_strecke_m": 4
   },
   {
    "id": 10605866262,
@@ -4801,6 +6237,22 @@
    "strecke": "Aarau–Abgang 650",
    "_si": 27,
    "abstand_strecke_m": 8
+  },
+  {
+   "id": 13320413690,
+   "lat": 47.3122375,
+   "lon": 7.7917727,
+   "orte": [
+    "plan:egerkingen"
+   ],
+   "gleise": [
+    1316475002,
+    1452490812
+   ],
+   "hauptgleis": true,
+   "strecke": "Egerkingen–Oberbuchsiten",
+   "_si": 30,
+   "abstand_strecke_m": 4
   }
  ]
 }

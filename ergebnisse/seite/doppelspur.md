@@ -1,6 +1,6 @@
 # Mass «Doppelspur-Abstand» (REGELN 1.4) – HD
 
-65 Befunde in 13 von 140 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
+79 Befunde in 16 von 154 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
 
 - **aarau** (19)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
@@ -40,8 +40,20 @@
   - HDz Doppelspur 378151864/1115503299 (450): 6 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel), Gleis dazwischen [448160780]
 - **gorgier_saint_aubin** (1)
   - HD Doppelspur 42761846/42761850 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (55 m parallel)
+- **grenchen_sud** (7)
+  - HD Doppelspur 26371873/140049140 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (46 m parallel)
+  - HD Doppelspur 26371873/140049140 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (288 m parallel)
+  - HD Doppelspur 51727801/172643722 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (141 m parallel)
+  - HD Doppelspur 51727801/172643722 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (42 m parallel)
+  - HD Doppelspur 140049147/141308142 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (533 m parallel)
+  - HD Doppelspur 1491452382/1491452383 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (70 m parallel)
+  - HD Doppelspur 1491452382/1491452383 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (151 m parallel)
 - **konolfingen** (1)
   - HD Doppelspur 156704985/606748594 (430): 2 Ebenen auseinander statt 1, kein Perron dazwischen (233 m parallel)
+- **luterbach_attisholz** (3)
+  - HD Doppelspur 24344696/749919280 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (98 m parallel)
+  - HD Doppelspur 45705268/136878987 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (40 m parallel)
+  - HD Doppelspur 749919279/749919280 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (44 m parallel)
 - **mob__paccot** (1)
   - HD Doppelspur 228124359/1307327985 (122): 0 Ebenen auseinander statt 1, kein Perron dazwischen (80 m parallel)
 - **mob__zweisimmen** (1)
@@ -80,3 +92,8 @@
 - **tuscherz** (2)
   - HD Doppelspur 255557403/255557409 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (56 m parallel)
   - HDz Doppelspur 255557403/255557409 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (52 m parallel), Gleis dazwischen [184190241]
+- **wangen_an_der_aare** (4)
+  - HD Doppelspur 31888798/141658450 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (88 m parallel)
+  - HD Doppelspur 749919283/749919285 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (263 m parallel)
+  - HDz Doppelspur 749919283/1316739234 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (103 m parallel), Gleis dazwischen [146642808]
+  - HD Doppelspur 1316739234/1316739235 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (42 m parallel)

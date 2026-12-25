@@ -2,19 +2,40 @@
  "plan": "region_ne",
  "abdeckung": {
   "schicht": true,
-  "gruppen": 58,
-  "laenge_mit_id": 93279,
+  "gruppen": 63,
+  "laenge_mit_id": 117119,
   "laenge_nur_strecke": 0,
-  "laenge_ohne_id": 1762,
-  "anteil_mit_id": 0.981,
+  "laenge_ohne_id": 1712,
+  "anteil_mit_id": 0.986,
   "anteil_nur_strecke": 0.0,
-  "ways": 885,
+  "ways": 1125,
   "knoten": {
-   "switch": 339,
-   "buffer_stop": 22,
-   "railway_crossing": 5
+   "switch": 429,
+   "buffer_stop": 28,
+   "railway_crossing": 9
   },
   "knoten_mehrfach": []
  },
- "befunde": []
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": 2325.3,
+   "y": -1906.1,
+   "ways": [
+    1346435710,
+    1346435716
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435710 × 1346435716 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)"
+  },
+  {
+   "regel": "GS",
+   "x": 2445.7,
+   "y": -2045.6,
+   "ways": [
+    147148879,
+    230328435
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 147148879 × 230328435 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)"
+  }
+ ]
 }

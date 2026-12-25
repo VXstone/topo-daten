@@ -1,23 +1,32 @@
 {
- "offen": 35,
+ "offen": 58,
  "ausnahmen": 2,
  "je_art": {
-  "lose Enden": 3,
-  "Kreuzungen": 20,
-  "Gleis auf Gleis": 3,
-  "Fahrwege wie OSM": 9
+  "lose Enden": 6,
+  "Kreuzungen": 24,
+  "Weichen-Orte": 12,
+  "Gleis auf Gleis": 4,
+  "Fahrwege wie OSM": 11,
+  "Portale": 1
  },
  "je_regel": {
-  "GE": 3,
-  "GS": 20,
-  "GGk": 3,
-  "HT2": 8,
-  "HT4": 1
+  "GE": 6,
+  "HT7": 2,
+  "GS": 22,
+  "HT8a": 5,
+  "GGk": 4,
+  "HT2": 9,
+  "HT4": 1,
+  "HT3": 1,
+  "PT3": 1,
+  "HT8b": 6,
+  "HT9": 1
  },
  "je_plan": {
   "basel": 24,
   "bern": 10,
-  "region": 1
+  "region": 12,
+  "region_ne": 12
  },
  "zeilen": [
   {
@@ -29,7 +38,7 @@
    "x": 1790.3,
    "y": 309.2,
    "status": "offen",
-   "nr": 35
+   "nr": 54
   },
   {
    "schluessel": "bern:GE:409:278",
@@ -40,7 +49,7 @@
    "x": 409.2,
    "y": 278.0,
    "status": "offen",
-   "nr": 36
+   "nr": 55
   },
   {
    "schluessel": "bern:GE:470:302",
@@ -51,7 +60,62 @@
    "x": 469.5,
    "y": 302.0,
    "status": "offen",
-   "nr": 37
+   "nr": 56
+  },
+  {
+   "schluessel": "region:GE:-1081:451",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.2 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": -1080.7,
+   "y": 450.7,
+   "status": "offen",
+   "nr": 57
+  },
+  {
+   "schluessel": "region_ne:GE:4044:-2997",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 59 px",
+   "x": 4044.4,
+   "y": -2996.9,
+   "status": "offen",
+   "nr": 59
+  },
+  {
+   "schluessel": "region_ne:GE:4034:-2939",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 59 px",
+   "x": 4033.9,
+   "y": -2938.8,
+   "status": "offen",
+   "nr": 58
+  },
+  {
+   "schluessel": "region_ne:HT7:4040:-2958",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": 4040.3,
+   "y": -2957.9,
+   "status": "offen",
+   "nr": 24
+  },
+  {
+   "schluessel": "region_ne:HT7:4032:-2968",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": 4032.0,
+   "y": -2967.5,
+   "status": "offen",
+   "nr": 23
   },
   {
    "schluessel": "basel:GS:2057:237",
@@ -314,6 +378,77 @@
    "nr": 18
   },
   {
+   "schluessel": "region:HT8a:631898919",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche 631898919 2× gezeichnet (IDs): solothurn, solothurn_west",
+   "x": -3368.9,
+   "y": 490.8,
+   "weichen": [
+    631898919
+   ],
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 31
+  },
+  {
+   "schluessel": "region:HT8a:1139244757",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche 1139244757 2× gezeichnet (IDs): solothurn, solothurn_west",
+   "x": -3463.4,
+   "y": 490.8,
+   "weichen": [
+    1139244757
+   ],
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 30
+  },
+  {
+   "schluessel": "region:HT8a:2574514003",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche 2574514003 2× gezeichnet (IDs): solothurn, solothurn_west",
+   "x": -3355.4,
+   "y": 480.7,
+   "weichen": [
+    2574514003
+   ],
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 33
+  },
+  {
+   "schluessel": "region_ne:GS:2325:-1906",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435710 × 1346435716 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
+   "x": 2325.3,
+   "y": -1906.1,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 21
+  },
+  {
+   "schluessel": "region_ne:GS:2446:-2046",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 147148879 × 230328435 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
+   "x": 2445.7,
+   "y": -2045.6,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 22
+  },
+  {
    "schluessel": "basel:GGk:2113:381",
    "plan": "basel",
    "regel": "GGk",
@@ -324,7 +459,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 21
+   "nr": 25
   },
   {
    "schluessel": "basel:HT2:438:610",
@@ -340,7 +475,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 25
+   "nr": 42
   },
   {
    "schluessel": "basel:HT2:1099:382",
@@ -356,7 +491,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 28
+   "nr": 45
   },
   {
    "schluessel": "basel:HT2:1044:478",
@@ -372,7 +507,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 27
+   "nr": 44
   },
   {
    "schluessel": "basel:HT2:934:533",
@@ -388,7 +523,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 26
+   "nr": 43
   },
   {
    "schluessel": "basel:HT2:2111:381",
@@ -404,7 +539,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 29
+   "nr": 46
   },
   {
    "schluessel": "bern:GGk:1271:134",
@@ -417,7 +552,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 23
+   "nr": 27
   },
   {
    "schluessel": "bern:GGk:812:184",
@@ -430,7 +565,7 @@
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 22
+   "nr": 26
   },
   {
    "schluessel": "bern:HT2:690:206",
@@ -446,7 +581,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 30
+   "nr": 47
   },
   {
    "schluessel": "bern:HT2:807:132",
@@ -462,7 +597,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 31
+   "nr": 48
   },
   {
    "schluessel": "bern:HT2:824:206",
@@ -478,23 +613,106 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 32
+   "nr": 49
   },
   {
-   "schluessel": "region:HT4:-208:-361",
+   "schluessel": "region:GGk:-3088:579",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": -3088.1,
+   "y": 579.1,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 28
+  },
+  {
+   "schluessel": "region:HT4:1725:-198",
    "plan": "region",
    "regel": "HT4",
    "art": "Fahrwege wie OSM",
    "text": "Abzweig zur falschen Seite an Weiche 635804013: Way 136910725 liegt im Plan auf der anderen Seite als in OSM",
-   "x": -207.8,
-   "y": -360.6,
+   "x": 1725.3,
+   "y": -198.5,
    "ways": [
     136910725,
     378516509
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 33
+   "nr": 50
+  },
+  {
+   "schluessel": "region_ne:HT3:2341:-2004",
+   "plan": "region_ne",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 146658734 hängt im Plan an Weiche 1603626258, in OSM an 308685797",
+   "x": 2340.6,
+   "y": -2003.5,
+   "ways": [
+    146658734,
+    496958747
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 52
+  },
+  {
+   "schluessel": "region_ne:HT2:2583:-2084",
+   "plan": "region_ne",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 1199572634/1199572637 × 429148808 (in OSM erst über 192 m verbunden)",
+   "x": 2583.4,
+   "y": -2083.8,
+   "ways": [
+    429148808,
+    1199572634,
+    1199572637
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 51
+  },
+  {
+   "schluessel": "region_ne:PT3:2647:-2175",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2647.4,
+   "y": -2174.8,
+   "quelle": "portale",
+   "status": "offen",
+   "nr": 60
+  },
+  {
+   "schluessel": "region:HT8a:631898919",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche an zwei Orten gezeichnet: Solothurn–Solothurn West plan:solothurn, plan:solothurn_west  (OSM 631898919, 2574514003)",
+   "x": -3368.9,
+   "y": 490.9,
+   "weichen": [
+    631898919,
+    2574514003
+   ],
+   "lagen": [
+    [
+     -3368.9,
+     490.9
+    ],
+    [
+     -3355.5,
+     480.9
+    ]
+   ],
+   "status": "offen",
+   "nr": 32
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -502,20 +720,225 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)",
-   "x": -207.8,
-   "y": 305.1,
+   "x": 1725.4,
+   "y": 467.1,
    "weichen": [
     635800748
    ],
    "lagen": [
     [
-     -207.8,
-     305.1
+     1725.4,
+     467.1
     ]
    ],
    "status": "ausnahme",
    "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)",
-   "nr": 24
+   "nr": 41
+  },
+  {
+   "schluessel": "region:HT8b:663608703",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Luterbach-Attisholz–Solothurn  an keinem Ort gezeichnet (OSM 663608703, 2274757076)",
+   "x": -2830.7,
+   "y": 496.1,
+   "weichen": [
+    663608703,
+    2274757076
+   ],
+   "lagen": [
+    [
+     -2830.7,
+     496.1
+    ],
+    [
+     -2829.6,
+     496.1
+    ]
+   ],
+   "status": "offen",
+   "nr": 35
+  },
+  {
+   "schluessel": "region:HT8a:1139244757",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche an zwei Orten gezeichnet: Selzach–Solothurn West plan:solothurn, plan:solothurn_west  (OSM 1139244757)",
+   "x": -3463.5,
+   "y": 490.9,
+   "weichen": [
+    1139244757
+   ],
+   "lagen": [
+    [
+     -3463.5,
+     490.9
+    ]
+   ],
+   "status": "offen",
+   "nr": 29
+  },
+  {
+   "schluessel": "region:HT8b:1534496664",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Selzach–Solothurn West  unsicher auf Selzach–Solothurn West (OSM 1534496664)",
+   "x": -3932.8,
+   "y": 480.9,
+   "weichen": [
+    1534496664
+   ],
+   "lagen": [
+    [
+     -3932.8,
+     480.9
+    ]
+   ],
+   "status": "offen",
+   "nr": 34
+  },
+  {
+   "schluessel": "region:HT8b:1551002522",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Hägendorf–Egerkingen  unsicher auf Hägendorf–Egerkingen (OSM 1551002522, 1551002524, 1589994411)",
+   "x": 115.7,
+   "y": 491.0,
+   "weichen": [
+    1551002522,
+    1551002524,
+    1589994411
+   ],
+   "lagen": [
+    [
+     115.7,
+     491.0
+    ],
+    [
+     128.6,
+     491.0
+    ],
+    [
+     113.8,
+     491.0
+    ]
+   ],
+   "status": "offen",
+   "nr": 36
+  },
+  {
+   "schluessel": "region:HT9:1589994408",
+   "plan": "region",
+   "regel": "HT9",
+   "art": "Weichen-Orte",
+   "text": "Weichen in falscher Reihenfolge längs der Strecke: Hägendorf–Egerkingen strecke:Hägendorf–Egerkingen 1589994432 (spurwechsel) und 1589994455 (spurwechsel) vertauscht: OSM 1225 m Abstand, Plan umgekehrt; 1589994426 (spurwechsel) und 1589994408 (spurwechsel) vertauscht: OSM 108 m Abstand, Plan umgekehrt (OSM 1589994408, 1589994426, 1589994432)",
+   "x": 127.0,
+   "y": 491.0,
+   "weichen": [
+    1589994408,
+    1589994426,
+    1589994432,
+    1589994455
+   ],
+   "lagen": [
+    [
+     127.0,
+     491.0
+    ],
+    [
+     107.0,
+     481.0
+    ],
+    [
+     123.0,
+     491.0
+    ],
+    [
+     124.0,
+     491.0
+    ]
+   ],
+   "status": "offen",
+   "nr": 37
+  },
+  {
+   "schluessel": "region_ne:HT8b:240248086",
+   "plan": "region_ne",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Biel/Bienne–Abgang 260  an keinem Ort gezeichnet (OSM 240248086, 240248138)",
+   "x": 2688.6,
+   "y": -2013.0,
+   "weichen": [
+    240248086,
+    240248138
+   ],
+   "lagen": [
+    [
+     2688.6,
+     -2013.0
+    ],
+    [
+     2761.5,
+     -1987.9
+    ]
+   ],
+   "status": "offen",
+   "nr": 40
+  },
+  {
+   "schluessel": "region_ne:HT8b:1519295703",
+   "plan": "region_ne",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Biel/Bienne–Biel Mett/Bienne Mâche  an keinem Ort gezeichnet (OSM 1519295703, 4282748612)",
+   "x": 2639.3,
+   "y": -2162.5,
+   "weichen": [
+    1519295703,
+    4282748612
+   ],
+   "lagen": [
+    [
+     2639.3,
+     -2162.5
+    ],
+    [
+     2638.4,
+     -2162.0
+    ]
+   ],
+   "status": "offen",
+   "nr": 38
+  },
+  {
+   "schluessel": "region_ne:HT8b:1519295721",
+   "plan": "region_ne",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Biel/Bienne–Biel Mett/Bienne Mâche  unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche (OSM 1519295721, 1674923197)",
+   "x": 2656.1,
+   "y": -2172.2,
+   "weichen": [
+    1519295721,
+    1674923197
+   ],
+   "lagen": [
+    [
+     2656.1,
+     -2172.2
+    ],
+    [
+     2653.8,
+     -2170.9
+    ]
+   ],
+   "status": "offen",
+   "nr": 39
   },
   {
    "schluessel": "pin:e065",
@@ -528,7 +951,7 @@
    "pin": "e065",
    "status": "ausnahme",
    "ausnahme": "Olten: Pfeil 864/302 statt der drei Abstellgleise Gl. 60–62 (50062930, 50062929, 313260121); neben Handlinien mit festen Ebenen bleibt der Pfeil (REGELN 3.6), bis die Handlinien dort weg sind",
-   "nr": 34
+   "nr": 53
   }
  ]
 }

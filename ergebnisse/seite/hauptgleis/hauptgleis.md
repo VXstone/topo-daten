@@ -8,6 +8,7 @@
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | bern | **10** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **13** (Basis 0) | · | · | 31 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
+| region_ne | · | · | · | · | · | **2** (Basis 0) | **2** (Basis 1) | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | vereina__sagliains | **2** (Basis 1) | 1 | · | · | 1 | · | · | 4 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
@@ -25,7 +26,6 @@
 | olten_hammer | · | · | · | · | · | · | · | 0 |
 | region | · | · | · | · | · | 0 ↓5 | 0 ↓10 | 0 |
 | region_mob | · | · | · | · | · | · | · | 0 |
-| region_ne | · | · | · | · | · | · | 0 ↓1 | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |
 
@@ -501,6 +501,12 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 245.2/189.8: OSM-Weiche 427804058 ohne Abzweig im Plan
   - 349.7/158.0: OSM-Weiche 6734556938 ohne Abzweig im Plan
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
+- **region_ne** HT6: 0 → 2
+  - 4044.4/-2996.9: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
+  - 4033.9/-2938.8: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
+- **region_ne** HT7: 1 → 2
+  - 4040.3/-2957.9: Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - 4032.0/-2967.5: Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung
 - **solothurn** HT1: 2 → 3
   - 1480.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
   - 1484.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan

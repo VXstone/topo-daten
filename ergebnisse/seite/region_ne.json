@@ -1103,6 +1103,118 @@
     "boegen_alle": 16,
     "randabstand": 0
    }
+  },
+  "grenchen_sud": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 2,
+    "D11": 3
+   },
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 2,
+    "netz_D11": 3,
+    "boegen_pax": 0,
+    "boegen_alle": 15,
+    "randabstand": 2
+   }
+  },
+  "lengnau_be": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "Z1": 1,
+    "D11": 2
+   },
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_Z1": 1,
+    "netz_D11": 2,
+    "boegen_pax": 2,
+    "boegen_alle": 10,
+    "randabstand": 0
+   }
+  },
+  "biel_bienne": {
+   "ok": true,
+   "optionen": [
+    "--hauptgleise"
+   ],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "D11": 3,
+    "W2": 3
+   },
+   "topologie": "{'A': 2, 'B': 6}",
+   "qualitaet": {
+    "topo_A": 2,
+    "topo_B": 6,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_D11": 3,
+    "netz_W2": 3,
+    "boegen_pax": 23,
+    "boegen_alle": 85,
+    "randabstand": 0
+   }
+  },
+  "bozingenfeld_champs_de_boujean": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 0,
+    "boegen_alle": 9,
+    "randabstand": 0
+   }
+  },
+  "biel_mett_bienne_mache": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 0,
+    "boegen_alle": 11,
+    "randabstand": 0
+   }
   }
  },
  "varianten": {
@@ -1118,15 +1230,46 @@
  },
  "region": {
   "ok": true,
-  "log": "Knoten: Counter({'spurplan': 57, 'exit': 9}) Kanten: 66\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 7 Knotenbahnhöfe aus der Achse gedreht\n  Überlappungen: [('Bôle', 'Colombier')]\n  Lage Ketten: 18 Ketten, 18 Knoten, 48 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'Auvernier': 5.0, 'Colombier': 5.0, 'Boudry': 5.0, 'Bevaix': 5.0, 'Gorgier-Saint-Aubin': 5.0, 'Concise': 5.0, 'Onnens-Bonvillars': 5.0, 'Grandson': 5.0}\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 6\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 0\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 2\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -9 px verschoben\nok 7068 6008\n",
+  "log": "Knoten: Counter({'spurplan': 62, 'exit': 12, 'halt': 2}) Kanten: 76\n  Gleise nach OSM gepaart: Biel/Bienne – Biel Mett/Bienne Mâche, 3 Gleise\nsenkrecht: []\n  Achsen: 14 Achsen, 14 Abschnitte, 9 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Überlappungen: [('Bôle', 'Colombier'), ('Saint Blaise-Lac', 'Saint-Blaise CFF'), ('Les Deurres', 'Neuchâtel Vauseyon')]\n  Lage Ketten: 23 Ketten, 23 Knoten, 51 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 3\nF11 quer ausgerichtet: {'Grenchen Süd': -15.2, 'Abgang 410': -15.2, 'Lengnau BE': -20.2, 'Abgang 232': -20.2, 'Biel Mett/Bienne Mâche': -10.1, 'Bözingenfeld/Champs-de-Boujean': -10.1}\n  Spurwechsel auf freier Strecke: 14\n  Tunnel auf freier Strecke: 7\n  Spurwechsel gezeichnet: 4\n  Kreuzungen mit Brücke: 2\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 4\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -9 px verschoben\nok 9452 6112\n",
   "geaendert": true,
-  "pruefung": "Knoten: Counter({'spurplan': 57, 'exit': 9}) Kanten: 66\nsenkrecht: []\n  Achsen: 11 Achsen, 11 Abschnitte, 7 Knotenbahnhöfe aus der Achse gedreht\n  Überlappungen: [('Bôle', 'Colombier')]\n  Lage Ketten: 18 Ketten, 18 Knoten, 48 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'Auvernier': 5.0, 'Colombier': 5.0, 'Boudry': 5.0, 'Bevaix': 5.0, 'Gorgier-Saint-Aubin': 5.0, 'Concise': 5.0, 'Onnens-Bonvillars': 5.0, 'Grandson': 5.0}\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 6\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 0\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 2\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -9 px verschoben\nok 7068 6008\n\n== Topologie Region (T1–T6) ==\n  keine Befunde\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  → 0 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Neuchâtel liegt 5.6 km südlich von Les Hauts-Geneveys, im Plan darüber\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 2 Befunde\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  → 0 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 56 von 57 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Neuchâtel – Neuchâtel Vauseyon: 1012 m ab Neuchâtel: Spurwechsel (Way 580054970, crossover) nicht im Plan\n  → 2 Befunde\n",
+  "pruefung": "pur) nicht im Plan\n  Grenchen Süd – Abgang 410: 762 m ab Grenchen Süd: Spurwechsel (Way 1276571829, crossover) nicht im Plan\n  Lengnau BE – Abgang 232: 30–130 m ab Lengnau BE: OSM 2 Gleise, Plan 1\n  Lengnau BE – Abgang 232: 155–355 m ab Lengnau BE: OSM 3 Gleise, Plan 1\n  Lengnau BE – Abgang 232: 302 m ab Lengnau BE: Spurwechsel (Way 140050024, crossover) nicht im Plan\n  Lengnau BE – Abgang 232: 382 m ab Lengnau BE: Spurwechsel (Way 232216631, crossover) nicht im Plan\n  Lengnau BE – Bözingenfeld/Champs-de-Boujean: 130–280 m ab Lengnau BE: OSM 3 Gleise, Plan 2\n  Lengnau BE – Bözingenfeld/Champs-de-Boujean: 358 m ab Lengnau BE: Spurwechsel (Way 140050025, crossover) nicht im Plan\n  Lengnau BE – Bözingenfeld/Champs-de-Boujean: 139 m ab Lengnau BE: Nebengleis/Anschluss (Way 232216630, yard) nicht im Plan\n  Biel/Bienne – Abgang 260: 375 m ab Biel/Bienne: Nebengleis/Anschluss (Way 146663542, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 467 m ab Biel/Bienne: Nebengleis/Anschluss (Way 147148869, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 238 m ab Biel/Bienne: Nebengleis/Anschluss (Way 147148879, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 484 m ab Biel/Bienne: Nebengleis/Anschluss (Way 147154534, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 479 m ab Biel/Bienne: Nebengleis/Anschluss (Way 147154537, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 479 m ab Biel/Bienne: Spurwechsel (Way 173435053, crossover) nicht im Plan\n  Biel/Bienne – Abgang 260: 295 m ab Biel/Bienne: Nebengleis/Anschluss (Way 173435056, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 375 m ab Biel/Bienne: Nebengleis/Anschluss (Way 230328435, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 335 m ab Biel/Bienne: Nebengleis/Anschluss (Way 230328454, siding) nicht im Plan\n  Biel/Bienne – Abgang 260: 527 m ab Biel/Bienne: Nebengleis/Anschluss (Way 1267225307, siding) nicht im Plan\n  Biel/Bienne – Biel Mett/Bienne Mâche: 1480–1630 m ab Biel/Bienne: OSM 2 Gleise, Plan 3\n  Biel/Bienne – Biel Mett/Bienne Mâche: 1830–2555 m ab Biel/Bienne: OSM 2 Gleise, Plan 3\n  Biel/Bienne – Biel Mett/Bienne Mâche: 1548 m ab Biel/Bienne: Nebengleis/Anschluss (Way 1229699943, siding) nicht im Plan\n  Biel/Bienne – Abgang 225: 237 m ab Biel/Bienne: Nebengleis/Anschluss (Way 146658731, siding) nicht im Plan\n  Biel/Bienne – Abgang 225: 180 m ab Biel/Bienne: Nebengleis/Anschluss (Way 507901194, siding) nicht im Plan\n  Biel/Bienne – Abgang 225: 190 m ab Biel/Bienne: Nebengleis/Anschluss (Way 1233576654, siding) nicht im Plan\n  Bözingenfeld/Champs-de-Boujean – Biel Mett/Bienne Mâche: 1875 m ab Bözingenfeld/Champs-de-Boujean: Spurwechsel (Way 151742934, crossover) nicht im Plan\n  Bözingenfeld/Champs-de-Boujean – Biel Mett/Bienne Mâche: 746 m ab Bözingenfeld/Champs-de-Boujean: Spurwechsel (Way 151742935, crossover) nicht im Plan\n  Bözingenfeld/Champs-de-Boujean – Biel Mett/Bienne Mâche: 637 m ab Bözingenfeld/Champs-de-Boujean: Spurwechsel (Way 251220397, crossover) nicht im Plan\n  → 41 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg",
-   "achse": 10.104080033572034,
-   "befunde": []
+   "achse": 10.089777905113158,
+   "befunde": [
+    {
+     "regel": "A1",
+     "x": 4547.0,
+     "y": -3269.8,
+     "text": "zwei Streckengleise 0.9 px auseinander (0.09 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 4557.1,
+     "y": -3252.3,
+     "text": "zwei Streckengleise 0.9 px auseinander (0.09 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 3645.1,
+     "y": -2731.6,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 3640.1,
+     "y": -2740.3,
+     "text": "zwei Streckengleise 16.1 px auseinander (1.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "F11",
+     "x": 4034.7,
+     "y": -2971.1,
+     "text": "Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken"
+    }
+   ]
   },
-  "topologie_register": "Topologie-Register region_ne: 562 Weichen, Orte {'plan': 224, 'strecke': 5}, Stellen offen 0 (Counter())"
+  "topologie_register": "Topologie-Register region_ne: 578 Weichen, Orte {'plan': 278, 'strecke': 9}, Stellen offen 3 (Counter({'HT8b': 3}))"
  },
  "osm": {},
  "repo": {
@@ -1767,6 +1910,67 @@
    "boegen_pax": 12,
    "boegen_alle": 16,
    "randabstand": 0
+  },
+  "grenchen_sud": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 2,
+   "netz_D11": 3,
+   "boegen_pax": 0,
+   "boegen_alle": 15,
+   "randabstand": 2
+  },
+  "lengnau_be": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_Z1": 1,
+   "netz_D11": 2,
+   "boegen_pax": 2,
+   "boegen_alle": 10,
+   "randabstand": 0
+  },
+  "biel_bienne": {
+   "topo_A": 2,
+   "topo_B": 6,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_D11": 3,
+   "netz_W2": 3,
+   "boegen_pax": 23,
+   "boegen_alle": 85,
+   "randabstand": 0
+  },
+  "bozingenfeld_champs_de_boujean": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 0,
+   "boegen_alle": 9,
+   "randabstand": 0
+  },
+  "biel_mett_bienne_mache": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 0,
+   "boegen_alle": 11,
+   "randabstand": 0
   }
  },
  "qualitaet": {
@@ -1782,10 +1986,19 @@
   "bevaix": {
    "status": "neu"
   },
+  "biel_bienne": {
+   "status": "neu"
+  },
+  "biel_mett_bienne_mache": {
+   "status": "neu"
+  },
   "bole": {
    "status": "neu"
   },
   "boudry": {
+   "status": "neu"
+  },
+  "bozingenfeld_champs_de_boujean": {
    "status": "neu"
   },
   "chambrelien": {
@@ -1842,6 +2055,9 @@
   "grandson": {
    "status": "neu"
   },
+  "grenchen_sud": {
+   "status": "neu"
+  },
   "gummenen": {
    "status": "neu"
   },
@@ -1872,6 +2088,9 @@
    "status": "neu"
   },
   "le_landeron": {
+   "status": "neu"
+  },
+  "lengnau_be": {
    "status": "neu"
   },
   "les_deurres": {

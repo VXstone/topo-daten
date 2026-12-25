@@ -1,6 +1,6 @@
-# OSM-Verdacht (24) – Register 47 Bahnhöfe, 26 Pläne
+# OSM-Verdacht (31) – Register 47 Bahnhöfe, 26 Pläne
 
-- OB Betriebspunkt im Perimeter ohne Plan: 14
+- OB Betriebspunkt im Perimeter ohne Plan: 21
 - OG Gleise mit Perron SBB ≠ OSM: 5
 - OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 2
 - OR Abkürzung atlas ≠ OSM railway:ref: 1
@@ -33,8 +33,16 @@
 | OB | VUAR | Region mob: Betriebspunkt Vuarennes (VUAR) im Perimeter ohne Plan |
 | OB | GZ | Region ne: Betriebspunkt Galmiz (GZ) im Perimeter ohne Plan |
 | OB | MUN | Region ne: Betriebspunkt Muntelier (MUN) im Perimeter ohne Plan |
+| OB | DN | Region olten: Betriebspunkt Deitingen (DN) im Perimeter ohne Plan |
+| OB | HAE | Region olten: Betriebspunkt Hägendorf (HAE) im Perimeter ohne Plan |
+| OB | LUT | Region olten: Betriebspunkt Luterbach-Attisholz (LUT) im Perimeter ohne Plan |
+| OB | MGT | Region olten: Betriebspunkt Murgenthal (MGT) im Perimeter ohne Plan |
+| OB | SWW | Region olten: Betriebspunkt Solothurn West (Abzw) (SWW) im Perimeter ohne Plan |
+| OB | WAA | Region olten: Betriebspunkt Wangen an der Aare (WAA) im Perimeter ohne Plan |
+| OB | WBOL | Region olten: Betriebspunkt Wangen bei Olten (WBOL) im Perimeter ohne Plan |
 
 ## Mehrfach geführt
 
 - bern: werkstatt/ne, bahnhoefe
 - neuchatel: werkstatt/ne, bahnhoefe
+- solothurn: werkstatt/olten, bahnhoefe

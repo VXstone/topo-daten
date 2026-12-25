@@ -1,13 +1,116 @@
 {
  "region": "region_ne",
  "plan": "region_ne.svg",
- "weichen": 562,
+ "weichen": 578,
  "orte": {
-  "plan": 224,
-  "strecke": 5
+  "plan": 278,
+  "strecke": 9
  },
- "offen": 0,
- "stellen": [],
+ "offen": 3,
+ "stellen": [
+  {
+   "schluessel": "region_ne:HT8b:240248086",
+   "region": "region_ne",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    240248086,
+    240248138
+   ],
+   "orte": [],
+   "strecke": "Biel/Bienne–Abgang 260",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    2688.6,
+    -2013.0
+   ],
+   "lagen": [
+    [
+     2688.6,
+     -2013.0
+    ],
+    [
+     2761.5,
+     -1987.9
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/240248086",
+    "https://www.openstreetmap.org/node/240248138"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region_ne:HT8b:1519295703",
+   "region": "region_ne",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    1519295703,
+    4282748612
+   ],
+   "orte": [],
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    2639.3,
+    -2162.5
+   ],
+   "lagen": [
+    [
+     2639.3,
+     -2162.5
+    ],
+    [
+     2638.4,
+     -2162.0
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1519295703",
+    "https://www.openstreetmap.org/node/4282748612"
+   ],
+   "status": "offen"
+  },
+  {
+   "schluessel": "region_ne:HT8b:1519295721",
+   "region": "region_ne",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    1519295721,
+    1674923197
+   ],
+   "orte": [],
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "grund": [
+    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
+   ],
+   "lage": [
+    2656.1,
+    -2172.2
+   ],
+   "lagen": [
+    [
+     2656.1,
+     -2172.2
+    ],
+    [
+     2653.8,
+     -2170.9
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1519295721",
+    "https://www.openstreetmap.org/node/1674923197"
+   ],
+   "status": "offen"
+  }
+ ],
  "register": [
   {
    "id": 29383735,
@@ -208,6 +311,40 @@
    "abstand_strecke_m": 1000000000
   },
   {
+   "id": 80916803,
+   "lat": 47.1776274,
+   "lon": 7.3627566,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    140050025,
+    378323241,
+    950303021
+   ],
+   "hauptgleis": true,
+   "strecke": "Lengnau BE–Bözingenfeld/Champs-de-Boujean",
+   "_si": 69,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 80916805,
+   "lat": 47.1812131,
+   "lon": 7.3709736,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    9914791,
+    172643721,
+    232216631
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Lengnau BE",
+   "_si": 66,
+   "abstand_strecke_m": 7
+  },
+  {
    "id": 140547689,
    "lat": 47.0248046,
    "lon": 7.2336903,
@@ -402,37 +539,45 @@
     1316186840
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 15,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
   },
   {
    "id": 240248090,
    "lat": 47.1273184,
    "lon": 7.2595982,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     146663545,
     396551255
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 0
   },
   {
    "id": 240248134,
    "lat": 47.1237276,
    "lon": 7.2695417,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     146663545,
     580150785
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 0
   },
   {
    "id": 240248138,
@@ -444,9 +589,13 @@
     580146975
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Biel/Bienne–Abgang 260"
+   ]
   },
   {
    "id": 240248170,
@@ -458,9 +607,9 @@
     155817174
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 597
   },
   {
    "id": 240248382,
@@ -473,9 +622,9 @@
     1092695145
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5135
   },
   {
    "id": 246111789,
@@ -489,7 +638,7 @@
    "hauptgleis": true,
    "strecke": "Kallnach–Abgang 251",
    "_si": 43,
-   "abstand_strecke_m": 5785
+   "abstand_strecke_m": 5786
   },
   {
    "id": 249162307,
@@ -539,7 +688,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Tüscherz–Twann",
-   "_si": 22,
+   "_si": 21,
    "abstand_strecke_m": 5
   },
   {
@@ -611,9 +760,9 @@
     675202299
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 24036
   },
   {
    "id": 262217986,
@@ -626,9 +775,9 @@
     430167237
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 764
   },
   {
    "id": 262217999,
@@ -641,9 +790,9 @@
     430167234
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 216
   },
   {
    "id": 266382752,
@@ -714,10 +863,28 @@
    "abstand_strecke_m": 1
   },
   {
+   "id": 288126146,
+   "lat": 47.1808256,
+   "lon": 7.370085,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    140050024,
+    172643721
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Lengnau BE",
+   "_si": 66,
+   "abstand_strecke_m": 8
+  },
+  {
    "id": 305460217,
    "lat": 47.1333943,
    "lon": 7.2404671,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     146658731,
     1229858412,
@@ -725,45 +892,51 @@
     1241685446
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1979
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 8
   },
   {
    "id": 305460807,
    "lat": 47.1300438,
    "lon": 7.2518727,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     146663546,
     429148808,
     1199572638
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 13
   },
   {
    "id": 305460810,
    "lat": 47.1309251,
    "lon": 7.2475572,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     173435060,
     1101531324,
     1267225303
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 43
   },
   {
    "id": 305460814,
    "lat": 47.1336122,
    "lon": 7.2394992,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     146658730,
     183856091,
@@ -771,9 +944,9 @@
     1445094250
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1910
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 8
   },
   {
    "id": 307412747,
@@ -933,7 +1106,7 @@
    "hauptgleis": true,
    "strecke": "Pensier–Abgang 255",
    "_si": 59,
-   "abstand_strecke_m": 2
+   "abstand_strecke_m": 3
   },
   {
    "id": 355559209,
@@ -1428,9 +1601,9 @@
     413158944
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 2727
   },
   {
    "id": 420299558,
@@ -2375,6 +2548,38 @@
    "abstand_strecke_m": 908
   },
   {
+   "id": 616114712,
+   "lat": 47.1879983,
+   "lon": 7.3949152,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    48491641,
+    1491452382
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Lengnau BE",
+   "_si": 66,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 616115682,
+   "lat": 47.189796,
+   "lon": 7.4038088,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    48491230,
+    141308142
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Abgang 410",
+   "_si": 67,
+   "abstand_strecke_m": 9
+  },
+  {
    "id": 623768127,
    "lat": 46.9587407,
    "lon": 6.8324155,
@@ -2556,7 +2761,7 @@
    "hauptgleis": true,
    "strecke": "Serrières–Auvernier",
    "_si": 23,
-   "abstand_strecke_m": 495
+   "abstand_strecke_m": 494
   },
   {
    "id": 631547184,
@@ -2854,6 +3059,22 @@
    "abstand_strecke_m": 5611
   },
   {
+   "id": 633154433,
+   "lat": 47.190386,
+   "lon": 7.4064929,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    49833649,
+    172643722
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Abgang 410",
+   "_si": 67,
+   "abstand_strecke_m": 0
+  },
+  {
    "id": 649104839,
    "lat": 47.0590613,
    "lon": 6.7481061,
@@ -2866,7 +3087,7 @@
    "hauptgleis": true,
    "strecke": "Les Geneveys-sur-Coffrane–Les Hauts-Geneveys",
    "_si": 30,
-   "abstand_strecke_m": 8994
+   "abstand_strecke_m": 8995
   },
   {
    "id": 662607448,
@@ -3459,7 +3680,7 @@
    "hauptgleis": true,
    "strecke": "Grandson–Abgang 210",
    "_si": 39,
-   "abstand_strecke_m": 2331
+   "abstand_strecke_m": 2330
   },
   {
    "id": 930937202,
@@ -3731,16 +3952,18 @@
    "id": 1316031530,
    "lat": 47.1459541,
    "lon": 7.2735811,
-   "orte": [],
+   "orte": [
+    "plan:biel_mett_bienne_mache"
+   ],
    "gleise": [
     116807936,
     173082334,
     1445957801
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 143
   },
   {
    "id": 1352967713,
@@ -3983,16 +4206,18 @@
    "id": 1514802619,
    "lat": 47.146851,
    "lon": 7.274963,
-   "orte": [],
+   "orte": [
+    "plan:biel_mett_bienne_mache"
+   ],
    "gleise": [
     151742936,
     173082334,
     496969596
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 284
   },
   {
    "id": 1516461405,
@@ -4064,9 +4289,13 @@
     380870059
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 4,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
   },
   {
    "id": 1519295721,
@@ -4079,9 +4308,13 @@
     496969607
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 32,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
+   ]
   },
   {
    "id": 1519295724,
@@ -4095,9 +4328,9 @@
     792472887
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 54
   },
   {
    "id": 1519295748,
@@ -4110,39 +4343,43 @@
     1267225325
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 61
   },
   {
    "id": 1519295778,
    "lat": 47.1454166,
    "lon": 7.2727764,
-   "orte": [],
+   "orte": [
+    "plan:biel_mett_bienne_mache"
+   ],
    "gleise": [
     687183581,
     1267225324,
     1445957800
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 64
   },
   {
    "id": 1519295787,
    "lat": 47.1457322,
    "lon": 7.2732219,
-   "orte": [],
+   "orte": [
+    "plan:biel_mett_bienne_mache"
+   ],
    "gleise": [
     687181932,
     1001974510,
     1267225324
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 108
   },
   {
    "id": 1519472917,
@@ -4189,19 +4426,88 @@
    "abstand_strecke_m": 3933
   },
   {
+   "id": 1534532110,
+   "lat": 47.1898803,
+   "lon": 7.404012,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    48491228,
+    140049147
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Abgang 410",
+   "_si": 67,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1534555728,
+   "lat": 47.1767299,
+   "lon": 7.3605886,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    140050025,
+    184550747,
+    950303023
+   ],
+   "hauptgleis": true,
+   "strecke": "Lengnau BE–Bözingenfeld/Champs-de-Boujean",
+   "_si": 69,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1534555733,
+   "lat": 47.1778261,
+   "lon": 7.3632063,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    34826717,
+    184550748,
+    378323241
+   ],
+   "hauptgleis": true,
+   "strecke": "Lengnau BE–Bözingenfeld/Champs-de-Boujean",
+   "_si": 69,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1534555748,
+   "lat": 47.1811752,
+   "lon": 7.3709975,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    34826717,
+    140050024,
+    196899193
+   ],
+   "hauptgleis": true,
+   "strecke": "Lengnau BE–Abgang 232",
+   "_si": 68,
+   "abstand_strecke_m": 0
+  },
+  {
    "id": 1534580859,
    "lat": 47.1473253,
    "lon": 7.2758632,
-   "orte": [],
+   "orte": [
+    "plan:biel_mett_bienne_mache"
+   ],
    "gleise": [
     151742934,
     1267225323,
     1319270873
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 12
   },
   {
    "id": 1540616218,
@@ -4259,7 +4565,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Tüscherz–Twann",
-   "_si": 22,
+   "_si": 21,
    "abstand_strecke_m": 0
   },
   {
@@ -4283,7 +4589,9 @@
    "id": 1599240127,
    "lat": 47.1301789,
    "lon": 7.2528674,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     183854453,
     1101531323,
@@ -4298,22 +4606,26 @@
    "id": 1599240170,
    "lat": 47.1306099,
    "lon": 7.2489337,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     173435053,
     1199572633,
     1257920627
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 384
   },
   {
    "id": 1599240171,
    "lat": 47.1307243,
    "lon": 7.2480312,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     173086348,
     173435060,
@@ -4321,45 +4633,51 @@
     1267225304
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 47
   },
   {
    "id": 1599240175,
    "lat": 47.1308008,
    "lon": 7.2482122,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147148869,
     1199572636,
     1267225308
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 347
   },
   {
    "id": 1599240176,
    "lat": 47.130773,
    "lon": 7.2484353,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147154534,
     173086350,
     1257920627
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 355
   },
   {
    "id": 1599240181,
    "lat": 47.1311782,
    "lon": 7.2466455,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147148860,
     380130845,
@@ -4367,15 +4685,17 @@
     507901193
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 2425
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 49
   },
   {
    "id": 1599240183,
    "lat": 47.1313136,
    "lon": 7.2466431,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     173435052,
     173435056,
@@ -4383,15 +4703,17 @@
     1257920626
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 257
   },
   {
    "id": 1599240188,
    "lat": 47.1315045,
    "lon": 7.2461929,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147148879,
     155032998,
@@ -4399,58 +4721,66 @@
     173435056
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 226
   },
   {
    "id": 1599240273,
    "lat": 47.1333198,
    "lon": 7.2405716,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     507901194,
     1241685445,
     1445094250
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1986
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 14
   },
   {
    "id": 1599240282,
    "lat": 47.1335145,
    "lon": 7.2398761,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     146658731,
     1445094250
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1937
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 9
   },
   {
    "id": 1599240289,
    "lat": 47.1335151,
    "lon": 7.2400417,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     507901194,
     1229858412
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1949
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1599240300,
    "lat": 47.1338295,
    "lon": 7.2388693,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     1346435710,
     1346435711,
@@ -4458,9 +4788,9 @@
     1346435713
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1868
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1599286268,
@@ -4480,7 +4810,9 @@
    "id": 1603570815,
    "lat": 47.1310763,
    "lon": 7.2470938,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     380130845,
     380130849,
@@ -4488,15 +4820,17 @@
     1101531324
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 2458
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 44
   },
   {
    "id": 1603570816,
    "lat": 47.1312316,
    "lon": 7.2471695,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     146663542,
     230328435,
@@ -4504,15 +4838,17 @@
     1199572640
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 278
   },
   {
    "id": 1603570818,
    "lat": 47.1313488,
    "lon": 7.2466715,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     155032998,
     173086350,
@@ -4520,15 +4856,17 @@
     230328454
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 254
   },
   {
    "id": 1603570825,
    "lat": 47.1314711,
    "lon": 7.2461611,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     173435052,
     173435058,
@@ -4536,60 +4874,68 @@
     230328454
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 229
   },
   {
    "id": 1603570838,
    "lat": 47.1317608,
    "lon": 7.2455448,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147148879,
     173435062,
     1199572640
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 185
   },
   {
    "id": 1603570915,
    "lat": 47.1336065,
    "lon": 7.2397227,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147148854,
     1229858412,
     1346435708
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1927
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 3
   },
   {
    "id": 1603570919,
    "lat": 47.1339085,
    "lon": 7.2389472,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     1346435699,
     1346435706,
     1346435707
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1603646021,
    "lat": 47.1308254,
    "lon": 7.2484097,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147154537,
     173435053,
@@ -4597,24 +4943,26 @@
     230328436
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 349
   },
   {
    "id": 1603646028,
    "lat": 47.1312113,
    "lon": 7.2469511,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147154534,
     1199572636,
     1257920626
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 275
   },
   {
    "id": 1603682242,
@@ -4627,9 +4975,9 @@
     1267225326
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 132
   },
   {
    "id": 1603682245,
@@ -4642,9 +4990,9 @@
     380870059
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 128
   },
   {
    "id": 1603682301,
@@ -4665,76 +5013,86 @@
    "id": 1645801894,
    "lat": 47.1472715,
    "lon": 7.2757723,
-   "orte": [],
+   "orte": [
+    "plan:biel_mett_bienne_mache"
+   ],
    "gleise": [
     151742936,
     687181935,
     1267225323
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 13
   },
   {
    "id": 1645801896,
    "lat": 47.1477174,
    "lon": 7.2766161,
-   "orte": [],
+   "orte": [
+    "plan:biel_mett_bienne_mache"
+   ],
    "gleise": [
     151742934,
     687181934,
     1319270874
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1645801900,
    "lat": 47.1538521,
    "lon": 7.28693,
-   "orte": [],
+   "orte": [
+    "plan:bozingenfeld_champs_de_boujean"
+   ],
    "gleise": [
     151742937,
     1319270873,
     1319270879
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1645801901,
    "lat": 47.1539818,
    "lon": 7.2871494,
-   "orte": [],
+   "orte": [
+    "plan:bozingenfeld_champs_de_boujean"
+   ],
    "gleise": [
     151742935,
     1319270876,
     1319270879
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1645801902,
    "lat": 47.1544676,
    "lon": 7.2880476,
-   "orte": [],
+   "orte": [
+    "plan:bozingenfeld_champs_de_boujean"
+   ],
    "gleise": [
     151742935,
     1319270874,
     1319270878
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1662292711,
@@ -4828,9 +5186,13 @@
     496969600
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 3764
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 7,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
+   ]
   },
   {
    "id": 1674923206,
@@ -4843,9 +5205,9 @@
     1001865444
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 3955
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 59
   },
   {
    "id": 1676192637,
@@ -4891,9 +5253,9 @@
     395458136
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4485
   },
   {
    "id": 1681680545,
@@ -4905,9 +5267,9 @@
     395458135
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4442
   },
   {
    "id": 1681758727,
@@ -4919,23 +5281,25 @@
     155817176
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 690
   },
   {
    "id": 1681758743,
    "lat": 47.1236025,
    "lon": 7.2684581,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     155817176,
     580150785
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1681788069,
@@ -4964,9 +5328,9 @@
     1092695144
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5165
   },
   {
    "id": 1684731846,
@@ -4978,9 +5342,9 @@
     186895910
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4682
   },
   {
    "id": 1684731849,
@@ -4992,9 +5356,9 @@
     186895911
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4644
   },
   {
    "id": 1684731851,
@@ -5007,9 +5371,9 @@
     186895911
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4636
   },
   {
    "id": 1684731852,
@@ -5022,9 +5386,9 @@
     1289725576
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4619
   },
   {
    "id": 1684731857,
@@ -5037,9 +5401,9 @@
     1289725576
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4601
   },
   {
    "id": 1684731933,
@@ -5051,9 +5415,9 @@
     395458131
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 8590
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4425
   },
   {
    "id": 1684731937,
@@ -5065,9 +5429,9 @@
     395458131
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 8586
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4415
   },
   {
    "id": 1684753320,
@@ -5080,9 +5444,9 @@
     584219394
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5433
   },
   {
    "id": 1685957753,
@@ -5096,9 +5460,9 @@
     1529709066
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5708
   },
   {
    "id": 1685957759,
@@ -5112,9 +5476,9 @@
     1529709065
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5650
   },
   {
    "id": 1685957777,
@@ -5127,9 +5491,9 @@
     584219397
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5403
   },
   {
    "id": 1687506037,
@@ -5142,9 +5506,9 @@
     1092196570
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 12099
   },
   {
    "id": 1687506156,
@@ -5157,9 +5521,9 @@
     1065951357
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 9374
   },
   {
    "id": 1687506159,
@@ -5172,9 +5536,9 @@
     1065951355
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 9463
   },
   {
    "id": 1687506437,
@@ -5187,9 +5551,9 @@
     170083705
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 6297
   },
   {
    "id": 1687506440,
@@ -5201,9 +5565,9 @@
     156510222
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 6193
   },
   {
    "id": 1687518220,
@@ -5231,9 +5595,9 @@
     1092196572
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 12386
   },
   {
    "id": 1687518251,
@@ -5246,9 +5610,9 @@
     1092444395
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 8638
   },
   {
    "id": 1688852743,
@@ -5299,7 +5663,7 @@
    "hauptgleis": true,
    "strecke": "Ins–Gampelen",
    "_si": 11,
-   "abstand_strecke_m": 151
+   "abstand_strecke_m": 150
   },
   {
    "id": 1693080052,
@@ -5312,9 +5676,9 @@
     254619169
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 18243
   },
   {
    "id": 1693080158,
@@ -5326,9 +5690,9 @@
     157071120
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 17884
   },
   {
    "id": 1693080186,
@@ -5341,9 +5705,9 @@
     497997493
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 17746
   },
   {
    "id": 1693112007,
@@ -5355,9 +5719,9 @@
     675202299
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 225",
+   "_si": 72,
+   "abstand_strecke_m": 23561
   },
   {
    "id": 1693772540,
@@ -5404,9 +5768,9 @@
     1092196569
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 12831
   },
   {
    "id": 1695917368,
@@ -5418,9 +5782,9 @@
     157371784
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 12747
   },
   {
    "id": 1695917370,
@@ -5433,9 +5797,9 @@
     1092196572
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 12710
   },
   {
    "id": 1695917384,
@@ -5466,7 +5830,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Tüscherz–Twann",
-   "_si": 22,
+   "_si": 21,
    "abstand_strecke_m": 4
   },
   {
@@ -5479,9 +5843,9 @@
     165597549
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 2638
   },
   {
    "id": 1771446955,
@@ -5493,9 +5857,9 @@
     165597549
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 2601
   },
   {
    "id": 1800940960,
@@ -5552,9 +5916,9 @@
     170083705
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 6213
   },
   {
    "id": 1812340832,
@@ -5567,9 +5931,9 @@
     584219394
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5380
   },
   {
    "id": 1812434169,
@@ -5582,9 +5946,9 @@
     1092695143
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5207
   },
   {
    "id": 1812434170,
@@ -5597,9 +5961,9 @@
     1092695142
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 5169
   },
   {
    "id": 1821345664,
@@ -5867,9 +6231,9 @@
     255557409
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 6
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 2
   },
   {
    "id": 1946460601,
@@ -5883,9 +6247,9 @@
     255557403
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 3
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 1
   },
   {
    "id": 1946460604,
@@ -5899,9 +6263,9 @@
     255557403
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 3
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1946460608,
@@ -5915,9 +6279,9 @@
     255557403
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 3
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1946460636,
@@ -5931,9 +6295,9 @@
     255557409
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 8
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1946532698,
@@ -5949,7 +6313,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Tüscherz–Twann",
-   "_si": 22,
+   "_si": 21,
    "abstand_strecke_m": 0
   },
   {
@@ -6632,9 +6996,9 @@
     1092444395
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 8594
   },
   {
    "id": 1982596575,
@@ -6647,9 +7011,9 @@
     584335787
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 8517
   },
   {
    "id": 1982604145,
@@ -6661,9 +7025,9 @@
     1065951355
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 12198
   },
   {
    "id": 2023062806,
@@ -7522,34 +7886,103 @@
    "abstand_strecke_m": 1000000000
   },
   {
+   "id": 2405891222,
+   "lat": 47.187772,
+   "lon": 7.3890673,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    140049140,
+    232216632
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Lengnau BE",
+   "_si": 66,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2405891231,
+   "lat": 47.178641,
+   "lon": 7.3652436,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    34826717,
+    232216630
+   ],
+   "hauptgleis": true,
+   "strecke": "Lengnau BE–Abgang 232",
+   "_si": 68,
+   "abstand_strecke_m": 140
+  },
+  {
+   "id": 2405891237,
+   "lat": 47.1876599,
+   "lon": 7.3902432,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    26371873,
+    232216632
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Lengnau BE",
+   "_si": 66,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2405891241,
+   "lat": 47.1817106,
+   "lon": 7.3719994,
+   "orte": [
+    "plan:lengnau_be"
+   ],
+   "gleise": [
+    140050026,
+    232216631,
+    252377386
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Lengnau BE",
+   "_si": 66,
+   "abstand_strecke_m": 0
+  },
+  {
    "id": 2574726801,
    "lat": 47.1545979,
    "lon": 7.2882682,
-   "orte": [],
+   "orte": [
+    "plan:bozingenfeld_champs_de_boujean"
+   ],
    "gleise": [
     251220397,
     1319270875,
     1319270878
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 0
   },
   {
    "id": 2574726804,
    "lat": 47.1551414,
    "lon": 7.2891142,
-   "orte": [],
+   "orte": [
+    "plan:bozingenfeld_champs_de_boujean"
+   ],
    "gleise": [
     251220397,
     1319270876,
     1319270877
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
+   "_si": 73,
+   "abstand_strecke_m": 4
   },
   {
    "id": 2867982306,
@@ -7679,38 +8112,42 @@
     1529709060
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 6085
   },
   {
    "id": 3993637773,
    "lat": 47.1263856,
    "lon": 7.2603176,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     155817176,
     396551255
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Abgang 260",
+   "_si": 70,
+   "abstand_strecke_m": 4
   },
   {
    "id": 3993638249,
    "lat": 47.134352,
    "lon": 7.2374767,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     142193217,
     155814206,
     183856093
    ],
    "hauptgleis": true,
-   "strecke": "Tüscherz–Abgang 210",
-   "_si": 21,
-   "abstand_strecke_m": 1777
+   "strecke": "Tüscherz–Biel/Bienne",
+   "_si": 22,
+   "abstand_strecke_m": 5
   },
   {
    "id": 4282748612,
@@ -7723,9 +8160,13 @@
     1202922346
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 0,
+   "befund": "HT8b",
+   "grund": [
+    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
+   ]
   },
   {
    "id": 4648036149,
@@ -8186,9 +8627,9 @@
     1445957798
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
+   "_si": 71,
+   "abstand_strecke_m": 66
   },
   {
    "id": 9306563248,
@@ -8203,7 +8644,7 @@
    "hauptgleis": true,
    "strecke": "Grandson–Abgang 210",
    "_si": 39,
-   "abstand_strecke_m": 1361
+   "abstand_strecke_m": 1360
   },
   {
    "id": 9349873630,
@@ -8365,7 +8806,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Tüscherz–Twann",
-   "_si": 22,
+   "_si": 21,
    "abstand_strecke_m": 204
   },
   {
@@ -8640,7 +9081,39 @@
    "hauptgleis": true,
    "strecke": "Grandson–Abgang 210",
    "_si": 39,
-   "abstand_strecke_m": 1465
+   "abstand_strecke_m": 1464
+  },
+  {
+   "id": 11851408258,
+   "lat": 47.1903672,
+   "lon": 7.4065872,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    51727801,
+    1276571829
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Abgang 410",
+   "_si": 67,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 11851408262,
+   "lat": 47.1907293,
+   "lon": 7.4081338,
+   "orte": [
+    "plan:grenchen_sud"
+   ],
+   "gleise": [
+    172643722,
+    1276571829
+   ],
+   "hauptgleis": true,
+   "strecke": "Grenchen Süd–Abgang 410",
+   "_si": 67,
+   "abstand_strecke_m": 0
   },
   {
    "id": 11958983135,

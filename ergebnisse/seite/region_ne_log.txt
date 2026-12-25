@@ -54,18 +54,31 @@ chambrelien {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert
 les_geneveys_sur_coffrane {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 4, "boegen_alle": 4, "randabstand": 0}}
 les_hauts_geneveys {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 4, "boegen_alle": 8, "randabstand": 0}}
 murten {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"A1": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_A1": 1, "boegen_pax": 12, "boegen_alle": 16, "randabstand": 0}}
+grenchen_sud {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 2, "D11": 3}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_T10": 2, "netz_D11": 3, "boegen_pax": 0, "boegen_alle": 15, "randabstand": 2}}
+lengnau_be {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"Z1": 1, "D11": 2}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_Z1": 1, "netz_D11": 2, "boegen_pax": 2, "boegen_alle": 10, "randabstand": 0}}
+biel_bienne {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"D11": 3, "W2": 3}, "topologie": "{'A': 2, 'B': 6}", "qualitaet": {"topo_A": 2, "topo_B": 6, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_D11": 3, "netz_W2": 3, "boegen_pax": 23, "boegen_alle": 85, "randabstand": 0}}
+bozingenfeld_champs_de_boujean {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 9, "randabstand": 0}}
+biel_mett_bienne_mache {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 11, "randabstand": 0}}
 HT8: boudry ohne 2 fremde Weiche(n) neu gebaut ok
-Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg: Achse 10.1 px, 91 Streckenpfade; keine Befunde
+Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg: Achse 10.09 px, 113 Streckenpfade; {'A1': 4, 'F11': 1}
+  A1  x=4547.0 y=-3269.8  zwei Streckengleise 0.9 px auseinander (0.09 Achsen) über 34 px
+  A1  x=4557.1 y=-3252.3  zwei Streckengleise 0.9 px auseinander (0.09 Achsen) über 34 px
+  A1  x=3645.1 y=-2731.6  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
+  A1  x=3640.1 y=-2740.3  zwei Streckengleise 16.1 px auseinander (1.59 Achsen) über 34 px
+  F11 x=4034.7 y=-2971.1  Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken
 
-Topologie-Register region_ne: 562 Weichen, Orte {'plan': 224, 'strecke': 5}, Stellen offen 0 (Counter())
-Region Neuchâtel: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg", "achse": 10.104080033572034, "befunde": []}, "topologie_register": "Topologie-Register region_ne: 562 Weichen, Orte {'plan': 224, 'strecke': 5}, Stellen offen 0 (Counter())"}
+Topologie-Register region_ne: 578 Weichen, Orte {'plan': 278, 'strecke': 9}, Stellen offen 3 (Counter({'HT8b': 3}))
+Region Neuchâtel: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg", "achse": 10.089777905113158, "befunde": [{"regel": "A1", "x": 4547.0, "y": -3269.8, "text": "zwei Streckengleise 0.9 px auseinander (0.09 Achsen) über 34 px"}, {"regel": "A1", "x": 4557.1, "y": -3252.3, "text": "zwei Streckengleise 0.9 px auseinander (0.09 Achsen) über 34 px"}, {"regel": "A1", "x": 3645.1, "y": -2731.6, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 3640.1, "y": -2740.3, "text": "zwei Streckengleise 16.1 px auseinander (1.59 Achsen) über 34 px"}, {"regel": "F11", "x": 4034.7, "y": -2971.1, "text": "Versatz 5.0 px ohne Grund zwischen zwei parallelen Stücken"}]}, "topologie_register": "Topologie-Register region_ne: 578 Weichen, Orte {'plan': 278, 'strecke': 9}, Stellen offen 3 (Counter({'HT8b': 3}))"}
 Kennzahlen gegen die Basis:
   auvernier              neu   
   avenches               neu   
   bern_brunnen_westside  neu   
   bevaix                 neu   
+  biel_bienne            neu   
+  biel_mett_bienne_mache neu   
   bole                   neu   
   boudry                 neu   
+  bozingenfeld_champs_de_boujean neu   
   chambrelien            neu   
   champ_du_moulin        neu   
   colombier              neu   
@@ -84,6 +97,7 @@ Kennzahlen gegen die Basis:
   gampelen               neu   
   gorgier_saint_aubin    neu   
   grandson               neu   
+  grenchen_sud           neu   
   gummenen               neu   
   ins                    schlechter {'boegen_pax': 2} {'boegen_alle': -1, 'netz_D11': -1} 
   kallnach               neu   
@@ -91,6 +105,7 @@ Kennzahlen gegen die Basis:
   la_neuveville          neu   
   la_presta_mines_d_asphalte neu   
   le_landeron            neu   
+  lengnau_be             neu   
   les_deurres            neu   
   les_geneveys_sur_coffrane neu   
   les_hauts_geneveys     neu   
