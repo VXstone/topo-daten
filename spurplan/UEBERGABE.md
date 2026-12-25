@@ -323,6 +323,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: ein seite-Lauf kann noch alte Pläne enthalten (9658465c hatte den alten Bern-Plan). Vor dem Veröffentlichen den letzten Lauf abwarten und gegen den gezeigten Stand vergleichen.
 - Pins «behoben» (v234): 70oo, hfit, cefp, lhm4, klgm, k4qi, 595a, fuyq, gojt, nycu; aus der Inventur auch 6gk4, e070. Offen: r9xv (Weichenseite, 0,6 m in OSM), dmr7 (Bild der Kreuzungsweiche, IDEEN_REVIEW), obvq/e058 (Abstand Solothurn), e065 (Olten, Handlinie), chat01dez-b, chat01dez-c, chat02dez-a.
 
+### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; noch nicht veröffentlicht)
+Pins es9y, gvea, gel1, yu7h, 7ala, 8ne5, 49e3, rap4. Regeln dazu: REGELN 0.8, 1.13, 1.20, 1.22, 1.24, 2.14.
+Mitbetroffen: Würenlos, Sagliains (1.24 f), Baden, Klosters Selfranga, Bern (2.14), Biel (1.20), Namen in MOB, Killwangen und Avenches (0.8).
+Alle übrigen der 187 gerechneten Bahnhofpläne sind gleich wie v242; Inventur und Urteil ohne neue falsche Stellen.
+Falle: Dicke und Farbe erst beim Zeichnen ändern (`_dick24`, `_duenn24`), nicht die OSM-Tags, sonst wechselt die Schichtung (Lenk verlor so ein Gleis).
+Falle: lokal braucht Region Olten `ergebnisse/solothurn` und Region NE `ergebnisse/neuchatel` im Arbeitsordner, sonst fehlt der Regionalplan bzw. meldet HT8b falsch.
+
 ### 25.12.2026 – RG2: Region Killwangen, erste Fassung (Freigabe Daniel 25.12. 06:45, Seite v242, main 16acf52a, ergebnisse 169d119d)
 Neu `spurplan/regionen/killwangen` (Turgi–Baden–Wettingen–Killwangen-Spreitenbach, Mägenwil–Heitersberg, Mellingen–Baden Oberstadt, Würenlos).
 Der Knoten Killwangen ist aus zwei Betriebspunkten zusammengesetzt, darum in region.json `perimeter` und `betriebspunkte`.

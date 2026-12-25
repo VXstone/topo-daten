@@ -422,6 +422,52 @@ for wid in _sv_neu:
     t_ = dict(ways[wid]["tags"]); t_["_service"] = t_.pop("service"); ways[wid] = dict(ways[wid], tags=t_)
 if _sv_neu: print("Streckengleis durchgezogen (REGELN 1.24 d):", sorted(_sv_neu))
 
+# Stumpen ohne service-Tag (REGELN 1.24 e, 25.12.2026, Pin rap4 Le Tremblex «nebengleis nicht fett, oder?»): ein Gleis ohne
+# service, Linien- und Gleisnummer, das an einer Weiche beginnt und nach höchstens 300 m am Prellbock endet, ist ein Nebengleis,
+# wenn kein Perron daran liegt. Gilt für alle Pläne, kein Schalter.
+def _gleis_am_perron(L_, pl_, andere):      # Perrongleis: mindestens 30 m bis 12 m am Perron, und kein anderes Gleis dazwischen
+    if L_.distance(pl_) > 12 or L_.intersection(pl_.buffer(12)).length < 30: return False
+    from shapely.geometry import LineString as _LSg
+    from shapely.ops import nearest_points as _np2
+    q_ = [L_.interpolate(t_) for t_ in np.arange(0, L_.length, 5.0)]
+    st_ = [_LSg([p_, _np2(p_, pl_)[1]]) for p_ in q_ if 0.5 < p_.distance(pl_) <= 12]
+    return not st_ or sum(any(o_.crosses(g_) for o_ in andere) for g_ in st_) <= 0.5 * len(st_)
+def _way_linien():
+    from shapely.geometry import LineString as _LSg
+    return {w["id"]: _LSg([P[n] for n in w["nodes"]]) for w in ways.values() if len(w["nodes"]) > 1}
+_wl0 = _way_linien(); _an_n = collections.defaultdict(set)
+for w in ways.values():
+    for n_ in w["nodes"]: _an_n[n_].add(w["id"])
+for w in list(ways.values()):
+    t_ = w["tags"]
+    if t_.get("service") or t_.get("ref") or t_.get("railway:track_ref") or w["id"] not in _wl0 or _wl0[w["id"]].length > 300: continue
+    e0_, e1_ = w["nodes"][0], w["nodes"][-1]
+    if ntag.get(e0_, {}).get("railway") == "buffer_stop": e0_, e1_ = e1_, e0_
+    if ntag.get(e1_, {}).get("railway") != "buffer_stop" or len(_an_n[e1_]) != 1 or ntag.get(e0_, {}).get("railway") != "switch": continue
+    from shapely.geometry import LineString as _LSs
+    if any(_gleis_am_perron(_wl0[w["id"]], _LSs([xy(g) for g in e["geometry"]]), [L_ for i_, L_ in _wl0.items() if i_ != w["id"]])
+           for e in PLAT if len(e.get("geometry", [])) > 1): continue
+    ways[w["id"]] = dict(w, tags=dict(t_, service="siding")); print("Stumpen ohne service-Tag ist Nebengleis (REGELN 1.24 e):", w["id"])
+
+# Verbindung zweier eingleisiger Linien (REGELN 1.24 f, 25.12.2026, Pin 49e3 Klosters Platz «Gleis aus 2 Rtg Vereina und Davos
+# müsste fett sein ebenso wie die DKW»): verbindet ein Spurwechsel zwei Streckengleise verschiedener Linien, die beide
+# eingleisig sind, fahren die Züge der einen Linie darüber zu den Perrons der andern – Hauptgleis, kein Gleiswechsel.
+# In mehrgleisigen Köpfen (Olten, Aarau) bleibt er dünn. Gilt für alle Pläne, kein Schalter.
+def _eingleisig(w_):
+    m_ = _wl0[w_["id"]].interpolate(0.5, normalized=True)
+    return not any(o["id"] != w_["id"] and o["id"] in _wl0 and not o["tags"].get("service") and o["tags"].get("ref") == w_["tags"]["ref"]
+                   and not set(o["nodes"]) & set(w_["nodes"]) and _wl0[o["id"]].distance(m_) < 12 for o in ways.values())
+_hp_n = collections.defaultdict(list); _dick24, _duenn24 = set(), set()      # wirken erst beim Zeichnen (nur Dicke/Farbe), Ebenen bleiben
+for w in ways.values():
+    if not w["tags"].get("service") and w["tags"].get("ref"):
+        for n_ in w["nodes"]: _hp_n[n_].append(w)
+for w in list(ways.values()):
+    if w["tags"].get("service") != "crossover" or w["id"] not in _wl0: continue
+    A_, B_ = _hp_n[w["nodes"][0]], _hp_n[w["nodes"][-1]]
+    ra_, rb_ = {x["tags"]["ref"] for x in A_}, {x["tags"]["ref"] for x in B_}
+    if len(ra_) != 1 or len(rb_) != 1 or ra_ == rb_ or not all(_eingleisig(x) for x in A_ + B_ if x["id"] in _wl0): continue
+    _dick24.add(w["id"]); print("Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f):", w["id"], sorted(ra_ | rb_))
+
 # Hauptgleis aus Funktion (3.11.2026, MOB: «Streckengleis fett und Nebengleis dünn» stimmte nicht – Lenk: die 321 endet
 # vor dem Bahnhof und läuft als service=siding/yard zu den Perrons, alles dünn; Zweisimmen: Zufahrt zu Gl. 3/5 dünn).
 # cfg «hauptgleis_funktion» (Regionen an): ein Nebengleis gilt als Hauptgleis, wenn
@@ -455,6 +501,9 @@ if CFG.get("hauptgleis_funktion", False):
                 if nx_ in _perron_h: break
                 prev = nx_; n = sv["nodes"][-1] if sv["nodes"][0] == n else sv["nodes"][0]
             if kette and kette[-1] in _perron_h: _neu_h |= set(kette)
+    # liegt zwischen Gleis und Perron überall ein anderes Gleis, ist es kein Perrongleis und bleibt dünn (25.12.2026, Pin yu7h Lenk:
+    # zwei Abstellgleise hinter dem Perrongleis); nur die Dicke, die Ebenen bleiben
+    _duenn24 |= {i_ for i_ in _perron_h if not any(_gleis_am_perron(_wl[i_], pl_, [o_ for j_, o_ in _wl.items() if j_ != i_]) for pl_ in _pl)}
     # c) Verbindung mit usage=main/branch zwischen zwei Streckengleisen (Zweisimmen: Zufahrt der MOB zu Gl. 3/5 als
     #    service=crossover, usage=branch, dünn gezeichnet)
     _hn = collections.defaultdict(set)
@@ -4352,6 +4401,10 @@ if not _HAND_KN:
                 xs_over[w_] = xs_over[m_] = _i14(xn_); xs_over[p_] = _i14(xn_ + r_ * _L14)
                 print(f"REGELN 1.14 Stumpen {st_['way']}: Weiche {w_} zum Fuss der Schräge ({xw:.0f} -> {xn_:.0f})")
 for x in _neu21.values(): x["pax"] = True      # REGELN 1.21: Anbindung der Perrongleise dick
+for x in segs:                                 # REGELN 1.24: nur Dicke
+    if x["way"] in _dick24: x["pax"] = True
+    elif x["way"] in _duenn24 and id(x) not in _neu21: x["pax"] = False
+if _duenn24: print("Kein Perrongleis, dünn (REGELN 1.24 a):", sorted(_duenn24))
 svg_paths = {True: [], False: []}
 _OHNE_LAENGE = []      # Orte der Stücke ohne Länge, die nicht gezeichnet werden (REGELN 1.30)
 R45_TEIL = {}       # T0 18.12.: gerade Kette (R45) → Teilstücke je Gleisstück, nur für die ID-Schicht
@@ -7793,6 +7846,24 @@ for p_ in PERRON_PX:
         if any(abs(float(n_[2]) - Y(c["lane"])) < 1 for n_ in OVR.get("nummern_px", [])): continue
         _ohne.setdefault(round(Y(c["lane"])), (c["lane"], c["s0"], c["s1"], c["s1"] - c["s0"]))
 _ohne = [("?", v_) for v_ in _ohne.values()] if len(_am_perron) >= 2 else []
+# Nummer nur an Gleisen mit Perron (REGELN 1.20, 25.12.2026, Pin gvea Giesshübel: OSM nennt das Streckengleis 713 «19», ein Perron
+# liegt dort nicht): kein Stück des nummerierten Gleises liegt in OSM/SBB bis 15 m neben einem Perron, und kein Perron nennt die Nummer
+_nr_plat = [e for e in PLAT if e["id"] not in PLAT_FREMD]
+_nr_perron = {x.strip() for e in _nr_plat for x in re.split(r"[;,/]", e["tags"].get("ref", "")) if x.strip()}
+def _nr_ohne_perron(r_):
+    sg_ = [sg for sg in segs if sg["ref"] == r_ and sg["pax"]]
+    if not _nr_plat or not sg_ or r_ in _nr_perron: return False
+    pe_ = [np.array([xy(g) for g in e["geometry"]], dtype=float) for e in _nr_plat]
+    return all(min(min(_seg_dist(q, L_) for q in Q_) for Q_ in pe_) >= 15 and min(min(_seg_dist(q, Q_) for q in L_) for Q_ in pe_ if len(Q_) > 1) >= 15
+               for L_ in (np.array([P[n] for n in sg["nodes"]], dtype=float) for sg in sg_))
+def _nr_farbe(r_, l_):       # REGELN 1.22 (Pin es9y, 25.12.2026): im gemischten Bahnhof Nummer in der Farbe ihres Gleises
+    sg_ = [sg for c in C if c["lane"] == l_ for sg in c["segs"] if sg["pax"] and (sg["ref"] == r_ or r_ == "?")]
+    return MS_BRAUN if SCHMAL_GEMISCHT and sg_ and all(sg.get("schmal") for sg in sg_) else green
+def _nr_am_balken(l_, a_, b_, *_):      # im Plan liegt ein Perronbalken am Gleis (auch aus SBB-Daten oder vom Nachbarhalt: Zofingen 11, Zürich HB SZU 21/22)
+    return any(6 <= abs(p_[2] - Y(l_)) <= CFG["lane_px"] + 1 and p_[1] > X(u_) and p_[0] < X(v_) for p_ in PERRON_PX
+               for u_, v_ in [(a_, b_)] + [(c["s0"], c["s1"]) for c in C if c["lane"] == l_ and c["s0"] <= b_ + 1 and c["s1"] >= a_ - 1])
+for _r in [r_ for r_, v_ in list(labels.items()) + list(_lab2.items()) if _nr_ohne_perron(r_) and not _nr_am_balken(*v_)]:
+    print("Gleisnummer ohne Perron, weggelassen (REGELN 1.20):", _r); labels.pop(_r, None); _lab2.pop(_r, None)
 for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()) + _ohne:
     xm = min(max(pax_mid, X(a) - X(s_lo) + CFG["margin_x"] + 30 and pax_mid), 1e9)
     xs = min(max(X(pax_mid if a <= pax_mid <= b else (a + b) / 2), X(a) + 20), X(b) - 20)
@@ -7821,7 +7892,7 @@ for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()) + _ohne:
         _kd = [x_ for x_ in np.arange(p_[0] + 14, p_[1] - 13, 2.0) if all(abs(x_ - w_) >= 22 for w_ in _sw)]
         if _kd: xs = float(min(_kd, key=lambda x_: abs(x_ - xs)))
     out.append(f'<rect x="{xs - 13:.1f}" y="{y - 8:.1f}" width="26" height="16" fill="#fff"/>')
-    out.append(f'<text x="{xs:.1f}" y="{y + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{green}">{r}</text>')
+    out.append(f'<text x="{xs:.1f}" y="{y + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{_nr_farbe(r, l)}">{r}</text>')
 TITLE_X = X(pax_mid)
 
 json.dump(dict(W=W, H=H, s_lo=s_lo, maxlane=maxlane,
@@ -8866,11 +8937,17 @@ if RU.get("osm_ids", True):
             # Gruppen desselben Portals zusammenlegen (24.12.2026, Aarau Gl. 1–3, Hinweis g4pn: zwei Klammern übereinander): die
             # Gruppen hingen von der Reihenfolge der Gleise ab (Gl. 3, dann 1, dann 2). Die Klammer steht quer zum geradesten
             # Gleis beim äussersten der Portalknoten, dort sind alle Gleise schon gerade
+            # REGELN 2.14 (25.12.2026, Aarau Ost Gl. 4–6, Pin 8ne5 «ein Portal über alle drei Gleise wie oben»): liegen die Tunnelmünder
+            # in OSM höchstens 10 m auseinander, ist es ein Portal, auch wenn im Plan eine leere Ebene dazwischen liegt
+            def _mund_nah(a_, b_):
+                if a_ not in LL or b_ not in LL: return False
+                (a0_, a1_), (b0_, b1_) = LL[a_], LL[b_]
+                return math.hypot((a0_ - b0_) * 110540, (a1_ - b1_) * 111320 * math.cos(math.radians(a0_))) <= 10
             i_ = 0
             while i_ < len(_gr):
                 g_ = _gr[i_]; q90_ = np.array([-g_[0][1][1], g_[0][1][0]])
                 h_ = next((h_ for h_ in _gr[i_ + 1:] if float(g_[0][1] @ h_[0][1]) > 0.8 and any(
-                    abs(float((y_[0] - x_[0]) @ g_[0][1])) <= 12 and abs(float((y_[0] - x_[0]) @ q90_)) <= 30 for x_ in g_ for y_ in h_)), None)
+                    abs(float((y_[0] - x_[0]) @ g_[0][1])) <= 12 and (abs(float((y_[0] - x_[0]) @ q90_)) <= 30 or _mund_nah(x_[3], y_[3])) for x_ in g_ for y_ in h_)), None)
                 if h_ is None: i_ += 1; continue
                 _gr = [x_ for x_ in _gr if x_ is not h_]
                 alle_ = sorted(g_ + h_, key=lambda x_: -abs(float(x_[1][0]))); u_ = alle_[0][1]

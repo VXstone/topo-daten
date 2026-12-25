@@ -610,6 +610,7 @@ def uvec(dg): return np.array([math.cos(math.radians(dg)), -math.sin(math.radian
 
 # ------------------------------------------------------------------ 5. Zeichnen
 out = []
+NAME_STEIL = {}         # Namen steil liegender Bahnhöfe, siehe _namen_steil
 POLYS = []
 _LIN_REC = []       # alle gezeichneten Linien ausserhalb der Spurpläne (6.11.2026, Hinweis gx6s: «Portal auch auf den Nebengleisen»)
 _PORTAL_Q = []      # vorgemerkte Portale: (Mitte, Richtung, Normale, Gleisoffsets, Öffnungsseite, Gleise am OSM-Portal)
@@ -989,7 +990,7 @@ for n in [n for n in ids if nodes[n]["inset"]]:
     out.append(f'<g data-st="{nodes[n]["inset"].replace("_regional", "")}" data-name="{nodes[n]["name"]}" transform="translate({pos[n][0]:.1f},{pos[n][1]:.1f}) rotate({a_}) translate({-cx * S:.1f},{-cy * S:.1f}) scale({S})">{body}</g>')
     bx_ = boxes()[n]
     if abs(a_) == 90: text(bx_[2] + 8, pos[n][1] + 6, nodes[n].get("titel", nodes[n]["name"]), 16, "start", 700)
-    elif a_ and abs(a_) != 180 and 40 < abs(a_) % 180 < 140: text(pos[n][0] + 34, pos[n][1] + 6, nodes[n].get("titel", nodes[n]["name"]), 16, "start", 700)   # steil: rechts neben der Mitte
+    elif a_ and abs(a_) != 180 and 40 < abs(a_) % 180 < 140: text(pos[n][0] + 34, pos[n][1] + 6, nodes[n].get("titel", nodes[n]["name"]), 16, "start", 700); NAME_STEIL[n] = (out[-1], svg, body, cx, cy)   # steil: rechts neben der Mitte
     elif a_ and abs(a_) != 180:       # leicht schräg: über dem Kasten, quer zur Achse versetzt
         _h = (P["y_hi"] - P["y_lo"] + 50) * S / 2 + 10; _aa = a_ if abs(a_) < 90 else a_ - math.copysign(180, a_)
         _o = rotv(np.array([0.0, -_h]), _aa); _nm = nodes[n].get("titel", nodes[n]["name"]); _nh, _dx = 0.29 * 16 * len(_nm) + 4, 0.0
@@ -2999,6 +3000,28 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
     anc = "middle" if abs(nv[0]) < 0.4 else ("start" if nv[0] > 0 else "end")
     text(lab[0], lab[1] + 4, nodes[n]["name"], 12, anc)
     LABS.append(_lab_hits(lab + np.array([0, 4]), nodes[n]["name"], anc)[1])
+# Name eines steil liegenden Bahnhofs: liegt er auf Gleisen, Perrons, Strecken oder anderen Namen, rückt er an die nächste freie
+# Stelle, zuerst nach oben (REGELN 0.8, 25.12.2026, Pin 7ala Montreux «nach oben wegziehen?»). Erst hier, weil Strecken und
+# Haltnamen vorher gezeichnet sein müssen.
+def _namen_steil():
+    def gleise_(n):
+        _, svg_, body_, cx_, cy_ = NAME_STEIL[n]
+        tr_ = lambda x, y: tuple(pos[n] + rotv(np.array([(float(x) - cx_) * S, (float(y) - cy_) * S]), ROT.get(n, 0)))
+        l_ = [_LS2([tr_(*q_) for q_ in zip(z_[::2], z_[1::2])]) for z_ in (t_.replace(",", " ").split() for t_ in re.findall(r'<polyline points="([^"]+)"', svg_)) if len(z_) > 3]
+        return l_ + [_LS2([tr_(float(x), float(y) + 4), tr_(float(x) + float(w), float(y) + 4)]).buffer(3) for x, y, w in re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8"', body_)]
+    bel_ = [q_ for n in NAME_STEIL for q_ in gleise_(n)] + [_LS2(q_) for q_ in POLYS if len(q_) > 1] + LABS + [_box(*b_) for n, b_ in boxes().items() if n not in NAME_STEIL]
+    for n, (alt_, *_r) in NAME_STEIL.items():
+        if alt_ not in out: continue
+        nm_ = nodes[n].get("titel", nodes[n]["name"]); br_ = 0.6 * 16 * len(nm_); x0_, y0_ = pos[n][0] + 34, pos[n][1] + 6
+        def frei_(dx_, dy_, rand_):
+            t_ = _box(x0_ + dx_ - rand_, y0_ + dy_ - 12 - rand_, x0_ + dx_ + br_ + rand_, y0_ + dy_ + 3 + rand_)
+            return not any(q_.intersects(t_) for q_ in bel_)
+        if frei_(0, 0, 0): continue
+        ziel_ = min(((math.hypot(dx_, dy_ * (1 if dy_ <= 0 else 1.5)), dx_, dy_) for dx_ in range(-60, 181, 6) for dy_ in range(-180, 121, 6) if frei_(dx_, dy_, 5)), default=None)
+        if ziel_ is None: print(f"  Name {nm_}: keine freie Stelle"); continue
+        i_ = out.index(alt_); text(x0_ + ziel_[1], y0_ + ziel_[2], nm_, 16, "start", 700); out[i_] = out.pop()
+        print(f"  Name {nm_}: um {ziel_[1]}/{ziel_[2]} px verschoben (lag auf Linien, REGELN 0.8)")
+_namen_steil()
 for n in [n for n in MAJOR if nodes[n]["kind"] == "exit"]:
     r = next(r for r in routes if n in (r["a"], r["b"])); other = r["b"] if r["a"] == n else r["a"]
     v = pos[n] - pos[other]; v = v / (np.linalg.norm(v) or 1); v = max(DV, key=lambda q: q @ v)
