@@ -378,16 +378,36 @@ def _bereich(sid, c, R):
     drin = lambda p_: any(math.dist(p_, c1) <= R1 for c1, R1 in eigen) or any(z_.contains(Point(p_)) for z_ in _zw)
     if not _VOR or not andere: return drin
     return lambda p_: drin(p_) and all(_dk(p_, sid) <= _dk(p_, i2) + _VTOL for i2, c2, R2 in andere if math.dist(p_, c2) <= R2)
+# Ganze Anlage bei einem Betriebspunkt (Depot Giesshübel, Daniel 25.12.2026, REGELN 3.6): «anlage_ganz» nennt den Betriebspunkt, dessen
+# Nebengleisfeld nicht an der Bereichsgrenze aufhört. Dazu gehören alle Nebengleise, die ohne Streckengleis dazwischen an seinen hängen.
+_GANZ = {}                                      # Way -> Betriebspunkt
+_neb = [w for w in out_w if w["tags"].get("railway") == "rail" and w["tags"].get("service")]
+_nan = collections.defaultdict(list)
+for w in _neb:
+    for n in w["nodes"]: _nan[n].append(w)
+for st in betr:
+    if st["tags"]["name"] not in K.get("anlage_ganz", []): continue
+    in_ = _bereich(st["id"], xy(st), _radius(st)); feld_ = {}
+    q_ = [w for w in _neb if any(_mw[n] and in_(_npos[n]) for n in w["nodes"])]
+    while q_:
+        w = q_.pop()
+        if w["id"] in feld_: continue
+        feld_[w["id"]] = w
+        q_ += [v for n in w["nodes"] if not _mw[n] for v in _nan[n] if v["id"] not in feld_]
+    _GANZ.update({i_: st["id"] for i_ in feld_})
+    _neu = sorted(i_ for i_, w in feld_.items() if not all(in_(xy(g)) for g in w["geometry"]))
+    print(f"  Anlage ganz bei {st['tags']['name']}: {len(feld_)} Nebengleise, über die Bereichsgrenze: {_neu}")
 for st in betr:
     name = st["tags"]["name"]; key = slug(name); R = _radius(st)
     c = xy(st); el = []; innen_ = _bereich(st["id"], c, R)
+    _gkn = {n for w in _neb if _GANZ.get(w["id"]) == st["id"] for n in w["nodes"]}
     _ms = MIT[name]; R = max(math.dist(c, xy(m_)) + _radius(m_) for m_ in _ms)      # Knotenplan: Kreis um alle Mitglieder
     for e in out_n:
         if e["type"] == "node" and e["id"] in BPIDS:
             if e["id"] != st["id"]: continue
             e = dict(e); e["tags"] = dict(e["tags"], railway="station"); e["tags"].pop("public_transport", None)
             el.append(e); continue
-        if innen_(xy(e)): el.append(e)
+        if innen_(xy(e)) or e["id"] in _gkn: el.append(e)
     sp_here = {w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail" and min(math.dist(xy(g), xy(m_)) for g in w["geometry"] for m_ in _ms) < 100}   # 100 m: Betriebsstellenknoten liegen in OSM oft neben dem Gleis (Selfranga Süd 61 m)
     for w in out_w:
         if w["tags"].get("railway") == "rail" and w["tags"].get("spur", "1435") not in sp_here: continue   # nur die Spuren dieses Betriebspunkts (Belmont: keine SBB-Gleise)
@@ -396,7 +416,8 @@ for st in betr:
             _pm = (sum(xy(g)[0] for g in w["geometry"]) / len(w["geometry"]), sum(xy(g)[1] for g in w["geometry"]) / len(w["geometry"]))
             if min(alle_bp, key=lambda b_: math.dist(xy(b_), _pm)) not in _ms: continue
         _perron = w["tags"].get("railway") == "platform" or w["tags"].get("public_transport") == "platform"
-        runs = kreis_runs(w, c, R, None if _perron else innen_)     # Perrons ganz (schon dem nächsten Betriebspunkt zugeteilt)
+        if _GANZ.get(w["id"], st["id"]) != st["id"]: continue
+        runs = [list(zip(w["nodes"], w["geometry"]))] if w["id"] in _GANZ else kreis_runs(w, c, R, None if _perron else innen_)     # Perrons ganz (schon dem nächsten Betriebspunkt zugeteilt)
         for k, r in enumerate(runs):
             v = dict(w); v["id"] = w["id"] if k == 0 else w["id"] * 100 + k
             v["nodes"] = [n for n, _ in r]; v["geometry"] = [g for _, g in r]; el.append(v)

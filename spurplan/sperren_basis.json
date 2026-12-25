@@ -25,6 +25,15 @@
    "auf": 2,
    "daniel": "24.12.2026 18:05 (Karte «Ja, vorerst lassen»: wird als deine Ausnahme notiert)",
    "anlass": "Olten e065, Pfeil 864/302 bei Gl. 60–62 neben Handlinien (T0 Chat 23f)"
+  },
+  {
+   "feld": "override_schluessel",
+   "von": null,
+   "auf": {
+    "zurich_giesshubel@szu": 1
+   },
+   "daniel": "25.12.2026 14:36 (Karte «Ganzes Depot zeichnen»: breitere Plangrenze nur für Giesshübel, eingetragen als Ausnahme)",
+   "anlass": "Depot Giesshübel ganz zeichnen (Pins hlj0, cq70, gedh, hyhv, cq8y)"
   }
  ],
  "schalter_ohne_regel": [
@@ -146,6 +155,7 @@
   "neuchatel@repo": 21,
   "neuchatel_vauseyon@repo": 3,
   "solothurn@repo": 2,
+  "zurich_giesshubel@szu": 1,
   "zurich_selnau@szu": 1,
   "auvernier@ne": 1,
   "avenches@ne": 4,

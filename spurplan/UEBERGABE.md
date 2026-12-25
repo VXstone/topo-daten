@@ -332,9 +332,15 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 25.12.2026 – Pins Runde 2, Depot Giesshübel ganz gezeichnet (Entscheid Daniel 25.12. 14:36, noch nicht veröffentlicht)
+Pins hlj0, cq70, gedh, hyhv, cq8y. Regeln dazu: REGELN 1.4, 2.4, 2.5, 3.6 und Abschnitt 6 «Schalter je Ort». Es ändern sich nur Zürich Giesshübel und der Regionalplan SZU.
+Falle: `d_lim` 160 lässt die Linie 713 schräg abgehen, die Lagesuche dreht dann Selnau; mit 180 bleibt sie waagrecht.
+Urteil lokal gegen v245: neu falsch 0 in SZU, SP2 region_szu GQ 3→4 (Fächer). Alle 165 anderen Bahnhöfe gleich.
+
 ### 25.12.2026 – Pins Runde 2: Pfeile fertig zeichnen (Freigabe 25.12. 14:40, Seite v245, main 18746f48, ergebnisse 668f6e56)
-Pins 82zv, m8gc, 7klq, qzx5. Regeln dazu: REGELN 1.7, 1.20, 1.24, 3.6. Depot Giesshübel (hlj0, cq70, gedh, hyhv, cq8y): der Planrand `d_lim` schneidet es ab, Frage an Daniel offen.
+Pins 82zv, m8gc, 7klq, qzx5. Regeln dazu: REGELN 1.7, 1.20, 1.24, 3.6.
 Mitbetroffen: Baden Oberstadt (3.6), Nummern in Bern, Däniken, Kerzers und Sagliains (1.20).
+In v245 fehlen MOB, Vereina, Killwangen, Basel und Bern: der erste Lauf `seite` nach einem Push nimmt alte Regionen. Sie kommen mit v246. Falle: vor dem Veröffentlichen `seite/plaene/region_*.svg` mit `region_*/region.svg` aus dem Lauf `regionen` vergleichen.
 Urteil: neu falsch 0. SP2 Aarau HT1 2→4 (Weichen gezeichnet, nur rund 29 px verschoben), GQ 0→1 und Region Olten GG 15→16 im Bild angesehen, kein sichtbarer Fehler; SP3 Olten wie vorher.
 
 ### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; Freigabe 25.12. 12:11, Seite v243, main 199145e7, ergebnisse 3a78ec8f)

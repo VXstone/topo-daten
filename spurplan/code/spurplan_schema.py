@@ -2082,6 +2082,21 @@ cidx = {c["id"]: i for i, c in enumerate(C)}
 def d_at(c, s): return float(np.interp(s, c["pts"][:, 0], c["pts"][:, 1]))
 
 # ------------------------------------------------------ 4. Kompaktierung
+def _seite_echt(a, b):
+    """Liegt a links (+, Richtung wachsendes s) oder rechts (-) von b? Aus der echten Lage, wo die Abwicklung an der Achse sich faltet."""
+    def _zug(c): return [P[n_] for n_ in sorted({n_ for x in c["segs"] for n_ in x["nodes"]}, key=lambda n_: SD[n_][0])]
+    za, zb = _zug(a), _zug(b); w_ = []
+    for p_ in za:
+        best = None
+        for u_, v_ in zip(zb, zb[1:]):
+            dx, dy = v_[0] - u_[0], v_[1] - u_[1]; l2 = dx * dx + dy * dy
+            if l2 < 0.01: continue
+            t_ = ((p_[0] - u_[0]) * dx + (p_[1] - u_[1]) * dy) / l2
+            if not -0.05 <= t_ <= 1.05: continue
+            q_ = (dx * (p_[1] - u_[1]) - dy * (p_[0] - u_[0])) / math.sqrt(l2)
+            if best is None or abs(q_) < abs(best): best = q_
+        if best is not None: w_.append(best)
+    return float(np.mean(w_)) if w_ and abs(np.mean(w_)) > 0.5 else None
 below = collections.defaultdict(set)
 for i, a in enumerate(C):
     for j, b in enumerate(C):
@@ -2094,6 +2109,11 @@ for i, a in enumerate(C):
         else:
             sm = np.linspace(lo, hi, 7)
         diff = np.mean([d_at(a, s) - d_at(b, s) for s in sm])
+        if max(np.abs(a["pts"][:, 1]).max(), np.abs(b["pts"][:, 1]).max()) > 60 and not any(x["pax"] for x in a["segs"] + b["segs"]):
+            _v = _seite_echt(a, b)
+            if _v is not None:
+                if _v * diff < 0: print("REGELN 2.5 Reihenfolge aus der echten Lage:", [x["way"] for x in a["segs"]], [x["way"] for x in b["segs"]])
+                diff = _v
         if diff > 0: below[i].add(j)
         else: below[j].add(i)
 # REGELN 2.5 (T0 Kreuzungen, 17.12.2026, Basel West): Schrägen zählen bei der Reihenfolge quer mit. Eine Schräge (steiles
@@ -2422,6 +2442,13 @@ for _wa, _wb in OVR.get("ebene_tausch", []):
 # cfg «a4_rand»: false schaltet es ab.
 if CFG.get("a4_rand", True):
     _sl, _sh = CFG["s_min"], CFG["s_max"]
+    # Planrand = Ende der Streckengleise: reicht das Fenster wegen eines Depots weiter (REGELN 3.6, Giesshübel 25.12.2026), endet
+    # die Strecke trotzdem dort, wo sie bisher endete – sonst bleibt die 712 eine Ebene zu hoch und macht eine Stufe
+    _str = [c for c in C if any(sg["pax"] and not sg["tags"].get("service") and sg["tags"].get("ref") for sg in c["segs"])]
+    if _str:
+        _s0, _s1 = min(c["s0"] for c in _str), max(c["s1"] for c in _str)
+        if min(c["s0"] for c in C) < _s0 - 60: _sl = max(_sl, _s0)      # nur wo Nebengleise deutlich weiter reichen als die Strecke
+        if max(c["s1"] for c in C) > _s1 + 60: _sh = min(_sh, _s1)
     def _lref(c): return next((sg["tags"].get("ref") for sg in c["segs"] if sg["tags"].get("ref")), None)
     def _frei(c, l_): return all(o is c or o["lane"] != l_ or min(o["s1"], c["s1"]) - max(o["s0"], c["s0"]) < 1 for o in C)   # Berühren erlaubt
     def _ends(c): return {n_ for sg in c["segs"] for n_ in (sg["nodes"][0], sg["nodes"][-1])}
@@ -3487,6 +3514,11 @@ for n, li_ in _end_at.items():
     def _linie(x_, y_):        # Ebenen an Anfang und Ende der Linie x_ → DKW → y_
         while x_["id"] in pred_: x_ = pred_[x_["id"]]
         while y_["id"] in succ: y_ = succ[y_["id"]]
+        # endet die Linie an einer Weiche ohne eigene Ebene (mitten in einer anderen Schräge), zählt die Ebene, auf der es weitergeht
+        for _ in range(4):
+            z_ = [x for x in start_at.get(y_["nodes"][-1], [])]
+            if y_["nodes"][-1] in cand or len(z_) != 1: break
+            y_ = z_[0]
         return round(lane_of(x_["nodes"][0])), round(lane_of(y_["nodes"][-1]))
     (la_, lb_), (ua_, ub_) = sorted((_linie(*p_) for p_ in paare_), key=lambda e_: abs(e_[1] - e_[0]))
     if not _dkw_ebenen(ua_, ub_, la_, lb_): continue
@@ -3498,6 +3530,45 @@ for sg in diag:
     g = [sg]
     while g[-1]["id"] in succ: g.append(succ[g[-1]["id"]])
     groups.append(g)
+def _zubringer(m, im_):
+    """Gleise mit eigener Ebene, die über Schrägen ohne weitere Weiche an m münden: [(Knoten, Ebene)]"""
+    erg_ = []
+    for y in diag:
+        if y["id"] in im_ or m not in (y["nodes"][0], y["nodes"][-1]): continue
+        vor_, o = y, y["nodes"][0] if y["nodes"][-1] == m else y["nodes"][-1]
+        while o not in cand and use[o] == 2:
+            w_ = [z for z in diag if z is not vor_ and o in (z["nodes"][0], z["nodes"][-1])]
+            if len(w_) != 1: break
+            vor_ = w_[0]; o = vor_["nodes"][0] if vor_["nodes"][-1] == o else vor_["nodes"][-1]
+        if o in cand and SD[o][0] < SD[m][0]: erg_.append((o, home[o]))
+    return erg_
+EBENE_AUF = {}; TEIL_AB = {}; EBENE_FEST = set()
+def _an_leiter_teilen():
+    """REGELN 2.4/3.6 (Depot Giesshübel ganz, 25.12.2026): mündet kurz vor dem Ziel einer Weichenstrasse ein Gleis der Nachbarebene, liegt die
+    Weiche auf dessen Ebene; die Strasse endet dort und geht als zweite weiter. Gleise dazwischen laufen auf ihrer Ebene bis an die Schräge.
+    Nur in Plänen, in denen die Linien einer DKW im Fächer neu gelegt wurden (DKW_DURCH)."""
+    if not DKW_DURCH: return groups
+    neu_ = []
+    for g in groups:
+        if any(x["pax"] for x in g) or len(g) < 2: neu_.append(g); continue
+        la, lb = lane_of(g[0]["nodes"][0]), lane_of(g[-1]["nodes"][-1]); im_ = {x["id"] for x in g}; teil_ = [g[0]]
+        for x in g[1:]:
+            m = x["nodes"][0]
+            z_ = [] if m in cand or m in home else [(o, l_) for o, l_ in _zubringer(m, im_) if min(la, lb) < l_ < max(la, lb)]
+            if z_ and abs(z_[0][1] - lb) <= 1.01 and SD[m][0] - SD[z_[0][0]][0] <= 40:
+                home[m] = z_[0][1]; print("REGELN 2.4 Weichenstrasse an der Leiter geteilt:", m, "Ebene", home[m])
+                teil_[0]["anker"] = "b"; neu_.append(teil_); teil_ = []; x["anker"] = "a"
+                TEIL_AB[x["id"]] = max([c["s1"] for c in C if c["lane"] == lb and c["s0"] < SD[m][0] < c["s1"]], default=SD[m][0])
+                for y in g[g.index(x) + 1:]:
+                    n = y["nodes"][0]
+                    if use[n] >= 3 and SD[n][0] > TEIL_AB[x["id"]] + 15 and n not in cand:
+                        _dk = any(g_[-1]["nodes"][-1] == n and any(z["nodes"][0] in DKW_DURCH for z in g_[1:]) for g_ in groups)
+                        home[n] = lb if _dk else home[m]; EBENE_FEST.add(n)
+            elif z_: EBENE_AUF[m] = z_[0][1]
+            teil_.append(x)
+        neu_.append(teil_)
+    return neu_
+groups = _an_leiter_teilen()
 _ws_eng_n = set()
 def _ws_quer(zug, pts_, a_):
     """REGELN 2.3 (17.12.): flache Ketten, die ein Polygonzug (s, Ebene) quert, ohne dass die echte Linie sie kreuzt."""
@@ -3529,7 +3600,7 @@ for g in groups:
         k = np.argmin(np.abs(pts[:, 1] - dm)); sm = pts[k, 0]
         d0 = min(max(sm - run_m / 2, sa), sb - run_m)
         thr = lambda n: any(k == 2 for k, _, _ in cand.get(n, []))
-        g[0]["anchor"] = None
+        g[0]["anchor"] = g[0].get("anker")
         if thr(b) and not thr(a): d0 = sb - run_m; g[0]["anchor"] = "b"     # Ziel-Weiche auf Hauptgleis: dort ankern
         elif thr(a) and not thr(b): d0 = sa; g[0]["anchor"] = "a"
         # Reihenfolge der Weichen wie in OSM (REGELN 2.4, 25.12.2026, Baden Ost 208888933): liegt zwischen dem Fuss der Schräge und ihrer
@@ -3582,7 +3653,7 @@ for g in groups:
                 sg["diag"] = (max(d0, sa), d1_)
         for sg in ([] if "anchors" in g[0] else g[1:]):
             n = sg["nodes"][0]
-            if n not in cand:
+            if n not in cand and n not in EBENE_FEST:
                 f = np.clip((sg["s0"] - d0) / max(run_m, 1e-6), 0, 1)
                 home[n] = la + (lb - la) * f
     for sg in g: sg["group"] = g
@@ -3704,7 +3775,7 @@ def far_lane(sg, n):
     m = sg["nodes"][-1] if sg["nodes"][0] == n else sg["nodes"][0]
     return seglane[sg["id"]] if sg["flat"] else home[m]
 for n in list(home):
-    if n in thru_fixed: continue
+    if n in thru_fixed or n in EBENE_FEST: continue
     # an einer DKW laufen beide Gleise durch – kein Fächer (S2 Konolfingen 1689231120 landete auf der Ebene von Gl. 77)
     if RU.get("rand_flucht", True) and ntag.get(n, {}).get("railway:switch") == "double_slip" and n in EDGE_NODES and _rand_nn(n): continue
     for one, many in ((ends_L[n], ends_R[n]), (ends_R[n], ends_L[n])):
@@ -3758,6 +3829,8 @@ for n in DKW_DURCH:
     DKW_LINIEN[gU[0]["id"]] = ("steil", n, lb); DKW_LINIEN[gL[0]["id"]] = ("flach", n, lb)
     for x in gL[1:]:
         if x["s0"] >= sD: home[x["nodes"][0]] = lb
+    for x in gU[1:]:                                      # Zwischenknoten der steilen Linie hinter der DKW: zwischen DKW und Ziel
+        if x["s0"] > sD and x["nodes"][0] not in cand and gU[-1]["s1"] > sD: home[x["nodes"][0]] = float(np.interp(x["s0"], [sD, gU[-1]["s1"]], [lb, ub]))
     _t = math.tan(math.radians(CFG["sw_angle"])); _r = CFG["sw_radius"]; _px = lambda a_, b_: abs(LY(b_) - LY(a_)) / _t
     DKW_REQ += [(gU[0]["s0"], sD, _px(ua, lb) + _r + 2, 2.0), (sD, gU[-1]["s1"], _px(lb, ub) + _r + 2, 2.0), (gL[0]["s0"], sD, _px(la, lb) + 2 * _r + 4, 2.0)]
     _gr = collections.Counter(m for sg in segs for m in (sg["nodes"][0], sg["nodes"][-1])); _st = []
@@ -3840,6 +3913,7 @@ def _weichen_davor(g, b, lb):
         n_ = nx_[0]["nodes"][0]
         if len(ends_L.get(n_, [])) >= 2: xw_ = Xm(xs_over.get(n_, SD[n_][0])); break
     return xw_
+home.update(EBENE_AUF)
 for g in groups:
     if len(g) < 2: continue
     a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
@@ -3863,6 +3937,7 @@ for g in groups:
     q0p = min(max(c_px - need_px / 2, lo_px), max(hi_px - need_px, lo_px))
     if g[0].get("anchor") == "b": q0p = max(hi_px - need_px, lo_px)
     elif g[0].get("anchor") == "a": q0p = lo_px
+    if TEIL_AB.get(g[0]["id"]) is not None: q0p = min(max(lo_px, Xm(TEIL_AB[g[0]["id"]])), max(hi_px - need_px, lo_px))
     _dl = DKW_LINIEN.get(g[0]["id"])
     if _dl and _dl[0] == "steil":       # REGELN 2.4: Schräge kreuzt die Ebene der DKW an der DKW
         q0p = Xm(SD[_dl[1]][0]) - CFG["sw_radius"] - abs(LY(_dl[2]) - LY(la)) / math.tan(math.radians(CFG["sw_angle"]))
@@ -4233,6 +4308,15 @@ def _setze_gruppe(g, q0, need):
     for x in g: x["diag"] = (Xm_inv(q0), Xm_inv(q0 + n_))
     g[0]["s0"] = xs_over.get(a, SD[a][0]); g[-1]["s1"] = xs_over.get(b, SD[b][0])
 _gitter_folge()
+# Gleis, das auf seiner Ebene bis an die Schräge eines anderen läuft: Zwischenknoten liegen nicht hinter der Weiche auf der Schräge
+for m in EBENE_AUF:
+    q_, x_ = [m], xs_over.get(m, SD[m][0])
+    while q_:
+        n = q_.pop()
+        for sg in segs:
+            if n not in (sg["nodes"][0], sg["nodes"][-1]) or sg["pax"]: continue
+            o = sg["nodes"][0] if sg["nodes"][-1] == n else sg["nodes"][-1]
+            if o != m and use[o] == 2 and abs(home[o] - home[m]) < 0.01 and xs_over.get(o, SD[o][0]) > x_: xs_over[o] = x_; q_.append(o)
 def ypos(n): return Y(home[n])
 def xpos(n, s_default): return X(xs_over.get(n, s_default))
 
@@ -4767,6 +4851,8 @@ for sg in segs:
         elif sg is g[0]:
             ga, gb = g[0]["nodes"][0], g[-1]["nodes"][-1]
             xa, xb, ya, yb = X(g[0]["s0"]), X(g[-1]["s1"]), ypos(ga), ypos(gb)
+            if ga in EBENE_AUF or ga in EBENE_FEST: xa = xpos(ga, g[0]["s0"])       # REGELN 2.4: Weiche auf der Schräge eines anderen Gleises
+            if gb in EBENE_AUF or gb in EBENE_FEST: xb = xpos(gb, g[-1]["s1"])
             # Override knoten_x gilt auch für Enden einer Weichenstrasse (Olten Ostknoten 14.10.)
             if str(ga) in OVR.get("knoten_x", {}): xa = xpos(ga, g[0]["s0"])
             if str(gb) in OVR.get("knoten_x", {}): xb = xpos(gb, g[-1]["s1"])
