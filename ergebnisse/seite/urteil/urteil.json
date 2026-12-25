@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 49 (geeicht) + 2 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 4 (SP1 region_szu, SP1 szu__zurich_giesshubel, SP2 region_szu, SP3 olten)",
- "seit": "4a0466c",
+ "zusammenfassung": "Topologie offen 49 (geeicht) + 2 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "seit": "5e9e623",
  "geeicht": [
   "GE",
   "GGk",
@@ -71,11 +71,11 @@
   "region_killwangen": false,
   "region_mob": false,
   "region_ne": false,
-  "region_szu": true,
+  "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
-  "szu__zurich_giesshubel": true,
+  "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
   "vereina__sagliains": false,
@@ -88,21 +88,6 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP1",
-   "plan": "region_szu",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_szu",
-   "text": "G0 schlechter als veröffentlicht: GQ 3→4"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "szu__zurich_giesshubel",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
