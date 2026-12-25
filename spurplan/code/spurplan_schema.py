@@ -4895,7 +4895,7 @@ if CFG.get("schiebebuehne", False):
         _ys = [Y(c["lane"]) for c in dep] + [Y(_lt)]
         SCHIEBE_RAND += [(X(s_a), y_) for y_ in _ys]
         _col = MS_BRAUN if tv.get("schmal") or tv["tags"].get("spur") not in (None, "1435") else "#008a37"
-        SCHIEBE_SVG.append(f'<rect x="{X(s_l):.1f}" y="{min(_ys) - 10:.1f}" width="{SCHIEBE_B:.1f}" height="{max(_ys) - min(_ys) + 20:.1f}" rx="2" '
+        SCHIEBE_SVG.append(f'<rect data-buehne="1" x="{X(s_l):.1f}" y="{min(_ys) - 10:.1f}" width="{SCHIEBE_B:.1f}" height="{max(_ys) - min(_ys) + 20:.1f}" rx="2" '
                            f'fill="none" stroke="{_col}" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 4"/>')
         if ARGS.dbg: print("SCHIEBEBUEHNE", tv["way"], len(dep), "Depotgleise", round(s_a), round(s_b))
 # R5b (2.12.2026, Rothrist West, REGELN 1.9): Schräge durch die Weiche. Wechselt ein Gleis an einer Weiche die Ebene, an
@@ -5982,6 +5982,16 @@ if RU.get("r45", True):
             yE_ = ypos(E_); _sy = np.sign(yb - ya) if E_ != _links else np.sign(ya - yb)
             R45_ENDE[E_] = (xline(yE_), yE_, 1 if E_ != _links else -1, int(_sy))
             _hp = any(o["pax"] for o in segs if E_ in (o["nodes"][0], o["nodes"][-1]))
+            if E_ in STUFE_FUSS:                     # das Perrongleis zweigt dort ausgerundet aus der Schräge ab (REGELN 1.6/2.3)
+                _xs, _sx = xline(yE_), R45_ENDE[E_][2]; _p, _y = re.escape(f"{xpos(E_, SD[E_][0]):.1f}"), re.escape(f"{yE_:.1f}")
+                _von, _bis = f"{_xs + _sx * 3.5:.1f},{yE_ + _sy * 6.1:.1f}", f"{_xs - _sx * 7:.1f}"
+                for i2, (j_, d0) in enumerate(DBG):
+                    if j_ in _ids: continue
+                    nd = re.sub(rf"^M{_p},{_y}(?=H)", f"M{_von}Q{_xs:.1f},{yE_:.1f} {_bis},{yE_:.1f}", d0)
+                    nd = re.sub(rf"(?<=^M)(-?[\d.]+),{_y}H{_p}$", rf"\g<1>,{yE_:.1f}H{_bis}Q{_xs:.1f},{yE_:.1f} {_von}", nd)
+                    if nd == d0: continue
+                    for k_ in (True, False): svg_paths[k_] = [nd if q == d0 else q for q in svg_paths[k_]]
+                    DBG[i2] = (j_, nd)
             if not _isdkw(E_): continue
             R45_DKW[E_] = (xline(yE_), yE_, -_sy if E_ != _links else _sy, _sy if E_ != _links else -_sy, _hp)
         for n in dk:

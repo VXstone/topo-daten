@@ -164,6 +164,7 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   (d) Baden Oberstadt: die zwei Nebengleise liegen in OSM noch über dem Tunnel der 710, im Plan enden sie vorher (Meldung OK1, 4 Mal).
   (e) Killwangen: der Pfeil des Gleises Richtung RB Limmattal (oben) zeigt gegen Gl. 6 (Meldung GP). (f) Der Knick der Linie Baden Oberstadt –
   Wettingen über dem Tunnel ist mit 94° spitz (Meldung GW), er hängt an der Lage von Mellingen.
+  (g) Killwangen: das Ostportal des Heitersbergtunnels steht seit den Pins Runde 3 rund 30 px neben der berechneten Stelle (Meldung PT1/PT3, ungeeicht).
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
