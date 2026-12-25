@@ -3655,6 +3655,7 @@ for _n, _ds in OVR.get("knoten_versatz_m", {}).items():   # Override: Weichenkno
 if ARGS.dbg: print("LY", [(l, round(LY(l), 1)) for l in range(min(c["lane"] for c in C), max(c["lane"] for c in C) + 1)])
 if ARGS.dbg: print("LATCUT", {k: round(v) for k, v in LAT_CUT.items()})
 diag_dir = {}
+SCHRAEGE_FRUEH = []        # Schräge, die früher beginnen muss: (s0, s der Weiche darauf, Anfangsknoten, Weiche)
 SPAET = {}                 # nach hinten gerückte Schrägen: Stumpen, die in sie münden, rücken mit
 def _weichen_davor(g, b, lb):
     """x der letzten Weiche links von b auf dem Gleis (Ebene lb), in das die Weichenstrasse g bei b mündet; None ohne solche."""
@@ -3701,6 +3702,21 @@ for g in groups:
         if _wx is not None and q0p + need_px - CFG["sw_radius"] < _wx and min(_wx + CFG["sw_radius"] + 4, hi_px) - need_px >= lo_px:
             q1_ = min(_wx + CFG["sw_radius"] + 4, hi_px); print(f"REGELN 2.3 Schräge {g[0]['way']} erreicht Weiche {b} erst nach der vorigen Weiche ({q1_ - q0p - need_px:.0f} px)")
             q0p = q1_ - need_px; SPAET[g[0]["id"]] = g
+    # REGELN 2.4 (RG2, 25.12.2026, Killwangen 1219183231): zweigt an einer Weiche/DKW auf dieser Schräge eine zweite Schräge ab, bleibt ihr
+    # bis zu ihrer nächsten Weiche der eigene Platz – sonst mündet sie erst hinter ihr (Kreuzung ohne OSM-Grund). Rückt nur, wo er fehlt.
+    if not _dl and la != lb and not g[0].get("anchor"):
+        _tn = math.tan(math.radians(CFG["sw_angle"]))
+        for y_ in g[1:]:
+            n = y_["nodes"][0]
+            if n not in home or not min(la, lb) < home[n] < max(la, lb): continue
+            for z_ in segs:
+                if z_["flat"] or not z_["pax"] or z_["nodes"][0] != n or any(z_ is x_ for x_ in g): continue
+                m_ = (z_.get("group") or [z_])[-1]["nodes"][-1]
+                if m_ not in home or m_ not in SD or home[m_] == home[n]: continue
+                fehlt_ = q0p + CFG["sw_radius"] + abs(LY(home[n]) - LY(la)) / _tn + abs(LY(home[m_]) - LY(home[n])) / _tn + 2 * CFG["sw_radius"] - Xm(SD[m_][0])
+                if fehlt_ > 1: SCHRAEGE_FRUEH.append((g[0]["s0"], SD[n][0], a, n))
+                if fehlt_ > 1 and q0p - lo_px > 1:
+                    q0p = max(q0p - fehlt_, lo_px); print(f"REGELN 2.4 Schräge {g[0]['way']} beginnt früher: Platz für Way {z_['way']} ab Weiche {n} ({fehlt_:.0f} px)")
     d0, d1 = Xm_inv(q0p), Xm_inv(min(q0p + need_px, hi_px))
     for x_ in g: x_["diag"] = (d0, d1)
     for sg in g[1:]:
@@ -9049,6 +9065,7 @@ for e in PLAT:
     ps_ = [project(xy(g))[0] for g in e["geometry"]]
     a_, b_ = max(min(ps_), CFG["s_min"]), min(max(ps_), CFG["s_max"])
     if b_ - a_ > 20: REQ.append((a_, b_, 0.6 * (b_ - a_) * CFG["px_per_m"], 0.0))
+REQ.extend((s0_, s1_, abs(LY(home[n_]) - LY(home[a_])) / TAN + R2, 0.0) for s0_, s1_, a_, n_ in SCHRAEGE_FRUEH)      # REGELN 2.4: Platz bis zur Weiche auf der Schräge
 REQ.extend(ABGANG_VOR_REQ)                                              # REGELN 2.6: Abgangsweiche neben der Abstellgruppe
 REQ.extend(DKW_REQ)                                                     # REGELN 2.4: Platz für beide Linien durch die DKW
 REQ.extend(PERRON_REQ)                                                  # REGELN 1.18: Gleis am Perron mindestens so lang wie der Balken

@@ -318,7 +318,7 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 ### 25.12.2026 – RG2 Region Killwangen, erste Fassung (Branch claude/project-thread-3ds5sa, noch nicht auf der Seite)
 Neu `spurplan/regionen/killwangen` (Turgi–Baden–Wettingen–Killwangen-Spreitenbach, Mägenwil–Heitersberg, Mellingen–Baden Oberstadt, Würenlos).
 Der Knoten Killwangen ist aus zwei Betriebspunkten zusammengesetzt, darum in region.json `perimeter` und `betriebspunkte`.
-Regeln dazu: REGELN 1.27, 1.30, 2.5, 2.6, 2.15, 3.2, 3.4, 3.6, 4.10, 4.15 (Vermerk RG2). Reste: IDEEN_REVIEW «Reste aus RG2».
+Regeln dazu: REGELN 1.27, 1.30, 2.4, 2.5, 2.6, 2.15, 3.2, 3.4, 3.6, 4.10, 4.15 (Vermerk RG2). Reste: IDEEN_REVIEW «Reste aus RG2».
 Beim Veröffentlichen zuerst Workflow «regionen», dann «seite»: ohne `region_killwangen.svg` auf ergebnisse bricht bauen.py ab.
 
 ### 24.12.2026 – Hinweise k6rc, lotw, 6dso, gipm (Daniel nach v231/v232) (Code 3d47f530; ergebnisse 2c4600e4, Seite v233 am 24.12. 11:42)

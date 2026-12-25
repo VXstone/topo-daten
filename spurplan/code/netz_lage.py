@@ -1695,7 +1695,7 @@ for r in routes:
             a_ = anchor.get((id(e_), n_)) or {}
             return any(gu_ and np.linalg.norm(pos[n_] + p_ - np.asarray(q_, float)) < 1.5 for p_, gu_ in zip(a_.get("pts", []), a_.get("gueter", [])))
         return (_e(na, r["first"], l_[0]) and _e(nb, r["last"], l_[-1])) or (_e(na, r["first"], l_[-1]) and _e(nb, r["last"], l_[0]))
-    _schwarz = [_guet(l_) for l_ in g_["lines"]]
+    _schwarz = r["_schwarz"] = [_guet(l_) for l_ in g_["lines"]]
     ROUTE_X[(r["a"], r["b"])] = g_["nx"]
     for n_j in (na, nb):
         if (n_j, id(r)) not in JMERGE: continue
@@ -1936,7 +1936,8 @@ for r in routes:
                 _ok = False
                 for _k in [k_ * sg2_ for k_ in range(1, 70) for sg2_ in (1, -1)]:
                     _d = 3 * _k / _Lp_
-                    if _gerade_(ta_ + _d) and _gerade_(tb_ + _d) and 0.02 < ta_ + _d and tb_ + _d < 0.98: ta_, tb_ = ta_ + _d, tb_ + _d; _ok = True; break
+                    if _gerade_(ta_ + _d) and _gerade_(tb_ + _d) and (0.02 < ta_ + _d or ta_ <= 0) and (tb_ + _d < 0.98 or tb_ >= 1) \
+                            and all(0.02 < q_ + _d < 0.98 for q_ in (ta_, tb_) if 0 < q_ < 1): ta_, tb_ = ta_ + _d, tb_ + _d; _ok = True; break
                 if _ok: break
             _GW = _GW0
         # Tunnel ganz im Bahnhofplan (T0 20.12.2026, Daniel zu Schönenwerd–Aarau: «Tunnel gehört nur zum unteren Gleis und zur
@@ -2152,7 +2153,7 @@ for (a_n, b_n), pts_ in PF_LINIEN:
 _CUR[0] = None
 # Kreuzungen ohne Verbindung (Hinweis Region Olten 15.10.: "Unterführungssymbol?"): obere Strecke mit Brückenflügeln,
 # untere unterbrochen. Oben/unten aus OSM (bridge/tunnel/layer der Gleise am Kreuzungspunkt).
-def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False):
+def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False, schwarz=()):
     """untere Strecke Lu mit Lücke, obere Lo durchgezogen mit Brückenflügeln (REGELN 2.5);
     tunnel: keine Flügel, dafür an der unteren Strecke beidseits das Portal (Daniel 3.12.2026)"""
     from shapely.geometry import LineString as _L2, Point as _Pt2
@@ -2171,21 +2172,32 @@ def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False):
     lo_, hi_ = min(offs) - 5, max(offs) + 5
     sn = abs(float(uu @ no)) or 1.0
     half = (hi_ - lo_) / 2 / sn + 3; cm = X + no * (lo_ + hi_) / 2
+    weiss_ = []
     for l in Lu:      # untere Strecke: Lücke (nur Gleise, die die obere Strecke wirklich kreuzen; Rothrist 20.10.)
         if len(l) < 2 or not any(len(l2_) > 1 and _L2(l).intersects(_L2(l2_)) for l2_ in Lo): continue
         # Lücke am Schnittpunkt dieses Gleises, dem Gleis entlang (vorher am Lot der Mitte: bei schräger Querung mehrerer Gleise daneben)
         l_ = _L2(l); t_ = np.mean([l_.project(g_) for l2_ in Lo if len(l2_) > 1 for x_ in [l_.intersection(_L2(l2_))] for g_ in getattr(x_, "geoms", [x_]) if g_.geom_type == "Point" and not g_.is_empty] or [l_.project(_Pt2(cm))])
-        out.append('<path d="M' + "L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in _sub(l_, max(t_ - half, 0), min(t_ + half, l_.length)).coords) + f'" stroke="#fff" stroke-width="{wu + 3.5:.1f}" fill="none"/>')
-    for l in Lo:      # obere Strecke darüber neu
+        weiss_.append(_sub(l_, max(t_ - half, 0), min(t_ + half, l_.length)))
+        out.append('<path d="M' + "L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in weiss_[-1].coords) + f'" stroke="#fff" stroke-width="{wu + 3.5:.1f}" fill="none"/>')
+    for i_, l in enumerate(Lo):      # obere Strecke darüber neu (reines Gütergleis schwarz wie auf der Strecke, REGELN 1.21)
         p_ = _L2(l).project(_Pt2(cm)); Ll = _L2(l)
         # Knick in der Nähe ganz mitnehmen (gleiche Ausrundung wie das Original, Rothrist 20.10.: Knubbel/Kerbe)
         _cum = np.r_[0, np.cumsum(np.hypot(*np.diff(np.asarray(l, float), axis=0).T))][1:-1]
         _q0, _q1 = p_ - half - 3, p_ + half + 3
+        # so weit, wie die Lücke die obere Strecke überdeckt (untere läuft im Versatz fast gleich: Baden – Wettingen, RG2 25.12.2026)
+        for w_ in weiss_:
+            x_ = Ll.intersection(w_.buffer((wu + 3.5) / 2 + 1))
+            for g_ in getattr(x_, "geoms", [x_]):
+                if g_.is_empty or g_.geom_type != "LineString": continue
+                ts_ = [Ll.project(_Pt2(c_)) for c_ in g_.coords]
+                if min(ts_) < p_ + 60 and max(ts_) > p_ - 60 and (min(ts_) < _q0 - 0.5 or max(ts_) > _q1 + 0.5): _q0, _q1 = min(_q0, min(ts_) - 1), max(_q1, max(ts_) + 1)
         for _ in range(4):
             _q0 = min([_q0] + [v_ - 15 for v_ in _cum if _q0 - 15 < v_ < p_])
             _q1 = max([_q1] + [v_ + 15 for v_ in _cum if p_ < v_ < _q1 + 15])
         q = _sub(Ll, max(0, _q0), min(Ll.length, _q1))
-        path([np.array(c_) for c_ in q.coords], co, wo)
+        path([np.array(c_) for c_ in q.coords], *((BK, 1.3) if i_ < len(schwarz) and schwarz[i_] else (co, wo)))
+        if i_ < len(schwarz) and schwarz[i_] and out[-1].startswith("<path "): out[-1] = out[-1].replace("<path ", '<path data-fluegel="1" ', 1)      # bleibt über der Lücke
+    if tunnel == "luecke": return
     if tunnel:
         nu = np.array([-uu[1], uu[0]])
         for l in Lu:
@@ -2230,8 +2242,12 @@ def _kreuzungen():
                 gx = _L2(g1).intersection(_L2(g2))
                 gp = [g for g in getattr(gx, "geoms", [gx]) if not g.is_empty and g.geom_type == "Point"]
                 if not gp: continue
-                s1 = s2 = 0
+                s1 = s2 = 0; t1, t2 = {}, {}
                 _lev = _niveau
+                def _zu(l_, G_):      # mittlerer Abstand des Ways zu den beiden Strecken bis 150 m um die Kreuzung (der kleinste ist an der Kreuzung
+                    #                    für beide 0: Baden – Wettingen im Tunnel lag über der Linie von Baden Oberstadt; RG2, 25.12.2026)
+                    q_ = l_.intersection(G_.buffer(150)); q_ = [q_.interpolate(t_, normalized=True) for t_ in np.linspace(0, 1, 9)]
+                    return float(np.mean([_L2(g1).distance(v_) - _L2(g2).distance(v_) for v_ in q_]))
                 for G_ in gp:
                     near = []
                     for w_ in _R:
@@ -2247,9 +2263,9 @@ def _kreuzungen():
                             va, vb = _lev(wa["tags"]), _lev(wb["tags"])
                             if va == vb: continue
                             # welche gehört zu welcher Strecke
-                            da = _L2(g1).distance(la) - _L2(g2).distance(la); db = _L2(g1).distance(lb) - _L2(g2).distance(lb)
-                            if da < db: s1, s2 = va, vb
-                            else: s1, s2 = vb, va
+                            da, db = _zu(la, G_), _zu(lb, G_)
+                            if da < db: s1, s2, t1, t2 = va, vb, wa["tags"], wb["tags"]
+                            else: s1, s2, t1, t2 = vb, va, wb["tags"], wa["tags"]
                             if os.environ.get("KRDBG"): print("    Paar", wa["id"], wb["id"], va, vb, round(da), round(db))
                 if s1 == s2:        # die Kreuzung liegt ausserhalb der Daten (Abgang): Ebene der Rampe, die nur die eine Strecke trägt (RG1, Lengnau 232)
                     tg_ = {w_["id"]: w_["tags"] for w_ in _R}
@@ -2263,7 +2279,12 @@ def _kreuzungen():
                     if os.environ.get("KRDBG"): print("  Kreuzung ohne OSM-Ebene", nodes[r1["a"]]["name"], nodes[r1["b"]]["name"], "/", nodes[r2["a"]]["name"], nodes[r2["b"]]["name"], X.round())
                     continue
                 (ro, Lo, co, wo), (ru, Lu, cu, wu) = (RLINES[i1], RLINES[i2]) if s1 > s2 else (RLINES[i2], RLINES[i1])
-                _bruecke(X, Lo, co, wo, Lu, wu)
+                # untere Strecke im Tunnel (REGELN 2.5): keine Flügel. Zeichnet die Strecke ihre Tunnelportale selbst, bleibt nur die Lücke
+                ru_, tu_, to_ = (r2, t2, t1) if s1 > s2 else (r1, t1, t2)
+                tun_ = tu_.get("tunnel") not in (None, "no") and to_.get("bridge") in (None, "no")
+                if os.environ.get("KRDBG"): print("    unten", nodes[ru_["a"]]["name"], nodes[ru_["b"]]["name"], "Tunnel", tun_, len(TUN.get(id(ru_), [])))
+                _bruecke(X, Lo, co, wo, Lu, wu, ("luecke" if TUN.get(id(ru_)) else True) if tun_ else False,
+                         (r1 if s1 > s2 else r2).get("_schwarz", ()))
                 n_br += 1
     # Gleise derselben Strecke, die die Seite wechseln (4.1, Biel 265 unter 410)
     for r_, L_, c_, w_ in RLINES:
@@ -3029,7 +3050,7 @@ if L0.get("abgang_frei_pfeil", CFG.get("abgang_frei_pfeil", True)):
 # Regel «Schwarz hinter grün» (Hinweis Region Olten 19.10.): schwarze Linien (Spurwechsel, Nebengleise, Klammern) unter die grünen
 _gi = next((i_ for i_, o_ in enumerate(out) if o_.startswith("<path") and f'stroke="{G}"' in o_), None)
 if _gi is not None and not L0.get("schwarz_oben"):
-    _bk = [o_ for o_ in out[_gi:] if o_.startswith("<path") and f'stroke="{BK}"' in o_ and 'fill="none"' in o_ and 'stroke-width="1.3"' in o_]
+    _bk = [o_ for o_ in out[_gi:] if o_.startswith("<path") and f'stroke="{BK}"' in o_ and 'fill="none"' in o_ and 'stroke-width="1.3"' in o_ and 'data-fluegel' not in o_]
     _bks = set(map(id, _bk))
     out = out[:_gi] + _bk + [o_ for o_ in out[_gi:] if id(o_) not in _bks]
 # Tunnelportale ganz nach vorn (über Grün)
