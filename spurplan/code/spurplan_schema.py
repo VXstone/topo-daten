@@ -4399,13 +4399,13 @@ NETZ_X = {}         # HT-R: Knotenlage im Netzmodell = gezeichneter Abzweig (sie
 DBG = []
 STUBS = []
 arrows = []
-def _frei15(g_, xa_, xb_, ya_, yb_):
+def _frei15(g_, xa_, xb_, ya_, yb_, nur_pax=False):
     """kein anderes Gleis endet auf derselben Höhe im Bereich des zusammengezogenen Stücks (sonst ist das Stück zugleich dessen
-    Verbindung – Sasslatsch 914)"""
+    Verbindung – Sasslatsch 914); nur_pax: nur Personengleise zählen (Biel 225: darunter läuft ein Nebengleis durch)"""
     if abs(ya_ - yb_) > 0.5: return True
     lo_, hi_ = min(xa_, xb_) + 1, max(xa_, xb_) - 1
     for o_ in segs:
-        if o_ in g_: continue
+        if o_ in g_ or nur_pax and not o_["pax"]: continue
         for n_, s_ in ((o_["nodes"][0], o_["s0"]), (o_["nodes"][-1], o_["s1"])):
             if n_ in SD and n_ in home and abs(ypos(n_) - ya_) < 0.5 and lo_ < xpos(n_, s_) < hi_: return False
     return True
@@ -4562,7 +4562,8 @@ for sg in segs:
                 elif gb in LAT_CUR and _seitlich15(gb):
                     xb = xpos(gb, g[-1]["s1"])
                     if ga == LAT_CUR[gb] and ga in diag_dir: xa = xpos(ga, g[0]["s0"])
-            if abs(ya - yb) < 0.5 and all(_zus15(q_) or q_ in LAT_CUR.values() for q_ in (ga, gb)) and (_zus15(ga) or _zus15(gb)):
+            if abs(ya - yb) < 0.5 and all(_zus15(q_) or q_ in LAT_CUR.values() for q_ in (ga, gb)) and (_zus15(ga) or _zus15(gb)) \
+                    and (_frei15(g, xa, xb, ya, yb, True) or not any(_seitlich15(q_) and LAT_CUR.get(q_) == z_ for q_, z_ in ((ga, gb), (gb, ga)))):
                 xa, xb, _eben15 = xpos(ga, g[0]["s0"]), xpos(gb, g[-1]["s1"]), True
             if _eben15 or (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
                 d = f"M{xa:.1f},{ya:.1f}H{xb:.1f}"         # R5b: gekürzter Stumpen auf einer Ebene

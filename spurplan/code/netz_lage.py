@@ -489,6 +489,8 @@ for _ in range(3):
         _qq = _s1_q(_r)
         if not _qq or not (0.3 < abs(_qq[0]) <= 2 * TG + 0.05): continue
         _q, _nrm = _qq; _a, _b = _r["a"], _r["b"]
+        # leicht gekippter Nachbar (Paccot – Jaman 3°): der Versatz gehört zur Schräge, nur der kleine wird ausgerichtet
+        if abs(_q) > 0.5 * TG + 0.05 and float(np.asarray(anchor[(id(_r["first"]), _a)]["v"], float) @ np.asarray(anchor[(id(_r["last"]), _b)]["v"], float)) > -0.9998: continue
         # Verschiebung nur, wenn dabei am verschobenen Bahnhof keine neue S-Kurve entsteht (Hinweis l4t5 28.10.:
         # «nun sind die S-Kurven hier entstanden?» – Dulliken auf der Seite Richtung Olten)
         for _m, _sg in ((_b, -1), (_a, 1)):
@@ -503,6 +505,8 @@ for _ in range(3):
                 _kette.append(_o); _pr, _cur = _nx[0], _o
             _kette += [k_ for r_ in routes for k_, o_ in ((r_["a"], r_["b"]), (r_["b"], r_["a"])) if o_ in _kette and nodes[k_]["kind"] == "exit"]      # Abgänge gehen mit
             _ns = set(_kette) | {(r_["b"] if r_["a"] == k_ else r_["a"]) for k_ in _kette for r_ in routes if k_ in (r_["a"], r_["b"])}
+            # mehr als eine halbe Gleisebene nur, wenn die Kette nirgends an einen Knick anschliesst (sonst bekommt der Knick eine Stufe: MOB La Tine – Montbovon)
+            if abs(_q) > 0.5 * TG + 0.05 and any(_s1_q(r_) is None and "exit" not in (nodes[r_["a"]]["kind"], nodes[r_["b"]]["kind"]) for r_ in routes if (r_["a"] in _kette) != (r_["b"] in _kette)): continue
             _vor = sum(_s1_schlecht(k_) for k_ in _ns); _alt = {k_: pos[k_].copy() for k_ in _kette}
             for k_ in _kette: pos[k_] = pos[k_] + _sg * _q * _nrm
             if sum(_s1_schlecht(k_) for k_ in _ns) < _vor:
