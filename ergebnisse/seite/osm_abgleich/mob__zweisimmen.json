@@ -3,42 +3,57 @@
 "befunde": [
 {
 "regel": "VA1",
-"x": 477.7,
-"y": 400.4,
+"x": 502.0,
+"y": 490.4,
 "text": "OSM-DKW 2109366104 im Plan nicht als DKW gezeichnet",
 "osm": 2109366104
 },
 {
-"regel": "VA1",
-"x": 414.7,
-"y": 302.0,
-"text": "OSM-DKW 2752093562 im Plan nicht als DKW gezeichnet",
-"osm": 2752093562
-},
-{
-"regel": "VA2",
-"x": 441.4,
-"y": 301.4,
-"text": "im Plan als DKW gezeichnet, in OSM keine DKW/EKW in der Nähe"
+"regel": "VB1",
+"x": 410.7,
+"y": 123.2,
+"text": "OSM-Weiche 2109366084 ohne Abzweig im Plan",
+"osm": 2109366084
 },
 {
 "regel": "VB1",
-"x": 715.5,
-"y": 387.2,
+"x": 480.6,
+"y": 272.0,
+"text": "OSM-Weiche 4030958947 ohne Abzweig im Plan",
+"osm": 4030958947
+},
+{
+"regel": "VB1",
+"x": 481.4,
+"y": 176.0,
+"text": "OSM-Weiche 1667842158 ohne Abzweig im Plan",
+"osm": 1667842158
+},
+{
+"regel": "VB1",
+"x": 739.8,
+"y": 477.2,
 "text": "OSM-Weiche 1667842291 ohne Abzweig im Plan",
 "osm": 1667842291
 },
 {
 "regel": "VB1",
-"x": 560.9,
-"y": 426.8,
+"x": 585.2,
+"y": 516.8,
 "text": "OSM-Weiche 263009022 ohne Abzweig im Plan",
 "osm": 263009022
 },
 {
+"regel": "VB1",
+"x": 456.0,
+"y": 440.0,
+"text": "OSM-Weiche 5300983598 ohne Abzweig im Plan",
+"osm": 5300983598
+},
+{
 "regel": "VB2",
 "x": 270.9,
-"y": 278.0,
+"y": 368.0,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
 "ways": [
 24289106,
@@ -57,8 +72,8 @@
 },
 {
 "regel": "VC1",
-"x": 370.4,
-"y": 182.0,
+"x": 394.7,
+"y": 272.0,
 "text": "Gleis (Way 154217596) im Plan an Knoten 1667842055 angebunden, in OSM nicht",
 "osm": 1667842055,
 "ways": [
@@ -73,54 +88,66 @@
 },
 {
 "regel": "VD1",
-"x": 490.2,
-"y": 400.4,
-"text": "zwei Gleise 25 px aufeinander"
+"x": 513.5,
+"y": 490.4,
+"text": "zwei Gleise 23 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 542.8,
-"y": 426.8,
-"text": "zwei Gleise 36 px aufeinander"
+"x": 566.1,
+"y": 516.8,
+"text": "zwei Gleise 38 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 427.7,
-"y": 387.2,
+"x": 454.4,
+"y": 272.0,
+"text": "zwei Gleise 48 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 443.2,
+"y": 440.0,
+"text": "zwei Gleise 26 px aufeinander"
+},
+{
+"regel": "VD1",
+"x": 452.0,
+"y": 477.2,
 "text": "zwei Gleise 51 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 431.3,
-"y": 182.0,
-"text": "zwei Gleise 46 px aufeinander"
+"x": 426.9,
+"y": 123.2,
+"text": "zwei Gleise 32 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 590.1,
-"y": 182.0,
-"text": "zwei Gleise 268 px aufeinander"
+"x": 618.8,
+"y": 272.0,
+"text": "zwei Gleise 276 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 592.3,
-"y": 230.0,
-"text": "zwei Gleise 272 px aufeinander"
+"x": 620.2,
+"y": 320.0,
+"text": "zwei Gleise 279 px aufeinander"
 },
 {
 "regel": "VD1",
-"x": 241.6,
-"y": 254.0,
+"x": 241.5,
+"y": 344.0,
 "text": "zwei Gleise 15 px aufeinander"
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
-"gleise": 57,
-"knoten_plan": 24,
+"gleise": 71,
+"knoten_plan": 28,
 "dkw_plan": 2,
-"knoten_osm": 29,
+"knoten_osm": 36,
 "versatz_y": 0.0,
-"netz_auf_plan": 0.98
+"netz_auf_plan": 0.99
 }
 }

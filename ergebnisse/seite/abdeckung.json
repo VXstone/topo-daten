@@ -1,5 +1,5 @@
 {
- "abgedeckt": 16,
+ "abgedeckt": 14,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -81,7 +81,7 @@
    "text": "Knubbel, keine Gegen-S-Kurve",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 180.3,
+   "naechster": 193.8,
    "naechste_regel": "G6",
    "plan_da": true
   },
@@ -132,10 +132,10 @@
    "text": "Perron zwischen 4 und 3",
    "abgedeckt": true,
    "regeln": [
-    "MF"
+    "MX"
    ],
-   "naechster": 13.8,
-   "naechste_regel": "MF",
+   "naechster": 28.7,
+   "naechste_regel": "MX",
    "plan_da": true
   },
   {
@@ -144,10 +144,13 @@
    "x": 413.2,
    "y": 129.6,
    "text": "noch ein Gleis links raus",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 55.4,
-   "naechste_regel": "VD1",
+   "abgedeckt": true,
+   "regeln": [
+    "VB1",
+    "VD1"
+   ],
+   "naechster": 6.9,
+   "naechste_regel": "VB1",
    "plan_da": true
   },
   {
@@ -158,8 +161,8 @@
    "text": "keine Mittelperrons Normalspur",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 67.1,
-   "naechste_regel": "MF",
+   "naechster": 81.6,
+   "naechste_regel": "MX",
    "plan_da": true
   },
   {
@@ -194,11 +197,9 @@
    "x": 642,
    "y": 133.4,
    "text": "Knick vor Tunnelportal",
-   "abgedeckt": true,
-   "regeln": [
-    "G6"
-   ],
-   "naechster": 33.5,
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 45.9,
    "naechste_regel": "G6",
    "plan_da": true
   },
@@ -208,12 +209,10 @@
    "x": 648,
    "y": 297.3,
    "text": "Mindestabstand",
-   "abgedeckt": true,
-   "regeln": [
-    "MF"
-   ],
-   "naechster": 35.8,
-   "naechste_regel": "MF",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 86.3,
+   "naechste_regel": "MX",
    "plan_da": true
   },
   {
@@ -222,12 +221,10 @@
    "x": 340.5,
    "y": 233.8,
    "text": "DKW?",
-   "abgedeckt": true,
-   "regeln": [
-    "MQ"
-   ],
-   "naechster": 38.4,
-   "naechste_regel": "MQ",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 44.4,
+   "naechste_regel": "G6",
    "plan_da": true
   },
   {
@@ -288,7 +285,7 @@
    "text": "Perronnummern braun Meterspur",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 95.1,
+   "naechster": 111.3,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -350,7 +347,7 @@
    "text": "fettes Gleis endet an Perron/Autoverlad",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 203.8,
+   "naechster": 219.4,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -362,7 +359,7 @@
    "text": "Symbol Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 331.4,
+   "naechster": 320.4,
    "naechste_regel": "G1?",
    "plan_da": true
   },
@@ -398,7 +395,7 @@
    "text": "S-Kurve Klosters",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 212.9,
+   "naechster": 213.0,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -408,12 +405,10 @@
    "x": 321.8,
    "y": 182.9,
    "text": "Zwischengerade?",
-   "abgedeckt": true,
-   "regeln": [
-    "MQ"
-   ],
-   "naechster": 38.7,
-   "naechste_regel": "MQ",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 89.2,
+   "naechste_regel": "G6",
    "plan_da": true
   },
   {
@@ -424,7 +419,7 @@
    "text": "Stumpen?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 172.8,
+   "naechster": 164.6,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -448,8 +443,8 @@
    "text": "Versatz?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 65.8,
-   "naechste_regel": "VD1",
+   "naechster": 53.8,
+   "naechste_regel": "VB1",
    "plan_da": true
   },
   {
@@ -508,7 +503,7 @@
    "text": "90 Grad?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 90.9,
+   "naechster": 110.2,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -530,10 +525,12 @@
    "x": 536.7,
    "y": 178.3,
    "text": "Meterspur an 6/7 nicht angebunden",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 53.5,
-   "naechste_regel": "VD1",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ"
+   ],
+   "naechster": 25.4,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -568,7 +565,7 @@
    "text": "Nebengleis nicht fett",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 627.7,
+   "naechster": 622.4,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -620,10 +617,13 @@
    "x": 517.3,
    "y": 168.9,
    "text": "Stumpen Normalspur?",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 74.0,
-   "naechste_regel": "VD1",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ",
+    "VB1"
+   ],
+   "naechster": 10.1,
+   "naechste_regel": "MQ",
    "plan_da": true
   },
   {
@@ -646,7 +646,7 @@
    "text": "Riesenabstand Schiebebühne",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 230.6,
+   "naechster": 223.4,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -670,13 +670,10 @@
    "x": 407.8,
    "y": 186.6,
    "text": "kreuzt das andere oder biegt von DKW falsch ab",
-   "abgedeckt": true,
-   "regeln": [
-    "VC1",
-    "VD1"
-   ],
-   "naechster": 23.9,
-   "naechste_regel": "VD1",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 63.5,
+   "naechste_regel": "VB1",
    "plan_da": true
   },
   {
@@ -687,7 +684,7 @@
    "text": "dieser Perron?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 254.5,
+   "naechster": 247.2,
    "naechste_regel": "MQ",
    "plan_da": true
   },

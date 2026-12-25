@@ -12,12 +12,12 @@
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | vereina__sagliains | **2** (Basis 1) | 1 | · | · | 1 | · | · | 4 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
+| mob__zweisimmen | **2** (Basis 0) | 1 ↓3 | · | · | · | · | · | 3 |
 | region_ne | · | · | · | · | · | **2** (Basis 0) | 1 | 3 |
 | solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
 | szu__zurich_giesshubel | · | 1 ↓2 | · | · | 2 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | konolfingen | · | 0 ↓2 | · | · | 2 ↓6 | · | · | 2 |
-| mob__zweisimmen | · | 1 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__chamby | 0 ↓1 | 0 ↓1 | · | 0 ↓1 | 0 ↓1 | · | · | 0 |
 | mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |
@@ -57,8 +57,8 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1549.2/447.1: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
   - 890.1/213.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 705.4/533.1: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1141.4/309.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 1107.5/309.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 1141.4/309.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 896.9/213.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 712.2/533.1: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 1586.4/478.6: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
@@ -507,6 +507,9 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 245.2/189.8: OSM-Weiche 427804058 ohne Abzweig im Plan
   - 349.7/158.0: OSM-Weiche 6734556938 ohne Abzweig im Plan
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
+- **mob__zweisimmen** HT1: 0 → 2
+  - 480.6/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
+  - 456.0/440.0: OSM-Weiche 5300983598 ohne Abzweig im Plan
 - **region_ne** HT6: 0 → 2
   - 4038.3/-2986.1: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
   - 4035.4/-2941.1: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)

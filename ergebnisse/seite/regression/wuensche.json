@@ -37,13 +37,6 @@
   "W59": 0
  },
  {
-  "key": "region_mob",
-  "gruppe": "Region",
-  "summe": 45,
-  "W53": 4,
-  "W55": 7
- },
- {
   "key": "bern",
   "gruppe": "Grosse Knoten",
   "summe": 42,
@@ -52,19 +45,26 @@
   "W59": 0
  },
  {
+  "key": "region_mob",
+  "gruppe": "Region",
+  "summe": 39,
+  "W53": 3,
+  "W55": 7
+ },
+ {
+  "key": "region_vereina",
+  "gruppe": "Region",
+  "summe": 36,
+  "W53": 2,
+  "W55": 8
+ },
+ {
   "key": "solothurn",
   "gruppe": "Olten 5 · Olten – Solothurn",
   "summe": 33,
   "W53": 5,
   "W56": 1,
   "W59": 0
- },
- {
-  "key": "region_vereina",
-  "gruppe": "Region",
-  "summe": 30,
-  "W53": 1,
-  "W55": 8
  },
  {
   "key": "olten",
@@ -114,6 +114,14 @@
  },
  {
   "key": "mob__chamby",
+  "gruppe": "MOB · Bahnhöfe",
+  "summe": 6,
+  "W53": 1,
+  "W56": 0,
+  "W59": 0
+ },
+ {
+  "key": "mob__zweisimmen",
   "gruppe": "MOB · Bahnhöfe",
   "summe": 6,
   "W53": 1,
@@ -193,14 +201,6 @@
  },
  {
   "key": "mob__montreux",
-  "gruppe": "MOB · Bahnhöfe",
-  "summe": 0,
-  "W53": 0,
-  "W56": 0,
-  "W59": 0
- },
- {
-  "key": "mob__zweisimmen",
   "gruppe": "MOB · Bahnhöfe",
   "summe": 0,
   "W53": 0,

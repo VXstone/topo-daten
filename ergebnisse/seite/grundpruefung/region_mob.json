@@ -1,85 +1,79 @@
 {
  "ebene": 10.08,
  "zaehl": {
-  "GS": 1,
-  "GG": 6,
+  "GS": 2,
+  "GG": 8,
   "GQ": 0,
-  "GP": 3,
+  "GP": 0,
   "GW": 0,
-  "GT": 2,
+  "GT": 1,
   "GE": 0
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": -3476.2,
-   "y": 1756.6,
+   "x": 114.3,
+   "y": -2308.9,
+   "text": "Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
+   "regel": "GS",
+   "x": -3468.9,
+   "y": 1757.8,
    "text": "Gleise kreuzen sich (72°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GG",
-   "x": 212.0,
-   "y": -2269.8,
-   "text": "zwei Gleise 16 px aufeinander"
+   "x": 226.3,
+   "y": -2275.5,
+   "text": "zwei Gleise 17 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 166.0,
-   "y": -2247.4,
+   "x": 120.6,
+   "y": -2315.2,
+   "text": "zwei Gleise 21 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": 180.6,
+   "y": -2253.3,
    "text": "zwei Gleise 22 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -4234.3,
-   "y": 2986.1,
-   "text": "zwei Gleise 26 px aufeinander"
+   "x": 68.6,
+   "y": -2351.6,
+   "text": "zwei Gleise 14 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -4229.6,
-   "y": 2966.9,
+   "x": -4235.8,
+   "y": 3006.7,
+   "text": "zwei Gleise 72 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": -4225.0,
+   "y": 2965.4,
    "text": "zwei Gleise 15 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -2354.6,
-   "y": -67.4,
+   "x": -2347.3,
+   "y": -66.1,
    "text": "zwei Gleise 16 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": -1846.5,
-   "y": 2968.3,
+   "x": -1845.7,
+   "y": 2956.0,
    "text": "zwei Gleise 50 px aufeinander"
   },
   {
-   "regel": "GP",
-   "x": -4220.4,
-   "y": 2996.8,
-   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
-  },
-  {
-   "regel": "GP",
-   "x": -4207.5,
-   "y": 3009.7,
-   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
-  },
-  {
-   "regel": "GP",
-   "x": -4216.2,
-   "y": 3001.0,
-   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
-  },
-  {
    "regel": "GT",
-   "x": 79.8,
-   "y": -2261.7,
-   "text": "Treppe, Versatz 34.9 px"
-  },
-  {
-   "regel": "GT",
-   "x": -3233.9,
-   "y": 1247.5,
+   "x": -3226.6,
+   "y": 1248.7,
    "text": "Treppe, Versatz 98.2 px"
   }
  ]

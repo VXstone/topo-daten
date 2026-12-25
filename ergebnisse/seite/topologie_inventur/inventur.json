@@ -1,12 +1,12 @@
 {
- "offen": 62,
+ "offen": 64,
  "ausnahmen": 2,
  "je_art": {
   "lose Enden": 9,
   "Kreuzungen": 23,
   "Weichen-Orte": 12,
   "Gleis auf Gleis": 6,
-  "Fahrwege wie OSM": 11,
+  "Fahrwege wie OSM": 13,
   "Portale": 1
  },
  "je_regel": {
@@ -16,14 +16,15 @@
   "HT8a": 5,
   "GGk": 6,
   "HT2": 9,
+  "HT3": 2,
+  "HT5": 1,
   "HT4": 1,
-  "HT3": 1,
   "PT3": 1,
   "HT8b": 6,
   "HT9": 1
  },
  "je_plan": {
-  "basel": 24,
+  "basel": 26,
   "bern": 10,
   "region": 12,
   "region_killwangen": 3,
@@ -39,7 +40,7 @@
    "x": 1790.3,
    "y": 309.2,
    "status": "offen",
-   "nr": 55
+   "nr": 57
   },
   {
    "schluessel": "bern:GE:409:278",
@@ -50,7 +51,7 @@
    "x": 409.2,
    "y": 278.0,
    "status": "offen",
-   "nr": 56
+   "nr": 58
   },
   {
    "schluessel": "bern:GE:470:302",
@@ -61,7 +62,7 @@
    "x": 469.5,
    "y": 302.0,
    "status": "offen",
-   "nr": 57
+   "nr": 59
   },
   {
    "schluessel": "region:GE:-1087:451",
@@ -72,7 +73,7 @@
    "x": -1087.0,
    "y": 450.7,
    "status": "offen",
-   "nr": 58
+   "nr": 60
   },
   {
    "schluessel": "region_killwangen:GE:832:678",
@@ -83,7 +84,7 @@
    "x": 831.5,
    "y": 677.7,
    "status": "offen",
-   "nr": 59
+   "nr": 61
   },
   {
    "schluessel": "region_ne:GE:4018:-2951",
@@ -94,7 +95,7 @@
    "x": 4018.1,
    "y": -2951.1,
    "status": "offen",
-   "nr": 60
+   "nr": 62
   },
   {
    "schluessel": "region_ne:GE:4038:-2986",
@@ -105,7 +106,7 @@
    "x": 4038.3,
    "y": -2986.1,
    "status": "offen",
-   "nr": 62
+   "nr": 64
   },
   {
    "schluessel": "region_ne:GE:4035:-2941",
@@ -116,7 +117,7 @@
    "x": 4035.4,
    "y": -2941.1,
    "status": "offen",
-   "nr": 61
+   "nr": 63
   },
   {
    "schluessel": "region_ne:GE:4056:-2976",
@@ -127,7 +128,7 @@
    "x": 4055.6,
    "y": -2976.1,
    "status": "offen",
-   "nr": 63
+   "nr": 65
   },
   {
    "schluessel": "region_ne:HT7:4032:-2966",
@@ -167,19 +168,6 @@
    "nr": 3
   },
   {
-   "schluessel": "basel:GS:658:573",
-   "plan": "basel",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 137354593 – kein gemeinsamer Knoten, gleiche Ebene",
-   "x": 658.4,
-   "y": 573.0,
-   "weichen": null,
-   "quelle": "IDs",
-   "status": "offen",
-   "nr": 4
-  },
-  {
    "schluessel": "basel:GS:460:573",
    "plan": "basel",
    "regel": "GS",
@@ -191,6 +179,19 @@
    "quelle": "IDs",
    "status": "offen",
    "nr": 2
+  },
+  {
+   "schluessel": "basel:GS:658:573",
+   "plan": "basel",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 137354587 × 137354593 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 658.4,
+   "y": 573.0,
+   "weichen": null,
+   "quelle": "IDs",
+   "status": "offen",
+   "nr": 4
   },
   {
    "schluessel": "basel:GS:396:680",
@@ -501,6 +502,22 @@
    "nr": 43
   },
   {
+   "schluessel": "basel:HT3:2042:309",
+   "plan": "basel",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 380726876 hängt im Plan an Weiche 1181348510, in OSM an 1900400034",
+   "x": 2041.5,
+   "y": 309.2,
+   "ways": [
+    380726876,
+    380726877
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 48
+  },
+  {
    "schluessel": "basel:HT2:1099:382",
    "plan": "basel",
    "regel": "HT2",
@@ -533,22 +550,6 @@
    "nr": 45
   },
   {
-   "schluessel": "basel:HT2:934:533",
-   "plan": "basel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 179690531 × 638286113 (in OSM erst über 123 m verbunden)",
-   "x": 934.1,
-   "y": 533.1,
-   "ways": [
-    179690531,
-    638286113
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 44
-  },
-  {
    "schluessel": "basel:HT2:2111:381",
    "plan": "basel",
    "regel": "HT2",
@@ -563,6 +564,38 @@
    "quelle": "id_topologie",
    "status": "offen",
    "nr": 47
+  },
+  {
+   "schluessel": "basel:HT5:1739:404",
+   "plan": "basel",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 299179118: im Plan führt Way 235199973 auf Way 179634230 weiter, in OSM ist der Weichenanfang Way 899275861",
+   "x": 1739.2,
+   "y": 404.0,
+   "ways": [
+    179634230,
+    235199973
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 49
+  },
+  {
+   "schluessel": "basel:HT2:934:533",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 179690531 × 638286113 (in OSM erst über 123 m verbunden)",
+   "x": 934.1,
+   "y": 533.1,
+   "ways": [
+    179690531,
+    638286113
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 44
   },
   {
    "schluessel": "bern:GGk:1271:134",
@@ -604,7 +637,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 48
+   "nr": 50
   },
   {
    "schluessel": "bern:HT2:807:132",
@@ -620,7 +653,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 49
+   "nr": 51
   },
   {
    "schluessel": "bern:HT2:824:206",
@@ -636,7 +669,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 50
+   "nr": 52
   },
   {
    "schluessel": "region:GGk:-3071:579",
@@ -665,7 +698,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 51
+   "nr": 53
   },
   {
    "schluessel": "region_killwangen:GGk:491:69",
@@ -707,7 +740,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 53
+   "nr": 55
   },
   {
    "schluessel": "region_ne:HT2:2584:-2084",
@@ -724,7 +757,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 52
+   "nr": 54
   },
   {
    "schluessel": "region_ne:PT3:2648:-2175",
@@ -736,7 +769,7 @@
    "y": -2174.8,
    "quelle": "portale",
    "status": "offen",
-   "nr": 64
+   "nr": 66
   },
   {
    "schluessel": "region:HT8a:631898919",
@@ -995,7 +1028,7 @@
    "pin": "e065",
    "status": "ausnahme",
    "ausnahme": "Olten: Pfeil 864/302 statt der drei Abstellgleise Gl. 60–62 (50062930, 50062929, 313260121); neben Handlinien mit festen Ebenen bleibt der Pfeil (REGELN 3.6), bis die Handlinien dort weg sind",
-   "nr": 54
+   "nr": 56
   }
  ]
 }
