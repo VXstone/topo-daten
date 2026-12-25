@@ -118,13 +118,13 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 371.2/266.0: Treppe, Versatz 27.7 px
   - 305.5/218.0: Treppe, Versatz 83.2 px
 - **region** GT: 6 → 7
-  - 1517.8/718.1: Treppe, Versatz 23.3 px
+  - 1517.7/718.1: Treppe, Versatz 23.3 px
   - 1765.7/-180.4: Treppe, Versatz 69.8 px
   - 1780.8/113.4: Treppe, Versatz 11.6 px
   - 1710.2/158.2: Treppe, Versatz 34.9 px
   - 1720.3/-25.6: Treppe, Versatz 11.6 px
-  - 3092.5/-170.6: Treppe, Versatz 82.1 px
-  - 3098.3/-160.6: Treppe, Versatz 82.1 px
+  - 3092.4/-170.6: Treppe, Versatz 82.1 px
+  - 3098.2/-160.6: Treppe, Versatz 82.1 px
 - **region_killwangen** GS: 0 → 2
   - 526.2/284.0: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
   - -1125.2/684.2: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung

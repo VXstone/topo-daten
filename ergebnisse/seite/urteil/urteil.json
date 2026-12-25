@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 58 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 4 (SP1 aarau, SP1 region, SP1 region_ne, SP3 olten)",
+ "zusammenfassung": "Topologie offen 58 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 15 (SP1 aarau, SP1 bern, SP1 mob__montreux, SP1 mob__zweisimmen, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 solothurn, SP1 szu__zurich_giesshubel, SP1 vereina__klosters_platz, SP1 vereina__sagliains, SP3 olten)",
  "seit": "169d119d",
  "geeicht": [
   "GE",
@@ -55,30 +55,30 @@
  "plan_geaendert": {
   "aarau": true,
   "basel": false,
-  "bern": false,
+  "bern": true,
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": false,
-  "mob__zweisimmen": false,
+  "mob__montreux": true,
+  "mob__zweisimmen": true,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_killwangen": false,
-  "region_mob": false,
+  "region_killwangen": true,
+  "region_mob": true,
   "region_ne": true,
-  "region_szu": false,
-  "region_vereina": false,
+  "region_szu": true,
+  "region_vereina": true,
   "rothrist": false,
-  "solothurn": false,
-  "szu__zurich_giesshubel": false,
+  "solothurn": true,
+  "szu__zurich_giesshubel": true,
   "thun": false,
-  "vereina__klosters_platz": false,
-  "vereina__sagliains": false,
+  "vereina__klosters_platz": true,
+  "vereina__sagliains": true,
   "zofingen": false
  },
  "messlatte": [],
@@ -95,12 +95,67 @@
   },
   {
    "sperre": "SP1",
+   "plan": "bern",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "mob__montreux",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "mob__zweisimmen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
    "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_mob",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region_ne",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_szu",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_vereina",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "solothurn",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "szu__zurich_giesshubel",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "vereina__klosters_platz",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "vereina__sagliains",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
