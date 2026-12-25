@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333
+Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 334
 
 ## Schalter ohne Regel
 
@@ -137,6 +137,7 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parame
 | twann@ne | 2 | 2 |
 | daniken@olten | 0 | 2 |
 | schonenwerd@olten | 0 | 2 |
+| zurich_giesshubel@szu | 0 | 1 |
 | zurich_selnau@szu | 0 | 1 |
 | auvernier@ne | 1 | 1 |
 | bevaix@ne | 0 | 1 |

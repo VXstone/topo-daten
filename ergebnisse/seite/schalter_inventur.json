@@ -595,6 +595,12 @@
    "datei": "bahnhoefe/neuchatel_vauseyon/neuchatel_vauseyon_override.json"
   },
   {
+   "plan": "zurich_giesshubel@szu",
+   "schalter": "d_lim",
+   "wert": 180,
+   "datei": "regionen/szu/zurich_giesshubel_override.json"
+  },
+  {
    "plan": "avenches@ne",
    "schalter": "s_max_fix",
    "wert": 3680,
@@ -868,6 +874,7 @@
   "neuchatel@repo": 21,
   "neuchatel_vauseyon@repo": 3,
   "solothurn@repo": 2,
+  "zurich_giesshubel@szu": 1,
   "zurich_selnau@szu": 1,
   "auvernier@ne": 1,
   "avenches@ne": 4,
@@ -952,7 +959,7 @@
   "hauptgleis": 1,
   "topologie": 2,
   "osm": 0,
-  "schalter_je_ort": 0
+  "schalter_je_ort": 1
  },
  "handlinien_gezeichnet": {
   "ins": 2,

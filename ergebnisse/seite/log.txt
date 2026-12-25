@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 132 nur im Regionalplan
 kappen (REGELN 1.6): 38 Enden ausgerichtet, 14 Enden gekürzt
-index.html 4003 KB, 33 Pläne
+index.html 4004 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 14/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,31 +62,20 @@ Hinweis-Abdeckung: 14/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.6  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4009 KB, 34 Pläne
+index.html 4013 KB, 34 Pläne
 Topologie-Inventur: offen 51 (Kreuzungen 23, Gleis auf Gleis 5, Weichen-Orte 0, Fahrwege wie OSM 13, lose Enden 9, Portale 1, Perrons 0), Ausnahmen 2
-index.html 4026 KB, 35 Pläne
+index.html 4029 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                     16 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: schlechter?; G2 28→30, GP 2→3, T7 18→17 (Wunsch-Summe -8)
-region_ne                    veröffentlicht                     26 Stellen  falsch: 6 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 32→38, G5 0→1, G6 5→4, GG 11→10, GP 0→1
-region_mob                   veröffentlicht                      6 Stellen  Fehler? Topologie  G2 15→17, G6 0→1, GG 6→8, GP 3→0, GS 1→2, W53 4→3 (Wunsch-Summe -6)
-region_vereina               veröffentlicht                     29 Stellen  Fehler? Topologie  GG 3→4, W53 1→2 (Wunsch-Summe +6)
-region_killwangen            veröffentlicht                      3 Stellen  Topologie offen: 3  Zahlen: gleichwertig
-basel                        veröffentlicht                      1 Stellen  falsch: 2 neue Topologie-Zeile(n)  Zahlen: gleichwertig
-bern                         veröffentlicht                      1 Stellen  Topologie offen: 10  Zahlen: gleichwertig
-thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
+thun                         Archivbeginn (Abnahme 2026-10-15)    2 Stellen  vermutlich besser  G2 6→5, G6 2→1, GE 2→0
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
-rothrist                     Archivbeginn (Abnahme 2026-10-29)    1 Stellen  gleichwertig  
-zofingen                     bestätigt 2026-11-08               10 Stellen  gleichwertig  
-solothurn                    veröffentlicht                     17 Stellen  Fehler? Topologie  G2 4→3, GG 3→4, GQ 1→0, VB2 7→8, VD1 4→5, W56 1→0 (Wunsch-Summe -3)
+rothrist                     Archivbeginn (Abnahme 2026-10-29)    0 Stellen  gleichwertig  
+zofingen                     bestätigt 2026-11-08                9 Stellen  gleichwertig  
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  schlechter?  T7 1→2 (Wunsch-Summe +8)
 kerzers                      bestätigt 2026-11-07                2 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-mob__montreux                veröffentlicht                     39 Stellen  Fehler? Topologie  G2 4→6, GP 3→0, VB2 0→1
-mob__zweisimmen              veröffentlicht                     16 Stellen  Fehler? Topologie  G6 0→1, GG 6→7, T7 2→1, VA1 2→1, VA2 1→0, VB1 2→6, VD1 7→9, W53 0→1 (Wunsch-Summe -2)
-vereina__sagliains           veröffentlicht                      1 Stellen  gleichwertig  
-Regression: 31 Pläne, 19 geändert {'falsch': 3, 'Fehler? Topologie': 5, 'Topologie offen': 2, 'vermutlich besser': 3, 'gleichwertig': 5, 'schlechter?': 1}
+Regression: 31 Pläne, 7 geändert {'vermutlich besser': 3, 'gleichwertig': 3, 'schlechter?': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
-Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333
+Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 334
