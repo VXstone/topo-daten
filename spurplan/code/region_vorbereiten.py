@@ -266,6 +266,18 @@ for h_, ms_ in MIT.items():
     if len(ms_) > 1: print(f"  Knotenplan {h_}: " + " · ".join(b["tags"]["name"] for b in ms_))
 BPIDS = {b["id"] for b in alle_bp}
 out_n = [e for e in nodes if e["id"] in used and e.get("tags", {}).get("railway") not in BP_TYP] + betr
+# Anschlussanlage eines anderen Betreibers (25.12.2026, Reste RG1, Hägendorf – Egerkingen, Selzach; REGELN 4.7): endet ein übernommenes
+# Nebengleis an einer Weiche, hinter der in den vollständigen Daten nur Nebengleise weitergehen, gehört das Gleis trotzdem an die
+# Strecke; netz_lage.py zeichnet es mit Pfeil. Geht an der Weiche in den vollständigen Daten gar nichts weiter, ist es ein Gleisende («ende»). Geht dort eine Strecke weiter (Selnau 110588719), bleibt es wie bisher.
+_kid = {w["id"] for w in out_w}
+_deg_o = collections.Counter(n for w in out_w if w["tags"].get("railway") == "rail" for n in w["nodes"])
+_end_o = {n for w in out_w if w["tags"].get("railway") == "rail" and w["tags"].get("service") for n in (w["nodes"][0], w["nodes"][-1]) if _deg_o[n] == 1}
+_weiter = collections.defaultdict(list)
+for e in D:
+    if e["type"] == "way" and e["id"] not in _kid and e.get("tags", {}).get("railway") in SCHMAL | {"rail"}:
+        for n in _end_o & set(e.get("nodes", [])): _weiter[n].append(bool(e["tags"].get("service")))
+out_n = [dict(e, tags=dict(e["tags"], anschluss="weiter" if _weiter.get(e["id"]) else "ende")) if e["id"] in _end_o
+         and e.get("tags", {}).get("railway") == "switch" and all(_weiter.get(e["id"], [])) else e for e in out_n]
 json.dump({"elements": out_n + out_w}, open(os.path.join(OUT, "region.json"), "w"))
 # Rohausschnitt (alle Elemente im Rahmen, alle Tags) für lokale Fehlersuche: region_lauf.py --daten roh.json.gz
 with gzip.open(os.path.join(OUT, "roh.json.gz"), "wt") as f_: json.dump({"elements": [e for e in D if (e["type"] == "node" and inbox(e)) or (e["type"] == "way" and "geometry" in e and any(inbox(g) for g in e["geometry"]))]}, f_)
@@ -280,8 +292,14 @@ def _radius(st):
 _HGL = {n_ for w in out_w if w["tags"].get("usage") == "main" and not w["tags"].get("service") for n_ in w["nodes"]}
 _spwk = collections.Counter(n_ for w in out_w if w["tags"].get("service") == "crossover" for n_ in (w["nodes"][0], w["nodes"][-1]))
 _SPWK = {n_ for n_, k_ in _spwk.items() if k_ > 1}      # Spurwechsel aus mehreren Stücken (Luterbach 251213820 + 251213823)
-_SPW = [[xy(g) for g in w["geometry"]] for w in out_w if w["tags"].get("railway") == "rail" and w["tags"].get("service") == "crossover"
-        and w["nodes"][0] in _HGL | _SPWK and w["nodes"][-1] in _HGL | _SPWK and {w["nodes"][0], w["nodes"][-1]} & _HGL]
+_spww = [w for w in out_w if w["tags"].get("railway") == "rail" and w["tags"].get("service") == "crossover"
+         and w["nodes"][0] in _HGL | _SPWK and w["nodes"][-1] in _HGL | _SPWK and {w["nodes"][0], w["nodes"][-1]} & _HGL]
+_SPW = []          # Punkte je Spurwechsel, mehrere Stücke hintereinander zählen zusammen (sonst reicht der Ausschnitt nur bis kurz hinter das innere)
+while _spww:
+    k_ = [_spww.pop(0)]
+    while (m_ := next((w for w in _spww if {w["nodes"][0], w["nodes"][-1]} & _SPWK & {n_ for v in k_ for n_ in (v["nodes"][0], v["nodes"][-1])}), None)):
+        k_.append(m_); _spww.remove(m_)
+    _SPW.append([xy(g) for w in k_ for g in w["geometry"]])
 _radius_fest = _radius
 def _radius(st):
     R, c = _radius_fest(st), xy(st)

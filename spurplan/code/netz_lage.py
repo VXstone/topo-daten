@@ -447,8 +447,61 @@ else:
               open(LAGE_F, "w"), ensure_ascii=False, indent=1)
     print("Lagedatei angelegt:", LAGE_F)
 def off(e, n): return anchor[(id(e), n)]["off"] if (id(e), n) in anchor else np.zeros(2)
+def _fenster_xy(xy):
+    """Planfenster aller Bahnhofpläne der Region (<bahnhof>_fenster.json: Achse + d_lim) als eine Fläche, None ohne Fenster"""
+    from shapely.geometry import LineString as _L
+    from shapely.ops import unary_union as _uu
+    fen = []
+    for n in MAJOR:
+        q = (nodes[n].get("inset") or "").replace("_regional", "") + "_fenster.json"
+        if nodes[n].get("inset") and os.path.exists(q):
+            F = json.load(open(q))
+            if len(F["achse"]) > 1: fen.append(_L([xy(a, b) for a, b in F["achse"]]).buffer(F["d_lim"], cap_style=2))
+    return _uu(fen) if fen else None
+ANLAGE_PX = 45.0          # kleinster Abstand zweier Anlagen (Spurwechsel, Anschluss) der freien Strecke, REGELN 4.7
+def _neben_platz():
+    """REGELN 4.7 (25.12.2026, Reste RG1, Hägendorf – Egerkingen): Platz für Spurwechsel und Anschlüsse der freien Strecke. Zählt je
+    Strecke die Anlagen aus Nebengleisen, deren Weichen an ihren Gleisen und ausserhalb der Planfenster liegen; je Anlage 46 px,
+    sonst lägen sie übereinander oder fielen weg. Die Lage (lage_auto need/place) nimmt das als kleinsten Abstand."""
+    from shapely.geometry import LineString as _L, MultiLineString as _ML, Point as _P0
+    f_ = L0.get("osm", "region.json")
+    if not os.path.exists(f_): return
+    el = json.load(open(f_))["elements"]; W = {w["id"]: w for w in el if w["type"] == "way" and w.get("tags", {}).get("railway") in ("rail", "narrow_gauge") and len(w.get("nodes", [])) > 1}
+    alle = [g for e in el if e["type"] == "way" for g in e["geometry"]]
+    la0, lo0 = ((min(g[k] for g in alle) + max(g[k] for g in alle)) / 2 for k in ("lat", "lon"))
+    kx = 111320 * math.cos(math.radians(la0)); ov = L0.get("osm_versatz", [0, 0])
+    xy = lambda la, lo: ((lo - lo0) * kx - ov[0], (la - la0) * 110540 - ov[1])
+    P = {n: xy(g["lat"], g["lon"]) for w in W.values() for n, g in zip(w["nodes"], w["geometry"])}
+    fen = _fenster_xy(xy)
+    if fen is None: return
+    weiche = {e["id"] for e in el if e["type"] == "node" and e.get("tags", {}).get("railway") == "switch"}
+    inc = collections.defaultdict(set)
+    for w in W.values():
+        for n in w["nodes"]: inc[n].add(w["id"])
+    svc = {i for i, w in W.items() if w["tags"].get("service")}; gruppe = {}
+    for i in sorted(svc):
+        if i in gruppe: continue
+        todo = [i]
+        while todo:
+            x = todo.pop()
+            if x in gruppe: continue
+            gruppe[x] = i; todo += [y for n in W[x]["nodes"] for y in inc[n] if y in svc and y not in gruppe]
+    # Anlagen, die an einer Weiche ohne Fortsetzung enden, zeichnet die Strecke nicht («unsicher», _nebengleise): kein Platz nötig
+    anw = {e["id"] for e in el if e["type"] == "node" and e.get("tags", {}).get("anschluss")}
+    offen = {gruppe[i] for i in svc for n in (W[i]["nodes"][0], W[i]["nodes"][-1]) if n in weiche and n not in anw and len(inc[n]) == 1}
+    for r in routes:
+        if "exit" in (nodes[r["a"]]["kind"], nodes[r["b"]]["kind"]): continue
+        G_ = _ML([[tuple(p) for p in e["geom"]] for e in r["edges"] if len(e.get("geom") or []) > 1])
+        rf = {f for e in r["edges"] for f in e["refs"] if f}
+        haupt = {i for i, w in W.items() if i not in svc and not (rf and w["tags"].get("ref") and not rf & set(re.split(r"[;,/ ]+", w["tags"]["ref"])))
+                 and G_.distance(_L([P[n] for n in w["nodes"]])) < 15}
+        frei = {n for i in haupt for n in W[i]["nodes"] if n in weiche and G_.distance(_P0(P[n])) < 40 and not fen.contains(_P0(P[n]))}
+        k_ = len({gruppe[y] for n in frei for y in inc[n] if y in svc} - offen)
+        if k_ > 1: r["edges"][0]["neben_platz"] = (ANLAGE_PX + 1) * (k_ + 1)
+        if k_ > 1: print("  Platz für Anlagen der freien Strecke:", nodes[r["a"]]["name"], nodes[r["b"]]["name"], k_)
 if AUTO:
     import lage_auto
+    _neben_platz()
     _fix = {i: ROT[i] for i in ROT if nodes[i]["name"] in OVR_LAGE.get("drehung", {})}
     for (eid, i), a_ in anchor.items():          # Anker zurück in Kastenlage (ungedreht), lage_auto dreht selbst
         r_ = _fix.get(i, 0)
@@ -1448,6 +1501,7 @@ if os.path.exists(_OSM_F):
     # freie Strecke nicht nochmals (Neuchâtel–Vauseyon: Spurwechsel im Plan Vauseyon und auf der Strecke, Hinweis u8yd)
     import topologie_orte as _TO
     _SWN = {e["id"] for e in _D if e["type"] == "node" and e.get("tags", {}).get("railway") == "switch"}
+    _ANW = {e["id"]: e["tags"]["anschluss"] for e in _D if e["type"] == "node" and e.get("tags", {}).get("anschluss")}   # region_vorbereiten.py: «weiter»/«ende»
     _OWN = set(_TO.alle_plan_weichen(".", sorted({nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")}),
                                      _TO.inzidenz([w_ for w_ in _D if w_["type"] == "way"]), _SWN,
                                      ways=[w_ for w_ in _D if w_["type"] == "way"]))
@@ -1465,6 +1519,43 @@ if os.path.exists(_OSM_F):
     _RPT = {id(r): _route_poly(r) for r in routes}
     from shapely.geometry import LineString as _LSg, Point as _Ptg
     _RL = {k_: _LSg(v_) for k_, v_ in _RP.items() if len(v_) > 1}
+    _FEN0 = _fenster_xy(_xy); _SPR = {}
+    def _spreizung(r, linie):
+        """Anlagen der freien Strecke, die im Plan dichter als ANLAGE_PX lägen, rücken in OSM-Reihenfolge auseinander (REGELN 4.7,
+        25.12.2026, Hägendorf – Egerkingen: drei Spurwechsel und drei Anschlüsse, fünf davon auf 400 m). Gibt zwei Listen: Lage in m
+        längs der Strecke nach OSM und gedehnt; reicht der Abstand schon, sind sie gleich."""
+        if id(r) in _SPR: return _SPR[id(r)]
+        G = _LSg(_RPT[id(r)]); L = G.length; _SPR[id(r)] = ([0.0, L], [0.0, L])
+        frei = [s_ for s_ in np.arange(0, L, 10.0) if _FEN0 is None or not _FEN0.contains(G.interpolate(s_))]
+        if len(frei) < 3: return _SPR[id(r)]
+        sA, sB = min(frei), max(frei); W = {w_["id"]: w_ for w_ in _R}
+        rf = {f_ for e_ in r["edges"] for f_ in e_["refs"] if f_}
+        haupt = {w_["id"] for w_ in _main if len(w_["nodes"]) > 1 and not (rf and w_["tags"].get("ref") and not rf & set(re.split(r"[;,/ ]+", w_["tags"]["ref"])))
+                 and _LSg([_P[n_] for n_ in w_["nodes"]]).distance(G) < 15}
+        hn = {n_ for i_ in haupt for n_ in W[i_]["nodes"] if n_ in _SWN and G.distance(_Ptg(_P[n_])) < 40 and not _FEN0.contains(_Ptg(_P[n_]))} if _FEN0 is not None else set()
+        ges = set(); mitte = []
+        for n0 in sorted(hn):
+            for w0 in sorted(_inc_R[n0]):
+                if w0 in ges or not W[w0]["tags"].get("service"): continue
+                c_, todo = set(), [w0]
+                while todo:
+                    x_ = todo.pop()
+                    if x_ in c_: continue
+                    c_.add(x_); todo += [y_ for n_ in W[x_]["nodes"] for y_ in _inc_R[n_] if W[y_]["tags"].get("service") and y_ not in c_]
+                ges |= c_
+                if any(n_ in _SWN and n_ not in _ANW and _inc_R[n_] == {x_} for x_ in c_ for n_ in (W[x_]["nodes"][0], W[x_]["nodes"][-1])): continue     # «unsicher», nicht gezeichnet
+                mitte.append(float(np.mean([G.project(_Ptg(_P[n_])) for n_ in {n_ for x_ in c_ for n_ in W[x_]["nodes"]} & hn])))
+        mitte = sorted(m_ for m_ in mitte if sA < m_ < sB)
+        px = float(np.sum(np.hypot(*np.diff(np.asarray(linie, float), axis=0).T))) or 1
+        ab = min(ANLAGE_PX, 0.95 * px / (len(mitte) + 1)) * (sB - sA) / px
+        if len(mitte) < 2 or min(np.diff(mitte)) >= ab: _SPR[id(r)] = ([sA, sB], [sA, sB]); return _SPR[id(r)]
+        z_ = list(mitte)
+        for _ in range(400):
+            z_[0] = max(z_[0], sA + 0.6 * ab); z_[-1] = min(z_[-1], sB - 0.6 * ab)
+            for k_ in range(len(z_) - 1):
+                d_ = ab - (z_[k_ + 1] - z_[k_])
+                if d_ > 0: z_[k_] -= d_ / 2; z_[k_ + 1] += d_ / 2
+        _SPR[id(r)] = ([sA] + mitte + [sB], [sA] + z_ + [sB]); return _SPR[id(r)]
     for w_ in _R:
         t_ = w_["tags"]
         if w_["id"] in _drawn or (t_.get("usage") == "main" and not t_.get("service")): continue
@@ -1867,6 +1958,9 @@ for r in routes:
             _ok = next((q for q in sorted(np.arange(_mg, 1 - _mg, 0.004), key=lambda q: abs(q - tt)) if _good(q)), None)
             if _ok is None: continue
             tt = _ok
+        _spv, _spn = _spreizung(r, Li)
+        if len(_spv) > 2 and _spv[0] < xo["t"] * _RL[id(r)].length < _spv[-1]:          # mehrere Anlagen dicht beieinander: gemeinsam gespreizt (REGELN 4.7)
+            tt = (float(np.interp(xo["t"] * _RL[id(r)].length, _spv, _spn)) - _spv[0]) / (_spv[-1] - _spv[0])
         _used = XO_T.setdefault(id(r), [])
         _Lp = np.sum(np.hypot(*np.diff(np.asarray(Li, float), axis=0).T)) or 1
         _gap = (TG / TAN60 + 18) / _Lp
@@ -2549,19 +2643,11 @@ def _abgang_kreuzungen():
 _abgang_kreuzungen()
 # Planfenster der Spurpläne und Nebengleise/Spurwechsel auf der freien Strecke (17.10., Hinweis "zwischen Stuhl und Bank":
 # Schafis, Serrières–Neuchâtel, Olten–Dulliken). Fenster: spurplan_schema.py mit SPUR_FENSTER=1 -> <bahnhof>_fenster.json
-FEN_U = None; NEBEN_DONE = set(); NEBEN_N = [0]
+_NB_GEZ = []; FEN_U = None; NEBEN_DONE = set(); NEBEN_N = [0]
 if "_R" in globals():
     from shapely.geometry import LineString as _L5, Point as _P5
     from shapely.ops import unary_union as _uu5
-    _fen = []
-    for n_ in MAJOR:
-        k_ = nodes[n_].get("inset")
-        if not k_: continue
-        f_ = k_.replace("_regional", "") + "_fenster.json"
-        if os.path.exists(f_):
-            F_ = json.load(open(f_))
-            if len(F_["achse"]) > 1: _fen.append(_L5([_xy(a, b) for a, b in F_["achse"]]).buffer(F_["d_lim"], cap_style=2))
-    if _fen: FEN_U = _uu5(_fen)
+    FEN_U = _fenster_xy(_xy)
 def in_plan(p):
     return FEN_U is not None and FEN_U.contains(p)
 def _spur(w_):
@@ -2574,6 +2660,11 @@ def _nebengleise():
     wl = {w_["id"]: _L5([_P[n_] for n_ in w_["nodes"]]) for w_ in _R if len(w_["nodes"]) > 1}
     wby = {w_["id"]: w_ for w_ in _R}
     rl_by = {id(r_): (L_, c_, w_) for r_, L_, c_, w_ in RLINES}
+    # Linie, die der Regionalplan nicht zeigt (25.12.2026, Reste RG1, Biel: die 266 zweigt von der 260 Richtung Lyss in den Rangierbahnhof
+    # ab): ihre Weiche steht als kurzer Anschluss mit Pfeil an der Strecke (REGELN 4.7), sonst fehlte sie im Plan (HT8b)
+    _ref_gez = {f_ for r_ in routes for e_ in r_["edges"] for f_ in e_["refs"] if f_}
+    _andere = {w_["id"] for w_ in _R if not w_["tags"].get("service") and w_["tags"].get("ref") and w_["tags"].get("railway") == "rail"
+               and not _ref_gez & set(re.split(r"[;,/ ]+", w_["tags"]["ref"]))}
     for r in routes:
         _CUR[0] = r
         gp = _RPT.get(id(r))
@@ -2615,9 +2706,16 @@ def _nebengleise():
         # Komponenten aus Nebengleisen (service), die an Hauptgleise dieser Strecke anschliessen
         svc = [w_ for w_ in _R if w_["tags"].get("service") and w_["id"] not in NEBEN_DONE and wl.get(w_["id"]) is not None
                and wl[w_["id"]].distance(G) < 120 and (_sp is None or _spur(w_) & _sp)]
+        _mref = {n_ for w_ in mains if _rf & set(re.split(r"[;,/ ]+", w_["tags"].get("ref", ""))) for n_ in w_["nodes"]}      # Gleise mit Liniennummer
+        _aw = {w_["id"] for w_ in _R if w_["id"] in _andere and w_["id"] not in NEBEN_DONE and w_["id"] in wl and (_sp is None or _spur(w_) & _sp)
+               and any(n_ in _SWN and n_ in _mref and not in_plan(_P5(_P[n_])) for n_ in (w_["nodes"][0], w_["nodes"][-1]))}
+        while (_nx := {y_ for x_ in _aw for n_ in wby[x_]["nodes"] for y_ in _inc_R.get(n_, ()) if y_ in _andere and y_ in wl and not _OWN & set(wby[y_]["nodes"])} - _aw - NEBEN_DONE): _aw |= _nx      # ganze Linie, der Pfeil steht für sie
+        svc += [wby[y_] for y_ in sorted(_aw)]
         adj = collections.defaultdict(set)
         for w_ in svc:
             for n_ in w_["nodes"]: adj[n_].add(w_["id"])
+        _von, _nach = _spreizung(r, lines[0])
+        def _sp_(s_): return float(np.interp(s_, _von, _nach)) if sA < s_ < sB else s_
         seen = set()
         for w0 in svc:
             if w0["id"] in seen: continue
@@ -2640,7 +2738,7 @@ def _nebengleise():
             att = [n_ for x_ in comp for n_ in wby[x_]["nodes"] if n_ in main_n]
             # TG1 (16.12.2026, Zweisimmen–Oeschseite): auch eine Weiche an einem Hauptgleis gleicher Spur, das nicht als Gleis
             # dieser Strecke erkannt ist (Ausweichgleis neben dem Streckengleis) – sonst wird die Schleife zum Stumpen
-            for x_ in comp:
+            for x_ in comp - _andere:
                 for n_ in wby[x_]["nodes"]:
                     if n_ not in main_n and n_ in _SWN and any((_sp is None or _spur(wby[y_]) & _sp) and not _fremd(wby[y_]) for y_ in _thru.get(n_, ())):
                         main_n[n_] = min(y_ for y_ in _thru[n_] if (_sp is None or _spur(wby[y_]) & _sp) and not _fremd(wby[y_])); att.append(n_)
@@ -2651,7 +2749,8 @@ def _nebengleise():
             # (Les Deurres 49801712: auf Serrières–Vauseyon weit weg, die Nachbarstrecke Les Deurres–Vauseyon zeichnet ihn)
             if any(G.distance(_P5(_P[n_])) > 40 for n_ in att if n_ in _P): continue      # die Nachbarstrecke zeichnet sie, sonst keine
             _deg = collections.Counter(n_ for x_ in comp for n_ in (wby[x_]["nodes"][0], wby[x_]["nodes"][-1]))
-            if any(c_ == 1 and n_ in _SWN and n_ not in main_n and not (_inc_R.get(n_, set()) - comp) for n_, c_ in _deg.items()):
+            _mitt = {n_ for x_ in comp for n_ in wby[x_]["nodes"][1:-1]}          # Weiche mitten in einem anderen Gleis der Anlage: kein Ende
+            if any(c_ == 1 and n_ in _SWN and n_ not in _mitt and n_ not in main_n and n_ not in _ANW and not (_inc_R.get(n_, set()) - comp) for n_, c_ in _deg.items()):
                 NEBEN_DONE.update(comp); _zfs("unsicher", comp, r); continue
             if not att: continue
             # läuft die Anlage in ein Gleis weiter, das ein Bahnhofplan als Pfeil zeichnet, ist sie kein Stumpen (Biel 697/698): nicht
@@ -2666,15 +2765,24 @@ def _nebengleise():
             if all((G.project(_P5(_P[n_])) <= 1.0 or G.project(_P5(_P[n_])) >= L - 1.0) and G.distance(_P5(_P[n_])) > 8 for n_ in att):
                 continue
             s_att = sorted({round(G.project(_P5(_P[n_])), 1) for n_ in att})
-            s_all = [min(max(G.project(_P5(q_)), sA), sB) for q_ in pts_all if not in_plan(_P5(q_))] or [G.project(_P5(_P[att[0]]))]
+            s_all = [_sp_(min(max(G.project(_P5(q_)), sA), sB)) for q_ in pts_all if not in_plan(_P5(q_))] or [_sp_(G.project(_P5(_P[att[0]])))]
             NEBEN_DONE.update(comp)
             tracks_att = {main_n[n_] for n_ in att}
+            # Verbindung zu einem Gleis ohne Liniennummer, das der Plan auf dieser Strecke nicht zeigt (25.12.2026, Biel – Biel Mett 1519295721:
+            # Gleis B1 in den Rangierbahnhof): kein Spurwechsel, sondern Anschluss mit Pfeil am gezeichneten Gleis (REGELN 4.7)
+            _weg = False
+            if len(tracks_att) == 2 and len(lines) > 2:
+                _mit = [n_ for n_ in att if n_ in _mref]
+                _sm = G.project(_P5(_P[_mit[0]])) if _mit else 0; _pm = G.interpolate(_sm)
+                _nr = [w_ for w_ in mains if wl[w_["id"]].distance(_pm) < 8 + 5 * len(lines)]
+                _weg = len(set(_mit)) == 1 and sum(_mit[0] in w_["nodes"] or bool(_rf & set(re.split(r"[;,/ ]+", w_["tags"].get("ref", "")))) for w_ in _nr) >= 1
+                if _weg: att = _mit; tracks_att = {main_n[_mit[0]]}
             if os.environ.get("NBDBG"): print("NB", nodes[r["a"]]["name"], nodes[r["b"]]["name"], sorted(comp), tracks_att, round(min(s_all)), round(max(s_all)), round(sA), round(sB))
             # Spurwechsel: kurze Verbindung zwischen zwei verschiedenen Hauptgleisen
             if len(tracks_att) >= 2 and len(lines) >= 2 and max(s_all) - min(s_all) < 400:
                 sides = sorted(((geo_side(_P[n_], G.project(_P5(_P[n_]))), G.project(_P5(_P[n_])), main_n[n_]) for n_ in att))
                 (_, s_r, w_r), (_, s_l, w_l) = sides[0], sides[-1]          # rechtes / linkes Gleis (Karte)
-                tm = (np.mean([s_l, s_r]) - sA) / ((sB - sA) or 1)
+                tm = (_sp_(np.mean([s_l, s_r])) - sA) / ((sB - sA) or 1)
                 if not 0.03 < tm < 0.97: continue
                 # Rang der beiden Gleise unter den OSM-Hauptgleisen an dieser Stelle (von rechts nach links)
                 sm_ = float(np.mean([s_l, s_r])); pm_ = G.interpolate(sm_)
@@ -2735,8 +2843,10 @@ def _nebengleise():
                 p_, d_ = _at(Lo, t_); n_ = np.array([d_[1], -d_[0]]) * sd
                 if float(n_ @ nv) < 0: n_ = -n_          # Lo gegenläufig zu lines[0] (Ligerz 20.10.: Stummel quer über das Nachbargleis)
                 return p_ + n_ * off
-            ends_att = [(G.project(_P5(_P[n_])) - sA) / ((sB - sA) or 1) for n_ in att]
+            ends_att = [(_sp_(G.project(_P5(_P[n_]))) - sA) / ((sB - sA) or 1) for n_ in att]
             a_att = any(abs(t_ - ta) < 0.03 for t_ in ends_att); b_att = any(abs(t_ - tb) < 0.03 for t_ in ends_att)
+            if a_att and b_att and len(set(att)) == 1 and max(s_all) - min(s_all) > 20:          # kurzer Anschluss mit einer Weiche: nur das Ende an der Weiche
+                a_att = abs(ends_att[0] - ta) <= abs(ends_att[0] - tb); b_att = not a_att
             if not b_att and not a_att:
                 # HT9 (1.12.2026, Hägendorf): Weiche mitten im Nebengleis – Stumpen ab der Weiche zum ferneren Ende zeichnen,
                 # nicht an einem beliebigen Ende anhängen (sonst liegt die Weiche im Plan auf der falschen Seite eines Spurwechsels)
@@ -2748,6 +2858,12 @@ def _nebengleise():
                 if a_att and not b_att: tb = min(ta + _mn, 0.97); ta = min(ta, tb - _mn)
                 elif b_att and not a_att: ta = max(tb - _mn, 0.03); tb = max(tb, ta + _mn)
                 else: ta, tb = max(0.03, (ta + tb) / 2 - _mn / 2), min(0.97, (ta + tb) / 2 + _mn / 2)
+            _pf = bool(_weg or comp & _andere or any(_ANW.get(n_) == "weiter" for x_ in comp for n_ in wby[x_]["nodes"]))       # Anlage geht weiter: Pfeil
+            if a_att != b_att and _pf:
+                # Anschluss mit Pfeil: seine Länge sagt nichts aus, kurz halten, damit der nächste daneben Platz hat (REGELN 4.7)
+                _kz = max(_mn, (ANLAGE_PX - 21) / Lpx)          # Rest: Pfeilspitze 6 px und 15 px Luft (Prüfung GP)
+                if a_att: tb = min(tb, ta + _kz)
+                else: ta = max(ta, tb - _kz)
             def _seq(ta, tb):
                 q = []
                 if a_att: q += [_at(Lo, ta)[0]]
@@ -2759,8 +2875,11 @@ def _nebengleise():
             _ta0, _tb0 = ta, tb
             _LoL = _L5([tuple(q_) for q_ in Lo])
             _xo_t = [((xo_["t"] * L - sA) / ((sB - sA) or 1), _LoL.project(_P5(tuple(xo_["mid"]))) / Lpx) for xo_ in XO.get(id(r), []) if "mid" in xo_]
+            _xo_t = [((_sp_(xo_["t"] * L) - sA) / ((sB - sA) or 1), p_) for xo_, (_, p_) in zip([x_ for x_ in XO.get(id(r), []) if "mid" in x_], _xo_t)]
             if os.environ.get("ORDDBG") and _xo_t: print("ORD", nodes[r["a"]]["name"], nodes[r["b"]]["name"], round(_ta0,3), round(_tb0,3), [(round(a,3), round(b,3)) for a, b in _xo_t], a_att, b_att)
             _tw_osm = [min(max(t_, 0.0), 1.0) for t_ in ends_att]          # OSM-Lage der Anschlussweichen (Anteil)
+            _ha_t = [((_sp_(G.project(_P5((nodes[h_]["x"], nodes[h_]["y"])))) - sA) / ((sB - sA) or 1), _LoL.project(_P5(tuple(HALT_AT[h_][0]))) / Lpx)
+                     for h_ in r.get("seq", [])[1:-1] if h_ in HALT_AT]
             def _ordnung_ok(q):
                 t0_ = _LoL.project(_P5(tuple(q[0]))) / Lpx; t1_ = _LoL.project(_P5(tuple(q[-1]))) / Lpx
                 lo_, hi_ = min(t0_, t1_), max(t0_, t1_); m_ = (4 + TG) / Lpx
@@ -2773,6 +2892,10 @@ def _nebengleise():
                         if abs(tw_ - tg_) * L < 10: continue
                         if tw_ < tg_ and ta_p > tx_ - m_: return False
                         if tw_ > tg_ and ta_p < tx_ + m_: return False
+                # auch auf derselben Seite jedes Halts wie in OSM (25.12.2026, Selzach: Anschluss westlich von Bellach)
+                for th_, xh_ in _ha_t:
+                    for tw_, qa_ in ((tw_, q_) for tw_ in _tw_osm for q_, at_ in ((q[0], a_att), (q[-1], b_att)) if at_):
+                        if abs(tw_ - th_) * L > 20 and (tw_ - th_) * (_LoL.project(_P5(tuple(qa_))) / Lpx - xh_) <= 0: return False
                 return True
             _knicke = [np.asarray(Lo[i_], float) for i_ in range(1, len(Lo) - 1)
                        if float(((np.asarray(Lo[i_], float) - Lo[i_ - 1]) / (np.linalg.norm(np.asarray(Lo[i_], float) - Lo[i_ - 1]) or 1))
@@ -2787,25 +2910,33 @@ def _nebengleise():
                     pe_ = np.asarray(Lo[e_], float)
                     if any(np.linalg.norm(np.asarray(l_[f_], float) - pe_) < 1.5 for r2_, L2_, _c, _w in RLINES if r2_ is not r for l_ in L2_ if len(l_) > 1 for f_ in (0, -1)):
                         _knicke.append(pe_)                       # Lo endet an einem Abzweig-Knoten (Aarburg Süd 9008)
+            _streng = [True]
             def _stoert(q):
                 if not _ordnung_ok(q): return True
                 # 1.12.2026 (Aarburg, Daniel: «mitten in der Ausrundung»): Anschlussweiche nicht in der Ausrundung einer Weiche/eines Knicks
                 for qa_, at_ in ((q[0], a_att), (q[-1], b_att)):
                     if at_ and any(np.linalg.norm(np.asarray(qa_, float) - k_) < 1.6 * TG for k_ in _knicke): return True
                 sq_ = _L5([tuple(q_) for q_ in q]).buffer(5.5)
+                qe_ = np.asarray(q[-1] if a_att else q[0], float); qd_ = qe_ - np.asarray(q[-2] if a_att else q[1], float)
+                _qh = [tuple(q_) for q_ in q] if a_att and b_att else [tuple(q_) for q_ in (q if a_att else q[::-1])] + [tuple(qe_ + qd_ / (np.linalg.norm(qd_) or 1) * 6)]     # mit Pfeilspitze/Prellbock
                 # 1.12.2026 (Hägendorf): nicht über die Perronbalken eines Halts (werden nach den Nebengleisen gezeichnet)
                 for hp_, hd_, hk_ in HALT_AT.values():
                     hn_ = np.array([-hd_[1], hd_[0]]); hh_ = (hk_ - 1) / 2 * TG
                     for o_ in (-(hh_ + 6), hh_ + 6, -6, TG + 6):
-                        if _L5([tuple(hp_ - hd_ * 15 + hn_ * o_), tuple(hp_ + hd_ * 15 + hn_ * o_)]).distance(_L5([tuple(q_) for q_ in q])) < 3.5:
+                        if _L5([tuple(hp_ - hd_ * 15 + hn_ * o_), tuple(hp_ + hd_ * 15 + hn_ * o_)]).distance(_L5(_qh)) < 3.5:
                             return True
                 # nicht im Spurwechsel abzweigen (Ligerz 20.10.: "nach dem Spurwechsel raus", wirkte wie Kreuzung)
                 if any(np.linalg.norm(np.asarray(q_, float) - x_) < 4 + TG for x_ in _XOPTS for q_ in (q[0], q[-1])): return True
+                if _pf and a_att != b_att and _streng[0]:          # der Pfeil zeigt nicht auf eine Strecke (Prüfung GP: 15 px), wenn Platz ist
+                    _vor = _L5([_qh[-1], tuple(np.asarray(_qh[-1]) + qd_ / (np.linalg.norm(qd_) or 1) * 16)])
+                    if any(_L5(l_).intersects(_vor) for _r, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1): return True
+                if any(_L5(_qh).distance(o_) < 5.5 for o_ in _NB_GEZ): return True          # nicht auf ein schon gezeichnetes Nebengleis
                 return any(_L5(l_).intersects(sq_) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and l_ is not Lo
                            and not (r2_ is r and len(l_) == len(Lo) and np.allclose(l_, Lo))) or \
                        _L5([tuple(q_) for q_ in q[1:-1]] if len(q) > 3 else [tuple(q_) for q_ in q]).distance(_L5([tuple(q_) for q_ in Lo])) > 2 * TG
-            seq = _seq(ta, tb)
-            if _stoert(seq):
+            for _streng[0] in ((True, False) if _pf else (False,)):          # zuerst mit freiem Platz vor dem Pfeil, sonst ohne
+                seq, ok_ = _seq(ta, tb), True
+                if not _stoert(seq): break
                 # nicht weglassen (Aarburg 20.10.: "dazwischen geht noch ein Gleisanschluss raus"): entlang der Strecke
                 # verschieben, bis er frei liegt (Weiche sichtbar vor genauer Lage)
                 ok_ = False
@@ -2825,19 +2956,24 @@ def _nebengleise():
                             q2 = _seq(ta2, tb2)
                             if not _stoert(q2): seq, ok_ = q2, True; break
                         if ok_: break
-                if not ok_:
-                    if os.environ.get("NBDBG3"): print("NB3 weg", nodes[r["a"]]["name"], nodes[r["b"]]["name"])
-                    _zfs("weggelassen", comp, r); continue
+                if ok_: break
+            if not ok_:
+                if os.environ.get("NBDBG3"): print("NB3 weg", nodes[r["a"]]["name"], nodes[r["b"]]["name"])
+                _zfs("weggelassen", comp, r); continue
             if os.environ.get("NBDBG"): print("NBSEQ", np.round(seq[0],1), np.round(seq[-1],1), [round(_L5(l_).distance(_sq), 1) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and _L5(l_).distance(_sq) < 10])
             if os.environ.get("NBDBG2"): print("NB2", nodes[r["a"]]["name"], nodes[r["b"]]["name"], sorted(comp), sorted(tracks_att), [list(np.round(q_, 1)) for q_ in seq], "j_out", j_out, len(lines), "sd", sd, a_att, b_att, round(ta, 3), round(tb, 3))
             # TG1 (16.12.2026): Farbe der Strecke (REGELN 1.22, Meterspur braun – Lage «linienfarbe» nach Liniennummer)
             _nbc = next((L0.get("linienfarbe", {})[wby[y_]["tags"]["ref"]] for y_ in sorted(tracks_att) if y_ in wby
                          and wby[y_]["tags"].get("ref") in L0.get("linienfarbe", {})), BK)
-            path(seq, _nbc, 1.3)
+            path(seq, _nbc, 1.3); _NB_GEZ.append(_L5([tuple(q_) for q_ in seq]))
             _ORD_F[id(r)].append(((min(s_att) if a_att else sa_, np.asarray(seq[0], float)), (max(s_att) if b_att else sb_, np.asarray(seq[-1], float))))
             if not (a_att and b_att):          # Stumpengleis: Endpunkt
                 q_ = seq[-1] if a_att else seq[0]
-                out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="2.4" fill="{_nbc}"/>')
+                if _pf:          # Anlage geht weiter: Pfeil statt Prellbock (REGELN 4.7)
+                    d_ = np.asarray(q_, float) - np.asarray(seq[-2] if a_att else seq[1], float); d_ = d_ / (np.linalg.norm(d_) or 1); m_ = np.array([-d_[1], d_[0]])
+                    p_ = [np.asarray(q_, float) + d_ * 6, np.asarray(q_, float) - d_ * 1.5 + m_ * 2.8, np.asarray(q_, float) - d_ * 1.5 - m_ * 2.8]
+                    out.append(f'<path d="M{p_[0][0]:.1f},{p_[0][1]:.1f}L{p_[1][0]:.1f},{p_[1][1]:.1f}L{p_[2][0]:.1f},{p_[2][1]:.1f}Z" fill="{_nbc}" data-pfeil="n"/>')
+                else: out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="2.4" fill="{_nbc}"/>')
             NEBEN_N[0] += 1; _zfs("nebengleis", comp, r, xy=[round(float(v_), 1) for v_ in seq[len(seq) // 2]])
     print(f"  Nebengleise/Spurwechsel freie Strecke gezeichnet: {NEBEN_N[0]}")
 if not L0.get("ohne_nebengleise"): _nebengleise()

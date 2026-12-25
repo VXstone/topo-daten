@@ -922,6 +922,48 @@ pl_s = [project(xy(g))[0] for e in PLAT for g in e["geometry"] if math.hypot(*xy
 _s_st = project((0.0, 0.0))[0]                      # Bahnhofsknoten liegt im Ursprung
 CFG["s_min"] = max(min(sw_s + pl_s + [_s_st - CFG["min_half_window_m"]]) - CFG["s_pad"], SS[0] + 1)
 CFG["s_max"] = min(max(sw_s + pl_s + [_s_st + CFG["min_half_window_m"]]) + CFG["s_pad"], SS[-1] - 1)
+# Nebengleis, das über den Fensterrand hinausläuft und weiter draussen ins Streckengleis mündet (25.12.2026, Reste RG1, Biel Gl. 698/697:
+# stand als Pfeil, die Weiche nach Mett fehlte): das Fenster reicht bis zu dieser Weiche, dazu die Spurwechsel, die dort beginnen
+# (REGELN 3.2). Höchstens «fenster_nebengleis_m» weiter, sonst bleibt es beim Pfeil. cfg «fenster_nebengleis».
+if CFG.get("fenster_nebengleis", True):
+    _gl = {k_: w for k_, w in ways.items() if w["tags"].get("railway") in ("rail", "narrow_gauge") and len(w["nodes"]) > 1}
+    _hk = {n for w in _gl.values() if not w["tags"].get("service") and w["tags"].get("usage") in ("main", "branch") for n in w["nodes"]}
+    _nk = collections.defaultdict(list)
+    for k_, w in _gl.items():
+        if w["tags"].get("service"):
+            for n in w["nodes"]: _nk[n].append(k_)
+    _im = lambda n: n in SD and CFG["s_min"] <= SD[n][0] <= CFG["s_max"] and abs(SD[n][1]) < CFG["d_lim"]
+    _ziel = []
+    for k_, w in _gl.items():
+        if w["tags"].get("service") != "siding" or len({_im(n) for n in w["nodes"]}) < 2: continue       # kreuzt den Fensterrand
+        n = next(e_ for e_ in (w["nodes"][0], w["nodes"][-1]) if not _im(e_)) if not (_im(w["nodes"][0]) and _im(w["nodes"][-1])) else None
+        k0 = k_
+        while n is not None and n not in _hk:
+            nx_ = [q for q in _nk[n] if q != k0]
+            if len(nx_) != 1 or _gl[nx_[0]]["tags"].get("service") != "siding" or n not in (_gl[nx_[0]]["nodes"][0], _gl[nx_[0]]["nodes"][-1]): n = None; break
+            k0 = nx_[0]; n = _gl[k0]["nodes"][-1] if _gl[k0]["nodes"][0] == n else _gl[k0]["nodes"][0]
+        if n is not None and n in SD and abs(SD[n][1]) < CFG["d_lim"]: _ziel.append(SD[n][0])
+    _max = CFG.get("fenster_nebengleis_m", 1000)
+    _neu = [CFG["s_min"], CFG["s_max"]]
+    for s_ in _ziel:
+        if CFG["s_max"] < s_ < CFG["s_max"] + _max: _neu[1] = max(_neu[1], min(s_ + CFG["s_pad"], SS[-1] - 1))
+        elif CFG["s_min"] - _max < s_ < CFG["s_min"]: _neu[0] = min(_neu[0], max(s_ - CFG["s_pad"], SS[0] + 1))
+    # nur, wo am alten Rand eine einzige Linie hinausläuft; in einem Vorfeld mit mehreren Linien bleibt der Rand (Bern, 220 und 250: die 220
+    # stünde sonst zweimal am Rand)
+    def _linien(s_):
+        return {w["tags"]["ref"] for w in _gl.values() if not w["tags"].get("service") and w["tags"].get("ref")
+                for a_, b_ in zip(w["nodes"], w["nodes"][1:]) if a_ in SD and b_ in SD and (SD[a_][0] - s_) * (SD[b_][0] - s_) <= 0
+                and min(abs(SD[a_][1]), abs(SD[b_][1])) < CFG["d_lim"]}
+    for k_, e_ in enumerate(("s_min", "s_max")):
+        if len(_linien(CFG[e_])) > 1: _neu[k_] = CFG[e_]
+    if _neu != [CFG["s_min"], CFG["s_max"]]:
+        for w in _gl.values():          # Spurwechsel am neuen Rand ganz zeigen
+            if w["tags"].get("service") != "crossover": continue
+            v_ = [SD[n][0] for n in (w["nodes"][0], w["nodes"][-1]) if n in SD and abs(SD[n][1]) < CFG["d_lim"]]
+            if len(v_) == 2 and CFG["s_max"] < min(v_) < _neu[1] < max(v_) + 25: _neu[1] = min(max(v_) + 25, SS[-1] - 1)
+            if len(v_) == 2 and CFG["s_min"] > max(v_) > _neu[0] > min(v_) - 25: _neu[0] = max(min(v_) - 25, SS[0] + 1)
+        print(f"REGELN 3.2: Planfenster bis zur Mündung des Nebengleises ({CFG['s_min']:.0f}…{CFG['s_max']:.0f} -> {_neu[0]:.0f}…{_neu[1]:.0f})")
+        CFG["s_min"], CFG["s_max"] = _neu
 # Regel T13 (27.10.2026, Vauseyon/Serrières, Hinweis 1zg2): das Planfenster endet, wo das Planfenster eines
 # Nachbarbahnhofs beginnt (keine Gleise des Nachbarn doppelt). SPUR_NACHBARN = JSON-Datei {Name: [[lat, lon], …]}
 # (Achsen der Nachbarfenster); nur Achspunkte nahe der eigenen Achse (< 60 m) zählen.

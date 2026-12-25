@@ -81,7 +81,8 @@ for b in liste:
         ber["qualitaet"] = json.load(open(_qj)) if os.path.exists(_qj) else o[-300:]      # Kennzahlen (27.10.)
         d = os.path.join(OUT, b); os.makedirs(d, exist_ok=True)
         for src, dst in ((f"{b}_spurplan.svg", "spurplan.svg"), (f"{b}_bare.svg", "bare.svg"), (f"{b}_ports.json", "ports.json"),
-                         (f"{b}_netz.json", "netz.json"), (f"{b}_netz_befunde.json", "netz_befunde.json")):
+                         (f"{b}_netz.json", "netz.json"), (f"{b}_netz_befunde.json", "netz_befunde.json"),
+                         (f"{b}_fenster.json", "fenster.json")):      # Planfenster für den Regionalplan (region_olten_lauf.py, 25.12.2026)
             if os.path.exists(os.path.join(w, src)): shutil.copy(os.path.join(w, src), os.path.join(d, dst))
         try:
             import cairosvg

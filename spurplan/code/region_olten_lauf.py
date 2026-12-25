@@ -54,7 +54,8 @@ if OSM and K.get("osm_bbox"):
 for b in K.get("repo_bahnhoefe", []):
     # TG1 (16.12.2026, HT8b Neuchâtel): auch das Netzmodell – ohne <b>_netz.json zählten Register und netz_lage.py die
     # Weichen des Plans nur über die Ways der Abgänge (Neuchâtel 1947953719/11296350764 «an keinem Ort»); nur im Arbeitsordner
-    for f, ziel in (("bare.svg", f"{b}_bare.svg"), ("ports.json", f"{b}_ports.json"), ("netz.json", f"{b}_netz.json")):
+    for f, ziel in (("bare.svg", f"{b}_bare.svg"), ("ports.json", f"{b}_ports.json"), ("netz.json", f"{b}_netz.json"),
+                     ("fenster.json", f"{b}_fenster.json")):
         q = os.path.join(os.path.dirname(SP), "ergebnisse", b, f); inh = lesen(q)
         if inh is None:
             r_ = subprocess.run(["git", "show", f"origin/ergebnisse:ergebnisse/{b}/{f}"], capture_output=True, cwd=SP)
@@ -81,6 +82,12 @@ def kette(b, opt, cwd=None):
     elif os.path.exists(ov) and any(k in (json.load(open(ov)).get("zeichnen") or {}) for k in ("weichen", "netz_ergaenzen")):
         sh(["vorlage.py", "--weichen", b], cwd=cwd)          # V4e 22.11.: Netzmodell an die Hand-Linien (REGELN Kopf HT)
     sh(["viewbox_text.py", f"{b}_spurplan.svg"], cwd=cwd)
+    # Planfenster immer mitrechnen (25.12.2026, Reste RG1; REGELN 3.2, wie region_lauf.py und lauf.py): ohne <b>_fenster.json weiss
+    # netz_lage.py nicht, wo der Bahnhofplan aufhört – den neuen Bahnhöfen (Egerkingen bis Selzach) fehlte es, die Strecke zeichnete
+    # ihre Weichen am falschen Ort oder gar nicht (HT8/HT9)
+    r_ = subprocess.run([py, "spurplan_schema.py", "--src", f"{b}.json", "--nowarp"] + opt, cwd=cwd or TMP, capture_output=True, text=True,
+                        timeout=900, env=dict(os.environ, SPUR_FENSTER="1"))
+    if r_.returncode: return r_.returncode, (r_.stdout + r_.stderr)[-800:]
     return 0, ""
 
 # Varianten in Unterordnern (26.10.2026, «Olten zügeln» Teil 2): Olten Ost, Regionalvarianten Olten Ost und Rothrist.
@@ -142,7 +149,7 @@ for b, opt in K["bahnhoefe"].items():
         if os.path.exists(_qj): e["qualitaet"] = json.load(open(_qj))
         for k_, v_ in _fertig.items():
             if v_: open(os.path.join(TMP, f"{b}_{k_}"), "wb").write(v_)
-        for k in ("spurplan.svg", "bare.svg", "ports.json", "warp.json", "netz.json", "netz_befunde.json"):
+        for k in ("spurplan.svg", "bare.svg", "ports.json", "warp.json", "netz.json", "netz_befunde.json", "fenster.json"):
             src = os.path.join(TMP, f"{b}_{k}")
             if os.path.exists(src): shutil.copy(src, os.path.join(WS, f"{b}_{k}"))
     bericht["bahnhoefe"][b] = e
@@ -188,7 +195,7 @@ for b, ll in _fremd.items():
     bericht["bahnhoefe"][b]["ht8_neu"] = dict(fremde_weichen=len(ll), ok=rc == 0)
     if rc == 0:
         bericht["bahnhoefe"][b]["plan_geaendert"] = True
-        for k in ("spurplan.svg", "bare.svg", "ports.json", "warp.json", "netz.json"):
+        for k in ("spurplan.svg", "bare.svg", "ports.json", "warp.json", "netz.json", "fenster.json"):
             src = os.path.join(TMP, f"{b}_{k}")
             if os.path.exists(src): shutil.copy(src, os.path.join(WS, f"{b}_{k}"))
 

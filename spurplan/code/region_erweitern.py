@@ -67,6 +67,9 @@ O["elements"] = [e for e in O["elements"] if (e["type"], e["id"]) not in _alt]
 # ---- OSM-Daten: neue Elemente anhängen, dann alles auf den neuen Bezugspunkt umrechnen
 _da = {(e["type"], e["id"]) for e in O["elements"]}
 O["elements"] += [dict(e, erweiterung=STUECK) for e in lies(os.path.join(TMP, "region.json"))["elements"] if (e["type"], e["id"]) not in _da]
+_anw = {e["id"]: e["tags"]["anschluss"] for e in lies(os.path.join(TMP, "region.json"))["elements"] if e["type"] == "node" and e.get("tags", {}).get("anschluss")}
+for e in O["elements"]:          # Kennzeichen von region_vorbereiten.py auch an Knoten, die schon in der Region lagen (REGELN 4.7)
+    if e["type"] == "node" and e["id"] in _anw: e["tags"]["anschluss"] = _anw[e["id"]]
 B1 = bezug(O["elements"])
 def um(p, b, ov=(0, 0)): x, y = xy(ll(p, b, ov), B1); return [round(x, 1), round(y, 1)]
 for n in T["nodes"]: n["x"], n["y"] = um((n["x"], n["y"]), B0, OV)
