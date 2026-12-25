@@ -323,12 +323,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: ein seite-Lauf kann noch alte Pläne enthalten (9658465c hatte den alten Bern-Plan). Vor dem Veröffentlichen den letzten Lauf abwarten und gegen den gezeigten Stand vergleichen.
 - Pins «behoben» (v234): 70oo, hfit, cefp, lhm4, klgm, k4qi, 595a, fuyq, gojt, nycu; aus der Inventur auch 6gk4, e070. Offen: r9xv (Weichenseite, 0,6 m in OSM), dmr7 (Bild der Kreuzungsweiche, IDEEN_REVIEW), obvq/e058 (Abstand Solothurn), e065 (Olten, Handlinie), chat01dez-b, chat01dez-c, chat02dez-a.
 
-### 25.12.2026 – Reste aus RG1 ohne Meterspur (Rückfrage Daniel 25.12. 12:48 zur Restliste; Freigabe 25.12. 14:40 im Projektchat)
+### 25.12.2026 – Reste aus RG1 ohne Meterspur (Rückfrage Daniel 25.12. 12:48 zur Restliste; Freigabe 25.12. 14:40 und 21:46, Seite v246, main 9b71d9cf, ergebnisse 4a0466c)
 Regeln: REGELN 3.2 (Planfenster-Dateien, Fenster bis zur Mündung), 4.7 (Anschluss mit Pfeil, Abstand und Reihenfolge der Anlagen).
 Ursache: den neuen Bahnhöfen fehlte `<b>_fenster.json`, die Strecke zeichnete Weichen des Bahnhofs nochmals oder am falschen Ort.
 Ändert: Region Olten, Region Neuchâtel, Solothurn (Fenster endet an Solothurn West), Biel, Luterbach-Attisholz. Alle anderen Pläne gleich.
-Weichen-Register Olten und Neuchâtel: keine offene Stelle (HT8/HT9). Offen: Oensingen, Weg Solothurn – Balsthal (IDEEN_REVIEW «Reste aus RG1»).
+Weichen-Register Olten und Neuchâtel: keine offene Stelle (HT8/HT9). Oensingen, Weg Solothurn – Balsthal bleibt dünn (nur Güterverkehr, Daniel 25.12., REGELN 1.21).
 Baut auf dem Stand «Grosse Abstände» (c4e8d19) auf.
+Sperre SP2 (Region GP 2→3, Neuchâtel GP 0→1 und HT7 1→2, Solothurn GG 3→4) von Daniel am 25.12. 21:46 freigegeben: kleine Pfeile Hägendorf und Mett, Brücke Lengnau, Abstellgleis Solothurn unverändert.
 Falle: `lauf.py` und `region_lauf.py` rechnen in festen Ordnern unter /tmp, zwei Stände nie gleichzeitig ohne eigene Ordner rechnen.
 
 ### 25.12.2026 – Grosse Abstände und Zwischengeraden in den neuen Teilen (Auftrag Daniel 25.12. 10:24; Freigabe 25.12. 12:36 und 14:40, Seite v244, main 62eb01ab, ergebnisse 42936e78)
@@ -340,7 +341,7 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 25.12.2026 – Pins Runde 2: Pfeile fertig zeichnen (Freigabe 25.12. 14:40, Seite v245, main 18746f48, ergebnisse 668f6e56)
+### 25.12.2026 – Pins Runde 2: Pfeile fertig zeichnen (Freigabe 25.12. 14:40, Seite v245, main 18746f48, ergebnisse 668f6e56; MOB, Vereina, Killwangen, Basel und Bern erst mit v246)
 Pins 82zv, m8gc, 7klq, qzx5. Regeln dazu: REGELN 1.7, 1.20, 1.24, 3.6. Depot Giesshübel (hlj0, cq70, gedh, hyhv, cq8y): der Planrand `d_lim` schneidet es ab, Frage an Daniel offen.
 Mitbetroffen: Baden Oberstadt (3.6), Nummern in Bern, Däniken, Kerzers und Sagliains (1.20).
 Urteil: neu falsch 0. SP2 Aarau HT1 2→4 (Weichen gezeichnet, nur rund 29 px verschoben), GQ 0→1 und Region Olten GG 15→16 im Bild angesehen, kein sichtbarer Fehler; SP3 Olten wie vorher.
