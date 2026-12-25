@@ -3,46 +3,46 @@
  "optionen": [],
  "sbb_perrons": [
   "1 Hausperron 401.0 [1706] → 1378 1821 OSM-Perron",
-  "2/3 Mittelperron 401.0 [1705] → 1448 1849 SBB-Länge, um Bahnhofsmitte",
+  "2/3 Mittelperron 401.0 [1706] → 1448 1849 SBB-Länge, um Bahnhofsmitte",
   "5/6 Mittelperron 221.0 [1716] → 1508 1747 OSM-Perron",
   "geschrieben solothurn_override.json"
  ],
  "topologie": "{'B': 6}",
  "verbindungen_abweichungen": 3,
  "verbindungen": [
-  "Abgang 410 Oensingen (edge y208 x1559): ABWEICHUNG",
-  "fehlt im Plan: 415 Lyss (side y227 x825)",
-  "Abgang 410 Oensingen (edge y184 x1559): ABWEICHUNG",
-  "fehlt im Plan: 415 Lyss (side y227 x825)",
-  "Abgang 415 Lyss (side y227 x825): ABWEICHUNG",
-  "fehlt im Plan: 410 Oensingen (edge y208 x1559)",
-  "fehlt im Plan: 410 Oensingen (edge y184 x1559)"
+  "Abgang 410 Oensingen (edge y208 x1129): ABWEICHUNG",
+  "fehlt im Plan: 415 Lyss (side y227 x394)",
+  "Abgang 410 Oensingen (edge y184 x1129): ABWEICHUNG",
+  "fehlt im Plan: 415 Lyss (side y227 x394)",
+  "Abgang 415 Lyss (side y227 x394): ABWEICHUNG",
+  "fehlt im Plan: 410 Oensingen (edge y208 x1129)",
+  "fehlt im Plan: 410 Oensingen (edge y184 x1129)"
  ],
  "regeln": [
   {
    "regel": "G2",
-   "x": 1217.6,
+   "x": 787.5,
+   "y": 560.0,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (18°)"
+  },
+  {
+   "regel": "G2",
+   "x": 790.5,
    "y": 560.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (17°)"
   },
   {
    "regel": "G2",
-   "x": 1220.6,
+   "x": 790.5,
    "y": 560.0,
    "bahnhof": null,
-   "text": "Weiche ohne Ausrundung (18°)"
-  },
-  {
-   "regel": "G2",
-   "x": 1220.6,
-   "y": 560.0,
-   "bahnhof": null,
-   "text": "Weiche ohne Ausrundung (18°)"
+   "text": "Weiche ohne Ausrundung (17°)"
   },
   {
    "regel": "G6",
-   "x": 1378.9,
+   "x": 948.9,
    "y": 354.8,
    "bahnhof": null,
    "text": "Linien stossen mit Knick 61° zusammen (Knubbel)"
@@ -54,47 +54,47 @@
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1415.9,
+   "x": 985.6,
    "y": 173.0,
    "versatz": 28.8,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=1415.9, y=173.0"
+   "text": "solothurn: Treppe bei x=985.6, y=173.0"
   },
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1282.6,
+   "x": 852.5,
    "y": 208.4,
    "versatz": 48.0,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=1282.6, y=208.4"
+   "text": "solothurn: Treppe bei x=852.5, y=208.4"
   },
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1238.8,
+   "x": 808.8,
    "y": 256.4,
    "versatz": 48.0,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=1238.8, y=256.4"
+   "text": "solothurn: Treppe bei x=808.8, y=256.4"
   },
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1490.1,
+   "x": 1060.2,
    "y": 208.4,
    "versatz": 48.0,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=1490.1, y=208.4"
+   "text": "solothurn: Treppe bei x=1060.2, y=208.4"
   },
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 953.3,
+   "x": 523.3,
    "y": 268.4,
-   "versatz": 20.3,
+   "versatz": 20.2,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=953.3, y=268.4"
+   "text": "solothurn: Treppe bei x=523.3, y=268.4"
   }
  ],
  "qualitaet": {
@@ -107,7 +107,7 @@
   "regel_G2": 3,
   "regel_G6": 1,
   "boegen_pax": 20,
-  "boegen_alle": 109,
+  "boegen_alle": 106,
   "ruhe_treppen": 5,
   "ruhe_ecken": 0,
   "randabstand": 0
