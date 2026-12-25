@@ -5331,6 +5331,7 @@ stops = [n for n, k in deg.items() if k == 1 and n not in cutn and use[n] == 1 a
 # REGELN 1.13/3.6 (25.12.2026, Pin r20m, Biel Mett – Rangierbahnhof): geht das Gleis hinter dem Rand der Bahnhofdaten in eine Anlage
 # weiter, die der Plan nicht zeigt (region_vorbereiten: anschluss «weiter»), steht dort ein Pfeil statt eines Prellbocks. Ist das
 # Stück kürzer als die Pfeilspitze, zeigt der Pfeil von der Weiche schräg auf seine Seite.
+PFEIL_WEITER = []
 for n in [n_ for n_ in stops if ntag.get(n_, {}).get("anschluss") == "weiter" and n_ in home and n_ in SD]:
     _sg = next((sg for sg in segs if n in (sg["nodes"][0], sg["nodes"][-1])), None)
     if _sg is None: continue
@@ -5339,7 +5340,7 @@ for n in [n_ for n_ in stops if ntag.get(n_, {}).get("anschluss") == "weiter" an
     _z = dict(way=int(_sg["way"]), knoten=n, ll=list(LL[n]) if n in LL else None)
     stops.remove(n)
     if abs(_x - xpos(_m, SD[_m][0])) >= 12 or abs(_yy - ypos(_m)) > 2:
-        arrows.append((_x, _yy, _dr)); PFEIL_ZIEL.append((_x, _yy, 0.0 if _dr > 0 else math.pi, _z)); continue
+        arrows.append((_x, _yy, _dr)); PFEIL_WEITER.append(arrows[-1]); PFEIL_ZIEL.append((_x, _yy, 0.0 if _dr > 0 else math.pi, _z)); continue
     _up = -1 if SD[n][1] > SD[_m][1] else 1; _x = xpos(_m, SD[_m][0]) if _m in home else _x
     _ex, _ey = _x + _dr * 11, _yy + _up * 19
     _dd = f"M{_x:.1f},{_yy:.1f}L{_ex:.1f},{_ey:.1f}"; svg_paths[False].append(_dd); D_ID.append(({"data-w": int(_sg["way"])}, _dd))
@@ -8291,6 +8292,15 @@ for sg in segs:
             if n_ in SD: _pax_ends.append((xpos(n_, SD[n_][0]), ypos(n_)))
 _pax_y = {round(Y(seglane[sg["id"]])) for sg in segs if sg["pax"] and sg["id"] in seglane} | {round(py) for px, py in _pax_ends}
 arrows = [a for a in arrows if not (round(a[1]) in _pax_y and any(abs(a[0] - px) < 30 and abs(a[1] - py) < 1.5 for px, py in _pax_ends))]
+# Ein Pfeil sitzt am gezeichneten Gleisende: ein kurzer Stumpen, dessen Ende die Ausrundung verschoben hat, liess das Dreieck
+# sonst lose daneben stehen (REGELN 1.13, Egerkingen, 25.12.2026). Nur für die Pfeile «weiter» von oben.
+for i_, (x, y, dr) in enumerate(arrows):
+    if (x, y, dr) not in PFEIL_WEITER: continue
+    e_ = [(float(a_), float(b_)) for d_ in svg_paths[False] + svg_paths[True] for a_, b_ in re.findall(r"M(-?[\d.]+),(-?[\d.]+)", d_)]
+    e_ = sorted((x - a_) * dr for a_, b_ in e_ if abs(b_ - y) < 0.6 and -0.6 < (x - a_) * dr < 15)
+    if e_ and e_[0] > 0.6:
+        n_ = (x - e_[0] * dr, y, dr); arrows[i_] = n_
+        PFEIL_ZIEL[:] = [(n_[0],) + tuple(z_[1:]) if abs(z_[0] - x) < 0.1 and abs(z_[1] - y) < 0.1 else z_ for z_ in PFEIL_ZIEL]
 for x, y, dr in arrows:
     out.append(f'<path d="M{x:.1f},{y - 4:.1f}L{x + 9 * dr:.1f},{y:.1f}L{x:.1f},{y + 4:.1f}Z" fill="{_pfeil_farbe(x, y, 0.0 if dr > 0 else math.pi)}"{_pfeil_attr(x, y, 0.0 if dr > 0 else math.pi)}/>')
 # Regel Z7 (27.10.2026, Hinweis 1zg2 Vauseyon «Perron-Gleis Nummer?»): Betriebspunkt ohne Perron – keine Gleisnummern
