@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-25 07:36 UTC",
- "code_commit": "16acf52abd72b3f6e776417fdb890f85bceb2d34",
+ "erzeugt": "2026-12-25 11:25 UTC",
+ "code_commit": "199145e7e9c6bcfde7d9a882a8f1d55934e122a7",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -51,12 +51,6 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "vereina_sud": {
    "name": "Vereina Süd",
    "ok": true,
@@ -65,6 +59,12 @@
   },
   "vereina_nord": {
    "name": "Vereina Nord",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -91,7 +91,7 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_vereina: 36 Weichen, Orte {'plan': 36}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 3,
+  "treppen": 4,
   "ecken": 4
  },
  "regeln": {
@@ -112,18 +112,18 @@
   "verk_S3": 0,
   "regel_G2": 2,
   "regel_G8": 1,
-  "ruhe_treppen": 3,
+  "ruhe_treppen": 4,
   "ruhe_ecken": 4,
   "planrand": 0,
   "lage_L3a": 1,
   "lage_L3": 1
  },
- "unruhe": 167,
+ "unruhe": 175,
  "unruhe_teile": {
   "verk_S2": 100,
   "regel_G2": 4,
   "regel_G8": 3,
-  "ruhe_treppen": 24,
+  "ruhe_treppen": 32,
   "ruhe_ecken": 16,
   "lage_L3": 20
  },
@@ -135,13 +135,13 @@
   },
   "besser": {
    "regel_G2": -2,
-   "ruhe_treppen": -3
+   "ruhe_treppen": -2
   },
   "topologie_offen": {},
   "neu": {
    "lage_L3a": 1
   },
-  "unruhe": 167,
+  "unruhe": 175,
   "unruhe_basis": 79
  }
 }

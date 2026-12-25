@@ -1,7 +1,7 @@
 {
  "region": "killwangen",
- "erzeugt": "2026-12-25 07:28 UTC",
- "code_commit": "16acf52abd72b3f6e776417fdb890f85bceb2d34",
+ "erzeugt": "2026-12-25 11:13 UTC",
+ "code_commit": "199145e7e9c6bcfde7d9a882a8f1d55934e122a7",
  "bahnhoefe": {
   "otelfingen": {
    "name": "Otelfingen",
@@ -94,7 +94,7 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_killwangen: 110 Weichen, Orte {'plan': 110}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 9,
+  "treppen": 10,
   "ecken": 1
  },
  "regeln": {
@@ -115,17 +115,17 @@
   "verk_S3": 0,
   "regel_G2": 8,
   "regel_G6": 1,
-  "ruhe_treppen": 9,
+  "ruhe_treppen": 10,
   "ruhe_ecken": 1,
   "planrand": 4,
   "lage_L3": 3,
   "lage_L3a": 1
  },
- "unruhe": 175,
+ "unruhe": 183,
  "unruhe_teile": {
   "regel_G2": 16,
   "regel_G6": 3,
-  "ruhe_treppen": 72,
+  "ruhe_treppen": 80,
   "ruhe_ecken": 4,
   "planrand": 20,
   "lage_L3": 60

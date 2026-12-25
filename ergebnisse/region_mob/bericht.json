@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-25 07:30 UTC",
- "code_commit": "16acf52abd72b3f6e776417fdb890f85bceb2d34",
+ "erzeugt": "2026-12-25 11:16 UTC",
+ "code_commit": "199145e7e9c6bcfde7d9a882a8f1d55934e122a7",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -265,14 +265,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion_college": {
-   "name": "Glion-Collège",
+  "vernex": {
+   "name": "Vernex",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vernex": {
-   "name": "Vernex",
+  "glion_college": {
+   "name": "Glion-Collège",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -301,7 +301,7 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 9,
+  "treppen": 7,
   "ecken": 3
  },
  "regeln": {
@@ -322,17 +322,17 @@
   "verk_S3": 0,
   "regel_G1?": 4,
   "regel_G2": 15,
-  "ruhe_treppen": 9,
+  "ruhe_treppen": 7,
   "ruhe_ecken": 3,
   "planrand": 0,
   "lage_L2": 6,
   "lage_L3a": 11
  },
- "unruhe": 178,
+ "unruhe": 162,
  "unruhe_teile": {
   "regel_G1?": 4,
   "regel_G2": 30,
-  "ruhe_treppen": 72,
+  "ruhe_treppen": 56,
   "ruhe_ecken": 12,
   "lage_L2": 60
  },
@@ -344,7 +344,7 @@
    "lage_L3": -7,
    "regel_G2": -8,
    "regel_G6": -3,
-   "ruhe_treppen": -1,
+   "ruhe_treppen": -3,
    "topo_T6": -3
   },
   "topologie_offen": {},
@@ -352,7 +352,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 178,
+  "unruhe": 162,
   "unruhe_basis": 781
  }
 }
