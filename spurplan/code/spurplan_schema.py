@@ -1484,6 +1484,8 @@ for sg in ([] if _HAND_KN else segs):                        # nicht neben Handl
         return set(out)
     _p0, _p1 = _partner(enden[0][0], r0 & r1), _partner(enden[1][0], r0 & r1)
     _quer = 4.0 if (len(_p0) == 1 and len(_p1) == 1 and _p0 != _p1) else 0.0
+    # ein Stück ohne jede Angabe (ref, usage, service) zählt nur, wenn es sichtbar die Seite wechselt (Basel 1329759711: 1 m)
+    if dd_ < 2.0 and not any(x["tags"].get("ref") or x["tags"].get("usage") or x["tags"].get("service") for x in lauf): continue
     if L_ < DSW_M and _quer and any(x["flat"] for x in lauf):
         for x in lauf: x["flat"] = False
 
@@ -3472,6 +3474,16 @@ for g in groups:
         g[0]["anchor"] = None
         if thr(b) and not thr(a): d0 = sb - run_m; g[0]["anchor"] = "b"     # Ziel-Weiche auf Hauptgleis: dort ankern
         elif thr(a) and not thr(b): d0 = sa; g[0]["anchor"] = "a"
+        # Reihenfolge der Weichen wie in OSM (REGELN 2.4, 25.12.2026, Baden Ost 208888933): liegt zwischen dem Fuss der Schräge und ihrer
+        # eigenen Weiche eine fremde Weiche auf dem Zielgleis, rückt die Schräge ans Ende, wenn der Weg auf ihrem Anfangsgleis frei ist
+        if g[0]["anchor"] is None and la != lb:
+            _im_g = {n_ for x in g for n_ in (x["nodes"][0], x["nodes"][-1])}
+            _fremd = lambda ln_, u_, v_: any(c["lane"] == ln_ and any(use[n_] >= 3 and n_ not in _im_g and u_ + 1 < SD[n_][0] < v_ - 1
+                                             for x in c["segs"] for n_ in (x["nodes"][0], x["nodes"][-1])) for c in C)
+            _d1 = Xm_inv(Xm(d0) + abs(LY(lb) - LY(la)) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"])
+            if _fremd(lb, _d1, sb) and not _fremd(la, sa, sb - run_m): d0 = sb - run_m; g[0]["anchor"] = "b"
+            elif _fremd(la, sa, d0) and not _fremd(lb, sa + run_m, sb): d0 = sa; g[0]["anchor"] = "a"
+            if g[0]["anchor"]: print(f"REGELN 2.4 Weichenfolge: Schräge {[x['way'] for x in g]} an Ende {g[0]['anchor']}")
         # Kreuzt die Diagonale unterwegs ein durchgehendes Gleis an einer Weiche,
         # muss sie genau dort durch -> Polygonzug durch die echten Weichenpunkte
         anchors = [(sa, la)] + [(sg_["s0"], home[sg_["nodes"][0]]) for sg_ in g[1:]
@@ -9086,6 +9098,12 @@ if RU.get("osm_ids", True):
                 if len(g_) == 1 and any(h_ is not g_ and abs(float(h_[0][1] @ g_[0][1])) < 0.94 and any(
                         y_[2] is None and math.dist(y_[0], g_[0][0]) < 25 and any(M_.distance(K_) < 1 for M_ in _auf(y_[0]) for K_ in _auf(g_[0][0])) for y_ in h_) for h_ in _gr):
                     print(f"Portal doppelt, weggelassen: Tunnel-Way {g_[0][2]} auf der Schräge"); _gr = [k_ for k_ in _gr if k_ is not g_]
+            # dito (25.12.2026, Baden Ost): die Klammer auf der Schräge eines Spurwechsels entfällt, wenn sein Tunnelmund in OSM neben
+            # einem Mund der geraden Klammer liegt (höchstens 10 m, REGELN 2.14)
+            for g_ in list(_gr):
+                if abs(float(g_[0][1][1])) > 0.5 and any(h_ is not g_ and len(h_) > 1 and abs(float(h_[0][1][1])) < 0.1 and any(
+                        len(y_) > 3 and _mund_nah(g_[0][3], y_[3]) for y_ in h_) for h_ in _gr):
+                    print(f"Portal doppelt, weggelassen: Tunnel-Way {g_[0][2]} auf der Schräge, gleicher Mund"); _gr = [k_ for k_ in _gr if k_ is not g_]
             for g_ in _gr:
                 c_, u_ = g_[0][0], g_[0][1]; n_ = np.array([-u_[1], u_[0]])
                 o_ = [float((x_[0] - c_) @ n_) for x_ in g_]; h_ = 1.8 + 4.2
