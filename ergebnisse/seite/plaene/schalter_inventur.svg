@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2660 14680.223984297225" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2660 14548.223984297225" font-family="Helvetica, Arial, sans-serif">
 <rect width="100%" height="100%" fill="#fff"/>
 <text x="20" y="40" font-size="26" font-weight="700">Schalter-Inventur – Schalter, die nur in einzelnen Plänen an oder aus sind</text>
-<text x="20" y="70" font-size="15" fill="#333">62 Stellen: 29 ändern das Bild, 14 ändern nichts, 19 nicht geprobt (Linien-Regionen-Weg, nur über ganzen Regionallauf). Ziel: jeder Schalter gilt überall (Entscheid 13.11.).</text>
+<text x="20" y="70" font-size="15" fill="#333">61 Stellen: 29 ändern das Bild, 14 ändern nichts, 18 nicht geprobt (Linien-Regionen-Weg, nur über ganzen Regionallauf). Ziel: jeder Schalter gilt überall (Entscheid 13.11.).</text>
 <text x="20" y="94" font-size="15" fill="#333">Je Zeile einen Pin: «überall» = Schalter auf Standard für diesen Plan · «Ausnahme (Grund)» = Zeile in REGELN 6 «Schalter je Ort».</text>
 <text x="20" y="118" font-size="13" fill="#666">Stand 25.12.2026 · Bilder: beide Fassungen mit derselben Kette gebaut (code/schalter_probe.py), ohne Regionalplan · Sperren S1–S6/SP1–SP3: REGELN Kopf «SP»</text>
 <rect x="10" y="150" width="2640" height="460" fill="#fff" stroke="#bbb"/>
@@ -3656,110 +3656,104 @@
 <text x="20" y="12246.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="12264.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="12290.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="12312.223984297225" font-size="15" font-weight="400">Schalter «doppelspur_wechsel»: hier an, Standard aus</text>
-<text x="20" y="12334.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.4</text>
+<text x="20" y="12312.223984297225" font-size="15" font-weight="400">Schalter «fenster_streckenende»: hier an, Standard aus</text>
+<text x="20" y="12334.223984297225" font-size="14" font-weight="400">Regel: REGELN 3.2</text>
 <text x="20" y="12356.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="12378.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="12396.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="12422.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="12444.223984297225" font-size="15" font-weight="400">Schalter «fenster_streckenende»: hier an, Standard aus</text>
-<text x="20" y="12466.223984297225" font-size="14" font-weight="400">Regel: REGELN 3.2</text>
+<text x="20" y="12444.223984297225" font-size="15" font-weight="400">Schalter «gleis_mindestlaenge»: hier an, Standard aus</text>
+<text x="20" y="12466.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.25</text>
 <text x="20" y="12488.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="12510.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="12528.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="12554.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="12576.223984297225" font-size="15" font-weight="400">Schalter «gleis_mindestlaenge»: hier an, Standard aus</text>
-<text x="20" y="12598.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.25</text>
+<text x="20" y="12576.223984297225" font-size="15" font-weight="400">Schalter «hauptgleis_funktion»: hier an, Standard aus</text>
+<text x="20" y="12598.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.24</text>
 <text x="20" y="12620.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="12642.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="12660.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="12686.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="12708.223984297225" font-size="15" font-weight="400">Schalter «hauptgleis_funktion»: hier an, Standard aus</text>
-<text x="20" y="12730.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.24</text>
+<text x="20" y="12708.223984297225" font-size="15" font-weight="400">Schalter «kreuzung_schnitt»: hier an, Standard aus</text>
+<text x="20" y="12730.223984297225" font-size="14" font-weight="400">Regel: REGELN 2.5</text>
 <text x="20" y="12752.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="12774.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="12792.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="12818.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="12840.223984297225" font-size="15" font-weight="400">Schalter «kreuzung_schnitt»: hier an, Standard aus</text>
-<text x="20" y="12862.223984297225" font-size="14" font-weight="400">Regel: REGELN 2.5</text>
-<text x="20" y="12884.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
+<text x="20" y="12840.223984297225" font-size="15" font-weight="400">Schalter «linien_region»: hier an, Standard unbekannt</text>
+<text x="20" y="12862.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
+<text x="20" y="12884.223984297225" font-size="14" font-weight="400">nicht geprobt (Standard unbekannt)</text>
 <text x="20" y="12906.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="12924.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="12950.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="12972.223984297225" font-size="15" font-weight="400">Schalter «linien_region»: hier an, Standard unbekannt</text>
-<text x="20" y="12994.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
-<text x="20" y="13016.223984297225" font-size="14" font-weight="400">nicht geprobt (Standard unbekannt)</text>
+<text x="20" y="12972.223984297225" font-size="15" font-weight="400">Schalter «perron_abschnitt»: hier an, Standard aus</text>
+<text x="20" y="12994.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.17</text>
+<text x="20" y="13016.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13038.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13056.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="13082.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="13104.223984297225" font-size="15" font-weight="400">Schalter «perron_abschnitt»: hier an, Standard aus</text>
+<text x="20" y="13104.223984297225" font-size="15" font-weight="400">Schalter «perron_frei»: hier an, Standard aus</text>
 <text x="20" y="13126.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.17</text>
 <text x="20" y="13148.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13170.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13188.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="13214.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="13236.223984297225" font-size="15" font-weight="400">Schalter «perron_frei»: hier an, Standard aus</text>
+<text x="20" y="13236.223984297225" font-size="15" font-weight="400">Schalter «perron_teile»: hier an, Standard aus</text>
 <text x="20" y="13258.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.17</text>
 <text x="20" y="13280.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13302.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13320.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="13346.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="13368.223984297225" font-size="15" font-weight="400">Schalter «perron_teile»: hier an, Standard aus</text>
-<text x="20" y="13390.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.17</text>
+<text x="20" y="13368.223984297225" font-size="15" font-weight="400">Schalter «pfeil_aussen»: hier an, Standard unbekannt</text>
+<text x="20" y="13390.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.14</text>
 <text x="20" y="13412.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13434.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13452.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="13478.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="13500.223984297225" font-size="15" font-weight="400">Schalter «pfeil_aussen»: hier an, Standard unbekannt</text>
-<text x="20" y="13522.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.14</text>
+<text x="20" y="13500.223984297225" font-size="15" font-weight="400">Schalter «r28e»: hier an, Standard aus</text>
+<text x="20" y="13522.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
 <text x="20" y="13544.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13566.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13584.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="13610.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="13632.223984297225" font-size="15" font-weight="400">Schalter «r28e»: hier an, Standard aus</text>
+<text x="20" y="13632.223984297225" font-size="15" font-weight="400">Schalter «r28f»: hier an, Standard aus</text>
 <text x="20" y="13654.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
 <text x="20" y="13676.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13698.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13716.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="13742.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="13764.223984297225" font-size="15" font-weight="400">Schalter «r28f»: hier an, Standard aus</text>
+<text x="20" y="13764.223984297225" font-size="15" font-weight="400">Schalter «r36b»: hier an, Standard aus</text>
 <text x="20" y="13786.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
 <text x="20" y="13808.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13830.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13848.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="13874.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="13896.223984297225" font-size="15" font-weight="400">Schalter «r36b»: hier an, Standard aus</text>
+<text x="20" y="13896.223984297225" font-size="15" font-weight="400">Schalter «r49»: hier an, Standard aus</text>
 <text x="20" y="13918.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
 <text x="20" y="13940.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="13962.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="13980.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="14006.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="14028.223984297225" font-size="15" font-weight="400">Schalter «r49»: hier an, Standard aus</text>
-<text x="20" y="14050.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
+<text x="20" y="14028.223984297225" font-size="15" font-weight="400">Schalter «randzone»: hier an, Standard aus</text>
+<text x="20" y="14050.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.10</text>
 <text x="20" y="14072.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="14094.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="14112.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="14138.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="14160.223984297225" font-size="15" font-weight="400">Schalter «randzone»: hier an, Standard aus</text>
-<text x="20" y="14182.223984297225" font-size="14" font-weight="400">Regel: REGELN 1.10</text>
+<text x="20" y="14160.223984297225" font-size="15" font-weight="400">Schalter «schiebebuehne»: hier an, Standard aus</text>
+<text x="20" y="14182.223984297225" font-size="14" font-weight="400">Regel: REGELN 2.13</text>
 <text x="20" y="14204.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="14226.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="14244.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
 <text x="20" y="14270.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="14292.223984297225" font-size="15" font-weight="400">Schalter «schiebebuehne»: hier an, Standard aus</text>
-<text x="20" y="14314.223984297225" font-size="14" font-weight="400">Regel: REGELN 2.13</text>
+<text x="20" y="14292.223984297225" font-size="15" font-weight="400">Schalter «spurgruppe_seite»: hier an, Standard aus</text>
+<text x="20" y="14314.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
 <text x="20" y="14336.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="14358.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 <rect x="10" y="14376.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
-<text x="20" y="14402.223984297225" font-size="16" font-weight="700">linien_region (MOB, Vereina, SZU)</text>
-<text x="20" y="14424.223984297225" font-size="15" font-weight="400">Schalter «spurgruppe_seite»: hier an, Standard aus</text>
-<text x="20" y="14446.223984297225" font-size="14" font-weight="400">Regel: keine (Schalter ohne Regel)</text>
+<text x="20" y="14402.223984297225" font-size="16" font-weight="700">region_mob</text>
+<text x="20" y="14424.223984297225" font-size="15" font-weight="400">Schalter «u_abgang»: hier an, Standard aus</text>
+<text x="20" y="14446.223984297225" font-size="14" font-weight="400">Regel: REGELN 4.12</text>
 <text x="20" y="14468.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
 <text x="20" y="14490.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
-<rect x="10" y="14508.223984297225" width="2640" height="120" fill="#f6f6f6" stroke="#bbb"/>
-<text x="20" y="14534.223984297225" font-size="16" font-weight="700">region_mob</text>
-<text x="20" y="14556.223984297225" font-size="15" font-weight="400">Schalter «u_abgang»: hier an, Standard aus</text>
-<text x="20" y="14578.223984297225" font-size="14" font-weight="400">Regel: REGELN 4.12</text>
-<text x="20" y="14600.223984297225" font-size="14" font-weight="400">nicht geprobt (ganzer Regionallauf nötig)</text>
-<text x="20" y="14622.223984297225" font-size="13" fill="#555">Pin: «überall» oder «Ausnahme (Grund)»</text>
 </svg>

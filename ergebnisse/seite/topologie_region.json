@@ -3,7 +3,7 @@
  "plan": "region.svg",
  "weichen": 359,
  "orte": {
-  "plan": 305,
+  "plan": 306,
   "strecke": 23,
   "knoten": 2
  },
@@ -25,17 +25,17 @@
    "strecke": "Solothurn–Solothurn West",
    "grund": null,
    "lage": [
-    -3368.9,
-    490.9
+    -3351.9,
+    490.7
    ],
    "lagen": [
     [
-     -3368.9,
-     490.9
+     -3351.9,
+     490.7
     ],
     [
-     -3355.5,
-     480.9
+     -3338.5,
+     480.7
     ]
    ],
    "osm": [
@@ -58,13 +58,13 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    1725.3,
-    467.1
+    1718.9,
+    466.9
    ],
    "lagen": [
     [
-     1725.3,
-     467.1
+     1718.9,
+     466.9
     ]
    ],
    "osm": [
@@ -79,8 +79,7 @@
    "regel": "HT8b",
    "text": "Weiche fehlt im Plan",
    "weichen": [
-    663608703,
-    2274757076
+    663608703
    ],
    "orte": [],
    "strecke": "Luterbach-Attisholz–Solothurn",
@@ -88,22 +87,17 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    -2830.8,
-    496.1
+    -2802.3,
+    490.8
    ],
    "lagen": [
     [
-     -2830.8,
-     496.1
-    ],
-    [
-     -2829.7,
-     496.1
+     -2802.3,
+     490.8
     ]
    ],
    "osm": [
-    "https://www.openstreetmap.org/node/663608703",
-    "https://www.openstreetmap.org/node/2274757076"
+    "https://www.openstreetmap.org/node/663608703"
    ],
    "status": "offen"
   },
@@ -122,13 +116,13 @@
    "strecke": "Selzach–Solothurn West",
    "grund": null,
    "lage": [
-    -3463.5,
-    490.9
+    -3446.5,
+    490.7
    ],
    "lagen": [
     [
-     -3463.5,
-     490.9
+     -3446.5,
+     490.7
     ]
    ],
    "osm": [
@@ -150,13 +144,13 @@
     "unsicher auf Selzach–Solothurn West"
    ],
    "lage": [
-    -3932.9,
-    480.9
+    -3915.8,
+    480.8
    ],
    "lagen": [
     [
-     -3932.9,
-     480.9
+     -3915.8,
+     480.8
     ]
    ],
    "osm": [
@@ -180,21 +174,21 @@
     "unsicher auf Hägendorf–Egerkingen"
    ],
    "lage": [
-    115.6,
-    491.0
+    110.9,
+    490.8
    ],
    "lagen": [
     [
-     115.6,
-     491.0
+     110.9,
+     490.8
     ],
     [
-     128.6,
-     491.0
+     123.8,
+     490.8
     ],
     [
-     113.7,
-     491.0
+     109.0,
+     490.8
     ]
    ],
    "osm": [
@@ -224,24 +218,24 @@
     "1589994426 (spurwechsel) und 1589994408 (spurwechsel) vertauscht: OSM 108 m Abstand, Plan umgekehrt"
    ],
    "lage": [
-    127.0,
+    122.0,
     491.0
    ],
    "lagen": [
     [
-     127.0,
+     122.0,
      491.0
     ],
     [
-     107.0,
+     102.0,
      481.0
     ],
     [
-     123.0,
+     118.0,
      491.0
     ],
     [
-     124.0,
+     119.0,
      491.0
     ]
    ],
@@ -790,7 +784,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 5
+   "abstand_strecke_m": 1
   },
   {
    "id": 583411591,
@@ -954,7 +948,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 12
+   "abstand_strecke_m": 10
   },
   {
    "id": 630418274,
@@ -968,9 +962,9 @@
     251195475
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 2
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 0
   },
   {
    "id": 630418342,
@@ -985,8 +979,8 @@
     1257920631
    ],
    "hauptgleis": true,
-   "strecke": "Luterbach-Attisholz–Solothurn",
-   "_si": 32,
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
    "abstand_strecke_m": 1
   },
   {
@@ -1018,9 +1012,9 @@
     1534903296
    ],
    "hauptgleis": true,
-   "strecke": "Luterbach-Attisholz–Solothurn",
-   "_si": 32,
-   "abstand_strecke_m": 0
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 2
   },
   {
    "id": 630418403,
@@ -1037,7 +1031,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 4
+   "abstand_strecke_m": 0
   },
   {
    "id": 631898919,
@@ -2099,7 +2093,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 4
+   "abstand_strecke_m": 0
   },
   {
    "id": 663608703,
@@ -2114,7 +2108,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 0,
+   "abstand_strecke_m": 4,
    "befund": "HT8b",
    "grund": [
     "an keinem Ort gezeichnet"
@@ -2740,7 +2734,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 11
+   "abstand_strecke_m": 9
   },
   {
    "id": 1510491068,
@@ -2755,9 +2749,9 @@
     1529724782
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 4
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 3
   },
   {
    "id": 1511866352,
@@ -3481,9 +3475,9 @@
     750266421
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 2
+   "strecke": "Luterbach-Attisholz–Solothurn",
+   "_si": 32,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1599161050,
@@ -3498,8 +3492,8 @@
     1257920631
    ],
    "hauptgleis": true,
-   "strecke": "Luterbach-Attisholz–Solothurn",
-   "_si": 32,
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
    "abstand_strecke_m": 2
   },
   {
@@ -4815,7 +4809,9 @@
    "id": 2274757076,
    "lat": 47.2140924,
    "lon": 7.5753982,
-   "orte": [],
+   "orte": [
+    "plan:luterbach_attisholz"
+   ],
    "gleise": [
     136878987,
     218206501
@@ -4823,11 +4819,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 2422159481,
@@ -4912,7 +4904,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 4
+   "abstand_strecke_m": 0
   },
   {
    "id": 2677511391,
