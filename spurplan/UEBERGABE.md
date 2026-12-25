@@ -323,14 +323,14 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: ein seite-Lauf kann noch alte Pläne enthalten (9658465c hatte den alten Bern-Plan). Vor dem Veröffentlichen den letzten Lauf abwarten und gegen den gezeigten Stand vergleichen.
 - Pins «behoben» (v234): 70oo, hfit, cefp, lhm4, klgm, k4qi, 595a, fuyq, gojt, nycu; aus der Inventur auch 6gk4, e070. Offen: r9xv (Weichenseite, 0,6 m in OSM), dmr7 (Bild der Kreuzungsweiche, IDEEN_REVIEW), obvq/e058 (Abstand Solothurn), e065 (Olten, Handlinie), chat01dez-b, chat01dez-c, chat02dez-a.
 
-### 25.12.2026 – Grosse Abstände und Zwischengeraden in den neuen Teilen (Auftrag Daniel 25.12. 10:24; noch nicht veröffentlicht)
-Grenchen Süd, Luterbach-Attisholz, Wangen an der Aare, Langacher, Mägenwil, Baden: Doppelspur 1 Ebene. Regeln: REGELN 1.4, 3.2, 4.5.
+### 25.12.2026 – Grosse Abstände und Zwischengeraden in den neuen Teilen (Auftrag Daniel 25.12. 10:24; Freigabe 25.12. 12:36)
+Grenchen Süd, Luterbach-Attisholz, Wangen an der Aare, Langacher, Mägenwil, Baden: Doppelspur 1 Ebene. Regeln: REGELN 1.4, 2.4, 2.14, 3.2, 4.5.
 Ursachen: Spurwechsel aus mehreren OSM-Stücken als eigenes Gleis, vom Ausschnitt zerschnittene Spurwechsel, kein Zurückrücken hinter dem Perrongleis.
 Der Schalter `doppelspur_wechsel` (nur Linien-Regionen) entfällt, die Regel gilt überall. Baut auf Pins Runde 1 (199145e7) auf.
 Falle: `lage` in veroeffentlicht.json immer mit Zahlen füllen; mit {} schützt nichts die veröffentlichte Lage, die Suche kippt sonst den ganzen Plan.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; noch nicht veröffentlicht)
+### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; Freigabe 25.12. 12:11, Seite v243, main 199145e7, ergebnisse 3a78ec8f)
 Pins es9y, gvea, gel1, yu7h, 7ala, 8ne5, 49e3, rap4. Regeln dazu: REGELN 0.8, 1.13, 1.20, 1.22, 1.24, 2.14.
 Mitbetroffen: Würenlos, Sagliains (1.24 f), Baden, Klosters Selfranga (2.14), Biel (1.20), Namen in MOB, Killwangen und Avenches (0.8).
 Alle übrigen der 187 gerechneten Bahnhofpläne sind gleich wie v242; Inventur und Urteil ohne neue falsche Stellen.
