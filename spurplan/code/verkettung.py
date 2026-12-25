@@ -2,6 +2,7 @@
 nächsten Bahnhof ankommen»; «Geometrieprüfung insbesondere bei Verkettung von Bhf müsste in den Code»).
 
   python3 verkettung.py <region.json> <betriebspunkte.json> [--bericht verkettung.json] [--topologie <name>_topologie.json]
+  python3 verkettung.py <name>_region.json <name>_topologie.json --nur-pfeile      (Regionen Olten, Neuchâtel)
 
 Für jeden Abgang (Port) und jeden Pfeil eines Bahnhofplans wird dem Gleis in den vollständigen Regionsdaten nach aussen
 gefolgt (gleicher Way bevorzugt, sonst der geradeste Ast), bis es auf ein Gleis trifft, das ein anderer Bahnhofplan
@@ -18,14 +19,26 @@ Prüfung (Regel V, Befunde in verkettung.json und im Log):
   V2  ein Gleis ist im einen Plan ein Streckenabgang, im anderen ein Pfeil (Darstellung uneinheitlich)
   V3  ein Gleis kommt beim Nachbarn an, der Nachbar zeigt aber kein Gleis zurück (fehlt dort ganz)
 """
-import json, math, sys, os, collections
+import json, math, sys, os, re, unicodedata, collections
 import networkx as nx
 from shapely.geometry import LineString as _LSv, Point as _Ptv
 
 SRC, BPF = sys.argv[1], sys.argv[2]
 OUTF = sys.argv[sys.argv.index("--bericht") + 1] if "--bericht" in sys.argv else "verkettung.json"
 D = json.load(open(SRC))["elements"]; BP = json.load(open(BPF))
-lat0 = sum(b["lat"] for b in BP.values()) / max(len(BP), 1); KX = 111320 * math.cos(math.radians(lat0)); KY = 110540
+# Regionen Olten und Neuchâtel (region_olten_lauf.py) haben keine betriebspunkte.json: die Orte mit Bahnhofplan aus der Topologie
+# (25.12.2026). Dort bestimmt die Verkettung nur die Pfeile; die Abgänge ordnet netz_lage über die Ways der Topologie zu.
+NUR_PFEILE = "--nur-pfeile" in sys.argv
+if "nodes" in BP:
+    def slug(s_): return re.sub(r"[^a-z0-9]+", "_", unicodedata.normalize("NFKD", s_).encode("ascii", "ignore").decode().lower()).strip("_")
+    def slug_de(s_): return slug(s_.translate(str.maketrans({"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue"})))
+    _bp = {}
+    for b in (BP["nodes"].values() if isinstance(BP["nodes"], dict) else BP["nodes"]):
+        k = next((c for c in (slug_de(b["name"]), slug(b["name"])) if os.path.exists(c + "_ports.json")), None)
+        if k and b["kind"] == "station": _bp[k] = dict(name=b["name"])
+    BP = _bp
+_la = [b["lat"] for b in BP.values() if "lat" in b] or [g["lat"] for w in D for g in w.get("geometry", [])]
+lat0 = sum(_la) / max(len(_la), 1); KX = 111320 * math.cos(math.radians(lat0)); KY = 110540
 xy = lambda la, lo: (lo * KX, la * KY)
 
 G = nx.Graph(); P = {}; WN = {}
@@ -55,18 +68,28 @@ def _proj(pt, ns):
         if best is None or d < best[2]: best = (i, t, d)
     return best
 
+SPUR = {}               # Plan -> Knoten des zuletzt gefundenen Wegs zum Nachbarplan
 def _walk(own, prev, cur, L=15000.0):
-    d = math.dist(P[prev], P[cur]); w0 = G[prev][cur]["way"]; draussen = False
-    while d < L:
-        o = OWNER.get(cur)
-        if o is not None and o != own: return o
-        if o == own and draussen: return None          # zurück im eigenen Plan (Schleife)
-        if o is None: draussen = True                  # erst ab dem ersten Knoten ausserhalb des eigenen Plans zählt die Rückkehr
-        nx_ = [m for m in G[cur] if m != prev]
-        if not nx_: return None
-        h0 = math.atan2(P[cur][1] - P[prev][1], P[cur][0] - P[prev][0])
-        m = min(nx_, key=lambda m: (G[cur][m]["way"] != w0, abs((math.atan2(P[m][1] - P[cur][1], P[m][0] - P[cur][0]) - h0 + math.pi) % (2 * math.pi) - math.pi)))
-        w0 = G[cur][m]["way"]; d += math.dist(P[cur], P[m]); prev, cur = cur, m
+    """Nachbarplan, den das Gleis ab prev → cur zuerst erreicht. An einer Weiche zuerst auf demselben Way, sonst so gerade wie
+    möglich; endet dieser Ast an einem Prellbock, der nächste (25.12.2026, Pin 3i05: Gl. 133 Biel Mett – Bözingenfeld geht an der
+    Weiche in Gl. 173 weiter, der geradere Ast ist ein Stumpen). Nie rückwärts durch eine Weiche (Knick über 90°)."""
+    offen = [(prev, cur, math.dist(P[prev], P[cur]), False, (prev,))]; gesehen = set()
+    while offen:
+        prev, cur, d, draussen, spur = offen.pop()
+        while d < L and (prev, cur) not in gesehen:
+            gesehen.add((prev, cur)); w0 = G[prev][cur]["way"]; spur += (cur,)
+            o = OWNER.get(cur)
+            if o is not None and o != own:
+                SPUR[own] = spur
+                return o
+            if o == own and draussen: break               # zurück im eigenen Plan (Schleife)
+            if o is None: draussen = True                  # erst ab dem ersten Knoten ausserhalb des eigenen Plans zählt die Rückkehr
+            h0 = math.atan2(P[cur][1] - P[prev][1], P[cur][0] - P[prev][0])
+            dreh = lambda m: abs((math.atan2(P[m][1] - P[cur][1], P[m][0] - P[cur][0]) - h0 + math.pi) % (2 * math.pi) - math.pi)
+            nx_ = sorted((m for m in G[cur] if m != prev), key=lambda m: (G[cur][m]["way"] != w0, dreh(m)))
+            if not nx_: break
+            offen += [(cur, m, d + math.dist(P[cur], P[m]), draussen, spur) for m in reversed(nx_[1:]) if dreh(m) < math.pi / 2]
+            d += math.dist(P[cur], P[nx_[0]]); prev, cur = cur, nx_[0]
     return None
 
 def ziel(own, it):
@@ -88,9 +111,12 @@ def ziel(own, it):
         return _walk(own, prev, cur)
     n = it.get("knoten")
     if n in G:                          # nur Knoten bekannt (Pfeil «läuft weiter»): alle Äste ausserhalb des eigenen Plans
-        zs = {_walk(own, n, m) for m in G[n] if m not in GEZ.get(own, ())}
-        zs.discard(None)
-        return zs.pop() if len(zs) == 1 else None
+        zs = {}
+        for m in G[n]:
+            if m not in GEZ.get(own, ()) and (z_ := _walk(own, n, m)): zs.setdefault(z_, SPUR[own])
+        if len(zs) != 1: return None
+        z_, SPUR[own] = zs.popitem()
+        return z_
     return None
 
 # Strangbild (straenge.py): ein Streckenabgang führt zum Betriebspunkt am anderen Ende seines Strangs (Durchfahren eines
@@ -123,12 +149,14 @@ for k, p in PL.items():
     _seen = set()
     for art in ("ports", "pfeile"):
         for it in p.get(art, []):
+            if NUR_PFEILE and art == "ports": continue
             it["ziel"] = None; it["strang"] = None
             if SB and art == "ports" and it.get("pax"):
                 z_, i_ = ziel_strang(k, it)
                 if i_ is not None: it["ziel"], it["strang"] = (z_ if z_ in BP else None), i_
             if it["strang"] is None:
                 it["ziel"] = ziel(k, it)
+                if art == "pfeile": it["_spur"] = SPUR[k] if it["ziel"] else ()
                 # Abgang auf einem Gleis im Bahnhof, das erst nach einer weiteren Weiche in den Strang übergeht (Autoverlad
                 # 910 West): Strang zwischen den beiden Betriebspunkten, dessen eigenes Ende am nächsten liegt
                 if SB and art == "ports" and it.get("pax") and it["ziel"] and it.get("ll"):
@@ -142,6 +170,25 @@ for k, p in PL.items():
             _seen.add((art, it.get("knoten"), it.get("way")))
             if it["ziel"] and not it["doppelt"] and it["ziel"] in PL:      # nur Pläne (ein Halt ohne Plan zeigt nichts zurück)
                 PAAR[tuple(sorted((k, it["ziel"])))][k].append((art, it.get("pax", False), it.get("ref")))
+
+# Welcher Pfeil des Nachbarplans dasselbe Gleis ist (25.12.2026, Pin 3i05; REGELN 4.7): beide Wege laufen über dasselbe Gleis und kein
+# dritter Pfeil läuft darauf ein. netz_lage verbindet nur solche Paare; die Reihenfolge quer allein verband auch Gleise, zwischen
+# denen in OSM eine Weiche liegt (Niederbipp Industrie Gl. 96/97 treffen sich vor Oensingen: dort bleiben die Pfeile)
+_kanten = lambda q: {frozenset(e) for e in zip(q["_spur"], q["_spur"][1:])}
+_pf = []
+for k, p in PL.items():
+    _am = set(); _mx = (p.get("x_lo", 0) + p.get("x_hi", 0)) / 2
+    for q in p.get("pfeile", []): q["gegen"] = None
+    for q in sorted(p.get("pfeile", []), key=lambda q_: -abs(q_["x"] - _mx)):          # am selben Knoten gilt der äussere Pfeil
+        if not q.get("ziel") or q["doppelt"]: continue
+        if (q.get("knoten"), q["ziel"]) in _am: q["doppelt"] = True; continue       # zweiter Pfeil am selben Knoten zum selben Nachbarn
+        _am.add((q.get("knoten"), q["ziel"]))
+        if q["ziel"] in PL: _pf.append((k, q, _kanten(q)))
+for k, q, e in _pf:
+    _mit = [(k2, q2) for k2, q2, e2 in _pf if q2 is not q and e & e2]
+    if len(_mit) == 1 and _mit[0][0] == q["ziel"] and _mit[0][1]["ziel"] == k: q["gegen"] = _mit[0][1]["id"]
+for k, p in PL.items():
+    for q in p.get("pfeile", []): q.pop("_spur", None)
     json.dump(p, open(f"{k}_ports.json", "w"), ensure_ascii=False)
 
 name = lambda k: BP.get(k, {}).get("name", k)

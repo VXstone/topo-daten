@@ -960,15 +960,24 @@ def _pf_reg(n, q):
     p_ = pos[n] + rotv(np.array([q["x"] * S - cx_ * S, q["y"] * S - cy_ * S]), a_)
     u_ = rotv(np.array([math.cos(q["a"]), math.sin(q["a"])]), a_)
     return p_, u_ / (np.linalg.norm(u_) or 1)
+def _pf_gerade(n, q):
+    """Verbundener Pfeil mit schräger Spitze (25.12.2026, Pin 3i05 Biel Mett; REGELN 4.7): die Verbindung setzt am geraden Gleis vor
+    der Schräge an, die Schräge fällt weg – das Gleis läuft neben der Strecke weiter statt mit einem Zacken."""
+    b_ = open(PORTS[n]["_inset"] + "_bare.svg").read()
+    m = re.search(r"M([-\d.]+),([-\d.]+)Q([-\d.]+),([-\d.]+) [-\d.]+,[-\d.]+L%.1f,%.1f(?=[\s\"])" % (q["x"], q["y"]), b_)
+    if not m: return q
+    x0, y0, x1, y1 = map(float, m.groups()); PF_STUMMEL[n].append((q["x"], q["y"]))
+    return dict(q, x=x0, y=y0, a=math.atan2(y1 - y0, x1 - x0))
 if L0.get("pfeile_verbinden", True):
     _key = {nodes[n]["inset"]: n for n in ids if nodes[n]["inset"]}
     _pf = {n: [q for q in PORTS[n].get("pfeile", []) if q.get("ziel") and not q.get("doppelt")] for n in _key.values()}
     for a_n in _key.values():
         for b_n in _key.values():
             if a_n >= b_n: continue
-            pa = [q for q in _pf[a_n] if q["ziel"] == nodes[b_n]["inset"]]
-            pb = [q for q in _pf[b_n] if q["ziel"] == nodes[a_n]["inset"]]
+            pa = [q for q in _pf[a_n] if q["ziel"] == nodes[b_n]["inset"] and q.get("gegen") is not None]
+            pb = [q for q in _pf[b_n] if q["ziel"] == nodes[a_n]["inset"] and q.get("gegen") is not None]
             if not pa or not pb: continue
+            pa = [_pf_gerade(a_n, q) for q in pa]; pb = [_pf_gerade(b_n, q) for q in pb]
             A_ = [(q, *_pf_reg(a_n, q)) for q in pa]; B_ = [(q, *_pf_reg(b_n, q)) for q in pb]
             # Paarung in Querreihenfolge (4.11.2026, Sagliains Sasslatsch – Autoverlad: nächste Spitze zuerst kreuzte die
             # beiden Ladegleise, Treppen): beide Seiten quer zur Verbindungsrichtung sortiert, das k-te mit dem k-ten
@@ -2274,7 +2283,7 @@ def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False, schwarz=()):
     """untere Strecke Lu mit Lücke, obere Lo durchgezogen mit Brückenflügeln (REGELN 2.5);
     tunnel: keine Flügel, dafür an der unteren Strecke beidseits das Portal (Daniel 3.12.2026)"""
     from shapely.geometry import LineString as _L2, Point as _Pt2
-    from shapely.ops import substring as _sub
+    from shapely.ops import substring as _sub, unary_union
     def richtung(Ls):      # Sehne über ±12 px: eine Stufe genau an der Kreuzung zählt nicht (RG1, Lengnau 232)
         l = min((_L2(l_) for l_ in Ls if len(l_) > 1), key=lambda l_: l_.distance(_Pt2(X))); t = l.project(_Pt2(X))
         a, b = (l.interpolate(min(max(t + d_, 0), l.length)) for d_ in (-12, 12)); v = np.array([b.x - a.x, b.y - a.y])
@@ -2288,7 +2297,8 @@ def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False, schwarz=()):
         offs.append(float((np.array([p_.x, p_.y]) - X) @ no))
     lo_, hi_ = min(offs) - 5, max(offs) + 5
     sn = abs(float(uu @ no)) or 1.0
-    half = (hi_ - lo_) / 2 / sn + 3; cm = X + no * (lo_ + hi_) / 2
+    # Lücke bis vor die Flügel, auch bei flacher Querung (Pin 7ahh 25.12.2026, Lengnau): die Ecke der unteren Linie zählt
+    half = (hi_ - lo_) / 2 / sn + 3 if tunnel else ((hi_ - lo_) / 2 + 3 + wu / 2 * abs(float(uu @ uo))) / sn; cm = X + no * (lo_ + hi_) / 2
     weiss_ = []
     for l in Lu:      # untere Strecke: Lücke (nur Gleise, die die obere Strecke wirklich kreuzen; Rothrist 20.10.)
         if len(l) < 2 or not any(len(l2_) > 1 and _L2(l).intersects(_L2(l2_)) for l2_ in Lo): continue
@@ -2316,14 +2326,20 @@ def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False, schwarz=()):
         if i_ < len(schwarz) and schwarz[i_] and out[-1].startswith("<path "): out[-1] = out[-1].replace("<path ", '<path data-fluegel="1" ', 1)      # bleibt über der Lücke
     if tunnel == "luecke": return
     if tunnel:
-        nu = np.array([-uu[1], uu[0]])
+        nu = np.array([-uu[1], uu[0]])      # Portal öffnet nach aussen wie im Bahnhofplan (Pin 9rx8 25.12.2026)
         for l in Lu:
             p_ = _L2(l).interpolate(_L2(l).project(_Pt2(cm))); pc = np.array([p_.x, p_.y])
             for sg_ in (-1, 1):
                 e_ = pc + sg_ * uu * half
-                out.append('<path d="M' + "L".join(f"{q_[0]:.1f},{q_[1]:.1f}" for q_ in (e_ - sg_ * uu * 2.1 - nu * 3.8, e_ - nu * 2.5, e_ + nu * 2.5, e_ - sg_ * uu * 2.1 + nu * 3.8)) + '" fill="none" stroke="#8a8a8a" stroke-width="1" data-portal="osm"/>')
+                out.append('<path d="M' + "L".join(f"{q_[0]:.1f},{q_[1]:.1f}" for q_ in (e_ + sg_ * uu * 2.1 - nu * 3.8, e_ - nu * 2.5, e_ + nu * 2.5, e_ + sg_ * uu * 2.1 + nu * 3.8)) + '" fill="none" stroke="#8a8a8a" stroke-width="1" data-portal="osm"/>')
         return
     ln_ = half * abs(float(uu @ uo)) + 6      # Brückenflügel beidseits der oberen Strecke
+    # flache Querung: Flügel so kurz, dass seine Haken die untere Strecke nicht berühren (Pin 7ahh)
+    rest_ = [_L2(l).difference(unary_union([w_.buffer(0.05) for w_ in weiss_])) for l in Lu if len(l) > 1]
+    def _frei(ln):
+        return all(r_.distance(_L2([X + no * o_ + uo * v_ * ln, X + no * (o_ + sg_ * 4) + uo * v_ * (ln + 3)])) > wu / 2 + 2
+                   for sg_, o_ in ((-1, lo_ - 1), (1, hi_ + 1)) for v_ in (-1, 1) for r_ in rest_ if not r_.is_empty)
+    ln_ = next((v_ for v_ in np.arange(ln_, 5.9, -0.5) if _frei(v_)), ln_)
     for sg_, o_ in ((-1, lo_ - 1), (1, hi_ + 1)):
         b0 = X + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
         path([a0 + no * sg_ * 4 - uo * 3, a0, a1, a1 + no * sg_ * 4 + uo * 3], BK, 1.2)

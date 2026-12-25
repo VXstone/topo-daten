@@ -273,11 +273,19 @@ _kid = {w["id"] for w in out_w}
 _deg_o = collections.Counter(n for w in out_w if w["tags"].get("railway") == "rail" for n in w["nodes"])
 _end_o = {n for w in out_w if w["tags"].get("railway") == "rail" and w["tags"].get("service") for n in (w["nodes"][0], w["nodes"][-1]) if _deg_o[n] == 1}
 _weiter = collections.defaultdict(list)
+_inw = collections.defaultdict(set)              # Way -> übernommene Knoten (ein am Kreisrand gekürzter Way geht an seinem fehlenden Ende weiter)
+for w in out_w: _inw[w["id"]] |= set(w["nodes"])
 for e in D:
-    if e["type"] == "way" and e["id"] not in _kid and e.get("tags", {}).get("railway") in SCHMAL | {"rail"}:
-        for n in _end_o & set(e.get("nodes", [])): _weiter[n].append(bool(e["tags"].get("service")))
+    if e["type"] == "way" and e.get("tags", {}).get("railway") in SCHMAL | {"rail"}:
+        for n in _end_o & set(e.get("nodes", [])) - _inw.get(e["id"], set()): _weiter[n].append(bool(e["tags"].get("service")))
 out_n = [dict(e, tags=dict(e["tags"], anschluss="weiter" if _weiter.get(e["id"]) else "ende")) if e["id"] in _end_o
          and e.get("tags", {}).get("railway") == "switch" and all(_weiter.get(e["id"], [])) else e for e in out_n]
+# Gleis geht an einem Knoten ohne Weiche weiter (25.12.2026, Pin r20m, Biel Mett): derselbe Vermerk, damit kein Prellbock entsteht
+_nda = {e["id"] for e in out_n}
+for n in sorted(_end_o - _nda):
+    if _weiter.get(n) and all(_weiter[n]):
+        g_ = next(g for w in out_w for q, g in zip(w["nodes"], w["geometry"]) if q == n)
+        out_n.append(dict(type="node", id=n, lat=g_["lat"], lon=g_["lon"], tags=dict(anschluss="weiter")))
 json.dump({"elements": out_n + out_w}, open(os.path.join(OUT, "region.json"), "w"))
 # Rohausschnitt (alle Elemente im Rahmen, alle Tags) für lokale Fehlersuche: region_lauf.py --daten roh.json.gz
 with gzip.open(os.path.join(OUT, "roh.json.gz"), "wt") as f_: json.dump({"elements": [e for e in D if (e["type"] == "node" and inbox(e)) or (e["type"] == "way" and "geometry" in e and any(inbox(g) for g in e["geometry"]))]}, f_)

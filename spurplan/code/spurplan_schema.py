@@ -179,6 +179,42 @@ def _daten_rand(n):
 _da0 = {n for e in _NORM.values() if _bleibt(e) for n in e["nodes"]}
 AUSGEZEICHNET = _kleine_anlagen({i_: e for i_, e in _NORM.items() if not _bleibt(e)}, _da0) if _DROP else set()
 if AUSGEZEICHNET: print("REGELN 3.6 ausgezeichnet statt Pfeil:", len(AUSGEZEICHNET), "Ways", sorted(AUSGEZEICHNET))
+def _perron_ausfahrten(max_m=900):
+    """REGELN 1.21/3.6 (25.12.2026, Pin 6iz2, Biel Gl. 9/10): endet ein Perrongleis im Plan nur, weil seine Fortsetzung als
+    yard/spur weggelassen ist, bleibt der kürzeste Weg ohne Richtungswechsel bis zum nächsten Streckengleis im Plan
+    (dünn). Sonst sähe ein durchgehendes Perrongleis wie ein Stumpen aus."""
+    pr = {r_ for e in D if e["type"] == "way" and "platform" in (e.get("tags", {}).get("railway"), e.get("tags", {}).get("public_transport"))
+          for r_ in re.split(r"[;,/ ]+", e["tags"].get("ref", "")) if r_}
+    da = {i_ for i_, e in _NORM.items() if _bleibt(e) or i_ in AUSGEZEICHNET}
+    an = collections.defaultdict(list)                       # Knoten -> (Way, Nachbarknoten, Länge)
+    for i_, e in _NORM.items():
+        for p_, q_ in zip(e["nodes"], e["nodes"][1:]):
+            u, v = _ALL_LL[p_], _ALL_LL[q_]; L_ = math.hypot((u[0] - v[0]) * 110540, (u[1] - v[1]) * 111320 * math.cos(math.radians(u[0])))
+            an[p_].append((i_, q_, L_)); an[q_].append((i_, p_, L_))
+    def rtg(p_, q_):
+        u, v = _ALL_LL[p_], _ALL_LL[q_]; x, y = (v[1] - u[1]) * math.cos(math.radians(u[0])), v[0] - u[0]; h_ = math.hypot(x, y) or 1
+        return x / h_, y / h_
+    vor = lambda a_, b_, c_: sum(x * y for x, y in zip(rtg(a_, b_), rtg(b_, c_))) > 0.5
+    neu = set()
+    for i_ in da:
+        e = _NORM[i_]
+        if e["tags"].get("railway:track_ref") not in pr or e["tags"].get("service") in ("yard", "spur"): continue
+        for n0, vr in ((e["nodes"][0], e["nodes"][1]), (e["nodes"][-1], e["nodes"][-2])):
+            if any(w_ in da and vor(vr, n0, q_) for w_, q_, _ in an[n0]): continue        # geht im Plan weiter
+            hq, ges = [(0.0, n0, vr, ())], set()
+            while hq:
+                L_, n_, v_, weg = heapq.heappop(hq)
+                if (n_, v_) in ges or L_ > max_m: continue
+                ges.add((n_, v_))
+                am = [w_ for w_, q_, _ in an[n_] if w_ in da and vor(v_, n_, q_)] if weg else []
+                if am:                                            # nur bis zu einem Streckengleis; ein Weg in eine Abstellanlage bleibt weg (Bern 49/50)
+                    if any(_NORM[w_]["tags"].get("ref") or not _NORM[w_]["tags"].get("service") for w_ in am): neu |= set(weg)
+                    break
+                for w_, q_, l_ in an[n_]:
+                    if w_ not in da and vor(v_, n_, q_): heapq.heappush(hq, (L_ + l_, q_, n_, weg if w_ in weg else weg + (w_,)))
+    return neu
+AUSFAHRT = _perron_ausfahrten() if _DROP else set()
+if AUSFAHRT: print("REGELN 3.6 Fortsetzung eines Perrongleises bleibt im Plan:", sorted(AUSFAHRT)); AUSGEZEICHNET = set(AUSGEZEICHNET) | AUSFAHRT
 ways = {i_: e for i_, e in _NORM.items() if _bleibt(e) or i_ in AUSGEZEICHNET}
 # REGELN 2.4 (S2, 17.11.2026, Daniel Konolfingen 1689231106 «A ist eine einfache Weiche»): eine OSM-DKW/EKW mit weniger
 # als vier Armen in den Daten (alle Ways, auch nicht gezeichnete) ist eine einfache Weiche – der Tag ist unvollständig.
@@ -351,6 +387,9 @@ PLAT = [e for e in PLAT if not _bushalt(e)]
 # Perronfläche und Perronkanten (REGELN 1.17, T0 «Perrons», 19.12.2026, Uetliberg e92h: Fläche + Kanten «1»/«2» gaben drei
 # Perrons, einer davon als Mittelperron): liegt eine Perronkante (offener Way) auf dem Rand einer Perronfläche (≤ 4 m auf
 # mindestens 60 % ihrer Länge), gilt die Kante (sie trägt die Gleisnummer); die Fläche wird nicht zusätzlich gezeichnet.
+def _pl_layer(e):
+    try: return int(float(str(e["tags"].get("layer", "0")).split(";")[0]))
+    except ValueError: return 0
 def _flaeche_mit_kanten(e):
     g_ = e["geometry"]
     if len(g_) < 4 or (g_[0]["lat"], g_[0]["lon"]) != (g_[-1]["lat"], g_[-1]["lon"]): return False
@@ -358,6 +397,7 @@ def _flaeche_mit_kanten(e):
     _rand = _LSf([xy(p_) for p_ in g_])
     for k_ in PLAT:
         gk_ = k_["geometry"]
+        if _pl_layer(k_) != _pl_layer(e): continue          # Perron darunter ist keine Kante der Fläche (Biel: Gl. 11 unter 9/10, 25.12.2026)
         if k_ is e or len(gk_) < 2 or (gk_[0]["lat"], gk_[0]["lon"]) == (gk_[-1]["lat"], gk_[-1]["lon"]): continue
         _pk_ = [xy(p_) for p_ in gk_]; _lk = _LSf(_pk_)
         if _lk.length < 3: continue
@@ -381,7 +421,7 @@ PLAT = [e for e in PLAT if e not in _fl_weg]
 # Platz, die SZU-Gleise zwei Ebenen tiefer im Tunnel): liegt jedes Gleis bis 15 m neben dem Perron mindestens zwei Ebenen
 # (OSM layer, fehlt = 0) höher oder tiefer, gehört der Perron nicht zu diesen Gleisen. cfg «perron_ebene»: false = aus.
 if CFG.get("perron_ebene", True):
-    def _anderer_layer(e):
+    def _anderer_layer(e, ab=2):
         from shapely.geometry import LineString as _LSl, Point as _Pl
         def _ly(t):
             try: return int(float(str(t.get("layer", "0")).split(";")[0]))
@@ -389,10 +429,16 @@ if CFG.get("perron_ebene", True):
         _pe = [xy(g) for g in e["geometry"]]
         _pg = _LSl(_pe) if len(_pe) > 1 else _Pl(_pe[0])
         _nah = [w for w in ways.values() if len(w["geometry"]) > 1 and _LSl([xy(g) for g in w["geometry"]]).distance(_pg) <= 15]
-        return bool(_nah) and all(abs(_ly(w["tags"]) - _ly(e["tags"])) >= 2 for w in _nah)
+        return bool(_nah) and all(abs(_ly(w["tags"]) - _ly(e["tags"])) >= ab for w in _nah)
     _weg = [e for e in PLAT if _anderer_layer(e)]
     if ARGS.dbg and _weg: print("PERRON-EBENE weg", [(e["id"], e["tags"].get("name")) for e in _weg])
     PLAT = [e for e in PLAT if e not in _weg]
+    # Perron unter den Gleisen mit eigener Gleisnummer, die kein Gleis des Plans trägt (Biel Gl. 11 der Meterspur, 25.12.2026, Pin
+    # 6iz2): schon eine Ebene Unterschied reicht; nur beim Zeichnen weg wie die übrigen fremden Perrons
+    _nrn = {w["tags"].get("railway:track_ref") for w in ways.values()}
+    for e in PLAT:
+        _nr = set(filter(None, re.split(r"[;,/ ]+", e["tags"].get("ref", ""))))
+        if _nr and _pl_layer(e) < 0 and not _nr & _nrn and _anderer_layer(e, 1): PLAT_FREMD.add(e["id"])
 
 # Nebengleis-Tag mitten in einem Streckengleis (Pin s0io, 22.12.2026, Klosters Dorf Gl. 1: zwei Ways service=siding zwischen
 # zwei Stücken der 910, dazwischen keine Weiche – «wenn ohne Weichen über kurze Strecke dünn, dann durchziehen»): eine Kette
@@ -1427,6 +1473,16 @@ _streift = [sg for g_ in _kg.values() if len(_kg) > 1 and all(abs(SD[n_][1]) > 4
 if _streift:
     print("REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen:", sorted({sg["way"] for sg in _streift}))
     segs = [sg for sg in segs if not any(sg is x_ for x_ in _streift)]
+# REGELN 1.10 (25.12.2026, Pin s8tm, Bözingenfeld): ein Anschlussgleis verlässt den Plan seitlich und kommt weiter hinten nochmals ins
+# Fenster. Dieses Stück hängt an keinem Gleis des Plans; der Pfeil vorne zeigt das Gleis schon.
+_kpax = {k_ for k_, g_ in _kg.items() if any(passenger(x_["tags"]) for x_ in g_)}
+_kway = collections.defaultdict(set)
+for k_, g_ in _kg.items():
+    for x_ in g_: _kway[x_["way"]].add(k_)
+_kehrt = [x_ for k_, g_ in _kg.items() if k_ not in _kpax and any(_kway[y_["way"]] & _kpax for y_ in g_) for x_ in g_]
+if _kehrt:
+    print("REGELN 1.10: Gleis hinter seinem Pfeil nochmals im Fenster, weggelassen:", sorted({x_["way"] for x_ in _kehrt}))
+    segs = [sg for sg in segs if not any(sg is x_ for x_ in _kehrt)]
 for i, sg in enumerate(segs):
     sg["id"] = i
     p = np.array([SD[n] for n in sg["nodes"]])
@@ -1761,7 +1817,10 @@ for sg in segs:
     if not (sg["pax"] and (sg["tags"].get("service") == "siding" and sg["ref"] or not sg["tags"].get("service"))): continue
     for e_ in (0, -1):
         n0 = sg["nodes"][e_]; r_ = -1 if e_ == 0 else 1
-        if n0 not in SD or any(x is not sg and x["pax"] for x in _an21[n0]): continue           # dort geht es schon dick weiter
+        # dort geht es schon dick weiter – nur nach vorn: zwei Perrongleise, die sich an der Weiche treffen (Biel 6/7, 25.12.2026,
+        # Pin zcmv), führen nicht ineinander weiter (Richtungswechsel), beide brauchen die Anbindung dahinter
+        if n0 not in SD or any(x is not sg and x["pax"] and (SD.get(x["nodes"][0] if x["nodes"][-1] == n0 else x["nodes"][-1], SD[n0])[0] - SD[n0][0]) * r_ >= 0
+                               for x in _an21[n0]): continue
         if sg["cut0" if e_ == 0 else "cut1"] or any(w_["id"] != sg["way"] and n0 in w_["nodes"] and not w_["tags"].get("service") for w_ in ways.values()): continue     # läuft am Planrand weiter
         hq_ = [(0.0, 0, n0, ())]; ges_ = set(); z_ = 0
         while hq_:
@@ -5240,6 +5299,22 @@ deg = collections.Counter()
 for sg in segs: deg[sg["nodes"][0]] += 1; deg[sg["nodes"][-1]] += 1
 cutn = {sg["nodes"][0] for sg in segs if sg["cut0"]} | {sg["nodes"][-1] for sg in segs if sg["cut1"]}
 stops = [n for n, k in deg.items() if k == 1 and n not in cutn and use[n] == 1 and n not in CONT38 and n not in _done38 and n not in PFEIL_N]   # Gleisende mit Abgang in weggelassene Anlage: kein Prellbock
+# REGELN 1.13/3.6 (25.12.2026, Pin r20m, Biel Mett – Rangierbahnhof): geht das Gleis hinter dem Rand der Bahnhofdaten in eine Anlage
+# weiter, die der Plan nicht zeigt (region_vorbereiten: anschluss «weiter»), steht dort ein Pfeil statt eines Prellbocks. Ist das
+# Stück kürzer als die Pfeilspitze, zeigt der Pfeil von der Weiche schräg auf seine Seite.
+for n in [n_ for n_ in stops if ntag.get(n_, {}).get("anschluss") == "weiter" and n_ in home and n_ in SD]:
+    _sg = next((sg for sg in segs if n in (sg["nodes"][0], sg["nodes"][-1])), None)
+    if _sg is None: continue
+    _m = _sg["nodes"][-1] if _sg["nodes"][0] == n else _sg["nodes"][0]
+    _dr = 1 if SD[n][0] > SD[_m][0] else -1; _x, _yy = xpos(n, SD[n][0]), ypos(n)
+    _z = dict(way=int(_sg["way"]), knoten=n, ll=list(LL[n]) if n in LL else None)
+    stops.remove(n)
+    if abs(_x - xpos(_m, SD[_m][0])) >= 12 or abs(_yy - ypos(_m)) > 2:
+        arrows.append((_x, _yy, _dr)); PFEIL_ZIEL.append((_x, _yy, 0.0 if _dr > 0 else math.pi, _z)); continue
+    _up = -1 if SD[n][1] > SD[_m][1] else 1; _x = xpos(_m, SD[_m][0]) if _m in home else _x
+    _ex, _ey = _x + _dr * 11, _yy + _up * 19
+    _dd = f"M{_x:.1f},{_yy:.1f}L{_ex:.1f},{_ey:.1f}"; svg_paths[False].append(_dd); D_ID.append(({"data-w": int(_sg["way"])}, _dd))
+    STUBS.append((_ex, _ey, math.atan2(_ey - _yy, _ex - _x))); PFEIL_ZIEL.append((_ex, _ey, STUBS[-1][2], _z))
 # Pfeil «läuft weiter» (E2) nicht direkt auf die Weiche setzen, wo der gezeichnete Ast abbiegt (Neuchâtel 25.10.:
 # «Pfeil auf Gleis drauf»): kurzer gerader Stummel über die Weiche hinaus, Pfeil an dessen Ende
 _PST = CFG.get("pfeil_stummel_px", 14)
@@ -6400,6 +6475,46 @@ def _teilpfad_tausch(alt_, neu_):
         for q_ in (True, False): svg_paths[q_] = [dn_ if z_ == d2_ else z_ for z_ in svg_paths[q_]]
         DBG[:] = [(i_, dn_ if z_ == d2_ else z_) for i_, z_ in DBG]; D_ID[:] = [(i_, dn_ if z_ == d2_ else z_) for i_, z_ in D_ID]
         if d2_ in R45_TEIL: R45_TEIL[dn_] = R45_TEIL[d2_]
+# REGELN 1.14/1.30 (25.12.2026, Pin zcmv, Biel Gl. 6/7): eine Verbindung braucht für ihre Schräge mehr Länge als in OSM und kommt
+# erst hinter ihrer Weiche an; das Gleis, das dort auf der anderen Seite weggeht, beginnt aber an der Weiche. So bliebe davor ein
+# loses Stück, und der Fahrweg ginge nur mit Richtungswechsel. Die Verbindung beginnt darum früher auf ihrem eigenen Gleis, wenn
+# es dort gerade durchläuft und keine andere Weiche dazwischen liegt. Alle Pläne, kein Schalter.
+def _ankunft_an_weiche():
+    teile_, enden_, punkte_, gerk_, _ = _schraegen_lesen()
+    for i_, d_ in list(DBG):
+        sg = next((x for x in segs if x["id"] == i_), None)
+        m_ = VERB_PFAD.fullmatch(d_.strip()) if sg else None
+        if not m_: continue
+        x0, y0, h0, qa, _, a2, ay, b1, by, qb, y1, b2, _, h1 = map(float, m_.groups())
+        if abs(y1 - y0) < 8: continue
+        for vorn_ in (True, False):                   # Ankunft am rechten bzw. am linken Ende
+            n_, nz_ = (sg["nodes"][-1], sg["nodes"][0]) if vorn_ else (sg["nodes"][0], sg["nodes"][-1])
+            if n_ not in SD or n_ not in home or nz_ not in SD: continue
+            r_ = 1 if vorn_ else -1; xk_, yk_, xe_ = (qb, y1, h1) if vorn_ else (qa, y0, x0)
+            ys_, xs_ = (y0, x0) if vorn_ else (y1, h1)
+            xn_ = xpos(n_, SD[n_][0]); v_ = (xe_ - xn_) * r_
+            if v_ < 8 or abs(ypos(n_) - yk_) > 0.6: continue
+            sz_ = 1 if ys_ > yk_ else -1                # von dieser Seite kommt die Verbindung
+            if not any(e_[4] != d_.strip() and abs(e_[1] - yk_) < 0.6 and -1 <= (e_[0] - xn_) * r_ < v_ - 4 and e_[3] == -sz_ and e_[2] * e_[3] * r_ > 0 for e_ in enden_): continue
+            # eigenes Gleis: Höhe des geraden Stücks, das bis zur Weiche reicht
+            yg_ = min({g_[2] for g_ in gerk_ if abs(g_[2] - ys_) < 4 and abs(g_[3] - g_[1]) > 8}, key=lambda y_: abs(y_ - ys_), default=None)
+            if yg_ is None: continue
+            xz_ = xs_ - r_ * v_
+            lo_, hi_ = min(xz_, xs_) , max(xz_, xs_); frei_ = lo_
+            for a_, b_ in sorted((min(g_[1], g_[3]), max(g_[1], g_[3])) for g_ in gerk_ if abs(g_[2] - yg_) < 0.6):
+                if a_ <= frei_ + 0.8: frei_ = max(frei_, b_)
+            if frei_ < hi_ - 9: continue               # Gleis läuft dort nicht gerade durch
+            if any(abs(e_[1] - yg_) < 0.6 and e_[4] != d_.strip() and lo_ + 4 < e_[0] < hi_ - 14 for e_ in enden_): continue      # andere Weiche dazwischen
+            s_ = -r_ * v_; dy_ = yg_ - ys_
+            if vorn_: neu_ = f"M{x0 + s_:.1f},{yg_:.1f}H{h0 + s_:.1f}Q{qa + s_:.1f},{yg_:.1f} {a2 + s_:.1f},{ay + dy_:.1f}L{b1 + s_:.1f},{by:.1f}Q{qb + s_:.1f},{y1:.1f} {b2 + s_:.1f},{y1:.1f}H{h1 + s_:.1f}"
+            else: neu_ = f"M{x0 + s_:.1f},{y0:.1f}H{h0 + s_:.1f}Q{qa + s_:.1f},{y0:.1f} {a2 + s_:.1f},{ay:.1f}L{b1 + s_:.1f},{by + dy_:.1f}Q{qb + s_:.1f},{yg_:.1f} {b2 + s_:.1f},{yg_:.1f}H{h1 + s_:.1f}"
+            _teilpfad_tausch(d_.strip(), neu_); NETZ_X[nz_] = xz_
+            return f"{xe_:.0f}/{yk_:.0f} um {v_:.0f} px"
+    return None
+for _ in range(20):
+    _av = _ankunft_an_weiche()
+    if not _av: break
+    print("REGELN 1.14 Verbindung kommt an ihrer Weiche an:", _av)
 def _flucht_versetzen():
     slip_ = [(xpos(n_, SD[n_][0]), ypos(n_)) for n_, t_ in ntag.items() if "slip" in t_.get("railway:switch", "") and n_ in SD and n_ in home]
     erg_ = []
@@ -7808,7 +7923,12 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
         # ref zuerst: zwei genannte Gleise → genau zwischen diese; ein genanntes Gleis → an dieses, Seite örtlich.
         def _eindeutig(cnt_):           # häufigstes Paar nur bei klarer Mehrheit (Gleichstand: Lage wie bisher)
             mc_ = cnt_.most_common(2)
-            if not mc_ or (len(mc_) == 2 and mc_[1][1] >= 0.8 * mc_[0][1]): return None
+            if not mc_: return None
+            if len(mc_) == 2 and mc_[1][1] >= 0.8 * mc_[0][1]:
+                # beide Paare haben auf einer Seite dasselbe Gleis: der Perron liegt an diesem (Grenchen Süd Gl. 1: auf der Osthälfte
+                # beginnen dahinter zwei Stumpengleise; 25.12.2026, Pin 3xwr)
+                gl_ = [i_ for i_ in (0, 1) if mc_[0][0][i_] is not None and mc_[0][0][i_] == mc_[1][0][i_]]
+                return max((k_ for k_, _ in mc_), key=lambda k_: None not in k_) if len(gl_) == 1 else None
             return mc_[0][0]
         if _pk is None:
             _geo_ = [xy(g) for g in e["geometry"]]; _pts_ = []

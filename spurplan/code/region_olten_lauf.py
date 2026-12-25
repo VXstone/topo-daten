@@ -202,6 +202,11 @@ for b, ll in _fremd.items():
 R = K["region"]
 ZIEL = os.path.normpath(os.path.join(WS, R["ausgabe"]))
 alt_r = lesen(ZIEL)
+# Pfeile, die beim Nachbarbahnhof ankommen (25.12.2026, Pin 3i05 Biel Mett – Bözingenfeld, REGELN 4.7): wie in den übrigen Regionen
+_lage = os.path.join(TMP, f"{R['name']}_lage.json")
+_osm_r = (json.load(open(_lage)) if os.path.exists(_lage) else {}).get("osm", "region.json")
+rc_v, o_v = sh([os.path.join(HERE, "verkettung.py"), _osm_r, f"{R['name']}_topologie.json", "--nur-pfeile"])
+print(o_v.strip()[-600:]); bericht["verkettung"] = dict(ok=rc_v == 0, log=o_v[-1500:])
 rc, o = sh(["netz_lage.py", R["name"], R["titel"], "_region_neu.svg"])
 bericht["region"] = dict(ok=rc == 0, log=o[-1500:])
 if rc == 0:
