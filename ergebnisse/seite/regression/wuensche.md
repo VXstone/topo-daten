@@ -12,18 +12,18 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | region_vereina | Region | 2 | 8 |  | 36 |
 | solothurn | Olten 5 · Olten – Solothurn | 5 |  | 0 | 30 |
 | olten | Olten 1 · Knoten Olten | 3 |  | 3 | 27 |
+| region_szu | Region | 3 |  |  | 18 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 2 |  | 1 | 15 |
 | murten | NE 3 · Lyss – Kerzers – Murten – Payerne | 1 |  | 3 | 15 |
-| region_szu | Region | 2 |  |  | 12 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 1 |  | 1 | 9 |
 | thun | Bahnhöfe ohne Regionalplan | 1 |  | 0 | 6 |
 | mob__chamby | MOB · Bahnhöfe | 1 |  | 0 | 6 |
 | mob__zweisimmen | MOB · Bahnhöfe | 1 |  | 0 | 6 |
 | vereina__sagliains | Vereina · Bahnhöfe | 0 |  | 2 | 6 |
+| szu__zurich_giesshubel | SZU · Bahnhöfe | 0 |  | 2 | 6 |
 | olten_hammer | Olten 1 · Knoten Olten | 0 |  | 1 | 3 |
 | rothrist | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | 0 |  | 1 | 3 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 0 |  | 1 | 3 |
-| szu__zurich_giesshubel | SZU · Bahnhöfe | 0 |  | 1 | 3 |
 | wirkung | Werkzeugkasten | 0 |  |  | 0 |
 | konolfingen | Bahnhöfe ohne Regionalplan | 0 |  | 0 | 0 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | 0 |  | 0 | 0 |

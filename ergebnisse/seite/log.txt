@@ -1,8 +1,8 @@
 44 Felder
 18 Einträge
 Karten: 21 Bahnhofpläne, 132 nur im Regionalplan
-kappen (REGELN 1.6): 38 Enden ausgerichtet, 14 Enden gekürzt
-index.html 4004 KB, 33 Pläne
+kappen (REGELN 1.6): 37 Enden ausgerichtet, 16 Enden gekürzt
+index.html 4018 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 14/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,11 +62,12 @@ Hinweis-Abdeckung: 14/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.6  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4013 KB, 34 Pläne
+index.html 4025 KB, 34 Pläne
 Topologie-Inventur: offen 51 (Kreuzungen 23, Gleis auf Gleis 5, Weichen-Orte 0, Fahrwege wie OSM 13, lose Enden 9, Portale 1, Perrons 0), Ausnahmen 2
-index.html 4029 KB, 35 Pläne
+index.html 4041 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
+region_szu                   veröffentlicht                     14 Stellen  vermutlich besser  G2 3→4, GG 4→1, GP 1→0, GQ 3→4, T7 1→2, W53 2→3 (Wunsch-Summe +14)
 thun                         Archivbeginn (Abnahme 2026-10-15)    2 Stellen  vermutlich besser  G2 6→5, G6 2→1, GE 2→0
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
@@ -76,6 +77,7 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  sch
 kerzers                      bestätigt 2026-11-07                2 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 31 Pläne, 7 geändert {'vermutlich besser': 3, 'gleichwertig': 3, 'schlechter?': 1}
+szu__zurich_giesshubel       veröffentlicht                      5 Stellen  Fehler? Topologie  G2 2→5, GP 1→0, GQ 6→5, T7 1→2, VA1 1→0, VB1 3→2, VB2 1→2, VD1 9→7, W56 1→2 (Wunsch-Summe +11)
+Regression: 31 Pläne, 9 geändert {'vermutlich besser': 4, 'gleichwertig': 3, 'schlechter?': 1, 'Fehler? Topologie': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 334

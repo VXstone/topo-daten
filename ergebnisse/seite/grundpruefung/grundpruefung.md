@@ -24,11 +24,11 @@
 | region_killwangen | **4** (Basis 0) | **22** (Basis 0) | · | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 1 | **10** (Basis 2) | 1 | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **4** (Basis 3) | 10.08 |
-| region_szu | 0 ↓12 | 4 ↓14 | 3 ↓8 | **1** (Basis 0) | · | · | 0 ↓12 | 10.08 |
+| region_szu | 0 ↓12 | 1 ↓14 | 4 ↓8 | · | · | · | 0 ↓12 | 10.08 |
 | region_vereina | 1 | 4 ↓5 | 0 ↓2 | · | · | 1 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
 | solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
-| szu__zurich_giesshubel | 0 ↓10 | 6 ↓16 | 6 ↓7 | **1** (Basis 0) | · | 1 | 0 ↓6 | 24.0 |
+| szu__zurich_giesshubel | 0 ↓10 | 6 ↓16 | 5 ↓7 | · | · | 1 | 0 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 0 ↓2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
 | vereina__sagliains | · | 0 ↓3 | · | · | · | · | · | 24.0 |
@@ -192,7 +192,3 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 4156.9/-3055.9: loses Gleisende, Stück 44 px
   - 4154.0/-3010.8: loses Gleisende, Stück 44 px
   - 4174.3/-3045.9: Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px
-- **region_szu** GP: 0 → 1
-  - 519.5/68.1: Pfeilspitze 3.5 px neben einem Gleis (< ½ Ebene)
-- **szu__zurich_giesshubel** GP: 0 → 1
-  - 304.0/180.2: Pfeilspitze 8.3 px neben einem Gleis (< ½ Ebene)

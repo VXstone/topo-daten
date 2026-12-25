@@ -15,9 +15,9 @@
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | mob__zweisimmen | **2** (Basis 0) | 1 ↓3 | · | · | · | · | · | 3 |
 | solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
-| szu__zurich_giesshubel | · | 1 ↓2 | · | · | 2 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
 | konolfingen | · | 0 ↓2 | · | · | 2 ↓6 | · | · | 2 |
+| szu__zurich_giesshubel | · | 0 ↓2 | · | · | 2 | · | · | 2 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__chamby | 0 ↓1 | 0 ↓1 | · | 0 ↓1 | 0 ↓1 | · | · | 0 |
 | mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |
