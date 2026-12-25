@@ -1,4 +1,4 @@
-# OSM-Verdacht (31) – Register 47 Bahnhöfe, 26 Pläne
+# OSM-Verdacht (31) – Register 47 Bahnhöfe, 27 Pläne
 
 - OB Betriebspunkt im Perimeter ohne Plan: 21
 - OG Gleise mit Perron SBB ≠ OSM: 5

@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 55 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 58 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 3 (SP1 region_killwangen, SP2 region_killwangen, SP3 olten)",
  "seit": "d4f75e7d",
  "geeicht": [
   "GE",
@@ -40,6 +40,11 @@
    "ungeeicht": 2,
    "falsch": 0
   },
+  "region_killwangen": {
+   "offen": 3,
+   "ungeeicht": 0,
+   "falsch": 3
+  },
   "region_ne": {
    "offen": 11,
    "ungeeicht": 1,
@@ -48,6 +53,7 @@
  },
  "abgenommen": {},
  "plan_geaendert": {
+  "region_killwangen": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -76,12 +82,53 @@
   "zofingen": false
  },
  "messlatte": [],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_killwangen:GE:836:637",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 200 px",
+   "x": 836.2,
+   "y": 636.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_killwangen:GGk:550:129",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
+   "x": 550.2,
+   "y": 129.2,
+   "bahnhof": "wurenlos"
+  },
+  {
+   "schluessel": "region_killwangen:GGk:482:323",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 482.2,
+   "y": 322.7,
+   "bahnhof": "killwangen_spreitenbach"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_killwangen",
+   "text": "G0 schlechter als veröffentlicht: GS 0→2, GG 0→18, GQ 0→1, GP 0→1, GW 0→1, GT 0→4, GE 0→1"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

@@ -1,8 +1,8 @@
 44 Felder
 18 Einträge
-Karten: 21 Bahnhofpläne, 120 nur im Regionalplan
-kappen (REGELN 1.6): 38 Enden ausgerichtet, 11 Enden gekürzt
-index.html 3874 KB, 32 Pläne
+Karten: 21 Bahnhofpläne, 132 nur im Regionalplan
+kappen (REGELN 1.6): 39 Enden ausgerichtet, 12 Enden gekürzt
+index.html 3990 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.0  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,10 +62,10 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        123.3  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         67.8  DKW?
 · zcz3 solothurn                    -                         56.8  nicht verbunden
-index.html 3880 KB, 33 Pläne
-Topologie-Inventur: offen 58 (Kreuzungen 24, Gleis auf Gleis 4, Weichen-Orte 12, Fahrwege wie OSM 11, lose Enden 6, Portale 1, Perrons 0), Ausnahmen 2
-index.html 3899 KB, 34 Pläne
-/home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:254: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+index.html 3997 KB, 34 Pläne
+Topologie-Inventur: offen 61 (Kreuzungen 24, Gleis auf Gleis 6, Weichen-Orte 12, Fahrwege wie OSM 11, lose Enden 7, Portale 1, Perrons 0), Ausnahmen 2
+index.html 4016 KB, 35 Pläne
+/home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
@@ -76,6 +76,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  sch
 kerzers                      bestätigt 2026-11-07                1 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 30 Pläne, 8 geändert {'vermutlich besser': 3, 'gleichwertig': 4, 'schlechter?': 1}
+Regression: 31 Pläne, 8 geändert {'vermutlich besser': 3, 'gleichwertig': 4, 'schlechter?': 1}
 Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
 Schalter ohne Regel: 17 · nur-hier-Schalter: 62 (mit Ausnahmezeile 0) · Parameter je Ort: 43 · Handlinien (Quelle): 147 · Override-Schlüssel: 333

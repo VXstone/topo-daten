@@ -1,6 +1,6 @@
 # Hauptgleis-Topologie HT (REGELN 0.1 / Kopf «HT») – Plan aus Code gegen OSM, nur Hauptgleise
 
-24 Pläne mit Netzmodell; Basis: spurplan/hauptgleis_basis.json [plaene]. Ziel ist 0 in jedem Plan; neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
+25 Pläne mit Netzmodell; Basis: spurplan/hauptgleis_basis.json [plaene]. Ziel ist 0 in jedem Plan; neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
 
 | Plan | HT1 | HT2 | HT3 | HT4 | HT5 | HT6 | HT7 | Summe |
 |---|---|---|---|---|---|---|---|---|
@@ -25,6 +25,7 @@
 | neuchatel | · | · | · | · | · | · | · | 0 |
 | olten_hammer | · | · | · | · | · | · | · | 0 |
 | region | · | · | · | · | · | 0 ↓5 | 0 ↓10 | 0 |
+| region_killwangen | · | · | · | · | · | · | · | 0 |
 | region_mob | · | · | · | · | · | · | · | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |

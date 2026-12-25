@@ -1,4 +1,4 @@
-30 Pläne, 8 geändert: 3 vermutlich besser, 4 gleichwertig, 1 schlechter?
+31 Pläne, 8 geändert: 3 vermutlich besser, 4 gleichwertig, 1 schlechter?
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|

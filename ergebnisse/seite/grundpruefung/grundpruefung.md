@@ -1,6 +1,6 @@
 # Grundprüfung G0 (REGELN «Grundprüfung als Sperre») – nur gezeichnete Geometrie
 
-28 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
+29 Pläne; Basis: spurplan/grundpruefung_basis.json [plaene]. Neue Befunde (Zunahme gegen Basis) machen den Workflow rot.
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
@@ -21,6 +21,7 @@
 | olten | 1 | 13 | 0 ↓1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | region | 1 ↓8 | 15 ↓22 | 0 ↓2 | 3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
+| region_killwangen | **2** (Basis 0) | **18** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **4** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 1 ↓3 | **6** (Basis 3) | 0 ↓1 | 3 | · | **2** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 1 | **11** (Basis 2) | 1 | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 2 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 4 ↓14 | 3 ↓8 | **1** (Basis 0) | · | · | 0 ↓12 | 10.08 |
@@ -124,6 +125,41 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 1720.3/-25.6: Treppe, Versatz 11.6 px
   - 3092.5/-170.6: Treppe, Versatz 82.1 px
   - 3098.3/-160.6: Treppe, Versatz 82.1 px
+- **region_killwangen** GS: 0 → 2
+  - 526.2/284.0: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+  - -1125.2/684.2: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+- **region_killwangen** GG: 0 → 18
+  - -185.1/-414.2: zwei Gleise 14 px aufeinander
+  - 605.9/341.6: zwei Gleise 16 px aufeinander
+  - 636.4/529.6: zwei Gleise 13 px aufeinander
+  - 530.8/410.5: zwei Gleise 22 px aufeinander
+  - 642.6/527.9: zwei Gleise 13 px aufeinander
+  - 641.0/477.9: zwei Gleise 49 px aufeinander
+  - 522.2/280.0: zwei Gleise 15 px aufeinander
+  - 485.7/336.8: zwei Gleise 15 px aufeinander
+  - 545.3/345.9: zwei Gleise 30 px aufeinander
+  - 513.9/350.8: zwei Gleise 13 px aufeinander
+  - 674.4/475.0: zwei Gleise 58 px aufeinander
+  - -1115.6/681.7: zwei Gleise 23 px aufeinander
+  - -1111.8/717.7: zwei Gleise 26 px aufeinander
+  - -798.6/612.9: zwei Gleise 36 px aufeinander
+  - -380.4/-565.5: zwei Gleise 23 px aufeinander
+  - -528.5/-756.3: zwei Gleise 25 px aufeinander
+  - 149.0/-36.0: zwei Gleise 21 px aufeinander
+  - 293.7/94.3: zwei Gleise 14 px aufeinander
+- **region_killwangen** GQ: 0 → 1
+  - -171.5/-349.3: Querabstand nach dem Knick 26.5 px statt 10.1 px wie davor
+- **region_killwangen** GP: 0 → 1
+  - 630.5/406.3: Pfeil zeigt innert 15 px auf ein Gleis
+- **region_killwangen** GW: 0 → 1
+  - 103.3/-110.2: Knick 94° im Gleis
+- **region_killwangen** GT: 0 → 4
+  - 394.7/314.5: Treppe, Versatz 33.5 px
+  - 387.8/288.5: Treppe, Versatz 33.7 px
+  - -624.8/587.2: Treppe, Versatz 40.2 px
+  - 24.4/388.5: Treppe, Versatz 20.2 px
+- **region_killwangen** GE: 0 → 1
+  - 836.2/636.9: loses Gleisende, Stück 200 px
 - **region_mob** GG: 3 → 6
   - 212.0/-2269.8: zwei Gleise 16 px aufeinander
   - 166.0/-2247.4: zwei Gleise 22 px aufeinander

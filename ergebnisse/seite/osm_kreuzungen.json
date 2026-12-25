@@ -75,6 +75,55 @@
    }
   ]
  },
+ "region_killwangen": {
+  "osm_kreuzungen": 6,
+  "befunde": [
+   {
+    "regel": "OK1",
+    "x": 67.2,
+    "y": -79.3,
+    "ways": [
+     114662107,
+     1354212263
+    ],
+    "abstand": 74.2,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 114662107 (710 715, Ebene -3) × Way 1354212263 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 74 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": 52.2,
+    "y": -66.3,
+    "ways": [
+     114662107,
+     1354212264
+    ],
+    "abstand": 114.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 114662107 (710 715, Ebene -3) × Way 1354212264 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 114 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": 54.2,
+    "y": -78.3,
+    "ways": [
+     8062817,
+     1354212263
+    ],
+    "abstand": 56.5,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 8062817 (710 615, Ebene -3) × Way 1354212263 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 57 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": 39.2,
+    "y": -65.3,
+    "ways": [
+     8062817,
+     1354212264
+    ],
+    "abstand": 95.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 8062817 (710 615, Ebene -3) × Way 1354212264 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 95 px)"
+   }
+  ]
+ },
  "region_mob": {
   "osm_kreuzungen": 1,
   "befunde": []

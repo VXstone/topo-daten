@@ -1,20 +1,20 @@
 {
- "offen": 58,
+ "offen": 61,
  "ausnahmen": 2,
  "je_art": {
-  "lose Enden": 6,
+  "lose Enden": 7,
   "Kreuzungen": 24,
   "Weichen-Orte": 12,
-  "Gleis auf Gleis": 4,
+  "Gleis auf Gleis": 6,
   "Fahrwege wie OSM": 11,
   "Portale": 1
  },
  "je_regel": {
-  "GE": 6,
+  "GE": 7,
   "HT7": 2,
   "GS": 22,
   "HT8a": 5,
-  "GGk": 4,
+  "GGk": 6,
   "HT2": 9,
   "HT4": 1,
   "HT3": 1,
@@ -26,6 +26,7 @@
   "basel": 24,
   "bern": 10,
   "region": 12,
+  "region_killwangen": 3,
   "region_ne": 12
  },
  "zeilen": [
@@ -38,7 +39,7 @@
    "x": 1790.3,
    "y": 309.2,
    "status": "offen",
-   "nr": 54
+   "nr": 56
   },
   {
    "schluessel": "bern:GE:409:278",
@@ -49,7 +50,7 @@
    "x": 409.2,
    "y": 278.0,
    "status": "offen",
-   "nr": 55
+   "nr": 57
   },
   {
    "schluessel": "bern:GE:470:302",
@@ -60,7 +61,7 @@
    "x": 469.5,
    "y": 302.0,
    "status": "offen",
-   "nr": 56
+   "nr": 58
   },
   {
    "schluessel": "region:GE:-1081:451",
@@ -71,7 +72,18 @@
    "x": -1080.7,
    "y": 450.7,
    "status": "offen",
-   "nr": 57
+   "nr": 59
+  },
+  {
+   "schluessel": "region_killwangen:GE:836:637",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 200 px",
+   "x": 836.2,
+   "y": 636.9,
+   "status": "offen",
+   "nr": 60
   },
   {
    "schluessel": "region_ne:GE:4044:-2997",
@@ -82,7 +94,7 @@
    "x": 4044.4,
    "y": -2996.9,
    "status": "offen",
-   "nr": 59
+   "nr": 62
   },
   {
    "schluessel": "region_ne:GE:4034:-2939",
@@ -93,7 +105,7 @@
    "x": 4033.9,
    "y": -2938.8,
    "status": "offen",
-   "nr": 58
+   "nr": 61
   },
   {
    "schluessel": "region_ne:HT7:4040:-2958",
@@ -390,7 +402,7 @@
    ],
    "quelle": "IDs",
    "status": "offen",
-   "nr": 31
+   "nr": 33
   },
   {
    "schluessel": "region:HT8a:1139244757",
@@ -405,7 +417,7 @@
    ],
    "quelle": "IDs",
    "status": "offen",
-   "nr": 30
+   "nr": 32
   },
   {
    "schluessel": "region:HT8a:2574514003",
@@ -420,7 +432,7 @@
    ],
    "quelle": "IDs",
    "status": "offen",
-   "nr": 33
+   "nr": 35
   },
   {
    "schluessel": "region_ne:GS:2325:-1906",
@@ -475,7 +487,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 42
+   "nr": 44
   },
   {
    "schluessel": "basel:HT2:1099:382",
@@ -491,7 +503,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 45
+   "nr": 47
   },
   {
    "schluessel": "basel:HT2:1044:478",
@@ -507,7 +519,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 44
+   "nr": 46
   },
   {
    "schluessel": "basel:HT2:934:533",
@@ -523,7 +535,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 43
+   "nr": 45
   },
   {
    "schluessel": "basel:HT2:2111:381",
@@ -539,7 +551,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 46
+   "nr": 48
   },
   {
    "schluessel": "bern:GGk:1271:134",
@@ -581,7 +593,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 47
+   "nr": 49
   },
   {
    "schluessel": "bern:HT2:807:132",
@@ -597,7 +609,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 48
+   "nr": 50
   },
   {
    "schluessel": "bern:HT2:824:206",
@@ -613,7 +625,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 49
+   "nr": 51
   },
   {
    "schluessel": "region:GGk:-3088:579",
@@ -642,7 +654,33 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 50
+   "nr": 52
+  },
+  {
+   "schluessel": "region_killwangen:GGk:550:129",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
+   "x": 550.2,
+   "y": 129.2,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 30
+  },
+  {
+   "schluessel": "region_killwangen:GGk:482:323",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 482.2,
+   "y": 322.7,
+   "ways": null,
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 29
   },
   {
    "schluessel": "region_ne:HT3:2341:-2004",
@@ -658,7 +696,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 52
+   "nr": 54
   },
   {
    "schluessel": "region_ne:HT2:2583:-2084",
@@ -675,7 +713,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 51
+   "nr": 53
   },
   {
    "schluessel": "region_ne:PT3:2647:-2175",
@@ -687,7 +725,7 @@
    "y": -2174.8,
    "quelle": "portale",
    "status": "offen",
-   "nr": 60
+   "nr": 63
   },
   {
    "schluessel": "region:HT8a:631898919",
@@ -712,7 +750,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 32
+   "nr": 34
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -733,7 +771,7 @@
    ],
    "status": "ausnahme",
    "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)",
-   "nr": 41
+   "nr": 43
   },
   {
    "schluessel": "region:HT8b:663608703",
@@ -758,7 +796,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 35
+   "nr": 37
   },
   {
    "schluessel": "region:HT8a:1139244757",
@@ -778,7 +816,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 29
+   "nr": 31
   },
   {
    "schluessel": "region:HT8b:1534496664",
@@ -798,7 +836,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 34
+   "nr": 36
   },
   {
    "schluessel": "region:HT8b:1551002522",
@@ -828,7 +866,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 36
+   "nr": 38
   },
   {
    "schluessel": "region:HT9:1589994408",
@@ -863,7 +901,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 37
+   "nr": 39
   },
   {
    "schluessel": "region_ne:HT8b:240248086",
@@ -888,7 +926,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 40
+   "nr": 42
   },
   {
    "schluessel": "region_ne:HT8b:1519295703",
@@ -913,7 +951,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 38
+   "nr": 40
   },
   {
    "schluessel": "region_ne:HT8b:1519295721",
@@ -938,7 +976,7 @@
     ]
    ],
    "status": "offen",
-   "nr": 39
+   "nr": 41
   },
   {
    "schluessel": "pin:e065",
@@ -951,7 +989,7 @@
    "pin": "e065",
    "status": "ausnahme",
    "ausnahme": "Olten: Pfeil 864/302 statt der drei Abstellgleise Gl. 60–62 (50062930, 50062929, 313260121); neben Handlinien mit festen Ebenen bleibt der Pfeil (REGELN 3.6), bis die Handlinien dort weg sind",
-   "nr": 53
+   "nr": 55
   }
  ]
 }
