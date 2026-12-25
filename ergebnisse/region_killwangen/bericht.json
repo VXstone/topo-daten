@@ -1,7 +1,7 @@
 {
  "region": "killwangen",
- "erzeugt": "2026-12-25 11:13 UTC",
- "code_commit": "199145e7e9c6bcfde7d9a882a8f1d55934e122a7",
+ "erzeugt": "2026-12-25 12:32 UTC",
+ "code_commit": "62eb01ab84f3ece9d9f4e17fd81ce9f97c84fe36",
  "bahnhoefe": {
   "otelfingen": {
    "name": "Otelfingen",
@@ -18,7 +18,7 @@
   "baden": {
    "name": "Baden",
    "ok": true,
-   "befunde": "Befunde: {'A': 1}",
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "killwangen_spreitenbach": {
@@ -85,23 +85,25 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 123,
-  "ergebnis": 123,
-  "drehung": {},
-  "varianten": 37
+  "ausgang": 146,
+  "ergebnis": 93,
+  "drehung": {
+   "Würenlos": -30
+  },
+  "varianten": 38
  },
  "netz_lage": 0,
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_killwangen: 110 Weichen, Orte {'plan': 110}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 10,
+  "treppen": 7,
   "ecken": 1
  },
  "regeln": {
-  "G2": 8,
+  "G2": 9,
   "G6": 1
  },
- "planrand": 4,
+ "planrand": 1,
  "lage": {
   "L3": 3,
   "L3a": 1
@@ -113,21 +115,21 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 8,
+  "regel_G2": 9,
   "regel_G6": 1,
-  "ruhe_treppen": 10,
+  "ruhe_treppen": 7,
   "ruhe_ecken": 1,
-  "planrand": 4,
+  "planrand": 1,
   "lage_L3": 3,
   "lage_L3a": 1
  },
- "unruhe": 183,
+ "unruhe": 146,
  "unruhe_teile": {
-  "regel_G2": 16,
+  "regel_G2": 18,
   "regel_G6": 3,
-  "ruhe_treppen": 80,
+  "ruhe_treppen": 56,
   "ruhe_ecken": 4,
-  "planrand": 20,
+  "planrand": 5,
   "lage_L3": 60
  }
 }

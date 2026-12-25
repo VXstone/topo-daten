@@ -14,79 +14,80 @@
   "merge_junction_m": 200
  },
  "Otelfingen": [
-  981,
-  120
+  859,
+  -155
  ],
  "Würenlos": [
-  632,
-  115
+  555,
+  15
  ],
  "Baden": [
-  -96,
-  -302
+  -83,
+  -236
  ],
  "Killwangen-Spreitenbach": [
-  555,
-  361
+  550,
+  401
  ],
  "Mägenwil": [
-  -950,
-  641
+  -925,
+  680
  ],
  "Turgi": [
-  -467,
-  -697
+  -422,
+  -607
  ],
  "Wettingen": [
-  242,
-  11
+  232,
+  46
  ],
  "Mellingen Heitersberg": [
-  -235,
-  463
+  -237,
+  515
  ],
  "Langacher": [
-  279,
-  322
+  290,
+  374
  ],
  "Gruemet": [
-  -492,
-  521
+  -496,
+  563
  ],
  "Baden Oberstadt": [
-  -15,
-  7
+  -24,
+  43
  ],
  "Mellingen": [
-  -286,
-  309
+  -292,
+  349
  ],
  "Abgang 702 #13": [
-  -615,
-  -990
+  -571,
+  -900
  ],
  "Abgang 710 #14": [
-  -784,
-  -976
+  -740,
+  -886
  ],
  "Abgang 710 #15": [
-  823,
-  650
+  818,
+  691
  ],
  "Abgang 646 #16": [
-  -1385,
-  649
+  -1332,
+  686
  ],
  "Abgang 650 #17": [
-  -1372,
-  782
+  -1321,
+  810
  ],
  "Abgang 703 #18": [
-  1296,
-  129
+  1137,
+  -304
  ],
  "drehung_auto": {
-  "Otelfingen": -0.0,
+  "Otelfingen": -30.0,
+  "Würenlos": -30,
   "Baden": 45.0,
   "Killwangen-Spreitenbach": 45.0,
   "Mägenwil": -15.0,
@@ -95,8 +96,8 @@
   "Mellingen Heitersberg": -14.9,
   "Langacher": -14.9,
   "Gruemet": -15.0,
-  "Baden Oberstadt": -48.9,
-  "Mellingen": -48.9
+  "Baden Oberstadt": -49.5,
+  "Mellingen": -49.5
  },
  "achsen_auto": [
   {
@@ -105,12 +106,10 @@
     "Würenlos",
     "Wettingen"
    ],
-   "richtung": -180.0,
+   "richtung": 150,
    "geo": -176.3,
-   "fest": null,
-   "eigen": [
-    "Würenlos"
-   ]
+   "fest": "Würenlos",
+   "eigen": []
   },
   {
    "knoten": [
@@ -191,5 +190,13 @@
    "fest": null,
    "eigen": []
   }
- ]
+ ],
+ "drehung": {
+  "Würenlos": -30
+ },
+ "suche": {
+  "drehung": {
+   "Würenlos": -30
+  }
+ }
 }
