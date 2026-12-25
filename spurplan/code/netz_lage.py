@@ -2403,6 +2403,12 @@ def _kreuzungen():
                 _bruecke(X, Lo, co, wo, Lu, wu, ("luecke" if TUN.get(id(ru_)) else True) if tun_ else False,
                          (r1 if s1 > s2 else r2).get("_schwarz", ()))
                 n_br += 1
+                if tun_ and TUN.get(id(ru_)) and id(ru_) in _RLT:
+                    # REGELN 2.5 «Reihenfolge am Portal» (25.12.2026, Pin w5d1 Baden – Wettingen): das Portal liegt auch auf derselben Seite
+                    # einer Kreuzung mit einer anderen Strecke wie in OSM
+                    rl_ = _RLT[id(ru_)]; sk_ = [v_ for v_ in map(rl_.project, gp) if 30 < v_ < rl_.length - 30]      # ohne den gemeinsamen Bahnhof
+                    l_ = _L2([tuple(map(float, q_)) for q_ in Lu[0]]); tk_ = l_.project(_Ptg(tuple(map(float, X))))
+                    if len(sk_) == 1: _ORD_F[id(ru_)].append(tuple((sk_[0], np.array(l_.interpolate(tk_ + v_).coords[0])) for v_ in (-3, 3)))
     # Gleise derselben Strecke, die die Seite wechseln (4.1, Biel 265 unter 410)
     for r_, L_, c_, w_ in RLINES:
         u_ = r_["edges"][0].get("unten") if len(r_["edges"]) == 1 else None

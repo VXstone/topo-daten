@@ -136,7 +136,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   gegenüber OSM»): in einem Durchgang alle Stellen sammeln, wo nur Güterzüge durchfahren und OSM anders markiert ist oder der Plan
   darum dünn endet, und mit Daniel festhalten (REGELN 1.21). Erster Fall: Oensingen, Solothurn – Balsthal. Noch kein Schritt.
 - **Autoverlad als Perron mit Autosymbol** (Pin fuyq, 6.11.): Selfranga, Sagliains, Realp, Oberwald, Brig, Iselle, Kandersteg, Goppenstein.
-- **Schiebebühne als Symbol** (Pin i06s, Glion): gepunktetes Rechteck, verschiebbares Gleis darin.
+- **Perron nie über Gleisen, überall** (25.12.2026, Rest aus Pins Runde 3): `perron_frei` ist nur in Linien-Regionen und nach «Stufe weg» an. Überall an
+  ändert es Bern, Faoug, Gampelen, Kerzers, Môtiers, Riedbach, Serrières, Tüscherz, Niederbipp und Safenwil (Tüscherz besser, die andern noch nicht angesehen).
 
 - **Reste aus T0 lose Enden B (23.12.2026):** (a) Basel Ost: vier Streckengleise 500/511 (B75–B78) teilen sich Ebenen, eines hat keinen
   eigenen Abgang; braucht ein paralleles Vierer-Bündel. Test «Abgänge einzeln» war nicht besser (Bern GS +1, HT3 +1). (b) Basel West: die
