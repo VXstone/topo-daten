@@ -34,7 +34,6 @@ CFG = dict(
     # REGELN 1.4 (Doppelspur 1 Ebene, Präzisierung 25.11., Testfall Giesshübel) – gelten für alle Pläne:
     linie_fortsetzung=0.5,      # Hauptgleis setzt sich in derselben Linie (ref) fort, nicht in einer anderen / ref-losen
     doppelspur_flach=0,         # Doppelspur im Bogen: Stück bis n × flat_slope bleibt Gleis, wenn die Partnerspur gleich läuft (Linien-Regionen: 1.6)
-    doppelspur_wechsel=False,   # Spurwechsel aus mehreren Stücken zwischen den Spuren einer Doppelspur = Schräge (Linien-Regionen: an)
     lane_guess_nah_m=40,        # Ebene von Knoten knapp hinter dem Ende der Hauptgleise: deren Enden zählen mit
     # Weichen-Standard (alle Verbindungen werden daraus gebaut)
     sw_angle=60,       # Neigung der Diagonale [Grad], wie Uppsala-Vorlage
@@ -1438,47 +1437,55 @@ if CFG.get("doppelspur_flach", 0):
         for a in _neu:
             a["flat"] = True
             if ARGS.dbg: print("DSF", a["way"], round(a["slope"], 3))
-    # Spurwechsel aus mehreren OSM-Stücken ohne ref zwischen den beiden Gleisen derselben Linie (Giesshübel 302538265 +
-    # 110403387, 70 m, 2.8 m Seitenwechsel): wird Schräge, schiebt die Doppelspur nicht auseinander (REGELN 1.4)
-    _an = collections.defaultdict(list)
-    for sg in segs:
-        _an[sg["nodes"][0]].append(sg); _an[sg["nodes"][-1]].append(sg)
-    _gesehen = set() if CFG.get("doppelspur_wechsel", False) else None
-    # Stück eines Spurwechsels: kein Hauptgleis mit Linie, keine Gleisnummer; service nur siding/crossover (Saalsporthalle:
-    # zwei Spurwechsel als service=siding in je zwei Stücken lagen auf einer Zwischenebene und hoben Gl. 2 eine Ebene an)
-    _dsw_ok = lambda x: (not _lr(x) and x["tags"].get("service") in (None, "siding", "crossover")
-                         and not x["tags"].get("railway:track_ref"))
-    for sg in (segs if _gesehen is not None else []):
-        if id(sg) in _gesehen or not _dsw_ok(sg) or not sg["flat"]: continue
-        lauf, enden = [sg], []
-        for e_ in (0, -1):
-            cur, n_ = sg, sg["nodes"][e_]
-            while True:
-                o_ = [x for x in _an[n_] if x is not cur]
-                if len(o_) == 1 and _dsw_ok(o_[0]):
-                    cur = o_[0]; lauf.append(cur); n_ = cur["nodes"][-1] if cur["nodes"][0] == n_ else cur["nodes"][0]
-                    if len(lauf) > 6: break
-                    continue
-                enden.append((n_, [x for x in o_ if _lr(x)])); break
-        for x in lauf: _gesehen.add(id(x))
-        if len(enden) != 2 or not all(e[1] for e in enden): continue
-        r0 = {_lr(x) for x in enden[0][1]}; r1 = {_lr(x) for x in enden[1][1]}
-        if not (r0 & r1): continue
-        L_ = sum(x["s1"] - x["s0"] for x in lauf); dd_ = abs(SD[enden[0][0]][1] - SD[enden[1][0]][1])
-        # andere Spur am anderen Ende: am einen Endknoten liegt die Partnerspur (gleiche Linie, 2,5–6,5 m) auf der einen
-        # Seite, am anderen Endknoten auf der anderen – der Lauf wechselt von einer Spur der Doppelspur auf die andere
-        def _partner(n_, r_):
-            s_, d_ = SD[n_]; out = []
-            for x in segs:
-                if _lr(x) not in r_ or n_ in (x["nodes"][0], x["nodes"][-1]) or not (x["s0"] - 1 <= s_ <= x["s1"] + 1): continue
-                dx_ = float(np.interp(s_, x["p"][:, 0], x["p"][:, 1])) - d_
-                if 2.5 <= abs(dx_) <= 6.5: out.append(np.sign(dx_))
-            return set(out)
-        _p0, _p1 = _partner(enden[0][0], r0 & r1), _partner(enden[1][0], r0 & r1)
-        _quer = 4.0 if (len(_p0) == 1 and len(_p1) == 1 and _p0 != _p1) else 0.0
-        if L_ < 150 and _quer and any(x["flat"] for x in lauf):
-            for x in lauf: x["flat"] = False
-            if ARGS.dbg: print("DSW", [x["way"] for x in lauf], round(L_), round(dd_, 1))
+# Spurwechsel aus mehreren OSM-Stücken ohne ref zwischen den beiden Gleisen derselben Linie (Giesshübel 302538265 +
+# 110403387, 70 m, 2.8 m Seitenwechsel): wird Schräge, schiebt die Doppelspur nicht auseinander (REGELN 1.4)
+_an = collections.defaultdict(list)
+for sg in segs:
+    _an[sg["nodes"][0]].append(sg); _an[sg["nodes"][-1]].append(sg)
+_gesehen = set(); DSW_M = 200                      # Mägenwil 1245826108: 160 m
+_steig = lambda x: (x["p"][-1, 1] - x["p"][0, 1]) / max(1.0, x["p"][-1, 0] - x["p"][0, 0])        # Quer- je Längsmeter
+# Streckengleis: mit Linie, ohne service. Ein kurzes Stück ohne usage, das an beiden Enden in durchgehende Streckengleise (usage=main)
+# mündet, ist ein Spurwechsel (Langacher 105875224: Verbindung 650 – 698)
+def _verb_ohne_usage(sg):
+    if sg["tags"].get("usage") or sg["s1"] - sg["s0"] > DSW_M: return False
+    return all(sum(1 for x in _an[n_] if x is not sg and x["tags"].get("usage") == "main") >= 2 for n_ in (sg["nodes"][0], sg["nodes"][-1]))
+_lr = lambda sg: sg["tags"].get("ref") if not sg["tags"].get("service") and not _verb_ohne_usage(sg) else None
+# Stück eines Spurwechsels: kein Hauptgleis mit Linie, keine Gleisnummer; service nur siding/crossover (Saalsporthalle:
+# zwei Spurwechsel als service=siding in je zwei Stücken lagen auf einer Zwischenebene und hoben Gl. 2 eine Ebene an)
+_dsw_ok = lambda x: (not _lr(x) and x["tags"].get("service") in (None, "siding", "crossover")
+                     and not x["tags"].get("railway:track_ref"))
+for sg in ([] if _HAND_KN else segs):                        # nicht neben Handlinien (feste Ebenen)
+    if id(sg) in _gesehen or not _dsw_ok(sg) or not sg["flat"]: continue
+    lauf, enden = [sg], []
+    for e_ in (0, -1):
+        cur, n_ = sg, sg["nodes"][e_]
+        while True:
+            o_ = [x for x in _an[n_] if x is not cur]
+            if len(o_) == 3 and all(_dsw_ok(x) for x in o_):      # Mitte eines doppelten Spurwechsels: geradeaus weiter (Baden Ost)
+                o_ = [min(o_, key=lambda x: abs(_steig(x) - _steig(cur)))]
+            if len(o_) == 1 and _dsw_ok(o_[0]):
+                cur = o_[0]; lauf.append(cur); n_ = cur["nodes"][-1] if cur["nodes"][0] == n_ else cur["nodes"][0]
+                if len(lauf) > 6: break
+                continue
+            enden.append((n_, [x for x in o_ if _lr(x)])); break
+    for x in lauf: _gesehen.add(id(x))
+    if len(enden) != 2 or not all(e[1] for e in enden): continue
+    r0 = {_lr(x) for x in enden[0][1]}; r1 = {_lr(x) for x in enden[1][1]}
+    if not (r0 & r1): continue
+    L_ = sum(x["s1"] - x["s0"] for x in lauf); dd_ = abs(SD[enden[0][0]][1] - SD[enden[1][0]][1])
+    # andere Spur am anderen Ende: am einen Endknoten liegt die Partnerspur (gleiche Linie, 2,5–6,5 m) auf der einen
+    # Seite, am anderen Endknoten auf der anderen – der Lauf wechselt von einer Spur der Doppelspur auf die andere
+    def _partner(n_, r_):
+        s_, d_ = SD[n_]; out = []
+        for x in segs:
+            if _lr(x) not in r_ or n_ in (x["nodes"][0], x["nodes"][-1]) or not (x["s0"] - 15 <= s_ <= x["s1"] + 15): continue
+            dx_ = float(np.interp(s_, x["p"][:, 0], x["p"][:, 1])) - d_
+            if 2.5 <= abs(dx_) <= 12: out.append(np.sign(dx_))
+        return set(out)
+    _p0, _p1 = _partner(enden[0][0], r0 & r1), _partner(enden[1][0], r0 & r1)
+    _quer = 4.0 if (len(_p0) == 1 and len(_p1) == 1 and _p0 != _p1) else 0.0
+    if L_ < DSW_M and _quer and any(x["flat"] for x in lauf):
+        for x in lauf: x["flat"] = False
 
 # Interne Gleisnummer am Perron (23.12.2026, T0 «Perrons», Auvernier 801–803, Colombier 701–703, Cornaux A1/A2): OSM trägt am
 # Gleis die interne Nummer (dreistellig oder mit Buchstabe), am Perron daneben die Nummer für Reisende. Nennt ein Perron eine
@@ -2802,6 +2809,53 @@ if CFG.get("buendel_kompakt", True) and C:
                     if _done: break
                 if _done: break
             if not _done: break
+    # Doppelspur hinter dem Bahnhofkopf (REGELN 1.4 «danach wieder 1 Ebene», 25.12.2026, Daniel «grosse Abstände» in den neuen Teilen;
+    # Baden Ost, Mägenwil Ost): zwischen den beiden Gleisen lag ein Perrongleis, das in eines von ihnen wieder einmündet. Dieses Gleis
+    # läuft ab der Einmündung auf der Ebene neben dem Partnergleis weiter, über die Spurwechsel der Doppelspur bis an den Rand.
+    _an_k = collections.defaultdict(list)
+    for sg in segs:
+        if not sg["flat"]: _an_k[sg["nodes"][0]].append(sg["nodes"][-1]); _an_k[sg["nodes"][-1]].append(sg["nodes"][0])
+    def _ziel_kn(n0):                               # Gleisknoten am andern Ende der Schrägen ab n0 (auch durch die Mitte eines doppelten Spurwechsels)
+        fl_ = {n_ for c in C for x in c["segs"] for n_ in (x["nodes"][0], x["nodes"][-1])}; out, st, ges = set(), [n0], set()
+        while st:
+            n_ = st.pop(); ges.add(n_)
+            for m_ in _an_k.get(n_, []):
+                if m_ in fl_: out.add(m_)
+                elif m_ not in ges: st.append(m_)
+        return out - {n0}
+    for _it in range(0 if _HAND_KN else 4):                  # nicht neben Handlinien
+        _H = [c for c in C if _hpk(c)]; _done = False
+        for a_, b_, rechts in ((a, b, r) for a in _H for b in _H for r in (True, False)):
+            if a_ is b_ or abs(a_["lane"] - b_["lane"]) < 2 or _fest(a_): continue
+            rand_ = lambda c: (max(c["segs"], key=lambda x: x["s1"]) if rechts else min(c["segs"], key=lambda x: x["s0"]))
+            if rand_(a_)["tags"].get("ref") is None or rand_(a_)["tags"].get("ref") != rand_(b_)["tags"].get("ref"): continue
+            if rand_(a_)["tags"].get("usage") != rand_(b_)["tags"].get("usage"): continue      # Nebengleis neben der Strecke (Killwangen Gl. 2): nicht ihr Partner
+            if (min(a_["s1"], b_["s1"]) < _smax_h - 60) if rechts else (max(a_["s0"], b_["s0"]) > _smin_h + 60): continue
+            s_r = min(a_["s1"], b_["s1"]) - 5 if rechts else max(a_["s0"], b_["s0"]) + 5
+            if abs(d_at(a_, s_r) - d_at(b_, s_r)) >= 6.5: continue
+            _bn = {n_ for sg in b_["segs"] for n_ in sg["nodes"]}; st_ = 1 if b_["lane"] > a_["lane"] else -1
+            ss = sorted(a_["segs"], key=lambda x: x["s0"], reverse=rechts); teil = []; kn_ = None
+            for sg in ss[:-1]:
+                teil.append(sg); inn_ = sg["nodes"][0] if rechts else sg["nodes"][-1]
+                if _ziel_kn(inn_) <= _bn | {n_ for x in ss for n_ in x["nodes"]} and not any(inn_ in (x["nodes"][0], x["nodes"][-1]) for c in C if c is not a_ for x in c["segs"]): continue
+                kn_ = inn_; break
+            if kn_ is None: continue
+            _e = lambda c: max(c["segs"], key=lambda x: x["s1"])["nodes"][-1] if rechts else min(c["segs"], key=lambda x: x["s0"])["nodes"][0]
+            # die Einmündung kommt von innen, aus einem Bahnhofgleis (ab 150 m) zwischen den beiden
+            innen_ = [c for c in C if c is not a_ and c is not b_ and c["s1"] - c["s0"] >= 150 and 0 < (c["lane"] - a_["lane"]) * st_ < (b_["lane"] - a_["lane"]) * st_ and
+                      ({_e(c)} & ({kn_} | _ziel_kn(kn_)))]
+            if not innen_: continue
+            t0_, t1_ = min(x["s0"] for x in teil), max(x["s1"] for x in teil); ziel = b_["lane"] - st_
+            if not _weg_frei(a_, ziel, t0_, t1_): continue
+            rest = [sg for sg in a_["segs"] if not any(sg is x for x in teil)]
+            neu = dict(id=max(c["id"] for c in C if isinstance(c["id"], int)) + 1, segs=teil, s0=t0_, s1=t1_, pts=np.vstack([x["p"] for x in teil]), lane=ziel, ohne_nummer=True)
+            neu["pts"] = neu["pts"][neu["pts"][:, 0].argsort()]
+            a_["segs"] = rest; a_["s0"] = min(x["s0"] for x in rest); a_["s1"] = max(x["s1"] for x in rest)
+            a_["pts"] = np.vstack([x["p"] for x in rest]); a_["pts"] = a_["pts"][a_["pts"][:, 0].argsort()]
+            C.append(neu); KOMPAKT_HOME[kn_] = ziel; BUENDEL_KOMPAKT.append(("rueckkehr", a_["lane"], ziel, round(t0_), round(t1_)))
+            print(f"REGELN 1.4 Doppelspur ab der Einmündung wieder eng: Ebene {a_['lane']} -> {ziel}, s {t0_:.0f}..{t1_:.0f}")
+            _done = True; break
+        if not _done: break
     # kurze Stücke (≤ 200 m, keine Hauptgleise), die über Schrägen oder direkt an einem verschobenen Gleis hängen und deren
     # Nachbarn alle auf einer Seite liegen, rücken auf die nächste Nachbarebene (sonst Badewanne, Aarau West Way 34012966)
     if BUENDEL_KOMPAKT:

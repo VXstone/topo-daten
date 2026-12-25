@@ -160,8 +160,7 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
   114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».
-  (c) Baden – Wettingen: der Versatz der Doppelspur liegt immer in der Mitte der Strecke und fällt dort auf die Unterquerung der Linie von
-  Baden Oberstadt. Idee: Versatz neben die Kreuzung legen.
+  (c) erledigt am 25.12. (REGELN 1.4: die Doppelspur ist in Baden eng, der Versatz entfällt).
   (d) Baden Oberstadt: die zwei Nebengleise liegen in OSM noch über dem Tunnel der 710, im Plan enden sie vorher (Meldung OK1, 4 Mal).
   (e) Killwangen: der Pfeil des Gleises Richtung RB Limmattal (oben) zeigt gegen Gl. 6 (Meldung GP). (f) Der Knick der Linie Baden Oberstadt –
   Wettingen über dem Tunnel ist mit 94° spitz (Meldung GW), er hängt an der Lage von Mellingen.

@@ -569,7 +569,23 @@ if L0.get("buendel_ausrichten", True):
         if max(_lats) - min(_lats) < 0.3: continue           # alle gleich: Sache von F11/ein_versatz
         _grp = collections.Counter(round(x / 0.5) * 0.5 for x in _lats)
         _d = max(_grp, key=lambda x: (_grp[x], -abs(x)))
-        if abs(_d) < 0.3 or abs(_d) > TG + 0.5: continue
+        if abs(_d) < 0.3 or abs(_d) > 2 * TG + 0.5: continue
+        # Knoten, an dem die Strecke schräg auf eine andere gerade Strecke trifft (25.12.2026, Langacher – Killwangen: beide Gleise
+        # machten je einen halben Versatz): er rückt entlang der anderen Strecke, bis das Teilbündel gerade durchläuft; bis zwei Ebenen
+        _fertig = False
+        for _m, _sg in ((_r["b"], -1), (_r["a"], 1)):
+            if _m in _S1 or _m in _B1: continue
+            _q = [r_ for r_ in routes if r_ is not _r and _m in (r_["a"], r_["b"]) and _s1_q(r_)]
+            if len(_q) != 1: continue
+            _u = np.asarray(anchor[(id(_q[0]["first"] if _q[0]["a"] == _m else _q[0]["last"]), _m)]["v"], float); _qu = float(_u @ _nrm)
+            if abs(_qu) < 0.5: continue                      # läuft fast in derselben Richtung: Sache der Querverschiebung unten
+            _ns = {_m} | {(r_["b"] if r_["a"] == _m else r_["a"]) for r_ in routes if _m in (r_["a"], r_["b"])}
+            _uebrige = lambda: sum(1 for r_ in routes if r_ is not _r and _m in (r_["a"], r_["b"]) and _s1_q(r_) and abs(_s1_q(r_)[0]) > 0.3)
+            _vor, _vor1 = sum(_b_schlecht(k_) for k_ in _ns), _uebrige(); _alt = pos[_m].copy()
+            pos[_m] = pos[_m] + _sg * _d / _qu * _u
+            if sum(_b_schlecht(k_) for k_ in _ns) < _vor and _uebrige() <= _vor1: _B1[_m] = _S1[_m] = round(_sg * _d, 1); _fertig = True; break
+            pos[_m] = _alt
+        if _fertig or abs(_d) > TG + 0.5: continue
         for _m, _sg in ((_r["b"], -1), (_r["a"], 1)):
             if _m in _S1 or _m in _B1: continue
             _ns = {_m} | {(r_["b"] if r_["a"] == _m else r_["a"]) for r_ in routes if _m in (r_["a"], r_["b"])}

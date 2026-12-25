@@ -99,6 +99,7 @@ if START:
     v = {**best, **START}; u, k = bewerten(v)
     proto.append(dict(schritt="Start veröffentlicht", drehung=START, unruhe=u, kennzahlen=k))
     print(f"  Start von der veröffentlichten Lage {START}: Unruhe {u}")
+    if v == best and u is not None and u > best_u: v, u, k = dict(best), best_u, best_k      # gleiche Drehung wie die Ausgangslage: gilt auch als veröffentlicht (Killwangen 25.12.2026)
     if u is not None and u <= best_u: best, best_u, best_k, vom_start = v, u, k, True
 besser = True; runde = 0; fein = vom_start
 # Feinschliff (T0 Parallel 21.12.): nach der Suche mit Mindestgewinn eine Runde, die jeden Gewinn und bei Gleichstand die

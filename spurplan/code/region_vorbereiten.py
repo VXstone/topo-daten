@@ -274,6 +274,25 @@ BP = {}
 def _radius(st):
     name = st["tags"]["name"]
     return K.get("radius_je", {}).get(name, max(K.get("radius_dienst", 400), R_MIN.get(name, 0)) if name in dienst else K.get("radius", 700))   # Bahnhöfe: Radius unverändert (abgenommene Pläne)
+# Der Ausschnitt schneidet keinen Spurwechsel entzwei (REGELN 3.2; Grenchen Süd 232216632, Luterbach-Attisholz 251213823, 25.12.2026):
+# der abgeschnittene Rest lag als eigenes Gleis zwischen der Doppelspur und schob sie im ganzen Bahnhof auseinander (REGELN 1.4).
+# Nur Spurwechsel zwischen zwei Streckengleisen (usage=main an beiden Enden): in Nebengleisen reisst nichts auseinander (Mellingen).
+_HGL = {n_ for w in out_w if w["tags"].get("usage") == "main" and not w["tags"].get("service") for n_ in w["nodes"]}
+_spwk = collections.Counter(n_ for w in out_w if w["tags"].get("service") == "crossover" for n_ in (w["nodes"][0], w["nodes"][-1]))
+_SPWK = {n_ for n_, k_ in _spwk.items() if k_ > 1}      # Spurwechsel aus mehreren Stücken (Luterbach 251213820 + 251213823)
+_SPW = [[xy(g) for g in w["geometry"]] for w in out_w if w["tags"].get("railway") == "rail" and w["tags"].get("service") == "crossover"
+        and w["nodes"][0] in _HGL | _SPWK and w["nodes"][-1] in _HGL | _SPWK and {w["nodes"][0], w["nodes"][-1]} & _HGL]
+_radius_fest = _radius
+def _radius(st):
+    R, c = _radius_fest(st), xy(st)
+    for q in _SPW:
+        d_ = [math.dist(p_, c) for p_ in q]
+        if not min(d_) <= R < max(d_) <= R + 150: continue
+        # nur der eigene Spurwechsel: der Bahnhof liegt am inneren Ende am nächsten (Mellingen: der Spurwechsel von Gruemet auf der 650)
+        p_ = q[d_.index(min(d_))]
+        if min(betr, key=lambda b_: min(math.dist(p_, xy(m_)) for m_ in MIT[b_["tags"]["name"]]))["id"] != st["id"]: continue
+        R = round(max(d_) + 25)
+    return R
 _KR = [(st["id"], xy(m_), _radius(m_)) for st in betr for m_ in MIT[st["tags"]["name"]]]   # Knotenplan: ein Kreis je Mitglied, gleiche id
 # Bereiche (30.10.2026, Verkettung): überlappen sich zwei Kreise, gehört jeder Punkt nur zum nächsten Betriebspunkt
 # (Grenze in der Mitte, «bp_voronoi_m» Zuschlag über die Mitte hinaus). Vorher lagen dieselben Gleise in zwei Plänen
