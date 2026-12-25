@@ -4023,6 +4023,7 @@ for _n, _ds in OVR.get("knoten_versatz_m", {}).items():   # Override: Weichenkno
 if ARGS.dbg: print("LY", [(l, round(LY(l), 1)) for l in range(min(c["lane"] for c in C), max(c["lane"] for c in C) + 1)])
 if ARGS.dbg: print("LATCUT", {k: round(v) for k, v in LAT_CUT.items()})
 diag_dir = {}
+WEICHE_START = []         # REGELN 2.3: Schräge, die erst hinter einer zweiten Weiche auf ihrer Startebene beginnt: Platz (wie REQ)
 SCHRAEGE_FRUEH = []        # Schräge, die früher beginnen muss: (s0, s der Weiche darauf, Anfangsknoten, Weiche)
 SPAET = {}                 # nach hinten gerückte Schrägen: Stumpen, die in sie münden, rücken mit
 def _weichen_davor(g, b, lb):
@@ -4087,11 +4088,18 @@ for g in groups:
                 if fehlt_ > 1: SCHRAEGE_FRUEH.append((g[0]["s0"], SD[n][0], a, n))
                 if fehlt_ > 1 and q0p - lo_px > 1:
                     q0p = max(q0p - fehlt_, lo_px); print(f"REGELN 2.4 Schräge {g[0]['way']} beginnt früher: Platz für Way {z_['way']} ab Weiche {n} ({fehlt_:.0f} px)")
+    # REGELN 2.3 (25.12.2026, Biel Ost 1599286268): liegt eine weitere Weiche noch auf der Startebene, beginnt die Schräge erst hinter ihr,
+    # sonst rutscht sie vor die Anfangsweiche. Nur wo an beiden ein Gleis von derselben Seite mündet, das äussere an der hinteren: sie würden sich kreuzen. 
+    # Der Warp gibt ihr den Platz. Nur Streckengleise, die am Planrand enden (b < 0): im Innern gibt ihn das nächste Gleis.
+    _von = lambda m_: [home[h_["nodes"][0]] - la for h_ in segs if h_["nodes"][-1] == m_ and not any(h_ is x_ for x_ in g) and h_["nodes"][0] in home and abs(home[h_["nodes"][0]] - la) > 0.5]
+    if not _dl and all(x_["pax"] for x_ in g) and abs(la - lb) > 1e-6 and hi_px - need_px - lo_px < 2 and isinstance(b, int) and b < 0 and a in SD and any(
+            home.get(m_) == la and SD[m_][0] - SD[a][0] > 5 and any(u_ * v_ > 0 and abs(v_) > abs(u_) for u_ in _von(a) for v_ in _von(m_)) for m_ in (y_["nodes"][0] for y_ in g[1:])):
+        WEICHE_START.append((g[0]["s0"], g[-1]["s1"], need_px + 24.0, 1.0)); print(f"REGELN 2.3 Schräge {g[0]['way']}: Platz für eine zweite Weiche hinter {a} auf der Startebene")
     d0, d1 = Xm_inv(q0p), Xm_inv(min(q0p + need_px, hi_px))
     for x_ in g: x_["diag"] = (d0, d1)
     for sg in g[1:]:
         n = sg["nodes"][0]
-        if la == lb: continue
+        if abs(la - lb) < 1e-6: continue
         if _dl and (n == _dl[1] or _dl[0] == "flach" and SD[n][0] >= SD[_dl[1]][0]):
             if _dl[0] == "steil": xs_over[n] = SD[n][0]
             continue
@@ -7648,10 +7656,11 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
             for a_, n_, k_, q_ in LI:
                 q2 = list(q_)
                 nx = [l_ for l_ in LI if l_[0] == n_]; vor = [l_ for l_ in LI if a_ and l_[1] == a_]
+                if not k_[3]: nx, vor = ([l_ for l_ in w_ if not l_[2][3]] or w_ for w_ in (nx, vor))      # dickes Gleis läuft auf dem dicken weiter, kein Knubbel (2.4)
                 nx = next((l_ for l_ in nx if l_[2] is FORT.get(n_)), nx[0] if nx else None); hv = FORT_IN.get(a_)
                 vor = next((l_ for l_ in vor if l_[2] is hv), vor[0] if vor else None)
-                if nx: r_ = _ri(*nx[3][:2]); q2.append((q_[-1][0] + 5.0 * r_[0], q_[-1][1] + 5.0 * r_[1]))
-                if vor: r_ = _ri(*vor[3][-2:]); q2.insert(0, (q_[0][0] - 5.0 * r_[0], q_[0][1] - 5.0 * r_[1]))
+                if nx: r_ = _ri(*nx[3][:2]); w_ = min(5.0, math.dist(*nx[3][:2])); q2.append((q_[-1][0] + w_ * r_[0], q_[-1][1] + w_ * r_[1]))
+                if vor: r_ = _ri(*vor[3][-2:]); w_ = min(5.0, math.dist(*vor[3][-2:])); q2.insert(0, (q_[0][0] - w_ * r_[0], q_[0][1] - w_ * r_[1]))
                 (duenn if k_[3] else dick).append([(xr(a), b) for a, b in q2])
         MS_LEG = True; _MS_BLOCK.append([len(out), None, float(np.mean([p_[0] for k_ in NR for p_ in k_[4]])), d0, dick + duenn])
         MS_YMAX = max([MS_YMAX or -1e9] + [p_[1] for q_ in dick + duenn for p_ in q_] + [float(v) + 8 for t_ in txt for v in re.findall(r' y="(-?[\d.]+)"', t_)])
@@ -9663,6 +9672,7 @@ for e in PLAT:
     a_, b_ = max(min(ps_), CFG["s_min"]), min(max(ps_), CFG["s_max"])
     if b_ - a_ > 20: REQ.append((a_, b_, 0.6 * (b_ - a_) * CFG["px_per_m"], 0.0))
 REQ.extend((s0_, s1_, abs(LY(home[n_]) - LY(home[a_])) / TAN + R2, 0.0) for s0_, s1_, a_, n_ in SCHRAEGE_FRUEH)      # REGELN 2.4: Platz bis zur Weiche auf der Schräge
+REQ.extend(WEICHE_START)                                                # REGELN 2.3: zweite Weiche auf der Startebene einer Schräge
 REQ.extend(ABGANG_VOR_REQ)                                              # REGELN 2.6: Abgangsweiche neben der Abstellgruppe
 REQ.extend(DKW_REQ)                                                     # REGELN 2.4: Platz für beide Linien durch die DKW
 REQ.extend(PERRON_REQ)                                                  # REGELN 1.18: Gleis am Perron mindestens so lang wie der Balken
