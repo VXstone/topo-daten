@@ -331,14 +331,14 @@ Weichen-Register Olten und Neuchâtel: keine offene Stelle (HT8/HT9). Oensingen 
 Baut auf dem Stand «Grosse Abstände» (c4e8d19) auf.
 Falle: `lauf.py` und `region_lauf.py` rechnen in festen Ordnern unter /tmp, zwei Stände nie gleichzeitig ohne eigene Ordner rechnen.
 
-### 25.12.2026 – Grosse Abstände und Zwischengeraden in den neuen Teilen (Auftrag Daniel 25.12. 10:24; noch nicht veröffentlicht)
-Grenchen Süd, Luterbach-Attisholz, Wangen an der Aare, Langacher, Mägenwil, Baden: Doppelspur 1 Ebene. Regeln: REGELN 1.4, 3.2, 4.5.
+### 25.12.2026 – Grosse Abstände und Zwischengeraden in den neuen Teilen (Auftrag Daniel 25.12. 10:24; Freigabe 25.12. 12:36)
+Grenchen Süd, Luterbach-Attisholz, Wangen an der Aare, Langacher, Mägenwil, Baden: Doppelspur 1 Ebene. Regeln: REGELN 1.4, 2.4, 2.14, 3.2, 4.5.
 Ursachen: Spurwechsel aus mehreren OSM-Stücken als eigenes Gleis, vom Ausschnitt zerschnittene Spurwechsel, kein Zurückrücken hinter dem Perrongleis.
 Der Schalter `doppelspur_wechsel` (nur Linien-Regionen) entfällt, die Regel gilt überall. Baut auf Pins Runde 1 (199145e7) auf.
 Falle: `lage` in veroeffentlicht.json immer mit Zahlen füllen; mit {} schützt nichts die veröffentlichte Lage, die Suche kippt sonst den ganzen Plan.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; noch nicht veröffentlicht)
+### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; Freigabe 25.12. 12:11, Seite v243, main 199145e7, ergebnisse 3a78ec8f)
 Pins es9y, gvea, gel1, yu7h, 7ala, 8ne5, 49e3, rap4. Regeln dazu: REGELN 0.8, 1.13, 1.20, 1.22, 1.24, 2.14.
 Mitbetroffen: Würenlos, Sagliains (1.24 f), Baden, Klosters Selfranga (2.14), Biel (1.20), Namen in MOB, Killwangen und Avenches (0.8).
 Alle übrigen der 187 gerechneten Bahnhofpläne sind gleich wie v242; Inventur und Urteil ohne neue falsche Stellen.
