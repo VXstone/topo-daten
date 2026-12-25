@@ -1,2 +1,0 @@
-Parallel (REGELN 2.7): 0 Befunde GQ in 26 Plänen (dazu 28 an Weichenstücken, 32 Ebenenwechsel)
-
