@@ -629,6 +629,7 @@ def uvec(dg): return np.array([math.cos(math.radians(dg)), -math.sin(math.radian
 
 # ------------------------------------------------------------------ 5. Zeichnen
 out = []
+NAME_FLACH = {}         # Namen der übrigen Bahnhöfe, siehe _namen_flach
 NAME_STEIL = {}         # Namen steil liegender Bahnhöfe, siehe _namen_steil
 POLYS = []
 _LIN_REC = []       # alle gezeichneten Linien ausserhalb der Spurpläne (6.11.2026, Hinweis gx6s: «Portal auch auf den Nebengleisen»)
@@ -1023,6 +1024,7 @@ for n in [n for n in ids if nodes[n]["inset"]]:
             _dx += 6
         else: _dx = 0.0
         text(pos[n][0] + _o[0] - math.copysign(_dx, -_aa), pos[n][1] + _o[1], _nm, 16, weight=700)
+        NAME_FLACH[n] = (out[-1], pos[n][0] + _o[0] - math.copysign(_dx, -_aa), pos[n][1] + _o[1], _nm, "middle")
     else:
         # Name frei von der Schrift des Bahnhofplans und von seitlichen Abgängen nach oben (RG1: Solothurn «Langenthal (asm)», Oensingen 412)
         _nm = nodes[n].get("titel", nodes[n]["name"]); _nx, _ny, _nh = pos[n][0], bx_[1] + 4, 0.29 * 16 * len(_nm) + 4; _na = "middle"
@@ -1034,6 +1036,7 @@ for n in [n for n in ids if nodes[n]["inset"]]:
             _qy = pos[n][1] + (float(_q["y"]) - cy) * S; _qx = pos[n][0] + (float(_q["x"]) - cx) * S + (1 if _q["dx"] > 0 else -1) * max(_qy - _ny, 0) / 1.73
             if abs(_qx - _nx) < _nh + 6: _na, _nx = ("start", _qx + 14) if _q["dx"] < 0 or _qx < _nx else ("end", _qx - 14); break
         text(_nx, _ny, _nm, 16, _na, 700)
+        NAME_FLACH[n] = (out[-1], _nx, _ny, _nm, _na)
 # Strecken
 def track_ends(e, n, k):
     """k Anschlusspunkte (SVG) am Knoten n, quer sortiert."""
@@ -3041,6 +3044,19 @@ def _namen_steil():
         i_ = out.index(alt_); text(x0_ + ziel_[1], y0_ + ziel_[2], nm_, 16, "start", 700); out[i_] = out.pop()
         print(f"  Name {nm_}: um {ziel_[1]}/{ziel_[2]} px verschoben (lag auf Linien, REGELN 0.8)")
 _namen_steil()
+# Name eines übrigen Bahnhofs auf einer fremden Strecke: rückt waagrecht daneben (REGELN 0.8, Montreux-Les Planches auf 120)
+def _namen_flach():
+    st_ = [_LS2(q_) for q_ in POLYS if len(q_) > 1]
+    for n, (alt_, x_, y_, nm_, anc_) in NAME_FLACH.items():
+        if alt_ not in out: continue
+        br_ = 0.6 * 16 * len(nm_); x0_ = x_ - (br_ / 2 if anc_ == "middle" else br_ if anc_ == "end" else 0)
+        frei_ = lambda dx_, r_: not any(q_.intersects(_box(x0_ + dx_ - r_, y_ - 12 - r_, x0_ + dx_ + br_ + r_, y_ + 3 + r_)) for q_ in st_)
+        if frei_(0, 0): continue
+        dx_ = next((d_ for d_ in sorted(range(-60, 61, 4), key=abs) if frei_(d_, 5)), None)
+        if dx_ is None: print(f"  Name {nm_}: liegt auf einer Strecke, daneben kein Platz"); continue
+        i_ = out.index(alt_); text(x_ + dx_, y_, nm_, 16, anc_, 700); out[i_] = out.pop()
+        print(f"  Name {nm_}: um {dx_} px verschoben (lag auf einer Strecke, REGELN 0.8)")
+_namen_flach()
 for n in [n for n in MAJOR if nodes[n]["kind"] == "exit"]:
     r = next(r for r in routes if n in (r["a"], r["b"])); other = r["b"] if r["a"] == n else r["a"]
     v = pos[n] - pos[other]; v = v / (np.linalg.norm(v) or 1); v = max(DV, key=lambda q: q @ v)
