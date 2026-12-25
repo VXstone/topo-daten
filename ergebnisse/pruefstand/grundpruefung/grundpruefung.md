@@ -494,7 +494,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -3.0/520.0: loses Gleisende, Stück 420 px
   - -3.0/-502.0: loses Gleisende, Stück 420 px
 - **vorlage_L1_dm60/region** GE: 0 → 1
-  - 254.0/433.0: loses Gleisende, Stück 428 px
+  - 253.7/433.2: loses Gleisende, Stück 428 px
 - **vorlage_L2_a60/region** GE: 0 → 1
   - -310.0/371.0: loses Gleisende, Stück 456 px
 - **vorlage_L2_d30/region** GE: 0 → 1
@@ -520,7 +520,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_R1_dm30/region** GE: 0 → 1
   - 433.0/255.0: loses Gleisende, Stück 459 px
 - **vorlage_R1_dm60/region** GE: 0 → 1
-  - 247.0/437.0: loses Gleisende, Stück 428 px
+  - 247.3/436.8: loses Gleisende, Stück 428 px
 - **vorlage_R2_a60/region** GE: 0 → 1
   - -310.0/366.0: loses Gleisende, Stück 456 px
 - **vorlage_R2_d30/region** GE: 0 → 1
@@ -533,7 +533,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_R2_dm30/region** GE: 0 → 1
   - 434.0/253.0: loses Gleisende, Stück 459 px
 - **vorlage_R2_dm60/region** GE: 0 → 1
-  - 249.0/436.0: loses Gleisende, Stück 428 px
+  - 249.4/435.8: loses Gleisende, Stück 428 px
 - **vorlage_R3_a60/region** GE: 0 → 1
   - -310.0/371.0: loses Gleisende, Stück 456 px
 - **vorlage_R3_d30/region** GE: 0 → 1
@@ -559,7 +559,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_R4_dm30/region** GE: 0 → 1
   - 430.0/259.0: loses Gleisende, Stück 459 px
 - **vorlage_R4_dm60/region** GE: 0 → 1
-  - 243.0/440.0: loses Gleisende, Stück 429 px
+  - 243.3/439.8: loses Gleisende, Stück 429 px
 - **vorlage_R5_a60/region** GE: 0 → 1
   - -310.0/361.0: loses Gleisende, Stück 454 px
 - **vorlage_R5_d30/region** GE: 0 → 1
@@ -575,8 +575,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_R5_dm30/region** GE: 0 → 1
   - 434.0/248.0: loses Gleisende, Stück 456 px
 - **vorlage_R5_dm60/region** GE: 0 → 2
-  - 254.0/436.0: loses Gleisende, Stück 431 px
-  - 244.0/436.0: loses Gleisende, Stück 426 px
+  - 254.4/435.8: loses Gleisende, Stück 431 px
+  - 244.4/435.8: loses Gleisende, Stück 426 px
 - **vorlage_R6_a60/region** GE: 0 → 1
   - -310.0/363.0: loses Gleisende, Stück 454 px
 - **vorlage_R6_d30/region** GE: 0 → 1
@@ -592,8 +592,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_R6_dm30/region** GE: 0 → 1
   - 433.0/250.0: loses Gleisende, Stück 456 px
 - **vorlage_R6_dm60/region** GE: 0 → 2
-  - 252.0/437.0: loses Gleisende, Stück 431 px
-  - 242.0/437.0: loses Gleisende, Stück 425 px
+  - 252.4/436.8: loses Gleisende, Stück 431 px
+  - 242.3/436.8: loses Gleisende, Stück 426 px
 - **vorlage_R7_a60/region** GE: 0 → 1
   - -310.0/363.0: loses Gleisende, Stück 454 px
 - **vorlage_R7_d30/region** GE: 0 → 1
@@ -609,8 +609,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_R7_dm30/region** GE: 0 → 1
   - 433.0/250.0: loses Gleisende, Stück 456 px
 - **vorlage_R7_dm60/region** GE: 0 → 2
-  - 252.0/437.0: loses Gleisende, Stück 431 px
-  - 242.0/437.0: loses Gleisende, Stück 425 px
+  - 252.4/436.8: loses Gleisende, Stück 431 px
+  - 242.3/436.8: loses Gleisende, Stück 426 px
 - **vorlage_R8_a60/region** GE: 0 → 1
   - -310.0/366.0: loses Gleisende, Stück 454 px
 - **vorlage_R8_d30/region** GE: 0 → 1
@@ -641,7 +641,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -3.0/-527.0: loses Gleisende, Stück 420 px
   - 7.0/-527.0: loses Gleisende, Stück 420 px
 - **vorlage_Z1_dm30/region** GE: 0 → 1
-  - 456.0/260.0: loses Gleisende, Stück 456 px
+  - 455.8/260.3: loses Gleisende, Stück 456 px
 - **vorlage_Z1_dm60/region** GE: 0 → 2
   - 267.0/458.0: loses Gleisende, Stück 431 px
   - 257.0/458.0: loses Gleisende, Stück 426 px
@@ -658,7 +658,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -3.0/-527.0: loses Gleisende, Stück 420 px
   - 7.0/-527.0: loses Gleisende, Stück 420 px
 - **vorlage_Z2_dm30/region** GE: 0 → 1
-  - 456.0/260.0: loses Gleisende, Stück 456 px
+  - 455.8/260.3: loses Gleisende, Stück 456 px
 - **vorlage_Z2_dm60/region** GE: 0 → 2
   - 267.0/458.0: loses Gleisende, Stück 431 px
   - 257.0/458.0: loses Gleisende, Stück 426 px
@@ -667,8 +667,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_Z3_d30/region** GE: 0 → 1
   - -493.0/282.0: loses Gleisende, Stück 456 px
 - **vorlage_Z3_d60/region** GE: 0 → 2
-  - -279.0/495.0: loses Gleisende, Stück 426 px
-  - -289.0/495.0: loses Gleisende, Stück 431 px
+  - -278.7/495.2: loses Gleisende, Stück 426 px
+  - -288.7/495.2: loses Gleisende, Stück 431 px
 - **vorlage_Z3_d90/region** GE: 2 → 4
   - 7.0/571.0: loses Gleisende, Stück 420 px
   - -3.0/571.0: loses Gleisende, Stück 420 px
@@ -691,7 +691,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **vorlage_Z4_dm30/region** GE: 0 → 1
   - 433.0/255.0: loses Gleisende, Stück 459 px
 - **vorlage_Z4_dm60/region** GE: 0 → 1
-  - 247.0/437.0: loses Gleisende, Stück 428 px
+  - 247.3/436.8: loses Gleisende, Stück 428 px
 - **vorlage_Z5_a60/region** GE: 0 → 1
   - -336.0/360.0: loses Gleisende, Stück 456 px
 - **vorlage_Z5_d60/region** GE: 0 → 1
@@ -714,7 +714,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -3.0/-527.0: loses Gleisende, Stück 420 px
   - 7.0/-527.0: loses Gleisende, Stück 420 px
 - **vorlage_Z6_dm30/region** GE: 0 → 1
-  - 456.0/260.0: loses Gleisende, Stück 456 px
+  - 455.8/260.3: loses Gleisende, Stück 456 px
 - **vorlage_Z6_dm60/region** GE: 0 → 2
   - 267.0/458.0: loses Gleisende, Stück 431 px
   - 257.0/458.0: loses Gleisende, Stück 426 px
@@ -729,19 +729,19 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 2.0/546.0: loses Gleisende, Stück 421 px
   - 2.0/-527.0: loses Gleisende, Stück 420 px
 - **vorlage_Z7_dm30/region** GE: 0 → 1
-  - 456.0/265.0: loses Gleisende, Stück 459 px
+  - 455.8/265.3: loses Gleisende, Stück 459 px
 - **vorlage_Z7_dm60/region** GE: 0 → 1
   - 262.0/458.0: loses Gleisende, Stück 429 px
 - **vorlage_Z8_a60/region** GE: 0 → 1
   - -336.0/363.0: loses Gleisende, Stück 456 px
 - **vorlage_Z8_d60/region** GE: 0 → 1
-  - -273.0/472.0: loses Gleisende, Stück 428 px
+  - -273.4/471.8: loses Gleisende, Stück 428 px
 - **vorlage_Z8_d90/region** GE: 2 → 3
   - -1.0/546.0: loses Gleisende, Stück 421 px
   - -1.0/-527.0: loses Gleisende, Stück 420 px
   - 9.0/-527.0: loses Gleisende, Stück 420 px
 - **vorlage_Z8_dm30/region** GE: 0 → 1
-  - 455.0/262.0: loses Gleisende, Stück 456 px
+  - 454.8/262.4: loses Gleisende, Stück 456 px
 - **vorlage_Z8_dm60/region** GE: 0 → 2
   - 265.0/459.0: loses Gleisende, Stück 431 px
   - 255.0/459.0: loses Gleisende, Stück 426 px

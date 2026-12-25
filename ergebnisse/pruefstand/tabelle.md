@@ -1,4 +1,4 @@
-# Prüfstand – Bausteine × Drehungen (2026-12-25 11:23 UTC)
+# Prüfstand – Bausteine × Drehungen (2026-12-25 12:48 UTC)
 
 Zählung je Fall (Regel Anzahl); leer = ohne Befund. Rangfolge der Regeln: T, PF, X, E, K, Q, P, QK, F, Z, D, G2, G3, G4, G5, G6, G7, G8
 
@@ -195,16 +195,16 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage R1 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage R1 dm60: **Z** Zwischengerade 16.1 px
 - vorlage R1 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
-- vorlage R1 dm60: **Z** Zwischengerade 15.7 px
-- vorlage R1 dm60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage R1 dm60: **Z** Zwischengerade 16.2 px
+- vorlage R1 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage R2 d60: **Z** Zwischengerade 16.4 px
 - vorlage R2 d60: **E** Ebenenwechsel 14.2 px ohne Weiche
 - vorlage R2 d60: **Z** Zwischengerade 16.4 px
 - vorlage R2 d60: **E** Ebenenwechsel 14.2 px ohne Weiche
 - vorlage R2 dm60: **Z** Zwischengerade 16.2 px
 - vorlage R2 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
-- vorlage R2 dm60: **Z** Zwischengerade 15.6 px
-- vorlage R2 dm60: **E** Ebenenwechsel 13.5 px ohne Weiche
+- vorlage R2 dm60: **Z** Zwischengerade 16.2 px
+- vorlage R2 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage R3 d60: **Z** Zwischengerade 16.0 px
 - vorlage R3 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage R3 d60: **E** Ebenenwechsel 24.1 px ohne Weiche
@@ -215,8 +215,8 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage R4 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage R4 d60: **E** Ebenenwechsel 24.1 px ohne Weiche
 - vorlage R4 dm60: **E** Ebenenwechsel 24.4 px ohne Weiche
-- vorlage R4 dm60: **Z** Zwischengerade 15.8 px
-- vorlage R4 dm60: **E** Ebenenwechsel 13.7 px ohne Weiche
+- vorlage R4 dm60: **Z** Zwischengerade 16.2 px
+- vorlage R4 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage R5 d60: **Z** Zwischengerade 16.4 px
 - vorlage R5 d60: **E** Ebenenwechsel 14.2 px ohne Weiche
 - vorlage R5 d60: **Z** Zwischengerade 16.4 px
@@ -229,10 +229,10 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage R5 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage R5 dm60: **Z** Zwischengerade 16.2 px
 - vorlage R5 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
-- vorlage R5 dm60: **Z** Zwischengerade 15.6 px
-- vorlage R5 dm60: **E** Ebenenwechsel 13.5 px ohne Weiche
-- vorlage R5 dm60: **Z** Zwischengerade 15.6 px
-- vorlage R5 dm60: **E** Ebenenwechsel 13.5 px ohne Weiche
+- vorlage R5 dm60: **Z** Zwischengerade 16.2 px
+- vorlage R5 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
+- vorlage R5 dm60: **Z** Zwischengerade 16.1 px
+- vorlage R5 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage R6 d60: **Z** Zwischengerade 16.5 px
 - vorlage R6 d60: **E** Ebenenwechsel 14.3 px ohne Weiche
 - vorlage R6 d60: **Z** Zwischengerade 16.5 px
@@ -245,10 +245,10 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage R6 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage R6 dm60: **Z** Zwischengerade 16.1 px
 - vorlage R6 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
-- vorlage R6 dm60: **Z** Zwischengerade 15.7 px
-- vorlage R6 dm60: **E** Ebenenwechsel 13.6 px ohne Weiche
-- vorlage R6 dm60: **Z** Zwischengerade 15.7 px
-- vorlage R6 dm60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage R6 dm60: **Z** Zwischengerade 16.2 px
+- vorlage R6 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
+- vorlage R6 dm60: **Z** Zwischengerade 16.1 px
+- vorlage R6 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage R7 d60: **Z** Zwischengerade 16.5 px
 - vorlage R7 d60: **E** Ebenenwechsel 14.3 px ohne Weiche
 - vorlage R7 d60: **Z** Zwischengerade 16.5 px
@@ -261,10 +261,10 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage R7 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage R7 dm60: **Z** Zwischengerade 16.1 px
 - vorlage R7 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
-- vorlage R7 dm60: **Z** Zwischengerade 15.7 px
-- vorlage R7 dm60: **E** Ebenenwechsel 13.6 px ohne Weiche
-- vorlage R7 dm60: **Z** Zwischengerade 15.7 px
-- vorlage R7 dm60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage R7 dm60: **Z** Zwischengerade 16.2 px
+- vorlage R7 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
+- vorlage R7 dm60: **Z** Zwischengerade 16.1 px
+- vorlage R7 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage R8 d60: **Z** Zwischengerade 16.1 px
 - vorlage R8 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage R8 d60: **Z** Zwischengerade 16.0 px
@@ -279,12 +279,12 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage R8 dm60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage L1 d60: **Z** Zwischengerade 16.3 px
 - vorlage L1 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
-- vorlage L1 d60: **Z** Zwischengerade 15.5 px
-- vorlage L1 d60: **E** Ebenenwechsel 13.4 px ohne Weiche
+- vorlage L1 d60: **Z** Zwischengerade 16.2 px
+- vorlage L1 d60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage L1 dm60: **Z** Zwischengerade 15.9 px
 - vorlage L1 dm60: **E** Ebenenwechsel 13.8 px ohne Weiche
-- vorlage L1 dm60: **Z** Zwischengerade 16.5 px
-- vorlage L1 dm60: **E** Ebenenwechsel 14.3 px ohne Weiche
+- vorlage L1 dm60: **Z** Zwischengerade 16.1 px
+- vorlage L1 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage L2 d60: **Z** Zwischengerade 16.0 px
 - vorlage L2 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage L2 d60: **E** Ebenenwechsel 24.1 px ohne Weiche
@@ -295,10 +295,10 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z1 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage Z1 d60: **Z** Zwischengerade 16.3 px
 - vorlage Z1 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
-- vorlage Z1 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z1 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
-- vorlage Z1 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z1 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage Z1 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z1 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
+- vorlage Z1 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z1 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage Z1 dm60: **Z** Zwischengerade 16.1 px
 - vorlage Z1 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z1 dm60: **Z** Zwischengerade 16.0 px
@@ -311,10 +311,10 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z2 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage Z2 d60: **Z** Zwischengerade 16.3 px
 - vorlage Z2 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
-- vorlage Z2 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z2 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
-- vorlage Z2 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z2 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage Z2 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z2 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
+- vorlage Z2 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z2 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage Z2 dm60: **Z** Zwischengerade 16.1 px
 - vorlage Z2 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z2 dm60: **Z** Zwischengerade 16.0 px
@@ -323,10 +323,10 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z2 dm60: **E** Ebenenwechsel 13.8 px ohne Weiche
 - vorlage Z2 dm60: **Z** Zwischengerade 15.9 px
 - vorlage Z2 dm60: **E** Ebenenwechsel 13.8 px ohne Weiche
-- vorlage Z3 d60: **Z** Zwischengerade 16.6 px
-- vorlage Z3 d60: **E** Ebenenwechsel 14.4 px ohne Weiche
-- vorlage Z3 d60: **Z** Zwischengerade 16.6 px
-- vorlage Z3 d60: **E** Ebenenwechsel 14.4 px ohne Weiche
+- vorlage Z3 d60: **Z** Zwischengerade 16.2 px
+- vorlage Z3 d60: **E** Ebenenwechsel 14.0 px ohne Weiche
+- vorlage Z3 d60: **Z** Zwischengerade 16.2 px
+- vorlage Z3 d60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z3 d60: **Z** Zwischengerade 16.0 px
 - vorlage Z3 d60: **E** Ebenenwechsel 13.8 px ohne Weiche
 - vorlage Z3 d60: **Z** Zwischengerade 16.0 px
@@ -345,8 +345,8 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z4 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage Z4 dm60: **Z** Zwischengerade 16.1 px
 - vorlage Z4 dm60: **E** Ebenenwechsel 13.9 px ohne Weiche
-- vorlage Z4 dm60: **Z** Zwischengerade 15.7 px
-- vorlage Z4 dm60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage Z4 dm60: **Z** Zwischengerade 16.2 px
+- vorlage Z4 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z5 d0: **Q** Querabstand 5.5 px statt 10.1
 - vorlage Z5 d0: **Q** Querabstand 15.6 px statt 10.1
 - vorlage Z5 d30: **Q** Querabstand 5.5 px statt 10.1
@@ -361,8 +361,8 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z5 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage Z5 dm60: **Q** Querabstand 5.5 px statt 10.1
 - vorlage Z5 dm60: **Q** Querabstand 15.6 px statt 10.1
-- vorlage Z5 dm60: **Z** Zwischengerade 16.7 px
-- vorlage Z5 dm60: **E** Ebenenwechsel 14.5 px ohne Weiche
+- vorlage Z5 dm60: **Z** Zwischengerade 16.2 px
+- vorlage Z5 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z5 dm60: **Z** Zwischengerade 16.3 px
 - vorlage Z5 dm60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage Z5 d90: **Q** Querabstand 5.5 px statt 10.1
@@ -375,10 +375,10 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z6 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
 - vorlage Z6 d60: **Z** Zwischengerade 16.3 px
 - vorlage Z6 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
-- vorlage Z6 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z6 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
-- vorlage Z6 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z6 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage Z6 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z6 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
+- vorlage Z6 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z6 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage Z6 dm60: **Z** Zwischengerade 16.1 px
 - vorlage Z6 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z6 dm60: **Z** Zwischengerade 16.0 px
@@ -390,8 +390,8 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z7 d0: **E** Ebenenwechsel 24.3 px ohne Weiche
 - vorlage Z7 d60: **Z** Zwischengerade 16.3 px
 - vorlage Z7 d60: **E** Ebenenwechsel 14.1 px ohne Weiche
-- vorlage Z7 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z7 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
+- vorlage Z7 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z7 d60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z7 d60: **Z** Zwischengerade 15.9 px
 - vorlage Z7 d60: **E** Ebenenwechsel 13.8 px ohne Weiche
 - vorlage Z7 dm60: **Z** Zwischengerade 16.0 px
@@ -400,12 +400,12 @@ T 24 · PF 16 · X 16 · E 126 · Q 83 · Z 113 · D 1
 - vorlage Z7 dm60: **E** Ebenenwechsel 13.8 px ohne Weiche
 - vorlage Z7 a30: **E** Ebenenwechsel 24.3 px ohne Weiche
 - vorlage Z7 a60: **E** Ebenenwechsel 24.3 px ohne Weiche
-- vorlage Z8 d60: **Z** Zwischengerade 15.7 px
-- vorlage Z8 d60: **E** Ebenenwechsel 13.6 px ohne Weiche
-- vorlage Z8 d60: **Z** Zwischengerade 15.6 px
-- vorlage Z8 d60: **E** Ebenenwechsel 13.5 px ohne Weiche
-- vorlage Z8 d60: **Z** Zwischengerade 15.6 px
-- vorlage Z8 d60: **E** Ebenenwechsel 13.5 px ohne Weiche
+- vorlage Z8 d60: **Z** Zwischengerade 16.2 px
+- vorlage Z8 d60: **E** Ebenenwechsel 14.0 px ohne Weiche
+- vorlage Z8 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z8 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
+- vorlage Z8 d60: **Z** Zwischengerade 16.1 px
+- vorlage Z8 d60: **E** Ebenenwechsel 13.9 px ohne Weiche
 - vorlage Z8 dm60: **Z** Zwischengerade 16.1 px
 - vorlage Z8 dm60: **E** Ebenenwechsel 14.0 px ohne Weiche
 - vorlage Z8 dm60: **Z** Zwischengerade 16.0 px
