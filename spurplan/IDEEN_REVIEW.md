@@ -150,13 +150,9 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Workflow baut und den Daniel abgenommen hat; nur er entscheidet, ob daran etwas geändert wird. (b) Pfeile neben Hand-Linien (Olten,
   Neuchâtel) bleiben Pfeile, bis die Hand-Linien gelöscht sind (REGELN 1.14). (c) Giesshübel: der Pfeil am Gleis 19 liegt im Bahnhofplan
   unter dem Schild «Linie 713». (d) Basel/Bern (BB1): Basel 1790/309, Bern 409/278 und 469/302 offen.
-- **Reste aus RG1 (25.12.2026):** (a) Biel: ein Spurwechsel auf Gl. 698 mündet in Wirklichkeit in die Strecke nach Mett, gezeichnet
-  ist ein Pfeil (REGELN 4.7). (b) Solothurn und Solothurn West zeichnen denselben Spurwechsel (HT8a, 3 Weichen): das Fenster des
-  Bahnhofplans Solothurn reicht über Solothurn West hinaus. (c) Oensingen: Gl. 1 – Linie 412 läuft in OSM über yard-Gleise, darum
-  dünn (REGELN 1.21). (d) Meterspur in Biel, Oensingen und Niederbipp fehlt. (e) Lengnau – Grenchen Süd: kleiner Versatz an der
-  Kreuzung mit der 232, weil Grenchen die Gleise zwei Ebenen auseinander zeichnet.
-  (f) Weichen der freien Strecke fehlen oder sind unsicher (HT8b, REGELN 4.7): Hägendorf – Egerkingen (dazu zwei Spurwechsel in
-  falscher Reihenfolge, HT9), Selzach – Solothurn West, Luterbach-Attisholz – Solothurn, Biel – Abgang 260, Biel – Biel Mett (2 Stellen).
+- **Reste aus RG1 (25.12.2026):** (a) Meterspur in Biel, Oensingen und Niederbipp fehlt. (b) Oensingen: die Verbindung Gl. 1 – Linie 412 ist dünn
+  (REGELN 1.21): in OSM führt sie über yard-Gleise und nur mit Richtungswechsel nach Balsthal; dick nur auf Wunsch von Daniel.
+  (c) Biel Ost: das zweite Gleis zum Rangierbahnhof (Gl. 396, ohne Liniennummer) endet als Pfeil. Übriges erledigt (REGELN 3.2, 4.7).
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
   114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».

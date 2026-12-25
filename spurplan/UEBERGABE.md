@@ -323,6 +323,14 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: ein seite-Lauf kann noch alte Pläne enthalten (9658465c hatte den alten Bern-Plan). Vor dem Veröffentlichen den letzten Lauf abwarten und gegen den gezeigten Stand vergleichen.
 - Pins «behoben» (v234): 70oo, hfit, cefp, lhm4, klgm, k4qi, 595a, fuyq, gojt, nycu; aus der Inventur auch 6gk4, e070. Offen: r9xv (Weichenseite, 0,6 m in OSM), dmr7 (Bild der Kreuzungsweiche, IDEEN_REVIEW), obvq/e058 (Abstand Solothurn), e065 (Olten, Handlinie), chat01dez-b, chat01dez-c, chat02dez-a.
 
+### 25.12.2026 – Reste aus RG1 ohne Meterspur (Rückfrage Daniel 25.12. 12:48 zur Restliste; noch nicht veröffentlicht)
+Regeln: REGELN 3.2 (Planfenster-Dateien, Fenster bis zur Mündung), 4.7 (Anschluss mit Pfeil, Abstand und Reihenfolge der Anlagen).
+Ursache: den neuen Bahnhöfen fehlte `<b>_fenster.json`, die Strecke zeichnete Weichen des Bahnhofs nochmals oder am falschen Ort.
+Ändert: Region Olten, Region Neuchâtel, Solothurn (Fenster endet an Solothurn West), Biel, Luterbach-Attisholz. Alle anderen Pläne gleich.
+Weichen-Register Olten und Neuchâtel: keine offene Stelle (HT8/HT9). Oensingen Gl. 1 – 412 bleibt dünn (IDEEN_REVIEW «Reste aus RG1»).
+Baut auf dem Stand «Grosse Abstände» (c4e8d19) auf.
+Falle: `lauf.py` und `region_lauf.py` rechnen in festen Ordnern unter /tmp, zwei Stände nie gleichzeitig ohne eigene Ordner rechnen.
+
 ### 25.12.2026 – Grosse Abstände und Zwischengeraden in den neuen Teilen (Auftrag Daniel 25.12. 10:24; noch nicht veröffentlicht)
 Grenchen Süd, Luterbach-Attisholz, Wangen an der Aare, Langacher, Mägenwil, Baden: Doppelspur 1 Ebene. Regeln: REGELN 1.4, 3.2, 4.5.
 Ursachen: Spurwechsel aus mehreren OSM-Stücken als eigenes Gleis, vom Ausschnitt zerschnittene Spurwechsel, kein Zurückrücken hinter dem Perrongleis.

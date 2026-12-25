@@ -367,7 +367,7 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         _gaps = 0.0
         for k_ in ch["ks"]:
             nh_ = sum(1 for x_ in routes[k_].get("seq", [])[1:-1] if nodes[x_]["kind"] == "halt")
-            _gaps += max(P["gap"], (nh_ + 1) * _hm) if (nh_ and P.get("linien_region")) else P["gap"]
+            _gaps += max((nh_ + 1) * _hm if (nh_ and P.get("linien_region")) else 0, P["gap"], *[e_.get("neben_platz", 0) for e_ in routes[k_]["edges"]])
             _gaps += sum(e_.get("quer_platz", 0) for e_ in routes[k_]["edges"])      # REGELN 4.1 (RG1): Gleise wechseln unterwegs die Reihenfolge
         return sum(boxwh(n)[0] for n in inn) + _gaps + extra_
     for ch in chains:
@@ -605,7 +605,7 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             mins = []
             for k_ in ch["ks"]:
                 nh_ = sum(1 for x_ in routes[k_].get("seq", [])[1:-1] if nodes[x_]["kind"] == "halt")
-                mins.append(max(P["gap"], (nh_ + 1) * _hm) if (nh_ and P.get("linien_region")) else P["gap"])
+                mins.append(max((nh_ + 1) * _hm if (nh_ and P.get("linien_region")) else 0, P["gap"], *[e_.get("neben_platz", 0) for e_ in routes[k_]["edges"]]))
             for _ in range(8):
                 lo = [i_ for i_, g_ in enumerate(gaps) if g_ < mins[i_] - 0.5]
                 if not lo: break
