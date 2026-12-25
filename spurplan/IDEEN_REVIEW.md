@@ -132,6 +132,9 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Bahnhofplan einbindet (Ports, Verkettung, HT greifen weiter). Offen: Format, Prüfung gegen OSM.
 - **Topologie in zwei Durchgängen** (7.11., Montreux Westende): einfache Erkennung, dann eine Plausibilitätsprüfung («ach nee»: Knubbel,
   Kreuzung ohne Struktur, viele kurze Ways) rechnet nur diesen Bereich mit feinerer Mustererkennung (Schere, DKW, EKW, Durchschneidung) nach.
+- **Güterverkehr gegenüber OSM** (Daniel 25.12. 21:46: «für G Verkehr brauchen wir mal einen Lauf wie für die Autozugperrons, Änderungen
+  gegenüber OSM»): in einem Durchgang alle Stellen sammeln, wo nur Güterzüge durchfahren und OSM anders markiert ist oder der Plan
+  darum dünn endet, und mit Daniel festhalten (REGELN 1.21). Erster Fall: Oensingen, Solothurn – Balsthal. Noch kein Schritt.
 - **Autoverlad als Perron mit Autosymbol** (Pin fuyq, 6.11.): Selfranga, Sagliains, Realp, Oberwald, Brig, Iselle, Kandersteg, Goppenstein.
 - **Schiebebühne als Symbol** (Pin i06s, Glion): gepunktetes Rechteck, verschiebbares Gleis darin.
 
@@ -150,9 +153,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Workflow baut und den Daniel abgenommen hat; nur er entscheidet, ob daran etwas geändert wird. (b) Pfeile neben Hand-Linien (Olten,
   Neuchâtel) bleiben Pfeile, bis die Hand-Linien gelöscht sind (REGELN 1.14). (c) Giesshübel: der Pfeil am Gleis 19 liegt im Bahnhofplan
   unter dem Schild «Linie 713». (d) Basel/Bern (BB1): Basel 1790/309, Bern 409/278 und 469/302 offen.
-- **Reste aus RG1 (25.12.2026):** (a) Meterspur in Biel, Oensingen und Niederbipp fehlt. (b) Oensingen: der direkte Weg Solothurn – Balsthal (410 – Gl. 65 – Gl. 45 – 412,
-  in OSM ohne Richtungswechsel; nur von Olten/Gl. 1 her braucht es einen) ist dünn (yard, REGELN 1.21) und endet im Westen als Pfeil,
-  statt in die Linie 410 zu münden. Frage an Daniel offen (25.12.).
+- **Reste aus RG1 (25.12.2026):** (a) Meterspur in Biel, Oensingen und Niederbipp fehlt. (b) Oensingen: der direkte Weg Solothurn – Balsthal (410 – Gl. 65 – Gl. 45 – 412) bleibt
+  dünn, REGELN 1.21 gilt (Daniel 25.12. 21:46: Personenverkehr läuft nicht durch, nur Güterverkehr); siehe «Güterverkehr gegenüber OSM».
   (c) Biel Ost: das zweite Gleis zum Rangierbahnhof (Gl. 396, ohne Liniennummer) endet als Pfeil. Übriges erledigt (REGELN 3.2, 4.7).
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
   114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
