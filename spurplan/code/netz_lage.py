@@ -458,10 +458,10 @@ def _fenster_xy(xy):
             F = json.load(open(q))
             if len(F["achse"]) > 1: fen.append(_L([xy(a, b) for a, b in F["achse"]]).buffer(F["d_lim"], cap_style=2))
     return _uu(fen) if fen else None
-ANLAGE_PX = 34.0          # kleinster Abstand zweier Anlagen (Spurwechsel, Anschluss) der freien Strecke, REGELN 4.7
+ANLAGE_PX = 45.0          # kleinster Abstand zweier Anlagen (Spurwechsel, Anschluss) der freien Strecke, REGELN 4.7
 def _neben_platz():
     """REGELN 4.7 (25.12.2026, Reste RG1, Hägendorf – Egerkingen): Platz für Spurwechsel und Anschlüsse der freien Strecke. Zählt je
-    Strecke die Anlagen aus Nebengleisen, deren Weichen an ihren Gleisen und ausserhalb der Planfenster liegen; je Anlage 35 px,
+    Strecke die Anlagen aus Nebengleisen, deren Weichen an ihren Gleisen und ausserhalb der Planfenster liegen; je Anlage 46 px,
     sonst lägen sie übereinander oder fielen weg. Die Lage (lage_auto need/place) nimmt das als kleinsten Abstand."""
     from shapely.geometry import LineString as _L, MultiLineString as _ML, Point as _P0
     f_ = L0.get("osm", "region.json")
@@ -2855,9 +2855,10 @@ def _nebengleise():
                 if a_att and not b_att: tb = min(ta + _mn, 0.97); ta = min(ta, tb - _mn)
                 elif b_att and not a_att: ta = max(tb - _mn, 0.03); tb = max(tb, ta + _mn)
                 else: ta, tb = max(0.03, (ta + tb) / 2 - _mn / 2), min(0.97, (ta + tb) / 2 + _mn / 2)
-            if a_att != b_att and (_weg or comp & _andere or any(_ANW.get(n_) == "weiter" for x_ in comp for n_ in wby[x_]["nodes"])):
+            _pf = bool(_weg or comp & _andere or any(_ANW.get(n_) == "weiter" for x_ in comp for n_ in wby[x_]["nodes"]))       # Anlage geht weiter: Pfeil
+            if a_att != b_att and _pf:
                 # Anschluss mit Pfeil: seine Länge sagt nichts aus, kurz halten, damit der nächste daneben Platz hat (REGELN 4.7)
-                _kz = max(_mn, (ANLAGE_PX - 6) / Lpx)
+                _kz = max(_mn, (ANLAGE_PX - 21) / Lpx)          # Rest: Pfeilspitze 6 px und 15 px Luft (Prüfung GP)
                 if a_att: tb = min(tb, ta + _kz)
                 else: ta = max(ta, tb - _kz)
             def _seq(ta, tb):
@@ -2906,6 +2907,7 @@ def _nebengleise():
                     pe_ = np.asarray(Lo[e_], float)
                     if any(np.linalg.norm(np.asarray(l_[f_], float) - pe_) < 1.5 for r2_, L2_, _c, _w in RLINES if r2_ is not r for l_ in L2_ if len(l_) > 1 for f_ in (0, -1)):
                         _knicke.append(pe_)                       # Lo endet an einem Abzweig-Knoten (Aarburg Süd 9008)
+            _streng = [True]
             def _stoert(q):
                 if not _ordnung_ok(q): return True
                 # 1.12.2026 (Aarburg, Daniel: «mitten in der Ausrundung»): Anschlussweiche nicht in der Ausrundung einer Weiche/eines Knicks
@@ -2922,12 +2924,16 @@ def _nebengleise():
                             return True
                 # nicht im Spurwechsel abzweigen (Ligerz 20.10.: "nach dem Spurwechsel raus", wirkte wie Kreuzung)
                 if any(np.linalg.norm(np.asarray(q_, float) - x_) < 4 + TG for x_ in _XOPTS for q_ in (q[0], q[-1])): return True
+                if _pf and a_att != b_att and _streng[0]:          # der Pfeil zeigt nicht auf eine Strecke (Prüfung GP: 15 px), wenn Platz ist
+                    _vor = _L5([_qh[-1], tuple(np.asarray(_qh[-1]) + qd_ / (np.linalg.norm(qd_) or 1) * 16)])
+                    if any(_L5(l_).intersects(_vor) for _r, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1): return True
                 if any(_L5(_qh).distance(o_) < 5.5 for o_ in _NB_GEZ): return True          # nicht auf ein schon gezeichnetes Nebengleis
                 return any(_L5(l_).intersects(sq_) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and l_ is not Lo
                            and not (r2_ is r and len(l_) == len(Lo) and np.allclose(l_, Lo))) or \
                        _L5([tuple(q_) for q_ in q[1:-1]] if len(q) > 3 else [tuple(q_) for q_ in q]).distance(_L5([tuple(q_) for q_ in Lo])) > 2 * TG
-            seq = _seq(ta, tb)
-            if _stoert(seq):
+            for _streng[0] in ((True, False) if _pf else (False,)):          # zuerst mit freiem Platz vor dem Pfeil, sonst ohne
+                seq, ok_ = _seq(ta, tb), True
+                if not _stoert(seq): break
                 # nicht weglassen (Aarburg 20.10.: "dazwischen geht noch ein Gleisanschluss raus"): entlang der Strecke
                 # verschieben, bis er frei liegt (Weiche sichtbar vor genauer Lage)
                 ok_ = False
@@ -2947,9 +2953,10 @@ def _nebengleise():
                             q2 = _seq(ta2, tb2)
                             if not _stoert(q2): seq, ok_ = q2, True; break
                         if ok_: break
-                if not ok_:
-                    if os.environ.get("NBDBG3"): print("NB3 weg", nodes[r["a"]]["name"], nodes[r["b"]]["name"])
-                    _zfs("weggelassen", comp, r); continue
+                if ok_: break
+            if not ok_:
+                if os.environ.get("NBDBG3"): print("NB3 weg", nodes[r["a"]]["name"], nodes[r["b"]]["name"])
+                _zfs("weggelassen", comp, r); continue
             if os.environ.get("NBDBG"): print("NBSEQ", np.round(seq[0],1), np.round(seq[-1],1), [round(_L5(l_).distance(_sq), 1) for r2_, L2_, _c, _w in RLINES for l_ in L2_ if len(l_) > 1 and _L5(l_).distance(_sq) < 10])
             if os.environ.get("NBDBG2"): print("NB2", nodes[r["a"]]["name"], nodes[r["b"]]["name"], sorted(comp), sorted(tracks_att), [list(np.round(q_, 1)) for q_ in seq], "j_out", j_out, len(lines), "sd", sd, a_att, b_att, round(ta, 3), round(tb, 3))
             # TG1 (16.12.2026): Farbe der Strecke (REGELN 1.22, Meterspur braun – Lage «linienfarbe» nach Liniennummer)
@@ -2959,7 +2966,7 @@ def _nebengleise():
             _ORD_F[id(r)].append(((min(s_att) if a_att else sa_, np.asarray(seq[0], float)), (max(s_att) if b_att else sb_, np.asarray(seq[-1], float))))
             if not (a_att and b_att):          # Stumpengleis: Endpunkt
                 q_ = seq[-1] if a_att else seq[0]
-                if (_weg or comp & _andere or any(_ANW.get(n_) == "weiter" for x_ in comp for n_ in wby[x_]["nodes"])):          # Anlage geht weiter: Pfeil statt Prellbock (REGELN 4.7)
+                if _pf:          # Anlage geht weiter: Pfeil statt Prellbock (REGELN 4.7)
                     d_ = np.asarray(q_, float) - np.asarray(seq[-2] if a_att else seq[1], float); d_ = d_ / (np.linalg.norm(d_) or 1); m_ = np.array([-d_[1], d_[0]])
                     p_ = [np.asarray(q_, float) + d_ * 6, np.asarray(q_, float) - d_ * 1.5 + m_ * 2.8, np.asarray(q_, float) - d_ * 1.5 - m_ * 2.8]
                     out.append(f'<path d="M{p_[0][0]:.1f},{p_[0][1]:.1f}L{p_[1][0]:.1f},{p_[1][1]:.1f}L{p_[2][0]:.1f},{p_[2][1]:.1f}Z" fill="{_nbc}" data-pfeil="n"/>')

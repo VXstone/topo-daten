@@ -134,6 +134,8 @@ def lesen(svg):
         for poly in pfad_linien(d):
             if LineString(poly).length > 0.5: linien.append((poly, col, w))
     kreise = [(float(x), float(y)) for x, y in re.findall(r'<circle[^>]*\bcx="(-?[\d.]+)" cy="(-?[\d.]+)"', rest)]
+    # Pfeil eines Anschlusses der freien Strecke (netz_lage.py data-pfeil="n", REGELN 4.7): ein Gleisende wie der Prellbock (Ecke neben dem Linienende)
+    kreise += [(float(x), float(y)) for x, y in re.findall(r'<path d="M[^L"]*L(-?[\d.]+),(-?[\d.]+)L[^"]*Z"[^>]*data-pfeil="n"', rest)]
     texte = [(float(x), float(y), re.sub("<[^>]+>", "", t)) for x, y, t in re.findall(r'<text[^>]*\bx="(-?[\d.]+)" y="(-?[\d.]+)"[^>]*>(.*?)</text>', rest, re.S)]
     return gruppen, linien, texte, kreise
 
