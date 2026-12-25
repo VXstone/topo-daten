@@ -6,12 +6,12 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | MX | 8.0 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
-| · | 0k4j | region |  | 310.1 | Eppenbergtunnel Weichen/Stummel |
+| · | 0k4j | region |  | 309.9 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | A1, MQ | 12.1 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 180.3 | Knubbel, keine Gegen-S-Kurve |
 | ✓ | 3d6h | konolfingen | G7, ME | 24.6 | Abstellgleise über Streckengleise |
-| · | 3za5 | region |  | 290.6 | 90 Grad, statt 2 Weichen nur eine |
+| · | 3za5 | region |  | 290.4 | 90 Grad, statt 2 Weichen nur eine |
 | · | 4xdm | region |  | 444.6 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MF | 13.8 | Perron zwischen 4 und 3 |
 | · | 6gk4 | mob__zweisimmen |  | 55.4 | noch ein Gleis links raus |
@@ -24,16 +24,16 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | bhlv | aarau |  | 152.3 | 4/5 Hauptachsen gerade |
 | ✓ | ce8r | solothurn | G6 | 12.7 | 90 Grad |
 | · | cw2j | aarau |  | 255.8 | Tunnel nur ein Gleis unter den anderen durch |
-| · | dmr7 | region |  | 760.3 | Weichen sehen wie DKW aus |
+| · | dmr7 | region |  | 760.4 | Weichen sehen wie DKW aus |
 | · | es9y | mob__montreux |  | 95.1 | Perronnummern braun Meterspur |
 | · | ezxj | konolfingen |  | 80.9 | grünes Perron? |
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | ✓ | fmlk | aarau | VB1 | 29.2 | Zwischengeraden |
-| · | foiy | solothurn |  | 164.8 | Gleis nicht mehr lang (Pfeil) |
+| · | foiy | solothurn |  | 174.8 | Gleis nicht mehr lang (Pfeil) |
 | · | fuyq | region_vereina |  | 203.8 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 331.4 | Symbol Schiebebühne |
 | · | j57v | region |  | 761.2 | Knubbel vom geraden Strang |
-| · | jbs1 | region |  | 291.5 | fehlen Weichen |
+| · | jbs1 | region |  | 291.9 | fehlen Weichen |
 | · | jxpf | region_vereina |  | 212.9 | S-Kurve Klosters |
 | ✓ | jy8r | mob__zweisimmen | MQ | 38.7 | Zwischengerade? |
 | · | k4qi | region_mob |  | 172.8 | Stumpen? |
@@ -58,6 +58,6 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | vnyq | aarau | VD1 | 0.7 | Zwischengerade |
 | ✓ | wvrp | mob__zweisimmen | VC1, VD1 | 23.9 | kreuzt das andere oder biegt von DKW falsch ab |
 | · | wyu2 | region_mob |  | 254.5 | dieser Perron? |
-| · | xke0 | solothurn |  | 123.3 | Zwischengerade, doppelter Abstand |
+| · | xke0 | solothurn |  | 119.7 | Zwischengerade, doppelter Abstand |
 | · | z6f2 | konolfingen |  | 67.8 | DKW? |
-| · | zcz3 | solothurn |  | 56.8 | nicht verbunden |
+| · | zcz3 | solothurn |  | 233.8 | nicht verbunden |

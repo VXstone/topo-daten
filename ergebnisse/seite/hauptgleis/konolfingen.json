@@ -1,0 +1,42 @@
+{
+ "zaehl": {
+  "HT1": 0,
+  "HT2": 0,
+  "HT3": 0,
+  "HT4": 0,
+  "HT5": 2,
+  "HT6": 0,
+  "HT7": 0
+ },
+ "befunde": [
+  {
+   "regel": "HT5",
+   "x": 746.4,
+   "y": 200.0,
+   "text": "Fahrweg Abgang 460 Luzern (4694402432) ↔ Gl. 81 im Plan, nicht in OSM",
+   "von": "Abgang 460 Luzern (4694402432)",
+   "nach": "Gl. 81",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 670.5,
+   "y": 200.0,
+   "text": "Fahrweg Abgang 430 Hasle-Rüegsau (4694402331) ↔ Gl. 81 in OSM, fehlt im Plan",
+   "von": "Abgang 430 Hasle-Rüegsau (4694402331)",
+   "nach": "Gl. 81",
+   "art": "fehlt"
+  },
+  {
+   "regel": "_info",
+   "x": 0,
+   "y": 0,
+   "text": "Fahrwege: 16/16 Ziele im Plan gefunden, OSM 47, Plan 47",
+   "ohne_lage": []
+  }
+ ],
+ "auf_plan": 2,
+ "osm_abgleich": {
+  "VD1": 2
+ }
+}

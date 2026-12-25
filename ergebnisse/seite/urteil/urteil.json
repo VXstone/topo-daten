@@ -1,0 +1,231 @@
+{
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 59 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Sperre SP: 9 (SP1 aarau, SP1 basel, SP1 region, SP1 region_killwangen, SP1 region_ne, SP1 solothurn, SP2 region_killwangen, SP2 region_ne, SP3 olten)",
+ "seit": "3a78ec8f",
+ "geeicht": [
+  "GE",
+  "GGk",
+  "GGv",
+  "GS",
+  "HT7",
+  "HT8a",
+  "HT8b",
+  "HT8c",
+  "HT8d",
+  "Pin"
+ ],
+ "ungeeicht": [
+  "GG",
+  "HT1",
+  "HT2",
+  "HT3",
+  "HT4",
+  "HT5",
+  "HT6",
+  "HT9"
+ ],
+ "je_plan": {
+  "basel": {
+   "offen": 24,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "bern": {
+   "offen": 10,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region": {
+   "offen": 10,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "region_killwangen": {
+   "offen": 3,
+   "ungeeicht": 0,
+   "falsch": 3
+  },
+  "region_ne": {
+   "offen": 12,
+   "ungeeicht": 1,
+   "falsch": 2
+  }
+ },
+ "abgenommen": {},
+ "plan_geaendert": {
+  "region_killwangen": true,
+  "region_ne": true,
+  "aarau": true,
+  "basel": true,
+  "bern": false,
+  "ins": false,
+  "kerzers": false,
+  "konolfingen": false,
+  "mob__chamby": false,
+  "mob__montbovon": false,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
+  "murten": false,
+  "neuchatel": false,
+  "olten": false,
+  "olten_hammer": false,
+  "region": true,
+  "region_mob": false,
+  "region_szu": false,
+  "region_vereina": false,
+  "rothrist": false,
+  "solothurn": true,
+  "szu__zurich_giesshubel": false,
+  "thun": false,
+  "vereina__klosters_platz": false,
+  "vereina__sagliains": false,
+  "zofingen": false
+ },
+ "messlatte": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_killwangen:GE:832:678",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 220 px",
+   "x": 831.5,
+   "y": 677.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4035:-2941",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 44 px",
+   "x": 4035.4,
+   "y": -2941.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4056:-2976",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px",
+   "x": 4055.6,
+   "y": -2976.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_killwangen:GGk:491:69",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
+   "x": 490.8,
+   "y": 68.7,
+   "bahnhof": "wurenlos"
+  },
+  {
+   "schluessel": "region_killwangen:GGk:464:350",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 463.5,
+   "y": 349.7,
+   "bahnhof": "killwangen_spreitenbach"
+  }
+ ],
+ "neu_gemessen": [],
+ "neu_ungeeicht": [],
+ "neu_pins": [],
+ "behoben": [
+  {
+   "schluessel": "region_killwangen:GE:836:637",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 200 px",
+   "x": 836.2,
+   "y": 636.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT7:4040:-2958",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": 4040.3,
+   "y": -2957.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_killwangen:GGk:550:129",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
+   "x": 550.2,
+   "y": 129.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_killwangen:GGk:482:323",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 482.2,
+   "y": 322.7,
+   "bahnhof": null
+  }
+ ],
+ "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "aarau",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "basel",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_killwangen",
+   "text": "G0 schlechter als veröffentlicht: GS 2→4, GG 18→22"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_ne",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_ne",
+   "text": "G0 schlechter als veröffentlicht: GE 2→4"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "solothurn",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "olten",
+   "text": "Handlinien gezeichnet 97→98"
+  }
+ ],
+ "sp_freigegeben": [],
+ "tests_nicht_bestanden": []
+}
