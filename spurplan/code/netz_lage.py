@@ -607,9 +607,12 @@ for _n in [n for n in MAJOR if nodes[n]["kind"] == "exit"]:
             if abs(_v[_ax]) > 0.98 and 0.5 < abs(pos[_n][1 - _ax] - _pp[1 - _ax]) < 3 * TG and (pos[_n][_ax] - _pp[_ax]) * _v[_ax] > 0:
                 pos[_n][1 - _ax] = _pp[1 - _ax]
         # auch schräge Anschlüsse (27.10., nach S1-Ausrichtung): Abgang quer auf die Anschlusslinie
-        if max(abs(_v[0]), abs(_v[1])) <= 0.98 and _n in _S1_EXIT:
-            _vn = _v / (np.linalg.norm(_v) or 1); _nr = np.array([-_vn[1], _vn[0]]); _qq = float((pos[_n] - _pp) @ _nr)
-            if 0.3 < abs(_qq) < 25 and float((pos[_n] - _pp) @ _vn) > 0: pos[_n] = pos[_n] - _qq * _nr
+        # seit 25.12.2026 (Otelfingen – Buchs-Dällikon 1.6°) auch ohne Ausrichtung, wenn der Abgang fast in Anschlussrichtung liegt (bis 3°)
+        if max(abs(_v[0]), abs(_v[1])) <= 0.98:
+            _vn = _v / (np.linalg.norm(_v) or 1); _nr = np.array([-_vn[1], _vn[0]]); _qq = float((pos[_n] - _pp) @ _nr); _lg = float((pos[_n] - _pp) @ _vn)
+            if 0.3 < abs(_qq) < 25 and _lg > 0 and (_n in _S1_EXIT or abs(_qq) < math.tan(math.radians(3)) * _lg):
+                if _n not in _S1_EXIT: print(f"  Abgang {nodes[_n]['name']} #{_n}: {-_qq:+.1f} px quer auf die Linie von {nodes[_o]['name']}")
+                pos[_n] = pos[_n] - _qq * _nr
 def boxes(Y=None):
     out = {}
     for n in MAJOR:
