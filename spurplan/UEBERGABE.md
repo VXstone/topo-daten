@@ -76,7 +76,7 @@ Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json`
 6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0; 23.12.: RG1, RG2 nach L1,
 dann BB1; T0 zählt ohne Basel und Bern).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
-V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.), F4 (24.12.), L1 (24.12.).
+V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.), F4 (24.12.), L1 (24.12.), RG1 (25.12.).
 
 - [x] **P0 Pilot SAT-Layout** (Daniel 6.12.; erledigt 8.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout»).
 - [x] **P0T2 Pilot Test 2: Region Baden–Limmattal** (Daniel 8.12.; erledigt 9.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout» Abschnitt «Test 2»).
@@ -107,7 +107,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   GF-Befunde (Gleissprung oder Strecken-ID falsch – IDEEN_REVIEW «Strecken-IDs nach Linie»). Fertig nur, wenn die Inventur ohne Basel und Bern (→ BB1, Daniel 23.12.) leer oder jede
   Stelle bestätigte Ausnahme ist. Einstieg: «Weiter mit UEBERGABE.md – Schritt T0: Inventur abbauen, Fehlerart Kreuzungen, mit Artefakt
   und Repo schreibend».
-- [ ] **RG1 Lücke Biel schliessen** (Daniel 23.12.) – Twann–Biel–Solothurn verbindet die Regionen Neuchâtel und Olten. Nach L1.
 - [ ] **RG2 Region Killwangen wieder aufnehmen** (Daniel 23.12., «bei Gelegenheit») – Umfang wie P0T2 (bis Mägenwil, Baden, Würenlos). Nach RG1.
   Mit dem normalen Kern, der Pilot bleibt zurückgestellt.
 - [ ] **BB1 Basel und Bern: Topologiefehler abbauen** (Daniel 23.12.) – die in T0 zur Seite gelegten Stellen der zwei Bahnhofpläne
@@ -224,6 +223,17 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Urteil: offen 160 → 141, behoben 20. «Falsch 1» (Giesshübel 555.6/29.1) gab es schon in v227. Sperren SP2 Basel (GS 21 → 22 an 1716/424, Kreuzung war schon da; HT2) und Bern (HT1), SP3 Olten wie bisher; Daniel hat mit diesem Stand freigegeben. Prüfstand gleich wie v227. Pins s7t0 und 0fpo «behoben» v228. Danach alle offenen Pins am Plan v228 angeschaut: h4tg, opsf, xke0, 0bw9, t6x0, obvp «behoben»; Doppel verknüpft (klgm/lhm4, 7ala/aa20, lotw/l2xy, q31m/u13h, cq8y/qdtv, c3s3/ji58), bleiben offen.
 - Falle: Gleisenden am Planrand sind nicht lose, das Randstück kommt erst beim Schreiben dazu. Die Zählungen zeigten den Fehler nicht, nur das Bild. Schneller Vergleich aller Regions-Bahnhöfe (35 s): `hilfe/v228/letzt.sh`.
 - Nächster Teil (Vorschlag): Rest von Ursache A oder Ursache D (Meterspur).
+
+### 25.12.2026 – RG1: Lücke Biel geschlossen (Freigabe Daniel 25.12. 06:48, Seite v241, ergebnisse d4f75e7d)
+- Regionalplan Neuchâtel reicht bis Bettlach, Regionalplan Olten bis Selzach, kein eigener Plan Biel (Daniel 24.12. 23:36). Naht mit Pfeil dazwischen.
+- Regeln: REGELN 0.8, 1.21, 2.5, 4.1, 4.5, 4.7, 4.15 (i). Kein neuer Schalter, keine Handlinie, keine Ausnahme.
+- Alle bisherigen Bahnhofpläne, SZU und Vereina sehen gleich aus wie v240; in der Region MOB rücken zwei Namen.
+- Urteil: offen 55 (+3 ungeeicht), neu falsch 21, alle in den neuen Teilen der Regionen Olten und Neuchâtel. Fehlalarm bei Lengnau (GE, HT7: Brückenflügel).
+  Sperren SP2 Region und Region NE, SP3 Olten 97 → 98 (Zählung); Daniel hat mit diesem Stand freigegeben. Echte Reste: IDEEN_REVIEW «Reste aus RG1».
+- Prüfstand rot ist alt (`osm_ab30_*`, Unterwerfung X 0 → 2 schon in ba5069e).
+- Falle: lokale Prüfung ohne `topologie_region.json`/`topologie_region_ne.json` übersieht HT8/HT9; so kamen 8 Zeilen erst im Workflow dazu. Zeitlimit Workflow seite 30 → 60 Minuten.
+- Falle: Änderungen am Geradeziehen (netz_lage F11) immer auch an MOB rechnen, die Lagesuche dreht sonst den ganzen Plan.
+- Nächster Schritt: RG2 Killwangen, baut auf 88e826d auf.
 
 ### 24.12.2026 – L1: Region Olten auf dem Achsen-Gerüst (Freigabe Daniel 24.12. 22:38, Seite v240, ergebnisse b5eadf7b)
 - Olten liegt neu wie alle Regionen aus durchgehenden Achsen (REGELN 4.15 a–f, 2.7, 2.5, 1.17). Lagedatei ohne Handpositionen, `strecke_hand`,

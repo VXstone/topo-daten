@@ -155,6 +155,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Bahnhofplans Solothurn reicht über Solothurn West hinaus. (c) Oensingen: Gl. 1 – Linie 412 läuft in OSM über yard-Gleise, darum
   dünn (REGELN 1.21). (d) Meterspur in Biel, Oensingen und Niederbipp fehlt. (e) Lengnau – Grenchen Süd: kleiner Versatz an der
   Kreuzung mit der 232, weil Grenchen die Gleise zwei Ebenen auseinander zeichnet.
+  (f) Weichen der freien Strecke fehlen oder sind unsicher (HT8b, REGELN 4.7): Hägendorf – Egerkingen (dazu zwei Spurwechsel in
+  falscher Reihenfolge, HT9), Selzach – Solothurn West, Luterbach-Attisholz – Solothurn, Biel – Abgang 260, Biel – Biel Mett (2 Stellen).
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
   114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».
