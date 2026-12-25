@@ -9,9 +9,10 @@ Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195478 bei 1819/376 verlängert 7 px; 251195480 bei 1758/421 Pfeil; 251195480 bei 1786/421 Pfeil schräg
-chains 36 lanes 22 segs 137 W 2384 H 718
+chains 36 lanes 22 segs 137 W 2621 H 718
 
 $ spurplan_warp.py solothurn
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
@@ -22,11 +23,12 @@ Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1328/421 Pfeil; 251195480 bei 1356/421 Prellbock; 251195480 bei 1420/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
-chains 36 lanes 22 segs 137 W 1814 H 718
+chains 36 lanes 22 segs 137 W 1820 H 718
 
 $ spurplan_warp.py solothurn
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
@@ -37,22 +39,24 @@ Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1336/421 Pfeil; 251195480 bei 1347/421 Pfeil schräg; 251195480 bei 1400/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
-chains 36 lanes 22 segs 137 W 1795 H 718
+chains 36 lanes 22 segs 137 W 1801 H 718
 
 $ spurplan_check.py --src solothurn.json --out /tmp/spurplan_lauf/_check_solothurn.svg
 Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1336/421 Pfeil; 251195480 bei 1347/421 Pfeil schräg; 251195480 bei 1400/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
-chains 36 lanes 22 segs 137 W 1795 H 718
+chains 36 lanes 22 segs 137 W 1801 H 718
 Befunde: {'B': 6}
 eindeutig: {'B': 4}
 B x=  1422 y=  305  Überlagerung 61px: 959 (way 49565840) / 956 (way 1534903300)
@@ -65,11 +69,12 @@ Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=429…2531, 57 Weichen, 8 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 1336/421 Pfeil; 251195480 bei 1347/421 Pfeil schräg; 251195480 bei 1400/355 herangeführt, 10 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 R5b Abgang-Kreuzort: [(25115958, 854, 842)] []
-chains 36 lanes 22 segs 137 W 1795 H 718
+chains 36 lanes 22 segs 137 W 1801 H 718
 
 Verbindungsprüfung solothurn: 0 Perrongleise, 7 Abgänge (Personenverkehr)
   Abgang 410 Oensingen (edge y208 x1571): ABWEICHUNG
