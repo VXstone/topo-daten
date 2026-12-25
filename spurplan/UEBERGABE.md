@@ -325,8 +325,9 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 
 ### 25.12.2026 – Pins Runde 1: klare Fehler (Auftrag Daniel 25.12. 06:46 «Drei Runden nach Ursache»; noch nicht veröffentlicht)
 Pins es9y, gvea, gel1, yu7h, 7ala, 8ne5, 49e3, rap4. Regeln dazu: REGELN 0.8, 1.13, 1.20, 1.22, 1.24, 2.14.
-Mitbetroffen: Würenlos, Sagliains (1.24 f), Baden, Klosters Selfranga, Bern (2.14), Biel (1.20), Namen in MOB, Killwangen und Avenches (0.8).
+Mitbetroffen: Würenlos, Sagliains (1.24 f), Baden, Klosters Selfranga (2.14), Biel (1.20), Namen in MOB, Killwangen und Avenches (0.8).
 Alle übrigen der 187 gerechneten Bahnhofpläne sind gleich wie v242; Inventur und Urteil ohne neue falsche Stellen.
+Rückmeldung Daniel 25.12. 10:24: Montreux Abgang Glion braun (1.22), Bern ohne Portale an der Perronhalle (2.14); grosse Abstände in den neuen Teilen: Thread Killwangen.
 Falle: Dicke und Farbe erst beim Zeichnen ändern (`_dick24`, `_duenn24`), nicht die OSM-Tags, sonst wechselt die Schichtung (Lenk verlor so ein Gleis).
 Falle: lokal braucht Region Olten `ergebnisse/solothurn` und Region NE `ergebnisse/neuchatel` im Arbeitsordner, sonst fehlt der Regionalplan bzw. meldet HT8b falsch.
 

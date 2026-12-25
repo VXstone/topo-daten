@@ -8236,7 +8236,7 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
     if not ARGS.bare:
         x0_ = x if _fil or n in SIDE_INNEN else xpos(n, sg["s1"] if end else sg["s0"])
         D_ID.append(({"data-w": int(sg["way"])}, f"M{x0_:.1f},{y:.1f}L{x:.1f},{y:.1f}L{x2:.1f},{y2:.1f}"))
-        out.append(f'<path d="M{x0_:.1f},{y:.1f}L{x:.1f},{y:.1f}L{x2:.1f},{y2:.1f}" stroke="{black if sg["id"] in GUETER else green}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" stroke-linecap="round" fill="none"/>')
+        out.append(f'<path d="M{x0_:.1f},{y:.1f}L{x:.1f},{y:.1f}L{x2:.1f},{y2:.1f}" stroke="{black if sg["id"] in GUETER else MS_BRAUN if SCHMAL_GEMISCHT and sg.get("schmal") else green}" stroke-width="{1.6 if sg["id"] in GUETER else 3.6}" stroke-linecap="round" fill="none"/>')
         if sg["id"] in GUETER: out.append(_gueter_pfeil(x2, y2, math.atan2(y2 - y, x2 - x)))
     EXITS.append((x2, y2 + (-40 if dy < 0 else 44), exit_ref(sg), "middle", exit_town(sg, n)))
     if sg["id"] in GUETER: GUETER_LBL.add((exit_ref(sg), exit_town(sg, n)))
@@ -8899,6 +8899,10 @@ if RU.get("osm_ids", True):
                 # überdeckter Stumpen (24.12.2026, Montreux 6dso): endet das Gleis im kurzen «Tunnel» (≤ 100 m), ist es eine Überbauung, kein Portal
                 if lm_ <= 100 and any(len({x_["id"] for x_ in _AW.values() if e_ in x_.get("nodes", ())}) == 1
                                       for v_ in gs_ for e_ in (_AW[v_]["nodes"][0], _AW[v_]["nodes"][-1])): return False
+                # Perronhalle (25.12.2026, Bern, Daniel «Portale noch eher willkürlich»): die Hallengleise sind in OSM «covered», nur einzelne
+                # Weichenstücke darin tragen tunnel=yes. Ein solches Stück (≤ 100 m) gehört zur Halle, kein Portal
+                if lm_ <= 100 and any((x_.get("tags") or {}).get("covered") == "yes" and not _tn(x_["id"]) and set(x_.get("nodes", ())) & {n_ for v_ in gs_ for n_ in _AW[v_]["nodes"]}
+                                      for x_ in _AW.values()): return False
                 pk_ = {e_ for v_ in gs_ for e_ in (_AW[v_]["nodes"][0], _AW[v_]["nodes"][-1])
                        if any(not _tn(x_) for x_ in _AN.get(e_, ())) or any(not _tn(x_["id"]) and e_ in x_.get("nodes", ()) for x_ in _AW.values()
                                                                              if (x_.get("tags") or {}).get("railway") in ("rail", "narrow_gauge"))}
