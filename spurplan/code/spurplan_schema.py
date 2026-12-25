@@ -103,7 +103,7 @@ _bleibt = lambda e: (e["tags"].get("service") not in _DROP or e["tags"].get("rai
 # REGELN 3.6 «auszeichnen statt Pfeil» (T0 lose Enden, Daniel 23.12.2026: «wenn es nur noch 1–2 Gleise sind, die im Bahnhof
 # fehlen, kein Pfeil, sondern auszeichnen»): eine weggelassene Anlage mit höchstens zwei Gleisenden wird ganz gezeichnet.
 KLEIN_ENDEN, KLEIN_GLEISE, KLEIN_GRUPPE = 2, 3, 5         # kleine Anlage: immer auszeichnen, bis KLEIN_GRUPPE Gleisenden beieinander liegen
-GROSS_ENDEN, GROSS_GLEISE, GROSS_M, GROSS_WEIT_M = 6, 5, 1100, 200           # Pfeil erst, wenn die Anlage mehr Gleisenden, Gleise oder Gleismeter hat oder weiter wegführt (Daniel 24.12.2026)
+GROSS_ENDEN, GROSS_GLEISE, GROSS_M, GROSS_WEIT_M = 10, 8, 1200, 200           # Pfeil erst, wenn die Anlage mehr Gleisenden, Gleise oder Gleismeter hat oder weiter wegführt (Daniel 24.12.2026)
 _GROSS_KN = set()          # Weichen grösserer Anlagen (bleiben Pfeile)
 def _nah(a, b, m=40):
     return any(math.hypot((_ALL_LL[x][0] - _ALL_LL[y][0]) * 110540, (_ALL_LL[x][1] - _ALL_LL[y][1]) * 111320 * math.cos(math.radians(_ALL_LL[x][0]))) <= m
@@ -164,12 +164,15 @@ def _kleine_anlagen(weg, da):
         if weit <= GROSS_WEIT_M and all(t_["klein"] for t_ in feld) and sum(t_["enden"] for t_ in feld) + sum(alle[n] == 1 for n in kn) <= GROSS_ENDEN and sum(t_["m"] for t_ in feld) <= GROSS_M:
             for t_ in feld: erg |= t_["komp"]
         else:
+            for t_ in feld:
+                if t_["klein"] and not t_["sehr_klein"] and len(t_["ansch"]) == 1 and t_["m"] <= GROSS_M and weit <= GROSS_WEIT_M: erg |= t_["komp"]
             for t_ in feld: _GROSS_KN.update(t_["ansch"] if t_["sehr_klein"] and not t_["komp"] <= erg else ())
     return erg
 _HAND = set(OVR.get("zeichnen", {}).get("weg", [])) | {int(w) for w in OVR.get("r38_seite", {}) if str(w).isdigit()}
 _HAND_KN = {n for w in _HAND if w in _NORM for n in _NORM[w]["nodes"]}        # Hand-Linien liegen auf festen Ebenen: dort nichts einfügen
 _ALL_LL = {n: (g["lat"], g["lon"]) for w in _NORM.values() for n, g in zip(w["nodes"], w["geometry"])}
 def _daten_rand(n):
+    if n in CFG.get("gleisenden", []): return False         # auch in den Schweiz-Daten ein Gleisende (region_vorbereiten): kein Datenrand
     las_, los_ = [p_[0] for p_ in _ALL_LL.values()], [p_[1] for p_ in _ALL_LL.values()]
     la, lo = _ALL_LL[n]; q_ = math.cos(math.radians(la)) * 111320
     return min(la - min(las_), max(las_) - la) * 110540 < 60 or min(lo - min(los_), max(los_) - lo) * q_ < 60
@@ -846,6 +849,55 @@ def project(p):
     return _project_auf(p, A0, AB, AB2, SS)
 
 SD = {n: project(p) for n, p in P.items()}
+# REGELN 3.6 (Depot Montreux, Pin m8gc, 25.12.2026): dreht die Achse neben einem Gleisfächer um mehr als 45° weg (die MOB läuft im
+# Bogen, das Depot geradeaus), stimmt die Reihenfolge seiner Gleise quer zur Achse nicht mehr. Ein Fächer aus Nebengleisen, der nur an
+# einem Knoten am Netz hängt, bekommt seine Lage deshalb aus der Richtung der Achse an diesem Knoten.
+FAECHER_KN = set()
+def _faecher_lage():
+    nb, fahr = collections.defaultdict(set), set()
+    for w in ways.values():
+        for a_, b_ in zip(w["nodes"], w["nodes"][1:]):
+            if a_ in SD and b_ in SD: nb[a_].add(b_); nb[b_].add(a_)
+        if not w["tags"].get("service"): fahr |= set(w["nodes"])
+    grad = {n_: len(v_) for n_, v_ in nb.items()}; weg, st_ = set(), [n_ for n_ in nb if len(nb[n_]) == 1 and n_ not in fahr]
+    while st_:                                  # Enden abbauen: was übrig bleibt, hat mehr als einen Weg ins Netz
+        q = st_.pop(); weg.add(q)
+        for r_ in nb[q] - weg:
+            grad[r_] -= 1
+            if grad[r_] == 1 and r_ not in fahr: st_.append(r_)
+    gesehen = set()
+    for n0 in sorted(weg):
+        if n0 in gesehen: continue
+        komp, st_ = set(), [n0]
+        while st_:
+            q = st_.pop()
+            if q in komp: continue
+            komp.add(q); st_ += [r_ for r_ in nb[q] if r_ in weg and r_ not in komp]
+        gesehen |= komp
+        an = [(q, r_) for q in komp for r_ in nb[q] if r_ not in weg]
+        if len(an) != 1 or sum(len(nb[q]) == 1 for q in komp) < 4: continue
+        if max(abs(SD[q][1]) for q in komp) > CFG["d_lim"] * 1.5: continue                     # reicht seitlich aus dem Plan
+        # nur eine Anlage, die ganz gezeichnet wird: kein weggelassenes Gleis und kein Datenrand
+        if any(set(e["nodes"]) & komp for i_, e in _NORM.items() if i_ not in ways): continue
+        if any(ntag.get(q, {}).get("railway") != "buffer_stop" and _daten_rand(q) for q in komp if len(nb[q]) == 1): continue
+        if not any(set(ways[i_]["nodes"]) & komp for i_ in AUSGEZEICHNET if i_ in ways): continue
+        r_ = an[0][1]; s0, d0 = SD[r_]
+        T_ = lambda s_: (lambda i_: AB[i_] / np.linalg.norm(AB[i_]))(int(np.clip(np.searchsorted(SS, s_) - 1, 0, len(AB) - 1)))
+        t0 = T_(s0)
+        if min(float(t0 @ T_(SD[q][0])) for q in komp) > math.cos(math.radians(45)): continue
+        neu = {q: np.subtract(P[q], P[r_]) for q in komp}
+        neu = {q: (float(t0 @ v_), float(t0[0] * v_[1] - t0[1] * v_[0])) for q, v_ in neu.items()}
+        # Abstand von der Achse, die wegdreht: quer zur Richtung am Anschluss gemessen, auf die Breite der echten Anlage gestaucht
+        ri_ = 1 if sum(v_[0] for v_ in neu.values()) > 0 else -1
+        ax_ = [np.subtract(q_, P[r_]) for s_, q_ in zip(SS, A0) if (s_ - s0) * ri_ >= 0][::ri_]
+        ax_ = [(float(t0 @ q_) * ri_, float(t0[0] * q_[1] - t0[1] * q_[0])) for q_ in ax_]
+        ende = next((k for k in range(1, len(ax_)) if ax_[k][0] <= ax_[k - 1][0]), len(ax_)); ax_ = [(0.0, 0.0)] + ax_[:ende]
+        neu = {q: (u_, v_ + math.copysign(min(30.0, 1.0 * abs(u_)), sum(w_[1] for w_ in neu.values())) - float(np.interp(u_ * ri_, [a_[0] for a_ in ax_], [a_[1] for a_ in ax_]))) for q, (u_, v_) in neu.items()}
+        k_ = min(1.0, max(abs(SD[q][1] - d0) for q in komp) / max(1e-6, max(abs(v_[1]) for v_ in neu.values())))
+        for q, (u_, v_) in neu.items(): SD[q] = (s0 + u_, d0 + v_ * k_)
+        FAECHER_KN.update(komp)
+        print("REGELN 3.6 Gleisfächer neben dem Bogen, Lage aus der Richtung am Anschluss:", r_, len(komp), "Knoten, Faktor", round(k_, 2))
+_faecher_lage()
 if os.environ.get("SPUR_SD"): json.dump({str(n): [SD[n][0], SD[n][1], LL[n][0], LL[n][1]] for n in SD if n in LL}, open(os.environ["SPUR_SD"], "w"))
 sw_s = [SD[n][0] for n, t in ntag.items() if t.get("railway") == "switch" and n in SD
         and math.hypot(*P[n]) < CFG["sw_search_m"] and abs(SD[n][1]) < CFG["d_lim"]]
@@ -1094,6 +1146,7 @@ _NEBEN_N = {n for w in ways.values() if w["tags"].get("service") in ("spur", "si
 # REGELN 3.6 «auszeichnen statt Pfeil» (T0 lose Enden, Daniel 23.12.2026): schneidet das Planfenster eine Anlage aus
 # Nebengleisen ab, von der ausserhalb höchstens zwei Gleisenden liegen, kommt sie ganz in den Plan (Konolfingen Ost Gl. 86/87).
 KLEIN_INNEN = set()
+_AZ_KN = {n for i_ in AUSGEZEICHNET if i_ in ways for n in ways[i_]["nodes"]}
 def inside(n):
     if n in _LINIE_WEG: return False
     if n in KLEIN_INNEN: return True
@@ -1128,7 +1181,7 @@ def _klein_am_fenster():
         # läuft in ein weggelassenes Gleis oder aus den Daten weiter: nicht zeichenbar, zählt aber für die Grösse der Anlage
         offen = any(grad[q] != 1 and len(nb[q]) == 1 for q in komp) or any(ntag.get(q, {}).get("railway") != "buffer_stop" and _daten_rand(q) for q in enden)
         s_, d_ = [SD[q][0] for q in komp], [SD[q][1] for q in komp]
-        kand.append(dict(komp=komp, ansch=len(ansch), enden=len(enden), offen=offen, s=(min(s_), max(s_)), oben=sum(d_) > 0))
+        kand.append(dict(komp=komp, ansch=len(ansch), enden=len(enden), offen=offen, s=(min(s_), max(s_)), laengs=min(s_) < CFG["s_min"] or max(s_) > CFG["s_max"], oben=sum(d_) > 0))
     hand = [SD[q][0] for q in _HAND_KN if q in SD]          # Hand-Linien liegen auf festen Ebenen: daneben kein neues Gleis einfügen
     if hand: kand = [k_ for k_ in kand if k_["s"][1] < min(hand) or k_["s"][0] > max(hand)]
     # nebeneinander abgeschnittene Gleise (gleiche Seite, gleicher Abschnitt) sind eine Anlage: Solothurn West, vier Abstellgleise
@@ -1139,7 +1192,12 @@ def _klein_am_fenster():
         else: gruppen.append([k_])
     for g_ in gruppen:
         en, an = sum(k_["enden"] for k_ in g_), sum(k_["ansch"] for k_ in g_)
-        if any(k_["offen"] or not 2 <= k_["ansch"] + k_["enden"] <= 3 for k_ in g_) or not 1 <= en <= KLEIN_ENDEN or an + en - len(g_) > KLEIN_GLEISE: continue
+        _l = all(k_["laengs"] for k_ in g_)                 # nur am Längsende abgeschnitten: daneben liegt keine andere Anlage
+        if all(k_["komp"] <= _AZ_KN and not k_["offen"] for k_ in g_):       # ausgezeichnete Anlage (3.6): kommt ganz in den Plan
+            for k_ in g_: KLEIN_INNEN.update(k_["komp"])
+            print("REGELN 3.6 ausgezeichnete Anlage ganz im Plan:", en, "Gleisenden, s", round(g_[0]["s"][0]))
+            continue
+        if any(k_["offen"] or not 2 <= k_["ansch"] + k_["enden"] <= 3 for k_ in g_) or en < 1 or en > (KLEIN_GRUPPE if _l else KLEIN_ENDEN) or an + en - len(g_) > (GROSS_GLEISE if _l else KLEIN_GLEISE): continue
         if any(_nah({r_ for q in k_["komp"] for r_ in nb[q] & da}, _GROSS_KN) for k_ in g_): continue        # Teil einer grösseren Anlage
         for k_ in g_: KLEIN_INNEN.update(k_["komp"])
         print("REGELN 3.6 Anlage am Planrand ganz im Plan:", en, "Gleisenden,", an, "Anschlüsse, s", round(g_[0]["s"][0]), "…", round(max(k_["s"][1] for k_ in g_)))
@@ -1337,7 +1395,7 @@ for i, sg in enumerate(segs):
     sg["s0"], sg["s1"] = p[0, 0], p[-1, 0]
     L = max(sg["s1"] - sg["s0"], 1e-6)
     sg["slope"] = abs(p[-1, 1] - p[0, 1]) / L
-    sg["flat"] = (sg["slope"] < CFG["flat_slope"] and (L > 15 or (RU["r14b"] and abs(p[-1, 1] - p[0, 1]) < 1.0))) or L > CFG["long_track_m"]
+    sg["flat"] = (sg["slope"] < CFG["flat_slope"] and (L > 15 or (RU["r14b"] and abs(p[-1, 1] - p[0, 1]) < 1.0))) or L > CFG["long_track_m"] or (L > 100 and all(n in FAECHER_KN for n in sg["nodes"]))      # langes Gleis eines Fächers: eigene Ebene
     # Lange, flache Gleisverbindungen (Schnellfahrweichen): wechseln die Seite um mindestens
     # einen Gleisabstand ohne geraden Abschnitt dazwischen -> Verbindung, nicht Gleis
     if not RU["r13"]: pass
@@ -4147,6 +4205,14 @@ def _gitter_folge():
             if g[0]["nodes"][0] == n_: _folge_gruppe(g, pos, need)
     for g in _st.values():
         if g[0]["nodes"][0] in X_GITTER: _folge_gruppe(g, pos, need)
+    # Fächer (Depot Montreux, 25.12.2026): eine Weichenstrasse, die an einer Zwischenweiche einer anderen beginnt, folgt ihr; was an
+    # ihrem Ende hängt, rückt nach
+    _fa = sorted((g for g in _st.values() if g[0]["nodes"][0] in innen and id(innen[g[0]["nodes"][0]]) in _st), key=lambda g: SD[g[0]["nodes"][0]][0])
+    for g in _fa: _folge_gruppe(g, pos, need)
+    for n_ in sorted(hinter, key=lambda m_: SD[m_][0]) if _fa else ():
+        if n_ in innen and id(innen[n_]) in _st: continue
+        soll = max([pos(n_)] + [pos(a_) + need(a_, n_) for a_, b_ in kanten if b_ == n_ and a_ in hinter and not (a_ in innen and innen[a_][-1]["nodes"][-1] == n_)])
+        if soll > pos(n_) + 0.5: xs_over[n_] = Xm_inv(soll)
     for g in mehr:
         if g[-1]["nodes"][-1] in X_GITTER and g[0]["nodes"][0] not in X_GITTER: _folge_gruppe(g, pos, need)
 def _folge_gruppe(g, pos, need):
@@ -4472,6 +4538,18 @@ for x in segs:                                 # REGELN 1.24: nur Dicke
     elif x["way"] in _duenn24 and id(x) not in _neu21: x["pax"] = False
 if _duenn24: print("Kein Perrongleis, dünn (REGELN 1.24 a):", sorted(_duenn24))
 svg_paths = {True: [], False: []}
+_GEMISCHT = {}      # Weichenstrassen aus dicken und dünnen Stücken: Pfad -> Gleisstücke
+def _gruppe_teile(g, d):
+    """REGELN 1.24: eine Weichenstrasse aus dicken und dünnen Stücken wechselt an der Weiche, nicht erst an ihrem Ende
+    (Zweisimmen Depot, Pin 7klq): die Schräge wird auf der Höhe der Weiche geteilt. -> [(dick, Pfad)] oder None."""
+    w_ = [i for i in range(1, len(g)) if g[i]["pax"] != g[i - 1]["pax"]]
+    m_ = re.search(r"([-\d.]+),([-\d.]+)L([-\d.]+),([-\d.]+)", d)          # Ende der Rundung, dann die Schräge
+    if len(w_) != 1 or not m_ or d.count("L") != 1: return None
+    xa_, ya_, xb_, yb_ = map(float, m_.groups()); y_ = ypos(g[w_[0]]["nodes"][0])
+    if not min(ya_, yb_) + 1 < y_ < max(ya_, yb_) - 1: return None
+    t_ = f"{xa_ + (xb_ - xa_) * (y_ - ya_) / (yb_ - ya_):.1f},{y_:.1f}"
+    k_ = m_.start(3) - 1
+    return [(g[0]["pax"], d[:k_] + "L" + t_), (g[-1]["pax"], "M" + t_ + d[k_:])]
 _OHNE_LAENGE = []      # Orte der Stücke ohne Länge, die nicht gezeichnet werden (REGELN 1.30)
 R45_TEIL = {}       # T0 18.12.: gerade Kette (R45) → Teilstücke je Gleisstück, nur für die ID-Schicht
 D_ID = []           # ID1: spät gezeichnete Gleisstücke (Abgänge, Stummel) mit OSM-Way für die ID-Schicht, (attrs, d)
@@ -4737,6 +4815,9 @@ for sg in segs:
             else:
                 q0, q1 = X(sg["diag"][0]), X(sg["diag"][1])
                 _need = abs(yb - ya) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"] + 2
+                if len(g) > 1 and all(x_["nodes"][0] in _AZ_KN for x_ in g[1:]) and 2.05 >= _need - (q1 - q0) > 0 and abs(yb - ya) > 0.5:      # Zwischenweichen liegen schon auf dieser Schräge:
+                    _am = lambda a_, b_: max(abs(xpos(x_["nodes"][0], x_["s0"]) - ((a_ + b_) / 2 + (ypos(x_["nodes"][0]) - (ya + yb) / 2) / (yb - ya) * (_need - 2 - 2 * CFG["sw_radius"]))) for x_ in g[1:])
+                    if _am(q0, q1) < 0.3 < _am(q0, q0 + _need) or _am(q0, q1) < 0.3 < _am(q1 - _need, q1): _need -= 2.5        # nicht um 1 px schieben
                 if RU.get("r49", False) and q1 - q0 < _need and abs(yb - ya) > 0.5:     # zu eng: volle 60°-Schräge statt Bogen
                     if xb - q0 >= _need: q1 = q0 + _need
                     elif q1 - xa >= _need: q0 = q1 - _need
@@ -4775,6 +4856,7 @@ for sg in segs:
                 and _frei15(_g15, X(_g15[0]["s0"]), X(_g15[-1]["s1"]), ypos(_a15), ypos(_b15)): d = ""
         elif abs(xpos(_a15, _g15[0]["s0"]) - xpos(_b15, _g15[-1]["s1"])) < 1.0 and abs(ypos(_a15) - ypos(_b15)) < 0.5 and _zus15(_a15) and _zus15(_b15): d = ""
     if d and _g15 and sg is _g15[0] and not sg["flat"] and re.fullmatch(r"M(-?[\d.]+),-?[\d.]+H\1", d): d = ""       # ganz zusammengezogen
+    if d and _g15 and sg is _g15[0] and not sg["flat"] and len({bool(x["pax"]) for x in _g15}) > 1: _GEMISCHT[d] = _g15
     if d: svg_paths[sg["pax"]].append(d); DBG.append((sg["id"], d)); D_ERST.append((sg["id"], d))
     if ARGS.dbg and d and "200.2" in d: print("DRAW", sg["way"], sg["tags"].get("service"), sg["flat"], d[:120])
     edge0 = SD[sg["nodes"][0]][0] <= CFG["s_min"] + 15
@@ -6232,9 +6314,16 @@ def _flucht_versetzen():
             if dick_(wx_ - 4) != dick_(wx_ + 4) or dick_(wx_ + s_) != dick_(wx_ + 4): continue
             # der Knick am eigenen Gleis bekommt die volle Ausrundung, das Gleis davor ist jetzt lang genug
             rr_ = min(CFG["sw_radius"], v_); lq_ = math.dist((QA, Y0), (QB, Y1)); ux_, uy_ = (QB - QA) / lq_, (Y1 - Y0) / lq_
-            if anf_: B1, BY, B2 = QB - rr_ * ux_, Y1 - rr_ * uy_, QB + rr_; H1 = min(H1, B2 + s_)
+            if anf_: B1, BY, B2 = QB - rr_ * ux_, Y1 - rr_ * uy_, QB + rr_
             else: A2, AY, H0 = QA + rr_ * ux_, Y0 + rr_ * uy_, QA - rr_
             _teilpfad_tausch(g_[4], f"M{X0 + (s_ if anf_ else 0):.1f},{Y0:.1f}H{H0 + s_:.1f}Q{QA + s_:.1f},{Y0:.1f} {A2 + s_:.1f},{AY:.1f}L{B1 + s_:.1f},{BY:.1f}Q{QB + s_:.1f},{Y1:.1f} {B2 + s_:.1f},{Y1:.1f}H{H1 + (0 if anf_ else s_):.1f}")
+            # Gleise, die unterwegs an der versetzten Schräge beginnen, reichen weiter bis zu ihr (Aarau GB, 25.12.2026)
+            for _, _, u_ in teile_:
+                w_ = re.fullmatch(rf"M{_ZV},{_ZV}[HL]{_ZV}(?:,{_ZV})?", u_)
+                if not w_ or (w_[4] or w_[2]) != w_[2] or not min(Y0, Y1) + 4 < float(w_[2]) < max(Y0, Y1) - 4: continue
+                ua_, uy2_, ub_ = map(float, w_.groups()[:3]); xs_ = QA + (QB - QA) * (uy2_ - Y0) / (Y1 - Y0)
+                if min(abs(ua_ - xs_), abs(ub_ - xs_)) > 1.0 or abs(ua_ - ub_) <= abs(s_) + 4: continue
+                _teilpfad_tausch(u_, f"M{ua_ + s_:.1f},{w_[2]}H{ub_:.1f}" if abs(ua_ - xs_) <= abs(ub_ - xs_) else f"M{ua_:.1f},{w_[2]}H{ub_ + s_:.1f}")
             NETZ_X[next(iter(kn_))] = wx_ + s_
             return [f"{g_[0]:.0f}/{yk_:.0f} samt Weiche um {s_:.0f} px"]
     return erg_
@@ -6350,6 +6439,34 @@ def _snap_stub(d_):
         if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sx_, st_[1] + sy_, st_[2])
     _stub_end.add((round(x1_ + sx_, 1), round(y1_ + sy_, 1))); _no_round.add((round(x1_ + sx_, 1), round(y1_ + sy_, 1)))
     return f"M{x0_ + sx_:.1f},{y0_ + sy_:.1f}L{x1_ + sx_:.1f},{y1_ + sy_:.1f}"
+for _d, _g in _GEMISCHT.items():       # erst hier: gerade Ketten (R45) zeichnen ihre Teilstücke schon selbst
+    _dt = _gruppe_teile(_g, _d) if any(_d in v_ for v_ in svg_paths.values()) else None
+    if not _dt: continue
+    print("REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche:", [x["way"] for x in _g])
+    for k_ in (True, False): svg_paths[k_] = [d_ for d_ in svg_paths[k_] if d_ != _d]
+    for _px, _p in _dt: svg_paths[_px].append(_p)
+    R45_TEIL[_d] = [(_g[0]["id"], _dt[0][1]), (_g[-1]["id"], _dt[1][1])]
+# Weiche gleich hinter dem Bogen einer Schrägen (halber Gleisabstand, Depot Montreux 25.12.2026): der Abzweig setzte 7 px weiter vorn
+# an, neben dem Bogen, und stach als Spitze heraus. Er beginnt jetzt auf dem Bogen selbst, in dessen Richtung.
+_boegen = [tuple(map(float, m_)) for v_ in svg_paths.values() for d_ in v_ for m_ in re.findall(rf"H{_ZV}Q{_ZV},{_ZV} {_ZV},{_ZV}(?=L)", d_)]
+def _auf_bogen(d_):
+    m_ = re.fullmatch(rf"M{_ZV},{_ZV}Q{_ZV},{_ZV} {_ZV},{_ZV}(H{_ZV})", d_)
+    if not m_: return d_
+    ax_, ay_, cx_, cy_, bx_, by_ = map(float, m_.groups()[:6]); L_ = math.hypot(cx_ - ax_, cy_ - ay_)
+    if L_ < 1 or abs(by_ - cy_) > 0.1: return d_
+    for h_, qx_, qy_, ex_, ey_ in _boegen:
+        if (qx_ - h_) * (bx_ - cx_) <= 0: continue
+        u_ = ((ex_ - ax_) * (cx_ - ax_) + (ey_ - ay_) * (cy_ - ay_)) / L_
+        q_ = abs((ex_ - ax_) * (cy_ - ay_) - (ey_ - ay_) * (cx_ - ax_)) / L_
+        if q_ > 1.3 or not 0.5 < u_ < L_ + 0.5: continue          # Bogenende liegt auf dem Abzweig, nach seinem Ansatz
+        t_ = 0.6; zx_ = (1 - t_) ** 2 * h_ + 2 * t_ * (1 - t_) * qx_ + t_ * t_ * ex_; zy_ = (1 - t_ * t_) * qy_ + t_ * t_ * ey_
+        dx_, dy_ = (1 - t_) * (qx_ - h_) + t_ * (ex_ - qx_), t_ * (ey_ - qy_)
+        if dy_ * (cy_ - zy_) <= 0: continue
+        nx_ = zx_ + dx_ * (cy_ - zy_) / dy_
+        return f"M{zx_:.1f},{zy_:.1f}Q{nx_:.1f},{cy_:.1f} {max(bx_, nx_ + 3) if bx_ > cx_ else min(bx_, nx_ - 3):.1f},{by_:.1f}{m_[7]}"
+    return d_
+for _d in [d_ for v_ in svg_paths.values() for d_ in v_]:
+    if _auf_bogen(_d) != _d: _teilpfad_tausch(_d, _auf_bogen(_d))
 svg_paths = {k_: [_snap_stub(d_) for d_ in v_] for k_, v_ in svg_paths.items()}
 # Pfeile, deren Spitzen fast aufeinander liegen (Olten Nord 14.10.: "Überlappungen"): nur einen zeichnen
 _keep = []
@@ -6938,7 +7055,10 @@ if SCHMAL_GEMISCHT:
         if i_ in _sgS: (_ps if _sgS[i_].get("schmal") else _pn).extend(_samp_d(d_))
     from scipy.spatial import cKDTree as _KDS
     _ks = _KDS(np.array(_ps)) if _ps else None; _kn = _KDS(np.array(_pn)) if _pn else None
+    # liegen beide Spuren auf derselben Linie (Zweisimmen westlich des Dreischienengleises), entscheidet das Gleis, dem der Teilpfad gehört
+    _tS, _tN = ({p_.strip() for i_, d_ in DBG if i_ in _sgS and bool(_sgS[i_].get("schmal")) == s_ for p_ in re.split(r"(?=M)", d_)} for s_ in (True, False))
     def _ist_schmal(sub_d):
+        if (sub_d in _tS) != (sub_d in _tN): return sub_d in _tS
         q_ = _samp_d(sub_d)
         if not q_ or _ks is None: return False
         if _kn is None: return True
@@ -7953,6 +8073,12 @@ for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()) + _ohne:
         if _gx and xs + 19 > min(_gx) - 10 and xs - 19 < max(_gx) + 10:
             if min(_gx) - 29 >= X(a) + 20: xs = min(_gx) - 29
             elif max(_gx) + 29 <= X(b) - 20: xs = max(_gx) + 29
+    if r != "?":              # REGELN 1.20: die weisse Lücke der Nummer verdeckt keine Weiche (Zweisimmen Gl. 3, Däniken Gl. 1)
+        _sw = [float(m_[1]) for k_ in (True, False) for d_ in svg_paths[k_] + _BRAUN[k_] for m_ in re.finditer(r"Q(-?[\d.]+),(-?[\d.]+)", d_) if abs(float(m_[2]) - y) < 0.6]      # Fuss jeder Schräge
+        if any(abs(xs - w_) < 16 for w_ in _sw):
+            _u, _o = (p_[0] + 6, p_[1] - 5) if _pp else (xs - 40, xs + 41)
+            _kd = next((k_ for f_ in (21, 17) if (k_ := [x_ for x_ in np.arange(max(_u, X(a) + 16), min(_o, X(b) - 15), 1.0) if all(abs(x_ - w_) >= f_ for w_ in _sw)])), [])
+            if _kd: print(f"REGELN 1.20 Nummer {r} neben die Weiche: {xs:.0f} -> {min(_kd, key=lambda x_: abs(x_ - xs)):.0f}"); xs = float(min(_kd, key=lambda x_: abs(x_ - xs)))
     if r == "?" and _pp:      # nicht auf den Anfang einer Schräge (Chamby): nächste freie Stelle neben dem Perron
         _sw = [xpos(n_, SD[n_][0]) for sg in segs if not sg["flat"] for n_ in (sg["nodes"][0], sg["nodes"][-1]) if n_ in home and n_ in SD and abs(ypos(n_) - y) < 1]
         _kd = [x_ for x_ in np.arange(p_[0] + 14, p_[1] - 13, 2.0) if all(abs(x_ - w_) >= 22 for w_ in _sw)]
