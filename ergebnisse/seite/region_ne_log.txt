@@ -56,17 +56,17 @@ les_hauts_geneveys {"ok": true, "optionen": [], "plan_geaendert": true, "bare_ge
 murten {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"A1": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_A1": 1, "boegen_pax": 12, "boegen_alle": 16, "randabstand": 0}}
 grenchen_sud {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 2, "D11": 3}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_T10": 2, "netz_D11": 3, "boegen_pax": 0, "boegen_alle": 16, "randabstand": 0}}
 lengnau_be {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"Z1": 1, "D11": 2}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_Z1": 1, "netz_D11": 2, "boegen_pax": 2, "boegen_alle": 10, "randabstand": 0}}
-biel_bienne {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"D11": 1, "W2": 3}, "topologie": "{'A': 2, 'B': 6}", "qualitaet": {"topo_A": 2, "topo_B": 6, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_D11": 1, "netz_W2": 3, "boegen_pax": 23, "boegen_alle": 85, "randabstand": 0}}
+biel_bienne {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"D11": 1, "W2": 3, "A1": 2}, "topologie": "{'A': 2, 'B': 7}", "qualitaet": {"topo_A": 2, "topo_B": 7, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_D11": 1, "netz_W2": 3, "netz_A1": 2, "boegen_pax": 23, "boegen_alle": 96, "randabstand": 0}}
 bozingenfeld_champs_de_boujean {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 9, "randabstand": 0}}
 biel_mett_bienne_mache {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 11, "randabstand": 0}}
 HT8: boudry ohne 2 fremde Weiche(n) neu gebaut ok
-Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg: Achse 10.09 px, 113 Streckenpfade; {'A1': 3}
-  A1  x=4562.3 y=-3272.8  zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px
-  A1  x=3645.3 y=-2731.7  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=3640.3 y=-2740.5  zwei Streckengleise 16.1 px auseinander (1.60 Achsen) über 34 px
+Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg: Achse 10.08 px, 113 Streckenpfade; {'A1': 3}
+  A1  x=4680.9 y=-3342.5  zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px
+  A1  x=4685.9 y=-3333.8  zwei Streckengleise 16.1 px auseinander (1.60 Achsen) über 34 px
+  A1  x=3764.0 y=-2801.5  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
 
-Topologie-Register region_ne: 578 Weichen, Orte {'plan': 278, 'strecke': 9}, Stellen offen 3 (Counter({'HT8b': 3}))
-Region Neuchâtel: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg", "achse": 10.085234065393738, "befunde": [{"regel": "A1", "x": 4562.3, "y": -3272.8, "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 3645.3, "y": -2731.7, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 3640.3, "y": -2740.5, "text": "zwei Streckengleise 16.1 px auseinander (1.60 Achsen) über 34 px"}]}, "topologie_register": "Topologie-Register region_ne: 578 Weichen, Orte {'plan': 278, 'strecke': 9}, Stellen offen 3 (Counter({'HT8b': 3}))"}
+Topologie-Register region_ne: 578 Weichen, Orte {'plan': 282, 'strecke': 15}, Stellen offen 0 (Counter())
+Region Neuchâtel: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg", "achse": 10.084580071410137, "befunde": [{"regel": "A1", "x": 4680.9, "y": -3342.5, "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 4685.9, "y": -3333.8, "text": "zwei Streckengleise 16.1 px auseinander (1.60 Achsen) über 34 px"}, {"regel": "A1", "x": 3764.0, "y": -2801.5, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}]}, "topologie_register": "Topologie-Register region_ne: 578 Weichen, Orte {'plan': 282, 'strecke': 15}, Stellen offen 0 (Counter())"}
 Kennzahlen gegen die Basis:
   auvernier              neu   
   avenches               neu   

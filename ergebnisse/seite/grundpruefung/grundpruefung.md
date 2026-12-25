@@ -20,14 +20,14 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 0 ↓1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 1 ↓8 | 16 ↓22 | 0 ↓2 | 2 ↓3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
+| region | 1 ↓8 | 16 ↓22 | 0 ↓2 | 3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
 | region_killwangen | **4** (Basis 0) | **22** (Basis 0) | · | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
-| region_ne | 1 | **11** (Basis 2) | 1 | · | **1** (Basis 0) | **1** (Basis 0) | **4** (Basis 3) | 10.08 |
+| region_ne | 1 | **10** (Basis 2) | 1 | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **4** (Basis 3) | 10.08 |
 | region_szu | 0 ↓12 | 4 ↓14 | 3 ↓8 | **1** (Basis 0) | · | · | 0 ↓12 | 10.08 |
 | region_vereina | 1 | 4 ↓5 | 0 ↓2 | · | · | 1 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
-| solothurn | 0 ↓12 | 3 ↓4 | **1** (Basis 0) | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
+| solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
 | szu__zurich_giesshubel | 0 ↓10 | 6 ↓16 | 6 ↓7 | **1** (Basis 0) | · | 1 | 0 ↓6 | 24.0 |
 | thun | · | 2 | · | · | · | 1 | 0 ↓2 | 24.0 |
 | vereina__klosters_platz | · | 4 | · | · | · | · | · | 24.0 |
@@ -116,13 +116,13 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 426.9/123.2: zwei Gleise 32 px aufeinander
   - 241.5/344.0: zwei Gleise 15 px aufeinander
 - **region** GT: 6 → 7
-  - 1509.9/718.2: Treppe, Versatz 23.3 px
-  - 1757.8/-180.4: Treppe, Versatz 69.8 px
-  - 1772.9/113.4: Treppe, Versatz 11.6 px
-  - 1702.3/158.2: Treppe, Versatz 34.9 px
-  - 1712.4/-25.6: Treppe, Versatz 11.6 px
-  - 3084.6/-170.6: Treppe, Versatz 82.1 px
-  - 3090.4/-160.4: Treppe, Versatz 82.1 px
+  - 1599.1/725.3: Treppe, Versatz 23.3 px
+  - 1847.1/-173.2: Treppe, Versatz 69.8 px
+  - 1862.2/120.6: Treppe, Versatz 11.6 px
+  - 1791.6/165.4: Treppe, Versatz 34.9 px
+  - 1801.7/-18.4: Treppe, Versatz 11.6 px
+  - 3173.9/-163.4: Treppe, Versatz 82.1 px
+  - 3179.6/-153.3: Treppe, Versatz 82.1 px
 - **region_killwangen** GS: 0 → 4
   - 25.4/-121.1: Gleise kreuzen sich (61°) ohne DKW, Kreuzung oder Niveautrennung
   - 507.5/311.0: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
@@ -170,30 +170,29 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -1845.7/2956.0: zwei Gleise 50 px aufeinander
 - **region_mob** GT: 0 → 1
   - -3226.6/1248.7: Treppe, Versatz 98.2 px
-- **region_ne** GG: 2 → 11
-  - -1892.5/431.2: zwei Gleise 12 px aufeinander
-  - 386.4/-849.8: zwei Gleise 15 px aufeinander
-  - 2475.0/-2056.1: zwei Gleise 18 px aufeinander
-  - 2296.4/-1976.3: zwei Gleise 33 px aufeinander
-  - 2295.5/-1975.8: zwei Gleise 39 px aufeinander
-  - 2296.4/-1976.3: zwei Gleise 33 px aufeinander
-  - 2433.3/-2043.6: zwei Gleise 18 px aufeinander
-  - 2454.3/-2067.4: zwei Gleise 18 px aufeinander
-  - 3466.8/-2656.7: zwei Gleise 13 px aufeinander
-  - 2633.6/-2159.2: zwei Gleise 53 px aufeinander
-  - 2638.6/-2150.5: zwei Gleise 53 px aufeinander
+- **region_ne** GG: 2 → 10
+  - -1911.5/440.9: zwei Gleise 12 px aufeinander
+  - 367.1/-839.8: zwei Gleise 15 px aufeinander
+  - 2469.2/-2053.9: zwei Gleise 17 px aufeinander
+  - 2502.0/-2003.0: zwei Gleise 14 px aufeinander
+  - 2279.2/-1967.5: zwei Gleise 39 px aufeinander
+  - 2278.3/-1967.0: zwei Gleise 44 px aufeinander
+  - 2279.2/-1967.5: zwei Gleise 39 px aufeinander
+  - 3585.5/-2726.5: zwei Gleise 13 px aufeinander
+  - 2752.2/-2229.0: zwei Gleise 53 px aufeinander
+  - 2757.3/-2220.2: zwei Gleise 53 px aufeinander
+- **region_ne** GP: 0 → 1
+  - 2752.0/-2235.9: Pfeil zeigt innert 15 px auf ein Gleis
 - **region_ne** GW: 0 → 1
-  - 2585.1/-2084.7: Gleis stösst unter 80° auf ein anderes Gleis
+  - 2583.5/-2073.4: Gleis stösst unter 80° auf ein anderes Gleis
 - **region_ne** GT: 0 → 1
-  - 2641.2/-2163.6: Treppe, Versatz 80.6 px
+  - 2759.8/-2233.4: Treppe, Versatz 80.7 px
 - **region_ne** GE: 3 → 4
-  - 4018.1/-2951.1: Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px
-  - 4038.3/-2986.1: loses Gleisende, Stück 44 px
-  - 4035.4/-2941.1: loses Gleisende, Stück 44 px
-  - 4055.6/-2976.1: Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px
+  - 4136.7/-3020.8: Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px
+  - 4156.9/-3055.9: loses Gleisende, Stück 44 px
+  - 4154.0/-3010.8: loses Gleisende, Stück 44 px
+  - 4174.3/-3045.9: Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px
 - **region_szu** GP: 0 → 1
   - 519.5/68.1: Pfeilspitze 3.5 px neben einem Gleis (< ½ Ebene)
-- **solothurn** GQ: 0 → 1
-  - 1386.3/341.6: Querabstand nach dem Knick 1.8 px statt 26.4 px wie davor
 - **szu__zurich_giesshubel** GP: 0 → 1
   - 304.0/180.2: Pfeilspitze 8.3 px neben einem Gleis (< ½ Ebene)

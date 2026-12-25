@@ -3,114 +3,11 @@
  "plan": "region_ne.svg",
  "weichen": 578,
  "orte": {
-  "plan": 278,
-  "strecke": 9
+  "plan": 282,
+  "strecke": 15
  },
- "offen": 3,
- "stellen": [
-  {
-   "schluessel": "region_ne:HT8b:240248086",
-   "region": "region_ne",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    240248086,
-    240248138
-   ],
-   "orte": [],
-   "strecke": "Biel/Bienne–Abgang 260",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    2685.9,
-    -2012.1
-   ],
-   "lagen": [
-    [
-     2685.9,
-     -2012.1
-    ],
-    [
-     2752.6,
-     -1972.1
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/240248086",
-    "https://www.openstreetmap.org/node/240248138"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region_ne:HT8b:1519295703",
-   "region": "region_ne",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    1519295703,
-    4282748612
-   ],
-   "orte": [],
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    2639.6,
-    -2162.7
-   ],
-   "lagen": [
-    [
-     2639.6,
-     -2162.7
-    ],
-    [
-     2638.7,
-     -2162.2
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1519295703",
-    "https://www.openstreetmap.org/node/4282748612"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region_ne:HT8b:1519295721",
-   "region": "region_ne",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    1519295721,
-    1674923197
-   ],
-   "orte": [],
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "grund": [
-    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
-   ],
-   "lage": [
-    2656.3,
-    -2172.3
-   ],
-   "lagen": [
-    [
-     2656.3,
-     -2172.3
-    ],
-    [
-     2654.1,
-     -2171.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1519295721",
-    "https://www.openstreetmap.org/node/1674923197"
-   ],
-   "status": "offen"
-  }
- ],
+ "offen": 0,
+ "stellen": [],
  "register": [
   {
    "id": 29383735,
@@ -532,7 +429,9 @@
    "id": 240248086,
    "lat": 47.1275283,
    "lon": 7.2594236,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     27796956,
     146663545,
@@ -541,11 +440,7 @@
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 260",
    "_si": 70,
-   "abstand_strecke_m": 15,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 15
   },
   {
    "id": 240248090,
@@ -583,7 +478,9 @@
    "id": 240248138,
    "lat": 47.1237648,
    "lon": 7.2699962,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     146663545,
     580146975
@@ -591,11 +488,7 @@
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 260",
    "_si": 70,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Biel/Bienne–Abgang 260"
-   ]
+   "abstand_strecke_m": 0
   },
   {
    "id": 240248170,
@@ -4282,7 +4175,9 @@
    "id": 1519295703,
    "lat": 47.136697,
    "lon": 7.2592166,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147156792,
     380861748,
@@ -4291,17 +4186,15 @@
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
    "_si": 71,
-   "abstand_strecke_m": 4,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 1519295721,
    "lat": 47.1404915,
    "lon": 7.2629717,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Biel Mett/Bienne Mâche"
+   ],
    "gleise": [
     138551642,
     155050696,
@@ -4310,11 +4203,7 @@
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
    "_si": 71,
-   "abstand_strecke_m": 32,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
-   ]
+   "abstand_strecke_m": 32
   },
   {
    "id": 1519295724,
@@ -4796,7 +4685,9 @@
    "id": 1599286268,
    "lat": 47.1387136,
    "lon": 7.2610414,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     1226971600,
     1229699940
@@ -4968,7 +4859,9 @@
    "id": 1603682242,
    "lat": 47.1351321,
    "lon": 7.2586698,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147156792,
     184550749,
@@ -4983,7 +4876,9 @@
    "id": 1603682245,
    "lat": 47.1351497,
    "lon": 7.2586153,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     140050827,
     147156794,
@@ -4998,7 +4893,9 @@
    "id": 1603682301,
    "lat": 47.1384149,
    "lon": 7.2607483,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Abgang 260"
+   ],
    "gleise": [
     1226971600,
     1229699942,
@@ -5179,7 +5076,9 @@
    "id": 1674923197,
    "lat": 47.139974,
    "lon": 7.2624586,
-   "orte": [],
+   "orte": [
+    "strecke:Biel/Bienne–Biel Mett/Bienne Mâche"
+   ],
    "gleise": [
     155050696,
     155050726,
@@ -5188,11 +5087,7 @@
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
    "_si": 71,
-   "abstand_strecke_m": 7,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
-   ]
+   "abstand_strecke_m": 7
   },
   {
    "id": 1674923206,
@@ -8153,7 +8048,9 @@
    "id": 4282748612,
    "lat": 47.1364708,
    "lon": 7.2590766,
-   "orte": [],
+   "orte": [
+    "plan:biel_bienne"
+   ],
    "gleise": [
     147156794,
     380870063,
@@ -8162,11 +8059,7 @@
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
    "_si": 71,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche"
-   ]
+   "abstand_strecke_m": 0
   },
   {
    "id": 4648036149,

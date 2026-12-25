@@ -3,47 +3,12 @@
  "plan": "region.svg",
  "weichen": 359,
  "orte": {
-  "plan": 306,
-  "strecke": 23,
+  "plan": 304,
+  "strecke": 27,
   "knoten": 2
  },
- "offen": 6,
+ "offen": 0,
  "stellen": [
-  {
-   "schluessel": "region:HT8a:631898919",
-   "region": "region",
-   "regel": "HT8a",
-   "text": "Weiche an zwei Orten gezeichnet",
-   "weichen": [
-    631898919,
-    2574514003
-   ],
-   "orte": [
-    "plan:solothurn",
-    "plan:solothurn_west"
-   ],
-   "strecke": "Solothurn–Solothurn West",
-   "grund": null,
-   "lage": [
-    -3348.3,
-    491.0
-   ],
-   "lagen": [
-    [
-     -3348.3,
-     491.0
-    ],
-    [
-     -3336.6,
-     481.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/631898919",
-    "https://www.openstreetmap.org/node/2574514003"
-   ],
-   "status": "offen"
-  },
   {
    "schluessel": "region:HT8b:635800748",
    "region": "region",
@@ -58,13 +23,13 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    1717.5,
-    467.1
+    1806.7,
+    474.3
    ],
    "lagen": [
     [
-     1717.5,
-     467.1
+     1806.7,
+     474.3
     ]
    ],
    "osm": [
@@ -72,180 +37,6 @@
    ],
    "status": "ausnahme",
    "ausnahme": "Olten–Olten Hammer: Gleis 57016117 (und 137216908) ist in OSM als siding/yard getaggt, ist aber ein Stück Hauptgleis, das im Regionalplan schon als Hauptgleis gezeichnet ist – Weiche damit gezeichnet (REGELN 4.7 Ausnahme 24.11., Hinweis lld9)"
-  },
-  {
-   "schluessel": "region:HT8b:663608703",
-   "region": "region",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    663608703
-   ],
-   "orte": [],
-   "strecke": "Luterbach-Attisholz–Solothurn",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ],
-   "lage": [
-    -2803.7,
-    491.0
-   ],
-   "lagen": [
-    [
-     -2803.7,
-     491.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/663608703"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT8a:1139244757",
-   "region": "region",
-   "regel": "HT8a",
-   "text": "Weiche an zwei Orten gezeichnet",
-   "weichen": [
-    1139244757
-   ],
-   "orte": [
-    "plan:solothurn",
-    "plan:solothurn_west"
-   ],
-   "strecke": "Selzach–Solothurn West",
-   "grund": null,
-   "lage": [
-    -3442.9,
-    491.0
-   ],
-   "lagen": [
-    [
-     -3442.9,
-     491.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1139244757"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT8b:1534496664",
-   "region": "region",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    1534496664
-   ],
-   "orte": [],
-   "strecke": "Selzach–Solothurn West",
-   "grund": [
-    "unsicher auf Selzach–Solothurn West"
-   ],
-   "lage": [
-    -3912.2,
-    481.0
-   ],
-   "lagen": [
-    [
-     -3912.2,
-     481.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1534496664"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT8b:1551002522",
-   "region": "region",
-   "regel": "HT8b",
-   "text": "Weiche fehlt im Plan",
-   "weichen": [
-    1551002522,
-    1551002524,
-    1589994411
-   ],
-   "orte": [],
-   "strecke": "Hägendorf–Egerkingen",
-   "grund": [
-    "unsicher auf Hägendorf–Egerkingen"
-   ],
-   "lage": [
-    109.4,
-    491.0
-   ],
-   "lagen": [
-    [
-     109.4,
-     491.0
-    ],
-    [
-     122.4,
-     491.0
-    ],
-    [
-     107.5,
-     491.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1551002522",
-    "https://www.openstreetmap.org/node/1551002524",
-    "https://www.openstreetmap.org/node/1589994411"
-   ],
-   "status": "offen"
-  },
-  {
-   "schluessel": "region:HT9:1589994408",
-   "region": "region",
-   "regel": "HT9",
-   "text": "Weichen in falscher Reihenfolge längs der Strecke",
-   "weichen": [
-    1589994408,
-    1589994426,
-    1589994432,
-    1589994455
-   ],
-   "orte": [
-    "strecke:Hägendorf–Egerkingen"
-   ],
-   "strecke": "Hägendorf–Egerkingen",
-   "grund": [
-    "1589994432 (spurwechsel) und 1589994455 (spurwechsel) vertauscht: OSM 1225 m Abstand, Plan umgekehrt",
-    "1589994426 (spurwechsel) und 1589994408 (spurwechsel) vertauscht: OSM 108 m Abstand, Plan umgekehrt"
-   ],
-   "lage": [
-    120.0,
-    491.0
-   ],
-   "lagen": [
-    [
-     120.0,
-     491.0
-    ],
-    [
-     101.0,
-     481.0
-    ],
-    [
-     117.0,
-     491.0
-    ],
-    [
-     118.0,
-     491.0
-    ]
-   ],
-   "osm": [
-    "https://www.openstreetmap.org/node/1589994408",
-    "https://www.openstreetmap.org/node/1589994426",
-    "https://www.openstreetmap.org/node/1589994432",
-    "https://www.openstreetmap.org/node/1589994455"
-   ],
-   "status": "offen"
   }
  ],
  "register": [
@@ -1038,7 +829,6 @@
    "lat": 47.2059945,
    "lon": 7.5328643,
    "orte": [
-    "plan:solothurn",
     "plan:solothurn_west"
    ],
    "gleise": [
@@ -1049,8 +839,7 @@
    "hauptgleis": true,
    "strecke": "Solothurn–Solothurn West",
    "_si": 38,
-   "abstand_strecke_m": 0,
-   "befund": "HT8a"
+   "abstand_strecke_m": 0
   },
   {
    "id": 635800687,
@@ -2099,7 +1888,9 @@
    "id": 663608703,
    "lat": 47.2139034,
    "lon": 7.5749025,
-   "orte": [],
+   "orte": [
+    "plan:luterbach_attisholz"
+   ],
    "gleise": [
     136878976,
     136878978,
@@ -2108,11 +1899,7 @@
    "hauptgleis": true,
    "strecke": "Luterbach-Attisholz–Solothurn",
    "_si": 32,
-   "abstand_strecke_m": 4,
-   "befund": "HT8b",
-   "grund": [
-    "an keinem Ort gezeichnet"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 667976537,
@@ -2296,7 +2083,6 @@
    "lat": 47.2074927,
    "lon": 7.5305465,
    "orte": [
-    "plan:solothurn",
     "plan:solothurn_west"
    ],
    "gleise": [
@@ -2307,8 +2093,7 @@
    "hauptgleis": true,
    "strecke": "Selzach–Solothurn West",
    "_si": 28,
-   "abstand_strecke_m": 0,
-   "befund": "HT8a"
+   "abstand_strecke_m": 0
   },
   {
    "id": 1222190288,
@@ -2909,7 +2694,9 @@
    "id": 1534496664,
    "lat": 47.2079152,
    "lon": 7.4927521,
-   "orte": [],
+   "orte": [
+    "strecke:Selzach–Solothurn West"
+   ],
    "gleise": [
     50345878,
     172643725,
@@ -2918,11 +2705,7 @@
    "hauptgleis": true,
    "strecke": "Selzach–Solothurn West",
    "_si": 28,
-   "abstand_strecke_m": 0,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Selzach–Solothurn West"
-   ]
+   "abstand_strecke_m": 0
   },
   {
    "id": 1534496701,
@@ -3178,7 +2961,9 @@
    "id": 1551002522,
    "lat": 47.319173,
    "lon": 7.8115788,
-   "orte": [],
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
    "gleise": [
     141694128,
     141694132,
@@ -3187,17 +2972,15 @@
    "hauptgleis": true,
    "strecke": "Hägendorf–Egerkingen",
    "_si": 11,
-   "abstand_strecke_m": 4,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Hägendorf–Egerkingen"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 1551002524,
    "lat": 47.3239819,
    "lon": 7.8252472,
-   "orte": [],
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
    "gleise": [
     141694132,
     145619358,
@@ -3206,11 +2989,7 @@
    "hauptgleis": true,
    "strecke": "Hägendorf–Egerkingen",
    "_si": 11,
-   "abstand_strecke_m": 4,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Hägendorf–Egerkingen"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 1551030532,
@@ -3264,7 +3043,9 @@
    "id": 1589994411,
    "lat": 47.3183444,
    "lon": 7.8092246,
-   "orte": [],
+   "orte": [
+    "strecke:Hägendorf–Egerkingen"
+   ],
    "gleise": [
     141694128,
     170935075
@@ -3272,11 +3053,7 @@
    "hauptgleis": true,
    "strecke": "Hägendorf–Egerkingen",
    "_si": 11,
-   "abstand_strecke_m": 4,
-   "befund": "HT8b",
-   "grund": [
-    "unsicher auf Hägendorf–Egerkingen"
-   ]
+   "abstand_strecke_m": 4
   },
   {
    "id": 1589994426,
@@ -4877,7 +4654,6 @@
    "lat": 47.2054621,
    "lon": 7.5337692,
    "orte": [
-    "plan:solothurn",
     "plan:solothurn_west"
    ],
    "gleise": [
@@ -4887,8 +4663,7 @@
    "hauptgleis": true,
    "strecke": "Solothurn–Solothurn West",
    "_si": 38,
-   "abstand_strecke_m": 4,
-   "befund": "HT8a"
+   "abstand_strecke_m": 4
   },
   {
    "id": 2574678361,

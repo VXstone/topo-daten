@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 61 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 21 (SP1 aarau, SP1 basel, SP1 bern, SP1 kerzers, SP1 mob__montreux, SP1 mob__zweisimmen, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_vereina, SP1 vereina__sagliains, SP2 aarau, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region, SP2 region_mob, SP2 region_vereina, SP3 olten)",
- "seit": "42936e78",
+ "zusammenfassung": "Topologie offen 49 (geeicht) + 2 ungeeicht; neu gegen veröffentlicht: 9 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 21; Sperre SP: 21 (SP1 basel, SP1 bern, SP1 mob__montreux, SP1 mob__zweisimmen, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_vereina, SP1 solothurn, SP1 vereina__sagliains, SP2 mob__montreux, SP2 mob__zweisimmen, SP2 region, SP2 region_mob, SP2 region_ne, SP2 region_vereina, SP2 solothurn, SP3 olten)",
+ "seit": "668f6e56",
  "geeicht": [
   "GE",
   "GGk",
@@ -36,9 +36,9 @@
    "falsch": 0
   },
   "region": {
-   "offen": 10,
-   "ungeeicht": 2,
-   "falsch": 0
+   "offen": 1,
+   "ungeeicht": 1,
+   "falsch": 1
   },
   "region_killwangen": {
    "offen": 3,
@@ -46,18 +46,20 @@
    "falsch": 0
   },
   "region_ne": {
-   "offen": 12,
+   "offen": 9,
    "ungeeicht": 1,
-   "falsch": 0
+   "falsch": 6
   }
  },
  "abgenommen": {},
  "plan_geaendert": {
+  "region": true,
+  "region_ne": true,
   "basel": true,
-  "aarau": true,
+  "aarau": false,
   "bern": true,
   "ins": false,
-  "kerzers": true,
+  "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
@@ -67,14 +69,12 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
   "region_killwangen": true,
   "region_mob": true,
-  "region_ne": true,
   "region_szu": false,
   "region_vereina": true,
   "rothrist": false,
-  "solothurn": false,
+  "solothurn": true,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
@@ -83,6 +83,76 @@
  },
  "messlatte": [],
  "neu_falsch": [
+  {
+   "schluessel": "region:GE:-1261:458",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.1 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": -1261.4,
+   "y": 457.8,
+   "bahnhof": "oensingen"
+  },
+  {
+   "schluessel": "region_ne:GE:4137:-3021",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px",
+   "x": 4136.7,
+   "y": -3020.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4157:-3056",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 44 px",
+   "x": 4156.9,
+   "y": -3055.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4154:-3011",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 44 px",
+   "x": 4154.0,
+   "y": -3010.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4174:-3046",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px",
+   "x": 4174.3,
+   "y": -3045.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT7:4161:-3031",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": 4160.8,
+   "y": -3030.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT7:4150:-3036",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": 4150.2,
+   "y": -3036.1,
+   "bahnhof": null
+  },
   {
    "schluessel": "basel:HT3:2042:309",
    "plan": "basel",
@@ -105,25 +175,232 @@
   }
  ],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "region_ne:PT3:2743:-2205",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2743.2,
+   "y": -2204.7,
+   "bahnhof": null
+  }
+ ],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "region:GE:-1087:451",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.2 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": -1087.0,
+   "y": 450.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4018:-2951",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px",
+   "x": 4018.1,
+   "y": -2951.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4038:-2986",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 44 px",
+   "x": 4038.3,
+   "y": -2986.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4035:-2941",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 44 px",
+   "x": 4035.4,
+   "y": -2941.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:4056:-2976",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px",
+   "x": 4055.6,
+   "y": -2976.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT7:4032:-2966",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": 4031.5,
+   "y": -2966.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:GGk:-3071:579",
+   "plan": "region",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.3 px² neben dem Gleis heraus, in das es mündet",
+   "x": -3070.8,
+   "y": 579.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:2648:-2175",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2647.7,
+   "y": -2174.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8a:631898919",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche 631898919 2× gezeichnet (IDs): solothurn, solothurn_west",
+   "x": -3348.3,
+   "y": 490.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8a:1139244757",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche 1139244757 2× gezeichnet (IDs): solothurn, solothurn_west",
+   "x": -3442.8,
+   "y": 490.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8a:1139244757",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche an zwei Orten gezeichnet: Selzach–Solothurn West plan:solothurn, plan:solothurn_west  (OSM 1139244757)",
+   "x": -3442.9,
+   "y": 491.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8a:2574514003",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche 2574514003 2× gezeichnet (IDs): solothurn, solothurn_west",
+   "x": -3336.5,
+   "y": 480.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8a:631898919",
+   "plan": "region",
+   "regel": "HT8a",
+   "art": "Weichen-Orte",
+   "text": "Weiche an zwei Orten gezeichnet: Solothurn–Solothurn West plan:solothurn, plan:solothurn_west  (OSM 631898919, 2574514003)",
+   "x": -3348.3,
+   "y": 491.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GS:2446:-2046",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 147148879 × 230328435 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
+   "x": 2445.9,
+   "y": -2045.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8b:663608703",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Luterbach-Attisholz–Solothurn  an keinem Ort gezeichnet (OSM 663608703)",
+   "x": -2803.7,
+   "y": 491.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8b:1534496664",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Selzach–Solothurn West  unsicher auf Selzach–Solothurn West (OSM 1534496664)",
+   "x": -3912.2,
+   "y": 481.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT8b:1551002522",
+   "plan": "region",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Hägendorf–Egerkingen  unsicher auf Hägendorf–Egerkingen (OSM 1551002522, 1551002524, 1589994411)",
+   "x": 109.4,
+   "y": 491.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region:HT9:1589994408",
+   "plan": "region",
+   "regel": "HT9",
+   "art": "Weichen-Orte",
+   "text": "Weichen in falscher Reihenfolge längs der Strecke: Hägendorf–Egerkingen strecke:Hägendorf–Egerkingen 1589994432 (spurwechsel) und 1589994455 (spurwechsel) vertauscht: OSM 1225 m Abstand, Plan umgekehr",
+   "x": 120.0,
+   "y": 491.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT8b:240248086",
+   "plan": "region_ne",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Biel/Bienne–Abgang 260  an keinem Ort gezeichnet (OSM 240248086, 240248138)",
+   "x": 2685.9,
+   "y": -2012.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT8b:1519295703",
+   "plan": "region_ne",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Biel/Bienne–Biel Mett/Bienne Mâche  an keinem Ort gezeichnet (OSM 1519295703, 4282748612)",
+   "x": 2639.6,
+   "y": -2162.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT8b:1519295721",
+   "plan": "region_ne",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Biel/Bienne–Biel Mett/Bienne Mâche  unsicher auf Biel/Bienne–Biel Mett/Bienne Mâche (OSM 1519295721, 1674923197)",
+   "x": 2656.3,
+   "y": -2172.3,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
-  {
-   "sperre": "SP1",
-   "plan": "aarau",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "aarau",
-   "text": "G0 schlechter als veröffentlicht: GQ 0→1"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "aarau",
-   "text": "HT schlechter als veröffentlicht: HT1 2→4"
-  },
   {
    "sperre": "SP1",
    "plan": "basel",
@@ -132,11 +409,6 @@
   {
    "sperre": "SP1",
    "plan": "bern",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "kerzers",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
@@ -172,7 +444,7 @@
   {
    "sperre": "SP2",
    "plan": "region",
-   "text": "G0 schlechter als veröffentlicht: GG 15→16"
+   "text": "G0 schlechter als veröffentlicht: GP 2→3"
   },
   {
    "sperre": "SP1",
@@ -195,6 +467,16 @@
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
+   "sperre": "SP2",
+   "plan": "region_ne",
+   "text": "G0 schlechter als veröffentlicht: GP 0→1"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_ne",
+   "text": "HT schlechter als veröffentlicht: HT7 1→2"
+  },
+  {
    "sperre": "SP1",
    "plan": "region_vereina",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
@@ -202,6 +484,16 @@
   {
    "sperre": "SP2",
    "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GG 3→4"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "solothurn",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "solothurn",
    "text": "G0 schlechter als veröffentlicht: GG 3→4"
   },
   {

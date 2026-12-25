@@ -6,25 +6,39 @@
   "HT4": 0,
   "HT5": 0,
   "HT6": 2,
-  "HT7": 1
+  "HT7": 2
  },
  "befunde": [
   {
    "regel": "HT6",
-   "x": 4038.3,
-   "y": -2986.1,
+   "x": 4156.9,
+   "y": -3055.9,
    "text": "Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)"
   },
   {
    "regel": "HT6",
-   "x": 4035.4,
-   "y": -2941.1,
+   "x": 4154.0,
+   "y": -3010.8,
    "text": "Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)"
   },
   {
    "regel": "HT7",
-   "x": 4031.5,
-   "y": -2966.3,
+   "x": 4160.8,
+   "y": -3030.6,
+   "linie_ways": [
+    9914791,
+    26371873,
+    140049140,
+    196899193,
+    252377386
+   ],
+   "osm_ort": true,
+   "text": "Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung"
+  },
+  {
+   "regel": "HT7",
+   "x": 4150.2,
+   "y": -3036.1,
    "linie_ways": [
     9914791,
     26371873,
@@ -35,6 +49,6 @@
    "text": "Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung"
   }
  ],
- "n_ports": 192,
- "n_linien": 121
+ "n_ports": 193,
+ "n_linien": 123
 }

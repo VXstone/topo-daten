@@ -10,7 +10,7 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | bern | Grosse Knoten | 6 |  | 2 | 42 |
 | region_mob | Region | 3 | 7 |  | 39 |
 | region_vereina | Region | 2 | 8 |  | 36 |
-| solothurn | Olten 5 · Olten – Solothurn | 5 |  | 1 | 33 |
+| solothurn | Olten 5 · Olten – Solothurn | 5 |  | 0 | 30 |
 | olten | Olten 1 · Knoten Olten | 3 |  | 3 | 27 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 2 |  | 1 | 15 |
 | murten | NE 3 · Lyss – Kerzers – Murten – Payerne | 1 |  | 3 | 15 |
