@@ -1,7 +1,7 @@
 {
  "_zweck": "Zuletzt veröffentlichte Fassung der Feedback-Seite (Commit auf Branch ergebnisse); Basis der Regression für nicht abgenommene Pläne. Claude führt es beim Veröffentlichen nach.",
- "ergebnisse": "d4f75e7d",
- "version": 241,
+ "ergebnisse": "169d119d",
+ "version": 242,
  "_lage": "Drehungen der Lagesuche in der veröffentlichten Fassung (ergebnisse/region_<r>/lage.json «suche.drehung»); Start der nächsten Suche (REGELN 4.15). Beim Veröffentlichen nachführen.",
  "lage": {
   "mob": {
@@ -14,7 +14,8 @@
    "Klosters Platz": 0,
    "Sagliains": 0
   },
-  "szu": {}
+  "szu": {},
+  "killwangen": {}
  },
  "notiz_159": "21.11.2026: v158 + prio-Hinweise rot (Vorlage seite.html), keine Planänderung; ergebnisse-Basis bleibt bb5df3c",
  "notiz_160": "21.11.2026: V4b – NE-Karten aus Code, Vauseyon ohne Treppe (REGELN 4.5 schraeg_port); ergebnisse 476a7bc (Commit 16ca65c)",

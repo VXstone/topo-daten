@@ -76,7 +76,7 @@ Ein Schritt = ein Thema, ein Chat. Reihenfolge und Liste nur aus `schritte.json`
 6.12.: P0 zwischen ID1c und T0; 8.12.: P0T2 nach P0, vor T0; 9.12.: P1 nach P0T2, vor T0; 23.12.: RG1, RG2 nach L1,
 dann BB1; T0 zählt ohne Basel und Bern).
 Erledigte Schritte stehen nicht mehr hier (Git, Nachträge). Erledigt bis 7.12.: A–R1, V1, S1/S1b, B1, S2, G0, T-SZU/1/2, HT, HT-R, K0–K0e,
-V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.), F4 (24.12.), L1 (24.12.), RG1 (25.12.).
+V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c/R5d, V2a, P0 (8.12.), P0T2 (9.12.), F4 (24.12.), L1 (24.12.), RG1 (25.12.), RG2 (25.12.).
 
 - [x] **P0 Pilot SAT-Layout** (Daniel 6.12.; erledigt 8.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout»).
 - [x] **P0T2 Pilot Test 2: Region Baden–Limmattal** (Daniel 8.12.; erledigt 9.12., Stand in `schritte.json`; Artefakt «Pilot SAT-Layout» Abschnitt «Test 2»).
@@ -107,8 +107,6 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
   GF-Befunde (Gleissprung oder Strecken-ID falsch – IDEEN_REVIEW «Strecken-IDs nach Linie»). Fertig nur, wenn die Inventur ohne Basel und Bern (→ BB1, Daniel 23.12.) leer oder jede
   Stelle bestätigte Ausnahme ist. Einstieg: «Weiter mit UEBERGABE.md – Schritt T0: Inventur abbauen, Fehlerart Kreuzungen, mit Artefakt
   und Repo schreibend».
-- [ ] **RG2 Region Killwangen wieder aufnehmen** (Daniel 23.12., «bei Gelegenheit») – Umfang wie P0T2 (bis Mägenwil, Baden, Würenlos). Nach RG1.
-  Mit dem normalen Kern, der Pilot bleibt zurückgestellt.
 - [ ] **BB1 Basel und Bern: Topologiefehler abbauen** (Daniel 23.12.) – die in T0 zur Seite gelegten Stellen der zwei Bahnhofpläne
   (v228: Bern 26, Basel 24). Sie bleiben in der Inventur; nicht aktiv jagen, aber nicht ignorieren: allgemeine Regeln aus T0 wirken dort
   weiter und dürfen sie verbessern, nur ihre Sonderfälle warten. Nach RG2.
@@ -325,11 +323,13 @@ V3, V4–V4g, D1, F4a, W0, T0 Teil 1/T0b, E1, ID1/ID1b/ID1c, AS, H1g, R5/R5b/R5c
 - Falle: ein seite-Lauf kann noch alte Pläne enthalten (9658465c hatte den alten Bern-Plan). Vor dem Veröffentlichen den letzten Lauf abwarten und gegen den gezeigten Stand vergleichen.
 - Pins «behoben» (v234): 70oo, hfit, cefp, lhm4, klgm, k4qi, 595a, fuyq, gojt, nycu; aus der Inventur auch 6gk4, e070. Offen: r9xv (Weichenseite, 0,6 m in OSM), dmr7 (Bild der Kreuzungsweiche, IDEEN_REVIEW), obvq/e058 (Abstand Solothurn), e065 (Olten, Handlinie), chat01dez-b, chat01dez-c, chat02dez-a.
 
-### 25.12.2026 – RG2 Region Killwangen, erste Fassung (Branch claude/project-thread-3ds5sa, noch nicht auf der Seite)
+### 25.12.2026 – RG2: Region Killwangen, erste Fassung (Freigabe Daniel 25.12. 06:45, Seite v242, main 16acf52a, ergebnisse 169d119d)
 Neu `spurplan/regionen/killwangen` (Turgi–Baden–Wettingen–Killwangen-Spreitenbach, Mägenwil–Heitersberg, Mellingen–Baden Oberstadt, Würenlos).
 Der Knoten Killwangen ist aus zwei Betriebspunkten zusammengesetzt, darum in region.json `perimeter` und `betriebspunkte`.
 Regeln dazu: REGELN 1.27, 1.30, 2.4, 2.5, 2.6, 2.15, 3.2, 3.4, 3.6, 4.10, 4.15 (Vermerk RG2). Reste: IDEEN_REVIEW «Reste aus RG2».
-Beim Veröffentlichen zuerst Workflow «regionen», dann «seite»: ohne `region_killwangen.svg` auf ergebnisse bricht bauen.py ab.
+Gegen v241 ändert sich kein anderer Plan (Vergleich auf ergebnisse). Urteil: neu falsch 3, alle Killwangen: GE am Planrand (Fehlalarm) und zwei Knubbel ≤ 1,2 px².
+Sperren SP1/SP2 kommen davon, dass die Region neu ist (Basis 0), SP3 Olten wie v241. Prüfstand rot wie v241.
+Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe region), dann main: ohne `region_<r>.svg` auf ergebnisse bricht bauen.py ab.
 
 ### 24.12.2026 – Hinweise k6rc, lotw, 6dso, gipm (Daniel nach v231/v232) (Code 3d47f530; ergebnisse 2c4600e4, Seite v233 am 24.12. 11:42)
 - **Zweisimmen (k6rc):** zwischen Gl. 6 und 7 nur noch ein Gleisabstand Luft (REGELN 1.4); Kreuzungsweiche unter Gl. 8 gerade (REGELN 2.4).
