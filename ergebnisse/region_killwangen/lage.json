@@ -1,0 +1,195 @@
+{
+ "auto": {
+  "c0": 30,
+  "c1": 32,
+  "p": 0.6,
+  "gap": 58,
+  "wg": 0.01,
+  "linien_region": true
+ },
+ "osm": "region.json",
+ "cfg": {
+  "cover_m": 200,
+  "merge_station_m": 300,
+  "merge_junction_m": 200
+ },
+ "Otelfingen": [
+  981,
+  120
+ ],
+ "Würenlos": [
+  632,
+  115
+ ],
+ "Baden": [
+  -96,
+  -302
+ ],
+ "Killwangen-Spreitenbach": [
+  555,
+  361
+ ],
+ "Mägenwil": [
+  -950,
+  641
+ ],
+ "Turgi": [
+  -467,
+  -697
+ ],
+ "Wettingen": [
+  242,
+  11
+ ],
+ "Mellingen Heitersberg": [
+  -235,
+  463
+ ],
+ "Langacher": [
+  279,
+  322
+ ],
+ "Gruemet": [
+  -492,
+  521
+ ],
+ "Baden Oberstadt": [
+  -15,
+  7
+ ],
+ "Mellingen": [
+  -286,
+  309
+ ],
+ "Abgang 702 #13": [
+  -615,
+  -990
+ ],
+ "Abgang 710 #14": [
+  -784,
+  -976
+ ],
+ "Abgang 710 #15": [
+  823,
+  650
+ ],
+ "Abgang 646 #16": [
+  -1385,
+  649
+ ],
+ "Abgang 650 #17": [
+  -1372,
+  782
+ ],
+ "Abgang 703 #18": [
+  1296,
+  129
+ ],
+ "drehung_auto": {
+  "Otelfingen": -0.0,
+  "Baden": 45.0,
+  "Killwangen-Spreitenbach": 45.0,
+  "Mägenwil": -15.0,
+  "Turgi": 45.0,
+  "Wettingen": 45.0,
+  "Mellingen Heitersberg": -14.9,
+  "Langacher": -14.9,
+  "Gruemet": -15.0,
+  "Baden Oberstadt": -48.9,
+  "Mellingen": -48.9
+ },
+ "achsen_auto": [
+  {
+   "knoten": [
+    "Abgang 703",
+    "Würenlos",
+    "Wettingen"
+   ],
+   "richtung": -180.0,
+   "geo": -176.3,
+   "fest": null,
+   "eigen": [
+    "Würenlos"
+   ]
+  },
+  {
+   "knoten": [
+    "Würenlos",
+    "Killwangen-Spreitenbach"
+   ],
+   "richtung": 101.3,
+   "geo": 101.3,
+   "fest": null,
+   "eigen": []
+  },
+  {
+   "knoten": [
+    "Killwangen-Spreitenbach",
+    "Gruemet",
+    "Mägenwil",
+    "Abgang 650"
+   ],
+   "richtung": 165.0,
+   "geo": 166.3,
+   "fest": null,
+   "eigen": [
+    "Gruemet",
+    "Mägenwil"
+   ]
+  },
+  {
+   "knoten": [
+    "Abgang 710",
+    "Killwangen-Spreitenbach",
+    "Wettingen",
+    "Turgi",
+    "Abgang 710"
+   ],
+   "richtung": -135.0,
+   "geo": -142.2,
+   "fest": null,
+   "eigen": [
+    "Wettingen",
+    "Killwangen-Spreitenbach",
+    "Turgi"
+   ]
+  },
+  {
+   "knoten": [
+    "Mägenwil",
+    "Abgang 646"
+   ],
+   "richtung": 167.0,
+   "geo": 167.0,
+   "fest": null,
+   "eigen": []
+  },
+  {
+   "knoten": [
+    "Turgi",
+    "Abgang 702"
+   ],
+   "richtung": -130.7,
+   "geo": -130.7,
+   "fest": null,
+   "eigen": []
+  },
+  {
+   "knoten": [
+    "Wettingen",
+    "Gruemet"
+   ],
+   "richtung": 134.5,
+   "geo": 134.5,
+   "fest": null,
+   "eigen": []
+  },
+  {
+   "knoten": [],
+   "achswechsel": true,
+   "richtung": null,
+   "fest": null,
+   "eigen": []
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "region": "killwangen",
+ "erzeugt": "2026-12-25 07:20 UTC",
+ "code_commit": "16acf52abd72b3f6e776417fdb890f85bceb2d34",
+ "bahnhoefe": {
+  "otelfingen": {
+   "name": "Otelfingen",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "wurenlos": {
+   "name": "Würenlos",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "baden": {
+   "name": "Baden",
+   "ok": true,
+   "befunde": "Befunde: {'A': 1}",
+   "optionen": []
+  },
+  "killwangen_spreitenbach": {
+   "name": "Killwangen-Spreitenbach",
+   "ok": true,
+   "befunde": "Befunde: {'B': 3}",
+   "optionen": []
+  },
+  "turgi": {
+   "name": "Turgi",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "magenwil": {
+   "name": "Mägenwil",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "wettingen": {
+   "name": "Wettingen",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "mellingen_heitersberg": {
+   "name": "Mellingen Heitersberg",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "langacher": {
+   "name": "Langacher",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "gruemet": {
+   "name": "Gruemet",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "baden_oberstadt": {
+   "name": "Baden Oberstadt",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "mellingen": {
+   "name": "Mellingen",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  }
+ },
+ "verkettung": {
+  "V1": 0,
+  "V2": 0,
+  "V3": 0,
+  "S1": 0,
+  "S2": 0,
+  "S3": 0
+ },
+ "lage_suche": {
+  "ausgang": 123,
+  "ergebnis": 123,
+  "drehung": {},
+  "varianten": 37
+ },
+ "netz_lage": 0,
+ "topologie_region": {},
+ "topologie_register": "Topologie-Register region_killwangen: 110 Weichen, Orte {'plan': 110}, Stellen offen 0 (Counter())",
+ "ruhe": {
+  "treppen": 9,
+  "ecken": 1
+ },
+ "regeln": {
+  "G2": 8,
+  "G6": 1
+ },
+ "planrand": 4,
+ "lage": {
+  "L3": 3,
+  "L3a": 1
+ },
+ "kennzahlen": {
+  "verk_V1": 0,
+  "verk_V2": 0,
+  "verk_V3": 0,
+  "verk_S1": 0,
+  "verk_S2": 0,
+  "verk_S3": 0,
+  "regel_G2": 8,
+  "regel_G6": 1,
+  "ruhe_treppen": 9,
+  "ruhe_ecken": 1,
+  "planrand": 4,
+  "lage_L3": 3,
+  "lage_L3a": 1
+ },
+ "unruhe": 175,
+ "unruhe_teile": {
+  "regel_G2": 16,
+  "regel_G6": 3,
+  "ruhe_treppen": 72,
+  "ruhe_ecken": 4,
+  "planrand": 20,
+  "lage_L3": 60
+ }
+}

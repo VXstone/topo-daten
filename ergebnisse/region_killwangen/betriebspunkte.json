@@ -1,0 +1,239 @@
+{
+ "otelfingen": {
+  "name": "Otelfingen",
+  "id": 1295889766,
+  "lat": 47.4549968,
+  "lon": 8.3882578,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": false
+ },
+ "wurenlos": {
+  "name": "Würenlos",
+  "id": 1296263124,
+  "lat": 47.4457221,
+  "lon": 8.3577544,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1296263166
+  ],
+  "weichen": 6,
+  "normalspur": false,
+  "dienst": false
+ },
+ "neuenhof": {
+  "name": "Neuenhof",
+  "id": 1297096971,
+  "lat": 47.450753,
+  "lon": 8.3311766,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
+ "baden": {
+  "name": "Baden",
+  "id": 3080695733,
+  "lat": 47.4764076,
+  "lon": 8.3077761,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1298342339,
+   1298342343,
+   1298342401
+  ],
+  "weichen": 20,
+  "normalspur": false,
+  "dienst": false
+ },
+ "killwangen_spreitenbach": {
+  "name": "Killwangen-Spreitenbach",
+  "id": 3080695745,
+  "lat": 47.4332976,
+  "lon": 8.3541243,
+  "radius": 1806.3356548710467,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1219183147,
+   1219183171,
+   1219277962
+  ],
+  "weichen": 45,
+  "normalspur": false,
+  "dienst": false,
+  "mitglieder": [
+   "Killwangen-Spreitenbach",
+   "Heitersberglinie Ost",
+   "Killwangen West"
+  ],
+  "titel": "Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West"
+ },
+ "magenwil": {
+  "name": "Mägenwil",
+  "id": 3080695753,
+  "lat": 47.4144587,
+  "lon": 8.2351585,
+  "radius": 1400.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   11687661543,
+   11687661566,
+   11687691670,
+   11687691717,
+   11687691719
+  ],
+  "weichen": 16,
+  "normalspur": false,
+  "dienst": false
+ },
+ "turgi": {
+  "name": "Turgi",
+  "id": 3080695760,
+  "lat": 47.4921211,
+  "lon": 8.2529031,
+  "radius": 1000.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1166341807,
+   1166342007,
+   1166342127,
+   1166342133,
+   8386701051
+  ],
+  "weichen": 20,
+  "normalspur": false,
+  "dienst": false
+ },
+ "wettingen": {
+  "name": "Wettingen",
+  "id": 3080695762,
+  "lat": 47.4596829,
+  "lon": 8.3160538,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1297071189,
+   1297071201,
+   1297071216,
+   1297071222,
+   1297071259,
+   1297071280,
+   1297071290,
+   1297071302,
+   1297071316,
+   1297219304,
+   1297219319,
+   12532019157,
+   12532019158,
+   12532019171,
+   12532019172,
+   12532290726
+  ],
+  "weichen": 19,
+  "normalspur": false,
+  "dienst": false
+ },
+ "mellingen_heitersberg": {
+  "name": "Mellingen Heitersberg",
+  "id": 1248689899,
+  "lat": 47.4280541,
+  "lon": 8.2759054,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 13,
+  "normalspur": false,
+  "dienst": false
+ },
+ "langacher": {
+  "name": "Langacher",
+  "id": -1001,
+  "lat": 47.4375,
+  "lon": 8.3331,
+  "radius": 400.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 4,
+  "normalspur": false,
+  "dienst": true
+ },
+ "gruemet": {
+  "name": "Gruemet",
+  "id": -1004,
+  "lat": 47.42681,
+  "lon": 8.26869,
+  "radius": 400.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1231020062
+  ],
+  "weichen": 5,
+  "normalspur": false,
+  "dienst": true
+ },
+ "baden_oberstadt": {
+  "name": "Baden Oberstadt",
+  "id": 3080689332,
+  "lat": 47.4697081,
+  "lon": 8.3043575,
+  "radius": 483.1917903722695,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   12532035312,
+   12532035331
+  ],
+  "weichen": 8,
+  "normalspur": false,
+  "dienst": true
+ },
+ "mellingen": {
+  "name": "Mellingen",
+  "id": 4989728167,
+  "lat": 47.4301227,
+  "lon": 8.2740526,
+  "radius": 623.519567589293,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1231020162,
+   1231020249,
+   1231020447,
+   1231020504
+  ],
+  "weichen": 14,
+  "normalspur": false,
+  "dienst": true
+ }
+}

@@ -1,0 +1,296 @@
+{
+"bahnhof": "langacher",
+"titel": "Langacher",
+"W": 654.1,
+"H": 264.0,
+"gleise": [
+{
+"id": 0,
+"way": 105875224,
+"knoten": [
+1219121700,
+2192915159,
+968829415
+],
+"ebene": 1,
+"y": 134.0,
+"pax": true,
+"service": null,
+"usage": null,
+"ref": "650",
+"gleis": null,
+"spur": "1435",
+"stillgelegt": false
+},
+{
+"id": 1,
+"way": 105875226,
+"knoten": [
+1219121701,
+968829296
+],
+"ebene": null,
+"y": null,
+"pax": true,
+"service": null,
+"usage": null,
+"ref": "650",
+"gleis": null,
+"spur": "1435",
+"stillgelegt": false
+},
+{
+"id": 2,
+"way": 109246273,
+"knoten": [
+1219121700,
+2192915160,
+2192915161
+],
+"ebene": 0,
+"y": 158.0,
+"pax": true,
+"service": null,
+"usage": "main",
+"ref": "650",
+"gleis": null,
+"spur": "1435",
+"stillgelegt": false
+},
+{
+"id": 3,
+"way": 109246279,
+"knoten": [
+968829415,
+2192915162
+],
+"ebene": 1,
+"y": 134.0,
+"pax": true,
+"service": null,
+"usage": "main",
+"ref": "698",
+"gleis": null,
+"spur": "1435",
+"stillgelegt": false
+},
+{
+"id": 4,
+"way": 109246280,
+"knoten": [
+1219121701,
+2192915158,
+968829415
+],
+"ebene": 2,
+"y": 110.0,
+"pax": true,
+"service": null,
+"usage": "main",
+"ref": "650",
+"gleis": null,
+"spur": "1435",
+"stillgelegt": false
+},
+{
+"id": 5,
+"way": 109246282,
+"knoten": [
+968829296,
+1219121700
+],
+"ebene": 0,
+"y": 158.0,
+"pax": true,
+"service": null,
+"usage": "main",
+"ref": "650",
+"gleis": null,
+"spur": "1435",
+"stillgelegt": false
+}
+],
+"knoten": {
+"1219121700": {
+"lat": 47.437538,
+"lon": 8.3333138,
+"x": 283.7,
+"y": 158.0,
+"typ": "switch"
+},
+"2192915159": {
+"lat": 47.4376762,
+"lon": 8.3340005,
+"x": 333.3,
+"y": null,
+"typ": null
+},
+"968829415": {
+"lat": 47.4377814,
+"lon": 8.334602,
+"x": 376.3,
+"y": 134.0,
+"typ": "switch"
+},
+"1219121701": {
+"lat": 47.4372848,
+"lon": 8.3315274,
+"x": 147.9,
+"y": 110.0,
+"typ": "switch"
+},
+"968829296": {
+"lat": 47.4375102,
+"lon": 8.333145,
+"x": 147.9,
+"y": 158.0,
+"typ": "switch"
+},
+"2192915160": {
+"lat": 47.4377524,
+"lon": 8.3346192,
+"x": 376.8,
+"y": null,
+"typ": null
+},
+"2192915161": {
+"lat": 47.4378482,
+"lon": 8.3352858,
+"x": 461.6,
+"y": 158.0,
+"typ": null
+},
+"2192915162": {
+"lat": 47.4378822,
+"lon": 8.3352702,
+"x": 461.6,
+"y": 134.0,
+"typ": null
+},
+"2192915158": {
+"lat": 47.4376654,
+"lon": 8.3338734,
+"x": 324.6,
+"y": null,
+"typ": null
+}
+},
+"weichen_osm": [
+{
+"id": 968829296,
+"lat": 47.4375102,
+"lon": 8.333145,
+"im_plan": true
+},
+{
+"id": 968829415,
+"lat": 47.4377814,
+"lon": 8.334602,
+"im_plan": true
+},
+{
+"id": 1219121700,
+"lat": 47.437538,
+"lon": 8.3333138,
+"im_plan": true
+},
+{
+"id": 1219121701,
+"lat": 47.4372848,
+"lon": 8.3315274,
+"im_plan": true
+}
+],
+"perrons": [],
+"nummern": [],
+"perrons_osm": [],
+"abgaenge": [
+{
+"kind": "edge",
+"x": 461.6353,
+"y": 158.0,
+"dx": 1,
+"dy": 0,
+"ref": "650",
+"town": "Killwangen-Spreitenbach",
+"bearing": 5.14207,
+"lat": 47.43785,
+"lon": 8.33529,
+"pax": true,
+"way": 109246273,
+"knoten": 2192915161,
+"ll": [
+47.4378482,
+8.3352858
+],
+"aus": 2192915163,
+"aus_ll": [
+47.4379334,
+8.3360033
+]
+},
+{
+"kind": "edge",
+"x": 461.6353,
+"y": 134.0,
+"dx": 1,
+"dy": 0,
+"ref": "698",
+"town": "Killwangen-Spreitenbach",
+"bearing": 5.32613,
+"lat": 47.43788,
+"lon": 8.33527,
+"pax": true,
+"way": 109246279,
+"knoten": 2192915162,
+"ll": [
+47.4378822,
+8.3352702
+],
+"aus": 2192915164,
+"aus_ll": [
+47.4379654,
+8.3359934
+]
+},
+{
+"kind": "edge",
+"x": 147.90395,
+"y": 110.0,
+"dx": -1,
+"dy": 0,
+"ref": "650",
+"town": "Mägenwil",
+"bearing": 193.39656,
+"lat": 47.43728,
+"lon": 8.33153,
+"pax": true,
+"way": 109246280,
+"knoten": 1219121701,
+"ll": [
+47.4372848,
+8.3315274
+]
+},
+{
+"kind": "edge",
+"x": 147.90395,
+"y": 158.0,
+"dx": -1,
+"dy": 0,
+"ref": "650",
+"town": "Mägenwil",
+"bearing": 193.59208,
+"lat": 47.43751,
+"lon": 8.33315,
+"pax": true,
+"way": 109246282,
+"knoten": 968829296,
+"ll": [
+47.4375102,
+8.333145
+]
+}
+],
+"angedeutet": []
+}

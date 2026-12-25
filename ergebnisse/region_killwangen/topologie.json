@@ -1,0 +1,1870 @@
+{
+ "region": "region_killwangen",
+ "plan": "region.svg",
+ "weichen": 110,
+ "orte": {
+  "plan": 110
+ },
+ "offen": 0,
+ "stellen": [],
+ "register": [
+  {
+   "id": 25522432,
+   "lat": 47.4212643,
+   "lon": 8.2458111,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    109302387,
+    1245826108
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 30
+  },
+  {
+   "id": 76464546,
+   "lat": 47.4458669,
+   "lon": 8.3536497,
+   "orte": [
+    "plan:wurenlos"
+   ],
+   "gleise": [
+    114431514,
+    114431532,
+    114431904
+   ],
+   "hauptgleis": true,
+   "strecke": "Würenlos–Wettingen",
+   "_si": 2,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 76464553,
+   "lat": 47.4348899,
+   "lon": 8.3502005,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880280,
+    105880303,
+    105880305
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 290215501,
+   "lat": 47.4283743,
+   "lon": 8.2727133,
+   "orte": [
+    "plan:mellingen"
+   ],
+   "gleise": [
+    26480929,
+    107066940,
+    114586426
+   ],
+   "hauptgleis": true,
+   "strecke": "Gruemet–Mellingen",
+   "_si": 17,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 665098350,
+   "lat": 47.4899678,
+   "lon": 8.258908,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968345,
+    114706188,
+    114706194
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 676611878,
+   "lat": 47.4574598,
+   "lon": 8.3190833,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    42741750,
+    114533062,
+    114533064
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 676611881,
+   "lat": 47.4586948,
+   "lon": 8.3172123,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    114515813,
+    114515853,
+    114533071,
+    209049837
+   ],
+   "hauptgleis": true,
+   "strecke": "Würenlos–Wettingen",
+   "_si": 2,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 968829296,
+   "lat": 47.4375102,
+   "lon": 8.333145,
+   "orte": [
+    "plan:langacher"
+   ],
+   "gleise": [
+    4257794,
+    105875226,
+    109246282
+   ],
+   "hauptgleis": true,
+   "strecke": "Mellingen Heitersberg–Langacher",
+   "_si": 15,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 968829347,
+   "lat": 47.4354327,
+   "lon": 8.3492473,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    30243044,
+    83270419,
+    104855302
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Langacher",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 968829368,
+   "lat": 47.4352113,
+   "lon": 8.3498691,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    104855312,
+    104855332,
+    105877214
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 23
+  },
+  {
+   "id": 968829387,
+   "lat": 47.4359085,
+   "lon": 8.347664,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877218,
+    105877221,
+    105880303
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 968829415,
+   "lat": 47.4377814,
+   "lon": 8.334602,
+   "orte": [
+    "plan:langacher"
+   ],
+   "gleise": [
+    105875224,
+    109246279,
+    109246280
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Langacher",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 968829466,
+   "lat": 47.4363687,
+   "lon": 8.3464851,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877215,
+    105877216,
+    105877230
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1166341659,
+   "lat": 47.4890676,
+   "lon": 8.2614627,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968387,
+    114704200,
+    114706198
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1166341719,
+   "lat": 47.4896459,
+   "lon": 8.2598088,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968320,
+    114704205,
+    114706194
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1166341727,
+   "lat": 47.4933739,
+   "lon": 8.2475313,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    114797158,
+    199586864,
+    384379569
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 710",
+   "_si": 13,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1166341745,
+   "lat": 47.4892878,
+   "lon": 8.2608825,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968320,
+    114706198,
+    114706199
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1166341751,
+   "lat": 47.490019,
+   "lon": 8.2588857,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968383,
+    114706191,
+    114706199
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1166341753,
+   "lat": 47.4930187,
+   "lon": 8.249582,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    114706186,
+    199586865
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 710",
+   "_si": 13,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 1166341764,
+   "lat": 47.4923016,
+   "lon": 8.252122,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968406,
+    199586863
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 702",
+   "_si": 12,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1166341809,
+   "lat": 47.4922958,
+   "lon": 8.2517259,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968349,
+    114706186,
+    114706196
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 710",
+   "_si": 13,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 1166341945,
+   "lat": 47.490643,
+   "lon": 8.2569378,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968345,
+    114706191,
+    114706193
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1166341971,
+   "lat": 47.488455,
+   "lon": 8.2629633,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    53452928,
+    100968371,
+    114704205
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1166342062,
+   "lat": 47.4890022,
+   "lon": 8.2616338,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968371,
+    114704193,
+    114704200
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1166342068,
+   "lat": 47.4933659,
+   "lon": 8.2476262,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    114706186,
+    114706189,
+    384379569
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 710",
+   "_si": 13,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1166342076,
+   "lat": 47.4894956,
+   "lon": 8.2604535,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968387,
+    902973722
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 1166342102,
+   "lat": 47.4907324,
+   "lon": 8.2569568,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968342,
+    100968387,
+    114706197
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1166342111,
+   "lat": 47.4928175,
+   "lon": 8.2505319,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968406,
+    114706192,
+    114706195
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 702",
+   "_si": 12,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1166342136,
+   "lat": 47.4930174,
+   "lon": 8.2500219,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    24212137,
+    114706187,
+    114706195
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 702",
+   "_si": 12,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1206066359,
+   "lat": 47.4138723,
+   "lon": 8.232429,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    107066919,
+    109302374,
+    1245194573
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Abgang 650",
+   "_si": 11,
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1207495570,
+   "lat": 47.4316117,
+   "lon": 8.3593534,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    104847436,
+    105081320,
+    105880304
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1207495595,
+   "lat": 47.4323056,
+   "lon": 8.3575651,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880283,
+    105880287,
+    105889533
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1209272714,
+   "lat": 47.4349303,
+   "lon": 8.3506565,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877214,
+    105877225,
+    109246278
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 26
+  },
+  {
+   "id": 1216138642,
+   "lat": 47.4325763,
+   "lon": 8.356639,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105614184,
+    105614190,
+    105880295
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 1219121700,
+   "lat": 47.437538,
+   "lon": 8.3333138,
+   "orte": [
+    "plan:langacher"
+   ],
+   "gleise": [
+    105875224,
+    109246273,
+    109246282
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Langacher",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1219121701,
+   "lat": 47.4372848,
+   "lon": 8.3315274,
+   "orte": [
+    "plan:langacher"
+   ],
+   "gleise": [
+    83270426,
+    105875226,
+    109246280
+   ],
+   "hauptgleis": true,
+   "strecke": "Mellingen Heitersberg–Langacher",
+   "_si": 15,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1219146614,
+   "lat": 47.4352618,
+   "lon": 8.3494751,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877229,
+    105880288,
+    109246274
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 1219146636,
+   "lat": 47.435943,
+   "lon": 8.347568,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877218,
+    105877222,
+    105877226
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1219146677,
+   "lat": 47.4359541,
+   "lon": 8.3476452,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    30243044,
+    105877219,
+    105877227
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 1219146712,
+   "lat": 47.4363361,
+   "lon": 8.3465748,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877226,
+    105877227,
+    105877230
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1219146783,
+   "lat": 47.4367135,
+   "lon": 8.3454453,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877211,
+    105877215,
+    105877222
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1219146797,
+   "lat": 47.4352719,
+   "lon": 8.3494465,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877221,
+    105877229,
+    105880299
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 1219146818,
+   "lat": 47.4342829,
+   "lon": 8.352348,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877219,
+    105877225,
+    105889526
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 27
+  },
+  {
+   "id": 1219183109,
+   "lat": 47.4317046,
+   "lon": 8.3592357,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105180257,
+    105889530,
+    105889533
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1219183117,
+   "lat": 47.432537,
+   "lon": 8.3567544,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105614190,
+    105880287,
+    105880304
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1219183157,
+   "lat": 47.4333702,
+   "lon": 8.354328,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880285,
+    105880295,
+    105880300
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 1219183159,
+   "lat": 47.4342695,
+   "lon": 8.3519422,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880282,
+    105880288,
+    109246276
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1219183164,
+   "lat": 47.4348343,
+   "lon": 8.3505445,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880288,
+    105880293
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 1219183180,
+   "lat": 47.4361107,
+   "lon": 8.3467838,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880280,
+    105880286,
+    105880299
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Langacher",
+   "_si": 6,
+   "abstand_strecke_m": 23
+  },
+  {
+   "id": 1219183193,
+   "lat": 47.4339326,
+   "lon": 8.3527536,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880285,
+    105880294,
+    105880298
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1219183226,
+   "lat": 47.4342315,
+   "lon": 8.3519149,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880281,
+    105880291,
+    105880298
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1219183231,
+   "lat": 47.435566,
+   "lon": 8.3485329,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880299,
+    105880303
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1219183256,
+   "lat": 47.4348252,
+   "lon": 8.3503834,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105880282,
+    105880291,
+    105880305
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1219277964,
+   "lat": 47.4322849,
+   "lon": 8.3579328,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105889516,
+    105889531,
+    109246283
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1219277966,
+   "lat": 47.4321659,
+   "lon": 8.358425,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105889514,
+    105889518
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 1219277975,
+   "lat": 47.4325444,
+   "lon": 8.3570501,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105889520,
+    105889530,
+    105913893
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Abgang 710",
+   "_si": 7,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1231019483,
+   "lat": 47.4134947,
+   "lon": 8.2312034,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    109302374,
+    109302379,
+    1245079836
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Abgang 650",
+   "_si": 11,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1231019494,
+   "lat": 47.4268098,
+   "lon": 8.2686812,
+   "orte": [
+    "plan:gruemet"
+   ],
+   "gleise": [
+    107066910,
+    108947288,
+    108947295
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1231019541,
+   "lat": 47.419833,
+   "lon": 8.2443802,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    873089064,
+    1245194566,
+    1246001101
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 67
+  },
+  {
+   "id": 1231019570,
+   "lat": 47.4324703,
+   "lon": 8.2762776,
+   "orte": [
+    "plan:mellingen"
+   ],
+   "gleise": [
+    107066937,
+    114586426,
+    198777219
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden Oberstadt–Mellingen",
+   "_si": 18,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1231019670,
+   "lat": 47.4269891,
+   "lon": 8.2699174,
+   "orte": [
+    "plan:gruemet"
+   ],
+   "gleise": [
+    26922589,
+    107066910,
+    108947294
+   ],
+   "hauptgleis": true,
+   "strecke": "Gruemet–Mellingen",
+   "_si": 17,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1231019867,
+   "lat": 47.4267912,
+   "lon": 8.2683956,
+   "orte": [
+    "plan:gruemet"
+   ],
+   "gleise": [
+    107066916,
+    107066945,
+    108947295
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1231020153,
+   "lat": 47.4134902,
+   "lon": 8.2313574,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    1245079838,
+    1245087394,
+    1245194575
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Abgang 650",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1231020245,
+   "lat": 47.4200666,
+   "lon": 8.2446007,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    1245826107,
+    1245826108,
+    1246001101
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 60
+  },
+  {
+   "id": 1231020297,
+   "lat": 47.4267239,
+   "lon": 8.2663311,
+   "orte": [
+    "plan:gruemet"
+   ],
+   "gleise": [
+    26349331,
+    107066916,
+    108947297
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1295891113,
+   "lat": 47.4533107,
+   "lon": 8.3827069,
+   "orte": [
+    "plan:otelfingen"
+   ],
+   "gleise": [
+    114392891,
+    114392901,
+    114393143
+   ],
+   "hauptgleis": true,
+   "strecke": "Otelfingen–Würenlos",
+   "_si": 0,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1295894894,
+   "lat": 47.44584,
+   "lon": 8.3602155,
+   "orte": [
+    "plan:wurenlos"
+   ],
+   "gleise": [
+    112287114,
+    114393544,
+    114431521
+   ],
+   "hauptgleis": true,
+   "strecke": "Otelfingen–Würenlos",
+   "_si": 0,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1296263139,
+   "lat": 47.4458676,
+   "lon": 8.3538445,
+   "orte": [
+    "plan:wurenlos"
+   ],
+   "gleise": [
+    114431526,
+    114431527,
+    114431532
+   ],
+   "hauptgleis": true,
+   "strecke": "Würenlos–Wettingen",
+   "_si": 2,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1296263168,
+   "lat": 47.4458743,
+   "lon": 8.3591801,
+   "orte": [
+    "plan:wurenlos"
+   ],
+   "gleise": [
+    8057002,
+    114393544,
+    114431522
+   ],
+   "hauptgleis": true,
+   "strecke": "Otelfingen–Würenlos",
+   "_si": 0,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1296263170,
+   "lat": 47.4458289,
+   "lon": 8.3551769,
+   "orte": [
+    "plan:wurenlos"
+   ],
+   "gleise": [
+    114431526,
+    114431534,
+    114431905
+   ],
+   "hauptgleis": true,
+   "strecke": "Würenlos–Killwangen-Spreitenbach",
+   "_si": 3,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 1296267547,
+   "lat": 47.4457154,
+   "lon": 8.3506741,
+   "orte": [
+    "plan:wurenlos"
+   ],
+   "gleise": [
+    114431904,
+    114431905,
+    114431908
+   ],
+   "hauptgleis": true,
+   "strecke": "Würenlos–Killwangen-Spreitenbach",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1297071224,
+   "lat": 47.4626348,
+   "lon": 8.3105601,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    114515815,
+    114515822,
+    114515845,
+    114539652
+   ],
+   "hauptgleis": true,
+   "strecke": "Wettingen–Baden Oberstadt",
+   "_si": 14,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1297071245,
+   "lat": 47.4630252,
+   "lon": 8.3097599,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    25932584,
+    114515839,
+    114539651
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1297080607,
+   "lat": 47.438817,
+   "lon": 8.3415842,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    105877216,
+    356909297
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1297205206,
+   "lat": 47.4582348,
+   "lon": 8.3178611,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    114533065,
+    114533069,
+    114533071
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1297205208,
+   "lat": 47.4581838,
+   "lon": 8.3179472,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    114533062,
+    114533065,
+    114533073
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1297219300,
+   "lat": 47.4628362,
+   "lon": 8.3100761,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    114536730,
+    114536739,
+    114536742
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1297219313,
+   "lat": 47.4628071,
+   "lon": 8.3101945,
+   "orte": [
+    "plan:wettingen"
+   ],
+   "gleise": [
+    114515815,
+    114536732,
+    114536735,
+    114539657
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1298298536,
+   "lat": 47.4725705,
+   "lon": 8.3057446,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662107,
+    136399260,
+    209016143
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1298298545,
+   "lat": 47.473386,
+   "lon": 8.3061568,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662104,
+    114662116,
+    114662124
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1298298556,
+   "lat": 47.4743323,
+   "lon": 8.3066345,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662105,
+    114662109,
+    114662114
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1298298558,
+   "lat": 47.472546,
+   "lon": 8.3056703,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    8062817,
+    114662103,
+    114662104
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1298298574,
+   "lat": 47.4783533,
+   "lon": 8.3077492,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    19794899,
+    114662105,
+    114662112
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 69
+  },
+  {
+   "id": 1298298575,
+   "lat": 47.4733271,
+   "lon": 8.306181,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662103,
+    209016143,
+    587881402
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1298342333,
+   "lat": 47.4798021,
+   "lon": 8.306684,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    25632182,
+    114667997,
+    114668033
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 45
+  },
+  {
+   "id": 1298342348,
+   "lat": 47.4803213,
+   "lon": 8.3057802,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114668015,
+    114668033,
+    114704201
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1298342356,
+   "lat": 47.4791829,
+   "lon": 8.3074338,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114668005,
+    114668015
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 76
+  },
+  {
+   "id": 1298342362,
+   "lat": 47.478344,
+   "lon": 8.3078131,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662128,
+    114668016,
+    114668019
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 73
+  },
+  {
+   "id": 1298342404,
+   "lat": 47.4797594,
+   "lon": 8.3067419,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114667997,
+    114668014,
+    114668021
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Turgi",
+   "_si": 5,
+   "abstand_strecke_m": 48
+  },
+  {
+   "id": 1298644559,
+   "lat": 47.4924693,
+   "lon": 8.2511058,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    25951836,
+    114706190,
+    199586865
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 710",
+   "_si": 13,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 1299453055,
+   "lat": 47.4933712,
+   "lon": 8.245977,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    25951836,
+    199586864,
+    384379568
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 710",
+   "_si": 13,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1314373385,
+   "lat": 47.4733963,
+   "lon": 8.3062227,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662117,
+    172564202,
+    587881402
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1496261408,
+   "lat": 47.4733681,
+   "lon": 8.306146,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662104,
+    136399260
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2088709290,
+   "lat": 47.4312603,
+   "lon": 8.2752329,
+   "orte": [
+    "plan:mellingen"
+   ],
+   "gleise": [
+    114586426,
+    198775384
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden Oberstadt–Mellingen",
+   "_si": 18,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2088709304,
+   "lat": 47.4336957,
+   "lon": 8.2775227,
+   "orte": [
+    "plan:mellingen"
+   ],
+   "gleise": [
+    26399781,
+    198775387,
+    198777219
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden Oberstadt–Mellingen",
+   "_si": 18,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2095829274,
+   "lat": 47.4910633,
+   "lon": 8.255937,
+   "orte": [
+    "plan:turgi"
+   ],
+   "gleise": [
+    100968406,
+    199586862
+   ],
+   "hauptgleis": true,
+   "strecke": "Turgi–Abgang 702",
+   "_si": 12,
+   "abstand_strecke_m": 256
+  },
+  {
+   "id": 2191458399,
+   "lat": 47.4739339,
+   "lon": 8.3064399,
+   "orte": [
+    "plan:baden"
+   ],
+   "gleise": [
+    114662116,
+    114662120,
+    1497014083
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden–Wettingen",
+   "_si": 4,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2192882868,
+   "lat": 47.4347171,
+   "lon": 8.3513974,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    104855332,
+    355535253,
+    355535254
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 33
+  },
+  {
+   "id": 3611253642,
+   "lat": 47.4346399,
+   "lon": 8.3516406,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    355535253,
+    356909294,
+    356909296
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 35
+  },
+  {
+   "id": 3611253645,
+   "lat": 47.4351263,
+   "lon": 8.3502595,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    104855344,
+    355535254,
+    356909299
+   ],
+   "hauptgleis": true,
+   "strecke": "Würenlos–Killwangen-Spreitenbach",
+   "_si": 3,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 3611253646,
+   "lat": 47.4352429,
+   "lon": 8.3499157,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    355535255,
+    356909299
+   ],
+   "hauptgleis": true,
+   "strecke": "Würenlos–Killwangen-Spreitenbach",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 3623062259,
+   "lat": 47.4341689,
+   "lon": 8.3529365,
+   "orte": [
+    "plan:killwangen_spreitenbach"
+   ],
+   "gleise": [
+    109246278,
+    356909296
+   ],
+   "hauptgleis": true,
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "_si": 8,
+   "abstand_strecke_m": 39
+  },
+  {
+   "id": 8130175342,
+   "lat": 47.4133997,
+   "lon": 8.2308852,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    873089065,
+    1245079836,
+    1245079837
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Abgang 646",
+   "_si": 10,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8130175343,
+   "lat": 47.4129745,
+   "lon": 8.2291544,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    198764929,
+    460102751,
+    873089065
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Abgang 646",
+   "_si": 10,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 10834275113,
+   "lat": 47.4126523,
+   "lon": 8.2284071,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    1164893247,
+    1245079838,
+    1246003648
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Abgang 650",
+   "_si": 11,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 10834275114,
+   "lat": 47.4131223,
+   "lon": 8.2299152,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    1164893247,
+    1245079837,
+    1246003649
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Abgang 650",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 11581861120,
+   "lat": 47.4207461,
+   "lon": 8.2453685,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    109302385,
+    109302387,
+    1245194567
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 47
+  },
+  {
+   "id": 11583743685,
+   "lat": 47.4213254,
+   "lon": 8.2458607,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    109302387,
+    1246001097,
+    1246001100
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 28
+  },
+  {
+   "id": 11583743688,
+   "lat": 47.4220748,
+   "lon": 8.2464424,
+   "orte": [
+    "plan:magenwil"
+   ],
+   "gleise": [
+    1245826107,
+    1246001099,
+    1246001100
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Gruemet",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 12532019194,
+   "lat": 47.4699615,
+   "lon": 8.3031667,
+   "orte": [
+    "plan:baden_oberstadt"
+   ],
+   "gleise": [
+    114586421,
+    1354212263
+   ],
+   "hauptgleis": true,
+   "strecke": "Baden Oberstadt–Mellingen",
+   "_si": 18,
+   "abstand_strecke_m": 0
+  }
+ ]
+}
