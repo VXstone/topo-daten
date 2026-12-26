@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-25 20:51 UTC",
- "code_commit": "d7a5a9104821250d6387ec3a998ad24906786000",
+ "erzeugt": "2026-12-26 08:42 UTC",
+ "code_commit": "182c3b3d55ab93261856de19ccea0e3dca31fdfd",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -72,19 +72,19 @@
   "zweisimmen": {
    "name": "Zweisimmen",
    "ok": true,
-   "befunde": "Befunde: {'A': 1, 'B': 8, 'C': 1, 'F': 1}",
+   "befunde": "Befunde: {'A': 1, 'B': 8, 'F': 1}",
    "optionen": [
     "--hauptgleise"
    ]
   },
-  "caux": {
-   "name": "Caux",
+  "glion": {
+   "name": "Glion",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion": {
-   "name": "Glion",
+  "caux": {
+   "name": "Caux",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -97,16 +97,16 @@
     "--hauptgleise"
    ]
   },
-  "allieres": {
-   "name": "Allières",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "chernex": {
    "name": "Chernex",
    "ok": true,
    "befunde": "Befunde: {'B': 1, 'F': 1}",
+   "optionen": []
+  },
+  "allieres": {
+   "name": "Allières",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "chamby": {
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 241,
-  "ergebnis": 121,
+  "ausgang": 243,
+  "ergebnis": 123,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -306,10 +306,10 @@
  },
  "regeln": {
   "G1?": 4,
-  "G2": 17,
+  "G2": 18,
   "G6": 1
  },
- "planrand": 0,
+ "planrand": 1,
  "lage": {
   "L2": 6,
   "L3a": 11
@@ -322,30 +322,33 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G1?": 4,
-  "regel_G2": 17,
+  "regel_G2": 18,
   "regel_G6": 1,
   "ruhe_treppen": 6,
   "ruhe_ecken": 3,
-  "planrand": 0,
+  "planrand": 1,
   "lage_L2": 6,
   "lage_L3a": 11
  },
- "unruhe": 161,
+ "unruhe": 168,
  "unruhe_teile": {
   "regel_G1?": 4,
-  "regel_G2": 34,
+  "regel_G2": 36,
   "regel_G6": 3,
   "ruhe_treppen": 48,
   "ruhe_ecken": 12,
+  "planrand": 5,
   "lage_L2": 60
  },
  "vergleich": {
-  "status": "besser",
-  "schlechter": {},
+  "status": "schlechter",
+  "schlechter": {
+   "planrand": 1
+  },
   "besser": {
    "lage_L2": -28,
    "lage_L3": -7,
-   "regel_G2": -6,
+   "regel_G2": -5,
    "regel_G6": -2,
    "ruhe_treppen": -4,
    "topo_T6": -3
@@ -355,7 +358,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 161,
+  "unruhe": 168,
   "unruhe_basis": 781
  }
 }

@@ -1,7 +1,7 @@
 {
  "region": "killwangen",
- "erzeugt": "2026-12-25 20:49 UTC",
- "code_commit": "d7a5a9104821250d6387ec3a998ad24906786000",
+ "erzeugt": "2026-12-26 08:41 UTC",
+ "code_commit": "182c3b3d55ab93261856de19ccea0e3dca31fdfd",
  "bahnhoefe": {
   "otelfingen": {
    "name": "Otelfingen",
@@ -24,13 +24,13 @@
   "killwangen_spreitenbach": {
    "name": "Killwangen-Spreitenbach",
    "ok": true,
-   "befunde": "Befunde: {'B': 3}",
+   "befunde": "Befunde: {'B': 1}",
    "optionen": []
   },
   "turgi": {
    "name": "Turgi",
    "ok": true,
-   "befunde": "Befunde: {}",
+   "befunde": "Befunde: {'A': 1}",
    "optionen": []
   },
   "magenwil": {
@@ -85,8 +85,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 146,
-  "ergebnis": 93,
+  "ausgang": 79,
+  "ergebnis": 79,
   "drehung": {
    "Würenlos": -30
   },
@@ -96,11 +96,11 @@
  "topologie_region": {},
  "topologie_register": "Topologie-Register region_killwangen: 110 Weichen, Orte {'plan': 110}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 7,
+  "treppen": 4,
   "ecken": 1
  },
  "regeln": {
-  "G2": 9,
+  "G2": 6,
   "G6": 1
  },
  "planrand": 1,
@@ -115,19 +115,19 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 9,
+  "regel_G2": 6,
   "regel_G6": 1,
-  "ruhe_treppen": 7,
+  "ruhe_treppen": 4,
   "ruhe_ecken": 1,
   "planrand": 1,
   "lage_L3": 3,
   "lage_L3a": 1
  },
- "unruhe": 146,
+ "unruhe": 116,
  "unruhe_teile": {
-  "regel_G2": 18,
+  "regel_G2": 12,
   "regel_G6": 3,
-  "ruhe_treppen": 56,
+  "ruhe_treppen": 32,
   "ruhe_ecken": 4,
   "planrand": 5,
   "lage_L3": 60
