@@ -137,18 +137,6 @@
   },
   {
    "regel": "W2",
-   "x": 2025.5,
-   "y": 261.2,
-   "text": "S-Kurve in der Mitte unter 105° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
-   "x": 1384.0,
-   "y": 555.8,
-   "text": "S-Kurve in der Mitte unter 79° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
    "x": 1714.1,
    "y": 427.2,
    "text": "Gleisstück unter 138° (nur 0° und 60° erlaubt)"
@@ -182,6 +170,12 @@
    "x": 466.8,
    "y": 573.3,
    "text": "zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 20 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 1381.3,
+   "y": 575.8,
+   "text": "zwei Gleise nur 7.9 px auseinander über 57 px (Grenze 20 px)"
   }
  ],
  "ruhe": [
@@ -220,15 +214,6 @@
    "versatz": 48.0,
    "plan": "basel",
    "text": "basel: Treppe bei x=1357.6, y=634.4"
-  },
-  {
-   "regel": "T7",
-   "art": "Treppe",
-   "x": 1384.0,
-   "y": 555.8,
-   "versatz": 76.9,
-   "plan": "basel",
-   "text": "basel: Treppe bei x=1384.0, y=555.8"
   }
  ],
  "qualitaet": {
@@ -243,12 +228,12 @@
   "regel_G8": 1,
   "netz_T10": 1,
   "netz_D11": 7,
-  "netz_W2": 3,
+  "netz_W2": 1,
   "netz_F7": 1,
-  "netz_A1": 4,
-  "boegen_pax": 81,
-  "boegen_alle": 195,
-  "ruhe_treppen": 5,
+  "netz_A1": 5,
+  "boegen_pax": 82,
+  "boegen_alle": 199,
+  "ruhe_treppen": 4,
   "ruhe_ecken": 0,
   "randabstand": 0
  },

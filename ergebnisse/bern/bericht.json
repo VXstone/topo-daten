@@ -150,36 +150,6 @@
   },
   {
    "regel": "W2",
-   "x": 1396.9,
-   "y": 402.8,
-   "text": "S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
-   "x": 1234.4,
-   "y": 194.0,
-   "text": "S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
-   "x": 1013.1,
-   "y": 378.8,
-   "text": "S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
-   "x": 1958.6,
-   "y": 378.8,
-   "text": "S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
-   "x": 1411.7,
-   "y": 647.6,
-   "text": "S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)"
-  },
-  {
-   "regel": "W2",
    "x": 791.3,
    "y": 146.0,
    "text": "Gleisstück unter 153° (nur 0° und 60° erlaubt)"
@@ -189,6 +159,12 @@
    "x": 998.8,
    "y": 503.6,
    "text": "Knick um 180° ohne Weiche (mehr als 60°)"
+  },
+  {
+   "regel": "F10",
+   "x": 1294.6,
+   "y": 503.6,
+   "text": "Badewanne: Gleis geht eine Ebene hinunter/hinauf und gleich zurück (42 px waagrecht, ohne Weiche)"
   },
   {
    "regel": "A1",
@@ -229,11 +205,12 @@
   "regel_G8": 2,
   "netz_T10": 4,
   "netz_D11": 5,
-  "netz_W2": 6,
+  "netz_W2": 1,
   "netz_F2": 1,
+  "netz_F10": 1,
   "netz_A1": 1,
-  "boegen_pax": 57,
-  "boegen_alle": 227,
+  "boegen_pax": 63,
+  "boegen_alle": 237,
   "ruhe_treppen": 1,
   "ruhe_ecken": 1,
   "randabstand": 1

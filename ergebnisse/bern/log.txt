@@ -15,18 +15,19 @@ REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 1612
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
-REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1238/576 verlängert 10 px; 67736429 bei 1225/594 gekürzt 14 px; 448160780 bei 1450/271 gekürzt 9 px; 1115503300 bei 1246/600 gekürzt 7 px; 1208205263 bei 492/744 Pfeil; 448160780 bei 1454/278 verlängert 2 px
+REGELN 1.14 Weiche 794139752 liegt vor der nächsten auf dem Startgleis
+REGELN 1.21 Dickenwechsel an DKW 794609746 auf die Schräge gelegt: 1238 -> 1228
+REGELN 1.30: Anschluss nachgeführt: 67736429 bei 1225/594 gekürzt 14 px; 448160780 bei 1450/271 gekürzt 9 px; 1115503300 bei 1246/600 gekürzt 7 px; 1208205263 bei 492/744 Pfeil; 448160780 bei 1454/278 verlängert 2 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 3 Zwischengerade(n) zu einer Schräge zusammengelegt
+REGELN 2.4 DKW 794609901 zwischen zwei Schrägen bei 1269/645
 T4 automatisch: Way 64686676 über 1 Gleis(e) bei (947,194)
 T4 automatisch: Way 64778516 über 1 Gleis(e) bei (1386,159)
 T4 automatisch: Way 65599840 über 1 Gleis(e) bei (774,182)
 T4 automatisch: Way 380132131 über 1 Gleis(e) bei (821,182)
-T4 automatisch: Way 448160780 über 1 Gleis(e) bei (1364,422)
-T4 automatisch: Way 448160780 über 2 Gleis(e) bei (1317,504)
+T4 automatisch: Way 448160780 über 1 Gleis(e) bei (1310,516)
 T4 automatisch: Way 1175258377 über 1 Gleis(e) bei (1386,159)
-T4 automatisch: Way 1349798014 über 1 Gleis(e) bei (1364,422)
-T4 automatisch: Way 1349798014 über 2 Gleis(e) bei (1317,504)
+T4 automatisch: Way 1349798014 über 1 Gleis(e) bei (1310,516)
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 1083,720
 Portal an OSM-Stelle: Tunnel-Way 396181865 (1 Gleis/e) bei 897,720
 chains 48 lanes 30 segs 264 W 2070 H 906
@@ -42,9 +43,9 @@ REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 1612
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
+REGELN 1.14 Weiche 794139752 liegt vor der nächsten auf dem Startgleis
 REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1043 -> 1085)
 REGELN 1.30: Anschluss nachgeführt: 64778454 bei 1044/576 gekürzt 76 px; 67736429 bei 1026/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
-REGELN 2.4 Flucht wie DKW versetzt: 1287/158 samt Weiche um 15 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 REGELN 1.20 Nummer 12 neben die Weiche: 909 -> 897
@@ -66,9 +67,9 @@ REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 1612
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
+REGELN 1.14 Weiche 794139752 liegt vor der nächsten auf dem Startgleis
 REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1025 -> 1068)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
-REGELN 2.4 Flucht wie DKW versetzt: 1270/158 samt Weiche um 15 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 REGELN 1.20 Nummer 12 neben die Weiche: 892 -> 879
@@ -123,9 +124,9 @@ REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 1612
 REGELN 1.10: Streckengleis hinter seinem seitlichen Abgang weggelassen: [52284741, 56651949]
 R1c Bündel kompakt: [('verbindung_schraeg', 516440463, 1, 1146, 1199), ('randstueck', 21, 26, 2535, 2882), ('randstueck', 8, 25, 2544, 2882), ('randstueck', 6, 24, 2605, 2882), ('kette', 8, 7, 2384, 2544), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605), ('kette', 6, 2, 2227, 2605), ('kette', 2, 6, 2227, 2605)]
 REGELN 2.3 Weiche 794609638 vor dem Ebenenwechsel: Ebene 26 auf 21 (Way 65596814)
+REGELN 1.14 Weiche 794139752 liegt vor der nächsten auf dem Startgleis
 REGELN 1.14 Stumpen 64778484: Weiche 794609871 zum Fuss der Schräge (1025 -> 1068)
 REGELN 1.30: Anschluss nachgeführt: 52284742 bei 809/110 gekürzt 20 px; 64778454 bei 1026/576 gekürzt 76 px; 67736429 bei 1009/594 herangeführt, 10 px weg; 1208205263 bei 490/744 Pfeil
-REGELN 2.4 Flucht wie DKW versetzt: 1270/158 samt Weiche um 15 px
 G6: 3 Überstand(e) vor Ausrundung gekürzt
 REGELN 1.9: 4 Zwischengerade(n) zu einer Schräge zusammengelegt
 REGELN 1.20 Nummer 12 neben die Weiche: 892 -> 879
@@ -175,7 +176,7 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 4
    x1144 y504  36°
    x1207 y672  60°
 
-Netzprüfung bern: {'A1': 1, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 6}; Durchfahrgleise 19
+Netzprüfung bern: {'A1': 1, 'D11': 5, 'F10': 1, 'F2': 1, 'T10': 4, 'W2': 1}; Durchfahrgleise 19
   T10  x=882.8 y=110.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 52284742)
   T10  x=503.2 y=503.6  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 248 m Nebengleis, service=siding) schwarz gezeichnet  (way 64778452)
   T10  x=803.9 y=122.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 297 m Nebengleis, service=siding) schwarz gezeichnet  (way 65596799)
@@ -185,11 +186,7 @@ Netzprüfung bern: {'A1': 1, 'D11': 5, 'F2': 1, 'T10': 4, 'W2': 6}; Durchfahrgle
   D11  x=891.8 y=206.0  Gleisnummer 10 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=None y=None  OSM-Perron ref 49 hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref 50 hat keine gleichnamige Gleisnummer im Plan
-  W2   x=1396.9 y=402.8  S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)
-  W2   x=1234.4 y=194.0  S-Kurve in der Mitte unter 102° (steiler oder flacher als 60°)
-  W2   x=1013.1 y=378.8  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
-  W2   x=1958.6 y=378.8  S-Kurve in der Mitte unter 99° (steiler oder flacher als 60°)
-  W2   x=1411.7 y=647.6  S-Kurve in der Mitte unter 100° (steiler oder flacher als 60°)
   W2   x=791.3 y=146.0  Gleisstück unter 153° (nur 0° und 60° erlaubt)
   F2   x=998.8 y=503.6  Knick um 180° ohne Weiche (mehr als 60°)
+  F10  x=1294.6 y=503.6  Badewanne: Gleis geht eine Ebene hinunter/hinauf und gleich zurück (42 px waagrecht, ohne Weiche)
   A1   x=517.8 y=551.6  zwei Gleise nur 8.9 px auseinander über 105 px (Grenze 9.6 px)

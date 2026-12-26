@@ -21,12 +21,19 @@ Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perro
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
+REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1524 -> 1520
+REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1524 -> 1520
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1557 -> 1548
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1557 -> 1548
 REGELN 1.30: Anschluss nachgeführt: 137354588 bei 616/477 herangeführt, 2 px weg; 235199973 bei 1484/349 herangeführt, 24 px weg; 378441264 bei 450/640 herangeführt, 8 px weg; 899275860 bei 1491/309 gekürzt 16 px; 1195941506 bei 686/381 verlängert 16 px
+REGELN 2.4 DKW gerade durch: 1390742524 bei 1396/682 um 6 px
 REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 G6: 1 Überstand(e) vor Ausrundung gekürzt
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
+REGELN 2.4 DKW 1900400050 zwischen zwei Schrägen bei 1510/316
 R5b Abgang Way 1304230210: Ebene bis x 1629 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 1654, 1670)] []
+REGELN 2.10 Stumpfgleis endet vor dem Abgang 102315425: 1798/309 -> 1704
 chains 51 lanes 29 segs 259 W 2110 H 812
 
 $ spurplan_warp.py basel
@@ -39,7 +46,10 @@ Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perro
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1911 -> 1914
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1911 -> 1914
 REGELN 1.30: Anschluss nachgeführt: 235199973 bei 1768/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg
+REGELN 2.4 DKW gerade durch: 1506797990 bei 370/634 um -8 px
 REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -57,7 +67,12 @@ Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perro
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
+REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1885 -> 1901
+REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1885 -> 1901
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1927 -> 1929
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1927 -> 1929
 REGELN 1.30: Anschluss nachgeführt: 137354588 bei 982/477 verlängert 8 px; 235199973 bei 1784/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg; 1195941506 bei 1060/357 verlängert 18 px
+REGELN 2.4 DKW gerade durch: 1506797990 bei 370/634 um -8 px
 REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -109,7 +124,12 @@ Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perro
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
+REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1885 -> 1901
+REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1885 -> 1901
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1927 -> 1929
+REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1927 -> 1929
 REGELN 1.30: Anschluss nachgeführt: 137354588 bei 982/477 verlängert 8 px; 235199973 bei 1784/349 herangeführt, 74 px weg; 378441264 bei 408/640 herangeführt, 9 px weg; 1195941506 bei 1060/357 verlängert 18 px
+REGELN 2.4 DKW gerade durch: 1506797990 bei 370/634 um -8 px
 REGELN 1.24 Weichenstrasse wechselt die Dicke an der Weiche: [179690531, 1304654220, 396181903]
 REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
@@ -142,7 +162,7 @@ Verbindungsprüfung basel: 0 Perrongleise, 9 Abgänge (Personenverkehr)
   Abgang 500 Sissach (side y381 x2080): ABWEICHUNG
         zu viel im Plan: 500 Sissach (side y373 x2084)
 → 7 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 9
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 10
    x410 y658  37°
    x424 y610  36°
    x424 y634  37°
@@ -150,10 +170,11 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 9
    x1043 y477  60°
    x1079 y357  60°
    x1804 y405  36°
+   x1901 y333  37°
    x1929 y381  36°
    x2080 y381  60°
 
-Netzprüfung basel: {'A1': 4, 'D11': 7, 'F7': 1, 'T10': 1, 'W2': 3}; Durchfahrgleise 1
+Netzprüfung basel: {'A1': 5, 'D11': 7, 'F7': 1, 'T10': 1, 'W2': 1}; Durchfahrgleise 1
   T10  x=2087.1 y=654.8  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 305 m Nebengleis, service=siding) schwarz gezeichnet  (way 102333997)
   D11  x=1297.3 y=357.2  Gleisnummer 6 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=1297.3 y=610.4  Gleisnummer 16 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
@@ -162,11 +183,10 @@ Netzprüfung basel: {'A1': 4, 'D11': 7, 'F7': 1, 'T10': 1, 'W2': 3}; Durchfahrgl
   D11  x=None y=None  OSM-Perron ref 31 hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref 33 hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref 35 hat keine gleichnamige Gleisnummer im Plan
-  W2   x=2025.5 y=261.2  S-Kurve in der Mitte unter 105° (steiler oder flacher als 60°)
-  W2   x=1384.0 y=555.8  S-Kurve in der Mitte unter 79° (steiler oder flacher als 60°)
   W2   x=1714.1 y=427.2  Gleisstück unter 138° (nur 0° und 60° erlaubt)
   F7   x=1701.8 y=424.8  Zwischengerade 48 px im Spurwechsel ohne Perron und Nummer (eine Diagonale)
   A1   x=798.6 y=371.6  zwei Gleise nur 5.9 px auseinander über 445 px (Grenze 9.6 px)
   A1   x=1624.3 y=544.2  zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)
   A1   x=1110.2 y=399.3  zwei Gleise nur 12.2 px auseinander über 22 px (Grenze 20 px)
   A1   x=466.8 y=573.3  zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 20 px)
+  A1   x=1381.3 y=575.8  zwei Gleise nur 7.9 px auseinander über 57 px (Grenze 20 px)
