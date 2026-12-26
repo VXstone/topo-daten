@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 41 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "zusammenfassung": "Topologie offen 42 (geeicht) + 15 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 12 ungeeicht, 0 Pins; behoben 2; Sperre SP: 6 (SP1 aarau, SP1 region, SP1 region_ne, SP2 region_ne, SP3 olten)",
  "seit": "6a2dda7",
  "geeicht": [
   "GE",
@@ -46,14 +46,15 @@
    "falsch": 0
   },
   "region_ne": {
-   "offen": 2,
-   "ungeeicht": 0,
-   "falsch": 0
+   "offen": 3,
+   "ungeeicht": 12,
+   "falsch": 3
   }
  },
  "abgenommen": {},
  "plan_geaendert": {
-  "aarau": false,
+  "region_ne": true,
+  "aarau": true,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -67,10 +68,9 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": false,
+  "region": true,
   "region_killwangen": false,
   "region_mob": false,
-  "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
@@ -82,12 +82,210 @@
   "zofingen": false
  },
  "messlatte": [],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_ne:GS:-2760:1471",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Gleise kreuzen sich (88°) ohne DKW, Kreuzung oder Niveautrennung",
+   "x": -2759.8,
+   "y": 1470.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:GE:626:-1248",
+   "plan": "region_ne",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px",
+   "x": 626.1,
+   "y": -1248.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT7:-2760:1471",
+   "plan": "region_ne",
+   "regel": "HT7",
+   "art": "Kreuzungen",
+   "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung",
+   "x": -2759.9,
+   "y": 1470.9,
+   "bahnhof": null
+  }
+ ],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "region_ne:PT3:-2504:324",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -2503.8,
+   "y": 324.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:-2485:319",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -2484.8,
+   "y": 319.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:-2676:1389",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -2676.4,
+   "y": 1389.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:-2714:1428",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -2714.2,
+   "y": 1428.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:-2736:1450",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -2735.7,
+   "y": 1450.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:-2757:1472",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -2757.0,
+   "y": 1472.4,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:2421:164",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2421.2,
+   "y": 164.5,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:2448:210",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2447.6,
+   "y": 210.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:2273:-103",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2272.7,
+   "y": -102.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:2263:-120",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 2262.8,
+   "y": -120.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:-775:-545",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -775.0,
+   "y": -545.1,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:PT3:-715:-551",
+   "plan": "region_ne",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": -715.1,
+   "y": -550.6,
+   "bahnhof": null
+  }
+ ],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "region_ne:GS:3006:-2377",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
+   "x": 3006.5,
+   "y": -2376.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT3:3024:-2487",
+   "plan": "region_ne",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 146658734 hängt im Plan an Weiche 1603626258, in OSM an 308685797",
+   "x": 3023.6,
+   "y": -2486.7,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "aarau",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_ne",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_ne",
+   "text": "G0 schlechter als veröffentlicht: GE 0→1"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_ne",
+   "text": "HT schlechter als veröffentlicht: HT6 0→13, HT7 0→1"
+  },
   {
    "sperre": "SP3",
    "plan": "olten",

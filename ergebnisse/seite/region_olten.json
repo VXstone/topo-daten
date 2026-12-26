@@ -279,8 +279,7 @@
    "bare_geaendert": true,
    "netz": {
     "D11": 1,
-    "W2": 2,
-    "A1": 1
+    "A1": 2
    },
    "topologie": "{'B': 2}",
    "qualitaet": {
@@ -291,10 +290,9 @@
     "topo_E": 0,
     "topo_F": 0,
     "netz_D11": 1,
-    "netz_W2": 2,
-    "netz_A1": 1,
+    "netz_A1": 2,
     "boegen_pax": 16,
-    "boegen_alle": 103,
+    "boegen_alle": 107,
     "randabstand": 1
    }
   },
@@ -303,9 +301,7 @@
    "optionen": [],
    "plan_geaendert": true,
    "bare_geaendert": true,
-   "netz": {
-    "W2": 1
-   },
+   "netz": {},
    "topologie": "{}",
    "qualitaet": {
     "topo_A": 0,
@@ -314,9 +310,8 @@
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 0,
-    "netz_W2": 1,
     "boegen_pax": 0,
-    "boegen_alle": 17,
+    "boegen_alle": 19,
     "randabstand": 0
    }
   },
@@ -818,10 +813,9 @@
    "topo_E": 0,
    "topo_F": 0,
    "netz_D11": 1,
-   "netz_W2": 2,
-   "netz_A1": 1,
+   "netz_A1": 2,
    "boegen_pax": 16,
-   "boegen_alle": 103,
+   "boegen_alle": 107,
    "randabstand": 1
   },
   "hagendorf": {
@@ -831,9 +825,8 @@
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 0,
-   "netz_W2": 1,
    "boegen_pax": 0,
-   "boegen_alle": 17,
+   "boegen_alle": 19,
    "randabstand": 0
   },
   "selzach": {
