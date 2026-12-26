@@ -341,6 +341,11 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29)
+- Antwort auf die Frage: ja, der Zeitpunkt war falsch. Abstände wurden früh festgelegt und nach dem Zeichnen nie nachgeprüft. Regeln: REGELN 1.5, 2.10, 2.16.
+- Noch zu eng, weil kein Platz: Prellböcke Aarau (3 px) und Basel (5.8 px); Schrägen Basel, Bern, Solothurn siehe IDEEN_REVIEW.
+- Falle: eine zusätzliche Bedingung in `spurplan_warp` verschiebt auch unbeteiligte Weichen (gleich gute Lösungen kippen), darum «nach» erst nach der Lösung.
+
 ### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50)
 Konfig `regionen/vereina` erweitert (Linien 915, 940, 959, 960; Perimeter REGELN 4.10). Der Ring Klosters – Davos – Filisur – Bever – Sagliains schliesst sich, Bever wie OSM.
 Neue Regeln: REGELN 1.27 (`_gerader`), 2.4 (zwei Ketten durch eine Kreuzung, wirkt nur in Samedan), 4.5 (a–d). Olten, SZU, Killwangen, MOB rechnen im Regionalplan byte-gleich; Neuchâtel nur Biel – Nidau (kleiner Knick weg, 4.5 c).

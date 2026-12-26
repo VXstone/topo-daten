@@ -68,6 +68,42 @@ if "elements" not in RAW:
 else:
     key = ARGS.station or ARGS.src.split(".")[0]
 D = RAW["elements"]
+def _drehscheibe():
+    """REGELN 2.16 (Daniel 26.12.2026, Filisur): das Gleis auf einer Drehscheibe hängt in OSM oft an keinem Nachbargleis. Ein loses Gleis von 10 bis 30 m,
+    das an beiden Enden höchstens 3 m vor dem losen Ende eines gleich gerichteten Gleises liegt, wird angeschlossen, wenn dahinter nur noch ein
+    Stück bis 60 m folgt. Sonst stehen mehrere winzige Stumpen hintereinander."""
+    W_ = [e for e in D if e["type"] == "way" and len(e.get("nodes", [])) > 1 and len(e.get("geometry") or []) == len(e["nodes"])
+          and e.get("tags", {}).get("railway") in ("rail", "narrow_gauge", "light_rail")]
+    use_ = {}
+    for e in D:
+        for n_ in e.get("nodes", []) if e["type"] == "way" else []: use_.setdefault(n_, set()).add(e["id"])
+    def _m(p_): return np.array([p_["lon"] * math.cos(math.radians(p_["lat"])), p_["lat"]]) * 111200
+    lose_ = []
+    for e in W_:
+        for i_, j_ in ((0, 1), (-1, -2)):
+            r_ = _m(e["geometry"][i_]) - _m(e["geometry"][j_]); l_ = float(np.hypot(*r_))
+            if len(use_[e["nodes"][i_]]) == 1 and e["nodes"][i_] > 0 and l_ > 0.1: lose_.append((e, i_, _m(e["geometry"][i_]), r_ / l_))
+    def _lang(e):
+        """Länge aller Gleise, die mit e zusammenhängen."""
+        G_, neu_ = {e["id"]}, [e]
+        while neu_:
+            for n_ in neu_.pop()["nodes"]:
+                for w_ in W_:
+                    if w_["id"] in use_[n_] and w_["id"] not in G_: G_.add(w_["id"]); neu_.append(w_)
+        return sum(float(np.hypot(*(_m(a_) - _m(b_)))) for w_ in W_ if w_["id"] in G_ for a_, b_ in zip(w_["geometry"], w_["geometry"][1:]))
+    for e in W_:
+        en_ = [q_ for q_ in lose_ if q_[0] is e]
+        if len(en_) < 2 or not 10 <= float(np.hypot(*(en_[0][2] - en_[1][2]))) <= 30: continue
+        an_ = []
+        for _, i_, p_, r_ in en_:
+            nah_ = [(float(np.hypot(*(p_ - q_[2]))), q_) for q_ in lose_ if q_[0] is not e and float(r_ @ q_[3]) < -0.7]
+            l_, q_ = min(nah_, key=lambda z_: z_[0], default=(99.0, None))
+            if l_ <= 3.0: an_.append((i_, l_, q_))
+        if len(an_) < 2 or min(_lang(q_[0]) for _, _, q_ in an_) > 60: continue      # dahinter eine eigene Anlage: bleibt wie bisher
+        for i_, l_, q_ in an_:
+            print(f"REGELN 2.16 Drehscheibe: Gleis {e['id']} schliesst an {q_[0]['id']} an ({l_:.1f} m)")
+            e["nodes"][i_] = q_[0]["nodes"][q_[1]]; e["geometry"][i_] = dict(q_[0]["geometry"][q_[1]])
+_drehscheibe()
 STN = [e for e in D if e["type"] == "node" and e.get("tags", {}).get("railway") == "station"
        and e["tags"].get("public_transport") in (None, "station")]
 CFG["out"] = ARGS.out or f"{key}_spurplan.svg"
@@ -9520,6 +9556,96 @@ def _abgang_weichen():
             print(f"R39b Abgang {PORTS[si['port']].get('town')}: Weiche {d_:.0f} m hinter dem Planrand angedeutet (Way {wid})")
             R39B.append(dict(osm=int(kn_), way=int(wid), x=round(q_[0], 1), y=round(q_[1], 1)))     # Netzmodell: angedeutete Weiche (HT, V4e)
 _abgang_weichen()
+
+# REGELN 2.10 (Daniel 26.12.2026: «immer wieder … Abstand Prellbock zu Gleis sehr knapp»): Schlusskontrolle. Die Stumpen bekommen ihre Länge,
+# bevor Schrägen begradigt, DKW ausgerichtet und Abgänge gezeichnet sind; hier, am fertigen Plan, rückt ein Prellbock längs auf seinem Gleis,
+# bis zwischen seinem Rand und dem Rand jedes fremden Gleises PRELLBOCK_LUFT px frei sind. Gemessen wird Rand zu Rand, nicht zur Gleismitte.
+PRELLBOCK_LUFT = 6.0
+def _prellbock_luft():
+    from svgpathtools import parse_path as _ppl
+    W_ = re.compile(r'<path d="([^"]*)" stroke="(#[0-9a-f]+)" stroke-width="([\d.]+)"')
+    farben_ = {green, black} | {m_[2] for o_ in out for m_ in [W_.match(o_)] if m_ and "opacity" not in o_ and float(m_[3]) in (1.6, 3.6)}
+    def _punkte():
+        P_ = []
+        for o_ in out:
+            m_ = W_.match(o_)
+            if not m_ or "opacity" in o_ or "transform" in o_ or m_[2] not in farben_: continue
+            for t_ in re.split(r"(?=M)", m_[1]):
+                if not t_.strip(): continue
+                try: pp_ = _ppl(t_)
+                except Exception: continue
+                for g_ in pp_:
+                    L_ = abs(g_.end - g_.start)
+                    if L_ < 0.01: continue
+                    n_ = max(2, int(L_ / 1.5) + 1); q_ = np.array([g_.point(k_ / n_) for k_ in range(n_ + 1)])
+                    P_.append(np.column_stack([q_.real, q_.imag, np.full(len(q_), float(m_[3]) / 2)]))
+        return np.vstack(P_) if P_ else np.zeros((0, 3))
+    def _ende(d_, xd, yd, xn=None):
+        """Teilpfade, die waagrecht am Prellbock enden: ohne xn der nächste Punkt auf dem eigenen Gleis, mit xn der geänderte Pfad."""
+        neu_, nah_ = [], []
+        for t_ in re.split(r"(?=M)", d_):
+            z_ = t_.strip(); f_ = r"(-?[\d.]+)"
+            a_ = re.match(r"M%s,%s(?:H%s|L%s,%s)(?![\d.])" % ((f_,) * 5), z_)
+            if a_ and abs(float(a_[1]) - xd) < 0.3 and abs(float(a_[2]) - yd) < 0.3 and (a_[3] or abs(float(a_[5]) - yd) < 0.3):
+                nah_.append(float(a_[3] or a_[4]))
+                if xn is not None: t_ = t_.replace(f"M{a_[1]},{a_[2]}", f"M{xn:.1f},{a_[2]}", 1)
+            else:
+                b_ = re.search(r"(?:(?:^M|[HL ])%s(?:,%s)?)(?:H%s|L%s,%s)$" % ((f_,) * 5), z_)
+                e_ = b_ and float(b_[3] or b_[4]); ye_ = b_ and (float(b_[5]) if b_[5] else float(b_[2]) if b_[2] else None)
+                if b_ and abs(e_ - xd) < 0.3 and ye_ is not None and abs(ye_ - yd) < 0.3 and (b_[3] or b_[2] and abs(float(b_[2]) - yd) < 0.3):
+                    nah_.append(float(b_[1]))
+                    if xn is not None:
+                        k_ = z_.rfind("H" if b_[3] else "L"); t_ = z_[:k_] + (f"H{xn:.1f}" if b_[3] else f"L{xn:.1f},{b_[5]}") + (" " if t_[-1:] == " " else "")
+            neu_.append(t_)
+        return nah_ if xn is None else "".join(neu_)
+    for o0_ in [o_ for o_ in out if o_.startswith("<circle")]:
+        c_ = re.match(r'<circle cx="(-?[\d.]+)" cy="(-?[\d.]+)" r="([\d.]+)"', o0_)
+        if not c_ or float(c_[3]) < 2.5: continue
+        xd, yd, r_ = map(float, c_.groups()); Q_ = _punkte()
+        Q_ = Q_[(abs(Q_[:, 0] - xd) < 60) & (abs(Q_[:, 1] - yd) < 40)]
+        eig_ = abs(Q_[:, 1] - yd) < 1.2; F_ = Q_[~eig_]                              # eigene Höhe = eigenes Gleis und was dort einmündet
+        luft_ = lambda x_: float((np.hypot(F_[:, 0] - x_, F_[:, 1] - yd) - F_[:, 2]).min() - r_) if len(F_) else 99.0
+        l0_ = luft_(xd)
+        if l0_ >= PRELLBOCK_LUFT: continue
+        nah_ = [n_ for o_ in out for m_ in [W_.match(o_)] if m_ and m_[2] in farben_ for n_ in _ende(m_[1], xd, yd)]
+        nah_ = [n_ for n_ in nah_ if abs(n_ - xd) > 0.3]
+        if not nah_ or len({n_ > xd for n_ in nah_}) > 1: continue
+        ri_ = 1 if nah_[0] > xd else -1; spiel_ = min(abs(n_ - xd) for n_ in nah_)                # ri_: vom Prellbock ins eigene Gleis
+        # das Gleis kann aus mehreren kurzen Stücken bestehen: bis zur ersten Weiche oder Schräge rücken sie zusammen
+        ni_ = next((n_ for n_ in stops if n_ in home and n_ in SD and abs(ypos(n_) - yd) < 0.3 and abs(STUMPF_X.get(n_, xpos(n_, SD[n_][0])) - xd) < 0.3), None)
+        kette_, alt_ = [xd], None
+        while ni_ is not None:
+            g_ = [x_ for x_ in segs if x_ is not alt_ and ni_ in (x_["nodes"][0], x_["nodes"][-1])]
+            if len(g_) != 1: break
+            alt_ = g_[0]; ni_ = alt_["nodes"][-1] if alt_["nodes"][0] == ni_ else alt_["nodes"][0]
+            if ni_ not in home or ni_ not in SD or abs(ypos(ni_) - yd) > 0.3 or sum(1 for x_ in segs if ni_ in (x_["nodes"][0], x_["nodes"][-1])) != 2: break
+            xk_ = round(xpos(ni_, SD[ni_][0]), 1)
+            weiter_ = [abs(n_ - xk_) for o_ in out for m_ in [W_.match(o_)] if m_ and m_[2] in farben_ for n_ in _ende(m_[1], xk_, yd) if (n_ - xk_) * ri_ > 0.3]
+            if (xk_ - kette_[-1]) * ri_ <= 0 or not weiter_: break
+            kette_.append(xk_); spiel_ = min(weiter_)
+        gleich_ = [q_ for q_ in Q_[eig_][:, 0] if (q_ - xd) * ri_ < -1]                            # was in der Verlängerung auf derselben Höhe liegt
+        kand_ = [xd + ri_ * v_ for v_ in np.arange(0.5, spiel_ - 6, 0.5)] + [xd - ri_ * v_ for v_ in np.arange(0.5, 24.5, 0.5)
+                 if not any(abs(q_ - xd) < v_ + r_ + PRELLBOCK_LUFT for q_ in gleich_)]
+        # nie über ein anderes Gleis hinweg verlängern
+        quer_ = [q_ for q_ in F_[abs(F_[:, 1] - yd) < 1.6 + F_[:, 2]][:, 0] if (q_ - xd) * ri_ < 0]
+        gut_ = [x_ for x_ in kand_ if luft_(x_) >= PRELLBOCK_LUFT and not any((q_ - x_) * ri_ > 0 for q_ in quer_)]
+        if not gut_:
+            print(f"REGELN 2.10 Prellbock {xd:.0f}/{yd:.0f}: nur {l0_:.1f} px Luft, kein Platz zum Rücken (Spiel {spiel_:.0f} px)"); continue
+        xn = min(gut_, key=lambda x_: abs(x_ - xd))
+        def _ruck(z_):
+            for x_ in (reversed(kette_) if (xn - xd) * ri_ > 0 else kette_[:1]): z_ = _ende(z_, x_, yd, x_ + xn - xd)
+            return z_
+        for i_, o_ in enumerate(out):
+            m_ = W_.match(o_)
+            if m_ and m_[2] in farben_: out[i_] = o_.replace(m_[1], _ruck(m_[1]), 1)
+            elif o_ == o0_: out[i_] = o_.replace(f'cx="{c_[1]}"', f'cx="{xn:.1f}"', 1)
+        for k_ in (True, False): svg_paths[k_] = [_ruck(z_) for z_ in svg_paths[k_]]
+        DBG[:] = [(i_, _ruck(z_)) for i_, z_ in DBG]; D_ID[:] = [(i_, _ruck(z_)) for i_, z_ in D_ID]
+        for n_ in stops:
+            if n_ in home and n_ in SD and abs(ypos(n_) - yd) < 0.3 and abs(STUMPF_X.get(n_, xpos(n_, SD[n_][0])) - xd) < 0.3: STUMPF_X[n_] = round(xn, 1)
+        dots[:] = [(round(xn, 1),) + tuple(d_[1:]) if abs(d_[0] - xd) < 0.3 and abs(d_[1] - yd) < 0.3 else d_ for d_ in dots]
+        print(f"REGELN 2.10 Prellbock {xd:.0f}/{yd:.0f} -> {xn:.0f}: {l0_:.1f} -> {luft_(xn):.1f} px Luft zum Nachbargleis")
+_prellbock_luft()
 UEBER_AUTO = []
 T4_TUNNEL = set()        # Tunnel-Ways, die T4 als Unterführung (Lücke + Portale) zeichnet (Portale an OSM-Stelle lassen sie aus)
 def _t4_auto():
@@ -10283,6 +10409,20 @@ if RU.get("r32", True):
             if abs(A_[0] - B_[0]) > 80: continue
             a_, b_ = sorted((A_[0], B_[0]))
             if b_ - a_ > 0.3: REQ.append((a_, b_, CFG["lane_px"] / math.sin(math.radians(CFG["sw_angle"])) + 4, 0.5))
+# REGELN 1.5 (Daniel 26.12.2026: «immer wieder Gleisabstand … sehr knapp», Biel Gl. 8 neben Gl. 9): dasselbe für gerade Gleise, die am Ende auf
+# dieselbe Ebene wechseln – ihre Schrägen liefen sonst so dicht nebeneinander, wie die beiden Weichen in OSM liegen. Der Platz entsteht hier,
+# vor dem Zeichnen; halber Gleisabstand quer genügt, weil Nebengleise enger liegen dürfen.
+_E32 = []; REQ_NACH = []      # REQ_NACH: erst nach der Entzerrung ausgeglichen, damit sich der übrige Plan nicht verschiebt
+for sg in segs:
+    if not sg["flat"]: continue
+    for n_, r_ in ((sg["nodes"][0], -1), (sg["nodes"][-1], 1)):
+        if n_ not in home or n_ in diag_dir: continue
+        yz_, yg_ = LY(home[n_]), LY(seglane[sg["id"]])
+        if abs(yz_ - yg_) > 4: _E32.append((SD[n_][0], yz_, r_, np.sign(yg_ - yz_), n_))
+for i_, A_ in enumerate(_E32):
+    for B_ in _E32[i_ + 1:]:
+        if A_[4] == B_[4] or A_[2:4] != B_[2:4] or abs(A_[1] - B_[1]) > 0.5 or not 0.3 < abs(A_[0] - B_[0]) < 80: continue
+        REQ_NACH.append((min(A_[0], B_[0]), max(A_[0], B_[0]), CFG["lane_px"] / 2 / math.sin(math.radians(CFG["sw_angle"]))))
 for e in PLAT:
     ps_ = [project(xy(g))[0] for g in e["geometry"]]
     a_, b_ = max(min(ps_), CFG["s_min"]), min(max(ps_), CFG["s_max"])
@@ -10295,7 +10435,7 @@ REQ.extend(PERRON_REQ)                                                  # REGELN
 REQ.extend(SIDE_KREUZ_REQ if "SIDE_KREUZ_REQ" in globals() else [])    # R5b: Platz für Abgang-Schrägen über ein gekreuztes Stück
 for _a, _b, _px in OVR.get("platz", []):      # Override "platz": Mindestbreite zwischen zwei Knoten (Kerzers: Kreuzung)
     if _a in SD and _b in SD: REQ.append((min(SD[_a][0], SD[_b][0]), max(SD[_a][0], SD[_b][0]), _px, 2.0))
-json.dump(dict(req=REQ, s_min=CFG["s_min"], s_max=CFG["s_max"], px_per_m=CFG["px_per_m"], warp_min=CFG.get("warp_min", 0.15), leer_max=CFG.get("leer_max"),
+json.dump(dict(req=REQ, nach=REQ_NACH, s_min=CFG["s_min"], s_max=CFG["s_max"], px_per_m=CFG["px_per_m"], warp_min=CFG.get("warp_min", 0.15), leer_max=CFG.get("leer_max"),
                nodes=sorted({float(SD[n][0]) for sg in segs for n in sg["nodes"]}),
                ereignisse=sorted({float(SD[n][0]) for sg in segs for n in (sg["nodes"][0], sg["nodes"][-1]) if n in SD})),   # leer_max: Segmentgrenzen
           open(CFG["req_file"], "w"))

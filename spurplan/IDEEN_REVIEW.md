@@ -157,8 +157,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **Reste aus RG1 (25.12.2026):** (a) Oensingen: der direkte Weg Solothurn – Balsthal (410 – Gl. 65 – Gl. 45 – 412) bleibt
   dünn, REGELN 1.21 gilt (Daniel 25.12. 21:46: Personenverkehr läuft nicht durch, nur Güterverkehr); siehe «Güterverkehr gegenüber OSM».
   Übriges erledigt (REGELN 1.10, 2.12, 3.2, 4.7).
-- **Reste aus RhB (26.12.2026, Region Vereina bis Samedan und Scuol):** (a) Filisur: winziges Gleis ohne Anschluss hinter der Drehscheibe
-  (OSM 257592662) steht als Punkt neben der Linie nach Davos, gleiche Art wie Wettingen Ost. (b) Prüfung Verkettung V3/S1/S2 kennt einen Halt
+- **Reste aus RhB (26.12.2026, Region Vereina bis Samedan und Scuol):** (a) Filisur erledigt (REGELN 2.16); Samedan: das Gleis hinter
+  der Drehscheibe (OSM 208973097) ist noch nicht angeschlossen, es bräuchte eine eigene Ebene neben dem Depot. (b) Prüfung Verkettung V3/S1/S2 kennt einen Halt
   zwischen zwei Bahnhöfen nicht (Davos Kongress/Eisstadion, Ftan Baraigla). (c) Preda und Davos Wiesen ohne Gleisnummern in OSM («?»).
   (d) Name Davos Frauenkirch steht weit vom Bahnhof, weil der Plan bis zum Anschlussgleis reicht.
   (e) Samedan Depot: der Anschluss der äussersten Gleise kreuzt zwei Abstellgleise, die in OSM daneben liegen (Reihenfolge quer, REGELN 2.5).
@@ -172,6 +172,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   (e) Killwangen: der Pfeil des Gleises Richtung RB Limmattal (oben) zeigt gegen Gl. 6 (Meldung GP). (f) Der Knick der Linie Baden Oberstadt –
   Wettingen über dem Tunnel ist mit 94° spitz (Meldung GW), er hängt an der Lage von Mellingen.
   (g) Killwangen: das Ostportal des Heitersbergtunnels steht seit den Pins Runde 3 rund 30 px neben der berechneten Stelle (Meldung PT1/PT3, ungeeicht).
+- **Reste aus der Abstandskontrolle (26.12.2026, REGELN 1.5 und 2.10):** (a) enge parallele Schrägen unter 6 px frei: Basel (1610/520, 560/412,
+  1370/556, 804/362), Bern (792/146), Solothurn (1525/338); teils gewollt übereinander, einzeln ansehen. (b) Aarau 2805/189: Prellbock mit 3 px Luft, kein Platz.
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)

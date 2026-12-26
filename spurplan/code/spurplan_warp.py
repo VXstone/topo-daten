@@ -44,5 +44,12 @@ bounds = [(min(WMIN * base[i], ziel[i]), None) for i in range(n)] + [(0, None)] 
 res = linprog(c, A_ub=np.array(A), b_ub=np.array(b), bounds=bounds, method="highs")
 print(res.message)
 x = np.r_[0, np.cumsum(res.x[:n])]
+# «nach» (REGELN 1.5, 26.12.2026): Mindestabstände nebeneinander ankommender Schrägen. Wo er fehlt, rückt alles ab der hinteren Weiche nach
+# rechts; als Bedingung im Programm oben würden gleich gute Lösungen kippen und unbeteiligte Weichen wandern (Biel West).
+for a_, b_, wpx in sorted(R.get("nach", []), key=lambda z_: z_[1]):
+    xa_, xb_ = np.interp([a_, b_], ks, x)
+    if wpx - (xb_ - xa_) <= 2.0: continue                    # unter 2 px sieht man nichts, und jede Verschiebung stört andere Stellen (Bern)
+    if np.abs(ks - b_).min() > 0.3: x = np.insert(x, np.searchsorted(ks, b_), xb_); ks = np.insert(ks, np.searchsorted(ks, b_), b_)
+    print("REGELN 1.5 Schrägen nebeneinander: +%.1f px bei s %.0f" % (wpx - (xb_ - xa_), b_)); x[idx(b_):] += wpx - (xb_ - xa_)
 json.dump(dict(s=ks.tolist(), x=x.tolist()), open(PFX + "warp.json", "w"))
 print("Breite linear %.0f px -> entzerrt %.0f px" % (base.sum(), x[-1]))
