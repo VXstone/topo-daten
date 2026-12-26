@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 43 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 6; Sperre SP: 4 (SP1 aarau, SP1 region, SP1 region_ne, SP3 olten)",
- "seit": "8480ca2",
+ "zusammenfassung": "Topologie offen 43 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 1 (SP3 olten)",
+ "seit": "8a8206b",
  "geeicht": [
   "GE",
   "GGk",
@@ -48,13 +48,12 @@
   "region_ne": {
    "offen": 4,
    "ungeeicht": 0,
-   "falsch": 2
+   "falsch": 0
   }
  },
  "abgenommen": {},
  "plan_geaendert": {
-  "region_ne": true,
-  "aarau": true,
+  "aarau": false,
   "basel": false,
   "bern": false,
   "ins": false,
@@ -68,9 +67,10 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
+  "region": false,
   "region_killwangen": false,
   "region_mob": false,
+  "region_ne": false,
   "region_szu": false,
   "region_vereina": false,
   "rothrist": false,
@@ -82,109 +82,12 @@
   "zofingen": false
  },
  "messlatte": [],
- "neu_falsch": [
-  {
-   "schluessel": "region_ne:GE:4256:-3152",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 49 px",
-   "x": 4255.9,
-   "y": -3151.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:GE:4251:-3102",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 49 px",
-   "x": 4250.6,
-   "y": -3102.4,
-   "bahnhof": null
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "region_ne:GE:4183:-3110",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 49 px",
-   "x": 4182.9,
-   "y": -3109.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:GE:4178:-3060",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 49 px",
-   "x": 4177.6,
-   "y": -3060.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:HT7:4186:-3082",
-   "plan": "region_ne",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
-   "x": 4185.6,
-   "y": -3082.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:HT7:4175:-3088",
-   "plan": "region_ne",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
-   "x": 4174.9,
-   "y": -3087.7,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:2797:-2300",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 2797.2,
-   "y": -2299.8,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:HT2:2218:-1958",
-   "plan": "region_ne",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 1346435704 × 1346435703 (in OSM erst über 382 m verbunden)",
-   "x": 2217.9,
-   "y": -1957.7,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP1",
-   "plan": "aarau",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_ne",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
