@@ -2,6 +2,24 @@
  {
   "regel": "T7",
   "art": "Treppe",
+  "x": 544.2,
+  "y": 195.2,
+  "versatz": 48.0,
+  "plan": "davos_platz",
+  "text": "davos_platz: Treppe bei x=544.2, y=195.2"
+ },
+ {
+  "regel": "T7",
+  "art": "Treppe",
+  "x": 581.0,
+  "y": 159.2,
+  "versatz": 20.3,
+  "plan": "davos_platz",
+  "text": "davos_platz: Treppe bei x=581.0, y=159.2"
+ },
+ {
+  "regel": "T7",
+  "art": "Treppe",
   "x": 342.0,
   "y": 146.0,
   "versatz": 31.5,
@@ -11,11 +29,20 @@
  {
   "regel": "T7",
   "art": "Treppe",
-  "x": 297.0,
-  "y": 135.2,
+  "x": 554.8,
+  "y": 146.0,
   "versatz": 20.2,
+  "plan": "preda",
+  "text": "preda: Treppe bei x=554.8, y=146.0"
+ },
+ {
+  "regel": "T7",
+  "art": "Treppe",
+  "x": 296.9,
+  "y": 135.2,
+  "versatz": 20.3,
   "plan": "sagliains_sasslatsch",
-  "text": "sagliains_sasslatsch: Treppe bei x=297.0, y=135.2"
+  "text": "sagliains_sasslatsch: Treppe bei x=296.9, y=135.2"
  },
  {
   "regel": "T7",
@@ -29,50 +56,48 @@
  {
   "regel": "T7",
   "art": "Treppe",
-  "x": 333.9,
-  "y": 122.0,
+  "x": 882.8,
+  "y": 242.0,
+  "versatz": 20.3,
+  "plan": "samedan",
+  "text": "samedan: Treppe bei x=882.8, y=242.0"
+ },
+ {
+  "regel": "T7",
+  "art": "Treppe",
+  "x": 360.1,
+  "y": 198.8,
   "versatz": 20.2,
-  "plan": "vereina_nord",
-  "text": "vereina_nord: Treppe bei x=333.9, y=122.0"
+  "plan": "scuol_tarasp",
+  "text": "scuol_tarasp: Treppe bei x=360.1, y=198.8"
  },
  {
   "regel": "T7",
-  "art": "Ecke",
-  "x": 1132.2,
-  "y": 89.0,
-  "winkel": 46.1,
+  "art": "Treppe",
+  "x": 340.6,
+  "y": 122.0,
+  "versatz": 20.3,
+  "plan": "spinas",
+  "text": "spinas: Treppe bei x=340.6, y=122.0"
+ },
+ {
+  "regel": "T7",
+  "art": "Treppe",
+  "x": -897.6,
+  "y": 1963.3,
+  "versatz": 28.1,
   "neben": false,
   "plan": "Regionalplan",
-  "text": "Regionalplan: Ecke bei x=1132.2, y=89.0"
+  "text": "Regionalplan: Treppe bei x=-897.6, y=1963.3"
  },
  {
   "regel": "T7",
   "art": "Ecke",
-  "x": 1117.0,
-  "y": 64.2,
-  "winkel": -28.5,
+  "x": -544.8,
+  "y": -1800.8,
+  "winkel": -49.9,
   "neben": false,
   "plan": "Regionalplan",
-  "text": "Regionalplan: Ecke bei x=1117.0, y=64.2"
- },
- {
-  "regel": "T7",
-  "art": "Ecke",
-  "x": 1122.9,
-  "y": 54.1,
-  "winkel": -28.9,
-  "neben": true,
-  "plan": "Regionalplan",
-  "text": "Regionalplan: Ecke bei x=1122.9, y=54.1 (Nebengleis)"
- },
- {
-  "regel": "T7",
-  "art": "Ecke",
-  "x": 1126.1,
-  "y": 48.6,
-  "winkel": -28.7,
-  "neben": true,
-  "plan": "Regionalplan",
-  "text": "Regionalplan: Ecke bei x=1126.1, y=48.6 (Nebengleis)"
+  "text": "Regionalplan: Ecke bei x=-544.8, y=-1800.8"
  }
 ]

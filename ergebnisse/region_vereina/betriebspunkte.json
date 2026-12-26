@@ -1,4 +1,21 @@
 {
+ "bever": {
+  "name": "Bever",
+  "id": 85763797,
+  "lat": 46.5495496,
+  "lon": 9.8881843,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2183455650,
+   2183455684
+  ],
+  "weichen": 8,
+  "normalspur": false,
+  "dienst": false
+ },
  "cavadurli": {
   "name": "Cavadürli",
   "id": 265654508,
@@ -32,6 +49,88 @@
   "normalspur": false,
   "dienst": false
  },
+ "davos_frauenkirch": {
+  "name": "Davos Frauenkirch",
+  "id": 265790277,
+  "lat": 46.7667212,
+  "lon": 9.7993629,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   1316583345,
+   4679362848,
+   4679362854
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "davos_glaris": {
+  "name": "Davos Glaris",
+  "id": 265790339,
+  "lat": 46.7453215,
+  "lon": 9.7798394,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   1316582828
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "la_punt_chamues_ch": {
+  "name": "La Punt Chamues-ch",
+  "id": 266199247,
+  "lat": 46.5788653,
+  "lon": 9.9239645,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2197389150
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "s_chanf": {
+  "name": "S-chanf",
+  "id": 266199297,
+  "lat": 46.6119824,
+  "lon": 9.9820457,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2206406745
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "cinuos_chel_brail": {
+  "name": "Cinuos-chel-Brail",
+  "id": 266203328,
+  "lat": 46.637815,
+  "lon": 10.0217064,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2206620930
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
  "susch": {
   "name": "Susch",
   "id": 266207902,
@@ -46,6 +145,94 @@
    2345851642
   ],
   "weichen": 4,
+  "normalspur": false,
+  "dienst": false
+ },
+ "lavin": {
+  "name": "Lavin",
+  "id": 266207958,
+  "lat": 46.7696534,
+  "lon": 10.1110912,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "guarda": {
+  "name": "Guarda",
+  "id": 266208069,
+  "lat": 46.7715125,
+  "lon": 10.1503912,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2345320103
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "ardez": {
+  "name": "Ardez",
+  "id": 266211413,
+  "lat": 46.7735442,
+  "lon": 10.2010116,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2192957114,
+   2192957146
+  ],
+  "weichen": 4,
+  "normalspur": false,
+  "dienst": false
+ },
+ "scuol_tarasp": {
+  "name": "Scuol-Tarasp",
+  "id": 334580415,
+  "lat": 46.7937874,
+  "lon": 10.286768,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   858463604,
+   2182644715,
+   2182644740,
+   2182644745,
+   2182644785,
+   2182644791,
+   2182644812,
+   2182644815
+  ],
+  "weichen": 13,
+  "normalspur": false,
+  "dienst": false
+ },
+ "davos_dorf": {
+  "name": "Davos Dorf",
+  "id": 623883948,
+  "lat": 46.8096654,
+  "lon": 9.841969,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   1316585209,
+   3815063418,
+   9173928008
+  ],
+  "weichen": 5,
   "normalspur": false,
   "dienst": false
  },
@@ -66,12 +253,86 @@
   "normalspur": false,
   "dienst": false
  },
+ "preda": {
+  "name": "Preda",
+  "id": 2627301864,
+  "lat": 46.5882632,
+  "lon": 9.7773533,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2181898023,
+   2181898027,
+   11869482221
+  ],
+  "weichen": 6,
+  "normalspur": false,
+  "dienst": false
+ },
+ "samedan": {
+  "name": "Samedan",
+  "id": 2627301865,
+  "lat": 46.5338121,
+  "lon": 9.8732564,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2192253265,
+   2192253267,
+   2192253273,
+   2192253294,
+   2192253312,
+   2192253315,
+   2192253407,
+   2192253411,
+   2192253560,
+   2192253563,
+   2192253574,
+   2192253576,
+   3137049947,
+   3137049948,
+   3137049949,
+   3137049950,
+   3137049951,
+   7762464940,
+   7762464941,
+   8534138092,
+   8534138094,
+   8534138095,
+   8534138096,
+   8534138097,
+   8534138098,
+   8534138099,
+   11014065554
+  ],
+  "weichen": 37,
+  "normalspur": false,
+  "dienst": false
+ },
+ "spinas": {
+  "name": "Spinas",
+  "id": 2627301866,
+  "lat": 46.5598081,
+  "lon": 9.8452712,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": false
+ },
  "sagliains": {
   "name": "Sagliains",
   "id": 2731339186,
   "lat": 46.7648182,
   "lon": 10.1030516,
-  "radius": 942.9072060912911,
+  "radius": 943.8858603396073,
   "spuren": [
    "1000"
   ],
@@ -88,6 +349,84 @@
   ],
   "titel": "Sagliains · Autoverlad"
  },
+ "zuoz": {
+  "name": "Zuoz",
+  "id": 3080728393,
+  "lat": 46.6000699,
+  "lon": 9.9613346,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2269872443,
+   2269872480
+  ],
+  "weichen": 6,
+  "normalspur": false,
+  "dienst": false
+ },
+ "davos_wiesen": {
+  "name": "Davos Wiesen",
+  "id": 3678623855,
+  "lat": 46.6956627,
+  "lon": 9.7160916,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2347318917
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "davos_platz": {
+  "name": "Davos Platz",
+  "id": 3815047735,
+  "lat": 46.7917679,
+  "lon": 9.8210273,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   1316583498,
+   1316583500,
+   1316583503,
+   1316583567,
+   1316583568,
+   1316583570,
+   1316583606,
+   10007198037,
+   10007198038,
+   10007198039
+  ],
+  "weichen": 16,
+  "normalspur": false,
+  "dienst": false
+ },
+ "zernez": {
+  "name": "Zernez",
+  "id": 3831110959,
+  "lat": 46.6978578,
+  "lon": 10.0900939,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2185146487,
+   2207315183,
+   2207315197,
+   2207315216,
+   2207315220
+  ],
+  "weichen": 9,
+  "normalspur": false,
+  "dienst": false
+ },
  "klosters_dorf": {
   "name": "Klosters Dorf",
   "id": 5370737666,
@@ -102,12 +441,137 @@
   "normalspur": false,
   "dienst": false
  },
+ "davos_wolfgang": {
+  "name": "Davos Wolfgang",
+  "id": 5403117216,
+  "lat": 46.8318035,
+  "lon": 9.8548771,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   1319504431
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "filisur": {
+  "name": "Filisur",
+  "id": 12999393359,
+  "lat": 46.6751461,
+  "lon": 9.682382,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2181854966,
+   2181854980,
+   2181854986,
+   2181854990,
+   2181854992,
+   2181854996,
+   2459793262,
+   2459793265
+  ],
+  "weichen": 11,
+  "normalspur": false,
+  "dienst": false
+ },
+ "davos_monstein": {
+  "name": "Davos Monstein",
+  "id": 265790395,
+  "lat": 46.7159305,
+  "lon": 9.759922,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   6457413523
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "madulain": {
+  "name": "Madulain",
+  "id": 266199255,
+  "lat": 46.5869736,
+  "lon": 9.9383287,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
+ "ftan_baraigla": {
+  "name": "Ftan Baraigla",
+  "id": 266211446,
+  "lat": 46.7877189,
+  "lon": 10.2579252,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
+ "s_chanf_marathon": {
+  "name": "S-chanf Marathon",
+  "id": 984712525,
+  "lat": 46.6197299,
+  "lon": 9.9970092,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
+ "schmitten_gr_landwasserviadukt": {
+  "name": "Schmitten GR Landwasserviadukt",
+  "id": 12549142755,
+  "lat": 46.6802842,
+  "lon": 9.6720991,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": false
+ },
+ "davos_kongress_eisstadion": {
+  "name": "Davos Kongress/Eisstadion",
+  "id": 12635799747,
+  "lat": 46.7993086,
+  "lon": 9.833651,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
  "klosters_selfranga": {
   "name": "Klosters Selfranga",
   "id": 13849975746,
   "lat": 46.856284,
   "lon": 9.8831911,
-  "radius": 796.2413371310041,
+  "radius": 797.07255927947,
   "spuren": [
    "1000"
   ],
@@ -130,7 +594,7 @@
   "id": 13839962935,
   "lat": 46.7618212,
   "lon": 10.0869529,
-  "radius": 479.55595181417044,
+  "radius": 480.20143621044303,
   "spuren": [
    "1000"
   ],
@@ -208,6 +672,118 @@
   ],
   "gleisenden": [],
   "weichen": 1,
+  "normalspur": false,
+  "dienst": true
+ },
+ "preda_nord": {
+  "name": "Preda Nord",
+  "id": 13853519375,
+  "lat": 46.5913206,
+  "lon": 9.7679867,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": true
+ },
+ "filisur_nord": {
+  "name": "Filisur Nord",
+  "id": 13853589203,
+  "lat": 46.6768824,
+  "lon": 9.6761073,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 5,
+  "normalspur": false,
+  "dienst": true
+ },
+ "bergun_bravuogn": {
+  "name": "Bergün/Bravuogn",
+  "id": -1001,
+  "lat": 46.6315,
+  "lon": 9.7466,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   247792562,
+   2191601534,
+   2191601535,
+   2321115817
+  ],
+  "weichen": 5,
+  "normalspur": false,
+  "dienst": true
+ },
+ "anschlussgleis_davos_platz": {
+  "name": "Anschlussgleis Davos Platz",
+  "id": -1002,
+  "lat": 46.7815,
+  "lon": 9.8123,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   1205600742,
+   1205600774
+  ],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": true
+ },
+ "carolina": {
+  "name": "Carolina",
+  "id": 266203375,
+  "lat": 46.6696236,
+  "lon": 10.058595,
+  "radius": 427.7822624672691,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2207121807
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": true
+ },
+ "stugl_stuls": {
+  "name": "Stugl/Stuls",
+  "id": 334665818,
+  "lat": 46.6502867,
+  "lon": 9.7233542,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2224957594
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": true
+ },
+ "muot": {
+  "name": "Muot",
+  "id": 2627264192,
+  "lat": 46.6065608,
+  "lon": 9.7573714,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2323478085
+  ],
+  "weichen": 3,
   "normalspur": false,
   "dienst": true
  }

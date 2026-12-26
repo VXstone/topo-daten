@@ -1,22 +1,94 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-26 21:35 UTC",
- "code_commit": "5e32ce9d2250ec2c79e7b5b3e5ad5b142fd9bfe0",
+ "erzeugt": "2026-12-26 22:45 UTC",
+ "code_commit": "e954db51cdf0d2c1940cf2386c74538387fb4eae",
  "bahnhoefe": {
+  "davos_frauenkirch": {
+   "name": "Davos Frauenkirch",
+   "ok": true,
+   "befunde": "Befunde: {'A': 1}",
+   "optionen": []
+  },
+  "bever": {
+   "name": "Bever",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "cavadurli": {
+   "name": "Cavadürli",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_laret": {
+   "name": "Davos Laret",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "s_chanf": {
+   "name": "S-chanf",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "la_punt_chamues_ch": {
+   "name": "La Punt Chamues-ch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_glaris": {
+   "name": "Davos Glaris",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "cinuos_chel_brail": {
+   "name": "Cinuos-chel-Brail",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "guarda": {
+   "name": "Guarda",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "susch": {
    "name": "Susch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains": {
-   "name": "Sagliains",
+  "ardez": {
+   "name": "Ardez",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "klosters_dorf": {
-   "name": "Klosters Dorf",
+  "lavin": {
+   "name": "Lavin",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "scuol_tarasp": {
+   "name": "Scuol-Tarasp",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_dorf": {
+   "name": "Davos Dorf",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "preda": {
+   "name": "Preda",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -27,20 +99,74 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_sasslatsch": {
-   "name": "Sagliains Sasslatsch",
+  "spinas": {
+   "name": "Spinas",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sasslatsch": {
-   "name": "Sasslatsch",
+  "sagliains": {
+   "name": "Sagliains",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "selfranga_sud": {
-   "name": "Selfranga Süd",
+  "zuoz": {
+   "name": "Zuoz",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "samedan": {
+   "name": "Samedan",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_wiesen": {
+   "name": "Davos Wiesen",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_platz": {
+   "name": "Davos Platz",
+   "ok": true,
+   "befunde": "Befunde: {'F': 1}",
+   "optionen": []
+  },
+  "zernez": {
+   "name": "Zernez",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "klosters_dorf": {
+   "name": "Klosters Dorf",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_wolfgang": {
+   "name": "Davos Wolfgang",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_monstein": {
+   "name": "Davos Monstein",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "schmitten_gr_landwasserviadukt": {
+   "name": "Schmitten GR Landwasserviadukt",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "filisur": {
+   "name": "Filisur",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -51,8 +177,32 @@
    "befunde": "Befunde: {'B': 1, 'D': 1}",
    "optionen": []
   },
+  "sasslatsch": {
+   "name": "Sasslatsch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "sagliains_sasslatsch": {
+   "name": "Sagliains Sasslatsch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "selfranga_sud": {
+   "name": "Selfranga Süd",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "vereina_nord": {
    "name": "Vereina Nord",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -63,8 +213,44 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "preda_nord": {
+   "name": "Preda Nord",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "filisur_nord": {
+   "name": "Filisur Nord",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "anschlussgleis_davos_platz": {
+   "name": "Anschlussgleis Davos Platz",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "carolina": {
+   "name": "Carolina",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "bergun_bravuogn": {
+   "name": "Bergün/Bravuogn",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "stugl_stuls": {
+   "name": "Stugl/Stuls",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "muot": {
+   "name": "Muot",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -73,75 +259,99 @@
  "verkettung": {
   "V1": 0,
   "V2": 0,
-  "V3": 0,
-  "S1": 0,
-  "S2": 2,
+  "V3": 2,
+  "S1": 2,
+  "S2": 4,
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 59,
-  "ergebnis": 43,
-  "drehung": {
-   "Klosters Platz": 0,
-   "Sagliains": 0
-  },
-  "varianten": 20
+  "ausgang": 86,
+  "ergebnis": 86,
+  "drehung": {},
+  "varianten": 26
  },
  "netz_lage": 0,
  "topologie_region": {},
- "topologie_register": "Topologie-Register region_vereina: 36 Weichen, Orte {'plan': 36}, Stellen offen 0 (Counter())",
+ "topologie_register": "Topologie-Register region_vereina: 134 Weichen, Orte {'plan': 134}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 4,
-  "ecken": 4
+  "treppen": 10,
+  "ecken": 1
  },
  "regeln": {
-  "G2": 2,
+  "G1?": 2,
+  "G2": 8,
+  "G4": 1,
+  "G6": 1,
   "G8": 1
  },
- "planrand": 0,
+ "perrons": {
+  "P1": 1
+ },
+ "planrand": 1,
  "lage": {
-  "L3a": 1,
+  "L2": 2,
+  "L3a": 5,
   "L3": 1
  },
  "kennzahlen": {
   "verk_V1": 0,
   "verk_V2": 0,
-  "verk_V3": 0,
-  "verk_S1": 0,
-  "verk_S2": 2,
+  "verk_V3": 2,
+  "verk_S1": 2,
+  "verk_S2": 4,
   "verk_S3": 0,
-  "regel_G2": 2,
+  "perron_P1": 1,
+  "regel_G1?": 2,
+  "regel_G2": 8,
+  "regel_G4": 1,
+  "regel_G6": 1,
   "regel_G8": 1,
-  "ruhe_treppen": 4,
-  "ruhe_ecken": 4,
-  "planrand": 0,
-  "lage_L3a": 1,
+  "ruhe_treppen": 10,
+  "ruhe_ecken": 1,
+  "planrand": 1,
+  "lage_L2": 2,
+  "lage_L3a": 5,
   "lage_L3": 1
  },
- "unruhe": 175,
+ "unruhe": 593,
  "unruhe_teile": {
-  "verk_S2": 100,
-  "regel_G2": 4,
+  "verk_V3": 100,
+  "verk_S1": 100,
+  "verk_S2": 200,
+  "perron_P1": 30,
+  "regel_G1?": 2,
+  "regel_G2": 16,
+  "regel_G4": 10,
+  "regel_G6": 3,
   "regel_G8": 3,
-  "ruhe_treppen": 32,
-  "ruhe_ecken": 16,
+  "ruhe_treppen": 80,
+  "ruhe_ecken": 4,
+  "planrand": 5,
+  "lage_L2": 20,
   "lage_L3": 20
  },
  "vergleich": {
   "status": "schlechter",
   "schlechter": {
-   "ruhe_ecken": 4,
-   "verk_S2": 2
+   "perron_P1": 1,
+   "planrand": 1,
+   "regel_G2": 4,
+   "ruhe_ecken": 1,
+   "ruhe_treppen": 4,
+   "verk_S1": 2,
+   "verk_S2": 4,
+   "verk_V3": 2
   },
-  "besser": {
-   "regel_G2": -2,
-   "ruhe_treppen": -2
-  },
+  "besser": {},
   "topologie_offen": {},
   "neu": {
-   "lage_L3a": 1
+   "regel_G1?": 2,
+   "regel_G4": 1,
+   "regel_G6": 1,
+   "lage_L2": 2,
+   "lage_L3a": 5
   },
-  "unruhe": 175,
-  "unruhe_basis": 79
+  "unruhe": 593,
+  "unruhe_basis": 114
  }
 }

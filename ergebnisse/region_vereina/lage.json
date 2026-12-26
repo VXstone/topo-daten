@@ -12,91 +12,278 @@
   "910": "#9a5b1e",
   "960": "#9a5b1e",
   "915": "#9a5b1e",
-  "914": "#9a5b1e"
+  "914": "#9a5b1e",
+  "940": "#9a5b1e",
+  "959": "#9a5b1e"
  },
  "cfg": {
   "cover_m": 200,
   "merge_station_m": 300,
   "merge_junction_m": 200
  },
+ "Bever": [
+  -816,
+  1839
+ ],
+ "Cavadürli": [
+  -624,
+  -1641
+ ],
+ "Davos Laret": [
+  -779,
+  -1431
+ ],
+ "Davos Frauenkirch": [
+  -1537,
+  -338
+ ],
+ "Davos Glaris": [
+  -1731,
+  -52
+ ],
+ "La Punt Chamues-ch": [
+  -654,
+  1579
+ ],
+ "S-chanf": [
+  -367,
+  1076
+ ],
+ "Cinuos-chel-Brail": [
+  -192,
+  764
+ ],
  "Susch": [
-  805,
-  409
+  481,
+  -383
+ ],
+ "Lavin": [
+  1762,
+  -925
+ ],
+ "Guarda": [
+  2006,
+  -1000
+ ],
+ "Ardez": [
+  2259,
+  -1063
+ ],
+ "Scuol-Tarasp": [
+  2604,
+  -1159
+ ],
+ "Davos Dorf": [
+  -1037,
+  -1042
  ],
  "Klosters Platz": [
-  -700,
-  66
+  -670,
+  -1892
+ ],
+ "Preda": [
+  -1123,
+  1477
+ ],
+ "Samedan": [
+  -979,
+  2225
+ ],
+ "Spinas": [
+  -938,
+  1676
  ],
  "Sagliains": [
-  1303,
-  84
+  1393,
+  -844
+ ],
+ "Zuoz": [
+  -503,
+  1296
+ ],
+ "Davos Wiesen": [
+  -2006,
+  340
+ ],
+ "Davos Platz": [
+  -1206,
+  -788
+ ],
+ "Zernez": [
+  237,
+  31
  ],
  "Klosters Dorf": [
-  -1054,
-  79
+  -983,
+  -2057
+ ],
+ "Davos Wolfgang": [
+  -919,
+  -1250
+ ],
+ "Filisur": [
+  -2063,
+  530
+ ],
+ "Davos Monstein": [
+  -1871,
+  135
+ ],
+ "Schmitten GR Landwasserviadukt": [
+  -2407,
+  186
  ],
  "Klosters Selfranga": [
-  -340,
-  34
+  -332,
+  -1733
  ],
  "Sagliains Sasslatsch": [
-  923,
-  48
+  878,
+  -1019
  ],
  "Sasslatsch": [
-  863,
-  185
+  607,
+  -605
  ],
  "Selfranga Süd": [
-  -42,
-  51
+  -82,
+  -1570
  ],
  "Vereina Nord": [
-  191,
-  61
+  168,
+  -1408
  ],
  "Vereina Süd": [
-  400,
-  61
+  368,
+  -1298
  ],
  "Sagliains Nord": [
-  656,
-  51
+  635,
+  -1156
  ],
- "Abgang 915 #13": [
-  -397,
-  174
+ "Preda Nord": [
+  -1298,
+  1316
  ],
- "Abgang 960 #14": [
-  1665,
-  101
+ "Filisur Nord": [
+  -2244,
+  356
  ],
- "Abgang 960 #15": [
-  731,
-  661
+ "Bergün/Bravuogn": [
+  -1684,
+  926
  ],
- "Abgang 910 #16": [
-  -1369,
-  70
+ "Anschlussgleis Davos Platz": [
+  -1344,
+  -609
+ ],
+ "Carolina": [
+  5,
+  405
+ ],
+ "Stugl/Stuls": [
+  -1865,
+  742
+ ],
+ "Muot": [
+  -1474,
+  1118
+ ],
+ "Abgang 910 #46": [
+  -1251,
+  -2222
+ ],
+ "Abgang 959 #47": [
+  -1114,
+  2567
+ ],
+ "Abgang 940 #48": [
+  -1225,
+  2530
+ ],
+ "Abgang 940 #49": [
+  -2594,
+  12
  ],
  "drehung_auto": {
-  "Susch": -75.0,
-  "Klosters Dorf": -180.0,
-  "Klosters Selfranga": 0.0,
-  "Sasslatsch": 105.0,
-  "Selfranga Süd": 0.0,
-  "Vereina Nord": 0.0,
-  "Vereina Süd": 0.0,
-  "Sagliains Nord": 0.0
+  "Bever": -60.0,
+  "Cavadürli": 124.5,
+  "Davos Laret": -55.5,
+  "Davos Frauenkirch": -55.5,
+  "Davos Glaris": -55.5,
+  "La Punt Chamues-ch": -60.0,
+  "S-chanf": -60.0,
+  "Cinuos-chel-Brail": -60.0,
+  "Susch": -60.0,
+  "Lavin": -15.0,
+  "Guarda": -15.0,
+  "Ardez": -15.0,
+  "Scuol-Tarasp": -15.0,
+  "Davos Dorf": -55.5,
+  "Klosters Platz": 30.0,
+  "Preda": 45.0,
+  "Samedan": -60.0,
+  "Spinas": 45.0,
+  "Sagliains": -15.0,
+  "Zuoz": -60.0,
+  "Davos Wiesen": -55.5,
+  "Davos Platz": -55.5,
+  "Zernez": 120.0,
+  "Klosters Dorf": -150.0,
+  "Davos Wolfgang": -55.5,
+  "Filisur": 45.0,
+  "Davos Monstein": -55.5,
+  "Schmitten GR Landwasserviadukt": 45.0,
+  "Klosters Selfranga": 30.0,
+  "Sagliains Sasslatsch": 30.0,
+  "Sasslatsch": 120.0,
+  "Selfranga Süd": 30.0,
+  "Vereina Nord": 30.0,
+  "Vereina Süd": 30.0,
+  "Sagliains Nord": 30.0,
+  "Preda Nord": 45.0,
+  "Filisur Nord": 45.0,
+  "Bergün/Bravuogn": 42.0,
+  "Anschlussgleis Davos Platz": -55.5,
+  "Carolina": -60.0,
+  "Stugl/Stuls": 45.0,
+  "Muot": 45.0
  },
  "achsen_auto": [
   {
    "knoten": [
-    "Klosters Platz",
-    "Abgang 915"
+    "Bever",
+    "Filisur",
+    "Abgang 940"
    ],
-   "richtung": -145.8,
-   "geo": -145.8,
+   "richtung": -135.0,
+   "geo": -140.6,
+   "fest": null,
+   "eigen": [
+    "Filisur"
+   ]
+  },
+  {
+   "knoten": [
+    "Scuol-Tarasp",
+    "Sagliains",
+    "Sasslatsch"
+   ],
+   "richtung": 165.0,
+   "geo": 165.9,
+   "fest": null,
+   "eigen": [
+    "Sagliains",
+    "Scuol-Tarasp"
+   ]
+  },
+  {
+   "knoten": [
+    "Klosters Platz",
+    "Filisur"
+   ],
+   "richtung": 125.2,
+   "geo": 125.2,
    "fest": null,
    "eigen": []
   },
@@ -107,35 +294,39 @@
     "Sagliains Sasslatsch",
     "Sagliains"
    ],
-   "richtung": 0,
-   "geo": 35.9,
-   "fest": "Klosters Platz",
+   "richtung": 30.0,
+   "geo": 35.8,
+   "fest": null,
    "eigen": [
+    "Klosters Platz",
     "Sagliains Sasslatsch"
    ]
   },
   {
    "knoten": [
-    "Sasslatsch",
-    "Sagliains",
-    "Abgang 960"
+    "Samedan",
+    "Abgang 959"
    ],
-   "richtung": 0,
-   "geo": -26.7,
-   "fest": "Sagliains",
+   "richtung": 103.0,
+   "geo": 103.0,
+   "fest": null,
    "eigen": []
   },
   {
    "knoten": [
-    "Sagliains Sasslatsch",
+    "Abgang 940",
+    "Samedan",
+    "Bever",
     "Sasslatsch",
-    "Abgang 960"
+    "Sagliains Sasslatsch"
    ],
-   "richtung": 105.0,
-   "geo": 102.1,
+   "richtung": -60.0,
+   "geo": -56.8,
    "fest": null,
    "eigen": [
-    "Sasslatsch"
+    "Bever",
+    "Sasslatsch",
+    "Samedan"
    ]
   },
   {
@@ -146,14 +337,8 @@
    "eigen": []
   }
  ],
- "drehung": {
-  "Klosters Platz": 0,
-  "Sagliains": 0
- },
+ "drehung": {},
  "suche": {
-  "drehung": {
-   "Klosters Platz": 0,
-   "Sagliains": 0
-  }
+  "drehung": {}
  }
 }

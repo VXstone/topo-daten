@@ -1,5 +1,191 @@
 {
  "paare": {
+  "bever|la_punt_chamues_ch": {
+   "bever": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "la_punt_chamues_ch": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "bever|samedan": {
+   "bever": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     null
+    ]
+   ],
+   "samedan": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     null
+    ]
+   ]
+  },
+  "bever|spinas": {
+   "bever": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "spinas": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "cavadurli|davos_laret": {
+   "cavadurli": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "davos_laret": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "cavadurli|klosters_platz": {
+   "cavadurli": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "klosters_platz": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "davos_laret|davos_wolfgang": {
+   "davos_laret": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "davos_wolfgang": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "davos_frauenkirch|davos_glaris": {
+   "davos_frauenkirch": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "davos_glaris": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "anschlussgleis_davos_platz|davos_frauenkirch": {
+   "davos_frauenkirch": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "anschlussgleis_davos_platz": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "davos_glaris|davos_monstein": {
+   "davos_glaris": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "davos_monstein": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "s_chanf|zuoz": {
+   "s_chanf": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "zuoz": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "carolina|cinuos_chel_brail": {
+   "cinuos_chel_brail": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "carolina": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
   "sasslatsch|susch": {
    "susch": [
     [
@@ -13,6 +199,104 @@
      "ports",
      true,
      "960"
+    ]
+   ]
+  },
+  "susch|zernez": {
+   "susch": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "zernez": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "lavin|sagliains": {
+   "lavin": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "sagliains": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "guarda|lavin": {
+   "lavin": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "guarda": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "ardez|guarda": {
+   "guarda": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "ardez": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "ardez|scuol_tarasp": {
+   "scuol_tarasp": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "davos_dorf|davos_platz": {
+   "davos_dorf": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "davos_dorf|davos_wolfgang": {
+   "davos_dorf": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "davos_wolfgang": [
+    [
+     "ports",
+     true,
+     "915"
     ]
    ]
   },
@@ -55,6 +339,48 @@
      "ports",
      true,
      null
+    ]
+   ]
+  },
+  "preda|preda_nord": {
+   "preda": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "preda_nord": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "preda|spinas": {
+   "preda": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "spinas": [
+    [
+     "ports",
+     true,
+     "940"
     ]
    ]
   },
@@ -107,6 +433,128 @@
      "ports",
      true,
      "960"
+    ]
+   ]
+  },
+  "davos_wiesen|filisur": {
+   "davos_wiesen": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "filisur": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "davos_monstein|davos_wiesen": {
+   "davos_wiesen": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "davos_monstein": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "anschlussgleis_davos_platz|davos_platz": {
+   "davos_platz": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ],
+   "anschlussgleis_davos_platz": [
+    [
+     "ports",
+     true,
+     "915"
+    ]
+   ]
+  },
+  "carolina|zernez": {
+   "zernez": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ],
+   "carolina": [
+    [
+     "ports",
+     true,
+     "960"
+    ]
+   ]
+  },
+  "filisur|filisur_nord": {
+   "filisur": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "filisur_nord": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "filisur|stugl_stuls": {
+   "filisur": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "stugl_stuls": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "filisur_nord|schmitten_gr_landwasserviadukt": {
+   "schmitten_gr_landwasserviadukt": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "filisur_nord": [
+    [
+     "ports",
+     true,
+     "940"
     ]
    ]
   },
@@ -235,13 +683,95 @@
      "910"
     ]
    ]
+  },
+  "muot|preda_nord": {
+   "preda_nord": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "muot": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "bergun_bravuogn|muot": {
+   "bergun_bravuogn": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "muot": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "bergun_bravuogn|stugl_stuls": {
+   "bergun_bravuogn": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "stugl_stuls": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
   }
  },
  "befunde": [
   {
+   "regel": "V3",
+   "a": "scuol_tarasp",
+   "b": "ardez",
+   "text": "Scuol-Tarasp: 1 Gleis(e) nach Ardez, dort kommt keines zurück"
+  },
+  {
+   "regel": "V3",
+   "a": "davos_dorf",
+   "b": "davos_platz",
+   "text": "Davos Dorf: 1 Gleis(e) nach Davos Platz, dort kommt keines zurück"
+  },
+  {
+   "regel": "S1",
+   "a": "scuol_tarasp",
+   "b": "ftan_baraigla",
+   "text": "Scuol-Tarasp: 0 Streckengleis(e) nach Ftan Baraigla, Strangbild 1"
+  },
+  {
+   "regel": "S1",
+   "a": "davos_dorf",
+   "b": "davos_kongress_eisstadion",
+   "text": "Davos Dorf: 0 Streckengleis(e) nach Davos Kongress/Eisstadion, Strangbild 1"
+  },
+  {
    "regel": "S2",
    "a": "klosters_dorf",
    "text": "Klosters Dorf: Fahrbeziehung Abgang Landquart → Klosters Platz, im Plan fehlt der Abgang nach Abgang Landquart"
+  },
+  {
+   "regel": "S2",
+   "a": "davos_dorf",
+   "text": "Davos Dorf: Fahrbeziehung Davos Kongress/Eisstadion → Davos Wolfgang, im Plan fehlt der Abgang nach Davos Kongress/Eisstadion"
+  },
+  {
+   "regel": "S2",
+   "a": "davos_dorf",
+   "text": "Davos Dorf: Fahrbeziehung Davos Wolfgang → Davos Kongress/Eisstadion, im Plan fehlt der Abgang nach Davos Kongress/Eisstadion"
   },
   {
    "regel": "S2",
