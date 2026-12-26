@@ -1,11 +1,8 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 38 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Sperre SP: 10 (SP1 aarau, SP1 basel, SP1 bern, SP1 region, SP1 region_killwangen, SP1 region_ne, SP1 solothurn, SP2 basel, SP2 bern, SP3 olten)
-SPERRE SP1 aarau Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP1 basel Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP2 basel G0 schlechter als veröffentlicht: GQ 4→5
-SPERRE SP1 bern Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP2 bern G0 schlechter als veröffentlicht: GG 31→32, GQ 0→1
-SPERRE SP1 region Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP1 region_killwangen Plan geändert, nicht in der Liste von Schritt – (keine)
+Urteil AS: NICHT veröffentlichbar – Topologie offen 40 (geeicht) + 15 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 12 ungeeicht, 0 Pins; behoben 1; Sperre SP: 4 (SP1 region_ne, SP2 region_ne, SP3 olten)
 SPERRE SP1 region_ne Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP1 solothurn Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 region_ne G0 schlechter als veröffentlicht: GE 0→1
+SPERRE SP2 region_ne HT schlechter als veröffentlicht: HT6 0→13, HT7 0→1
 SPERRE SP3 olten Handlinien gezeichnet 97→98
+FALSCH region_ne GS  -2759.8 1470.9 Gleise kreuzen sich (88°) ohne DKW, Kreuzung oder Niveautrennung
+FALSCH region_ne GE  626.1 -1248.3 Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px
+FALSCH region_ne HT7  -2759.9 1470.9 Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung
