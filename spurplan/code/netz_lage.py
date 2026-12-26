@@ -2308,6 +2308,9 @@ def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False, schwarz=()):
     sn = abs(float(uu @ no)) or 1.0
     # Lücke bis vor die Flügel, auch bei flacher Querung (Pin 7ahh 25.12.2026, Lengnau): die Ecke der unteren Linie zählt
     half = (hi_ - lo_) / 2 / sn + 3 if tunnel else ((hi_ - lo_) / 2 + 3 + wu / 2 * abs(float(uu @ uo))) / sn; cm = X + no * (lo_ + hi_) / 2
+    # flache Querung (Rückfrage Daniel 26.12.2026 zu 7ahh: «dass das Gleis unter die Brücke führt»): das untere Gleis reicht bis an den Flügel
+    flach = not tunnel and sn < 0.75
+    if flach: half = ((hi_ - lo_) / 2 + 1 + wu / 2 * abs(float(uu @ uo))) / sn + 2
     weiss_ = []
     for l in Lu:      # untere Strecke: Lücke (nur Gleise, die die obere Strecke wirklich kreuzen; Rothrist 20.10.)
         if len(l) < 2 or not any(len(l2_) > 1 and _L2(l).intersects(_L2(l2_)) for l2_ in Lo): continue
@@ -2342,16 +2345,26 @@ def _bruecke(X, Lo, co, wo, Lu, wu, tunnel=False, schwarz=()):
                 e_ = pc + sg_ * uu * half
                 out.append('<path d="M' + "L".join(f"{q_[0]:.1f},{q_[1]:.1f}" for q_ in (e_ + sg_ * uu * 2.1 - nu * 3.8, e_ - nu * 2.5, e_ + nu * 2.5, e_ + sg_ * uu * 2.1 + nu * 3.8)) + '" fill="none" stroke="#8a8a8a" stroke-width="1" data-portal="osm"/>')
         return
-    ln_ = half * abs(float(uu @ uo)) + 6      # Brückenflügel beidseits der oberen Strecke
+    ln_ = ln0_ = half * abs(float(uu @ uo)) + 6      # Brückenflügel beidseits der oberen Strecke
     # flache Querung: Flügel so kurz, dass seine Haken die untere Strecke nicht berühren (Pin 7ahh)
     rest_ = [_L2(l).difference(unary_union([w_.buffer(0.05) for w_ in weiss_])) for l in Lu if len(l) > 1]
     def _frei(ln):
         return all(r_.distance(_L2([X + no * o_ + uo * v_ * ln, X + no * (o_ + sg_ * 4) + uo * v_ * (ln + 3)])) > wu / 2 + 2
                    for sg_, o_ in ((-1, lo_ - 1), (1, hi_ + 1)) for v_ in (-1, 1) for r_ in rest_ if not r_.is_empty)
     ln_ = next((v_ for v_ in np.arange(ln_, 5.9, -0.5) if _frei(v_)), ln_)
+    def _ueber(b0, sg_, v_):      # flache Querung: der Flügel reicht über alle unteren Gleise hinaus, sein Haken liegt neben ihnen
+        ist_ = [_L2(l) for l in Lu if len(l) > 1]; oben_ = [_L2(l) for l in Lo if len(l) > 1]
+        t_ = [float((np.array([g_.x, g_.y]) - b0) @ uo) * v_ for l in ist_ for x_ in [l.intersection(_L2([b0, b0 + uo * v_ * 60]))]
+              for g_ in getattr(x_, "geoms", [x_]) if g_.geom_type == "Point" and not g_.is_empty]
+        for q_ in np.arange(max(max(t_ + [3]) + 3, ln0_), max(t_ + [ln0_]) + 25, 0.5):
+            e_ = b0 + uo * v_ * q_; h_ = _L2([e_, e_ + no * sg_ * 4 + uo * v_ * 3])
+            if all(l.distance(h_) > wu / 2 + 1.5 for l in ist_):
+                return q_ if all(l.distance(_L2([b0, e_])) > wo / 2 + 1.5 and l.distance(h_) > wo / 2 + 1.5 for l in oben_) else ln_
+        return ln_
     for sg_, o_ in ((-1, lo_ - 1), (1, hi_ + 1)):
-        b0 = X + no * o_; a0 = b0 - uo * ln_; a1 = b0 + uo * ln_
+        b0 = X + no * o_; la_, lb_ = (_ueber(b0, sg_, v_) for v_ in (-1, 1)) if flach else (ln_, ln_); a0 = b0 - uo * la_; a1 = b0 + uo * lb_
         path([a0 + no * sg_ * 4 - uo * 3, a0, a1, a1 + no * sg_ * 4 + uo * 3], BK, 1.2)
+        if out[-1].startswith("<path "): out[-1] = out[-1].replace("<path ", '<path data-fluegel="1" ', 1)      # Symbol, kein Gleis (wie bei den anderen Brücken; Prüfungen GE/HT7)
 def _kreuzungen():
     from shapely.geometry import LineString as _L2, Point as _Pt2
     n_br = 0
