@@ -564,6 +564,31 @@ def _s1_schlecht(n_):
         q_ = _s1_q(r_)
         if q_ and 0.3 < abs(q_[0]) <= 3 * TG: k_ += 1          # auch grössere Versätze: sonst gilt ein verdoppelter Versatz als behoben (RG1, Biel – Biel Mett)
     return k_
+def _s1_seite(r_, dv_, kette_):
+    """Die Kette endet an einem seitlichen Abgang (eine Strecke, ein Gleis): die Ecke hinter dem Stummel rückt mit und bleibt 10–80 px
+    vor dem Stummelende auf der Geraden der Kette, es entsteht keine Stufe (26.12.2026, Preda Nord – Preda vor Bever; REGELN 4.5).
+    Reicht der Platz nicht, rückt der Bahnhof mit dem Abgang höchstens 60 px entlang seiner eigenen geraden Strecke.
+    Rückgabe: (Bahnhof, Verschiebung) oder None"""
+    k_, o_ = (r_["a"], r_["b"]) if r_["a"] in kette_ else (r_["b"], r_["a"])
+    ak_, ao_ = (anchor.get((id(r_["first" if n_ == r_["a"] else "last"]), n_)) for n_ in (k_, o_))
+    if not ak_ or not ao_ or not ao_.get("side") or len(ao_["pts"]) != 1 or len(ak_["pts"]) != 1: return None
+    vk_, vo_ = (np.asarray(a_["v"], float) / (np.linalg.norm(a_["v"]) or 1) for a_ in (ak_, ao_))
+    den_ = _cr(vo_, vk_)
+    if abs(den_) < 0.2: return None
+    K_, O_ = pos[k_] + np.asarray(ak_["pts"][0], float) + dv_, pos[o_] + np.asarray(ao_["pts"][0], float)
+    t_ = _cr(K_ - O_, vk_) / den_; h_ = np.zeros(2)
+    if not 10 <= t_ <= 80:
+        rest_ = [x_ for x_ in routes if x_ is not r_ and o_ in (x_["a"], x_["b"])]
+        if len(rest_) != 2 or any(_s1_q(x_) is None for x_ in rest_): return None
+        u_ = np.asarray(anchor[(id(rest_[0]["first" if rest_[0]["a"] == o_ else "last"]), o_)]["v"], float)
+        c_ = _cr(u_, vk_) / den_
+        if abs(c_) < 0.2: return None
+        d_ = (t_ - (15 if t_ < 10 else 75)) / c_
+        frei_ = min(float(np.linalg.norm(pos[x_["b"]] + np.asarray(anchor[(id(x_["last"]), x_["b"])]["off"], float) - pos[x_["a"]] - np.asarray(anchor[(id(x_["first"]), x_["a"])]["off"], float))) for x_ in rest_)
+        if abs(d_) > 60 or frei_ < abs(d_) + 40: return None
+        h_ = u_ * d_; O_ = O_ + h_; t_ = _cr(K_ - O_, vk_) / den_
+    if float((O_ + vo_ * t_ - K_) @ vk_) < 30: return None
+    return o_, h_
 for _ in range(3):
     for _r in routes:
         _qq = _s1_q(_r)
@@ -586,13 +611,26 @@ for _ in range(3):
             _kette += [k_ for r_ in routes for k_, o_ in ((r_["a"], r_["b"]), (r_["b"], r_["a"])) if o_ in _kette and nodes[k_]["kind"] == "exit"]      # Abgänge gehen mit
             _ns = set(_kette) | {(r_["b"] if r_["a"] == k_ else r_["a"]) for k_ in _kette for r_ in routes if k_ in (r_["a"], r_["b"])}
             # mehr als eine halbe Gleisebene nur, wenn die Kette nirgends an einen Knick anschliesst (sonst bekommt der Knick eine Stufe: MOB La Tine – Montbovon)
-            if abs(_q) > 0.5 * TG + 0.05 and any(_s1_q(r_) is None and "exit" not in (nodes[r_["a"]]["kind"], nodes[r_["b"]]["kind"]) for r_ in routes if (r_["a"] in _kette) != (r_["b"] in _kette)): continue
-            _vor = sum(_s1_schlecht(k_) for k_ in _ns); _alt = {k_: pos[k_].copy() for k_ in _kette}
+            if abs(_q) > 0.5 * TG + 0.05 and any(_s1_q(r_) is None and "exit" not in (nodes[r_["a"]]["kind"], nodes[r_["b"]]["kind"]) and not _s1_seite(r_, _sg * _q * _nrm, _kette) for r_ in routes if (r_["a"] in _kette) != (r_["b"] in _kette)): continue
+            _nach = [h_ for r_ in routes if (r_["a"] in _kette) != (r_["b"] in _kette) and _s1_q(r_) is None and (h_ := _s1_seite(r_, _sg * _q * _nrm, _kette))] if abs(_q) > 0.5 * TG + 0.05 else []
+            _ns |= {h_[0] for h_ in _nach}
+            _vor = sum(_s1_schlecht(k_) for k_ in _ns); _alt = {k_: pos[k_].copy() for k_ in _kette + [h_[0] for h_ in _nach]}
             for k_ in _kette: pos[k_] = pos[k_] + _sg * _q * _nrm
+            for k_, h_ in _nach: pos[k_] = pos[k_] + h_
             if sum(_s1_schlecht(k_) for k_ in _ns) < _vor:
                 for k_ in _kette: _S1[k_] = round(_S1.get(k_, 0) + _sg * _q, 1)
                 break
-            for k_ in _kette: pos[k_] = _alt[k_]
+            for k_ in _alt: pos[k_] = _alt[k_]
+# F11c – Ecke hinter einem seitlichen Abgang (26.12.2026, Filisur 915, REGELN 4.5): trifft die Gerade des Nachbarbahnhofs den Abgang nicht
+# 10–80 px hinter seinem Stummelende, rückt der Bahnhof mit dem Abgang höchstens eine Ebene entlang seiner eigenen geraden Strecke (Ring Vereina)
+for _r in routes:
+    for _k, _o in ((_r["a"], _r["b"]), (_r["b"], _r["a"])):
+        _ak, _ao = (anchor.get((id(_r["first" if n_ == _r["a"] else "last"]), n_)) for n_ in (_k, _o))
+        if _k not in pos or _o not in pos or not _ak or not _ao or not _ao.get("side") or _ak.get("side") or len(_ak["pts"]) != 1 or len(_ao["pts"]) != 1: continue
+        _v = np.asarray(_ak["v"], float) / (np.linalg.norm(_ak["v"]) or 1); _d = pos[_o] + np.asarray(_ao["pts"][0], float) - pos[_k] - np.asarray(_ak["pts"][0], float)
+        if math.degrees(math.atan2(abs(_cr(_v, _d)), float(_v @ _d))) > 8: continue          # der Nachbar zeigt nicht auf den Abgang
+        _h = _s1_seite(_r, np.zeros(2), [_k])
+        if _h and 0.3 < np.linalg.norm(_h[1]) <= TG: pos[_o] = pos[_o] + _h[1]; print(f"F11c {nodes[_o]['name']}: {np.linalg.norm(_h[1]):.0f} px längs, Ecke auf der Geraden von {nodes[_k]['name']}")
 # F11b – Bündel docken an (R1b, 11.11.2026, Prüfstand «buendel_versatz»): liegen die Anschlüsse an beiden Enden einer
 # geraden Strecke verschieden verteilt (Lücke zwischen zwei Doppelspuren nur in einem Bahnhof), schiebt sich ein
 # Bahnhof quer so, dass das grösste Teilbündel gerade durchläuft und nur der Rest gemeinsam versetzt (statt alle Paare
@@ -1239,6 +1277,7 @@ def _eigen(n_, e_, p_, v_):
     for q_, x_ in zip(a_.get("pts") or [], a_.get("vk") or []):
         if np.linalg.norm(pos[n_] + q_ - p_) < 0.1: x_ = rotv(np.asarray(x_, float), ROT.get(n_, 0)); return x_ / (np.linalg.norm(x_) or 1)
     return np.asarray(v_, float)
+RAND_ECKE = {}          # Planrand mit einem flachen Knick (REGELN 4.5): Knoten -> Richtung zum Bahnhof
 def route_geom(r):
     na, nb = r["a"], r["b"]; ea, eb = r["first"], r["last"]
     k = max(1, min(6, r["tracks"])); kk = []
@@ -1281,6 +1320,16 @@ def route_geom(r):
         if AUTO:          # automatische Lage: Abzweig/Abgang zeigt gerade auf das andere Ende (keine Haken)
             u = v / (np.linalg.norm(v) or 1)
             _ao = anchor.get((id(eb if n == na else ea), other))
+            if _ao and nodes[n]["kind"] == "exit" and float(np.linalg.norm(_ao["v"])) > 0 and sum(1 for r_ in routes if n in (r_["a"], r_["b"])) == 1:
+                # ein flacher Knick statt drei (REGELN 4.5, 26.12.2026, Samedan – Pontresina): liegt der Planrand weniger als eine halbe Ebene
+                # neben der Rasterrichtung (<= 32°) hinter dem Bahnhof, rückt er auf sie (vorher drei Knicke für 3 px).
+                Pe_ = pos[other] + np.asarray(_ao["off"], float); ve_ = np.asarray(_ao["v"], float) / float(np.linalg.norm(_ao["v"]))
+                for w_ in ([uvec(z_) for z_ in DIRS] if n not in RAND_ECKE and turn(ve_, -u) > 8 else []):          # w_: vom Bahnhof weg
+                    if not 2 < turn(ve_, w_) <= 32: continue
+                    t_, s_ = np.linalg.solve(np.array([ve_, w_]).T, pos[n] - Pe_)
+                    if s_ > 4 * CFG["R"] and 0 <= t_ * abs(_cr(ve_, w_)) < TG / 2:
+                        pos[n] = pos[n] - ve_ * t_; RAND_ECKE[n] = -w_; break
+                if n in RAND_ECKE: u = RAND_ECKE[n]
             if _ao and nodes[n]["kind"] == "junction":          # auf den Anschluss des Bahnhofs, nicht auf seine Mitte (L1, Aarburg)
                 u = pos[other] + np.asarray(_ao["off"], float) - pos[n]; u = u / (np.linalg.norm(u) or 1)
                 # ein Knick statt zwei: die durchgehende Doppelspur läuft auf ihrer Achse weiter, bis sie die Austrittsrichtung des
@@ -1866,6 +1915,14 @@ for r in routes:
                         # hängt in der Luft (Hinweise Region NE 20.10.: Ins, Murten, Auvernier "nicht mehr angebunden")
                         _side = bool(a_.get("side"))
                 if os.environ.get("BOGDBG") and (nodes[na]["name"] == os.environ["BOGDBG"] or nodes[nb]["name"] == os.environ["BOGDBG"]): print("BOG", nodes[na]["name"], nodes[nb]["name"], np.round(pe, 1), None if v_ is None else round(turn(v_, dl_), 1), [np.round(pos[n_] + p_, 1) for n_, e_ in ((na, r["first"]), (nb, r["last"])) for a_ in [anchor.get((id(e_), n_))] if a_ for p_ in a_["pts"] + [a_["off"]]])
+                # Ecke hinter dem Stummel so, dass der Nachbar gerade angefahren wird (REGELN 4.5, Bever – Spinas)
+                _gg = [(pos[n_] + a_["pts"][0], np.asarray(a_["v"], float)) for n_, e_ in ((na, r["first"]), (nb, r["last"])) for a_ in [anchor.get((id(e_), n_))]
+                       if a_ and not a_.get("side") and n_ in pos and len(a_["pts"]) == 1 and len(l) == 2 and np.linalg.norm(pos[n_] + a_["pts"][0] - q_) < 1.5]
+                if _side and v_ is not None and len(g_["lines"]) == 1 and _gg and abs(_cr(v_, _gg[0][1] / (np.linalg.norm(_gg[0][1]) or 1))) > 0.2:
+                    _N, _vn = _gg[0]; _vn = _vn / (np.linalg.norm(_vn) or 1); _t = _cr(_N - pe, _vn) / _cr(v_, _vn)
+                    if 1.5 < turn(_vn, (pe - _N) / np.linalg.norm(pe - _N)) < 12 and 10 <= _t <= 80 and float((pe + v_ * _t - _N) @ _vn) > 30:
+                        _X = pe + v_ * _t; print(f"  REGELN 4.5: {nodes[na]['name']}–{nodes[nb]['name']} Ecke hinter dem Stummel, Nachbar gerade")
+                        l = [pe, _X] + l[1:] if end_ == 0 else l[:-1] + [_X, pe]; continue
                 if v_ is None or not 8 < turn(v_, dl_) < 125: continue
                 inner = pe - v_ * (5 if _side else 9)
                 if _side:          # seitlicher Abgang: erst ein Stück in Stummelrichtung weiter, dann abbiegen; keine Maske (sie deckte
@@ -1890,6 +1947,26 @@ for r in routes:
                 out.append(f'<path d="M{(pe - v_ * 9.5)[0]:.1f},{(pe - v_ * 9.5)[1]:.1f}L{(pe + v_ * 2.5)[0]:.1f},{(pe + v_ * 2.5)[1]:.1f}" stroke="#fff" stroke-width="{w + 2.4:.1f}" fill="none"/>')
                 l = [inner] + l if end_ == 0 else l + [inner]
             g_["lines"][li_] = l
+    # REGELN 4.5 (26.12.2026, Ring Vereina: Davos Wiesen – Filisur, Spinas – Bever): biegt die Strecke an einem Ende ohnehin ab, liegt
+    # die Ecke auf der Geraden des Bahnhofs am anderen Ende; sonst knickte sie dort nochmals um 2–8° (die Lage kannte den Ort der Ecke nicht)
+    for li_, l in enumerate(g_["lines"]):
+        l = [np.asarray(p_, float) for p_ in l]
+        for end_ in (0, -1):
+            L_ = l if end_ == 0 else l[::-1]
+            if len(L_) < 3 or min(np.linalg.norm(L_[-2] - L_[-3]), np.linalg.norm(L_[-1] - L_[-2])) < 1: continue
+            n_, e_ = (nb, r["last"]) if end_ == 0 else (na, r["first"]); B_, C_, N_ = L_[-3:]
+            a_ = anchor.get((id(e_), n_))
+            if not a_ or a_.get("side") or n_ not in pos or not any(np.linalg.norm(pos[n_] + p_ - N_) < 1.5 for p_ in a_["pts"]): continue
+            v_ = np.asarray(a_["v"], float); v_ = v_ / (np.linalg.norm(v_) or 1); m_ = (C_ - B_) / np.linalg.norm(C_ - B_)
+            w_, den_ = turn(v_, (C_ - N_) / np.linalg.norm(C_ - N_)), _cr(m_, v_)
+            if not 2 < w_ < 8 or abs(den_) < 0.2: continue          # unter 2° sieht man den Knick nicht
+            t_ = _cr(N_ - B_, v_) / den_; X_ = B_ + m_ * t_
+            if t_ > 80 or float((X_ - N_) @ v_) < 30: continue
+            if t_ >= 5: L_ = L_[:-2] + [X_, N_]
+            else: continue
+            print(f"  REGELN 4.5: {nodes[na]['name']}–{nodes[nb]['name']} Ecke auf der Geraden von {nodes[n_]['name']} (vorher {w_:.1f}° daneben)")
+            l = L_ if end_ == 0 else L_[::-1]
+        g_["lines"][li_] = l
     # R5 (2.12.2026, Rothrist–Born, REGELN 2.7): ein Gleis, das aus einem seitlichen Abgang kommt, läuft in Stummelrichtung
     # gerade weiter bis zum ersten echten Knick der Strecke. Vorher setzte die Strecke mit ihrem eigenen Querabstand (1 Ebene)
     # an, der Stummel des Bahnhofplans hat aber den Abstand seiner Weichen: kleiner Versatz (2–3 px, «Knubbel») am Stummelende.

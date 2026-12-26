@@ -341,6 +341,12 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50)
+Konfig `regionen/vereina` erweitert (Linien 915, 940, 959, 960; Perimeter REGELN 4.10). Der Ring Klosters – Davos – Filisur – Bever – Sagliains schliesst sich, Bever wie OSM.
+Neue Regeln: REGELN 1.27 (`_gerader`), 4.5 (a–d). Olten, Neuchâtel, SZU, Killwangen rechnen im Regionalplan byte-gleich.
+Betriebspunkte ohne OSM-Knoten (REGELN 3.4): Bergün/Bravuogn; «Anschlussgleis Davos Platz» ist ein beschreibender Name von Claude, kein SBB-Name.
+V3/S1/S2 bei Davos Dorf und Scuol-Tarasp sind Fehlalarm (Halt dazwischen), P1 Davos Dorf auch (Perron der Bushaltestelle). Reste: IDEEN_REVIEW «Reste aus RhB».
+
 ### 26.12.2026 – Biel: neun Pins, Gleisdreieck bis Brügg, Meterspur (Freigabe Daniel 26.12. 09:40, Seite v249, main 31772664, ergebnisse 8480ca2)
 Pins 3i05, 3xwr, 6iz2, 7ahh, 9rx8, r20m, s8tm, zcmv «behoben». Regeln: REGELN 1.10, 1.13, 1.14, 1.17, 1.21, 2.5, 3.6, 4.7.
 Meterspur Biel, Oensingen, Niederbipp (REGELN 2.12), Brügg im Plan Neuchâtel (REGELN 4.10). Bis Ins: nur Idee.

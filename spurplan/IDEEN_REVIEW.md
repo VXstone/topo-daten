@@ -159,6 +159,10 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Übriges erledigt (REGELN 1.10, 2.12, 3.2, 4.7).
 - **Meterspur Biel – Ins durchzeichnen (Idee Daniel 25.12.2026 22:07, «irgendwann»):** die Linie nach Ins (asm) endet in Biel als Pfeil
   (REGELN 2.12); später als Strecke bis Ins mit ihren Halten. Noch kein Auftrag.
+- **Reste aus RhB (26.12.2026, Region Vereina bis Samedan und Scuol):** (a) Filisur: winziges Gleis ohne Anschluss hinter der Drehscheibe
+  (OSM 257592662) steht als Punkt neben der Linie nach Davos, gleiche Art wie Wettingen Ost. (b) Prüfung Verkettung V3/S1/S2 kennt einen Halt
+  zwischen zwei Bahnhöfen nicht (Davos Kongress/Eisstadion, Ftan Baraigla). (c) Preda und Davos Wiesen ohne Gleisnummern in OSM («?»).
+  (d) Name Davos Frauenkirch steht weit vom Bahnhof, weil der Plan bis zum Anschlussgleis reicht.
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
   114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».

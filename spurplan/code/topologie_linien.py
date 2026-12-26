@@ -201,6 +201,36 @@ def _durchgehend(ln, r, s_, pt):
     return ln, s_
 
 
+def _gerader(r, pt, nah):
+    """Knickt die Linie r am Bahnhof (> 60°) und eine andere verbundene Linie läuft dort gerade durch (≤ 30°), folgt die Achse der
+    geraden (REGELN 1.27, 26.12.2026, Bever: die Engadinerlinie 960 endet im Bahnhof und führt gerade nach Samedan weiter, die
+    Albulalinie 940 biegt am Kopf um 90° ab und ist der seitliche Abgang). Gemessen über Sehnen von 700 m beidseits.
+    Endet die gerade Linie im Bahnhof (≤ 800 m), läuft die Achse dort auf r weiter."""
+    def knick(l_):
+        s0 = l_.project(pt)
+        if s0 < 700 or l_.length - s0 < 700: return None
+        a, m, b = (l_.interpolate(s0 + d_) for d_ in (-700, 0, 700))
+        w = math.degrees(math.atan2(b.y - m.y, b.x - m.x) - math.atan2(m.y - a.y, m.x - a.x))
+        return abs((w + 180) % 360 - 180)
+    k0 = knick(SP[r])
+    if k0 is None or k0 <= 60: return None
+    kand = []
+    for r2 in nah:
+        if r2 == r: continue
+        l2 = SP[r2]; fas = [l2]
+        for e2_ende in (False, True):                            # Fortsetzung auf r, in beiden Richtungen probieren
+            e = Point(l2.coords[-1 if e2_ende else 0])
+            if e.distance(pt) > 800 or e.distance(SP[r]) > 20: continue
+            c2 = list(l2.coords) if e2_ende else list(l2.coords)[::-1]; q = SP[r].project(e)
+            for t in (substring(SP[r], q, SP[r].length), substring(SP[r], q, 0)):
+                if t.length > 100: fas.append(LineString(c2 + [p_ for p_ in t.coords if math.dist(p_, c2[-1]) > 25]))
+        kand += [(k_, r2, l_) for l_ in fas if (k_ := knick(l_)) is not None and k_ <= 30]
+    if not kand: return None
+    k_, r2, l_ = min(kand, key=lambda t: t[0])
+    print(f"Achse gerade durch: {n['name']} {r2} ({k_:.0f}°) statt {r} ({k0:.0f}°)")
+    return r2, l_
+
+
 GX = nx.Graph()                                                       # alle Gleise samt Weichenverbindungen
 for w in D:
     if w["type"] == "way" and w["tags"].get("railway") == "rail":
@@ -222,8 +252,11 @@ for n in nodes:
         q_ = [max(s0_ - 800, 30), min(s0_ + 800, l_.length - 30)]      # höchstens bis zum Datenrand, mindestens 300 m vom Bahnhof
         return all(abs(x_ - s0_) >= 300 and tracks_at(l_, x_, ref=r_) >= 2 for x_ in q_)
     r = K.get("achse_linie", {}).get(n["name"]) or min(_nah or SP, key=lambda r_: (not _mehrgleisig(r_) if len(_nah) > 1 else 0, SP[r_].distance(pt)))
-    ln = SP[r]; s_ = ln.project(pt)
-    ln, s_ = _durchgehend(ln, r, s_, pt)
+    _ger = None if n["name"] in K.get("achse_linie", {}) else _gerader(r, pt, _nah)
+    if _ger: r, ln = _ger; s_ = ln.project(pt)
+    else:
+        ln = SP[r]; s_ = ln.project(pt)
+        ln, s_ = _durchgehend(ln, r, s_, pt)
     sub = substring(ln, max(s_ - 3000, 0), min(s_ + 3000, ln.length))
     # Achse der mehrgleisigen Linie neben einer anderen: nur an deren Gleise anschmiegen (spurplan_schema Regel 26)
     # (auch wenn die andere Linie erst am Bahnhofskopf abzweigt und dort ≥ 100 m dicht daneben läuft: Mägenwil West, 646)

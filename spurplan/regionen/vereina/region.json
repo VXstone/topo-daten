@@ -1,28 +1,29 @@
 {
  "_zweck": "Region Vereina (29.10.2026, Test D. Eckenstein): RhB Meterspur Klosters Dorf – Klosters Platz – Vereinatunnel – Sagliains und Sagliains – Susch, mit Autoverlad Selfranga/Sagliains. Linien nach Landquart, Davos, Zernez und Scuol nur angedeutet. Refs (Lauf 1): 910 Landquart–Klosters–Vereinatunnel, 960 Engadin, 915 Klosters–Davos (nur Ast), 914 Sasslatsch–Susch (Tunnelast Vereina). 19.12.2026 (Daniel): Klosters Dorf aufgenommen (bbox Nord 46.876 → 46.893) für die Doppelspur Klosters.",
- "titel": "Region Vereina (Klosters Dorf – Sagliains – Susch)",
+ "titel": "Region Vereina (Klosters – Davos – Filisur – Bever – Samedan – Scuol)",
  "bbox": [
-  46.735,
-  9.865,
+  46.52,
+  9.64,
   46.893,
-  10.107
+  10.34
  ],
  "linien": [
   "910",
   "914",
+  "915",
+  "940",
+  "959",
   "960"
  ],
  "betreiber": [
   "RhB",
   "Rhätische Bahn"
  ],
- "aeste": {
-  "Klosters Platz": 600
- },
  "radius": 700,
  "radius_je": {
   "Klosters Platz": 900,
-  "Sagliains": 900
+  "Sagliains": 900,
+  "Bergün/Bravuogn": 700
  },
  "name": "vereina_region",
  "override_standard": {
@@ -37,33 +38,65 @@
      46.9673,
      9.5547
     ],
-    "Davos": [
-     46.809,
-     9.838
+    "Thusis": [
+     46.6993,
+     9.4397
     ],
-    "Zernez": [
-     46.699,
-     10.092
+    "St. Moritz": [
+     46.498,
+     9.8459
     ],
-    "Scuol": [
-     46.796,
-     10.297
-    ],
-    "Klosters Platz": [
-     46.8693,
-     9.8812
+    "Pontresina": [
+     46.4907,
+     9.8964
     ],
     "Sagliains": [
      46.769,
      10.099
     ],
-    "Susch": [
-     46.748,
-     10.079
+    "Bergün/Bravuogn": [
+     46.6315,
+     9.7466
+    ],
+    "Klosters Platz": [
+     46.8694,
+     9.881
     ],
     "Klosters Dorf": [
      46.8836,
      9.8752
+    ],
+    "Davos Dorf": [
+     46.8097,
+     9.842
+    ],
+    "Davos Platz": [
+     46.7918,
+     9.821
+    ],
+    "Filisur": [
+     46.6751,
+     9.6824
+    ],
+    "Bever": [
+     46.5495,
+     9.8882
+    ],
+    "Samedan": [
+     46.5338,
+     9.8733
+    ],
+    "Zernez": [
+     46.6979,
+     10.0901
+    ],
+    "Susch": [
+     46.752,
+     10.0794
+    ],
+    "Scuol-Tarasp": [
+     46.7938,
+     10.2868
     ]
    }
   }
@@ -81,12 +114,90 @@
    "910": "#9a5b1e",
    "960": "#9a5b1e",
    "915": "#9a5b1e",
-   "914": "#9a5b1e"
+   "914": "#9a5b1e",
+   "940": "#9a5b1e",
+   "959": "#9a5b1e"
   },
   "cfg": {
    "cover_m": 200,
    "merge_station_m": 300,
    "merge_junction_m": 200
   }
+ },
+ "perimeter": [
+  [
+   46.8935,
+   9.862
+  ],
+  [
+   46.88,
+   9.862
+  ],
+  [
+   46.8775,
+   9.85
+  ],
+  [
+   46.865,
+   9.8
+  ],
+  [
+   46.7,
+   9.7
+  ],
+  [
+   46.69,
+   9.664
+  ],
+  [
+   46.66,
+   9.664
+  ],
+  [
+   46.6,
+   9.7
+  ],
+  [
+   46.527,
+   9.8
+  ],
+  [
+   46.527,
+   9.8705
+  ],
+  [
+   46.53,
+   9.8708
+  ],
+  [
+   46.53,
+   9.95
+  ],
+  [
+   46.75,
+   10.335
+  ],
+  [
+   46.82,
+   10.335
+  ],
+  [
+   46.82,
+   10.0
+  ],
+  [
+   46.8935,
+   9.95
+  ]
+ ],
+ "betriebspunkte": {
+  "Bergün/Bravuogn": [
+   46.6315,
+   9.7466
+  ],
+  "Anschlussgleis Davos Platz": [
+   46.7815,
+   9.8123
+  ]
  }
 }
