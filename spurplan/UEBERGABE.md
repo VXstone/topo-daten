@@ -343,6 +343,7 @@ Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der 
 
 ### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50)
 Konfig `regionen/vereina` erweitert (Linien 915, 940, 959, 960; Perimeter REGELN 4.10). Der Ring Klosters – Davos – Filisur – Bever – Sagliains schliesst sich, Bever wie OSM.
+Cinuos-chel (Daniel 26.12. 22:29): ein Gleis zu viel wegen eines doppelten OSM-Punkts hinter der Weiche 12, behoben (REGELN 2.1), wirkt bei 210 Bahnhöfen nur dort. Samedan breit: IDEEN_REVIEW (f).
 Neue Regeln: REGELN 1.27 (`_gerader`), 2.4 (zwei Ketten durch eine Kreuzung, wirkt nur in Samedan), 4.5 (a–d). Olten, SZU, Killwangen, MOB rechnen im Regionalplan byte-gleich; Neuchâtel nur Biel – Nidau (kleiner Knick weg, 4.5 c).
 Betriebspunkte ohne OSM-Knoten (REGELN 3.4): Bergün/Bravuogn; «Anschlussgleis Davos Platz» ist ein beschreibender Name von Claude, kein SBB-Name.
 V3/S1/S2 bei Davos Dorf und Scuol-Tarasp sind Fehlalarm (Halt dazwischen), P1 Davos Dorf auch (Perron der Bushaltestelle). Reste: IDEEN_REVIEW «Reste aus RhB».

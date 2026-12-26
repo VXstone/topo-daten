@@ -68,6 +68,31 @@ if "elements" not in RAW:
 else:
     key = ARGS.station or ARGS.src.split(".")[0]
 D = RAW["elements"]
+def _doppelt_verknuepft(D):
+    """REGELN 2.1 (26.12.2026, Cinuos-chel-Brail, Hinweis Daniel «arg viele Gleise»): zwei Gleise teilen kurz hinter der Weiche (< 20 m) noch
+    einen Punkt und liegen dazwischen aufeinander. Das ist eine Weiche, kein Gleis mit Weichen an beiden Enden: der zweite gemeinsame
+    Punkt gehört nur dem Gleis, das dort nicht abzweigt."""
+    W = [e for e in D if e["type"] == "way" and (e.get("tags") or {}).get("railway") == "rail" and len(e.get("nodes", [])) == len(e.get("geometry", ()))]
+    m = lambda p, q: ((p["lat"] - q["lat"]) * 111200, (p["lon"] - q["lon"]) * 111320 * 0.683)
+    an = {}
+    for w in W:
+        for n in set(w["nodes"]): an.setdefault(n, []).append(w)
+    for v in W:
+        if not v["tags"].get("service"): continue          # das Streckengleis behält den Punkt
+        for s_, r_ in ((0, 1), (-1, -1)):
+            S = v["nodes"][s_]
+            for j in range(1, len(v["nodes"]) - 1):
+                k = j if r_ == 1 else len(v["nodes"]) - 1 - j
+                n, (dx, dy) = v["nodes"][k], m(v["geometry"][k], v["geometry"][s_])
+                L = (dx * dx + dy * dy) ** 0.5
+                if L > 20: break
+                w = next((w for w in an.get(n, ()) if w is not v and S in w["nodes"] and w["nodes"].count(n) == 1), None)
+                if w is None or L < 0.1 or len(an[n]) != 2: continue
+                zw = v["geometry"][min(k, s_ % len(v["nodes"])) + 1:max(k, s_ % len(v["nodes"]))]
+                if any(abs(m(g, v["geometry"][s_])[0] * dy - m(g, v["geometry"][s_])[1] * dx) / L > 1.5 for g in zw): continue
+                v["nodes"], v["geometry"] = v["nodes"][:k] + v["nodes"][k + 1:], v["geometry"][:k] + v["geometry"][k + 1:]
+                break
+_doppelt_verknuepft(D)
 STN = [e for e in D if e["type"] == "node" and e.get("tags", {}).get("railway") == "station"
        and e["tags"].get("public_transport") in (None, "station")]
 CFG["out"] = ARGS.out or f"{key}_spurplan.svg"
