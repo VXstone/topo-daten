@@ -341,7 +341,7 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 25.12.2026 – Pins Runde 3 (in Arbeit, noch nicht auf der Seite)
+### 26.12.2026 – Pins Runde 3 (Freigabe Daniel 26.12. 09:40, Seite v248, main 182c3b38, ergebnisse 2309d03)
 Pins g8tc, w5d1, 4jy2, p1wq, 2nht, gnmh, czbp, 227n, i06s. Regeln dazu: REGELN 1.4, 1.17, 2.5, 2.13. Skizzen: Ordner pins_runde3.
 Von 166 Bahnhöfen ändern sich nur Baden, Turgi, Killwangen-Spreitenbach, Zweisimmen, Konolfingen, Aarau, Glion und Sagliains (wenige Pixel).
 Grundprüfung GE kennt den Rand der Schiebebühne (REGELN 2.13, `data-buehne`).
