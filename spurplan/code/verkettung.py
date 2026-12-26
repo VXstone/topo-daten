@@ -155,7 +155,9 @@ for k, p in PL.items():
                 z_, i_ = ziel_strang(k, it)
                 if i_ is not None: it["ziel"], it["strang"] = (z_ if z_ in BP else None), i_
             if it["strang"] is None:
-                it["ziel"] = ziel(k, it)
+                # Pfeil vor einem grossen Gleisfeld (REGELN 1.14/3.6): zeigt in die Anlage, nicht zum Nachbarn, auch wenn sie dort wieder
+                # herauskommt (Depot Biel, 26.12.2026)
+                it["ziel"] = None if it.get("feld") else ziel(k, it)
                 if art == "pfeile": it["_spur"] = SPUR[k] if it["ziel"] else ()
                 # Abgang auf einem Gleis im Bahnhof, das erst nach einer weiteren Weiche in den Strang übergeht (Autoverlad
                 # 910 West): Strang zwischen den beiden Betriebspunkten, dessen eigenes Ende am nächsten liegt

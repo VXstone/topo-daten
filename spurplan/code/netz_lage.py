@@ -3276,9 +3276,28 @@ if L0.get("abgang_frei_pfeil", CFG.get("abgang_frei_pfeil", True)):
                 anc = "start" if v_[0] > 0.3 else ("end" if v_[0] < -0.3 else "middle")
                 dy_ = -5 if abs(v_[1]) < 0.7 else (-22 if v_[1] < 0 else 14)
             _fc = BK if _gu else (_spur_col(_CUR[0]) or G)
+            # REGELN 4.13 (26.12.2026, «Biel RB» lag auf der 410): läge die Beschriftung auf einer Strecke, rückt sie quer zum Gleis ins
+            # Freie, und das Gleis bekommt eine eigene Pfeilspitze
+            _tx = [t_ for t_ in (f"Linie {p_['ref']}" if p_.get("ref") else "", p_.get("town") or "") if t_]
+            _bw = max([len(t_) for t_ in _tx] + [1]) * 6.8 + 16
+            _fremd = [_LSg(pl_) for pl_ in POLYS if len(pl_) > 1 and not all(np.allclose(u_, w_) for u_, w_ in zip(pl_, [q0, q1]))]
+            def _belegt(l_, an_):
+                x0_ = l_[0] - (0 if an_ == "start" else _bw if an_ == "end" else _bw / 2)
+                k_ = _LSg([(x0_ - 3, l_[1] + dy_ + (-14 if p_.get("ref") else 2)), (x0_ + _bw + 3, l_[1] + dy_ + 20)]).envelope
+                return any(k_.intersects(z_) for z_ in _fremd)
+            if _belegt(lab_, anc):
+                _nq = np.array([-v_[1], v_[0]]); _nq = _nq if _nq[1] < 0 else -_nq; _wahl = []         # _nq zeigt nach oben
+                for m_, an_ in ((1, "end" if _nq[0] < 0 else "start"), (-1, "start" if _nq[0] < 0 else "end")):
+                    k_ = next((k_ for k_ in range(6, 91, 6) if not _belegt(q1 + _nq * k_ * m_, an_)), None)
+                    if k_: _wahl.append((sum(z_.intersects(_LSg([q1, q1 + _nq * k_ * m_])) for z_ in _fremd), k_, tuple(q1 + _nq * k_ * m_), an_))
+                _fr = None
+                if _wahl: _, _, _fr, anc = min(_wahl); _fr = np.array(_fr)          # die Seite mit weniger Gleisen dazwischen
+                if _fr is not None:
+                    lab_ = _fr; _sp = q1 + v_ * 5; _qr = _nq * 2.2
+                    out.append('<path d="M' + "L".join(f"{x_[0]:.1f},{x_[1]:.1f}" for x_ in (_sp, q1 + _qr, q1 - _qr)) + f'Z" fill="{_fc}"/>')
             if p_.get("ref"): text(lab_[0], lab_[1] + dy_, f"Linie {p_['ref']}", 13, anc, color=_fc)
             town_ = p_.get("town") or ""
-            if town_: text(lab_[0], lab_[1] + dy_ + 16, (f"{arrow} {town_}" if anc == "end" else f"{town_} {arrow}"), 13, anc, color=_fc)
+            if town_: text(lab_[0], lab_[1] + dy_ + 16, (f"{arrow} {town_}" if arrow == "←" else f"{town_} {arrow}"), 13, anc, color=_fc)
             print(f"  {nodes[n_]['name']}: freier Abgang {p_.get('ref')} ({town_}) mit Pfeil gezeichnet")
         _CUR[0] = None
 # Regel «Schwarz hinter grün» (Hinweis Region Olten 19.10.): schwarze Linien (Spurwechsel, Nebengleise, Klammern) unter die grünen

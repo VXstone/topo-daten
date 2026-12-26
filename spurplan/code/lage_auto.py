@@ -516,6 +516,12 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         b_ = anc(k, nb) if nb in inner else None
         if len(rf_) != len(a_["pts"]) or b_ is None: return port(n, k)
         kand = [r_ for r_ in set(rf_) if r_ and rf_.count(r_) == 1 and r_ in (b_.get("refs") or [])]
+        # REGELN 4.5 (26.12.2026, Biel Ost – Mett: die 410 machte wegen der 265 einen Versatz): eine Linie, die im Nachbarn endet oder dort in eine andere mündet (265 in Biel Mett), führt nicht, wenn eine andere durchläuft:
+        # dann liegen die Gleise der durchlaufenden Linie auf der Achse
+        nr_ = {x for k2_ in inc[nb] if k2_ != k and anc(k2_, nb) for x in anc(k2_, nb).get("refs") or []}
+        durch_ = [i_ for i_, r_ in enumerate(rf_) if r_ and r_ in nr_ and r_ in (b_.get("refs") or [])]
+        if len(kand) == 1 and kand[0] not in nr_ and durch_:
+            return rotv(np.mean([np.array(a_["pts"][i_], float) for i_ in durch_], axis=0), rot.get(n, 0))
         if len(kand) != 1: return port(n, k)
         return rotv(np.array(a_["pts"][rf_.index(kand[0])], float), rot.get(n, 0))
     # Kette rechtwinklig zur Austrittsrichtung (L1 24.12.2026, Olten – Olten Hammer: Olten steht senkrecht, die Linie 410 geht
