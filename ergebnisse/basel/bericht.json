@@ -167,12 +167,6 @@
   },
   {
    "regel": "A1",
-   "x": 466.8,
-   "y": 573.3,
-   "text": "zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 9.6 px)"
-  },
-  {
-   "regel": "A1",
    "x": 1624.3,
    "y": 544.2,
    "text": "zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)"
@@ -182,6 +176,12 @@
    "x": 1110.2,
    "y": 399.3,
    "text": "zwei Gleise nur 12.2 px auseinander über 22 px (Grenze 20 px)"
+  },
+  {
+   "regel": "A1",
+   "x": 466.8,
+   "y": 573.3,
+   "text": "zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 20 px)"
   }
  ],
  "ruhe": [
@@ -215,6 +215,15 @@
   {
    "regel": "T7",
    "art": "Treppe",
+   "x": 1357.6,
+   "y": 634.4,
+   "versatz": 48.0,
+   "plan": "basel",
+   "text": "basel: Treppe bei x=1357.6, y=634.4"
+  },
+  {
+   "regel": "T7",
+   "art": "Treppe",
    "x": 1384.0,
    "y": 555.8,
    "versatz": 76.9,
@@ -237,9 +246,9 @@
   "netz_W2": 3,
   "netz_F7": 1,
   "netz_A1": 4,
-  "boegen_pax": 75,
+  "boegen_pax": 81,
   "boegen_alle": 195,
-  "ruhe_treppen": 4,
+  "ruhe_treppen": 5,
   "ruhe_ecken": 0,
   "randabstand": 0
  },

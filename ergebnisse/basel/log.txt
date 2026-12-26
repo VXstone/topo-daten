@@ -142,9 +142,11 @@ Verbindungsprüfung basel: 0 Perrongleise, 9 Abgänge (Personenverkehr)
   Abgang 500 Sissach (side y381 x2080): ABWEICHUNG
         zu viel im Plan: 500 Sissach (side y373 x2084)
 → 7 Abweichungen
-Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 7
+Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 9
    x410 y658  37°
+   x424 y610  36°
    x424 y634  37°
+   x438 y610  58°
    x1043 y477  60°
    x1079 y357  60°
    x1804 y405  36°
@@ -165,6 +167,6 @@ Netzprüfung basel: {'A1': 4, 'D11': 7, 'F7': 1, 'T10': 1, 'W2': 3}; Durchfahrgl
   W2   x=1714.1 y=427.2  Gleisstück unter 138° (nur 0° und 60° erlaubt)
   F7   x=1701.8 y=424.8  Zwischengerade 48 px im Spurwechsel ohne Perron und Nummer (eine Diagonale)
   A1   x=798.6 y=371.6  zwei Gleise nur 5.9 px auseinander über 445 px (Grenze 9.6 px)
-  A1   x=466.8 y=573.3  zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 9.6 px)
   A1   x=1624.3 y=544.2  zwei Gleise nur 1.7 px auseinander über 139 px (Grenze 9.6 px)
   A1   x=1110.2 y=399.3  zwei Gleise nur 12.2 px auseinander über 22 px (Grenze 20 px)
+  A1   x=466.8 y=573.3  zwei Gleise nur 6.2 px auseinander über 72 px (Grenze 20 px)
