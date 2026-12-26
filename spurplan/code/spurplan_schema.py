@@ -5959,6 +5959,7 @@ if RU.get("r44", False):
 # Ebenen durch eine oder mehrere DKW, wird die ganze Kette eine gerade 60°-Linie durch die mittlere DKW. Die DKW-Symbole
 # sitzen dort, wo die Linie die Ebene der DKW schneidet. Keine kurzen Geraden mehr auf den gekreuzten Gleisen.
 R45_DKW = {}
+R45_NEU = {}        # Linie der Kette -> ihre Teilstücke je Farbe
 R45_ENDE = {}       # DKW am Kettenende mit Streckenabgang dahinter -> (x, y, sx, sy): Abgang läuft auf der Geraden weiter (S2)
 _GABEL = []
 ALS_DKW = {int(n) for n in OVR.get("als_dkw", [])}   # Override: Knoten wie DKW zeichnen (Rothrist: zwei Weichen = DKW nach Ortskenntnis)
@@ -6016,7 +6017,11 @@ if RU.get("r45", True):
         _ids = {x["id"] for x in g}
         _drop = {d_ for i_, d_ in DBG if i_ in _ids}
         if not _drop: continue
-        for k_ in (True, False): svg_paths[k_] = [q for q in svg_paths[k_] if q not in _drop]
+        # REGELN 2.4 (26.12.2026, Samedan, Kreuzung 2192253546): laufen zwei Ketten durch dieselbe Kreuzung auf dasselbe Gleis, bleibt die
+        # Linie der ersten stehen; vorher nahm die zweite sie ganz weg und die Gleise dahinter hatten keinen Anschluss
+        _alt45 = {d_ for d_ in _drop & set(R45_TEIL) if any(j_ not in _ids for j_, q in DBG if q == d_)}
+        if _alt45 and os.environ.get("R45DBG"): print("R45-GETEILT", [x["way"] for x in g])
+        for k_ in (True, False): svg_paths[k_] = [q for q in svg_paths[k_] if q not in _drop or q in {t_ for d_ in _alt45 for t_ in R45_NEU.get(d_, ())}]
         # Teilstücke in ihrer eigenen Farbe (grün = Personenverkehr), Ausrundung nur an den Enden
         _ys = [ypos(n) for n in chain]
         if xpos(chain[0], SD[chain[0]][0]) > xpos(chain[-1], SD[chain[-1]][0]): pass
@@ -6044,7 +6049,7 @@ if RU.get("r45", True):
                 if not px_ and all(abs(p_[1] - _yw) < 0.5 for p_ in pts_): pts_ = [min(pts_, key=lambda p_: abs(p_[0] - _xw) + 1e4 * (abs(p_[0] - _xf) < 0.5)), (_xw, _yw)]
                 elif px_ and any(abs(p_[0] - _xf) < 0.5 and abs(p_[1] - _yw) < 0.5 for p_ in pts_): pts_ = sorted(pts_ + [(_xw, _yw)])
             dd_ = _rund(pts_); svg_paths[px_].append(dd_); _newd.append(dd_)
-        d_ = " ".join(_newd)
+        d_ = " ".join(_newd); R45_NEU[d_] = _newd
         DBG[:] = [(i_, q) for i_, q in DBG if i_ not in _ids] + [(i_, d_) for i_ in _ids]
         # REGELN Kopf «ID» (T0 Kreuzungen 18.12., Montreux 2793859963): die gerade Linie läuft durch Stücke verschiedener Ways
         # (1112528290 → Kreuzung 207308647 → 97211377) – die ID-Schicht bekommt jedes Teilstück mit seinem eigenen Way (die
@@ -6165,6 +6170,7 @@ if RU.get("r45", True):
                     r_ = max(0.5, min(7.0, abs(x_e - x_m) - 0.5))
                     nd = _rund([(x_m, y_m), (x_e, y_m), (xline(y_n), y_n)], r_) if abs(x_e - x_m) > 1 else _rund([(x_e, y_m), (xline(y_n), y_n)], r_)
                     _old = [q for i_, q in DBG if i_ == o["id"]]
+                    if any(q in _alt45 for q in _old): continue          # gehört schon zur Linie der ersten Kette (Samedan)
                     for k_ in (True, False): svg_paths[k_] = [q for q in svg_paths[k_] if q not in _old]
                     svg_paths[o["pax"]].append(nd)
                     DBG[:] = [(i_, q) for i_, q in DBG if i_ != o["id"]] + [(o["id"], nd)]

@@ -161,6 +161,7 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   (OSM 257592662) steht als Punkt neben der Linie nach Davos, gleiche Art wie Wettingen Ost. (b) Prüfung Verkettung V3/S1/S2 kennt einen Halt
   zwischen zwei Bahnhöfen nicht (Davos Kongress/Eisstadion, Ftan Baraigla). (c) Preda und Davos Wiesen ohne Gleisnummern in OSM («?»).
   (d) Name Davos Frauenkirch steht weit vom Bahnhof, weil der Plan bis zum Anschlussgleis reicht.
+  (e) Samedan Depot: der Anschluss der äussersten Gleise kreuzt zwei Abstellgleise, die in OSM daneben liegen (Reihenfolge quer, REGELN 2.5).
 - **Reste aus der Meterspur Biel – Ins (26.12.2026):** (a) Biel Gl. 11: das Tunnelportal liegt in OSM zwischen den beiden Weichen der
   Ausfahrt und wird nicht gezeichnet. (b) Nidau, Brüttelen, Ins Dorf und weitere: Gleisnummern fehlen in SBB- und OSM-Daten, darum «?» (REGELN 1.20).
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
