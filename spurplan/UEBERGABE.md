@@ -341,6 +341,14 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 26.12.2026 – Neun neue Pins, Biel und Killwangen (Auftrag Daniel 26.12. 19:53; wartet auf Freigabe)
+- Biel (REGELN 1.3, 1.13, 1.14, 1.21, 2.4, 2.10, 3.6): Gl. 8 und 28 durchgehend, Gl. 80/81 mit eigener Ebene, Linie 50 – 2 gerade durch die DKW 1603570836, Gl. 81 endet vor der Linie 225. Killwangen 1219183231: Klammern der DKW in den stumpfen Winkeln.
+- Pins 6aoa und 128a: Pfeile stimmen, die Gleise 11–16 des RB liegen zwischen der Linie 265 und der Stammlinie 410, die Kreuzung liegt schon im Tunnel.
+- Biel Ost: die gegenläufigen Schrägen kreuzen jetzt zwischen Gl. 4 und 5 wie in OSM (Ausrichtung der Kette an einer anderen DKW), das dicke Gleis reicht bis zur Schräge (auch Wettingen, Basel).
+- Lokale Prüfung gegen v252: 0 neu falsch, 3 behoben (Bern GS, Basel HT5, Biel HT3). SP2 Bern GQ 0→1, GG 31→32 und Basel GQ 4→5: Querabstand der neuen 60°-Schrägen (36 statt 24 px, 17 statt 24 px), vorher S-Bögen.
+- Alles allgemein im Code, kein Schalter, keine neue Handangabe. Nebenbei ruhiger: Bern, Basel, Aarau, Gorgier, Travers, Hägendorf; Solothurn nur die DKW-Klammer.
+- Falle: Pläne von Bern/Basel lokal nur mit SBB_PO (perronoberflache.geojson.gz aus dem Release) vergleichen, sonst andere Perrons als auf der Seite. Vauseyon rechnet nur über lauf.py und zeigte eine Stufe, die alle anderen Pläne nicht hatten.
+
 ### 26.12.2026 – RG3 Meterspur Biel – Ins (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 20:02, Seite v252, main da0879b, ergebnisse 6a2dda7)
 Linie der asm im Regionalplan Neuchâtel, 6 Bahnhöfe und 8 Halte, angeschlossen in Biel Gl. 11 und Ins Gl. 11. Regeln: REGELN 1.6, 1.25, 2.5, 2.12, 4.5, 4.9.
 Eingaben: `werkstatt/ne/erweiterung_seeland.json` mit `region_erweitern.py` (neu: «spur», mehrere Nähte). Alle anderen Pläne zeichengleich.
