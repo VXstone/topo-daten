@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-26 17:52 UTC",
- "code_commit": "47a5c705533cd2f3cdcc3c4e746703839f6d7226",
+ "erzeugt": "2026-12-26 19:05 UTC",
+ "code_commit": "da0879babea5675d16db16377425a4308864b79b",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -97,16 +97,16 @@
     "--hauptgleise"
    ]
   },
-  "allieres": {
-   "name": "Allières",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "chernex": {
    "name": "Chernex",
    "ok": true,
    "befunde": "Befunde: {'B': 1, 'F': 1}",
+   "optionen": []
+  },
+  "allieres": {
+   "name": "Allières",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "chamby": {
@@ -265,14 +265,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion_college": {
-   "name": "Glion-Collège",
+  "vernex": {
+   "name": "Vernex",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vernex": {
-   "name": "Vernex",
+  "glion_college": {
+   "name": "Glion-Collège",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []

@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-26 18:01 UTC",
- "code_commit": "47a5c705533cd2f3cdcc3c4e746703839f6d7226",
+ "erzeugt": "2026-12-26 19:13 UTC",
+ "code_commit": "da0879babea5675d16db16377425a4308864b79b",
  "bahnhoefe": {
   "susch": {
    "name": "Susch",
@@ -39,20 +39,20 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "selfranga_sud": {
-   "name": "Selfranga Süd",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "klosters_selfranga": {
    "name": "Klosters Selfranga",
    "ok": true,
    "befunde": "Befunde: {'B': 1, 'D': 1}",
    "optionen": []
   },
-  "vereina_sud": {
-   "name": "Vereina Süd",
+  "selfranga_sud": {
+   "name": "Selfranga Süd",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -63,8 +63,8 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "vereina_sud": {
+   "name": "Vereina Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
