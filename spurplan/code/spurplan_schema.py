@@ -7243,6 +7243,9 @@ def _knubbel(svg_paths):
     alle = [(k_, i_, sp_) for k_, v_ in svg_paths.items() for i_, d_ in enumerate(v_) for sp_ in re.split(r"(?=M)", d_) if sp_.strip()]
     starts = [tuple(map(float, re.match(r"M(-?[\d.]+),(-?[\d.]+)", sp_).groups())) for _, _, sp_ in alle]
     qstarts = [st_ for st_, (_, _, sp_) in zip(starts, alle) if re.match(r"M[-\d.]+,[-\d.]+Q", sp_.strip())]
+    # Ausrundung am Anfang eines Gleises: Anfang -> x ihres Endes (nach welcher Seite sie läuft); bogen_: Enden, die mit einer Ausrundung einmünden
+    qz_ = {(float(m_[1]), float(m_[2])): float(m_[4]) for m_ in (re.match(r"M(-?[\d.]+),(-?[\d.]+)(?:H(-?[\d.]+))?Q[-\d.]+,[-\d.]+ (-?[\d.]+),", sp_.strip()) for _, _, sp_ in alle) if m_ and m_[3] in (None, m_[1])}
+    bogen_ = [(float(m_[1]), float(m_[2])) for m_ in (re.search(r"Q[-\d.]+,[-\d.]+ (-?[\d.]+),(-?[\d.]+)(?:H(-?[\d.]+))?$", sp_.strip()) for _, _, sp_ in alle) if m_ and m_[3] in (None, m_[1])]
     ends = []
     for _, _, sp_ in alle:
         pts_ = re.findall(r"(-?[\d.]+),(-?[\d.]+)", sp_); h_ = re.findall(r"H(-?[\d.]+)\s*$", sp_.strip())
@@ -7252,6 +7255,15 @@ def _knubbel(svg_paths):
         m_ = re.fullmatch(r"M(-?[\d.]+),(-?[\d.]+)H(-?[\d.]+)", sp_.strip())
         if not m_: continue
         x0_, y_, x1_ = float(m_[1]), float(m_[2]), float(m_[3])
+        # beginnt das Stück selbst schon hinter dem Anfang einer Ausrundung (enge Weichenfolge, Siselen-Finsterhennen 26.12.2026), fällt es ganz weg:
+        # es hängt nur am Bogen, der davor endet, und der liegt dort schon auf dem weiterlaufenden Gleis
+        for (qx_, qy_), zx_ in qz_.items():
+            for frei_, anf_, r_ in ((x1_, x0_, 1), (x0_, x1_, -1)):
+                nah_ = lambda l_, x_: sum(1 for a_, b_ in l_ if abs(a_ - x_) < 0.15 and abs(b_ - y_) < 0.15)
+                if abs(qy_ - y_) <= 0.3 and abs(frei_ - qx_) <= 9 and (x1_ - x0_) * r_ > 0 and (anf_ - qx_) * r_ > 0.5 and (zx_ - frei_) * r_ > 0 \
+                        and nah_(bogen_, anf_) == 1 and nah_(starts + ends, anf_) == 2 and nah_(starts + ends, frei_) == 1:
+                    ersatz[(k_, i_, sp_)] = ""
+        if (k_, i_, sp_) in ersatz: continue
         for qx_, qy_ in qstarts:
             if abs(qy_ - y_) > 0.3: continue
             for frei_, anf_ in ((x1_, x0_), (x0_, x1_)):
