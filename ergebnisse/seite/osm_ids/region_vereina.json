@@ -2,19 +2,40 @@
  "plan": "region_vereina",
  "abdeckung": {
   "schicht": true,
-  "gruppen": 12,
-  "laenge_mit_id": 16954,
+  "gruppen": 43,
+  "laenge_mit_id": 64136,
   "laenge_nur_strecke": 0,
   "laenge_ohne_id": 0,
   "anteil_mit_id": 1.0,
   "anteil_nur_strecke": 0.0,
-  "ways": 148,
+  "ways": 866,
   "knoten": {
-   "switch": 48,
-   "buffer_stop": 9,
-   "railway_crossing": 1
+   "switch": 220,
+   "buffer_stop": 56,
+   "railway_crossing": 3
   },
   "knoten_mehrfach": []
  },
- "befunde": []
+ "befunde": [
+  {
+   "regel": "GS",
+   "x": -916.0,
+   "y": 2274.1,
+   "ways": [
+    208973116,
+    208973122
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973116 × 208973122 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)"
+  },
+  {
+   "regel": "GS",
+   "x": -919.1,
+   "y": 2268.4,
+   "ways": [
+    208973122,
+    208973125
+   ],
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973122 × 208973125 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)"
+  }
+ ]
 }

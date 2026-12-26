@@ -1,6 +1,6 @@
 # Mass «Doppelspur-Abstand» (REGELN 1.4) – HD
 
-68 Befunde in 14 von 175 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
+70 Befunde in 15 von 206 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
 
 - **aarau** (19)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
@@ -84,3 +84,6 @@
   - HDz Doppelspur 87369578/773830214 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (146 m parallel), Gleis dazwischen [15416684, 139097783]
 - **solothurn** (1)
   - HDz Doppelspur 28708038/750266421 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (69 m parallel), Gleis dazwischen [1534903296]
+- **vereina__samedan** (2)
+  - HD Doppelspur 472475823/1417542414 (940): 2 Ebenen auseinander statt 1, kein Perron dazwischen (117 m parallel)
+  - HD Doppelspur 769055514/1417542414 (940): 2 Ebenen auseinander statt 1, kein Perron dazwischen (140 m parallel)

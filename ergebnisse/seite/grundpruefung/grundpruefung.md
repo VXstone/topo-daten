@@ -23,9 +23,9 @@
 | region | 1 ↓8 | 15 ↓22 | 0 ↓2 | **4** (Basis 3) | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
 | region_killwangen | **3** (Basis 0) | **18** (Basis 0) | · | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
-| region_ne | 1 | 2 | 1 | · | · | · | 1 ↓3 | 10.08 |
+| region_ne | 1 | **7** (Basis 2) | **2** (Basis 1) | **1** (Basis 0) | **3** (Basis 0) | · | 0 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 1 ↓14 | 4 ↓8 | · | · | · | 0 ↓12 | 10.08 |
-| region_vereina | 1 | 4 ↓5 | 0 ↓2 | · | · | 1 ↓2 | 0 ↓2 | 10.08 |
+| region_vereina | **4** (Basis 1) | **9** (Basis 5) | 0 ↓2 | · | · | 1 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
 | solothurn | 0 ↓12 | 4 | · | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
 | szu__zurich_giesshubel | 0 ↓10 | 6 ↓16 | 5 ↓7 | · | · | 1 | 0 ↓6 | 24.0 |
@@ -180,3 +180,35 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -1839.6/2955.4: zwei Gleise 50 px aufeinander
 - **region_mob** GT: 0 → 1
   - -3225.4/1248.0: Treppe, Versatz 98.2 px
+- **region_ne** GG: 2 → 7
+  - -2487.1/675.1: zwei Gleise 12 px aufeinander
+  - 117.7/-794.1: zwei Gleise 15 px aufeinander
+  - 3147.3/-2486.0: zwei Gleise 30 px aufeinander
+  - 3192.9/-2570.5: zwei Gleise 17 px aufeinander
+  - 2962.7/-2472.5: zwei Gleise 47 px aufeinander
+  - 3131.5/-2546.7: zwei Gleise 37 px aufeinander
+  - 3151.4/-2499.9: zwei Gleise 26 px aufeinander
+- **region_ne** GQ: 1 → 2
+  - 1032.3/-273.1: Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor
+  - 3570.9/-2461.9: Querabstand nach dem Knick 16.5 px statt 10.1 px wie davor
+- **region_ne** GP: 0 → 1
+  - 3169.8/-2427.8: Pfeil zeigt innert 15 px auf ein Gleis
+- **region_ne** GW: 0 → 3
+  - 3195.5/-2430.3: Knick 120° im Gleis
+  - 3404.0/-2656.4: Knick 105° im Gleis
+  - 3307.3/-2590.0: Gleis stösst unter 80° auf ein anderes Gleis
+- **region_vereina** GS: 1 → 4
+  - -724.1/-1929.9: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+  - -589.7/-1840.7: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -915.8/2273.9: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -919.0/2268.4: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+- **region_vereina** GG: 5 → 9
+  - -716.1/-1925.3: zwei Gleise 22 px aufeinander
+  - -749.0/-1932.6: zwei Gleise 19 px aufeinander
+  - -748.0/-1932.0: zwei Gleise 22 px aufeinander
+  - -1121.8/1493.9: zwei Gleise 34 px aufeinander
+  - -917.0/2253.8: zwei Gleise 20 px aufeinander
+  - -1094.9/2274.8: zwei Gleise 13 px aufeinander
+  - -942.1/2182.7: zwei Gleise 93 px aufeinander
+  - -519.8/1307.7: zwei Gleise 22 px aufeinander
+  - -238.2/-1681.9: zwei Gleise 41 px aufeinander

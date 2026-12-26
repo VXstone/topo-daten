@@ -1223,17 +1223,79 @@
   "travers": [],
   "tuscherz": [],
   "twann": [],
+  "vereina__anschlussgleis_davos_platz": [],
+  "vereina__ardez": [],
+  "vereina__bergun_bravuogn": [],
+  "vereina__bever": [],
+  "vereina__carolina": [],
+  "vereina__cavadurli": [],
+  "vereina__cinuos_chel_brail": [],
+  "vereina__davos_dorf": [],
+  "vereina__davos_frauenkirch": [],
+  "vereina__davos_glaris": [],
+  "vereina__davos_laret": [],
+  "vereina__davos_monstein": [],
+  "vereina__davos_platz": [],
+  "vereina__davos_wiesen": [],
+  "vereina__davos_wolfgang": [],
+  "vereina__filisur": [],
+  "vereina__filisur_nord": [],
+  "vereina__guarda": [],
   "vereina__klosters_dorf": [],
   "vereina__klosters_platz": [],
   "vereina__klosters_selfranga": [],
+  "vereina__la_punt_chamues_ch": [],
+  "vereina__lavin": [],
+  "vereina__muot": [],
+  "vereina__preda": [],
+  "vereina__preda_nord": [],
+  "vereina__s_chanf": [],
   "vereina__sagliains": [],
   "vereina__sagliains_nord": [],
   "vereina__sagliains_sasslatsch": [],
+  "vereina__samedan": [
+   {
+    "ebenen": [
+     21,
+     23
+    ],
+    "parallel_m": 117,
+    "ref": "940",
+    "regel": "HD",
+    "text": "Doppelspur 472475823/1417542414 (940): 2 Ebenen auseinander statt 1, kein Perron dazwischen (117 m parallel)",
+    "ways": [
+     472475823,
+     1417542414
+    ],
+    "zwischen": []
+   },
+   {
+    "ebenen": [
+     21,
+     23
+    ],
+    "parallel_m": 140,
+    "ref": "940",
+    "regel": "HD",
+    "text": "Doppelspur 769055514/1417542414 (940): 2 Ebenen auseinander statt 1, kein Perron dazwischen (140 m parallel)",
+    "ways": [
+     769055514,
+     1417542414
+    ],
+    "zwischen": []
+   }
+  ],
   "vereina__sasslatsch": [],
+  "vereina__schmitten_gr_landwasserviadukt": [],
+  "vereina__scuol_tarasp": [],
   "vereina__selfranga_sud": [],
+  "vereina__spinas": [],
+  "vereina__stugl_stuls": [],
   "vereina__susch": [],
   "vereina__vereina_nord": [],
   "vereina__vereina_sud": [],
+  "vereina__zernez": [],
+  "vereina__zuoz": [],
   "wangen_an_der_aare": [],
   "wangen_bei_olten": [],
   "zihlbruecke": [],
@@ -1880,6 +1942,78 @@
    "HD": 0,
    "HDz": 0
   },
+  "vereina__anschlussgleis_davos_platz": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__ardez": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__bergun_bravuogn": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__bever": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__carolina": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__cavadurli": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__cinuos_chel_brail": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_dorf": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_frauenkirch": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_glaris": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_laret": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_monstein": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_platz": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_wiesen": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__davos_wolfgang": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__filisur": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__filisur_nord": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__guarda": {
+   "HD": 0,
+   "HDz": 0
+  },
   "vereina__klosters_dorf": {
    "HD": 0,
    "HDz": 0
@@ -1889,6 +2023,30 @@
    "HDz": 0
   },
   "vereina__klosters_selfranga": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__la_punt_chamues_ch": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__lavin": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__muot": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__preda": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__preda_nord": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__s_chanf": {
    "HD": 0,
    "HDz": 0
   },
@@ -1904,11 +2062,31 @@
    "HD": 0,
    "HDz": 0
   },
+  "vereina__samedan": {
+   "HD": 2,
+   "HDz": 0
+  },
   "vereina__sasslatsch": {
    "HD": 0,
    "HDz": 0
   },
+  "vereina__schmitten_gr_landwasserviadukt": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__scuol_tarasp": {
+   "HD": 0,
+   "HDz": 0
+  },
   "vereina__selfranga_sud": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__spinas": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__stugl_stuls": {
    "HD": 0,
    "HDz": 0
   },
@@ -1921,6 +2099,14 @@
    "HDz": 0
   },
   "vereina__vereina_sud": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__zernez": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "vereina__zuoz": {
    "HD": 0,
    "HDz": 0
   },

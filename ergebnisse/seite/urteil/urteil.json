@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 40 (geeicht) + 15 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 12 ungeeicht, 0 Pins; behoben 1; Sperre SP: 4 (SP1 region_ne, SP2 region_ne, SP3 olten)",
+ "zusammenfassung": "Topologie offen 41 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 3 ungeeicht, 0 Pins; behoben 0; Sperre SP: 7 (SP1 region_ne, SP1 region_vereina, SP1 vereina__klosters_platz, SP1 vereina__sagliains, SP2 region_vereina, SP3 olten)",
  "seit": "2858f41",
  "geeicht": [
   "GE",
@@ -45,15 +45,20 @@
    "ungeeicht": 2,
    "falsch": 0
   },
-  "region_ne": {
+  "region_vereina": {
    "offen": 3,
-   "ungeeicht": 12,
+   "ungeeicht": 3,
    "falsch": 3
+  },
+  "region_ne": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
   }
  },
  "abgenommen": {},
  "plan_geaendert": {
-  "region_ne": true,
+  "region_vereina": true,
   "aarau": false,
   "basel": false,
   "bern": false,
@@ -71,185 +76,84 @@
   "region": false,
   "region_killwangen": false,
   "region_mob": false,
+  "region_ne": true,
   "region_szu": false,
-  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
-  "vereina__klosters_platz": false,
-  "vereina__sagliains": false,
+  "vereina__klosters_platz": true,
+  "vereina__sagliains": true,
   "zofingen": false
  },
  "messlatte": [],
  "neu_falsch": [
   {
-   "schluessel": "region_ne:GS:-2760:1471",
-   "plan": "region_ne",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Gleise kreuzen sich (88°) ohne DKW, Kreuzung oder Niveautrennung",
-   "x": -2759.8,
-   "y": 1470.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:GE:626:-1248",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px",
-   "x": 626.1,
-   "y": -1248.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:HT7:-2760:1471",
-   "plan": "region_ne",
+   "schluessel": "region_vereina:HT7:-2093:478",
+   "plan": "region_vereina",
    "regel": "HT7",
    "art": "Kreuzungen",
-   "text": "Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung",
-   "x": -2759.9,
-   "y": 1470.9,
-   "bahnhof": null
+   "text": "Linie der Region (915) kreuzt Gleis filisur Way 690318951 ohne OSM-Kreuzung",
+   "x": -2092.7,
+   "y": 477.5,
+   "bahnhof": "filisur"
+  },
+  {
+   "schluessel": "region_vereina:GS:-916:2274",
+   "plan": "region_vereina",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973116 × 208973122 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)",
+   "x": -916.0,
+   "y": 2274.1,
+   "bahnhof": "samedan"
+  },
+  {
+   "schluessel": "region_vereina:GS:-919:2268",
+   "plan": "region_vereina",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973122 × 208973125 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)",
+   "x": -919.1,
+   "y": 2268.4,
+   "bahnhof": "samedan"
   }
  ],
  "neu_gemessen": [],
  "neu_ungeeicht": [
   {
-   "schluessel": "region_ne:PT3:-2504:324",
-   "plan": "region_ne",
-   "regel": "PT3",
+   "schluessel": "region_vereina:PT1:265790406",
+   "plan": "region_vereina",
+   "regel": "PT1",
    "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -2503.8,
-   "y": 324.2,
-   "bahnhof": null
+   "text": "Portal fehlt: Bärentritt-Tunnel 971 m (OSM-Knoten 265790406, Tunnel-Way 130917212) – Gegenstück gezeichnet",
+   "x": -1956.0,
+   "y": 274.0,
+   "bahnhof": "davos_wiesen"
   },
   {
-   "schluessel": "region_ne:PT3:-2485:319",
-   "plan": "region_ne",
-   "regel": "PT3",
+   "schluessel": "region_vereina:PT1:265790411",
+   "plan": "region_vereina",
+   "regel": "PT1",
    "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -2484.8,
-   "y": 319.1,
-   "bahnhof": null
+   "text": "Portal fehlt: Wiesen II Tunnel 96 m (OSM-Knoten 265790411, Tunnel-Way 24455720) – Gegenstück gezeichnet",
+   "x": -1985.5,
+   "y": 317.3,
+   "bahnhof": "davos_wiesen"
   },
   {
-   "schluessel": "region_ne:PT3:-2676:1389",
-   "plan": "region_ne",
-   "regel": "PT3",
+   "schluessel": "region_vereina:PT1:266203365",
+   "plan": "region_vereina",
+   "regel": "PT1",
    "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -2676.4,
-   "y": 1389.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:-2714:1428",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -2714.2,
-   "y": 1428.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:-2736:1450",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -2735.7,
-   "y": 1450.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:-2757:1472",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -2757.0,
-   "y": 1472.4,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:2421:164",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 2421.2,
-   "y": 164.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:2448:210",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 2447.6,
-   "y": 210.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:2273:-103",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 2272.7,
-   "y": -102.9,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:2263:-120",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 2262.8,
-   "y": -120.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:-775:-545",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -775.0,
-   "y": -545.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_ne:PT3:-715:-551",
-   "plan": "region_ne",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": -715.1,
-   "y": -550.6,
-   "bahnhof": null
+   "text": "Portal fehlt: Brail-Tunnel II 300 m (OSM-Knoten 266203365, Tunnel-Way 24483778) – Gegenstück gezeichnet",
+   "x": -129.0,
+   "y": 662.0,
+   "bahnhof": "cinuos_chel_brail"
   }
  ],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "region_ne:GS:3008:-2395",
-   "plan": "region_ne",
-   "regel": "GS",
-   "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
-   "x": 3007.8,
-   "y": -2394.6,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
   {
    "sperre": "SP1",
@@ -257,14 +161,29 @@
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
-   "sperre": "SP2",
-   "plan": "region_ne",
-   "text": "G0 schlechter als veröffentlicht: GE 0→1"
+   "sperre": "SP1",
+   "plan": "region_vereina",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
    "sperre": "SP2",
-   "plan": "region_ne",
-   "text": "HT schlechter als veröffentlicht: HT6 0→13, HT7 0→1"
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GS 1→4, GG 4→9"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "HT schlechter als veröffentlicht: HT7 0→1"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "vereina__klosters_platz",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "vereina__sagliains",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
    "sperre": "SP3",

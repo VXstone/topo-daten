@@ -1,11 +1,11 @@
 {
- "erzeugt": "2026-12-26 22:58 UTC",
+ "erzeugt": "2026-12-26 23:22 UTC",
  "plaene": 31,
- "geaendert": 8,
+ "geaendert": 10,
  "einordnung": {
   "falsch": 1,
   "vermutlich besser": 3,
-  "gleichwertig": 3,
+  "gleichwertig": 5,
   "schlechter?": 1
  },
  "zeilen": [
@@ -25,10 +25,10 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "2858f413",
-   "stellen": 30,
-   "letzte_aenderung": "2026-12-26T22:35",
-   "einordnung": "falsch: 3 neue Topologie-Zeile(n)",
-   "delta": "Zahlen: Fehler? Topologie; G1? 6→0, G2 43→32, G5 0→1, G6 5→3, GE 0→1, GG 7→2, GP 1→0, GQ 2→1, GW 3→0, T7 7→5, W53 14→6 (Wunsch-Summe -64)",
+   "stellen": 0,
+   "letzte_aenderung": "2026-12-26T22:58",
+   "einordnung": "Topologie offen: 1",
+   "delta": "Zahlen: gleichwertig",
    "alt": {
     "G1?": 6,
     "G3": 1,
@@ -44,17 +44,18 @@
     "GW": 3
    },
    "neu": {
+    "G1?": 6,
     "G3": 1,
-    "G2": 32,
-    "G6": 3,
-    "G5": 1,
-    "T7": 5,
-    "W53": 6,
+    "G2": 43,
+    "G6": 5,
+    "T7": 7,
+    "W53": 14,
     "W55": 5,
     "GS": 1,
-    "GG": 2,
-    "GQ": 1,
-    "GE": 1
+    "GG": 7,
+    "GQ": 2,
+    "GP": 1,
+    "GW": 3
    }
   },
   {
@@ -73,7 +74,31 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "2309d03e",
-   "stellen": 0
+   "stellen": 7,
+   "letzte_aenderung": "2026-12-26T09:30",
+   "einordnung": "falsch: 3 neue Topologie-Zeile(n)",
+   "delta": "Zahlen: Fehler? Topologie; G1? 0→2, G2 2→7, G4 0→1, G6 0→1, GG 4→9, GS 1→4, T7 0→1, W53 2→9, W55 8→9 (Wunsch-Summe +53)",
+   "alt": {
+    "G2": 2,
+    "G8": 1,
+    "T7": 0,
+    "W53": 2,
+    "W55": 8,
+    "GS": 1,
+    "GG": 4
+   },
+   "neu": {
+    "G1?": 2,
+    "G2": 7,
+    "G4": 1,
+    "G6": 1,
+    "G8": 1,
+    "T7": 1,
+    "W53": 9,
+    "W55": 9,
+    "GS": 4,
+    "GG": 9
+   }
   },
   {
    "key": "region_szu",
@@ -99,7 +124,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 0
   },
   {
@@ -108,7 +133,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 0
   },
   {
@@ -117,7 +142,7 @@
    "gruppe": "Werkzeugkasten",
    "abgenommen": false,
    "basis": "veröffentlicht",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 0
   },
   {
@@ -153,7 +178,7 @@
    "gruppe": "Bahnhöfe ohne Regionalplan",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-15)",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 4,
    "letzte_aenderung": "2026-12-24T16:12",
    "einordnung": "vermutlich besser",
@@ -193,7 +218,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": false,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 3,
    "letzte_aenderung": "2026-12-24T18:39",
    "einordnung": "vermutlich besser",
@@ -236,7 +261,7 @@
    "gruppe": "Olten 1 · Knoten Olten",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 3,
    "letzte_aenderung": "2026-12-23T10:21",
    "einordnung": "vermutlich besser",
@@ -260,7 +285,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-29)",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 0,
    "letzte_aenderung": "2026-12-23T22:25",
    "einordnung": "gleichwertig",
@@ -294,7 +319,7 @@
    "gruppe": "Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 9,
    "letzte_aenderung": "2026-12-24T13:40",
    "einordnung": "gleichwertig",
@@ -342,7 +367,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "Archivbeginn (Abnahme 2026-10-26)",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 6,
    "letzte_aenderung": "2026-12-24T13:40",
    "einordnung": "schlechter?",
@@ -372,7 +397,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 2,
    "letzte_aenderung": "2026-12-25T14:03",
    "einordnung": "gleichwertig",
@@ -400,7 +425,7 @@
    "gruppe": "NE 1 · Neuchâtel – Ins – Kerzers – Bern",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-08",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 2,
    "letzte_aenderung": "2026-12-24T13:40",
    "einordnung": "gleichwertig",
@@ -432,7 +457,7 @@
    "gruppe": "NE 3 · Lyss – Kerzers – Murten – Payerne",
    "abgenommen": true,
    "basis": "bestätigt 2026-11-07",
-   "basis_commit": "5ee781f6",
+   "basis_commit": "18b83a9f",
    "stellen": 0,
    "letzte_aenderung": "2026-12-23T14:22",
    "einordnung": "gleichwertig",
@@ -495,7 +520,32 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "3a78ec8f",
-   "stellen": 0
+   "stellen": 9,
+   "letzte_aenderung": "2026-12-25T12:29",
+   "einordnung": "gleichwertig",
+   "delta": "",
+   "alt": {
+    "G8": 1,
+    "T7": 1,
+    "W53": 0,
+    "W56": 0,
+    "W59": 0,
+    "GS": 1,
+    "GG": 4,
+    "VB1": 3,
+    "VD1": 4
+   },
+   "neu": {
+    "G8": 1,
+    "T7": 1,
+    "W53": 0,
+    "W56": 0,
+    "W59": 0,
+    "GS": 1,
+    "GG": 4,
+    "VB1": 3,
+    "VD1": 4
+   }
   },
   {
    "key": "vereina__sagliains",
@@ -504,7 +554,24 @@
    "abgenommen": false,
    "basis": "veröffentlicht",
    "basis_commit": "2309d03e",
-   "stellen": 0
+   "stellen": 2,
+   "letzte_aenderung": "2026-12-26T09:30",
+   "einordnung": "gleichwertig",
+   "delta": "",
+   "alt": {
+    "T7": 1,
+    "W53": 0,
+    "W56": 2,
+    "W59": 2,
+    "VB2": 1
+   },
+   "neu": {
+    "T7": 1,
+    "W53": 0,
+    "W56": 2,
+    "W59": 2,
+    "VB2": 1
+   }
   },
   {
    "key": "szu__zurich_giesshubel",

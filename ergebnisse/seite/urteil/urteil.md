@@ -1,42 +1,32 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 40 (geeicht) + 15 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 12 ungeeicht, 0 Pins; behoben 1; Sperre SP: 4 (SP1 region_ne, SP2 region_ne, SP3 olten)
+Topologie offen 41 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 3 ungeeicht, 0 Pins; behoben 0; Sperre SP: 7 (SP1 region_ne, SP1 region_vereina, SP1 vereina__klosters_platz, SP1 vereina__sagliains, SP2 region_vereina, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
 | SP1 | region_ne | Plan geändert, nicht in der Liste von Schritt – (keine) |
-| SP2 | region_ne | G0 schlechter als veröffentlicht: GE 0→1 |
-| SP2 | region_ne | HT schlechter als veröffentlicht: HT6 0→13, HT7 0→1 |
+| SP1 | region_vereina | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP2 | region_vereina | G0 schlechter als veröffentlicht: GS 1→4, GG 4→9 |
+| SP2 | region_vereina | HT schlechter als veröffentlicht: HT7 0→1 |
+| SP1 | vereina__klosters_platz | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP1 | vereina__sagliains | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
 ## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
 | Plan | Bahnhof | Regel | Lage | Text |
 |---|---|---|---|---|
-| region_ne |  | GS | -2759.8, 1470.9 | Gleise kreuzen sich (88°) ohne DKW, Kreuzung oder Niveautrennung |
-| region_ne |  | GE | 626.1, -1248.3 | Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px |
-| region_ne |  | HT7 | -2759.9, 1470.9 | Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung |
+| region_vereina | filisur | HT7 | -2092.7, 477.5 | Linie der Region (915) kreuzt Gleis filisur Way 690318951 ohne OSM-Kreuzung |
+| region_vereina | samedan | GS | -916.0, 2274.1 | Kreuzung ohne OSM-Grund (IDs): Way 208973116 × 208973122 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan) |
+| region_vereina | samedan | GS | -919.1, 2268.4 | Kreuzung ohne OSM-Grund (IDs): Way 208973122 × 208973125 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan) |
 
-## Neu, ungeeicht (zum Ansehen): 12
+## Neu, ungeeicht (zum Ansehen): 3
 
-- region_ne PT3 (-2503.8, 324.2) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2484.8, 319.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2676.4, 1389.0) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2714.2, 1428.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2735.7, 1450.3) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2757.0, 1472.4) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2421.2, 164.5) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2447.6, 210.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2272.7, -102.9) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2262.8, -120.0) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-775.0, -545.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-715.1, -550.6) Portal ohne OSM-Portalstelle
-
-## Behoben gegen veröffentlicht: 1
-
-- region_ne GS (3007.8, -2394.6) Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bien
+- region_vereina PT1 (-1956.0, 274.0) Portal fehlt: Bärentritt-Tunnel 971 m (OSM-Knoten 265790406, Tunnel-Way 130917212) – Gegenstück gezeichnet
+- region_vereina PT1 (-1985.5, 317.3) Portal fehlt: Wiesen II Tunnel 96 m (OSM-Knoten 265790411, Tunnel-Way 24455720) – Gegenstück gezeichnet
+- region_vereina PT1 (-129.0, 662.0) Portal fehlt: Brail-Tunnel II 300 m (OSM-Knoten 266203365, Tunnel-Way 24483778) – Gegenstück gezeichnet
 
 ## Abgenommene Bahnhöfe mit offener Topologie
 
@@ -49,6 +39,7 @@ Topologie offen 40 (geeicht) + 15 ungeeicht; neu gegen veröffentlicht: 3 falsch
 |---|---|---|---|
 | basel | 25 | 0 | 0 |
 | bern | 9 | 0 | 0 |
-| region_ne | 3 | 12 | 3 |
+| region_vereina | 3 | 3 | 3 |
 | region_killwangen | 2 | 2 | 0 |
 | region | 1 | 1 | 0 |
+| region_ne | 1 | 0 | 0 |

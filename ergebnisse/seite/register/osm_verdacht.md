@@ -1,8 +1,8 @@
-# OSM-Verdacht (32) – Register 47 Bahnhöfe, 27 Pläne
+# OSM-Verdacht (33) – Register 47 Bahnhöfe, 27 Pläne
 
 - OB Betriebspunkt im Perimeter ohne Plan: 21
 - OG Gleise mit Perron SBB ≠ OSM: 5
-- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 3
+- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 4
 - OR Abkürzung atlas ≠ OSM railway:ref: 1
 - OK Keine OSM-Station gefunden: 1
 - OL Linie SBB nicht unter den OSM-Linien im Plan: 1
@@ -19,6 +19,7 @@
 | OG | ZGH | Zürich Giesshübel: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 1/2 · OSM 1) |
 | OZ | rossiniere | Plan rossiniere: Gleis 230610188 endet offen an Knoten 2390971342 (r27b, 4.61 m neben Gleis 96700327) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | chamby | Plan chamby: Gleis 532529613 endet offen an Knoten 361187530 (r27b, 6.52 m neben Gleis 97681168) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
+| OZ | bever | Plan bever: Gleis 1034269711 endet offen an Knoten 2183455650 (r27b, 4.21 m neben Gleis 31926030) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | siselen_finsterhennen | Plan siselen_finsterhennen: Gleis 1467913228 endet offen an Knoten 13463333442 (r27b, 6.35 m neben Gleis 282853073) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OB | ALLI | Region mob: Betriebspunkt Allières (ALLI) im Perimeter ohne Plan |
 | OB | AVA | Region mob: Betriebspunkt Les Avants (AVA) im Perimeter ohne Plan |

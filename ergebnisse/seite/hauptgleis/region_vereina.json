@@ -6,9 +6,21 @@
   "HT4": 0,
   "HT5": 0,
   "HT6": 0,
-  "HT7": 0
+  "HT7": 1
  },
- "befunde": [],
- "n_ports": 34,
- "n_linien": 21
+ "befunde": [
+  {
+   "regel": "HT7",
+   "x": -2092.7,
+   "y": 477.5,
+   "linie_ways": [
+    31961398,
+    324022469
+   ],
+   "osm_ort": true,
+   "text": "Linie der Region (915) kreuzt Gleis filisur Way 690318951 ohne OSM-Kreuzung"
+  }
+ ],
+ "n_ports": 104,
+ "n_linien": 59
 }
