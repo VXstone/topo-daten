@@ -341,14 +341,14 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50)
+### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 22:27)
 Konfig `regionen/vereina` erweitert (Linien 915, 940, 959, 960; Perimeter REGELN 4.10). Der Ring Klosters – Davos – Filisur – Bever – Sagliains schliesst sich, Bever wie OSM.
 Cinuos-chel (Daniel 26.12. 22:29): ein Gleis zu viel wegen eines doppelten OSM-Punkts hinter der Weiche 12, behoben (REGELN 2.1), wirkt bei 210 Bahnhöfen nur dort. Samedan breit: IDEEN_REVIEW (f).
 Neue Regeln: REGELN 1.27 (`_gerader`), 2.4 (zwei Ketten durch eine Kreuzung, wirkt nur in Samedan), 4.5 (a–d). Olten, SZU, Killwangen, MOB rechnen im Regionalplan byte-gleich; Neuchâtel nur Biel – Nidau (kleiner Knick weg, 4.5 c).
 Betriebspunkte ohne OSM-Knoten (REGELN 3.4): Bergün/Bravuogn; «Anschlussgleis Davos Platz» ist ein beschreibender Name von Claude, kein SBB-Name.
 V3/S1/S2 bei Davos Dorf und Scuol-Tarasp sind Fehlalarm (Halt dazwischen), P1 Davos Dorf auch (Perron der Bushaltestelle). Reste: IDEEN_REVIEW «Reste aus RhB».
 
-### 26.12.2026 – Neun neue Pins, Biel und Killwangen (Auftrag Daniel 26.12. 19:53, Freigabe 26.12. 22:24)
+### 26.12.2026 – Neun neue Pins, Biel und Killwangen (Auftrag Daniel 26.12. 19:53, Freigabe 26.12. 22:24, Seite v253, main 5e32ce9, ergebnisse 2858f41)
 - Biel (REGELN 1.3, 1.13, 1.14, 1.21, 2.4, 2.10, 3.6): Gl. 8 und 28 durchgehend, Gl. 80/81 mit eigener Ebene, Linie 50 – 2 gerade durch die DKW 1603570836, Gl. 81 endet vor der Linie 225. Killwangen 1219183231: Klammern der DKW in den stumpfen Winkeln.
 - Pins 6aoa und 128a: Pfeile stimmen, die Gleise 11–16 des RB liegen zwischen der Linie 265 und der Stammlinie 410, die Kreuzung liegt schon im Tunnel.
 - Biel Ost: die gegenläufigen Schrägen kreuzen jetzt zwischen Gl. 4 und 5 wie in OSM (Ausrichtung der Kette an einer anderen DKW), das dicke Gleis reicht bis zur Schräge (auch Wettingen, Basel).

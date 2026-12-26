@@ -164,6 +164,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   (e) Samedan Depot: der Anschluss der äussersten Gleise kreuzt zwei Abstellgleise, die in OSM daneben liegen (Reihenfolge quer, REGELN 2.5).
   (f) Samedan wirkt breit (Daniel 26.12. 22:29): unter Gl. 5 liegen 19 schmale Ebenen Depotgleise. Idee: Stumpen, die längs
   nebeneinander liegen, auf dieselbe Ebene legen; das wirkt auf alle Depots und braucht einen eigenen Vergleich.
+  (g) Wiesen II, Bärentritt, Brail II: Tunnel mit weniger als 80 m Abstand zeichnet der Regionalplan als einen, darum fehlen die
+  Portale dazwischen (10–60 m offene Strecke). So in allen Regionen.
 - **Reste aus der Meterspur Biel – Ins (26.12.2026):** (a) Biel Gl. 11: das Tunnelportal liegt in OSM zwischen den beiden Weichen der
   Ausfahrt und wird nicht gezeichnet. (b) Nidau, Brüttelen, Ins Dorf und weitere: Gleisnummern fehlen in SBB- und OSM-Daten, darum «?» (REGELN 1.20).
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
