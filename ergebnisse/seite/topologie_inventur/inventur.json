@@ -61,13 +61,13 @@
    "nr": 46
   },
   {
-   "schluessel": "region:GE:-1261:458",
+   "schluessel": "region:GE:-1260:458",
    "plan": "region",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "Gleisende 2.1 px neben einem Gleis (Stoss), Stück 11 px",
-   "x": -1261.4,
-   "y": 457.8,
+   "text": "Gleisende 2.2 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": -1260.0,
+   "y": 457.6,
    "status": "offen",
    "nr": 47
   },
@@ -621,13 +621,13 @@
    "nr": 39
   },
   {
-   "schluessel": "region:HT4:1807:-191",
+   "schluessel": "region:HT4:1808:-192",
    "plan": "region",
    "regel": "HT4",
    "art": "Fahrwege wie OSM",
    "text": "Abzweig zur falschen Seite an Weiche 635804013: Way 136910725 liegt im Plan auf der anderen Seite als in OSM",
-   "x": 1806.7,
-   "y": -191.3,
+   "x": 1808.1,
+   "y": -191.5,
    "ways": [
     136910725,
     378516509
@@ -713,15 +713,15 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)",
-   "x": 1806.7,
-   "y": 474.3,
+   "x": 1808.1,
+   "y": 474.0,
    "weichen": [
     635800748
    ],
    "lagen": [
     [
-     1806.7,
-     474.3
+     1808.1,
+     474.0
     ]
    ],
    "status": "ausnahme",

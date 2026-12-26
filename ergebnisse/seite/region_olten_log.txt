@@ -23,21 +23,21 @@ oensingen {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "b
 wangen_an_der_aare {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 8, "randabstand": 0}}
 solothurn_west {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 2, "boegen_alle": 6, "randabstand": 0}}
 niederbipp_industrie {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 16, "randabstand": 0}}
-Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg: Achse 10.08 px, 120 Streckenpfade; {'A1': 9, 'W6': 1, 'W8': 1}
-  A1  x=1983.4 y=1046.9  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=1930.5 y=1087.8  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
-  A1  x=1520.2 y=-702.7  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=1489.2 y=-762.4  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=1458.2 y=-822.1  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=-4016.1 y=488.1  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=-3955.2 y=488.1  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=-2710.7 y=488.1  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
-  A1  x=-3461.8 y=552.7  zwei Streckengleise 5.5 px auseinander (0.55 Achsen) über 72 px
-  W6  x=1771.5 y=-231.4  Gleis endet stumpf neben einem durchlaufenden Gleis (9.3 px daneben) – mit Ausrundung einmünden
-  W8  x=1794.3 y=484.0  kurzes Zwischenstück 9.6 px zwischen zwei Knicken (30°/60°)
+Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg: Achse 10.09 px, 120 Streckenpfade; {'A1': 9, 'W6': 1, 'W8': 1}
+  A1  x=1984.7 y=1046.8  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=1931.9 y=1087.6  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
+  A1  x=1521.5 y=-702.9  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=1490.5 y=-762.6  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=1459.5 y=-822.3  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=-4014.7 y=487.9  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=-3953.9 y=487.9  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=-2709.3 y=487.9  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=-3460.5 y=552.5  zwei Streckengleise 5.5 px auseinander (0.54 Achsen) über 72 px
+  W6  x=1772.8 y=-231.6  Gleis endet stumpf neben einem durchlaufenden Gleis (9.3 px daneben) – mit Ausrundung einmünden
+  W8  x=1795.6 y=483.8  kurzes Zwischenstück 9.6 px zwischen zwei Knicken (30°/60°)
 
 Topologie-Register region: 359 Weichen, Orte {'plan': 304, 'strecke': 27, 'knoten': 2}, Stellen offen 0 (Counter())
-Region Olten: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg", "achse": 10.082458361765203, "befunde": [{"regel": "A1", "x": 1983.4, "y": 1046.9, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 1930.5, "y": 1087.8, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": 1520.2, "y": -702.7, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 1489.2, "y": -762.4, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 1458.2, "y": -822.1, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": -4016.1, "y": 488.1, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": -3955.2, "y": 488.1, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": -2710.7, "y": 488.1, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": -3461.8, "y": 552.7, "text": "zwei Streckengleise 5.5 px auseinander (0.55 Achsen) über 72 px"}, {"regel": "W6", "x": 1771.5, "y": -231.4, "text": "Gleis endet stumpf neben einem durchlaufenden Gleis (9.3 px daneben) – mit Ausrundung einmünden"}, {"regel": "W8", "x": 1794.3, "y": 484.0, "text": "kurzes Zwischenstück 9.6 px zwischen zwei Knicken (30°/60°)"}]}, "topologie_register": "Topologie-Register region: 359 Weichen, Orte {'plan': 304, 'strecke': 27, 'knoten': 2}, Stellen offen 0 (Counter())"}
+Region Olten: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg", "achse": 10.08735756669765, "befunde": [{"regel": "A1", "x": 1984.7, "y": 1046.8, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": 1931.9, "y": 1087.6, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 1521.5, "y": -702.9, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": 1490.5, "y": -762.6, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": 1459.5, "y": -822.3, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": -4014.7, "y": 487.9, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": -3953.9, "y": 487.9, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": -2709.3, "y": 487.9, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": -3460.5, "y": 552.5, "text": "zwei Streckengleise 5.5 px auseinander (0.54 Achsen) über 72 px"}, {"regel": "W6", "x": 1772.8, "y": -231.6, "text": "Gleis endet stumpf neben einem durchlaufenden Gleis (9.3 px daneben) – mit Ausrundung einmünden"}, {"regel": "W8", "x": 1795.6, "y": 483.8, "text": "kurzes Zwischenstück 9.6 px zwischen zwei Knicken (30°/60°)"}]}, "topologie_register": "Topologie-Register region: 359 Weichen, Orte {'plan': 304, 'strecke': 27, 'knoten': 2}, Stellen offen 0 (Counter())"}
 Kennzahlen gegen die Basis:
   aarau                  neu   
   aarburg_oftringen      besser  {'boegen_alle': -1, 'boegen_pax': -1} 

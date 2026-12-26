@@ -1,5 +1,5 @@
 {
- "abgedeckt": 14,
+ "abgedeckt": 17,
  "offen": 57,
  "radius": 40.0,
  "ohne": [
@@ -42,7 +42,7 @@
    "text": "Eppenbergtunnel Weichen/Stummel",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 318.9,
+   "naechster": 318.7,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -108,7 +108,7 @@
    "text": "90 Grad, statt 2 Weichen nur eine",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 289.7,
+   "naechster": 289.5,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -120,7 +120,7 @@
    "text": "Gleisanschluss dazwischen, Verbindungen prüfen",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 420.9,
+   "naechster": 421.2,
    "naechste_regel": "MF",
    "plan_da": true
   },
@@ -235,7 +235,7 @@
    "text": "4/5 Hauptachsen gerade",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 170.6,
+   "naechster": 152.3,
    "naechste_regel": "G7",
    "plan_da": true
   },
@@ -261,7 +261,7 @@
    "text": "Tunnel nur ein Gleis unter den anderen durch",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 278.0,
+   "naechster": 255.8,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -321,9 +321,12 @@
    "x": 2482,
    "y": 262.8,
    "text": "Zwischengeraden",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 54.7,
+   "abgedeckt": true,
+   "regeln": [
+    "VB1",
+    "VD1"
+   ],
+   "naechster": 29.2,
    "naechste_regel": "VB1",
    "plan_da": true
   },
@@ -371,7 +374,7 @@
    "text": "Knubbel vom geraden Strang",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 773.4,
+   "naechster": 773.3,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -383,7 +386,7 @@
    "text": "fehlen Weichen",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 281.7,
+   "naechster": 281.6,
    "naechste_regel": "MQ",
    "plan_da": true
   },
@@ -431,7 +434,7 @@
    "text": "was ist das für ein Gleis",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 58.8,
+   "naechster": 84.1,
    "naechste_regel": "MX",
    "plan_da": true
   },
@@ -455,7 +458,7 @@
    "text": "Stummel richtige Seite?",
    "abgedeckt": false,
    "regeln": [],
-   "naechster": 133.0,
+   "naechster": 118.4,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -489,9 +492,11 @@
    "x": 2923.4,
    "y": 391.8,
    "text": "Meterspur-Perron?",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 40.7,
+   "abgedeckt": true,
+   "regeln": [
+    "VD1"
+   ],
+   "naechster": 29.8,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -551,9 +556,11 @@
    "x": 2570,
    "y": 256.9,
    "text": "Stummel korrekt?",
-   "abgedeckt": false,
-   "regeln": [],
-   "naechster": 77.2,
+   "abgedeckt": true,
+   "regeln": [
+    "VD1"
+   ],
+   "naechster": 11.1,
    "naechste_regel": "VD1",
    "plan_da": true
   },
@@ -658,10 +665,11 @@
    "text": "Zwischengerade",
    "abgedeckt": true,
    "regeln": [
+    "VB1",
     "VD1"
    ],
-   "naechster": 32.7,
-   "naechste_regel": "VD1",
+   "naechster": 9.2,
+   "naechste_regel": "VB1",
    "plan_da": true
   },
   {

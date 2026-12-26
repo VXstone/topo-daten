@@ -8,10 +8,10 @@
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | bern | **10** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **13** (Basis 0) | · | · | 31 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
-| aarau | **4** (Basis 3) | 0 ↓4 | · | 0 ↓1 | 0 ↓9 | · | · | 4 |
 | region_ne | · | · | · | · | · | **2** (Basis 0) | **2** (Basis 1) | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | vereina__sagliains | **2** (Basis 1) | 1 | · | · | 1 | · | · | 4 |
+| aarau | 3 | 0 ↓4 | · | 0 ↓1 | 0 ↓9 | · | · | 3 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | mob__zweisimmen | **2** (Basis 0) | 1 ↓3 | · | · | · | · | · | 3 |
 | solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
@@ -34,11 +34,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 
 ## NEUE Befunde
 
-- **aarau** HT1: 3 → 4
-  - 2471.3/316.4: OSM-Weiche 382373779 ohne Abzweig im Plan
-  - 3157.6/340.4: OSM-Weiche 1799626827 ohne Abzweig im Plan
-  - 2602.8/436.4: OSM-Weiche 390523655 ohne Abzweig im Plan
-  - 2647.3/340.4: OSM-Weiche 10605866262 ohne Abzweig im Plan
 - **basel** HT1: 0 → 9
   - 1664.4/285.2: OSM-Weiche 1900449557 ohne Abzweig im Plan
   - 1720.3/610.4: OSM-Weiche 1900275908 ohne Abzweig im Plan

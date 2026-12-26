@@ -4,7 +4,7 @@
 
 | Plan | GS | GG | GQ | GP | GW | GT | GE | Ebene |
 |---|---|---|---|---|---|---|---|---|
-| aarau | 0 ↓3 | 6 | **1** (Basis 0) | 0 ↓2 | · | 1 | 0 ↓5 | 24.0 |
+| aarau | 0 ↓3 | **9** (Basis 6) | **1** (Basis 0) | 0 ↓2 | · | 1 | 0 ↓5 | 24.0 |
 | basel | 21 ↓66 | **30** (Basis 21) | 4 ↓17 | 2 ↓20 | · | 4 | 1 ↓13 | 24.0 |
 | bern | 11 ↓15 | **31** (Basis 25) | 0 ↓9 | 5 ↓22 | 1 | 1 ↓12 | 2 ↓9 | 24.0 |
 | blaupause | 4 | 1 | · | · | · | 4 | · | 24.0 |
@@ -20,7 +20,7 @@
 | neuchatel | · | 1 | · | · | · | 1 | · | 24.0 |
 | olten | 1 | 13 | 0 ↓1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
-| region | 1 ↓8 | 16 ↓22 | 0 ↓2 | 3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
+| region | 1 ↓8 | 15 ↓22 | 0 ↓2 | 3 | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
 | region_killwangen | **4** (Basis 0) | **22** (Basis 0) | · | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 1 | **10** (Basis 2) | 1 | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **4** (Basis 3) | 10.08 |
@@ -38,8 +38,18 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 
 ## NEUE Befunde
 
+- **aarau** GG: 6 → 9
+  - 2591.0/410.0: zwei Gleise 15 px aufeinander
+  - 2576.3/266.0: zwei Gleise 15 px aufeinander
+  - 2591.4/265.9: zwei Gleise 13 px aufeinander
+  - 3081.3/314.0: zwei Gleise 41 px aufeinander
+  - 2669.1/290.0: zwei Gleise 21 px aufeinander
+  - 2923.5/362.0: zwei Gleise 17 px aufeinander
+  - 2874.6/409.9: zwei Gleise 12 px aufeinander
+  - 2511.1/290.0: zwei Gleise 80 px aufeinander
+  - 1290.1/386.0: zwei Gleise 14 px aufeinander
 - **aarau** GQ: 0 → 1
-  - 2780.2/209.0: Querabstand nach dem Knick 13.2 px statt 19.5 px wie davor
+  - 2742.6/209.0: Querabstand nach dem Knick 13.2 px statt 14.7 px wie davor
 - **basel** GG: 21 → 30
   - 565.5/573.2: zwei Gleise 233 px aufeinander
   - 342.1/658.4: zwei Gleise 22 px aufeinander
@@ -116,13 +126,13 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 426.9/123.2: zwei Gleise 32 px aufeinander
   - 241.5/344.0: zwei Gleise 15 px aufeinander
 - **region** GT: 6 → 7
-  - 1599.1/725.3: Treppe, Versatz 23.3 px
-  - 1847.1/-173.2: Treppe, Versatz 69.8 px
-  - 1862.2/120.6: Treppe, Versatz 11.6 px
-  - 1791.6/165.4: Treppe, Versatz 34.9 px
-  - 1801.7/-18.4: Treppe, Versatz 11.6 px
-  - 3173.9/-163.4: Treppe, Versatz 82.1 px
-  - 3179.6/-153.3: Treppe, Versatz 82.1 px
+  - 1600.5/725.1: Treppe, Versatz 23.3 px
+  - 1848.5/-173.4: Treppe, Versatz 69.8 px
+  - 1863.6/120.4: Treppe, Versatz 11.6 px
+  - 1793.0/165.2: Treppe, Versatz 34.9 px
+  - 1803.1/-18.6: Treppe, Versatz 11.6 px
+  - 3175.2/-163.6: Treppe, Versatz 82.1 px
+  - 3181.0/-153.6: Treppe, Versatz 82.1 px
 - **region_killwangen** GS: 0 → 4
   - 25.4/-121.1: Gleise kreuzen sich (61°) ohne DKW, Kreuzung oder Niveautrennung
   - 507.5/311.0: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
