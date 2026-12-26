@@ -341,6 +341,13 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 26.12.2026 – Biel: neun Pins, Gleisdreieck bis Brügg, Meterspur (Freigabe Daniel 26.12. 09:40, Seite v249, main 31772664, ergebnisse 8480ca2)
+Pins 3i05, 3xwr, 6iz2, 7ahh, 9rx8, r20m, s8tm, zcmv «behoben». Regeln: REGELN 1.10, 1.13, 1.14, 1.17, 1.21, 2.5, 3.6, 4.7.
+Meterspur Biel, Oensingen, Niederbipp (REGELN 2.12), Brügg im Plan Neuchâtel (REGELN 4.10). Bis Ins: nur Idee.
+Inventur 52 → 50. Prüfstand rot wie bisher (osm/unterwerfung a30/a60). GE bei Lengnau ist Fehlalarm (Brückenflügel).
+Pin 6zb2 (Gleisdreieck) bleibt offen: Daniel fand am 26.12. 09:38 noch lose Linien und fehlende Gleise.
+Korrektur auf Branch claude/project-thread-hez0d8, Freigabe gefragt.
+
 ### 26.12.2026 – Pins Runde 3 (Freigabe Daniel 26.12. 09:40, Seite v248, main 182c3b38, ergebnisse 2309d03)
 Pins g8tc, w5d1, 4jy2, p1wq, 2nht, gnmh, czbp, 227n, i06s. Regeln dazu: REGELN 1.4, 1.17, 2.5, 2.13. Skizzen: Ordner pins_runde3.
 Von 166 Bahnhöfen ändern sich nur Baden, Turgi, Killwangen-Spreitenbach, Zweisimmen, Konolfingen, Aarau, Glion und Sagliains (wenige Pixel).
