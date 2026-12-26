@@ -157,8 +157,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **Reste aus RG1 (25.12.2026):** (a) Oensingen: der direkte Weg Solothurn – Balsthal (410 – Gl. 65 – Gl. 45 – 412) bleibt
   dünn, REGELN 1.21 gilt (Daniel 25.12. 21:46: Personenverkehr läuft nicht durch, nur Güterverkehr); siehe «Güterverkehr gegenüber OSM».
   Übriges erledigt (REGELN 1.10, 2.12, 3.2, 4.7).
-- **Meterspur Biel – Ins durchzeichnen (Idee Daniel 25.12.2026 22:07, «irgendwann»):** die Linie nach Ins (asm) endet in Biel als Pfeil
-  (REGELN 2.12); später als Strecke bis Ins mit ihren Halten. Noch kein Auftrag.
+- **Reste aus der Meterspur Biel – Ins (26.12.2026):** (a) Biel Gl. 11: das Tunnelportal liegt in OSM zwischen den beiden Weichen der
+  Ausfahrt und wird nicht gezeichnet. (b) Nidau, Brüttelen, Ins Dorf und weitere: Gleisnummern fehlen in SBB- und OSM-Daten, darum «?» (REGELN 1.20).
 - **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
   114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».

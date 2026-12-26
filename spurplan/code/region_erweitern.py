@@ -7,8 +7,10 @@ der Region eingetragen: Topologie (<name>_topologie.json), OSM-Daten des Regiona
 <b>_fern.json, Bahnhofliste in region_<x>.json, Orte. Angaben in <erweiterung.json>: alles, was region_vorbereiten.py kennt
 (bbox, linien, aeste, radius_je …), dazu
   region            {"konfig": "region_ne.json", "name": "ne_region", "osm": "ne_region.json"}
-  naht              Bahnhof, der schon in der Region liegt; an ihm wird angeschlossen (sein Abgang «naht_ref» entfällt)
-  naht_ref          Liniennummer des bisherigen Abgangs an der Naht
+  naht              Bahnhof, der schon in der Region liegt; an ihm wird angeschlossen (sein Abgang «naht_ref» entfällt).
+                    Mehrere Nähte und andere Namen im Stück: {Bahnhof der Region: Betriebspunkt des Stücks} (Meterspur Biel – Ins)
+  naht_ref          Liniennummer des bisherigen Abgangs an der Naht (nur nötig, wenn es ihn gibt)
+  spur              "schmal": das Stück ist eine Meterspurstrecke (REGELN 2.12, 4.10); ohne Angabe Normalspur
   knoten            [{"haupt": …, "mitglieder": […]}] – Betriebspunkte in einem gemeinsamen Plan
   optionen_je       {Bahnhof: ["--hauptgleise"]}
   repo_bahnhoefe    Bahnhöfe, deren Plan aus dem Workflow «plaene» kommt (kein eigener Ausschnitt)
@@ -26,10 +28,12 @@ TMP = os.path.join("/tmp/region_erweitern", STUECK); shutil.rmtree(TMP, ignore_e
 lies = lambda p: json.load(open(p))
 def schreib(d, p, **kw): json.dump(d, open(p, "w"), ensure_ascii=False, **kw)
 
-# ---- Vorbereitung wie bei einer Linien-Region, nur Normalspur (Meterspur kommt über «meterspur» im Bahnhofplan, REGELN 2.12)
+# ---- Vorbereitung wie bei einer Linien-Region, nur eine Spurweite (Meterspur neben der Normalspur kommt über «meterspur» im
+# Bahnhofplan, REGELN 2.12; eine Meterspurstrecke ist ein eigenes Stück mit «spur»: "schmal")
 D = json.load(gzip.open(DATEN)); D = D["elements"] if "elements" in D else D
 METER = [e for e in D if e["type"] == "way" and e.get("tags", {}).get("railway") == "narrow_gauge"]
-D = [e for e in D if e["type"] != "way" or e.get("tags", {}).get("railway") not in ("narrow_gauge", "funicular", "tram", "light_rail")]
+_ANDERE = ("rail",) if K.get("spur") == "schmal" else ("narrow_gauge",)
+D = [e for e in D if e["type"] != "way" or e.get("tags", {}).get("railway") not in _ANDERE + ("funicular", "tram", "light_rail")]
 schreib({"elements": D}, os.path.join(TMP, "_daten.json"))
 schreib(K.get("knoten", []), os.path.join(TMP, "knoten.json"))
 schreib(K.get("orte", {}), os.path.join(TMP, "orte.json")); schreib(K.get("linien_orte", {}), os.path.join(TMP, "region_lines.json"))
@@ -60,9 +64,11 @@ def ohne(ids):
     T["nodes"] = [n for n in T["nodes"] if n["id"] not in ids]
     T["edges"] = [e for e in T["edges"] if e["a"] not in ids and e["b"] not in ids]
 ohne({n["id"] for n in T["nodes"] if n.get("erweiterung") == STUECK})
-naht = next(n for n in T["nodes"] if n["name"] == K["naht"])
-ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") == K["naht_ref"]
-      and any(naht["id"] in (e["a"], e["b"]) and n["id"] in (e["a"], e["b"]) for e in T["edges"])})
+NAHT = K["naht"] if isinstance(K["naht"], dict) else {K["naht"]: K["naht"]}      # Name in der Region -> Name im Stück
+naht = {k: next(n for n in T["nodes"] if n["name"] == k)["id"] for k in NAHT}
+if K.get("naht_ref"):
+    ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") == K["naht_ref"]
+          and any({n["id"], h} == {e["a"], e["b"]} for e in T["edges"] for h in naht.values())})
 _alt = {w for e in O["elements"] if e.get("erweiterung") == STUECK for w in [(e["type"], e["id"])]}
 O["elements"] = [e for e in O["elements"] if (e["type"], e["id"]) not in _alt]
 
@@ -80,13 +86,13 @@ for e in T["edges"]:
 L["osm_versatz"] = [0, 0]
 
 # ---- Topologie des Stücks anhängen
-nah = {n["id"]: n for n in TN["nodes"]}; nj = next(n for n in TN["nodes"] if n["name"] == K["naht"])
-innen = [n for n in TN["nodes"] if n["kind"] != "exit" and n["id"] != nj["id"]]
+NJ = {next(n for n in TN["nodes"] if n["name"] == v)["id"]: naht[k] for k, v in NAHT.items()}
+innen = [n for n in TN["nodes"] if n["kind"] != "exit" and n["id"] not in NJ]
 # Abgänge, die nur an der Naht hängen, liegen jenseits (dort zeichnet die Region selbst weiter)
-weg = {n["id"] for n in TN["nodes"] if n["kind"] == "exit" and all(nj["id"] in (e["a"], e["b"]) for e in TN["edges"] if n["id"] in (e["a"], e["b"]))}
-nr = max(n["id"] for n in T["nodes"]) + 1; neu = {nj["id"]: naht["id"]}
+weg = {n["id"] for n in TN["nodes"] if n["kind"] == "exit" and all(NJ.keys() & {e["a"], e["b"]} for e in TN["edges"] if n["id"] in (e["a"], e["b"]))}
+nr = max(n["id"] for n in T["nodes"]) + 1; neu = dict(NJ)
 for n in TN["nodes"]:
-    if n["id"] in weg or n["id"] == nj["id"]: continue
+    if n["id"] in weg or n["id"] in NJ: continue
     neu[n["id"]] = nr; x, y = um((n["x"], n["y"]), BN)
     T["nodes"].append(dict(n, id=nr, x=x, y=y, erweiterung=STUECK)); nr += 1
 # OSM-Ways je Strecke: netz_lage ordnet damit den Abgang eines Bahnhofs der richtigen Strecke zu (gleiche Reihenfolge wie "strecken")
@@ -94,6 +100,9 @@ SB = lies(os.path.join(TMP, "stueck_straenge.json"))
 if len(SB["strecken"]) != len(TN["edges"]): sys.exit("Strecken und Topologie passen nicht zusammen")
 for e, st in zip(TN["edges"], SB["strecken"].values()):
     e["ways"] = sorted({w for i in st["straenge"] for w in SB["straenge"][i]["ways"]})
+if K.get("spur") == "schmal":      # Farbe der Strecke (REGELN 1.22) und Platz für die Halte (lage_auto)
+    for e in TN["edges"]: e["schmal"] = True
+    L.setdefault("linienfarbe", {}).update({r_: "#9a5b1e" for r_ in K["linien"]})
 for e in TN["edges"]:
     if e["a"] in weg or e["b"] in weg: continue
     T["edges"].append(dict(e, a=neu[e["a"]], b=neu[e["b"]], geom=[um(p, BN) for p in e["geom"]]))
@@ -130,5 +139,5 @@ for f, d in (("orte.json", K.get("orte", {})), ("region_lines.json", K.get("lini
         if k not in alt or k in K.get("linien_orte_neu", []): alt[k] = v
     schreib(alt, p, indent=1)
 schreib(T, TF); schreib(O, OF); schreib(KR, KF, indent=1); schreib(L, LF, indent=1)
-print(f"{STUECK}: {len(liste)} Bahnhöfe, {sum(1 for n in innen if n['kind'] == 'halt')} Halte, Naht {K['naht']}; Abgänge:",
+print(f"{STUECK}: {len(liste)} Bahnhöfe, {sum(1 for n in innen if n['kind'] == 'halt')} Halte, Naht {', '.join(NAHT)}; Abgänge:",
       [(n["name"], n.get("town")) for n in TN["nodes"] if n["kind"] == "exit" and n["id"] not in weg])
