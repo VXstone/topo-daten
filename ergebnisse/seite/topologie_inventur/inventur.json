@@ -1,15 +1,15 @@
 {
- "offen": 46,
+ "offen": 44,
  "ausnahmen": 2,
  "je_art": {
-  "lose Enden": 7,
+  "lose Enden": 5,
   "Kreuzungen": 21,
   "Gleis auf Gleis": 4,
   "Fahrwege wie OSM": 12,
   "Portale": 2
  },
  "je_regel": {
-  "GE": 7,
+  "GE": 5,
   "GS": 21,
   "GGk": 4,
   "HT3": 2,
@@ -24,7 +24,7 @@
   "bern": 10,
   "region": 2,
   "region_killwangen": 4,
-  "region_ne": 4
+  "region_ne": 2
  },
  "zeilen": [
   {
@@ -81,28 +81,6 @@
    "y": 646.6,
    "status": "offen",
    "nr": 44
-  },
-  {
-   "schluessel": "region_ne:GE:4256:-3152",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 49 px",
-   "x": 4255.9,
-   "y": -3151.7,
-   "status": "offen",
-   "nr": 46
-  },
-  {
-   "schluessel": "region_ne:GE:4251:-3102",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 49 px",
-   "x": 4250.6,
-   "y": -3102.4,
-   "status": "offen",
-   "nr": 45
   },
   {
    "schluessel": "basel:GS:2057:237",
@@ -631,7 +609,7 @@
    "y": 347.9,
    "quelle": "portale",
    "status": "offen",
-   "nr": 47
+   "nr": 45
   },
   {
    "schluessel": "region_killwangen:PT3:330:334",
@@ -643,7 +621,7 @@
    "y": 334.2,
    "quelle": "portale",
    "status": "offen",
-   "nr": 48
+   "nr": 46
   },
   {
    "schluessel": "region:HT8b:635800748",

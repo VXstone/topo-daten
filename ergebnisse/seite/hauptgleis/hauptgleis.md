@@ -14,7 +14,6 @@
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
-| region_ne | · | · | · | · | · | **2** (Basis 0) | 0 ↓1 | 2 |
 | szu__zurich_giesshubel | · | 0 ↓2 | · | · | 2 | · | · | 2 |
 | vereina__sagliains | 0 ↓1 | 1 | · | · | 1 | · | · | 2 |
 | mob__zweisimmen | **1** (Basis 0) | 0 ↓3 | · | · | · | · | · | 1 |
@@ -27,6 +26,7 @@
 | region | · | · | · | · | · | 0 ↓5 | 0 ↓10 | 0 |
 | region_killwangen | · | · | · | · | · | · | · | 0 |
 | region_mob | · | · | · | · | · | · | · | 0 |
+| region_ne | · | · | · | · | · | · | 0 ↓1 | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |
 
@@ -517,9 +517,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
 - **mob__zweisimmen** HT1: 0 → 1
   - 459.3/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
-- **region_ne** HT6: 0 → 2
-  - 4255.9/-3151.7: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
-  - 4250.6/-3102.4: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
 - **solothurn** HT1: 2 → 3
   - 1038.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
   - 1042.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
