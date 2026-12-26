@@ -1,10 +1,10 @@
 {
  "zaehl": {
   "HT1": 10,
-  "HT2": 7,
+  "HT2": 5,
   "HT3": 0,
   "HT4": 1,
-  "HT5": 13,
+  "HT5": 10,
   "HT6": 0,
   "HT7": 0
  },
@@ -114,40 +114,6 @@
   },
   {
    "regel": "HT2",
-   "x": 1961.5,
-   "y": 361.6,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    49138782,
-    64778462,
-    64778474,
-    64778516,
-    65596808,
-    318715165,
-    1090311223,
-    1115503297,
-    1115503298
-   ]
-  },
-  {
-   "regel": "HT2",
-   "x": 1851.8,
-   "y": 551.6,
-   "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    49138782,
-    64778462,
-    64778474,
-    64778516,
-    65596808,
-    318715165,
-    1090311223,
-    1115503297,
-    1115503298
-   ]
-  },
-  {
-   "regel": "HT2",
    "x": 1219.6,
    "y": 695.6,
    "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -221,15 +187,6 @@
   },
   {
    "regel": "HT5",
-   "x": 1923.3,
-   "y": 390.8,
-   "text": "Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM",
-   "von": "Abgang 450 Langenthal (622292650)",
-   "nach": "Gl. 240",
-   "art": "zusaetzlich"
-  },
-  {
-   "regel": "HT5",
    "x": 826.8,
    "y": 154.1,
    "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 13 in OSM, fehlt im Plan",
@@ -253,24 +210,6 @@
    "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 33 in OSM, fehlt im Plan",
    "von": "Abgang 220 Gümmenen (708528178)",
    "nach": "Gl. 33",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1236.8,
-   "y": 374.9,
-   "text": "Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan",
-   "von": "Abgang 220 Gümmenen (708528178)",
-   "nach": "Gl. C30",
-   "art": "fehlt"
-  },
-  {
-   "regel": "HT5",
-   "x": 1243.7,
-   "y": 362.9,
-   "text": "Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan",
-   "von": "Abgang 220 Gümmenen (708528189)",
-   "nach": "Gl. C30",
    "art": "fehlt"
   },
   {
@@ -340,7 +279,7 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 56/56 Ziele im Plan gefunden, OSM 330, Plan 319",
+   "text": "Fahrwege: 56/56 Ziele im Plan gefunden, OSM 330, Plan 320",
    "ohne_lage": []
   }
  ],
@@ -349,7 +288,7 @@
   "VA1": 9,
   "VA2": 1,
   "VB1": 12,
-  "VB2": 15,
+  "VB2": 13,
   "VD1": 29
  }
 }

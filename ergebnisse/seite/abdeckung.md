@@ -1,4 +1,4 @@
-# Hinweis-Abdeckung 17/57
+# Hinweis-Abdeckung 18/57
 
 Befund < 40 px im selben Plan, ohne G2.
 
@@ -44,7 +44,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | lotw | mob__chamby |  | 60.4 | Pfeil andere Seite, Stumpen am Perron |
 | ✓ | mkad | aarau | VD1 | 29.8 | Meterspur-Perron? |
 | · | mp8h | mob__montreux |  | 110.2 | 90 Grad? |
-| · | obvp | solothurn |  | 51.8 | 90 Grad Knick? |
+| ✓ | obvp | solothurn | MK, MZ | 2.5 | 90 Grad Knick? |
 | ✓ | q31m | mob__zweisimmen | MQ | 15.5 | Meterspur an 6/7 nicht angebunden |
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
 | ✓ | r9xv | aarau | VD1 | 11.1 | Stummel korrekt? |
@@ -53,7 +53,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | tnvp | konolfingen | MQ | 28.4 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 49.3 | DKW? |
 | ✓ | u13h | mob__zweisimmen | MQ | 19.2 | Stumpen Normalspur? |
-| · | uyue | solothurn |  | 57.8 | Perron auf Gleis, gerader Knubbel |
+| · | uyue | solothurn |  | 45.2 | Perron auf Gleis, gerader Knubbel |
 | · | v2w8 | region_mob |  | 222.1 | Riesenabstand Schiebebühne |
 | ✓ | vnyq | aarau | VB1, VD1 | 9.2 | Zwischengerade |
 | · | wvrp | mob__zweisimmen |  | 53.4 | kreuzt das andere oder biegt von DKW falsch ab |

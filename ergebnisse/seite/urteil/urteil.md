@@ -1,44 +1,27 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 42 (geeicht) + 15 ungeeicht; neu gegen veröffentlicht: 3 falsch, 0 neu gemessen, 12 ungeeicht, 0 Pins; behoben 2; Sperre SP: 6 (SP1 aarau, SP1 region, SP1 region_ne, SP2 region_ne, SP3 olten)
+Topologie offen 38 (geeicht) + 3 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Sperre SP: 10 (SP1 aarau, SP1 basel, SP1 bern, SP1 region, SP1 region_killwangen, SP1 region_ne, SP1 solothurn, SP2 basel, SP2 bern, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
 | SP1 | aarau | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP1 | basel | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP2 | basel | G0 schlechter als veröffentlicht: GQ 4→5 |
+| SP1 | bern | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP2 | bern | G0 schlechter als veröffentlicht: GG 31→32, GQ 0→1 |
 | SP1 | region | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP1 | region_killwangen | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP1 | region_ne | Plan geändert, nicht in der Liste von Schritt – (keine) |
-| SP2 | region_ne | G0 schlechter als veröffentlicht: GE 0→1 |
-| SP2 | region_ne | HT schlechter als veröffentlicht: HT6 0→13, HT7 0→1 |
+| SP1 | solothurn | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP3 | olten | Handlinien gezeichnet 97→98 |
 
-## Falsch: neue Zeile in geändertem Plan (zurücknehmen oder beheben)
 
-| Plan | Bahnhof | Regel | Lage | Text |
-|---|---|---|---|---|
-| region_ne |  | GS | -2759.8, 1470.9 | Gleise kreuzen sich (88°) ohne DKW, Kreuzung oder Niveautrennung |
-| region_ne |  | GE | 626.1, -1248.3 | Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px |
-| region_ne |  | HT7 | -2759.9, 1470.9 | Linie der Region (ohne Abgang) kreuzt einer anderen Linie ohne OSM-Kreuzung |
+## Behoben gegen veröffentlicht: 3
 
-## Neu, ungeeicht (zum Ansehen): 12
-
-- region_ne PT3 (-2503.8, 324.2) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2484.8, 319.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2676.4, 1389.0) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2714.2, 1428.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2735.7, 1450.3) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-2757.0, 1472.4) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2421.2, 164.5) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2447.6, 210.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2272.7, -102.9) Portal ohne OSM-Portalstelle
-- region_ne PT3 (2262.8, -120.0) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-775.0, -545.1) Portal ohne OSM-Portalstelle
-- region_ne PT3 (-715.1, -550.6) Portal ohne OSM-Portalstelle
-
-## Behoben gegen veröffentlicht: 2
-
-- region_ne GS (3006.5, -2376.8) Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bien
+- bern GS (1961.6, 361.4) Kreuzung ohne OSM-Grund (IDs): Way 65596808 × 1115503298 – kein gemeinsamer Knoten, gleiche Ebene
+- basel HT5 (1739.2, 404.0) Fahrweg falsch an Weiche 299179118: im Plan führt Way 235199973 auf Way 179634230 weiter, in OSM ist der Weich
 - region_ne HT3 (3023.6, -2486.7) Gleis an falscher Weiche: Way 146658734 hängt im Plan an Weiche 1603626258, in OSM an 308685797
 
 ## Abgenommene Bahnhöfe mit offener Topologie
@@ -50,8 +33,8 @@ Topologie offen 42 (geeicht) + 15 ungeeicht; neu gegen veröffentlicht: 3 falsch
 
 | Plan | offen (geeicht) | ungeeicht | falsch neu |
 |---|---|---|---|
-| basel | 26 | 0 | 0 |
-| bern | 10 | 0 | 0 |
-| region_ne | 3 | 12 | 3 |
+| basel | 25 | 0 | 0 |
+| bern | 9 | 0 | 0 |
 | region_killwangen | 2 | 2 | 0 |
 | region | 1 | 1 | 0 |
+| region_ne | 1 | 0 | 0 |

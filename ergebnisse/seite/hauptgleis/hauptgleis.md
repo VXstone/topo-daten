@@ -6,8 +6,7 @@
 |---|---|---|---|---|---|---|---|---|
 | basel | **9** (Basis 0) | **16** (Basis 0) | **6** (Basis 0) | **1** (Basis 0) | **402** (Basis 0) | · | · | 434 |
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
-| bern | **10** (Basis 0) | **7** (Basis 0) | · | **1** (Basis 0) | **13** (Basis 0) | · | · | 31 |
-| region_ne | · | · | · | · | · | **13** (Basis 0) | 1 | 14 |
+| bern | **10** (Basis 0) | **5** (Basis 0) | · | **1** (Basis 0) | **10** (Basis 0) | · | · | 26 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | aarau | 3 | 0 ↓4 | · | 0 ↓1 | 0 ↓9 | · | · | 3 |
@@ -27,6 +26,7 @@
 | region | · | · | · | · | · | 0 ↓5 | 0 ↓10 | 0 |
 | region_killwangen | · | · | · | · | · | · | · | 0 |
 | region_mob | · | · | · | · | · | · | · | 0 |
+| region_ne | · | · | · | · | · | · | 0 ↓1 | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |
 
@@ -64,7 +64,7 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **basel** HT3: 0 → 6
   - 1911.5/350.5: Gleis (Way 182405579) im Plan an Knoten 1390731770 angebunden, in OSM nicht
   - 1096.8/381.2: Gleis (Way 27290878) im Plan an Knoten 299177311 angebunden, in OSM nicht
-  - 1901.5/333.2: Gleis (Way 182405579) im Plan an Knoten 299179733 angebunden, in OSM nicht
+  - 1901.4/333.2: Gleis (Way 182405579) im Plan an Knoten 299179733 angebunden, in OSM nicht
   - 1929.2/381.2: Gleis (Way 182405579) im Plan an Knoten 1390731760 angebunden, in OSM nicht
   - 1929.2/381.2: Gleis (Way 27256074) im Plan an Knoten 1390731760 angebunden, in OSM nicht
   - 934.1/533.1: Gleis (Way 27290877) im Plan an Knoten 1506798042 angebunden, in OSM nicht
@@ -484,23 +484,18 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 969.9/695.6: OSM-Weiche 800046332 ohne Abzweig im Plan
   - 594.6/455.6: OSM-Weiche 255620564 ohne Abzweig im Plan
   - 970.3/503.6: OSM-Weiche 817895873 ohne Abzweig im Plan
-- **bern** HT2: 0 → 7
+- **bern** HT2: 0 → 5
   - 791.9/145.7: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 1619.5/271.9: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1961.5/361.6: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
-  - 1851.8/551.6: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 1219.6/695.6: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 690.4/206.0: Gleise berühren sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 1100.7/302.0: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - **bern** HT4: 0 → 1
   - 1553.8/575.6: Weiche 794609850: Äste (Ways 64778462, 65596808) im Plan auf der anderen Seite als in OSM
-- **bern** HT5: 0 → 13
-  - 1923.3/390.8: Fahrweg Abgang 450 Langenthal (622292650) ↔ Gl. 240 im Plan, nicht in OSM
+- **bern** HT5: 0 → 10
   - 826.8/154.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 13 in OSM, fehlt im Plan
   - 679.2/202.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 299 in OSM, fehlt im Plan
   - 742.5/166.1: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. 33 in OSM, fehlt im Plan
-  - 1236.8/374.9: Fahrweg Abgang 220 Gümmenen (708528178) ↔ Gl. C30 in OSM, fehlt im Plan
-  - 1243.7/362.9: Fahrweg Abgang 220 Gümmenen (708528189) ↔ Gl. C30 in OSM, fehlt im Plan
   - 1547.1/426.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 2 in OSM, fehlt im Plan
   - 1579.2/414.8: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 3 in OSM, fehlt im Plan
   - 1904.7/230.0: Fahrweg Abgang 450 Langenthal (487156005) ↔ Gl. 360 in OSM, fehlt im Plan
@@ -517,20 +512,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
 - **mob__zweisimmen** HT1: 0 → 1
   - 459.3/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
-- **region_ne** HT6: 0 → 13
-  - 1057.7/640.7: Avenches: Abgang Linie 251 (Murten) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 658.8/961.0: Avenches: Abgang Linie 251 (Payerne) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -2089.9/696.2: Boudry: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -2082.3/702.7: Boudry: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 139.1/-881.6: Neuchâtel: Abgang Linie 220 (Ins) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 129.0/-899.0: Neuchâtel: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 124.0/-907.7: Neuchâtel: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 244.1/-1033.8: Saint-Blaise CFF: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 250.2/-1025.9: Saint-Blaise CFF: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 1200.3/-847.7: Gampelen: Abgang Linie 220 (Ins) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 1200.6/-837.6: Gampelen: Abgang Linie 220 (Ins) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -3047.4/1816.1: Onnens-Bonvillars: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -3055.1/1809.5: Onnens-Bonvillars: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
 - **solothurn** HT1: 2 → 3
   - 1038.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
   - 1042.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
