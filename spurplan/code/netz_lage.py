@@ -75,6 +75,10 @@ for i, n in nodes.items():
         # keine eigene Fassung für den Regionalplan mehr (E1 30.11.2026, REGELN 4.11 «eine Fassung je Bahnhof»):
         # der Regionalplan nimmt immer den Bahnhofplan <b>_ports.json / <b>_bare.svg
         PORTS[i] = json.load(open(n["inset"] + "_ports.json")); PORTS[i]["_inset"] = n["inset"]
+        # Abgang der Meterspur im Bahnhofplan (REGELN 2.12; Biel und Ins, 26.12.2026): Anschluss, sobald eine Strecke der Region auf
+        # seinem OSM-Way liegt; sonst bleiben Pfeil und Ziel wie im Bahnhofplan
+        _wh = {w_ for e_ in edges if i in (e_["a"], e_["b"]) for w_ in e_.get("ways", ())}
+        PORTS[i]["ports"] += [p_ for p_ in PORTS[i].get("meterspur_ports", []) if p_["way"] in _wh]
 for a in [i for i in nodes if nodes[i]["inset"]]:
     for b in [i for i in nodes if nodes[i]["inset"]]:
         if a != b and dist(a, b) < CFG["cover_m"] and nodes[b]["name"] not in L0.get("als_halt", []) \
@@ -893,7 +897,9 @@ def connector(A, a, B, b, direkt=False, pfeil=False):
         best_ = None
         for u in DV:
             if turn(a, u) > 61 or turn(a, u) < 3: continue
-            for t in np.arange(st / 2, 8 * st + 1, st / 4):
+            # dazu genau der Schnittpunkt mit der Geraden des anderen Anschlusses: dort bleibt kein kleiner Knick vor dem Ziel (26.12.2026, Biel – Nidau 6°)
+            _Mx = np.array([u, -b]).T; _tx = np.linalg.solve(_Mx, B1 - A1) if abs(np.linalg.det(_Mx)) > 1e-3 else (-1.0, -1.0)
+            for t in list(np.arange(st / 2, 8 * st + 1, st / 4)) + ([float(_tx[0])] if st / 2 <= _tx[0] <= 8 * st and _tx[1] > 1 else []):
                 P1 = A1 + u * t; e = B1 - P1; Le = float(np.linalg.norm(e))
                 if Le < 1: continue
                 dirs = [a, u, e / Le, -b]
@@ -1095,6 +1101,9 @@ for n in [n for n in ids if nodes[n]["inset"]]:
     svg = open(nodes[n]["inset"] + "_bare.svg").read()
     for _id in PF_WEG.get(n, ()):           # verbundene Pfeile: Spitze weglassen, der Stummel bleibt
         svg = re.sub(r'<path[^>]*data-pfeil="%d"[^>]*/>' % _id, "", svg)
+    for _p in P.get("meterspur_ports", []):  # Meterspur läuft als Strecke weiter: Pfeil und Ziel weg (REGELN 2.12)
+        if _p in P["ports"]: svg = re.sub(r'<path[^>]*data-ms-abgang="%s"/>|<text[^>]*data-ms-abgang="%s">[^<]*</text>' % (_p["way"], _p["way"]), "", svg)
+    svg = re.sub(r' data-ms-abgang="[^"]*"', "", svg)
     for _x, _y in PF_STUMMEL.get(n, ()):
         svg = re.sub(r"\s?M[-\d.,]+(?:Q[-\d., ]+)?L%.1f,%.1f(?=[\s\"])" % (_x, _y), "", svg)
     a_ = ROT.get(n, 0)
@@ -1685,6 +1694,7 @@ if os.path.exists(_OSM_F):
     # Unterquerung der 540 auch am Eppenberg der 650). Trägt der Tunnel-Way eine Liniennummer (OSM ref) und kennt die Strecke
     # Liniennummern, zählt er nur für Strecken mit dieser Nummer; ohne Nummer wie bisher.
     _RREF = {id(r_): {str(f_) for e_ in r_["edges"] for f_ in (e_.get("refs") or [])} for r_ in routes}
+    _RWAY = {id(r_): {w_ for e_ in r_["edges"] for w_ in e_.get("ways", ())} if all(e_.get("ways") for e_ in r_["edges"]) else set() for r_ in routes}
     def _tunnel_hier(w_, rid_):
         ref_ = {x_.strip() for x_ in str(w_["tags"].get("ref", "")).split(";") if x_.strip()}
         return not ref_ or not _RREF.get(rid_) or bool(ref_ & _RREF[rid_])
@@ -1695,6 +1705,7 @@ if os.path.exists(_OSM_F):
             ps_ = [_P[n_] for n_ in w_["nodes"]]
             if len(ps_) < 2 or max(ln.distance(_Ptg(q)) for q in (ps_[0], ps_[-1])) > 60: continue
             if not _tunnel_hier(w_, rid): continue
+            if _RWAY.get(rid) and w_["id"] not in _RWAY[rid]: continue      # Tunnel im Bahnhof (Biel Gl. 11): sein Portal liegt vor der letzten Weiche des Bahnhofplans, nicht auf der Strecke
             a_, b_ = sorted((ln.project(_Ptg(ps_[0])), ln.project(_Ptg(ps_[-1]))))
             iv.append([a_, b_, w_["id"], w_["id"]])
             if os.environ.get("TUNDBG"): print("  tw", w_["id"], w_["tags"].get("name"), w_["tags"].get("tunnel:name"), round(b_ - a_), round(a_))

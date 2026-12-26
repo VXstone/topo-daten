@@ -18,13 +18,14 @@ def plan_weichen(ordner, plan, inc, weichen):
     wie netz_lage.py sie einsetzt)."""
     plan = plan.replace("_regional", "")
     if os.path.exists(os.path.join(ordner, f"{plan}_regional_ports.json")): plan += "_regional"
-    f = os.path.join(ordner, f"{plan}_netz.json")
+    f = os.path.join(ordner, f"{plan}_netz.json"); p_ = os.path.join(ordner, f"{plan}_ports.json")
+    ms = set(json.load(open(p_)).get("meterspur_knoten", [])) & set(weichen) if os.path.exists(p_) else set()      # Meterspurbild (REGELN 2.12)
     if os.path.exists(f):
-        return {w["id"] for w in json.load(open(f)).get("weichen_osm", []) if w.get("im_plan")}
+        return ms | {w["id"] for w in json.load(open(f)).get("weichen_osm", []) if w.get("im_plan")}
     f = os.path.join(ordner, f"{plan}_ports.json")
     if not os.path.exists(f): return set()
     pw = set(json.load(open(f)).get("ways", []))
-    return {n for n in weichen if len(inc.get(n, set()) & pw) >= 2}
+    return ms | {n for n in weichen if len(inc.get(n, set()) & pw) >= 2}
 
 def spurwechsel(ways, weichen):
     """[(Weiche a, Weiche b, Way)] je Spurwechsel: Way mit service=crossover oder kurzes (< 300 m) Gleis ohne usage/service
