@@ -37,13 +37,11 @@
     "Heitersbergtunnel"
    ],
    "ort": [
-    328.8,
-    363.2
+    299.1,
+    348.1
    ],
    "orte": 4,
-   "portale": [
-    2
-   ],
+   "portale": [],
    "laenge": 10029,
    "gruppen": [
     105875224
@@ -53,8 +51,8 @@
    "stelle": 60285351,
    "name": [],
    "ort": [
-    -5.2,
-    -158.9
+    -8.3,
+    -143.7
    ],
    "orte": 4,
    "portale": [
@@ -91,8 +89,8 @@
    "stelle": 8367512566,
    "name": [],
    "ort": [
-    -1067.3,
-    698.3
+    -1051.1,
+    670.1
    ],
    "orte": 1,
    "portale": [],
@@ -103,5 +101,19 @@
   }
  ],
  "portale": 4,
- "befunde": []
+ "befunde": [
+  {
+   "regel": "PT1",
+   "stelle": 251699066,
+   "x": 299.1,
+   "y": 348.1,
+   "text": "Portal fehlt: Heitersbergtunnel 10029 m (OSM-Knoten 251699066, Tunnel-Way 109246273) – Gegenstück gezeichnet"
+  },
+  {
+   "regel": "PT3",
+   "x": 330.2,
+   "y": 334.5,
+   "text": "Portal ohne OSM-Portalstelle"
+  }
+ ]
 }

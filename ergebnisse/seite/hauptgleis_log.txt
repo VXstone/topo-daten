@@ -2,11 +2,11 @@ aarau                                  HT1 3 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 basel                                  HT1 9 HT2 16 HT3 6 HT4 1 HT5 389 HT6 0 HT7 0
 bern                                   HT1 10 HT2 7 HT3 0 HT4 1 HT5 13 HT6 0 HT7 0
 ins                                    HT1 0 HT2 0 HT3 0 HT4 0 HT5 2 HT6 0 HT7 0
-konolfingen                            HT1 0 HT2 0 HT3 0 HT4 0 HT5 2 HT6 0 HT7 0
+konolfingen                            HT1 0 HT2 0 HT3 0 HT4 0 HT5 3 HT6 0 HT7 0
 mob__chamby                            HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 mob__montbovon                         HT1 3 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 mob__montreux                          HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
-mob__zweisimmen                        HT1 2 HT2 1 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
+mob__zweisimmen                        HT1 1 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 murten                                 HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 neuchatel                              HT1 0 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 olten                                  HT1 10 HT2 21 HT3 5 HT4 4 HT5 165 HT6 0 HT7 0
@@ -21,9 +21,9 @@ rothrist                               HT1 1 HT2 1 HT3 0 HT4 0 HT5 5 HT6 0 HT7 0
 solothurn                              HT1 3 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
 szu__zurich_giesshubel                 HT1 0 HT2 0 HT3 0 HT4 0 HT5 2 HT6 0 HT7 0
 vereina__klosters_platz                HT1 3 HT2 0 HT3 0 HT4 0 HT5 1 HT6 0 HT7 0
-vereina__sagliains                     HT1 2 HT2 1 HT3 0 HT4 0 HT5 1 HT6 0 HT7 0
+vereina__sagliains                     HT1 0 HT2 1 HT3 0 HT4 0 HT5 1 HT6 0 HT7 0
 zofingen                               HT1 1 HT2 0 HT3 0 HT4 0 HT5 0 HT6 0 HT7 0
-Hauptgleis HT: {'HT1': 47, 'HT2': 47, 'HT3': 11, 'HT4': 6, 'HT5': 580, 'HT6': 2, 'HT7': 2} – 25 Pläne, 15 mit HT > 0
+Hauptgleis HT: {'HT1': 44, 'HT2': 46, 'HT3': 11, 'HT4': 6, 'HT5': 581, 'HT6': 2, 'HT7': 2} – 25 Pläne, 15 mit HT > 0
 NEU basel HT1: 0 -> 9
 NEU basel HT2: 0 -> 16
 NEU basel HT3: 0 -> 6
@@ -35,8 +35,7 @@ NEU bern HT4: 0 -> 1
 NEU bern HT5: 0 -> 13
 NEU ins HT5: 0 -> 2
 NEU mob__montbovon HT1: 2 -> 3
-NEU mob__zweisimmen HT1: 0 -> 2
+NEU mob__zweisimmen HT1: 0 -> 1
 NEU region_ne HT6: 0 -> 2
 NEU region_ne HT7: 1 -> 2
 NEU solothurn HT1: 2 -> 3
-NEU vereina__sagliains HT1: 1 -> 2

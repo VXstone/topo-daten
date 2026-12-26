@@ -10,14 +10,14 @@
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | region_ne | · | · | · | · | · | **2** (Basis 0) | **2** (Basis 1) | 4 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
-| vereina__sagliains | **2** (Basis 1) | 1 | · | · | 1 | · | · | 4 |
 | aarau | 3 | 0 ↓4 | · | 0 ↓1 | 0 ↓9 | · | · | 3 |
+| konolfingen | · | 0 ↓2 | · | · | 3 ↓6 | · | · | 3 |
 | mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
-| mob__zweisimmen | **2** (Basis 0) | 1 ↓3 | · | · | · | · | · | 3 |
 | solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
-| konolfingen | · | 0 ↓2 | · | · | 2 ↓6 | · | · | 2 |
 | szu__zurich_giesshubel | · | 0 ↓2 | · | · | 2 | · | · | 2 |
+| vereina__sagliains | 0 ↓1 | 1 | · | · | 1 | · | · | 2 |
+| mob__zweisimmen | **1** (Basis 0) | 0 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__chamby | 0 ↓1 | 0 ↓1 | · | 0 ↓1 | 0 ↓1 | · | · | 0 |
 | mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |
@@ -502,9 +502,8 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 245.2/189.8: OSM-Weiche 427804058 ohne Abzweig im Plan
   - 349.7/158.0: OSM-Weiche 6734556938 ohne Abzweig im Plan
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
-- **mob__zweisimmen** HT1: 0 → 2
-  - 480.6/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
-  - 456.0/440.0: OSM-Weiche 5300983598 ohne Abzweig im Plan
+- **mob__zweisimmen** HT1: 0 → 1
+  - 459.3/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
 - **region_ne** HT6: 0 → 2
   - 4156.9/-3055.9: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
   - 4154.0/-3010.8: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
@@ -515,6 +514,3 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1038.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
   - 1042.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
   - 1128.9/184.4: OSM-Weiche 630418379 ohne Abzweig im Plan
-- **vereina__sagliains** HT1: 1 → 2
-  - 275.9/171.2: OSM-Weiche 2215377126 ohne Abzweig im Plan
-  - 279.2/171.2: OSM-Weiche 2215377129 ohne Abzweig im Plan

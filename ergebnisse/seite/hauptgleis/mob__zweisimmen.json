@@ -1,7 +1,7 @@
 {
  "zaehl": {
-  "HT1": 2,
-  "HT2": 1,
+  "HT1": 1,
+  "HT2": 0,
   "HT3": 0,
   "HT4": 0,
   "HT5": 0,
@@ -11,34 +11,10 @@
  "befunde": [
   {
    "regel": "HT1",
-   "x": 480.6,
+   "x": 459.3,
    "y": 272.0,
    "text": "OSM-Weiche 4030958947 ohne Abzweig im Plan",
    "osm": 4030958947
-  },
-  {
-   "regel": "HT1",
-   "x": 456.0,
-   "y": 440.0,
-   "text": "OSM-Weiche 5300983598 ohne Abzweig im Plan",
-   "osm": 5300983598
-  },
-  {
-   "regel": "HT2",
-   "x": 270.9,
-   "y": 368.0,
-   "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
-   "ways": [
-    24289106,
-    154217577,
-    200986826,
-    548732851,
-    548732852,
-    548740275,
-    674288586,
-    959792635,
-    959792639
-   ]
   },
   {
    "regel": "_info",
@@ -63,11 +39,11 @@
    ]
   }
  ],
- "auf_plan": 1,
+ "auf_plan": 2,
  "osm_abgleich": {
-  "VA1": 1,
+  "VA1": 2,
+  "VA2": 1,
   "VB1": 6,
-  "VB2": 1,
-  "VD1": 9
+  "VD1": 8
  }
 }

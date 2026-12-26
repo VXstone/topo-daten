@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 49 (geeicht) + 2 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 4 (SP1 aarau, SP1 region, SP2 aarau, SP3 olten)",
+ "zusammenfassung": "Topologie offen 48 (geeicht) + 4 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 2; Sperre SP: 11 (SP1 aarau, SP1 konolfingen, SP1 mob__zweisimmen, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_vereina, SP1 vereina__sagliains, SP2 aarau, SP2 konolfingen, SP3 olten)",
  "seit": "5e9e623",
  "geeicht": [
   "GE",
@@ -41,9 +41,9 @@
    "falsch": 0
   },
   "region_killwangen": {
-   "offen": 3,
-   "ungeeicht": 0,
-   "falsch": 0
+   "offen": 2,
+   "ungeeicht": 2,
+   "falsch": 1
   },
   "region_ne": {
    "offen": 9,
@@ -53,40 +53,93 @@
  },
  "abgenommen": {},
  "plan_geaendert": {
+  "region_killwangen": true,
   "aarau": true,
   "basel": false,
   "bern": false,
   "ins": false,
   "kerzers": false,
-  "konolfingen": false,
+  "konolfingen": true,
   "mob__chamby": false,
   "mob__montbovon": false,
   "mob__montreux": false,
-  "mob__zweisimmen": false,
+  "mob__zweisimmen": true,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_killwangen": false,
-  "region_mob": false,
+  "region_mob": true,
   "region_ne": false,
   "region_szu": false,
-  "region_vereina": false,
+  "region_vereina": true,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
   "thun": false,
   "vereina__klosters_platz": false,
-  "vereina__sagliains": false,
+  "vereina__sagliains": true,
   "zofingen": false
  },
  "messlatte": [],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_killwangen:GE:782:647",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 197 px",
+   "x": 782.2,
+   "y": 647.0,
+   "bahnhof": null
+  }
+ ],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "region_killwangen:PT1:251699066",
+   "plan": "region_killwangen",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Heitersbergtunnel 10029 m (OSM-Knoten 251699066, Tunnel-Way 109246273) – Gegenstück gezeichnet",
+   "x": 299.1,
+   "y": 348.1,
+   "bahnhof": "langacher"
+  },
+  {
+   "schluessel": "region_killwangen:PT3:330:334",
+   "plan": "region_killwangen",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 330.2,
+   "y": 334.5,
+   "bahnhof": null
+  }
+ ],
  "neu_pins": [],
- "behoben": [],
+ "behoben": [
+  {
+   "schluessel": "region_killwangen:GE:832:678",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 220 px",
+   "x": 831.5,
+   "y": 677.7,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_killwangen:GGk:464:350",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 1.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": 463.5,
+   "y": 349.7,
+   "bahnhof": null
+  }
+ ],
  "sperre_sp": [
   {
    "sperre": "SP1",
@@ -100,7 +153,42 @@
   },
   {
    "sperre": "SP1",
+   "plan": "konolfingen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "konolfingen",
+   "text": "HT schlechter als veröffentlicht: HT5 2→3"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "mob__zweisimmen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_mob",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_vereina",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "vereina__sagliains",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {

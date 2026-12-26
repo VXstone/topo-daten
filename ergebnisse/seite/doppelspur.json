@@ -584,145 +584,60 @@
   "killwangen__killwangen_spreitenbach": [
    {
     "ebenen": [
-     9,
-     7
-    ],
-    "parallel_m": 61,
-    "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 30243044/105877219 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (61 m parallel)",
-    "ways": [
-     30243044,
-     105877219
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     9,
+     8,
      6
-    ],
-    "parallel_m": 71,
-    "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 30243044/105877221 (710): 3 Ebenen auseinander statt 1, kein Perron dazwischen (71 m parallel)",
-    "ways": [
-     30243044,
-     105877221
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     9,
-     7
-    ],
-    "parallel_m": 41,
-    "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 104855302/105877219 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (41 m parallel)",
-    "ways": [
-     104855302,
-     105877219
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     9,
-     7
     ],
     "parallel_m": 55,
     "ref": "710",
     "regel": "HDz",
-    "text": "Doppelspur 104855332/105877219 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (55 m parallel), Gleis dazwischen [109246278]",
+    "text": "Doppelspur 104855332/105877219 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (55 m parallel), Gleis dazwischen [105877214, 109246278]",
     "ways": [
      104855332,
      105877219
     ],
     "zwischen": [
+     105877214,
      109246278
     ]
    },
    {
     "ebenen": [
-     6,
-     4
-    ],
-    "parallel_m": 45,
-    "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 105877221/105880299 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (45 m parallel)",
-    "ways": [
-     105877221,
-     105880299
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
      2,
      4
-    ],
-    "parallel_m": 138,
-    "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 105880285/109246276 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (138 m parallel)",
-    "ways": [
-     105880285,
-     109246276
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     2,
-     4
-    ],
-    "parallel_m": 151,
-    "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 105880295/109246276 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (151 m parallel)",
-    "ways": [
-     105880295,
-     109246276
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     2,
-     4
-    ],
-    "parallel_m": 74,
-    "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 105880298/109246276 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (74 m parallel)",
-    "ways": [
-     105880298,
-     109246276
-    ],
-    "zwischen": []
-   },
-   {
-    "ebenen": [
-     2,
-     5
     ],
     "parallel_m": 87,
     "ref": "710",
-    "regel": "HD",
-    "text": "Doppelspur 105880304/105889530 (710): 3 Ebenen auseinander statt 1, kein Perron dazwischen (87 m parallel)",
+    "regel": "HDz",
+    "text": "Doppelspur 105880304/105889530 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (87 m parallel), Gleis dazwischen [105889533]",
     "ways": [
      105880304,
      105889530
     ],
-    "zwischen": []
+    "zwischen": [
+     105889533
+    ]
    },
    {
     "ebenen": [
-     8,
-     10
+     3,
+     5
+    ],
+    "parallel_m": 147,
+    "ref": "710",
+    "regel": "HDz",
+    "text": "Doppelspur 105889533/105913893 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (147 m parallel), Gleis dazwischen [105889530]",
+    "ways": [
+     105889533,
+     105913893
+    ],
+    "zwischen": [
+     105889530
+    ]
+   },
+   {
+    "ebenen": [
+     7,
+     9
     ],
     "parallel_m": 60,
     "ref": "710",
@@ -743,13 +658,13 @@
   "killwangen__turgi": [
    {
     "ebenen": [
-     4,
+     3,
      0
     ],
     "parallel_m": 56,
     "ref": "710",
     "regel": "HDz",
-    "text": "Doppelspur 100968387/114704205 (710): 4 Ebenen auseinander statt 1, kein Perron dazwischen (56 m parallel), Gleis dazwischen [114706198, 114706199]",
+    "text": "Doppelspur 100968387/114704205 (710): 3 Ebenen auseinander statt 1, kein Perron dazwischen (56 m parallel), Gleis dazwischen [114706198, 114706199]",
     "ways": [
      100968387,
      114704205
@@ -761,31 +676,28 @@
    },
    {
     "ebenen": [
-     4,
+     3,
      1
     ],
     "parallel_m": 90,
     "ref": "710",
-    "regel": "HDz",
-    "text": "Doppelspur 100968387/114706191 (710): 3 Ebenen auseinander statt 1, kein Perron dazwischen (90 m parallel), Gleis dazwischen [100968383, 199586861]",
+    "regel": "HD",
+    "text": "Doppelspur 100968387/114706191 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (90 m parallel)",
     "ways": [
      100968387,
      114706191
     ],
-    "zwischen": [
-     100968383,
-     199586861
-    ]
+    "zwischen": []
    },
    {
     "ebenen": [
-     4,
+     3,
      1
     ],
     "parallel_m": 134,
     "ref": "710",
     "regel": "HD",
-    "text": "Doppelspur 100968387/114706199 (710): 3 Ebenen auseinander statt 1, kein Perron dazwischen (134 m parallel)",
+    "text": "Doppelspur 100968387/114706199 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (134 m parallel)",
     "ways": [
      100968387,
      114706199
@@ -795,23 +707,7 @@
   ],
   "killwangen__wettingen": [],
   "killwangen__wurenlos": [],
-  "konolfingen": [
-   {
-    "ebenen": [
-     2,
-     4
-    ],
-    "parallel_m": 233,
-    "ref": "430",
-    "regel": "HD",
-    "text": "Doppelspur 156704985/606748594 (430): 2 Ebenen auseinander statt 1, kein Perron dazwischen (233 m parallel)",
-    "ways": [
-     156704985,
-     606748594
-    ],
-    "zwischen": []
-   }
-  ],
+  "konolfingen": [],
   "la_neuveville": [],
   "la_presta_mines_d_asphalte": [],
   "laufelfingen": [],
@@ -1492,8 +1388,8 @@
    "HDz": 0
   },
   "killwangen__killwangen_spreitenbach": {
-   "HD": 9,
-   "HDz": 1
+   "HD": 1,
+   "HDz": 3
   },
   "killwangen__langacher": {
    "HD": 0,
@@ -1516,8 +1412,8 @@
    "HDz": 0
   },
   "killwangen__turgi": {
-   "HD": 1,
-   "HDz": 2
+   "HD": 2,
+   "HDz": 1
   },
   "killwangen__wettingen": {
    "HD": 0,
@@ -1528,7 +1424,7 @@
    "HDz": 0
   },
   "konolfingen": {
-   "HD": 1,
+   "HD": 0,
    "HDz": 0
   },
   "la_neuveville": {
