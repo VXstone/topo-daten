@@ -34,6 +34,17 @@
    },
    "daniel": "25.12.2026 14:36 (Karte «Ganzes Depot zeichnen»: breitere Plangrenze nur für Giesshübel, eingetragen als Ausnahme)",
    "anlass": "Depot Giesshübel ganz zeichnen (Pins hlj0, cq70, gedh, hyhv, cq8y)"
+  },
+  {
+   "feld": "override_schluessel",
+   "von": null,
+   "auf": {
+    "biel_bienne@ne": 2,
+    "niederbipp@olten": 2,
+    "oensingen@olten": 2
+   },
+   "daniel": "26.12.2026 09:40 (Karte «Ja, veröffentlichen»: die Sperren für Meterspur und Prüfmeldungen gelten als freigegeben)",
+   "anlass": "Meterspur Biel, Oensingen, Niederbipp (meterspur, meterspur_cfg) wie Solothurn und Bern"
   }
  ],
  "schalter_ohne_regel": [
@@ -236,7 +247,10 @@
   "wangen_bei_olten@olten": 3,
   "zofingen@olten": 13,
   "basel@repo": 0,
-  "bern@repo": 2
+  "bern@repo": 2,
+  "biel_bienne@ne": 2,
+  "niederbipp@olten": 2,
+  "oensingen@olten": 2
  },
  "ausnahmen": {
   "hauptgleis": 1,

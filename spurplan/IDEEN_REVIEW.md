@@ -136,7 +136,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   gegenüber OSM»): in einem Durchgang alle Stellen sammeln, wo nur Güterzüge durchfahren und OSM anders markiert ist oder der Plan
   darum dünn endet, und mit Daniel festhalten (REGELN 1.21). Erster Fall: Oensingen, Solothurn – Balsthal. Noch kein Schritt.
 - **Autoverlad als Perron mit Autosymbol** (Pin fuyq, 6.11.): Selfranga, Sagliains, Realp, Oberwald, Brig, Iselle, Kandersteg, Goppenstein.
-- **Schiebebühne als Symbol** (Pin i06s, Glion): gepunktetes Rechteck, verschiebbares Gleis darin.
+- **Perron nie über Gleisen, überall** (25.12.2026, Rest aus Pins Runde 3): `perron_frei` ist nur in Linien-Regionen und nach «Stufe weg» an. Überall an
+  ändert es Bern, Faoug, Gampelen, Kerzers, Môtiers, Riedbach, Serrières, Tüscherz, Niederbipp und Safenwil (Tüscherz besser, die andern noch nicht angesehen).
 
 - **Reste aus T0 lose Enden B (23.12.2026):** (a) Basel Ost: vier Streckengleise 500/511 (B75–B78) teilen sich Ebenen, eines hat keinen
   eigenen Abgang; braucht ein paralleles Vierer-Bündel. Test «Abgänge einzeln» war nicht besser (Bern GS +1, HT3 +1). (b) Basel West: die
@@ -165,6 +166,7 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   (d) Baden Oberstadt: die zwei Nebengleise liegen in OSM noch über dem Tunnel der 710, im Plan enden sie vorher (Meldung OK1, 4 Mal).
   (e) Killwangen: der Pfeil des Gleises Richtung RB Limmattal (oben) zeigt gegen Gl. 6 (Meldung GP). (f) Der Knick der Linie Baden Oberstadt –
   Wettingen über dem Tunnel ist mit 94° spitz (Meldung GW), er hängt an der Lage von Mellingen.
+  (g) Killwangen: das Ostportal des Heitersbergtunnels steht seit den Pins Runde 3 rund 30 px neben der berechneten Stelle (Meldung PT1/PT3, ungeeicht).
 
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)

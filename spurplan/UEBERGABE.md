@@ -341,6 +341,13 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 25.12.2026 – Pins Runde 3 (in Arbeit, noch nicht auf der Seite)
+Pins g8tc, w5d1, 4jy2, p1wq, 2nht, gnmh, czbp, 227n, i06s. Regeln dazu: REGELN 1.4, 1.17, 2.5, 2.13. Skizzen: Ordner pins_runde3.
+Von 166 Bahnhöfen ändern sich nur Baden, Turgi, Killwangen-Spreitenbach, Zweisimmen, Konolfingen, Aarau, Glion und Sagliains (wenige Pixel).
+Grundprüfung GE kennt den Rand der Schiebebühne (REGELN 2.13, `data-buehne`).
+Urteil gegen v247: GE Dietikon nur verschoben (alt), SP2 Aarau GG 6→9 (gerundete Weichen, im Bild gut), SP2 Konolfingen HT5 2→3 (Fehlalarm: die DKW auf Gl. 3 liegt 3 px
+neben dem Knoten), PT1/PT3 Heitersberg Ost (IDEEN_REVIEW, Reste aus RG2 g).
+
 ### 25.12.2026 – Pins Runde 2, Depot Giesshübel ganz gezeichnet (Entscheid Daniel 25.12. 14:36, Freigabe 25.12. 21:47, Seite v247, main d7a5a910, ergebnisse 5e9e6237)
 Pins hlj0, cq70, gedh, hyhv, cq8y. Regeln dazu: REGELN 1.4, 2.4, 2.5, 3.6 und Abschnitt 6 «Schalter je Ort». Es ändern sich nur Zürich Giesshübel und der Regionalplan SZU.
 Falle: `d_lim` 160 lässt die Linie 713 schräg abgehen, die Lagesuche dreht dann Selnau; mit 180 bleibt sie waagrecht.

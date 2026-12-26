@@ -72,6 +72,7 @@ def lesen(svg_text):
     """Gleise (Polylinien, Ausrundung = Ecke am Kontrollpunkt), DKW-Bögen, Lücken, Flügel, Pfeile, Punkte"""
     root = ET.fromstring(svg_text)
     linien, boegen, luecken, fluegel, pfeile, punkte, schilder, texte = [], [], [], [], [], [], [], []
+    buehnen = []                                             # Schiebebühnen (REGELN 2.13): Depotgleise enden an ihrem Rand
 
     def walk(el, M, st):
         if el.get("class") == "befund": return
@@ -91,6 +92,9 @@ def lesen(svg_text):
             x, y, w_, h_ = (float(el.get(k, 0)) for k in ("x", "y", "width", "height"))
             from shapely.geometry import Polygon
             schilder.append(Polygon([tp(complex(a, b)) for a, b in ((x, y), (x + w_, y), (x + w_, y + h_), (x, y + h_))]))
+        if tag == "rect" and el.get("data-buehne"):
+            x, y, w_, h_ = (float(el.get(k, 0)) for k in ("x", "y", "width", "height"))
+            buehnen.append(LineString([tp(complex(a, b)) for a, b in ((x, y), (x + w_, y), (x + w_, y + h_), (x, y + h_), (x, y))]))
         if tag == "circle":
             punkte.append(tp(complex(float(el.get("cx", 0)), float(el.get("cy", 0)))))
         if tag == "path" and el.get("d") and el.get("data-perron") is None:     # Perronbalken der Halte (netz_lage, 1.12.) sind kein Gleis
@@ -142,7 +146,7 @@ def lesen(svg_text):
         for ch in el: walk(ch, M, st)
 
     walk(root, np.eye(3), {})
-    return dict(linien=linien, boegen=boegen, luecken=luecken, fluegel=fluegel, pfeile=pfeile, punkte=punkte, schilder=schilder, texte=texte)
+    return dict(linien=linien, boegen=boegen, luecken=luecken, fluegel=fluegel, pfeile=pfeile, punkte=punkte, schilder=schilder, texte=texte, buehnen=buehnen)
 
 
 def ebene_schaetzen(linien):
@@ -303,6 +307,7 @@ def pruefen(svg_text, netz=None, lane=None):
     EN = _ge_enden(linien, G, tree)
     for i, (e, d, L, v) in enumerate(EN):
         if any(math.dist(e, m) <= max(6.0, 0.3 * lane) for m in D["punkte"]): continue
+        if any(b_.distance(Point(e)) <= 2.0 for b_ in D["buehnen"]): continue      # Rand der Schiebebühne (REGELN 2.13)
         # Unterbruch an einer Niveautrennung (Gleis taucht unter einem anderen durch, ohne weisse Lücke): gegenüber, jenseits
         # eines anderen Gleises, setzt ein Ende in derselben Richtung fort (≤ 2,5 Ebenen, ≤ 8°)
         if v is not None and d <= 0.8 * lane and any(
