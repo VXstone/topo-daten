@@ -15,7 +15,7 @@ sys.path.insert(0, HERE)
 import schalter_inventur as si
 
 CODE = ("spurplan_schema.py", "spurplan_warp.py", "spurplan_check.py", "vorlage.py", "viewbox_text.py", "osm_abgleich.py",
-        "osm_ids.py", "topologie_orte.py", "kreuzungsbahnhof.py", "qualitaet.py")
+        "osm_ids.py", "gleisfaecher.py", "topologie_orte.py", "kreuzungsbahnhof.py", "qualitaet.py")
 
 
 def optionen(datei, b):

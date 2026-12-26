@@ -5,7 +5,7 @@ möglichst massstäblich bleibt.  Lineares Programm (HiGHS).
   min  Σ w_r·(Breite_r)  +  ε·Σ |Δx_i − Δs_i·k|
   u.d.N.  Breite_r ≥ Standardbreite_r,   Δx_i ≥ 0.15·Δs_i·k
 """
-import json, sys, numpy as np
+import json, os, sys, numpy as np
 KEY = sys.argv[1] if len(sys.argv) > 1 else ""
 PFX = KEY + "_" if KEY else ""
 from scipy.optimize import linprog
@@ -44,5 +44,6 @@ bounds = [(min(WMIN * base[i], ziel[i]), None) for i in range(n)] + [(0, None)] 
 res = linprog(c, A_ub=np.array(A), b_ub=np.array(b), bounds=bounds, method="highs")
 print(res.message)
 x = np.r_[0, np.cumsum(res.x[:n])]
-json.dump(dict(s=ks.tolist(), x=x.tolist()), open(PFX + "warp.json", "w"))
+lauf = json.load(open(PFX + "warp.json")).get("lauf", 1) + 1 if os.path.exists(PFX + "warp.json") else 1       # wievielte Entzerrung (gleisfaecher.py: nach der zweiten)
+json.dump(dict(s=ks.tolist(), x=x.tolist(), lauf=lauf), open(PFX + "warp.json", "w"))
 print("Breite linear %.0f px -> entzerrt %.0f px" % (base.sum(), x[-1]))

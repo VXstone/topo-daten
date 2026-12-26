@@ -4691,6 +4691,104 @@ for m in EBENE_AUF:
             if n not in (sg["nodes"][0], sg["nodes"][-1]) or sg["pax"]: continue
             o = sg["nodes"][0] if sg["nodes"][-1] == n else sg["nodes"][-1]
             if o != m and use[o] == 2 and abs(home[o] - home[m]) < 0.01 and xs_over.get(o, SD[o][0]) > x_: xs_over[o] = x_; q_.append(o)
+# REGELN 2.4 «Gleisfächer» (Schritt BB1, 26.12.2026, Basel West, Bern): kreuzen sich lange Schrägen im Bahnhofkopf ohne OSM-Grund, legt
+# gleisfaecher.py Ebenen, Weichen und Schrägen dort in der Reihenfolge wie in OSM neu und zieht den Plan auseinander, wo der Platz fehlt.
+# Nur im letzten Durchgang (nach der zweiten Entzerrung), nur wo eine solche Kreuzung da ist, nie neben Handlinien.
+SCHRAEG_FUSS = {}            # einzelne Schräge -> Fuss (px, wie Xm)
+def _gleisfaecher():
+    global maxlane
+    import gleisfaecher, hashlib
+    from shapely.geometry import LineString
+    _r = CFG["sw_radius"]; _t = math.tan(math.radians(CFG["sw_angle"])); xm = lambda n: Xm(xs_over.get(n, SD[n][0]))
+    st = [dict(id=sg["id"], way=sg["way"], nodes=(sg["nodes"][0], sg["nodes"][-1]), flat=bool(sg["flat"]), pax=bool(sg["pax"]), s0=sg["s0"], s1=sg["s1"])
+          for sg in segs if not sg["flat"] or sg["id"] in seglane]
+    knoten = {n for z in st for n in z["nodes"]}
+    gr, gesehen = [], set()
+    for sg in segs:
+        if sg["flat"] or sg["id"] in gesehen: continue
+        g = sg.get("group") or [sg]; gesehen |= {y["id"] for y in g}; anker = None
+        if "anchors" in g[0]:
+            anker = [g[0]["nodes"][0]] + [y["nodes"][0] for y in g[1:] if any(abs(y["s0"] - s_) < .01 for s_, _ in g[0]["anchors"][1:-1])] + [g[-1]["nodes"][-1]]
+        if len(g) > 1: mitte = (Xm(g[0]["diag"][0]) + Xm(g[0]["diag"][1])) / 2
+        else: p = g[0]["p"]; mitte = Xm(p[np.argmin(np.abs(p[:, 1] - (p[0, 1] + p[-1, 1]) / 2)), 0])
+        if len(g) == 1 and "rz_s" in sg:                 # Randzone: Fuss wie beim Zeichnen unten
+            a, b = xm(sg["nodes"][0]), xm(sg["nodes"][-1]); run = abs(LY(home[sg["nodes"][0]]) - LY(home[sg["nodes"][-1]])) / _t; nd = run + 2 * _r + 2
+            if b - a >= nd + 12:
+                f = Xm(sg["rz_s"]) + 6 if sg["rz_hi"] else Xm(sg["rz_s"]) - 6 - nd
+                if sg.get("rz_knoten"): f = a if sg["rz_hi"] else b - nd
+                mitte = min(max(f, a), b - nd) + nd / 2
+        gr.append(dict(segs=[y["id"] for y in g], anker=anker, mitte=mitte))
+    linie = lambda w: LineString([P[n] for n in ways[w]["nodes"] if n in P]) if w in ways and sum(n in P for n in ways[w]["nodes"]) > 1 else None
+    def osm_kreuz(w1, w2):
+        a, b = linie(w1), linie(w2)
+        return bool(a is not None and b is not None and a.crosses(b))
+    pl = [np.array([project(xy(g)) for g in e["geometry"]]) for e in PLAT if e.get("geometry")]
+    def perron(y):                                       # Abschnitt des Gleises neben einem Perron (Kante bis 6 m), in px
+        q = [(max(a[:, 0].min(), y["s0"]), min(a[:, 0].max(), y["s1"])) for a in pl]
+        q = [(u, v) for (u, v), a in zip(q, pl) if v - u > 20 and np.abs(a[:, 1] - np.interp((u + v) / 2, y["p"][:, 0], y["p"][:, 1])).min() < 6]
+        return (Xm(min(u for u, _ in q)), Xm(max(v for _, v in q))) if q else None
+    ein = (st, gr, [(c["lane"], c["s0"], c["s1"], [y["id"] for y in c["segs"]]) for c in C], {i: sorted(v) for i, v in below.items()},
+           {n: float(home[n]) for n in knoten}, {n: xm(n) for n in knoten}, {y["id"]: seglane[y["id"]] for y in st if y["flat"]},
+           {n for n in cand if any(k == 2 for k, _, _ in cand[n])}, set(cand),
+           {n for z in st for n in z["nodes"] if any(ways[z["way"]]["tags"].get(k_, "no") not in ("no", "0") for k_ in ("layer", "bridge", "tunnel"))},
+           {y["id"]: v for y in segs if y["flat"] and y["pax"] and y["id"] in seglane for v in [perron(y)] if v},
+           {n for n in knoten if ntag.get(n, {}).get("railway:switch") == "double_slip" or n in map(int, OVR.get("als_dkw", []) + OVR.get("r45_weiter", []))
+            or CFG.get("dkw_auto", False) and ntag.get(n, {}).get("railway") == "railway_crossing"} if RU.get("r45", True) else set())
+    bau = lambda: gleisfaecher.Faecher(*ein, osm_kreuz, LY, _t, _r)
+    o = bau(); vor = o.befunde(); alt = o.ergebnis()
+    if os.environ.get("FAECHERDBG"):
+        json.dump(dict(vor=vor, ways=[[g_["way"] for g_ in gs_] for _, gs_ in o.el], ox=CFG["margin_x"] - Xm(s_lo), oy=CFG["margin_y"]), open(os.environ["FAECHERDBG"], "w"))
+    if not any(b[0] == "kreuz" for b in vor): return
+    datei, marke = f"{key}_faecher.json", hashlib.md5(repr((open(gleisfaecher.__file__).read(), ein[:7], *map(sorted, ein[7:-2]), ein[-2], sorted(ein[-1]), LY_Y)).encode()).hexdigest()
+    neu = json.load(open(datei)) if os.path.exists(datei) else {}
+    if neu.get("marke") != marke:
+        kosten, nr, erg = gleisfaecher.entwirren(bau)
+        neu = dict(marke=marke, nr=nr, home=sorted(erg["home"].items()), x=sorted(erg["x"].items()), lane=sorted(erg["lane"].items()),
+                   dehn=erg["dehn"], linien=erg["linien"], befunde=erg["befunde"])
+        json.dump(neu, open(datei, "w"))
+    zahl = lambda B: (sum(b[0] == "kreuz" for b in B), len(B))
+    if not (zahl(neu["befunde"])[0] < zahl(vor)[0] and zahl(neu["befunde"])[1] < zahl(vor)[1]): return
+    print(f"REGELN 2.4 Gleisfächer: Kreuzungen/Verstösse ohne OSM-Grund {zahl(vor)} -> {zahl(neu['befunde'])}, Rest {neu['befunde']}, Platz {neu['dehn']}")
+    for x_, D in neu["dehn"]:                      # Platz: die Entzerrung bekommt an dieser Stelle D px mehr
+        s_ = Xm_inv(x_); i = int(np.searchsorted(WARP["s"], s_, side="right"))
+        WARP["s"] = WARP["s"][:i] + [s_, s_ + 0.01] + [max(v, s_ + 0.02) for v in WARP["s"][i:]]
+        WARP["x"] = WARP["x"][:i] + [x_, x_ + D] + [v + D for v in WARP["x"][i:]]
+    x_neu = dict(map(tuple, neu["x"])); lane_neu = dict(map(tuple, neu["lane"]))
+    for n, v in neu["home"]: home[n] = v
+    for n, v in x_neu.items():
+        if abs(xm(n) - v) > .05: xs_over[n] = Xm_inv(v)
+    for c in list(C):                              # Kette, deren Teile jetzt auf verschiedenen Ebenen liegen, wird geteilt
+        teile = []
+        for sg in c["segs"]:
+            l_ = lane_neu.get(sg["id"], c["lane"]); seglane[sg["id"]] = l_
+            if teile and teile[-1][0] == l_: teile[-1][1].append(sg)
+            else: teile.append((l_, [sg]))
+        c["lane"], c["segs"] = teile[0][0], teile[0][1]
+        for l_, t_ in teile[1:]: C.append({**c, "lane": l_, "segs": t_})
+        if len(teile) > 1:
+            for q_ in [c] + C[len(C) - len(teile) + 1:]: q_["s0"], q_["s1"] = min(y["s0"] for y in q_["segs"]), max(y["s1"] for y in q_["segs"])
+    maxlane = max(maxlane, max(int(math.ceil(c["lane"])) for c in C))
+    von = {sg["id"]: sg for sg in segs}
+    for i, g_ in enumerate(gr):
+        P_ = neu["linien"][o.nf + i]; g = [von[k] for k in g_["segs"]]; a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
+        gleich = len(P_) == len(alt["linien"][o.nf + i]) and all(math.dist(p, q) < .05 for p, q in zip(P_, alt["linien"][o.nf + i]))
+        if gleich: continue
+        s_ = lambda n: xs_over.get(n, SD[n][0])
+        if len(g) > 1: g[0]["s0"], g[-1]["s1"] = s_(a), s_(b)
+        if g_["anker"]:
+            for y in g: y["anchors"] = [(s_(n), home[n]) for n in g_["anker"]]
+            zug = [(xm(n), LY(home[n])) for n in g_["anker"]]
+        elif len(P_) == 4:
+            if len(g) == 1: SCHRAEG_FUSS[g[0]["id"]] = P_[1][0] - _r
+            for y in g: y["diag"] = (Xm_inv(P_[1][0] - _r), Xm_inv(P_[2][0] + _r))
+            zug = [tuple(P_[1]), tuple(P_[2])]
+        else: zug = []
+        for y in g[1:]:
+            n = y["nodes"][0]; diag_dir.pop(n, None)
+            for p, q in zip(zug, zug[1:]):
+                if p[0] + .5 < xm(n) < q[0] - .5 and abs(p[1] - q[1]) > .5:
+                    L_ = math.dist(p, q); diag_dir[n] = ((q[0] - p[0]) / L_, (q[1] - p[1]) / L_)
+if WARP and WARP.get("lauf", 0) >= 2 and not _HAND_KN: _gleisfaecher()
 def ypos(n): return Y(home[n])
 def xpos(n, s_default): return X(xs_over.get(n, s_default))
 
@@ -5225,7 +5323,10 @@ for sg in segs:
             p = sg["p"]; dm = (p[0, 1] + p[-1, 1]) / 2
             sm = p[np.argmin(np.abs(p[:, 1] - dm)), 0]   # dort wechselt das echte Gleis die Seite
             _need = abs(y1 - y0) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"] + 2
-            if "rz_s" in sg and x1 - x0 >= _need + 12:       # Randzone: Schräge am inneren Ende (6 px Luft)
+            if sg["id"] in SCHRAEG_FUSS:                      # REGELN 2.4 Gleisfächer: Fuss der Schräge ist gesetzt
+                _xs = SCHRAEG_FUSS[sg["id"]] + X(0) - Xm(0); _n2 = _need - 2
+                d = f"M{x0:.1f},{y0:.1f}H{_xs:.1f}" + scurve(_xs, y0, _xs + _n2, y1) + f"M{_xs + _n2:.1f},{y1:.1f}H{max(x1, _xs + _n2):.1f}"
+            elif "rz_s" in sg and x1 - x0 >= _need + 12:       # Randzone: Schräge am inneren Ende (6 px Luft)
                 _xs = X(sg["rz_s"]) + 6 if sg["rz_hi"] else X(sg["rz_s"]) - 6 - _need
                 if sg.get("rz_knoten"): _xs = x0 if sg["rz_hi"] else x1 - _need
                 _xs = min(max(_xs, x0), x1 - _need)
@@ -5476,9 +5577,18 @@ if ARGS.hauptgleise and RU.get("r38", True):
             s_m, d_m = np.mean([a_[0] for a_ in acc_]), np.mean([a_[1] for a_ in acc_])
             if RU.get("r38m", False) and abs(d_m - SD[n_][1]) < 1.0 and abs(acc_[-1][1] - SD[n_][1]) >= 2.5:
                 d_m = acc_[-1][1]               # parallel abgehendes Nebengleis: Seite aus dem fernsten Punkt (Neuchâtel 19.10.)
+            # REGELN 1.30 (BB1, Bern 734888465/793916324): liegen alle gezeichneten Gleise der Weiche auf derselben Seite, ist der
+            # weggelassene Way auf der anderen Seite der Weichenanfang. Er zählt vor einem Ast zurück und läuft über zwei Ästen gerade weiter.
+            _hier = {(1 if x["nodes"][0] == n_ else -1) for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])}
+            if len(_hier) == 1:
+                _sv = -next(iter(_hier))
+                if (s_m >= SD[n_][0]) != (_sv > 0):
+                    if any(o_ is not e and o_["type"] == "way" and o_["tags"].get("railway") == "rail" and o_["id"] not in ways and "geometry" in o_ and n_ in o_["nodes"]
+                           and any((project(xy(o_["geometry"][q_]))[0] - SD[n_][0]) * _sv > 1 for q_ in (o_["nodes"].index(n_) - 1, o_["nodes"].index(n_) + 1) if 0 <= q_ < len(o_["nodes"]))
+                           for o_ in D): continue
             if abs(d_m - SD[n_][1]) < 1.0:
                 # Anlage läuft geradeaus weiter: kein Prellbock, sondern Pfeil "läuft weiter" (Olten Hammer Gl. 4)
-                if sum(1 for sg in segs if n_ in (sg["nodes"][0], sg["nodes"][-1])) == 1:
+                if len(_hier) == 1 and (s_m >= SD[n_][0]) == (_sv > 0):
                     _done38.add(n_); CONT38[n_] = 1 if s_m >= SD[n_][0] else -1
                 continue
             _done38.add(n_)
@@ -5564,6 +5674,9 @@ if ARGS.hauptgleise and RU.get("r38", True):
                 if _gf[0] > GROSS_ENDEN or _gf[1] > GROSS_M or _gf[2]: R38_WEITER[(round(_p1[1], 1), round(xe_, 1))] = (dr_, e, n_, k_, _gf)
                 R38_ST.setdefault(e["id"], []).append((n_, _d + f"L{_p2[0]:.1f},{_p2[1]:.1f}", R38_DOTS[-1]))      # Regel 47: führt der Way zu einem zweiten Gleis, wird er ganz gezeichnet
                 continue
+            # REGELN 1.30 (BB1, Bern 65599817): endet das Gleis an der Weiche und geht der Pfeil auf seiner Seite weg, beginnt die Ausrundung
+            # am Gleisende, sonst stand sie 6 px darüber hinaus
+            if _par and not [x for x in segs if x not in _par and n_ in (x["nodes"][0], x["nodes"][-1])]: xe_ += dr_ * 6
             L_ = 22; ex_, ey_ = xe_ + dr_ * L_ * 0.5, ye_ + up_ * L_ * 0.866
             svg_paths[False].append(f"M{xe_:.1f},{ye_:.1f}L{ex_:.1f},{ey_:.1f}"); D_ID.append(({"data-w": int(e["id"])}, f"M{xe_:.1f},{ye_:.1f}L{ex_:.1f},{ey_:.1f}"))
             STUBS.append((ex_, ey_, math.atan2(ey_ - ye_, ex_ - xe_)))
@@ -5694,10 +5807,15 @@ if RU.get("r47", True):
         if abs(ya_ - yb_) < 3 or abs(ya_ - yb_) > 2.5 * CFG["lane_px"] or abs(xa_ - xb_) > 200: continue
         if xa_ > xb_: xa_, ya_, xb_, yb_ = xb_, yb_, xa_, ya_
         dx_ = abs(yb_ - ya_) / math.tan(math.radians(60)); xm_ = (xa_ + xb_) / 2
-        if xb_ - xa_ < dx_ + 8: continue
-        for d_ in (da_, db_):
+        if xb_ - xa_ < dx_ + 4: continue
+        # führt der Way über die Weiche hinaus vom anderen Gleis weg, bleibt sein Pfeil (Bern 194068969)
+        _weg = []
+        for n_, d_, t_, m_ in ((na_, da_, sa_, nb_), (nb_, db_, sb_, na_)):
+            _nw = _NORM[_eid]["nodes"] if _eid in _NORM else []
+            if n_ in _nw[1:-1] and (t_[0] - xpos(n_, SD[n_][0])) * (xpos(m_, SD[m_][0]) - xpos(n_, SD[n_][0])) < 0: continue
+            _weg.append(t_)
             if d_ in svg_paths[False]: svg_paths[False].remove(d_)
-        STUBS = [t_ for t_ in STUBS if t_ not in (sa_, sb_)]; dots = [t_ for t_ in dots if t_ not in (sa_, sb_)]
+        STUBS = [t_ for t_ in STUBS if t_ not in _weg]; dots = [t_ for t_ in dots if t_ not in _weg]
         _d47 = _rund([(xa_, ya_), (xm_ - dx_ / 2, ya_), (xm_ + dx_ / 2, yb_), (xb_, yb_)])
         if _eid in OVR.get("r47_pax", []): svg_paths[True].append(_d47)      # Spurwechsel zwischen Hauptgleisen, in OSM siding (Neuchâtel 19.10.)
         else: svg_paths[False].append(_d47)
@@ -5984,6 +6102,8 @@ if RU.get("r45", True):
             dy0 = ypos(_ch(cur)[-1]) - ypos(_ch(cur)[0])
             nx_ = [h for h in _start.get(e_, []) if h is not cur and (ypos(_ch(h)[-1]) - ypos(_ch(h)[0])) * dy0 > 0]
             if not nx_: break
+            # REGELN 2.4 Gleisfächer: gehen hier zwei Schrägen weiter, läuft die gerade durch, die vorne liegt – sonst kreuzt sie die andere
+            if any(h[0]["id"] in SCHRAEG_FUSS for h in nx_): nx_.sort(key=lambda h: SCHRAEG_FUSS.get(h[0]["id"], 1e9))
             cur = nx_[0]; kette += list(cur)
         _ketten.append(kette)
     _ketten.sort(key=lambda g: -sum(1 for x in g if _isdkw(x["nodes"][-1])))   # Ketten mit echten DKW zuerst
@@ -6001,6 +6121,9 @@ if RU.get("r45", True):
             o["pax"] and not o["flat"] and o["way"] not in _gw and ((o["nodes"][0] == E_ and o["cut1"]) or (o["nodes"][-1] == E_ and o["cut0"]))
             for o in segs)}
         if not dk and not _ende_ab: continue
+        # REGELN 2.4 Gleisfächer: hier liegt die erste Schräge mit Absicht weiter vorn (gerades Stück bis zur DKW), eine andere führt durch
+        if g[0]["id"] in SCHRAEG_FUSS and dk and dk[0] == chain[1] and any(h is not g and h[-1] is g[-1] for h in _ketten) and SCHRAEG_FUSS[g[0]["id"]] + X(0) - Xm(0) \
+                + 2 * CFG["sw_radius"] + abs(ypos(chain[1]) - ypos(A_)) / _t60_ < xpos(dk[0], SD[dk[0]][0]) - 10: continue
         xa, ya, xb, yb = xpos(A_, SD[A_][0]), ypos(A_), xpos(B_, SD[B_][0]), ypos(B_)
         _links = A_
         if xa > xb: xa, ya, xb, yb = xb, yb, xa, ya; _links = B_
@@ -9428,6 +9551,18 @@ def _t4_auto():
           uo_ = _rtg(lo_, (xa_, ya_)); wo_ = 3.6 if so_["pax"] else 1.6
           if (xb_ - xa_) * uo_[0] + (yb_ - ya_) * uo_[1] < 0: uo_ = (-uo_[0], -uo_[1])
           D_ID.append(({"data-w": int(so_["way"])}, f"M{xa_ - uo_[0] * 12:.1f},{ya_ - uo_[1] * 12:.1f}L{xb_ + uo_[0] * 12:.1f},{yb_ + uo_[1] * 12:.1f}"))
+          # REGELN Kopf «ID»: Weichenstrasse aus mehreren Ways, jedes Teilstück mit seinem Way (BB1, Bern 65596804: ihre Einmündung zählte zum ersten Way)
+          _og = so_.get("group") or [so_]
+          if so_ is _og[0] and len({o_["way"] for o_ in _og}) > 1:
+              from osm_ids import _punkte as _pkt
+              _gx = [-1e9] + [xpos(o_["nodes"][0], o_["s0"]) for o_ in _og[1:]] + [1e9]
+              for d_ in {q_ for i_, q_ in DBG if i_ == so_["id"] and q_ not in R45_TEIL}:
+                  _tl = []
+                  for q_ in _pkt(d_, 3.0):
+                      for o_, a_, b_ in zip(_og, _gx, _gx[1:]):
+                          t_ = [p_ for p_ in q_ if a_ - 3 <= p_[0] <= b_ + 3]
+                          if len(t_) > 1 and b_ - a_ > 0.5: _tl.append((o_["id"], "M" + "L".join(f"{u_:.1f},{v_:.1f}" for u_, v_ in t_)))
+                  if _tl: R45_TEIL[d_] = _tl
           out.append(f'<path d="M{xa_ - uo_[0] * 12:.1f},{ya_ - uo_[1] * 12:.1f}L{xb_ + uo_[0] * 12:.1f},{yb_ + uo_[1] * 12:.1f}" stroke="{green if so_["pax"] else black}" stroke-width="{wo_}" fill="none"/>')
           no_ = (-uo_[1], uo_[0])
           for sg_ in ((-1, 1) if not all(k_[4] for k_ in g_) else ()):      # über Tunnel keine Flügel (REGELN 2.5)
