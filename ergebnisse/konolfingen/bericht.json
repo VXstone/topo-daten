@@ -10,14 +10,14 @@
  "topologie": "{}",
  "verbindungen_abweichungen": 2,
  "verbindungen": [
-  "Abgang 460 Luzern (edge y200 x815): ABWEICHUNG",
-  "Abgang 430 Hasle-Rüegsau (side y200 x664): ABWEICHUNG"
+  "Abgang 460 Luzern (edge y200 x780): ABWEICHUNG",
+  "Abgang 430 Hasle-Rüegsau (side y200 x633): ABWEICHUNG"
  ],
  "regeln": [
   {
    "regel": "G2",
-   "x": 702.6,
-   "y": 296.0,
+   "x": 667.2,
+   "y": 272.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
@@ -30,31 +30,17 @@
   },
   {
    "regel": "G2",
-   "x": 404.5,
+   "x": 403.3,
    "y": 296.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
-  },
-  {
-   "regel": "G7",
-   "x": 417.8,
-   "y": 297.9,
-   "bahnhof": null,
-   "text": "Gleisende nicht angebunden, nächstes Gleis 2.3 px"
-  },
-  {
-   "regel": "G7",
-   "x": 635.8,
-   "y": 248.0,
-   "bahnhof": null,
-   "text": "Gleisende nicht angebunden, nächstes Gleis 3.5 px"
   }
  ],
  "planrand": [],
  "netz": [
   {
    "regel": "T10",
-   "x": 379.2,
+   "x": 370.7,
    "y": 224.0,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 23493308,
@@ -65,12 +51,6 @@
    "x": null,
    "y": null,
    "text": "OSM-Perron ref 1 hat keine gleichnamige Gleisnummer im Plan"
-  },
-  {
-   "regel": "A1",
-   "x": 605.0,
-   "y": 272.0,
-   "text": "zwei Gleise nur 14.7 px auseinander über 49 px (Grenze 20 px)"
   }
  ],
  "ruhe": [],
@@ -82,12 +62,10 @@
   "topo_E": 0,
   "topo_F": 0,
   "regel_G2": 3,
-  "regel_G7": 2,
   "netz_T10": 1,
   "netz_D11": 1,
-  "netz_A1": 1,
-  "boegen_pax": 17,
-  "boegen_alle": 49,
+  "boegen_pax": 13,
+  "boegen_alle": 46,
   "ruhe_treppen": 0,
   "ruhe_ecken": 0,
   "randabstand": 0
