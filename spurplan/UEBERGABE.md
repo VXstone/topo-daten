@@ -350,7 +350,7 @@ V3/S1/S2 bei Davos Dorf und Scuol-Tarasp sind Fehlalarm (Halt dazwischen), P1 Da
 ### 26.12.2026 – Biel: neun Pins, Gleisdreieck bis Brügg, Meterspur (Freigabe Daniel 26.12. 09:40, Seite v249, main 31772664, ergebnisse 8480ca2)
 Pins 3i05, 3xwr, 6iz2, 7ahh, 9rx8, r20m, s8tm, zcmv «behoben». Regeln: REGELN 1.10, 1.13, 1.14, 1.17, 1.21, 2.5, 3.6, 4.7.
 Meterspur Biel, Oensingen, Niederbipp (REGELN 2.12), Brügg im Plan Neuchâtel (REGELN 4.10). Bis Ins: nur Idee.
-Inventur 52 → 50. Prüfstand rot wie bisher (osm/unterwerfung a30/a60). GE bei Lengnau ist Fehlalarm (Brückenflügel).
+Inventur 52 → 50. Prüfstand rot wie bisher (osm/unterwerfung a30/a60). Brücke Lengnau nach Rückfrage Daniel 26.12. 16:31 (Pin 7ahh, REGELN 2.5) länger: Freigabe 18:48, Seite v251, main 47a5c705, ergebnisse 71ef549; Flügel zählen nicht mehr als Gleis (GE/HT7 dort weg, Inventur 44).
 Gleisdreieck nach Rückfrage Daniel 26.12. 09:38 fertig gezeichnet (Freigabe 26.12. 15:58, Seite v250, main 39a88ac9, ergebnisse 8a8206b), Pin 6zb2 «behoben».
 Regeln: REGELN 1.10, 1.14, 1.21, 2.3, 2.5, 4.5, 4.13. Inventur 50 → 46. Ausser Biel ändert nur Aarau (Pfeil statt Prellbock, REGELN 1.14).
 
