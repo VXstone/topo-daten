@@ -4,7 +4,7 @@
   "HT2": 16,
   "HT3": 6,
   "HT4": 1,
-  "HT5": 389,
+  "HT5": 402,
   "HT6": 0,
   "HT7": 0
  },
@@ -91,15 +91,12 @@
    "ways": [
     27290869,
     27290871,
-    27290872,
     137354587,
     137354593,
     137354622,
     179690534,
-    378441264,
     378441265,
     378447013,
-    638286115,
     1304654215,
     1304654216
    ]
@@ -111,15 +108,12 @@
    "text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
     27290869,
-    27290872,
     137354587,
     137354593,
     137354622,
     179666244,
-    378441264,
     378441265,
     378447013,
-    638286115,
     1304654215,
     1304654216,
     1537790492
@@ -132,7 +126,6 @@
    "text": "Gleise kreuzen sich (5 Richtungen), in OSM keine Weiche/Kreuzung",
    "ways": [
     27290869,
-    27290872,
     27290878,
     137354587,
     137354593,
@@ -270,23 +263,6 @@
    ]
   },
   {
-   "regel": "HT3",
-   "x": 1096.8,
-   "y": 381.2,
-   "text": "Gleis (Way 27290878) im Plan an Knoten 299177311 angebunden, in OSM nicht",
-   "osm": 299177311,
-   "ways": [
-    27290878,
-    27290881,
-    137354588,
-    137354594,
-    179690531,
-    180850413,
-    509569722,
-    1537790496
-   ]
-  },
-  {
    "regel": "HT2",
    "x": 896.9,
    "y": 213.2,
@@ -354,6 +330,23 @@
     182405598,
     396181906,
     1459546426
+   ]
+  },
+  {
+   "regel": "HT3",
+   "x": 1096.8,
+   "y": 381.2,
+   "text": "Gleis (Way 27290878) im Plan an Knoten 299177311 angebunden, in OSM nicht",
+   "osm": 299177311,
+   "ways": [
+    27290878,
+    27290881,
+    137354588,
+    137354594,
+    179690531,
+    180850413,
+    509569722,
+    1537790496
    ]
   },
   {
@@ -1954,6 +1947,69 @@
   },
   {
    "regel": "HT5",
+   "x": 1098.6,
+   "y": 591.8,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
+   "von": "Gl. A66",
+   "nach": "Gleisende 11821830246",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1090.2,
+   "y": 543.8,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 287360074 im Plan, nicht in OSM",
+   "von": "Gl. A66",
+   "nach": "Gleisende 287360074",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1090.3,
+   "y": 525.2,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 287360126 im Plan, nicht in OSM",
+   "von": "Gl. A66",
+   "nach": "Gleisende 287360126",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1209.6,
+   "y": 357.2,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 299146084 im Plan, nicht in OSM",
+   "von": "Gl. A66",
+   "nach": "Gleisende 299146084",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1209.9,
+   "y": 345.2,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 299177281 im Plan, nicht in OSM",
+   "von": "Gl. A66",
+   "nach": "Gleisende 299177281",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1212.0,
+   "y": 333.2,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 299177283 im Plan, nicht in OSM",
+   "von": "Gl. A66",
+   "nach": "Gleisende 299177283",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 1154.6,
+   "y": 381.2,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 299177290 im Plan, nicht in OSM",
+   "von": "Gl. A66",
+   "nach": "Gleisende 299177290",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
    "x": 1094.6,
    "y": 531.8,
    "text": "Fahrweg Gl. A67 ↔ Gleisende 11821830246 im Plan, nicht in OSM",
@@ -2521,6 +2577,15 @@
   },
   {
    "regel": "HT5",
+   "x": 1548.6,
+   "y": 389.3,
+   "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. A66 in OSM, fehlt im Plan",
+   "von": "Abgang 500 Sissach (11911106198)",
+   "nach": "Gl. A66",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1531.9,
    "y": 389.3,
    "text": "Fahrweg Abgang 500 Sissach (11911106198) ↔ Gl. A74 in OSM, fehlt im Plan",
@@ -2773,6 +2838,15 @@
   },
   {
    "regel": "HT5",
+   "x": 1578.4,
+   "y": 429.2,
+   "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. A66 in OSM, fehlt im Plan",
+   "von": "Abgang 500 Sissach (6417967603)",
+   "nach": "Gl. A66",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1574.4,
    "y": 369.2,
    "text": "Fahrweg Abgang 500 Sissach (6417967603) ↔ Gl. A67 in OSM, fehlt im Plan",
@@ -2904,6 +2978,15 @@
    "text": "Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. 35 in OSM, fehlt im Plan",
    "von": "Abgang 510 Basel St. Johann (1390731806)",
    "nach": "Gl. 35",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 334.1,
+   "y": 646.4,
+   "text": "Fahrweg Abgang 510 Basel St. Johann (1390731806) ↔ Gl. A36 in OSM, fehlt im Plan",
+   "von": "Abgang 510 Basel St. Johann (1390731806)",
+   "nach": "Gl. A36",
    "art": "fehlt"
   },
   {
@@ -3138,6 +3221,15 @@
    "text": "Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. A55 in OSM, fehlt im Plan",
    "von": "Abgang 511 Pratteln (1181242007)",
    "nach": "Gl. A55",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1550.8,
+   "y": 504.3,
+   "text": "Fahrweg Abgang 511 Pratteln (1181242007) ↔ Gl. A66 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (1181242007)",
+   "nach": "Gl. A66",
    "art": "fehlt"
   },
   {
@@ -3439,6 +3531,15 @@
   },
   {
    "regel": "HT5",
+   "x": 1571.4,
+   "y": 539.9,
+   "text": "Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. A66 in OSM, fehlt im Plan",
+   "von": "Abgang 511 Pratteln (6417965065)",
+   "nach": "Gl. A66",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
    "x": 1567.4,
    "y": 479.9,
    "text": "Fahrweg Abgang 511 Pratteln (6417965065) ↔ Gl. A67 in OSM, fehlt im Plan",
@@ -3659,6 +3760,15 @@
    "y": 433.1,
    "text": "Fahrweg Gl. A55 ↔ Gleisende 1900400004 in OSM, fehlt im Plan",
    "von": "Gl. A55",
+   "nach": "Gleisende 1900400004",
+   "art": "fehlt"
+  },
+  {
+   "regel": "HT5",
+   "x": 1581.3,
+   "y": 405.2,
+   "text": "Fahrweg Gl. A66 ↔ Gleisende 1900400004 in OSM, fehlt im Plan",
+   "von": "Gl. A66",
    "nach": "Gleisende 1900400004",
    "art": "fehlt"
   },
@@ -3999,7 +4109,7 @@
    "regel": "_info",
    "x": 0,
    "y": 0,
-   "text": "Fahrwege: 65/66 Ziele im Plan gefunden, OSM 460, Plan 489",
+   "text": "Fahrwege: 67/68 Ziele im Plan gefunden, OSM 474, Plan 504",
    "ohne_lage": [
     "Gl. 64"
    ]

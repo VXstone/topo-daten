@@ -1,13 +1,16 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 46 (geeicht) + 4 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7; Sperre SP: 5 (SP1 region, SP1 region_ne, SP2 region, SP2 region_ne, SP3 olten)
+Topologie offen 46 (geeicht) + 4 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7; Sperre SP: 8 (SP1 basel, SP1 region, SP1 region_killwangen, SP1 region_ne, SP2 basel, SP2 region, SP2 region_ne, SP3 olten)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
 | Sperre | Plan | Text |
 |---|---|---|
+| SP1 | basel | Plan geändert, nicht in der Liste von Schritt – (keine) |
+| SP2 | basel | HT schlechter als veröffentlicht: HT5 389→402 |
 | SP1 | region | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP2 | region | G0 schlechter als veröffentlicht: GP 3→4 |
+| SP1 | region_killwangen | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP1 | region_ne | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP2 | region_ne | G0 schlechter als veröffentlicht: GS 1→2, GG 10→11, GQ 1→2, GP 1→3, GW 1→3 |
 | SP3 | olten | Handlinien gezeichnet 97→98 |

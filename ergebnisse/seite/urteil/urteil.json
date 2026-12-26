@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 46 (geeicht) + 4 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7; Sperre SP: 5 (SP1 region, SP1 region_ne, SP2 region, SP2 region_ne, SP3 olten)",
+ "zusammenfassung": "Topologie offen 46 (geeicht) + 4 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7; Sperre SP: 8 (SP1 basel, SP1 region, SP1 region_killwangen, SP1 region_ne, SP2 basel, SP2 region, SP2 region_ne, SP3 olten)",
  "seit": "2309d03",
  "geeicht": [
   "GE",
@@ -55,7 +55,7 @@
  "plan_geaendert": {
   "region_ne": true,
   "aarau": false,
-  "basel": false,
+  "basel": true,
   "bern": false,
   "ins": false,
   "kerzers": false,
@@ -69,7 +69,7 @@
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_killwangen": false,
+  "region_killwangen": true,
   "region_mob": false,
   "region_szu": false,
   "region_vereina": false,
@@ -213,6 +213,16 @@
  "sperre_sp": [
   {
    "sperre": "SP1",
+   "plan": "basel",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "basel",
+   "text": "HT schlechter als veröffentlicht: HT5 389→402"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
@@ -220,6 +230,11 @@
    "sperre": "SP2",
    "plan": "region",
    "text": "G0 schlechter als veröffentlicht: GP 3→4"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
    "sperre": "SP1",

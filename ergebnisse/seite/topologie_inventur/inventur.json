@@ -13,8 +13,8 @@
   "HT7": 2,
   "GS": 21,
   "GGk": 4,
-  "HT2": 9,
   "HT3": 2,
+  "HT2": 9,
   "HT5": 1,
   "HT4": 1,
   "PT1": 1,
@@ -78,8 +78,8 @@
    "regel": "GE",
    "art": "lose Enden",
    "text": "loses Gleisende, Stück 197 px",
-   "x": 782.2,
-   "y": 647.0,
+   "x": 782.0,
+   "y": 646.6,
    "status": "offen",
    "nr": 47
   },
@@ -414,22 +414,6 @@
    "nr": 24
   },
   {
-   "schluessel": "basel:HT2:438:610",
-   "plan": "basel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 378441265 × 638286113 (in OSM erst über 66 m verbunden)",
-   "x": 438.3,
-   "y": 610.3,
-   "ways": [
-    378441265,
-    638286113
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 29
-  },
-  {
    "schluessel": "basel:HT3:2042:309",
    "plan": "basel",
    "regel": "HT3",
@@ -446,22 +430,6 @@
    "nr": 34
   },
   {
-   "schluessel": "basel:HT2:1099:382",
-   "plan": "basel",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 1006100337 × 27290878 (in OSM erst über 294 m verbunden)",
-   "x": 1099.1,
-   "y": 382.5,
-   "ways": [
-    27290878,
-    1006100337
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 32
-  },
-  {
    "schluessel": "basel:HT2:1044:478",
    "plan": "basel",
    "regel": "HT2",
@@ -476,6 +444,22 @@
    "quelle": "id_topologie",
    "status": "offen",
    "nr": 31
+  },
+  {
+   "schluessel": "basel:HT2:1099:382",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 90122995 × 27290878 (in OSM erst über 235 m verbunden)",
+   "x": 1099.1,
+   "y": 382.5,
+   "ways": [
+    27290878,
+    90122995
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 32
   },
   {
    "schluessel": "basel:HT2:2111:381",
@@ -508,6 +492,22 @@
    "quelle": "id_topologie",
    "status": "offen",
    "nr": 35
+  },
+  {
+   "schluessel": "basel:HT2:438:610",
+   "plan": "basel",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 378441265 × 638286113 (in OSM erst über 66 m verbunden)",
+   "x": 438.3,
+   "y": 610.3,
+   "ways": [
+    378441265,
+    638286113
+   ],
+   "quelle": "id_topologie",
+   "status": "offen",
+   "nr": 29
   },
   {
    "schluessel": "basel:HT2:934:533",
@@ -621,8 +621,8 @@
    "regel": "GGk",
    "art": "Gleis auf Gleis",
    "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
-   "x": 484.1,
-   "y": 85.9,
+   "x": 484.3,
+   "y": 86.0,
    "ways": null,
    "quelle": "id_topologie",
    "status": "offen",
@@ -666,8 +666,8 @@
    "regel": "PT1",
    "art": "Portale",
    "text": "Portal fehlt: Heitersbergtunnel 10029 m (OSM-Knoten 251699066, Tunnel-Way 109246273) – Gegenstück gezeichnet",
-   "x": 299.1,
-   "y": 348.1,
+   "x": 299.0,
+   "y": 347.9,
    "quelle": "portale",
    "status": "offen",
    "nr": 50
@@ -678,8 +678,8 @@
    "regel": "PT3",
    "art": "Portale",
    "text": "Portal ohne OSM-Portalstelle",
-   "x": 330.2,
-   "y": 334.5,
+   "x": 330.1,
+   "y": 334.2,
    "quelle": "portale",
    "status": "offen",
    "nr": 51
