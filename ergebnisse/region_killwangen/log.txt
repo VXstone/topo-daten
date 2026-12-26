@@ -1,4 +1,4 @@
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/region_vorbereiten.py /home/runner/work/topo-daten/topo-daten/schweiz_bahn.json.gz /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json /tmp/spurplan_region/killwangen  (6.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/region_vorbereiten.py /home/runner/work/topo-daten/topo-daten/schweiz_bahn.json.gz /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json /tmp/spurplan_region/killwangen  (7.3 s, rc 0)
   ohne Weiche, kein Plan: Dättwil (junction)
 Fernpunkte an Datenenden: 14
 Linien im Ausschnitt (ref, Betreiber, Name: Anzahl Ways):
@@ -29,7 +29,7 @@ Region: 490 Ways, 370 Knoten, 15 Betriebspunkte
   otelfingen                   Otelfingen                   Weichen  1 Spur 1435
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/straenge.py region.json betriebspunkte.json /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json killwangen_region --knoten  (0.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/straenge.py region.json betriebspunkte.json /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json killwangen_region --knoten  (0.5 s, rc 0)
 n) 703
   Dreieck: Heitersberglinie Ost – Killwangen West – Neuenhof
   Fahrbeziehung Abgang 702 → Turgi → Baden
@@ -86,7 +86,7 @@ n) 703
   Fahrbeziehung Würenlos → Wettingen → Baden Oberstadt
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/region_vorbereiten.py /home/runner/work/topo-daten/topo-daten/schweiz_bahn.json.gz /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json /tmp/spurplan_region/killwangen knoten.json  (5.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/region_vorbereiten.py /home/runner/work/topo-daten/topo-daten/schweiz_bahn.json.gz /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json /tmp/spurplan_region/killwangen knoten.json  (7.0 s, rc 0)
   ohne Weiche, kein Plan: Dättwil (junction)
   Knotenplan Killwangen-Spreitenbach: Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West
 Fernpunkte an Datenenden: 14
@@ -116,13 +116,13 @@ Region: 490 Ways, 368 Knoten, 13 Betriebspunkte
   otelfingen                   Otelfingen                   Weichen  1 Spur 1435
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/topologie_linien.py region.json betriebspunkte.json /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json killwangen_region  (0.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/topologie_linien.py region.json betriebspunkte.json /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json killwangen_region  (0.4 s, rc 0)
 Achsen: {'646': 366, '650': 10178, '698': 1167, '702': 983, '703': 14550, '704': 2315, '710': 12611}
 Kanten: 18 Knoten: Counter({'station': 12, 'exit': 5, 'halt': 1})
 ohne Strecke: ['Abgang 646']
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/straenge.py region.json betriebspunkte.json /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json killwangen_region --topologie --bereiche  (0.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/straenge.py region.json betriebspunkte.json /home/runner/work/topo-daten/topo-daten/spurplan/regionen/killwangen/region.json killwangen_region --topologie --bereiche  (0.5 s, rc 0)
 leis(e)  Linie(n) 710
   Killwangen-Spreitenbach  – Würenlos                 1 Gleis(e)  Linie(n) 704
   Langacher                – Mellingen Heitersberg    2 Gleis(e)  Linie(n) 650
@@ -177,12 +177,12 @@ Topologie aus dem Strangbild: 20 Strecken, Counter({'station': 12, 'exit': 6, 'h
 Bereiche nach Strängen: Neuenhof (-6 Knoten), Baden Oberstadt (-26 Knoten), Mellingen (-4 Knoten)
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json --nowarp  (1.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json --nowarp  (1.8 s, rc 0)
 Bahnhof Otelfingen: Achse 6405 m, Ausschnitt s=3977…4704, 1 Weichen, 2 Perrons
 chains 2 lanes 2 segs 5 W 1050 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json --nowarp  (1.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json --nowarp  (1.9 s, rc 0)
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431526 ['703', '704']
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431904 ['703', '704']
 Bahnhof Würenlos: Achse 8970 m, Ausschnitt s=3915…4744, 6 Weichen, 2 Perrons
@@ -190,7 +190,12 @@ R2.15 Linie geht 44° von der Achse weg: Abgang an Weiche 1296267547 (Ast 129626
 chains 5 lanes 3 segs 13 W 1177 H 401
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json --nowarp  (1.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py otelfingen  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 669 px -> entzerrt 669 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json --nowarp  (2.5 s, rc 0)
 Bahnhof Baden: Achse 8975 m, Ausschnitt s=3942…5006, 21 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 3841 … 3933
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 5, 3)]
@@ -201,22 +206,17 @@ Portal an OSM-Stelle: Tunnel-Way 114662117 (4 Gleis/e) bei 1079,136
 chains 11 lanes 7 segs 46 W 1476 H 337
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py otelfingen  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 669 px -> entzerrt 669 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wurenlos  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wurenlos  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 762 px -> entzerrt 543 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden  (0.6 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 979 px -> entzerrt 778 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json --nowarp  (2.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json --nowarp  (3.7 s, rc 0)
 Bahnhof Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West: Achse 6455 m, Ausschnitt s=3308…4992, 45 Weichen, 3 Perrons
 REGELN 1.4 Verbindung wird Schräge: [30243044]
 REGELN 1.4 Stamm bleibt Gleis: 105877214
@@ -232,17 +232,17 @@ T4 automatisch: Way 83270418 über 1 Gleis(e) bei (655,206)
 chains 18 lanes 11 segs 91 W 1956 H 521
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py killwangen_spreitenbach  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1549 px -> entzerrt 818 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json  (1.8 s, rc 0)
 Bahnhof Otelfingen: Achse 6405 m, Ausschnitt s=3977…4704, 1 Weichen, 2 Perrons
 chains 2 lanes 2 segs 5 W 1050 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py killwangen_spreitenbach  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1549 px -> entzerrt 818 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json  (1.8 s, rc 0)
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431526 ['703', '704']
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431904 ['703', '704']
 Bahnhof Würenlos: Achse 8970 m, Ausschnitt s=3915…4744, 6 Weichen, 2 Perrons
@@ -250,17 +250,17 @@ R2.15 Linie geht 44° von der Achse weg: Abgang an Weiche 1296267547 (Ast 129626
 chains 5 lanes 3 segs 13 W 957 H 401
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py otelfingen  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py otelfingen  (0.6 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 669 px -> entzerrt 669 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wurenlos  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wurenlos  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 762 px -> entzerrt 543 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json  (1.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json  (2.4 s, rc 0)
 Bahnhof Baden: Achse 8975 m, Ausschnitt s=3942…5006, 21 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 3841 … 3933
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 5, 3)]
@@ -273,17 +273,17 @@ Portal an OSM-Stelle: Tunnel-Way 114662117 (3 Gleis/e) bei 848,136
 chains 11 lanes 7 segs 46 W 1183 H 337
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 979 px -> entzerrt 778 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json  (1.7 s, rc 0)
 Bahnhof Otelfingen: Achse 6405 m, Ausschnitt s=3977…4704, 1 Weichen, 2 Perrons
 chains 2 lanes 2 segs 5 W 1050 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json  (1.8 s, rc 0)
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431526 ['703', '704']
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431904 ['703', '704']
 Bahnhof Würenlos: Achse 8970 m, Ausschnitt s=3915…4744, 6 Weichen, 2 Perrons
@@ -291,7 +291,14 @@ R2.15 Linie geht 44° von der Achse weg: Abgang an Weiche 1296267547 (Ast 129626
 chains 5 lanes 3 segs 13 W 957 H 401
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json  (2.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src otelfingen.json --out /tmp/_chk_otelfingen.svg  (1.7 s, rc 0)
+Bahnhof Otelfingen: Achse 6405 m, Ausschnitt s=3977…4704, 1 Weichen, 2 Perrons
+chains 2 lanes 2 segs 5 W 1050 H 240
+Befunde: {}
+eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json  (4.1 s, rc 0)
 Bahnhof Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West: Achse 6455 m, Ausschnitt s=3308…4992, 45 Weichen, 3 Perrons
 REGELN 1.4 Verbindung wird Schräge: [30243044]
 REGELN 1.4 Stamm bleibt Gleis: 105877214
@@ -311,32 +318,7 @@ T4 automatisch: Way 83270418 über 2 Gleis(e) bei (325,206)
 chains 18 lanes 11 segs 91 W 1225 H 521
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src otelfingen.json --out /tmp/_chk_otelfingen.svg  (1.0 s, rc 0)
-Bahnhof Otelfingen: Achse 6405 m, Ausschnitt s=3977…4704, 1 Weichen, 2 Perrons
-chains 2 lanes 2 segs 5 W 1050 H 240
-Befunde: {}
-eindeutig: {}
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json  (1.4 s, rc 0)
-Bahnhof Baden: Achse 8975 m, Ausschnitt s=3942…5006, 21 Weichen, 3 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 3841 … 3933
-Randzone: 1 Randstück(e) in Standardabstand [('lo', 5, 3)]
-REGELN 1.4 Doppelspur ab der Einmündung wieder eng: Ebene 5 -> 3, s 4843..4941
-R1c Bündel kompakt: [('rueckkehr', 5, 3, 4843, 4941)]
-REGELN 1.4 Ebene 4 nur mit Weichenverbindungen eingespart: Ways [114668019]
-REGELN 2.4 Weichenfolge: Schräge [208888933, 114662124] an Ende b
-Portal doppelt, weggelassen: Tunnel-Way 114662124 auf der Schräge, gleicher Mund
-Portal an OSM-Stelle: Tunnel-Way 114662117 (3 Gleis/e) bei 848,136
-chains 11 lanes 7 segs 46 W 1183 H 337
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py killwangen_spreitenbach  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1549 px -> entzerrt 822 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src wurenlos.json --out /tmp/_chk_wurenlos.svg  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src wurenlos.json --out /tmp/_chk_wurenlos.svg  (1.9 s, rc 0)
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431526 ['703', '704']
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431904 ['703', '704']
 Bahnhof Würenlos: Achse 8970 m, Ausschnitt s=3915…4744, 6 Weichen, 2 Perrons
@@ -346,12 +328,30 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json --bare --out otelfingen_bare.svg  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json  (2.5 s, rc 0)
+Bahnhof Baden: Achse 8975 m, Ausschnitt s=3942…5006, 21 Weichen, 3 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 3841 … 3933
+Randzone: 1 Randstück(e) in Standardabstand [('lo', 5, 3)]
+REGELN 1.4 Doppelspur ab der Einmündung wieder eng: Ebene 5 -> 3, s 4843..4941
+R1c Bündel kompakt: [('rueckkehr', 5, 3, 4843, 4941)]
+REGELN 1.4 Ebene 4 nur mit Weichenverbindungen eingespart: Ways [114668019]
+REGELN 2.4 Weichenfolge: Schräge [208888933, 114662124] an Ende b
+Portal doppelt, weggelassen: Tunnel-Way 114662124 auf der Schräge, gleicher Mund
+Portal an OSM-Stelle: Tunnel-Way 114662117 (3 Gleis/e) bei 848,136
+chains 11 lanes 7 segs 46 W 1183 H 337
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py killwangen_spreitenbach  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1549 px -> entzerrt 822 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src otelfingen.json --bare --out otelfingen_bare.svg  (1.7 s, rc 0)
 Bahnhof Otelfingen: Achse 6405 m, Ausschnitt s=3977…4704, 1 Weichen, 2 Perrons
 chains 2 lanes 2 segs 5 W 1050 H 239
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json --bare --out wurenlos_bare.svg  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wurenlos.json --bare --out wurenlos_bare.svg  (1.8 s, rc 0)
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431526 ['703', '704']
 Verbindung zweier eingleisiger Linien ist Hauptgleis (REGELN 1.24 f): 114431904 ['703', '704']
 Bahnhof Würenlos: Achse 8970 m, Ausschnitt s=3915…4744, 6 Weichen, 2 Perrons
@@ -359,7 +359,7 @@ R2.15 Linie geht 44° von der Achse weg: Abgang an Weiche 1296267547 (Ast 129626
 chains 5 lanes 3 segs 13 W 957 H 263
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src baden.json --out /tmp/_chk_baden.svg  (1.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src baden.json --out /tmp/_chk_baden.svg  (2.5 s, rc 0)
 Bahnhof Baden: Achse 8975 m, Ausschnitt s=3942…5006, 21 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 3841 … 3933
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 5, 3)]
@@ -374,7 +374,7 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json  (2.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json  (4.1 s, rc 0)
 Bahnhof Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West: Achse 6455 m, Ausschnitt s=3308…4992, 45 Weichen, 3 Perrons
 REGELN 1.4 Verbindung wird Schräge: [30243044]
 REGELN 1.4 Stamm bleibt Gleis: 105877214
@@ -395,7 +395,7 @@ T4 automatisch: Way 83270418 über 2 Gleis(e) bei (325,206)
 chains 18 lanes 11 segs 91 W 1229 H 521
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json --bare --out baden_bare.svg  (1.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden.json --bare --out baden_bare.svg  (2.4 s, rc 0)
 Bahnhof Baden: Achse 8975 m, Ausschnitt s=3942…5006, 21 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 3841 … 3933
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 5, 3)]
@@ -408,7 +408,7 @@ Portal an OSM-Stelle: Tunnel-Way 114662117 (3 Gleis/e) bei 848,136
 chains 11 lanes 7 segs 46 W 1183 H 337
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json --nowarp  (1.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json --nowarp  (2.7 s, rc 0)
 Bahnhof Mägenwil: Achse 6700 m, Ausschnitt s=1615…3501, 23 Weichen, 2 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1867 … 1979
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 2, 1)]
@@ -417,12 +417,12 @@ R1c Bündel kompakt: [('rueckkehr', 0, 1, 3274, 3482)]
 chains 14 lanes 7 segs 56 W 2122 H 328
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py magenwil  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py magenwil  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 1736 px -> entzerrt 1035 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json --nowarp  (1.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json --nowarp  (2.8 s, rc 0)
 Bahnhof Turgi: Achse 6705 m, Ausschnitt s=1625…3148, 25 Weichen, 3 Perrons
 REGELN 1.4 Ebene 3 nur mit Weichenverbindungen eingespart: Ways [199586863]
 REGELN 2.4 Flucht wie DKW versetzt: 1157/195 um 18 px
@@ -430,12 +430,22 @@ W8 Abgang Koblenz: Schräge durchgezogen bis zum Abgang (527 -> 602 px)
 chains 10 lanes 6 segs 57 W 1846 H 325
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py turgi  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py turgi  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 1401 px -> entzerrt 994 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src killwangen_spreitenbach.json --out /tmp/_chk_killwangen_spreitenbach.svg  (2.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json  (2.9 s, rc 0)
+Bahnhof Mägenwil: Achse 6700 m, Ausschnitt s=1615…3501, 23 Weichen, 2 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1867 … 1979
+Randzone: 1 Randstück(e) in Standardabstand [('lo', 2, 1)]
+REGELN 1.4 Doppelspur ab der Einmündung wieder eng: Ebene 0 -> 1, s 3274..3482
+R1c Bündel kompakt: [('rueckkehr', 0, 1, 3274, 3482)]
+REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 324/198 um -31 px
+chains 14 lanes 7 segs 56 W 1464 H 328
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src killwangen_spreitenbach.json --out /tmp/_chk_killwangen_spreitenbach.svg  (4.4 s, rc 0)
 Bahnhof Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West: Achse 6455 m, Ausschnitt s=3308…4992, 45 Weichen, 3 Perrons
 REGELN 1.4 Verbindung wird Schräge: [30243044]
 REGELN 1.4 Stamm bleibt Gleis: 105877214
@@ -459,13 +469,35 @@ eindeutig: {'B': 1}
 B x=   418 y=  230  Überlagerung 32px: Gleis (way 105877221) / Gleis (way 105880288)
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json --nowarp  (1.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json  (2.6 s, rc 0)
+Bahnhof Turgi: Achse 6705 m, Ausschnitt s=1625…3148, 25 Weichen, 3 Perrons
+REGELN 1.4 Ebene 3 nur mit Weichenverbindungen eingespart: Ways [199586863]
+chains 10 lanes 6 segs 57 W 1439 H 325
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json --nowarp  (2.8 s, rc 0)
 Bahnhof Wettingen: Achse 8980 m, Ausschnitt s=3834…4887, 20 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4823 … 4968
-chains 14 lanes 10 segs 57 W 1497 H 399
+REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen: [114515827]
+chains 13 lanes 9 segs 56 W 1497 H 385
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json  (1.7 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py magenwil  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1736 px -> entzerrt 1035 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py turgi  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 1401 px -> entzerrt 994 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wettingen  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 969 px -> entzerrt 677 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json  (2.9 s, rc 0)
 Bahnhof Mägenwil: Achse 6700 m, Ausschnitt s=1615…3501, 23 Weichen, 2 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1867 … 1979
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 2, 1)]
@@ -475,34 +507,20 @@ REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 324/198 um -31 px
 chains 14 lanes 7 segs 56 W 1464 H 328
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json  (1.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json  (2.6 s, rc 0)
 Bahnhof Turgi: Achse 6705 m, Ausschnitt s=1625…3148, 25 Weichen, 3 Perrons
 REGELN 1.4 Ebene 3 nur mit Weichenverbindungen eingespart: Ways [199586863]
 chains 10 lanes 6 segs 57 W 1439 H 325
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wettingen  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 969 px -> entzerrt 677 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py magenwil  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1736 px -> entzerrt 1035 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py turgi  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 1401 px -> entzerrt 994 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json  (1.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json  (2.6 s, rc 0)
 Bahnhof Wettingen: Achse 8980 m, Ausschnitt s=3834…4887, 20 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4823 … 4968
-chains 14 lanes 10 segs 57 W 1130 H 399
+REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen: [114515827]
+chains 13 lanes 9 segs 56 W 1130 H 385
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json --bare --out killwangen_spreitenbach_bare.svg  (2.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src killwangen_spreitenbach.json --bare --out killwangen_spreitenbach_bare.svg  (4.0 s, rc 0)
 Bahnhof Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West: Achse 6455 m, Ausschnitt s=3308…4992, 45 Weichen, 3 Perrons
 REGELN 1.4 Verbindung wird Schräge: [30243044]
 REGELN 1.4 Stamm bleibt Gleis: 105877214
@@ -522,34 +540,12 @@ REGELN 2.4 Flucht wie DKW versetzt: 495/302 samt Weiche um -26 px
 chains 18 lanes 11 segs 91 W 1229 H 452
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json  (1.5 s, rc 0)
-Bahnhof Turgi: Achse 6705 m, Ausschnitt s=1625…3148, 25 Weichen, 3 Perrons
-REGELN 1.4 Ebene 3 nur mit Weichenverbindungen eingespart: Ways [199586863]
-chains 10 lanes 6 segs 57 W 1439 H 325
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json  (1.7 s, rc 0)
-Bahnhof Mägenwil: Achse 6700 m, Ausschnitt s=1615…3501, 23 Weichen, 2 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1867 … 1979
-Randzone: 1 Randstück(e) in Standardabstand [('lo', 2, 1)]
-REGELN 1.4 Doppelspur ab der Einmündung wieder eng: Ebene 0 -> 1, s 3274..3482
-R1c Bündel kompakt: [('rueckkehr', 0, 1, 3274, 3482)]
-REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 324/198 um -31 px
-chains 14 lanes 7 segs 56 W 1464 H 328
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wettingen  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py wettingen  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 969 px -> entzerrt 677 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json  (1.5 s, rc 0)
-Bahnhof Wettingen: Achse 8980 m, Ausschnitt s=3834…4887, 20 Weichen, 3 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4823 … 4968
-chains 14 lanes 10 segs 57 W 1130 H 399
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src turgi.json --out /tmp/_chk_turgi.svg  (1.6 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src turgi.json --out /tmp/_chk_turgi.svg  (2.9 s, rc 0)
 Bahnhof Turgi: Achse 6705 m, Ausschnitt s=1625…3148, 25 Weichen, 3 Perrons
 REGELN 1.4 Ebene 3 nur mit Weichenverbindungen eingespart: Ways [199586863]
 chains 10 lanes 6 segs 57 W 1439 H 325
@@ -558,7 +554,7 @@ eindeutig: {'A': 1}
 A x=   875 y=  171  Verbindung nicht geschlossen (29px): siding (way 100968383), siding (way 199586861)
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src magenwil.json --out /tmp/_chk_magenwil.svg  (1.8 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src magenwil.json --out /tmp/_chk_magenwil.svg  (3.1 s, rc 0)
 Bahnhof Mägenwil: Achse 6700 m, Ausschnitt s=1615…3501, 23 Weichen, 2 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1867 … 1979
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 2, 1)]
@@ -570,36 +566,30 @@ Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json --nowarp  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json  (2.7 s, rc 0)
+Bahnhof Wettingen: Achse 8980 m, Ausschnitt s=3834…4887, 20 Weichen, 3 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4823 … 4968
+REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen: [114515827]
+chains 13 lanes 9 segs 56 W 1130 H 385
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json --nowarp  (1.8 s, rc 0)
 Bahnhof Mellingen Heitersberg: Achse 8985 m, Ausschnitt s=4287…4745, 0 Weichen, 7 Perrons
 chains 2 lanes 2 segs 2 W 772 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py mellingen_heitersberg  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py mellingen_heitersberg  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 422 px -> entzerrt 422 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json --bare --out turgi_bare.svg  (1.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src turgi.json --bare --out turgi_bare.svg  (2.6 s, rc 0)
 Bahnhof Turgi: Achse 6705 m, Ausschnitt s=1625…3148, 25 Weichen, 3 Perrons
 REGELN 1.4 Ebene 3 nur mit Weichenverbindungen eingespart: Ways [199586863]
 chains 10 lanes 6 segs 57 W 1439 H 324
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src wettingen.json --out /tmp/_chk_wettingen.svg  (1.6 s, rc 0)
-Bahnhof Wettingen: Achse 8980 m, Ausschnitt s=3834…4887, 20 Weichen, 3 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4823 … 4968
-chains 14 lanes 10 segs 57 W 1130 H 399
-Befunde: {}
-eindeutig: {}
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json  (1.1 s, rc 0)
-Bahnhof Mellingen Heitersberg: Achse 8985 m, Ausschnitt s=4287…4745, 0 Weichen, 7 Perrons
-chains 2 lanes 2 segs 2 W 772 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json --bare --out magenwil_bare.svg  (1.7 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src magenwil.json --bare --out magenwil_bare.svg  (2.9 s, rc 0)
 Bahnhof Mägenwil: Achse 6700 m, Ausschnitt s=1615…3501, 23 Weichen, 2 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1867 … 1979
 Randzone: 1 Randstück(e) in Standardabstand [('lo', 2, 1)]
@@ -609,134 +599,178 @@ REGELN 2.7 Nebengleis knickt im Abstand des Nachbarn: 324/198 um -31 px
 chains 14 lanes 7 segs 56 W 1464 H 327
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py mellingen_heitersberg  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 422 px -> entzerrt 422 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json --bare --out wettingen_bare.svg  (1.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src wettingen.json --out /tmp/_chk_wettingen.svg  (2.8 s, rc 0)
 Bahnhof Wettingen: Achse 8980 m, Ausschnitt s=3834…4887, 20 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4823 … 4968
-chains 14 lanes 10 segs 57 W 1130 H 399
+REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen: [114515827]
+chains 13 lanes 9 segs 56 W 1130 H 385
+Befunde: {}
+eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json --nowarp  (1.0 s, rc 0)
-Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
-chains 2 lanes 2 segs 6 W 727 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json  (1.8 s, rc 0)
 Bahnhof Mellingen Heitersberg: Achse 8985 m, Ausschnitt s=4287…4745, 0 Weichen, 7 Perrons
 chains 2 lanes 2 segs 2 W 772 H 240
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py langacher  (0.5 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py mellingen_heitersberg  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 235 px
+Breite linear 422 px -> entzerrt 422 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json --nowarp  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json --nowarp  (1.5 s, rc 0)
+Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
+chains 2 lanes 2 segs 6 W 727 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src wettingen.json --bare --out wettingen_bare.svg  (2.6 s, rc 0)
+Bahnhof Wettingen: Achse 8980 m, Ausschnitt s=3834…4887, 20 Weichen, 3 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4823 … 4968
+REGELN 1.10: Gleise, die das Planfenster nur streifen, weggelassen: [114515827]
+chains 13 lanes 9 segs 56 W 1130 H 385
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json --nowarp  (1.6 s, rc 0)
 Bahnhof Gruemet: Achse 8980 m, Ausschnitt s=4258…4706, 4 Weichen, 0 Perrons
 chains 4 lanes 4 segs 11 W 844 H 288
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gruemet  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json  (1.8 s, rc 0)
+Bahnhof Mellingen Heitersberg: Achse 8985 m, Ausschnitt s=4287…4745, 0 Weichen, 7 Perrons
+chains 2 lanes 2 segs 2 W 772 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py langacher  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 235 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gruemet  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 412 px -> entzerrt 297 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src mellingen_heitersberg.json --out /tmp/_chk_mellingen_heitersberg.svg  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json  (1.5 s, rc 0)
+Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
+chains 2 lanes 2 segs 6 W 576 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src mellingen_heitersberg.json --out /tmp/_chk_mellingen_heitersberg.svg  (1.8 s, rc 0)
 Bahnhof Mellingen Heitersberg: Achse 8985 m, Ausschnitt s=4287…4745, 0 Weichen, 7 Perrons
 chains 2 lanes 2 segs 2 W 772 H 240
 Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json  (0.9 s, rc 0)
-Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
-chains 2 lanes 2 segs 6 W 576 H 240
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py langacher  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 235 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json --nowarp  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json  (1.6 s, rc 0)
+Bahnhof Gruemet: Achse 8980 m, Ausschnitt s=4258…4706, 4 Weichen, 0 Perrons
+chains 4 lanes 4 segs 11 W 729 H 288
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json --nowarp  (1.6 s, rc 0)
 Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
 chains 3 lanes 3 segs 8 W 847 H 253
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py langacher  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 235 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json  (1.0 s, rc 0)
-Bahnhof Gruemet: Achse 8980 m, Ausschnitt s=4258…4706, 4 Weichen, 0 Perrons
-chains 4 lanes 4 segs 11 W 729 H 288
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden_oberstadt  (0.4 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 386 px -> entzerrt 386 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json --bare --out mellingen_heitersberg_bare.svg  (1.1 s, rc 0)
-Bahnhof Mellingen Heitersberg: Achse 8985 m, Ausschnitt s=4287…4745, 0 Weichen, 7 Perrons
-chains 2 lanes 2 segs 2 W 772 H 239
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gruemet  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py gruemet  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 412 px -> entzerrt 297 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json  (0.9 s, rc 0)
-Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
-chains 2 lanes 2 segs 6 W 576 H 240
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json  (1.0 s, rc 0)
-Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
-chains 3 lanes 3 segs 8 W 845 H 253
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden_oberstadt  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden_oberstadt  (0.7 s, rc 0)
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json  (1.5 s, rc 0)
+Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
+chains 2 lanes 2 segs 6 W 576 H 240
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen_heitersberg.json --bare --out mellingen_heitersberg_bare.svg  (1.8 s, rc 0)
+Bahnhof Mellingen Heitersberg: Achse 8985 m, Ausschnitt s=4287…4745, 0 Weichen, 7 Perrons
+chains 2 lanes 2 segs 2 W 772 H 239
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json  (1.7 s, rc 0)
 Bahnhof Gruemet: Achse 8980 m, Ausschnitt s=4258…4706, 4 Weichen, 0 Perrons
 chains 4 lanes 4 segs 11 W 729 H 288
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src langacher.json --out /tmp/_chk_langacher.svg  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json  (1.6 s, rc 0)
+Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
+chains 3 lanes 3 segs 8 W 845 H 253
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src langacher.json --out /tmp/_chk_langacher.svg  (1.5 s, rc 0)
 Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
 chains 2 lanes 2 segs 6 W 576 H 240
 Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json  (1.0 s, rc 0)
-Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
-chains 3 lanes 3 segs 8 W 845 H 253
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py baden_oberstadt  (0.7 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 386 px -> entzerrt 386 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src gruemet.json --out /tmp/_chk_gruemet.svg  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src gruemet.json --out /tmp/_chk_gruemet.svg  (1.7 s, rc 0)
 Bahnhof Gruemet: Achse 8980 m, Ausschnitt s=4258…4706, 4 Weichen, 0 Perrons
 chains 4 lanes 4 segs 11 W 729 H 288
 Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json --nowarp  (1.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json --bare --out langacher_bare.svg  (1.5 s, rc 0)
+Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
+chains 2 lanes 2 segs 6 W 576 H 239
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json --nowarp  (2.2 s, rc 0)
 Bahnhof Mellingen: Achse 6550 m, Ausschnitt s=1795…2606, 11 Weichen, 0 Perrons
 chains 5 lanes 5 segs 20 W 1197 H 280
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src langacher.json --bare --out langacher_bare.svg  (0.9 s, rc 0)
-Bahnhof Langacher: Achse 7355 m, Ausschnitt s=4285…4705, 4 Weichen, 0 Perrons
-chains 2 lanes 2 segs 6 W 576 H 239
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json  (1.6 s, rc 0)
+Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
+chains 3 lanes 3 segs 8 W 845 H 253
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json --bare --out gruemet_bare.svg  (1.6 s, rc 0)
+Bahnhof Gruemet: Achse 8980 m, Ausschnitt s=4258…4706, 4 Weichen, 0 Perrons
+chains 4 lanes 4 segs 11 W 729 H 287
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py mellingen  (0.6 s, rc 0)
+Optimization terminated successfully. (HiGHS Status 7: Optimal)
+Breite linear 746 px -> entzerrt 622 px
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src baden_oberstadt.json --out /tmp/_chk_baden_oberstadt.svg  (1.3 s, rc 0)
+Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
+chains 3 lanes 3 segs 8 W 845 H 253
+Befunde: {}
+eindeutig: {}
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json  (1.4 s, rc 0)
+Bahnhof Mellingen: Achse 6550 m, Ausschnitt s=1795…2606, 11 Weichen, 0 Perrons
+chains 5 lanes 5 segs 20 W 1073 H 280
+
+
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json --bare --out baden_oberstadt_bare.svg  (1.0 s, rc 0)
+Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
+chains 3 lanes 3 segs 8 W 845 H 252
 
 
 $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py mellingen  (0.4 s, rc 0)
@@ -744,53 +778,24 @@ Optimization terminated successfully. (HiGHS Status 7: Optimal)
 Breite linear 746 px -> entzerrt 622 px
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src baden_oberstadt.json --out /tmp/_chk_baden_oberstadt.svg  (1.0 s, rc 0)
-Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
-chains 3 lanes 3 segs 8 W 845 H 253
-Befunde: {}
-eindeutig: {}
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src gruemet.json --bare --out gruemet_bare.svg  (1.0 s, rc 0)
-Bahnhof Gruemet: Achse 8980 m, Ausschnitt s=4258…4706, 4 Weichen, 0 Perrons
-chains 4 lanes 4 segs 11 W 729 H 287
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json  (1.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json  (1.4 s, rc 0)
 Bahnhof Mellingen: Achse 6550 m, Ausschnitt s=1795…2606, 11 Weichen, 0 Perrons
 chains 5 lanes 5 segs 20 W 1073 H 280
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src baden_oberstadt.json --bare --out baden_oberstadt_bare.svg  (0.8 s, rc 0)
-Bahnhof Baden Oberstadt: Achse 8970 m, Ausschnitt s=4283…4703, 2 Weichen, 0 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 4705 … 4705
-chains 3 lanes 3 segs 8 W 845 H 252
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_warp.py mellingen  (0.3 s, rc 0)
-Optimization terminated successfully. (HiGHS Status 7: Optimal)
-Breite linear 746 px -> entzerrt 622 px
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json  (0.9 s, rc 0)
-Bahnhof Mellingen: Achse 6550 m, Ausschnitt s=1795…2606, 11 Weichen, 0 Perrons
-chains 5 lanes 5 segs 20 W 1073 H 280
-
-
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src mellingen.json --out /tmp/_chk_mellingen.svg  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_check.py --src mellingen.json --out /tmp/_chk_mellingen.svg  (1.4 s, rc 0)
 Bahnhof Mellingen: Achse 6550 m, Ausschnitt s=1795…2606, 11 Weichen, 0 Perrons
 chains 5 lanes 5 segs 20 W 1073 H 280
 Befunde: {}
 eindeutig: {}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json --bare --out mellingen_bare.svg  (0.9 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/spurplan_schema.py --src mellingen.json --bare --out mellingen_bare.svg  (1.3 s, rc 0)
 Bahnhof Mellingen: Achse 6550 m, Ausschnitt s=1795…2606, 11 Weichen, 0 Perrons
 chains 5 lanes 5 segs 20 W 1073 H 279
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/verkettung.py region.json betriebspunkte.json --bericht verkettung.json --straenge killwangen_region_straenge.json  (0.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/verkettung.py region.json betriebspunkte.json --bericht verkettung.json --straenge killwangen_region_straenge.json  (0.3 s, rc 0)
   Baden                    ↔ Turgi                    2:2  Baden: port, port / Turgi: port, port
   Baden                    ↔ Wettingen                2:2  Baden: port, port / Wettingen: port, port
   Baden Oberstadt          ↔ Mellingen                1:1  Baden Oberstadt: port / Mellingen: port
@@ -806,7 +811,7 @@ $ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/verkettung.py re
 Verkettung: 12 Nachbarpaare, Counter()
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/netz_lage.py killwangen_region Region Killwangen (Turgi – Baden – Limmattal – Mägenwil) region.svg  (1.0 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/netz_lage.py killwangen_region Region Killwangen (Turgi – Baden – Limmattal – Mägenwil) region.svg  (1.6 s, rc 0)
 Knoten: Counter({'spurplan': 12, 'exit': 6, 'halt': 1}) Kanten: 20
   Killwangen-Spreitenbach: freie Anschlüsse [(None, 331)]
 senkrecht: []
@@ -829,14 +834,14 @@ F11 quer ausgerichtet: {'Killwangen-Spreitenbach': 3.0}
 ok 2961 1910
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/lage_suche.py killwangen_region --max-sek 1500 --json lage_suche.json --start {"W\u00fcrenlos": -30, "Gruemet": -15, "Wettingen": 45}  (42.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/lage_suche.py killwangen_region --max-sek 1500 --json lage_suche.json --start {"W\u00fcrenlos": -30, "Gruemet": -15, "Wettingen": 45}  (70.0 s, rc 0)
 Lagesuche killwangen_region: Ausgang Unruhe 79 {'lage_L3': 3, 'lage_L3a': 1, 'regel_G2': 6, 'regel_G6': 1, 'ruhe_ecken': 1}; Knotenbahnhöfe ['Würenlos', 'Gruemet', 'Wettingen']
   Start von der veröffentlichten Lage {'Würenlos': -30, 'Gruemet': -15, 'Wettingen': 45}: Unruhe 79
-Lagesuche killwangen_region: Unruhe 79 -> 79 in 42 s, 20 Varianten
+Lagesuche killwangen_region: Unruhe 79 -> 79 in 70 s, 20 Varianten
 Lage übernommen: {'Würenlos': -30}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/netz_lage.py killwangen_region Region Killwangen (Turgi – Baden – Limmattal – Mägenwil) region.svg --pruefen  (1.2 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/netz_lage.py killwangen_region Region Killwangen (Turgi – Baden – Limmattal – Mägenwil) region.svg --pruefen  (2.0 s, rc 0)
 Knoten: Counter({'spurplan': 12, 'exit': 6, 'halt': 1}) Kanten: 20
   Killwangen-Spreitenbach: freie Anschlüsse [(None, 331)]
 senkrecht: ['Würenlos']
@@ -858,7 +863,7 @@ F11 quer ausgerichtet: {'Killwangen-Spreitenbach': -2.5}
   Name Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West: um 18/-18 px verschoben (lag auf Linien, REGELN 0.8)
   Name Turgi: um 6/-6 px verschoben (lag auf Linien, REGELN 0.8)
   Killwangen-Spreitenbach: freier Abgang None (Dietikon) mit Pfeil gezeichnet
-ok 2946 1904
+ok 2946 1903
   Ein Knick statt Haken: Wettingen – Baden Oberstadt, 1 Gleise
 
 == Topologie Region (T1–T6) ==
@@ -885,26 +890,26 @@ ok 2946 1904
   → 2 Befunde
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/gleisenden.py . --json gleisenden.json  (0.4 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/gleisenden.py . --json gleisenden.json  (0.6 s, rc 0)
 T5: 0 Befunde
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/topologie_register.py /tmp/spurplan_region/killwangen killwangen_region /tmp/spurplan_region/killwangen/region.svg /home/runner/work/topo-daten/topo-daten/ergebnisse/region_killwangen/topologie.json --region region_killwangen  (0.1 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/topologie_register.py /tmp/spurplan_region/killwangen killwangen_region /tmp/spurplan_region/killwangen/region.svg /home/runner/work/topo-daten/topo-daten/ergebnisse/region_killwangen/topologie.json --region region_killwangen  (0.2 s, rc 0)
 Topologie-Register region_killwangen: 110 Weichen, Orte {'plan': 110}, Stellen offen 0 (Counter())
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/regel_pruefung.py region.svg --json regeln.json  (0.5 s, rc 0)
-G2	-134.9,-270.0	Baden	Weiche ohne Ausrundung (13°)
-G2	-17.6,-138.5	Baden	Weiche ohne Ausrundung (23°)
-G2	-100.9,-250.4	Baden	Weiche ohne Ausrundung (13°)
-G2	-1105.3,701.8	Mägenwil	Weiche ohne Ausrundung (15°)
-G2	-733.6,623.1	Mägenwil	Weiche ohne Ausrundung (18°)
-G2	-280.1,334.8	Mellingen	Weiche ohne Ausrundung (13°)
-G6	486.4,308.5	Killwangen-Spreitenbach	Linien stossen mit Knick 60° zusammen (Knubbel)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/regel_pruefung.py region.svg --json regeln.json  (0.9 s, rc 0)
+G2	-134.7,-269.9	Baden	Weiche ohne Ausrundung (13°)
+G2	-17.4,-138.4	Baden	Weiche ohne Ausrundung (23°)
+G2	-100.7,-250.3	Baden	Weiche ohne Ausrundung (13°)
+G2	-1105.0,701.4	Mägenwil	Weiche ohne Ausrundung (15°)
+G2	-733.3,622.7	Mägenwil	Weiche ohne Ausrundung (18°)
+G2	-279.8,334.4	Mellingen	Weiche ohne Ausrundung (13°)
+G6	486.2,308.2	Killwangen-Spreitenbach	Linien stossen mit Knick 60° zusammen (Knubbel)
 Regelprüfung: {'G2': 6, 'G6': 1}
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/ruhe.py . --json ruhe_plaene.json  (0.3 s, rc 0)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/ruhe.py . --json ruhe_plaene.json  (0.5 s, rc 0)
 T7 baden: Treppe bei x=869.8, y=208.4
 T7 baden: Treppe bei x=540.7, y=220.4
 T7 langacher: Treppe bei x=284.8, y=122.0
@@ -912,8 +917,8 @@ T7 wurenlos: Treppe bei x=329.4, y=146.0
 T7: 4 Befunde (4 Treppen, 0 Ecken)
 
 
-$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/ruhe.py . --region region.svg --json ruhe_region.json  (0.3 s, rc 0)
-T7 Regionalplan: Ecke bei x=96.0, y=-53.4 (Nebengleis)
+$ python3 /home/runner/work/topo-daten/topo-daten/spurplan/code/ruhe.py . --region region.svg --json ruhe_region.json  (0.5 s, rc 0)
+T7 Regionalplan: Ecke bei x=96.3, y=-53.3 (Nebengleis)
 T7 Regionalplan: 1 Befunde (0 Treppen)
 
 

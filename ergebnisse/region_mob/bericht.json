@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-26 08:42 UTC",
- "code_commit": "182c3b3d55ab93261856de19ccea0e3dca31fdfd",
+ "erzeugt": "2026-12-26 09:45 UTC",
+ "code_commit": "31772664b3ff9e5b6c72a5423e19ba538a81f316",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -77,14 +77,14 @@
     "--hauptgleise"
    ]
   },
-  "glion": {
-   "name": "Glion",
+  "caux": {
+   "name": "Caux",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "caux": {
-   "name": "Caux",
+  "glion": {
+   "name": "Glion",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -97,12 +97,6 @@
     "--hauptgleise"
    ]
   },
-  "chernex": {
-   "name": "Chernex",
-   "ok": true,
-   "befunde": "Befunde: {'B': 1, 'F': 1}",
-   "optionen": []
-  },
   "allieres": {
    "name": "Allières",
    "ok": true,
@@ -113,6 +107,12 @@
    "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "chernex": {
+   "name": "Chernex",
+   "ok": true,
+   "befunde": "Befunde: {'B': 1, 'F': 1}",
    "optionen": []
   },
   "jaman": {
@@ -127,14 +127,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
