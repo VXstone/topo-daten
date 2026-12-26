@@ -3283,7 +3283,7 @@ if L0.get("abgang_frei_pfeil", CFG.get("abgang_frei_pfeil", True)):
             _fremd = [_LSg(pl_) for pl_ in POLYS if len(pl_) > 1 and not all(np.allclose(u_, w_) for u_, w_ in zip(pl_, [q0, q1]))]
             def _belegt(l_, an_):
                 x0_ = l_[0] - (0 if an_ == "start" else _bw if an_ == "end" else _bw / 2)
-                k_ = _LSg([(x0_ - 3, l_[1] + dy_ + (-14 if p_.get("ref") else 2)), (x0_ + _bw + 3, l_[1] + dy_ + 20)]).envelope
+                k_ = _LSg([(x0_, l_[1] + dy_ + (-14 if p_.get("ref") else 3)), (x0_ + _bw, l_[1] + dy_ + 17)]).envelope
                 return any(k_.intersects(z_) for z_ in _fremd)
             if _belegt(lab_, anc):
                 _nq = np.array([-v_[1], v_[0]]); _nq = _nq if _nq[1] < 0 else -_nq; _wahl = []         # _nq zeigt nach oben
