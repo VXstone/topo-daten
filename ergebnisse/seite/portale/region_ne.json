@@ -2,6 +2,51 @@
  "plan": "region_ne",
  "stellen": [
   {
+   "stelle": 1519295717,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    3
+   ],
+   "laenge": 58,
+   "gruppen": [
+    138551639,
+    146663543
+   ],
+   "planrand": true
+  },
+  {
+   "stelle": 1519295717,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    5
+   ],
+   "laenge": 58,
+   "gruppen": [
+    138551639,
+    146663543
+   ],
+   "planrand": true
+  },
+  {
+   "stelle": 1519295717,
+   "name": [],
+   "ort": null,
+   "orte": 0,
+   "portale": [
+    4
+   ],
+   "laenge": 58,
+   "gruppen": [
+    138551639,
+    146663543
+   ],
+   "planrand": true
+  },
+  {
    "stelle": 249162560,
    "name": [
     "Vingelz"
@@ -9,7 +54,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    11
+    12
    ],
    "laenge": 2432,
    "gruppen": [
@@ -25,7 +70,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    10
+    13
    ],
    "laenge": 2432,
    "gruppen": [
@@ -41,7 +86,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    16
+    18
    ],
    "laenge": 679,
    "gruppen": [
@@ -56,7 +101,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    17
+    19
    ],
    "laenge": 679,
    "gruppen": [
@@ -71,7 +116,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    6
+    8
    ],
    "laenge": 454,
    "gruppen": [
@@ -86,7 +131,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    5
+    7
    ],
    "laenge": 454,
    "gruppen": [
@@ -99,7 +144,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    7
+    11
    ],
    "laenge": 4672,
    "gruppen": [
@@ -124,12 +169,12 @@
    "stelle": 1951646844,
    "name": [],
    "ort": [
-    -3510.0,
-    1611.0
+    -3531.0,
+    1623.0
    ],
    "orte": 1,
    "portale": [
-    8
+    10
    ],
    "laenge": 1380,
    "gruppen": [
@@ -145,7 +190,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    14
+    17
    ],
    "laenge": 430,
    "gruppen": [
@@ -160,7 +205,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    15
+    16
    ],
    "laenge": 430,
    "gruppen": [
@@ -175,7 +220,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    12
+    14
    ],
    "laenge": 2075,
    "gruppen": [
@@ -187,8 +232,8 @@
    "stelle": 240238738,
    "name": [],
    "ort": [
-    -3339.6,
-    1471.7
+    -3360.2,
+    1483.5
    ],
    "orte": 2,
    "portale": [
@@ -207,7 +252,7 @@
    "ort": null,
    "orte": 0,
    "portale": [
-    13
+    15
    ],
    "laenge": 2075,
    "gruppen": [
@@ -364,8 +409,8 @@
     "Tunnel de Vauseyon"
    ],
    "ort": [
-    -1077.1,
-    -54.8
+    -1097.6,
+    -42.9
    ],
    "orte": 2,
    "portale": [
@@ -478,8 +523,8 @@
    "stelle": 430913667,
    "name": [],
    "ort": [
-    -2743.2,
-    581.9
+    -2763.7,
+    593.8
    ],
    "orte": 1,
    "portale": [],
@@ -622,25 +667,11 @@
    ]
   },
   {
-   "stelle": 1519295717,
-   "name": [],
-   "ort": null,
-   "orte": 0,
-   "portale": [
-    4
-   ],
-   "laenge": 58,
-   "gruppen": [
-    138551639,
-    146663543
-   ]
-  },
-  {
    "stelle": 240238783,
    "name": [],
    "ort": [
-    -3585.2,
-    1653.7
+    -3605.8,
+    1665.5
    ],
    "orte": 2,
    "portale": [],
@@ -666,8 +697,8 @@
    "stelle": 240238789,
    "name": [],
    "ort": [
-    -3656.1,
-    1706.2
+    -3676.7,
+    1718.0
    ],
    "orte": 2,
    "portale": [],
@@ -681,8 +712,8 @@
    "stelle": 240238797,
    "name": [],
    "ort": [
-    -3722.8,
-    1755.2
+    -3743.1,
+    1767.1
    ],
    "orte": 2,
    "portale": [],
@@ -704,13 +735,6 @@
    ]
   }
  ],
- "portale": 18,
- "befunde": [
-  {
-   "regel": "PT3",
-   "x": 2797.2,
-   "y": -2299.8,
-   "text": "Portal ohne OSM-Portalstelle"
-  }
- ]
+ "portale": 20,
+ "befunde": []
 }
