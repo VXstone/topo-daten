@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 132 nur im Regionalplan
 kappen (REGELN 1.6): 37 Enden ausgerichtet, 18 Enden gekürzt
-index.html 4043 KB, 33 Pläne
+index.html 4041 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 17/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,9 +62,9 @@ Hinweis-Abdeckung: 17/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.6  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         63.1  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4051 KB, 34 Pläne
+index.html 4047 KB, 34 Pläne
 Topologie-Inventur: offen 46 (Kreuzungen 21, Gleis auf Gleis 4, Weichen-Orte 0, Fahrwege wie OSM 12, lose Enden 7, Portale 2, Perrons 0), Ausnahmen 2
-index.html 4066 KB, 35 Pläne
+index.html 4062 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
