@@ -341,7 +341,7 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 26.12.2026 – RG3 Meterspur Biel – Ins (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 20:02)
+### 26.12.2026 – RG3 Meterspur Biel – Ins (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 20:02, Seite v252, main da0879b, ergebnisse 6a2dda7)
 Linie der asm im Regionalplan Neuchâtel, 6 Bahnhöfe und 8 Halte, angeschlossen in Biel Gl. 11 und Ins Gl. 11. Regeln: REGELN 1.6, 1.25, 2.5, 2.12, 4.5, 4.9.
 Eingaben: `werkstatt/ne/erweiterung_seeland.json` mit `region_erweitern.py` (neu: «spur», mehrere Nähte). Alle anderen Pläne zeichengleich.
 Falle: `lauf.py` braucht lokal den Ordner /tmp/spurplan_lauf, sonst nimmt der Regionalplan still alte Fassungen.
