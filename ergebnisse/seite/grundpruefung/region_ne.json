@@ -2,43 +2,115 @@
  "ebene": 10.08,
  "zaehl": {
   "GS": 1,
-  "GG": 2,
-  "GQ": 1,
-  "GP": 0,
-  "GW": 0,
+  "GG": 8,
+  "GQ": 2,
+  "GP": 3,
+  "GW": 3,
   "GT": 0,
-  "GE": 1
+  "GE": 0
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": -2759.8,
-   "y": 1470.9,
-   "text": "Gleise kreuzen sich (88°) ohne DKW, Kreuzung oder Niveautrennung"
+   "x": 3006.4,
+   "y": -2376.9,
+   "text": "Gleise kreuzen sich (52°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
    "regel": "GG",
-   "x": -1528.4,
-   "y": 49.9,
+   "x": -2451.5,
+   "y": 665.5,
    "text": "zwei Gleise 12 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 583.2,
-   "y": -1283.8,
+   "x": 146.7,
+   "y": -799.9,
    "text": "zwei Gleise 15 px aufeinander"
   },
   {
+   "regel": "GG",
+   "x": 3167.1,
+   "y": -2544.6,
+   "text": "zwei Gleise 24 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": 2973.7,
+   "y": -2456.2,
+   "text": "zwei Gleise 41 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": 2971.9,
+   "y": -2455.1,
+   "text": "zwei Gleise 45 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": 2973.3,
+   "y": -2456.0,
+   "text": "zwei Gleise 40 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": 3116.8,
+   "y": -2527.2,
+   "text": "zwei Gleise 19 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": 3174.3,
+   "y": -2537.1,
+   "text": "zwei Gleise 17 px aufeinander"
+  },
+  {
    "regel": "GQ",
-   "x": 1521.8,
-   "y": -880.9,
+   "x": 1009.2,
+   "y": -282.7,
    "text": "Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor"
   },
   {
-   "regel": "GE",
-   "x": 626.1,
-   "y": -1248.3,
-   "text": "Gleisende 5.1 px neben einem Gleis (Stoss), Stück 6 px"
+   "regel": "GQ",
+   "x": 3547.2,
+   "y": -2438.9,
+   "text": "Querabstand nach dem Knick 16.5 px statt 10.1 px wie davor"
+  },
+  {
+   "regel": "GP",
+   "x": 3156.2,
+   "y": -2432.2,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 3143.1,
+   "y": -2450.6,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GP",
+   "x": 3151.5,
+   "y": -2429.5,
+   "text": "Pfeil zeigt innert 15 px auf ein Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 3181.1,
+   "y": -2434.3,
+   "text": "Knick 120° im Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 3381.5,
+   "y": -2632.3,
+   "text": "Knick 105° im Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 3284.5,
+   "y": -2565.8,
+   "text": "Gleis stösst unter 80° auf ein anderes Gleis"
   }
  ]
 }
