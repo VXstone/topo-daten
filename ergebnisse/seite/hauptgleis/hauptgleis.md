@@ -505,11 +505,11 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **mob__zweisimmen** HT1: 0 → 1
   - 459.3/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
 - **region_ne** HT6: 0 → 2
-  - 4156.9/-3055.9: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
-  - 4154.0/-3010.8: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
+  - 4182.9/-3109.5: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
+  - 4177.6/-3060.3: Linie der Region endet lose (kein Abgang, kein Pfeil, keine Beschriftung)
 - **region_ne** HT7: 1 → 2
-  - 4160.8/-3030.6: Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung
-  - 4150.2/-3036.1: Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - 4185.6/-3082.2: Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung
+  - 4174.9/-3087.7: Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung
 - **solothurn** HT1: 2 → 3
   - 1038.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
   - 1042.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan

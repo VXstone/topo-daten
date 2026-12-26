@@ -513,10 +513,28 @@
   "bern_brunnen_westside": [],
   "bevaix": [],
   "biel_bienne": [],
+  "biel_bienne_ost": [
+   {
+    "ebenen": [
+     4,
+     2
+    ],
+    "parallel_m": 118,
+    "ref": "410",
+    "regel": "HD",
+    "text": "Doppelspur 147156792/1229699941 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (118 m parallel)",
+    "ways": [
+     147156792,
+     1229699941
+    ],
+    "zwischen": []
+   }
+  ],
   "biel_mett_bienne_mache": [],
   "bole": [],
   "boudry": [],
   "bozingenfeld_champs_de_boujean": [],
+  "brugg": [],
   "chambrelien": [],
   "champ_du_moulin": [],
   "colombier": [],
@@ -718,6 +736,7 @@
   "les_hauts_geneveys": [],
   "ligerz": [],
   "luterbach_attisholz": [],
+  "madretsch": [],
   "marin_epagnier": [],
   "mob__allieres": [],
   "mob__belmont_sur_montreux": [],
@@ -1251,6 +1270,10 @@
    "HD": 0,
    "HDz": 0
   },
+  "biel_bienne_ost": {
+   "HD": 1,
+   "HDz": 0
+  },
   "biel_mett_bienne_mache": {
    "HD": 0,
    "HDz": 0
@@ -1264,6 +1287,10 @@
    "HDz": 0
   },
   "bozingenfeld_champs_de_boujean": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "brugg": {
    "HD": 0,
    "HDz": 0
   },
@@ -1464,6 +1491,10 @@
    "HDz": 0
   },
   "luterbach_attisholz": {
+   "HD": 0,
+   "HDz": 0
+  },
+  "madretsch": {
    "HD": 0,
    "HDz": 0
   },

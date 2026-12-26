@@ -391,8 +391,7 @@
    "plan_geaendert": true,
    "bare_geaendert": true,
    "netz": {
-    "A5": 1,
-    "D11": 2
+    "A1": 1
    },
    "topologie": "{}",
    "qualitaet": {
@@ -402,10 +401,9 @@
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 0,
-    "netz_A5": 1,
-    "netz_D11": 2,
+    "netz_A1": 1,
     "boegen_pax": 0,
-    "boegen_alle": 4,
+    "boegen_alle": 25,
     "randabstand": 0
    }
   },
@@ -429,7 +427,7 @@
     "netz_T10": 1,
     "netz_F10": 1,
     "boegen_pax": 0,
-    "boegen_alle": 22,
+    "boegen_alle": 23,
     "randabstand": 0
    }
   },
@@ -455,7 +453,7 @@
     "netz_D11": 1,
     "netz_Z2": 1,
     "boegen_pax": 4,
-    "boegen_alle": 18,
+    "boegen_alle": 26,
     "randabstand": 0
    }
   },
@@ -660,6 +658,10 @@
  },
  "repo": {
   "solothurn": true
+ },
+ "verkettung": {
+  "ok": true,
+  "log": "  Niederbipp Industrie     ↔ Oensingen                3:3  Oensingen: pfei(N), pfei(N), pfei(N) / Niederbipp Industrie: pfei(N), pfei(N), pfei(N)\nVerkettung: 1 Nachbarpaare, Counter()\n"
  },
  "qualitaet_messung": {
   "aarburg_oftringen": {
@@ -877,10 +879,9 @@
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 0,
-   "netz_A5": 1,
-   "netz_D11": 2,
+   "netz_A1": 1,
    "boegen_pax": 0,
-   "boegen_alle": 4,
+   "boegen_alle": 25,
    "randabstand": 0
   },
   "oberbuchsiten": {
@@ -893,7 +894,7 @@
    "netz_T10": 1,
    "netz_F10": 1,
    "boegen_pax": 0,
-   "boegen_alle": 22,
+   "boegen_alle": 23,
    "randabstand": 0
   },
   "oensingen": {
@@ -906,7 +907,7 @@
    "netz_D11": 1,
    "netz_Z2": 1,
    "boegen_pax": 4,
-   "boegen_alle": 18,
+   "boegen_alle": 26,
    "randabstand": 0
   },
   "wangen_an_der_aare": {

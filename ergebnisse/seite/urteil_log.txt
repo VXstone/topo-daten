@@ -1,13 +1,10 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 48 (geeicht) + 4 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 2 ungeeicht, 0 Pins; behoben 2; Sperre SP: 11 (SP1 aarau, SP1 konolfingen, SP1 mob__zweisimmen, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_vereina, SP1 vereina__sagliains, SP2 aarau, SP2 konolfingen, SP3 olten)
-SPERRE SP1 aarau Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP2 aarau G0 schlechter als veröffentlicht: GG 6→9
-SPERRE SP1 konolfingen Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP2 konolfingen HT schlechter als veröffentlicht: HT5 2→3
-SPERRE SP1 mob__zweisimmen Plan geändert, nicht in der Liste von Schritt – (keine)
+Urteil AS: NICHT veröffentlichbar – Topologie offen 46 (geeicht) + 4 ungeeicht; neu gegen veröffentlicht: 4 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 7; Sperre SP: 5 (SP1 region, SP1 region_ne, SP2 region, SP2 region_ne, SP3 olten)
 SPERRE SP1 region Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP1 region_killwangen Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP1 region_mob Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP1 region_vereina Plan geändert, nicht in der Liste von Schritt – (keine)
-SPERRE SP1 vereina__sagliains Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 region G0 schlechter als veröffentlicht: GP 3→4
+SPERRE SP1 region_ne Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 region_ne G0 schlechter als veröffentlicht: GS 1→2, GG 10→11, GQ 1→2, GP 1→3, GW 1→3
 SPERRE SP3 olten Handlinien gezeichnet 97→98
-FALSCH region_killwangen GE  782.2 647.0 loses Gleisende, Stück 197 px
+FALSCH region_ne GE  4182.9 -3109.5 loses Gleisende, Stück 49 px
+FALSCH region_ne HT7  4185.6 -3082.2 Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung
+FALSCH region_ne HT7  4174.9 -3087.7 Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung
+FALSCH region_ne HT2 biel_bienne 2217.9 -1957.7 Einmündung ohne OSM-Verbindung: Way 1346435704 × 1346435703 (in OSM erst über 382 m verbunden)

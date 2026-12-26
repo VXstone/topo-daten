@@ -1,8 +1,8 @@
 44 Felder
 18 Einträge
 Karten: 21 Bahnhofpläne, 132 nur im Regionalplan
-kappen (REGELN 1.6): 36 Enden ausgerichtet, 16 Enden gekürzt
-index.html 4016 KB, 33 Pläne
+kappen (REGELN 1.6): 37 Enden ausgerichtet, 18 Enden gekürzt
+index.html 4037 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 17/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,29 +62,22 @@ Hinweis-Abdeckung: 17/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.6  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         63.1  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4022 KB, 34 Pläne
-Topologie-Inventur: offen 52 (Kreuzungen 23, Gleis auf Gleis 4, Weichen-Orte 0, Fahrwege wie OSM 13, lose Enden 9, Portale 3, Perrons 0), Ausnahmen 2
-index.html 4039 KB, 35 Pläne
+index.html 4046 KB, 34 Pläne
+Topologie-Inventur: offen 50 (Kreuzungen 23, Gleis auf Gleis 4, Weichen-Orte 0, Fahrwege wie OSM 13, lose Enden 7, Portale 3, Perrons 0), Ausnahmen 2
+index.html 4062 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                      6 Stellen  Topologie offen: 1  Zahlen: vermutlich besser; GG 16→15
-region_mob                   veröffentlicht                     35 Stellen  schlechter?  G2 17→18, T7 1→0 (Wunsch-Summe -8)
-region_vereina               veröffentlicht                      5 Stellen  gleichwertig  
-region_killwangen            veröffentlicht                      2 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: vermutlich besser; G2 10→7, GG 22→18, GS 4→3, T7 4→3 (Wunsch-Summe -8)
-wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
+region                       veröffentlicht                      2 Stellen  Topologie offen: 1  Zahlen: schlechter?; G2 30→32, GP 3→4
+region_ne                    veröffentlicht                     16 Stellen  falsch: 4 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G1? 1→3, G2 38→36, G4 0→1, G5 1→0, G6 4→5, GE 4→2, GG 10→11, GP 1→3, GQ 1→2, GS 1→2, GW 1→3, T7 5→7, W53 8→11 (Wunsch-Summe +34)
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
-konolfingen                  veröffentlicht                     24 Stellen  vermutlich besser  G2 4→3, G7 1→0
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  VB1 1→0, W56 2→1 (Wunsch-Summe -3)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)    0 Stellen  gleichwertig  
 zofingen                     bestätigt 2026-11-08               10 Stellen  gleichwertig  
-aarau                        veröffentlicht                      2 Stellen  Fehler? Topologie  GG 6→9, VB1 5→4, VD1 9→12
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  schlechter?  T7 1→2 (Wunsch-Summe +8)
 kerzers                      bestätigt 2026-11-07                2 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-mob__zweisimmen              veröffentlicht                     20 Stellen  Fehler? Topologie  G2 3→2, GG 7→6, VA1 1→2, VA2 0→1, VB2 1→0, VC1 1→2, VD1 9→8, W53 1→0 (Wunsch-Summe -6)
-vereina__sagliains           veröffentlicht                     14 Stellen  vermutlich besser  VB1 2→0
-Regression: 31 Pläne, 16 geändert {'Topologie offen': 1, 'schlechter?': 2, 'gleichwertig': 5, 'falsch': 1, 'vermutlich besser': 5, 'Fehler? Topologie': 2}
-Ausnahmen: 781 Einträge, 123 Orte: {'Ortswissen': 154, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 0
-Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 334
+Regression: 31 Pläne, 9 geändert {'Topologie offen': 1, 'falsch': 1, 'vermutlich besser': 3, 'gleichwertig': 3, 'schlechter?': 1}
+Ausnahmen: 787 Einträge, 126 Orte: {'Ortswissen': 160, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 6
+Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340

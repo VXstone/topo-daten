@@ -3,8 +3,8 @@
  "plan": "region_ne.svg",
  "weichen": 578,
  "orte": {
-  "plan": 282,
-  "strecke": 15
+  "plan": 292,
+  "strecke": 7
  },
  "offen": 0,
  "stellen": [],
@@ -430,7 +430,7 @@
    "lat": 47.1275283,
    "lon": 7.2594236,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:madretsch"
    ],
    "gleise": [
     27796956,
@@ -438,23 +438,23 @@
     1316186840
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 15
+   "strecke": "Madretsch–Biel/Bienne Ost",
+   "_si": 77,
+   "abstand_strecke_m": 0
   },
   {
    "id": 240248090,
    "lat": 47.1273184,
    "lon": 7.2595982,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:madretsch"
    ],
    "gleise": [
     146663545,
     396551255
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
+   "strecke": "Brügg–Madretsch",
    "_si": 70,
    "abstand_strecke_m": 0
   },
@@ -463,14 +463,14 @@
    "lat": 47.1237276,
    "lon": 7.2695417,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:brugg"
    ],
    "gleise": [
     146663545,
     580150785
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
+   "strecke": "Brügg–Madretsch",
    "_si": 70,
    "abstand_strecke_m": 0
   },
@@ -479,30 +479,32 @@
    "lat": 47.1237648,
    "lon": 7.2699962,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:brugg"
    ],
    "gleise": [
     146663545,
     580146975
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
+   "strecke": "Brügg–Madretsch",
    "_si": 70,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 4
   },
   {
    "id": 240248170,
    "lat": 47.1228695,
    "lon": 7.2794504,
-   "orte": [],
+   "orte": [
+    "plan:brugg"
+   ],
    "gleise": [
     146663545,
     155817174
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 597
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 0
   },
   {
    "id": 240248382,
@@ -515,9 +517,9 @@
     1092695145
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5135
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3285
   },
   {
    "id": 246111789,
@@ -654,7 +656,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
+   "_si": 74,
    "abstand_strecke_m": 24036
   },
   {
@@ -669,8 +671,8 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
-   "abstand_strecke_m": 764
+   "_si": 74,
+   "abstand_strecke_m": 763
   },
   {
    "id": 262217999,
@@ -684,7 +686,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
+   "_si": 74,
    "abstand_strecke_m": 216
   },
   {
@@ -802,9 +804,9 @@
     1199572638
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 13
+   "strecke": "Biel/Bienne–Madretsch",
+   "_si": 72,
+   "abstand_strecke_m": 4
   },
   {
    "id": 305460810,
@@ -819,9 +821,9 @@
     1267225303
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 43
+   "strecke": "Biel/Bienne–Madretsch",
+   "_si": 72,
+   "abstand_strecke_m": 0
   },
   {
    "id": 305460814,
@@ -1494,9 +1496,9 @@
     413158944
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 2727
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 399
   },
   {
    "id": 420299558,
@@ -3854,9 +3856,9 @@
     1445957801
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 143
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 144
   },
   {
    "id": 1352967713,
@@ -4108,9 +4110,9 @@
     496969596
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 284
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 285
   },
   {
    "id": 1516461405,
@@ -4176,7 +4178,7 @@
    "lat": 47.136697,
    "lon": 7.2592166,
    "orte": [
-    "plan:biel_bienne"
+    "plan:biel_bienne_ost"
    ],
    "gleise": [
     147156792,
@@ -4184,16 +4186,16 @@
     380870059
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 4
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1519295721,
    "lat": 47.1404915,
    "lon": 7.2629717,
    "orte": [
-    "strecke:Biel/Bienne–Biel Mett/Bienne Mâche"
+    "strecke:Biel Mett/Bienne Mâche–Biel/Bienne Ost"
    ],
    "gleise": [
     138551642,
@@ -4201,9 +4203,9 @@
     496969607
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 32
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 36
   },
   {
    "id": 1519295724,
@@ -4217,9 +4219,9 @@
     792472887
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 54
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 58
   },
   {
    "id": 1519295748,
@@ -4232,9 +4234,9 @@
     1267225325
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 61
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 64
   },
   {
    "id": 1519295778,
@@ -4249,9 +4251,9 @@
     1445957800
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 64
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 66
   },
   {
    "id": 1519295787,
@@ -4266,9 +4268,9 @@
     1267225324
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 108
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 110
   },
   {
    "id": 1519472917,
@@ -4362,7 +4364,7 @@
    "hauptgleis": true,
    "strecke": "Lengnau BE–Bözingenfeld/Champs-de-Boujean",
    "_si": 69,
-   "abstand_strecke_m": 1
+   "abstand_strecke_m": 2
   },
   {
    "id": 1534555748,
@@ -4395,7 +4397,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
+   "_si": 75,
    "abstand_strecke_m": 12
   },
   {
@@ -4504,9 +4506,9 @@
     1257920627
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 384
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1599240171,
@@ -4522,9 +4524,9 @@
     1267225304
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 47
+   "strecke": "Biel/Bienne–Madretsch",
+   "_si": 72,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1599240175,
@@ -4539,9 +4541,9 @@
     1267225308
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 347
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 10
   },
   {
    "id": 1599240176,
@@ -4556,9 +4558,9 @@
     1257920627
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 355
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1599240181,
@@ -4574,9 +4576,9 @@
     507901193
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 49
+   "strecke": "Biel/Bienne–Madretsch",
+   "_si": 72,
+   "abstand_strecke_m": 13
   },
   {
    "id": 1599240183,
@@ -4592,9 +4594,9 @@
     1257920626
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 257
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 18
   },
   {
    "id": 1599240188,
@@ -4610,9 +4612,9 @@
     173435056
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 226
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 16
   },
   {
    "id": 1599240273,
@@ -4686,16 +4688,16 @@
    "lat": 47.1387136,
    "lon": 7.2610414,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:biel_bienne_ost"
    ],
    "gleise": [
     1226971600,
     1229699940
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Madretsch–Biel/Bienne Ost",
+   "_si": 77,
+   "abstand_strecke_m": 40
   },
   {
    "id": 1603570815,
@@ -4711,9 +4713,9 @@
     1101531324
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 44
+   "strecke": "Biel/Bienne–Madretsch",
+   "_si": 72,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1603570816,
@@ -4729,9 +4731,9 @@
     1199572640
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 278
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 6
   },
   {
    "id": 1603570818,
@@ -4747,9 +4749,9 @@
     230328454
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 254
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 13
   },
   {
    "id": 1603570825,
@@ -4765,9 +4767,9 @@
     230328454
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 229
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 20
   },
   {
    "id": 1603570838,
@@ -4782,9 +4784,9 @@
     1199572640
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 185
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 15
   },
   {
    "id": 1603570915,
@@ -4817,7 +4819,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
+   "_si": 74,
    "abstand_strecke_m": 0
   },
   {
@@ -4834,9 +4836,9 @@
     230328436
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 349
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1603646028,
@@ -4851,16 +4853,16 @@
     1257920626
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 275
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 16
   },
   {
    "id": 1603682242,
    "lat": 47.1351321,
    "lon": 7.2586698,
    "orte": [
-    "plan:biel_bienne"
+    "plan:biel_bienne_ost"
    ],
    "gleise": [
     147156792,
@@ -4868,16 +4870,16 @@
     1267225326
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 132
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1603682245,
    "lat": 47.1351497,
    "lon": 7.2586153,
    "orte": [
-    "plan:biel_bienne"
+    "plan:biel_bienne_ost"
    ],
    "gleise": [
     140050827,
@@ -4885,16 +4887,16 @@
     380870059
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 128
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1603682301,
    "lat": 47.1384149,
    "lon": 7.2607483,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:biel_bienne_ost"
    ],
    "gleise": [
     1226971600,
@@ -4902,9 +4904,9 @@
     1229699943
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Madretsch–Biel/Bienne Ost",
+   "_si": 77,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1645801894,
@@ -4920,7 +4922,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
+   "_si": 75,
    "abstand_strecke_m": 13
   },
   {
@@ -4937,7 +4939,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
+   "_si": 75,
    "abstand_strecke_m": 0
   },
   {
@@ -4954,7 +4956,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
+   "_si": 75,
    "abstand_strecke_m": 4
   },
   {
@@ -4971,7 +4973,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
+   "_si": 75,
    "abstand_strecke_m": 4
   },
   {
@@ -4988,7 +4990,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
+   "_si": 75,
    "abstand_strecke_m": 0
   },
   {
@@ -5077,7 +5079,7 @@
    "lat": 47.139974,
    "lon": 7.2624586,
    "orte": [
-    "strecke:Biel/Bienne–Biel Mett/Bienne Mâche"
+    "strecke:Biel Mett/Bienne Mâche–Biel/Bienne Ost"
    ],
    "gleise": [
     155050696,
@@ -5085,9 +5087,9 @@
     496969600
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 7
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 11
   },
   {
    "id": 1674923206,
@@ -5100,9 +5102,9 @@
     1001865444
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 59
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 63
   },
   {
    "id": 1676192637,
@@ -5148,9 +5150,9 @@
     395458136
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4485
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2165
   },
   {
    "id": 1681680545,
@@ -5162,37 +5164,39 @@
     395458135
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4442
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2106
   },
   {
    "id": 1681758727,
    "lat": 47.1221076,
    "lon": 7.2804429,
-   "orte": [],
+   "orte": [
+    "plan:brugg"
+   ],
    "gleise": [
     155817174,
     155817176
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 690
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 6
   },
   {
    "id": 1681758743,
    "lat": 47.1236025,
    "lon": 7.2684581,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:brugg"
    ],
    "gleise": [
     155817176,
     580150785
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
+   "strecke": "Brügg–Madretsch",
    "_si": 70,
    "abstand_strecke_m": 4
   },
@@ -5223,9 +5227,9 @@
     1092695144
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5165
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3343
   },
   {
    "id": 1684731846,
@@ -5237,9 +5241,9 @@
     186895910
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4682
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2472
   },
   {
    "id": 1684731849,
@@ -5251,9 +5255,9 @@
     186895911
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4644
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2413
   },
   {
    "id": 1684731851,
@@ -5266,9 +5270,9 @@
     186895911
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4636
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2400
   },
   {
    "id": 1684731852,
@@ -5281,9 +5285,9 @@
     1289725576
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4619
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2370
   },
   {
    "id": 1684731857,
@@ -5296,9 +5300,9 @@
     1289725576
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4601
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2341
   },
   {
    "id": 1684731933,
@@ -5310,9 +5314,9 @@
     395458131
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4425
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2079
   },
   {
    "id": 1684731937,
@@ -5324,9 +5328,9 @@
     395458131
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4415
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 2067
   },
   {
    "id": 1684753320,
@@ -5339,9 +5343,9 @@
     584219394
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5433
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3702
   },
   {
    "id": 1685957753,
@@ -5355,9 +5359,9 @@
     1529709066
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5708
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3974
   },
   {
    "id": 1685957759,
@@ -5371,9 +5375,9 @@
     1529709065
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5650
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3919
   },
   {
    "id": 1685957777,
@@ -5386,9 +5390,9 @@
     584219397
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5403
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3664
   },
   {
    "id": 1687506037,
@@ -5401,9 +5405,9 @@
     1092196570
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 12099
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 9873
   },
   {
    "id": 1687506156,
@@ -5416,9 +5420,9 @@
     1065951357
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 9374
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 7319
   },
   {
    "id": 1687506159,
@@ -5431,9 +5435,9 @@
     1065951355
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 9463
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 7404
   },
   {
    "id": 1687506437,
@@ -5446,9 +5450,9 @@
     170083705
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 6297
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 4558
   },
   {
    "id": 1687506440,
@@ -5460,9 +5464,9 @@
     156510222
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 6193
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 4453
   },
   {
    "id": 1687518220,
@@ -5490,9 +5494,9 @@
     1092196572
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 12386
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 10145
   },
   {
    "id": 1687518251,
@@ -5505,9 +5509,9 @@
     1092444395
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 8638
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 6566
   },
   {
    "id": 1688852743,
@@ -5572,7 +5576,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
+   "_si": 74,
    "abstand_strecke_m": 18243
   },
   {
@@ -5586,7 +5590,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
+   "_si": 74,
    "abstand_strecke_m": 17884
   },
   {
@@ -5601,7 +5605,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
+   "_si": 74,
    "abstand_strecke_m": 17746
   },
   {
@@ -5615,7 +5619,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Biel/Bienne–Abgang 225",
-   "_si": 72,
+   "_si": 74,
    "abstand_strecke_m": 23561
   },
   {
@@ -5663,9 +5667,9 @@
     1092196569
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 12831
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 10571
   },
   {
    "id": 1695917368,
@@ -5677,9 +5681,9 @@
     157371784
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 12747
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 10490
   },
   {
    "id": 1695917370,
@@ -5692,9 +5696,9 @@
     1092196572
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 12710
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 10454
   },
   {
    "id": 1695917384,
@@ -5738,9 +5742,9 @@
     165597549
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 2638
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 298
   },
   {
    "id": 1771446955,
@@ -5752,9 +5756,9 @@
     165597549
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 2601
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 257
   },
   {
    "id": 1800940960,
@@ -5811,9 +5815,9 @@
     170083705
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 6213
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 4474
   },
   {
    "id": 1812340832,
@@ -5826,9 +5830,9 @@
     584219394
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5380
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3641
   },
   {
    "id": 1812434169,
@@ -5841,9 +5845,9 @@
     1092695143
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5207
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3414
   },
   {
    "id": 1812434170,
@@ -5856,9 +5860,9 @@
     1092695142
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 5169
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 3350
   },
   {
    "id": 1821345664,
@@ -6128,7 +6132,7 @@
    "hauptgleis": true,
    "strecke": "Tüscherz–Biel/Bienne",
    "_si": 22,
-   "abstand_strecke_m": 2
+   "abstand_strecke_m": 1
   },
   {
    "id": 1946460601,
@@ -6891,9 +6895,9 @@
     1092444395
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 8594
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 6522
   },
   {
    "id": 1982596575,
@@ -6906,9 +6910,9 @@
     584335787
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 8517
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 6445
   },
   {
    "id": 1982604145,
@@ -6920,9 +6924,9 @@
     1065951355
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 12198
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 9967
   },
   {
    "id": 2023062806,
@@ -7794,7 +7798,7 @@
    "hauptgleis": true,
    "strecke": "Grenchen Süd–Lengnau BE",
    "_si": 66,
-   "abstand_strecke_m": 4
+   "abstand_strecke_m": 3
   },
   {
    "id": 2405891231,
@@ -7859,7 +7863,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
+   "_si": 75,
    "abstand_strecke_m": 0
   },
   {
@@ -7876,8 +7880,8 @@
    ],
    "hauptgleis": true,
    "strecke": "Bözingenfeld/Champs-de-Boujean–Biel Mett/Bienne Mâche",
-   "_si": 73,
-   "abstand_strecke_m": 4
+   "_si": 75,
+   "abstand_strecke_m": 3
   },
   {
    "id": 2867982306,
@@ -8007,25 +8011,25 @@
     1529709060
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 6085
+   "strecke": "Brügg–Abgang 260",
+   "_si": 71,
+   "abstand_strecke_m": 4348
   },
   {
    "id": 3993637773,
    "lat": 47.1263856,
    "lon": 7.2603176,
    "orte": [
-    "strecke:Biel/Bienne–Abgang 260"
+    "plan:madretsch"
    ],
    "gleise": [
     155817176,
     396551255
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Abgang 260",
-   "_si": 70,
-   "abstand_strecke_m": 4
+   "strecke": "Biel/Bienne–Madretsch",
+   "_si": 72,
+   "abstand_strecke_m": 0
   },
   {
    "id": 3993638249,
@@ -8042,14 +8046,14 @@
    "hauptgleis": true,
    "strecke": "Tüscherz–Biel/Bienne",
    "_si": 22,
-   "abstand_strecke_m": 5
+   "abstand_strecke_m": 4
   },
   {
    "id": 4282748612,
    "lat": 47.1364708,
    "lon": 7.2590766,
    "orte": [
-    "plan:biel_bienne"
+    "plan:biel_bienne_ost"
    ],
    "gleise": [
     147156794,
@@ -8057,9 +8061,9 @@
     1202922346
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 0
+   "strecke": "Biel/Bienne–Biel/Bienne Ost",
+   "_si": 73,
+   "abstand_strecke_m": 6
   },
   {
    "id": 4648036149,
@@ -8520,9 +8524,9 @@
     1445957798
    ],
    "hauptgleis": true,
-   "strecke": "Biel/Bienne–Biel Mett/Bienne Mâche",
-   "_si": 71,
-   "abstand_strecke_m": 66
+   "strecke": "Biel Mett/Bienne Mâche–Biel/Bienne Ost",
+   "_si": 76,
+   "abstand_strecke_m": 70
   },
   {
    "id": 9306563248,

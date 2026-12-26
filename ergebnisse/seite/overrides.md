@@ -1,4 +1,4 @@
-# Ausnahmen je Ort (REGELN 6) – 781 Einträge an 123 Orten: 325 Schalter, 177 Geometrie, 154 Ortswissen, 125 Typvorlage
+# Ausnahmen je Ort (REGELN 6) – 787 Einträge an 126 Orten: 325 Schalter, 177 Geometrie, 160 Ortswissen, 125 Typvorlage
 
 Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ortswissen bleibt; Geometrie abbauen.
 
@@ -58,6 +58,7 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Region mob | Zweisimmen |  | 1 |  |  |
 | Werkstatt NE | bern_brunnen_westside | 2 | 5 | 2 |  |
 | Werkstatt NE | bevaix | 2 | 4 | 2 |  |
+| Werkstatt NE | biel_bienne | 2 |  |  |  |
 | Werkstatt NE | boudry |  | 4 | 2 |  |
 | Werkstatt NE | champ_du_moulin |  | 4 | 2 |  |
 | Werkstatt NE | concise | 2 | 4 | 2 |  |
@@ -120,7 +121,9 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | les_hauts_geneveys |  | 1 | 1 |  |
 | Werkstatt Olten | motiers |  | 1 | 1 |  |
 | Werkstatt Olten | munchenwiler_courgevaux | 1 | 1 | 1 |  |
+| Werkstatt Olten | niederbipp | 2 |  |  |  |
 | Werkstatt Olten | noiraigue |  | 1 | 1 |  |
+| Werkstatt Olten | oensingen | 2 |  |  |  |
 | Werkstatt Olten | pensier | 1 | 1 | 1 |  |
 | Werkstatt Olten | riedbach | 1 | 1 | 1 |  |
 | Werkstatt Olten | rosshausern |  | 1 | 1 |  |
@@ -205,6 +208,8 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt NE | bevaix | cfg.towns | Schalter | 1 | Entwurf 16.10.2026 (Claude), Bevaix, OSM-Stand 12.10. | werkstatt/ne/bevaix_override.json |
 | Werkstatt NE | bevaix | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Bevaix, OSM-Stand 12.10. | werkstatt/ne/bevaix_override.json |
 | Werkstatt NE | bevaix | vorlage | Typvorlage | 6 | Entwurf 16.10.2026 (Claude), Bevaix, OSM-Stand 12.10. | werkstatt/ne/ne_vorlagen_overrides.json |
+| Werkstatt NE | biel_bienne | meterspur | Ortswissen | 1 | Grund fehlt | werkstatt/ne/biel_bienne_override.json |
+| Werkstatt NE | biel_bienne | meterspur_cfg | Ortswissen | 1 | Grund fehlt | werkstatt/ne/biel_bienne_override.json |
 | Werkstatt NE | bole | zeichnen | Geometrie | 3 | Entwurf 14.10.2026 (Claude), Bôle, OSM-Stand 12.10. | werkstatt/ne/bole_override.json |
 | Werkstatt NE | bole | cfg.lt_dist_w | Schalter | 1 | Entwurf 14.10.2026 (Claude), Bôle, OSM-Stand 12.10. | werkstatt/ne/bole_override.json |
 | Werkstatt NE | bole | cfg.margin_x | Schalter | 1 | Entwurf 14.10.2026 (Claude), Bôle, OSM-Stand 12.10. | werkstatt/ne/bole_override.json |
@@ -789,8 +794,12 @@ Erzeugt von `spurplan/code/overrides_liste.py`. Ziel (Entscheid 13.11.): nur Ort
 | Werkstatt Olten | murten | pax | Ortswissen | 4 | Hinweis D. Eckenstein (Feedback-Seite): Gleis 1 nummerieren, Achse Kerzers-Avenches geht durch Gleis 1. Achse aus murten_axis.json (Ways dur | werkstatt/olten/reg/murten_override.json |
 | Werkstatt Olten | murten | cfg.axis_snap | Schalter | 1 | Hinweis D. Eckenstein (Feedback-Seite): Gleis 1 nummerieren, Achse Kerzers-Avenches geht durch Gleis 1. Achse aus murten_axis.json (Ways dur | werkstatt/olten/reg/murten_override.json |
 | Werkstatt Olten | murten | cfg.px_per_m | Schalter | 1 | Hinweis D. Eckenstein (Feedback-Seite): Gleis 1 nummerieren, Achse Kerzers-Avenches geht durch Gleis 1. Achse aus murten_axis.json (Ways dur | werkstatt/olten/reg/murten_override.json |
+| Werkstatt Olten | niederbipp | meterspur | Ortswissen | 1 | Grund fehlt | werkstatt/olten/niederbipp_override.json |
+| Werkstatt Olten | niederbipp | meterspur_cfg | Ortswissen | 1 | Grund fehlt | werkstatt/olten/niederbipp_override.json |
 | Werkstatt Olten | noiraigue | cfg | Schalter | 3 | Entwurf 14.10.2026 (Claude), Noiraigue, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
 | Werkstatt Olten | noiraigue | vorlage | Typvorlage | 5 | Entwurf 14.10.2026 (Claude), Noiraigue, OSM-Stand 12.10. | werkstatt/olten/ne_vorlagen_overrides.json |
+| Werkstatt Olten | oensingen | meterspur | Ortswissen | 1 | Grund fehlt | werkstatt/olten/oensingen_override.json |
+| Werkstatt Olten | oensingen | meterspur_cfg | Ortswissen | 1 | Grund fehlt | werkstatt/olten/oensingen_override.json |
 | Werkstatt Olten | olten | abgang | Geometrie | 17 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
 | Werkstatt Olten | olten | direkt | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |
 | Werkstatt Olten | olten | gerade | Geometrie | 1 | Ortskenntnis D. Eckenstein, 1.10.2026 | werkstatt/olten/olten_override.json |

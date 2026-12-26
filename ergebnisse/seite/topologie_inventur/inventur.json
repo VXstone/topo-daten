@@ -1,15 +1,15 @@
 {
- "offen": 52,
+ "offen": 50,
  "ausnahmen": 2,
  "je_art": {
-  "lose Enden": 9,
+  "lose Enden": 7,
   "Kreuzungen": 23,
   "Gleis auf Gleis": 4,
   "Fahrwege wie OSM": 13,
   "Portale": 3
  },
  "je_regel": {
-  "GE": 9,
+  "GE": 7,
   "HT7": 2,
   "GS": 21,
   "GGk": 4,
@@ -25,7 +25,7 @@
   "bern": 10,
   "region": 2,
   "region_killwangen": 4,
-  "region_ne": 10
+  "region_ne": 8
  },
  "zeilen": [
   {
@@ -84,68 +84,46 @@
    "nr": 47
   },
   {
-   "schluessel": "region_ne:GE:4137:-3021",
+   "schluessel": "region_ne:GE:4183:-3110",
    "plan": "region_ne",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px",
-   "x": 4136.7,
-   "y": -3020.8,
-   "status": "offen",
-   "nr": 48
-  },
-  {
-   "schluessel": "region_ne:GE:4157:-3056",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 44 px",
-   "x": 4156.9,
-   "y": -3055.9,
-   "status": "offen",
-   "nr": 50
-  },
-  {
-   "schluessel": "region_ne:GE:4154:-3011",
-   "plan": "region_ne",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 44 px",
-   "x": 4154.0,
-   "y": -3010.8,
+   "text": "loses Gleisende, Stück 49 px",
+   "x": 4182.9,
+   "y": -3109.5,
    "status": "offen",
    "nr": 49
   },
   {
-   "schluessel": "region_ne:GE:4174:-3046",
+   "schluessel": "region_ne:GE:4178:-3060",
    "plan": "region_ne",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "Gleisende 3.6 px neben einem Gleis (Stoss), Stück 44 px",
-   "x": 4174.3,
-   "y": -3045.9,
+   "text": "loses Gleisende, Stück 49 px",
+   "x": 4177.6,
+   "y": -3060.3,
    "status": "offen",
-   "nr": 51
+   "nr": 48
   },
   {
-   "schluessel": "region_ne:HT7:4161:-3031",
+   "schluessel": "region_ne:HT7:4186:-3082",
    "plan": "region_ne",
    "regel": "HT7",
    "art": "Kreuzungen",
    "text": "Linie der Region (232/410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
-   "x": 4160.8,
-   "y": -3030.6,
+   "x": 4185.6,
+   "y": -3082.2,
    "status": "offen",
    "nr": 23
   },
   {
-   "schluessel": "region_ne:HT7:4150:-3036",
+   "schluessel": "region_ne:HT7:4175:-3088",
    "plan": "region_ne",
    "regel": "HT7",
    "art": "Kreuzungen",
    "text": "Linie der Region (410) kreuzt einer anderen Linie ohne OSM-Kreuzung",
-   "x": 4150.2,
-   "y": -3036.1,
+   "x": 4174.9,
+   "y": -3087.7,
    "status": "offen",
    "nr": 22
   },
@@ -410,13 +388,13 @@
    "nr": 18
   },
   {
-   "schluessel": "region_ne:GS:2311:-1890",
+   "schluessel": "region_ne:GS:2263:-1894",
    "plan": "region_ne",
    "regel": "GS",
    "art": "Kreuzungen",
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435710 × 1346435716 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
-   "x": 2310.8,
-   "y": -1890.4,
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
+   "x": 2263.1,
+   "y": -1894.2,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
@@ -651,13 +629,13 @@
    "nr": 27
   },
   {
-   "schluessel": "region_ne:HT3:2326:-1996",
+   "schluessel": "region_ne:HT3:2280:-1995",
    "plan": "region_ne",
    "regel": "HT3",
    "art": "Fahrwege wie OSM",
    "text": "Gleis an falscher Weiche: Way 146658734 hängt im Plan an Weiche 1603626258, in OSM an 308685797",
-   "x": 2326.1,
-   "y": -1996.2,
+   "x": 2280.3,
+   "y": -1995.4,
    "ways": [
     146658734,
     496958747
@@ -667,17 +645,16 @@
    "nr": 41
   },
   {
-   "schluessel": "region_ne:HT2:2582:-2073",
+   "schluessel": "region_ne:HT2:2218:-1958",
    "plan": "region_ne",
    "regel": "HT2",
    "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 1199572634/1199572637 × 429148808 (in OSM erst über 192 m verbunden)",
-   "x": 2582.1,
-   "y": -2072.6,
+   "text": "Einmündung ohne OSM-Verbindung: Way 1346435704 × 1346435703 (in OSM erst über 382 m verbunden)",
+   "x": 2217.9,
+   "y": -1957.7,
    "ways": [
-    429148808,
-    1199572634,
-    1199572637
+    1346435703,
+    1346435704
    ],
    "quelle": "id_topologie",
    "status": "offen",
@@ -693,7 +670,7 @@
    "y": 348.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 52
+   "nr": 50
   },
   {
    "schluessel": "region_killwangen:PT3:330:334",
@@ -705,19 +682,19 @@
    "y": 334.5,
    "quelle": "portale",
    "status": "offen",
-   "nr": 53
+   "nr": 51
   },
   {
-   "schluessel": "region_ne:PT3:2743:-2205",
+   "schluessel": "region_ne:PT3:2797:-2300",
    "plan": "region_ne",
    "regel": "PT3",
    "art": "Portale",
    "text": "Portal ohne OSM-Portalstelle",
-   "x": 2743.2,
-   "y": -2204.7,
+   "x": 2797.2,
+   "y": -2299.8,
    "quelle": "portale",
    "status": "offen",
-   "nr": 54
+   "nr": 52
   },
   {
    "schluessel": "region:HT8b:635800748",
