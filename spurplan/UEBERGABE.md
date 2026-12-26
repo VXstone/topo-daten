@@ -346,11 +346,13 @@ Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der 
 - Noch zu eng, weil kein Platz: Prellböcke Aarau (3 px) und Basel (5.8 px); Schrägen Basel, Bern, Solothurn siehe IDEEN_REVIEW.
 - Falle: eine zusätzliche Bedingung in `spurplan_warp` verschiebt auch unbeteiligte Weichen (gleich gute Lösungen kippen), darum «nach» erst nach der Lösung.
 
-### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50)
+### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 22:27, Seite v254, main e954db5, ergebnisse 7c28d02)
 Konfig `regionen/vereina` erweitert (Linien 915, 940, 959, 960; Perimeter REGELN 4.10). Der Ring Klosters – Davos – Filisur – Bever – Sagliains schliesst sich, Bever wie OSM.
+Cinuos-chel (Daniel 26.12. 22:29): ein Gleis zu viel wegen eines doppelten OSM-Punkts hinter der Weiche 12, behoben (REGELN 2.1), wirkt bei 210 Bahnhöfen nur dort. Samedan breit: IDEEN_REVIEW (f).
 Neue Regeln: REGELN 1.27 (`_gerader`), 2.4 (zwei Ketten durch eine Kreuzung, wirkt nur in Samedan), 4.5 (a–d). Olten, SZU, Killwangen, MOB rechnen im Regionalplan byte-gleich; Neuchâtel nur Biel – Nidau (kleiner Knick weg, 4.5 c).
 Betriebspunkte ohne OSM-Knoten (REGELN 3.4): Bergün/Bravuogn; «Anschlussgleis Davos Platz» ist ein beschreibender Name von Claude, kein SBB-Name.
 V3/S1/S2 bei Davos Dorf und Scuol-Tarasp sind Fehlalarm (Halt dazwischen), P1 Davos Dorf auch (Perron der Bushaltestelle). Reste: IDEEN_REVIEW «Reste aus RhB».
+Urteil v254: 3 falsch (Samedan 2 Kreuzungen im Depot, Daniel vor der Freigabe gesagt; Filisur Way 690318951, kommt mit der Runde «Abstände»), 3 Portale ungeeicht (REGELN 2.5, IDEEN_REVIEW g); Klosters Platz und Sagliains nur andere Zielnamen.
 
 ### 26.12.2026 – Neun neue Pins, Biel und Killwangen (Auftrag Daniel 26.12. 19:53, Freigabe 26.12. 22:24, Seite v253, main 5e32ce9, ergebnisse 2858f41)
 - Biel (REGELN 1.3, 1.13, 1.14, 1.21, 2.4, 2.10, 3.6): Gl. 8 und 28 durchgehend, Gl. 80/81 mit eigener Ebene, Linie 50 – 2 gerade durch die DKW 1603570836, Gl. 81 endet vor der Linie 225. Killwangen 1219183231: Klammern der DKW in den stumpfen Winkeln.
