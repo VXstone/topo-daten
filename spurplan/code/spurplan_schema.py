@@ -4118,8 +4118,8 @@ for sg in diag:
     opts = [o for o in start_at[n] if dlane(n, o["nodes"][-1]) * dl > 0]
     opts = [o for o in opts if o["pax"] == sg["pax"]]   # gleiche Gleisklasse
     # REGELN 1.13 (RG4, 27.12.2026, Wildegg 109265438): kurzes Stück ohne Weiche am Knoten (nur ein neuer Way) gehört zur Schräge, auch wenn
-    # die echte Linie dort im Bogen die Seite wechselt (nicht im Abstellfeld, Zweisimmen)
-    if not opts and use[n] == 2 and len(start_at[n]) == 1 and not sg["pax"] and "yard" not in (sg["tags"].get("service"), start_at[n][0]["tags"].get("service")) and min(x["s1"] - x["s0"] for x in (sg, start_at[n][0])) <= 30: opts = list(start_at[n])
+    # die echte Linie dort im Bogen die Seite wechselt (nicht im Abstellfeld, Zweisimmen; nicht an Gleisen mit Liniennummer, Bern)
+    if not opts and use[n] == 2 and len(start_at[n]) == 1 and not sg["pax"] and "yard" not in (sg["tags"].get("service"), start_at[n][0]["tags"].get("service")) and not (sg["tags"].get("ref") or start_at[n][0]["tags"].get("ref")) and min(x["s1"] - x["s0"] for x in (sg, start_at[n][0])) <= 30: opts = list(start_at[n])
     same = [o for o in opts if o["way"] == sg["way"]]
     if sg["pax"] and same: opts = same                   # Personengleis: eigener Weiterlauf
     if n in cand:   # Knoten auf einem Gleis: nur als Kreuzung durchlaufen (gleicher Way)
