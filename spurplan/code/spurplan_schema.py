@@ -4986,7 +4986,9 @@ def exit_ref(sg):
             for _ in range(4):
                 nx_ = [v for v in ways.values() if v["id"] not in ges_ and q in (v["nodes"][0], v["nodes"][-1]) and not v["tags"].get("service")]
                 if len(nx_) != 1: break
-                if nx_[0]["tags"].get("ref"): return nx_[0]["tags"]["ref"]
+                if (r_ := nx_[0]["tags"].get("ref")):          # verlässt die Linie den Plan schon auf eigenen Gleisen, ist dies ein Nebenast (Bern, Gleis 1 neben der 250)
+                    if any(o_["tags"].get("ref") == r_ and (o_.get("cut0") or o_.get("cut1")) and not o_["tags"].get("service") for o_ in segs): break
+                    return r_
                 ges_.add(nx_[0]["id"]); q = nx_[0]["nodes"][-1] if nx_[0]["nodes"][0] == q else nx_[0]["nodes"][0]
     return None
 def exit_town(sg, n_cut):
@@ -7350,12 +7352,13 @@ def _snap_stub(d_):
     # sonst steht ihr Anfang als Knubbel neben der Kurve (REGELN 1.14, 27.12.2026, Yverdon Gl. 5)
     sx_ = 1 if x1_ >= x0_ else -1; _ab = lambda dx_: float(np.hypot(_samp[:, 0] - x0_ - dx_, _samp[:, 1] - y0_).min())
     if abs(y1_ - y0_) >= 2 and dd_[i_] < 0.6 and _ab(-sx_ * 6) > 1.2 and max(_ab(sx_ * 3), _ab(sx_ * 6), _ab(sx_ * 9)) < 1.1:
-        if min(float(np.hypot(_samp[:, 0] - x0_ - sx_ * 6 - (x1_ - x0_) * t_, _samp[:, 1] - y0_ - (y1_ - y0_) * t_).min()) for t_ in (0.4, 0.7, 1.0)) < 3:
-            _no_round.add(k_); return d_             # dort läge er auf einem Nachbargleis: bleibt an der Weiche, ohne Ausrundung
-        for j_, st_ in enumerate(STUBS):
-            if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sx_ * 6, st_[1], st_[2])
-        _stub_end.add((round(x1_ + sx_ * 6, 1), round(y1_, 1)))
-        return f"M{x0_ + sx_ * 6:.1f},{y0_:.1f}L{x1_ + sx_ * 6:.1f},{y1_:.1f}"
+        eng_ = lambda t_: float(np.hypot(_samp[:, 0] - x0_ - sx_ * 6 - (x1_ - x0_) * t_, _samp[:, 1] - y0_ - (y1_ - y0_) * t_).min())
+        if min(eng_(0.4), eng_(0.7)) < 3 or eng_(1.0) < 6: _no_round.add(k_)      # dort läge er auf oder dicht neben einem Gleis: bleibt an der Weiche, ohne Ausrundung
+        else:
+            for j_, st_ in enumerate(STUBS):
+                if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sx_ * 6, st_[1], st_[2])
+            _stub_end.add((round(x1_ + sx_ * 6, 1), round(y1_, 1)))
+            return f"M{x0_ + sx_ * 6:.1f},{y0_:.1f}L{x1_ + sx_ * 6:.1f},{y1_:.1f}"
     # Pfeilspitze trifft ein anderes Gleis (Thun: Überlappung mit Stumpengleis): Stummel kürzen
     de_ = np.hypot(_samp[:, 0] - x1_, _samp[:, 1] - y1_)
     if de_.min() < 6 and dd_[i_] < 2.5:
@@ -7363,6 +7366,7 @@ def _snap_stub(d_):
         for j_, st_ in enumerate(STUBS):
             if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (nx1_, ny1_, st_[2])
         _stub_end.add((round(nx1_, 1), round(ny1_, 1)))
+        if k_ in _no_round: _no_round.add((round(nx1_, 1), round(ny1_, 1)))
         return f"M{x0_:.1f},{y0_:.1f}L{nx1_:.1f},{ny1_:.1f}"
     if dd_[i_] < 2.5 or dd_[i_] > 40: return d_
     sx_, sy_ = _samp[i_] - (x0_, y0_)
