@@ -891,7 +891,7 @@ def plat_score(pts):
 # Seiten zweigleisig weiter, ist sie die Achse und nicht die eingleisige, die im Bahnhof beginnt
 _ENDREF = {n: next((w["tags"].get("ref") for w in ways.values() if n in (w["nodes"][0], w["nodes"][-1]) and not w["tags"].get("service")), None) for n in ends_}
 _ZWEIGL = {n for n in ends_ if _ENDREF[n] and any(m != n and _ENDREF[m] == _ENDREF[n] and math.dist(P[m], P[n]) < 15 for m in ends_)}
-best = None
+best = best_z = None
 # Achswahl: Endpaar, dessen Weg nahe am Bahnhof vorbeiführt; findet sich keines < 150 m, Grenze lockern (Bern/Basel)
 for _lim in (150, 450, 1350):
   if best is not None: break
@@ -916,8 +916,10 @@ for _lim in (150, 450, 1350):
         mainlen = sum(math.dist(P[a_], P[b_]) for w in ways.values() if w["tags"].get("usage") == "main"
                       for a_, b_ in zip(w["nodes"], w["nodes"][1:]) if a_ in pset and b_ in pset)
         totlen = sum(math.dist(P[a_], P[b_]) for a_, b_ in zip(p, p[1:]))
-        key_ = (round(refshare, 1), round(mainlen / max(totlen, 1), 1), A in _ZWEIGL and B in _ZWEIGL and _ENDREF[A] == _ENDREF[B], score, length)
+        key_ = (round(refshare, 1), round(mainlen / max(totlen, 1), 1), score, length)
         if best is None or key_ > best[0]: best = (key_, A, B, p)
+        if A in _ZWEIGL and B in _ZWEIGL and _ENDREF[A] == _ENDREF[B] and (best_z is None or key_ > best_z[0]): best_z = (key_, A, B, p)
+if best and best_z and len(plat_pts) and _ENDREF[best[1]] != _ENDREF[best[2]] and best_z[0][:2] == best[0][:2]: best = best_z       # nur wo die Achse sonst von einer Linie auf eine andere wechselt
 if best is None:      # Kopfbahnhof mit nur einem Streckenende (Lenk 21.10.): vom Gleisknoten am Bahnhof zum fernsten erreichbaren Knoten
     _n0 = min(P, key=lambda n: math.hypot(*P[n]))
     _far = sorted(ends_ or list(P), key=lambda n: -math.dist(P[n], P[_n0]))
@@ -4067,7 +4069,7 @@ def _faecher_ebenen():
 _faecher_ebenen()
 MUENDET_HINTEN = set()
 def _muendung_hinten():
-    """REGELN 2.3/2.4 (27.12.2026, Yverdon Gl. 4/5): mündet in eine Weichenstrasse eine zweite, die von weiter aussen zum gleichen Zielgleis läuft,
+    """REGELN 2.3/2.4 (27.12.2026, Yverdon Gl. 4/5): mündet in eine Weichenstrasse eine zweite, die von der Nachbarebene aussen zum gleichen Zielgleis läuft,
     laufen beide nebeneinander zum Zielgleis; die äussere mündet dort hinter der inneren. Sonst träfe sie deren Schräge nicht und endete lose daneben."""
     for g in groups:
         a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
@@ -4078,7 +4080,7 @@ def _muendung_hinten():
             for h in groups:
                 c = h[0]["nodes"][0]
                 if h is g or h[-1]["nodes"][-1] != m or any(y["pax"] for y in h) or c not in cand or c not in home: continue
-                if (home[c] - home[a]) * (home[a] - home[b]) > 0 and SD[c][0] < SD[m][0] and x is g[-1]:
+                if (home[c] - home[a]) * (home[a] - home[b]) > 0 and abs(home[c] - home[a]) < 1.01 and SD[c][0] < SD[m][0] and x is g[-1]:
                     home[m] = home[b]; EBENE_FEST.add(m); MUENDET_HINTEN.add(m); print("REGELN 2.4 Mündung", m, "auf dem Zielgleis, Ebene", home[b])
 _muendung_hinten()
 _ws_eng_n = set()
