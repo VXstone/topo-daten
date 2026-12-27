@@ -4126,10 +4126,11 @@ for sg in diag:
     if not opts: continue
     best = max(opts, key=lambda o: abs(dlane(n, o["nodes"][-1])))
     if best["id"] in has_pred:
-        # REGELN 2.3 (RG4, 27.12.2026, Wildegg): münden zwei Nebengleis-Schrägen in dieselbe Fortsetzung, läuft die vom entfernteren Gleis durch
+        # REGELN 2.3 (RG4, 27.12.2026, Wildegg): münden zwei nebeneinander beginnende Nebengleis-Schrägen in dieselbe Fortsetzung, läuft die
+        # vom entfernteren Gleis durch
         _v = next(x for x in diag if succ.get(x["id"]) is best)
         _anf = lambda x: next((_anf(y) for y in diag if succ.get(y["id"]) is x), x)
-        if _HAND_KN or sg["pax"] or _v["pax"] or n in cand or abs(dlane(_anf(sg)["nodes"][0], n)) <= abs(dlane(_anf(_v)["nodes"][0], n)): continue
+        if _HAND_KN or sg["pax"] or _v["pax"] or n in cand or abs(_anf(sg)["s0"] - _anf(_v)["s0"]) > 5 or abs(dlane(_anf(sg)["nodes"][0], n)) <= abs(dlane(_anf(_v)["nodes"][0], n)): continue
         del succ[_v["id"]]
     succ[sg["id"]] = best; has_pred.add(best["id"])
 # REGELN 2.4 (T0 Kreuzungen, 24.12.2026, Giesshübel 1263316996): an einer DKW aus vier Schrägen zur selben Seite laufen beide Linien
@@ -4321,7 +4322,6 @@ for g in groups:
                 _fig = lambda x_: _ws_quer([(sa, la), (max(x_, sa + .1), la), (min(x_ + run_m, sb - .1), lb), (sb, lb)], pts, a)
                 _q0 = _fig(d0)
                 if _q0 and _fig(sa) < _q0: d0 = sa; g[0]["anchor"] = "a"
-                elif _q0 and _fig(sb - run_m) < _q0: d0 = sb - run_m; g[0]["anchor"] = "b"
             if g[0]["anchor"]: print(f"REGELN 2.4 Weichenfolge: Schräge {[x['way'] for x in g]} an Ende {g[0]['anchor']}")
         # Kreuzt die Diagonale unterwegs ein durchgehendes Gleis an einer Weiche,
         # muss sie genau dort durch -> Polygonzug durch die echten Weichenpunkte
@@ -4382,7 +4382,7 @@ def _in_die_schraege():
             for h in groups:
                 if h is g or h[-1]["nodes"][-1] != n or h[0]["cut0"] or any(y["pax"] for y in h): continue
                 l_ = home[h[0]["nodes"][0]]
-                if not min(la, lb) < l_ < max(la, lb) or (l_ - home[n]) * (la - home[n]) <= 0: continue
+                if abs(h[0]["s0"] - g[0]["s0"]) > 5 or not min(la, lb) < l_ < max(la, lb) or (l_ - home[n]) * (la - home[n]) <= 0: continue
                 xn_ = x0_ + abs(LY(home[n]) - LY(la)) / tn_ + CFG["sw_radius"]
                 if Xm(h[0]["s0"]) + abs(LY(l_) - LY(home[n])) / tn_ + 2 * CFG["sw_radius"] + 12 <= xn_: continue          # Platz für die eigene Schräge
                 for y in h: home[y["nodes"][-1]] = l_
