@@ -374,7 +374,7 @@ def doppelt_verknuepft(D):
     """REGELN 2.1 (26.12.2026, Cinuos-chel-Brail, Hinweis Daniel «arg viele Gleise»): zwei Gleise teilen kurz hinter der Weiche (< 20 m) noch
     einen Punkt und liegen dazwischen aufeinander. Das ist eine Weiche, kein Gleis mit Weichen an beiden Enden: der zweite gemeinsame
     Punkt gehört nur dem Gleis, das dort nicht abzweigt. Seit 27.12. (Domat/Ems) auch mehrere Punkte hintereinander und für ein Gleis
-    ohne Liniennummer neben einem Streckengleis mit Nummer."""
+    ohne Liniennummer neben einem Streckengleis mit Nummer, sowie für zwei Streckengleise derselben Linie (Rhäzüns, bis 30 m)."""
     W = [e for e in D if e["type"] == "way" and (e.get("tags") or {}).get("railway") in ("rail", "narrow_gauge") and len(e.get("nodes", [])) == len(e.get("geometry", ()))]
     m = lambda p, q: ((p["lat"] - q["lat"]) * 111200, (p["lon"] - q["lon"]) * 111320 * 0.683)
     an = {}
@@ -388,9 +388,10 @@ def doppelt_verknuepft(D):
                 k = j if r_ == 1 else len(v["nodes"]) - 1 - j
                 n, (dx, dy) = v["nodes"][k], m(v["geometry"][k], v["geometry"][s_])
                 L = (dx * dx + dy * dy) ** 0.5
-                if L > 20: break
+                if L > 30: break
                 w = next((w for w in an.get(n, ()) if w is not v and S in w["nodes"] and w["nodes"].count(n) == 1
-                          and (v["tags"].get("service") or (w["tags"].get("ref") and not v["tags"].get("ref")))), None)     # das Streckengleis behält den Punkt
+                          and (L <= 20 and (v["tags"].get("service") or (w["tags"].get("ref") and not v["tags"].get("ref")))     # das Streckengleis behält den Punkt
+                               or not v["tags"].get("service") and v["tags"].get("ref") == w["tags"].get("ref"))), None)           # zwei Streckengleise (Rhäzüns, 25 m)
                 zw = v["geometry"][min(k, s_ % len(v["nodes"])) + 1:max(k, s_ % len(v["nodes"]))]
                 if (w is None or L < 0.1 or len(an[n]) != 2
                         or any(abs(m(g, v["geometry"][s_])[0] * dy - m(g, v["geometry"][s_])[1] * dx) / L > 1.5 for g in zw)): j += 1; continue
