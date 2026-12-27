@@ -1,15 +1,15 @@
 44 Felder
 18 Einträge
 Karten: 21 Bahnhofpläne, 163 nur im Regionalplan
-kappen (REGELN 1.6): 39 Enden ausgerichtet, 19 Enden gekürzt
-index.html 4224 KB, 33 Pläne
+kappen (REGELN 1.6): 41 Enden ausgerichtet, 16 Enden gekürzt
+index.html 3950 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
 ✓ 0fpo solothurn                    G6                         7.0  sauberes Gleis ins Nichts
 · 0k4j region                       -                        318.6  Eppenbergtunnel Weichen/Stummel
 · 2vxh mob__chamby                  -                        165.3  Perron und Gleis verdreht, Mittelperron?
-✓ 33fs konolfingen                  MZ,VD1                    29.5  Gleis unter Gleis, sehr steil
+✓ 33fs konolfingen                  VD1                       29.4  Gleis unter Gleis, sehr steil
 · 3ctb mob__montreux                -                        193.8  Knubbel, keine Gegen-S-Kurve
 ✓ 3d6h konolfingen                  MQ                        26.7  Abstellgleise über Streckengleise
 · 3za5 region                       -                        289.3  90 Grad, statt 2 Weichen nur eine
@@ -31,11 +31,11 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ f3mp olten                        VB1                       36.9  nicht ausgerundeter Knick
 ✓ fmlk aarau                        VB1,VD1                   29.2  Zwischengeraden
 · foiy solothurn                    -                        584.9  Gleis nicht mehr lang (Pfeil)
-· fuyq region_vereina               -                        537.9  fettes Gleis endet an Perron/Autoverlad
+· fuyq region_vereina               -                        537.8  fettes Gleis endet an Perron/Autoverlad
 · i06s region_mob                   -                        319.0  Symbol Schiebebühne
 · j57v region                       -                        772.9  Knubbel vom geraden Strang
 · jbs1 region                       -                        282.5  fehlen Weichen
-· jxpf region_vereina               -                        454.0  S-Kurve Klosters
+· jxpf region_vereina               -                        454.3  S-Kurve Klosters
 · jy8r mob__zweisimmen              -                         90.1  Zwischengerade?
 · k4qi region_mob                   -                        163.8  Stumpen?
 · ldor aarau                        -                         84.1  was ist das für ein Gleis
@@ -62,15 +62,20 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.6  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         63.1  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4233 KB, 34 Pläne
-Topologie-Inventur: offen 47 (Kreuzungen 23, Gleis auf Gleis 4, Weichen-Orte 0, Fahrwege wie OSM 10, lose Enden 5, Portale 5, Perrons 0), Ausnahmen 2
-index.html 4248 KB, 35 Pläne
+index.html 3957 KB, 34 Pläne
+Topologie-Inventur: offen 60 (Kreuzungen 23, Gleis auf Gleis 4, Weichen-Orte 0, Fahrwege wie OSM 10, lose Enden 6, Portale 17, Perrons 0), Ausnahmen 2
+index.html 3975 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                     10 Stellen  Topologie offen: 1  Zahlen: vermutlich besser; W53 17→16 (Wunsch-Summe -6)
-region_ne                    veröffentlicht                      1 Stellen  Topologie offen: 1  Zahlen: schlechter?; G2 43→41, GP 1→2
+region_ne                    veröffentlicht                     30 Stellen  falsch: 3 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G1? 6→0, G2 43→32, G5 0→1, G6 5→3, GE 0→1, GG 7→2, GP 1→0, GQ 2→1, GW 3→0, T7 7→5, W53 14→6 (Wunsch-Summe -64)
+region_mob                   veröffentlicht                      0 Stellen  gleichwertig  
+region_vereina               veröffentlicht                     16 Stellen  Topologie offen: 2  Zahlen: vermutlich besser; G2 7→6
+region_killwangen            veröffentlicht                      1 Stellen  Topologie offen: 2  Zahlen: gleichwertig
 wirkung                      veröffentlicht                     32 Stellen  gleichwertig  
+basel                        veröffentlicht                      5 Stellen  Topologie offen: 25  Zahlen: gleichwertig
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
+konolfingen                  veröffentlicht                     36 Stellen  Fehler? Topologie  G2 3→4, VB1 0→1
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  W56 2→1 (Wunsch-Summe -3)
 rothrist                     Archivbeginn (Abnahme 2026-10-29)    0 Stellen  gleichwertig  
@@ -80,6 +85,8 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  sch
 kerzers                      bestätigt 2026-11-07                2 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 31 Pläne, 11 geändert {'Topologie offen': 2, 'gleichwertig': 5, 'vermutlich besser': 3, 'schlechter?': 1}
+mob__montreux                veröffentlicht                      2 Stellen  gleichwertig  
+mob__zweisimmen              veröffentlicht                      1 Stellen  gleichwertig  
+Regression: 31 Pläne, 17 geändert {'Topologie offen': 4, 'falsch': 1, 'gleichwertig': 7, 'vermutlich besser': 3, 'Fehler? Topologie': 1, 'schlechter?': 1}
 Ausnahmen: 787 Einträge, 126 Orte: {'Ortswissen': 160, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 6
 Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340

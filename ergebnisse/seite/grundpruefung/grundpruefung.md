@@ -23,7 +23,7 @@
 | region | 1 ↓8 | 15 ↓22 | 0 ↓2 | **4** (Basis 3) | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
 | region_killwangen | **3** (Basis 0) | **18** (Basis 0) | · | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
-| region_ne | 1 | **7** (Basis 2) | **2** (Basis 1) | **2** (Basis 0) | **3** (Basis 0) | · | 0 ↓3 | 10.08 |
+| region_ne | 1 | 2 | 1 | · | · | · | 1 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 1 ↓14 | 4 ↓8 | · | · | · | 0 ↓12 | 10.08 |
 | region_vereina | **4** (Basis 1) | **9** (Basis 5) | 0 ↓2 | · | · | 1 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
@@ -115,7 +115,7 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 1096.0/586.1: zwei Gleise 24 px aufeinander
   - 1205.7/397.0: zwei Gleise 247 px aufeinander
 - **konolfingen** GT: 0 → 1
-  - 406.8/290.0: Treppe, Versatz 69.3 px
+  - 412.8/290.0: Treppe, Versatz 69.3 px
 - **mob__montreux** GT: 0 → 1
   - 731.7/344.5: Treppe, Versatz 62.1 px
 - **mob__zweisimmen** GG: 1 → 6
@@ -180,36 +180,18 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -1839.6/2955.4: zwei Gleise 50 px aufeinander
 - **region_mob** GT: 0 → 1
   - -3225.4/1248.0: Treppe, Versatz 98.2 px
-- **region_ne** GG: 2 → 7
-  - -2486.6/674.8: zwei Gleise 12 px aufeinander
-  - 118.0/-794.3: zwei Gleise 15 px aufeinander
-  - 3148.4/-2486.7: zwei Gleise 33 px aufeinander
-  - 3195.0/-2571.8: zwei Gleise 17 px aufeinander
-  - 2962.8/-2472.6: zwei Gleise 47 px aufeinander
-  - 3132.6/-2547.4: zwei Gleise 40 px aufeinander
-  - 3152.5/-2500.6: zwei Gleise 28 px aufeinander
-- **region_ne** GQ: 1 → 2
-  - 1031.3/-273.3: Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor
-  - 3572.6/-2459.8: Querabstand nach dem Knick 16.5 px statt 10.0 px wie davor
-- **region_ne** GP: 0 → 2
-  - 3169.9/-2427.9: Pfeil zeigt innert 15 px auf ein Gleis
-  - 3174.6/-2430.6: Pfeil zeigt innert 15 px auf ein Gleis
-- **region_ne** GW: 0 → 3
-  - 3195.6/-2430.4: Knick 120° im Gleis
-  - 3403.8/-2656.2: Knick 105° im Gleis
-  - 3309.5/-2591.2: Gleis stösst unter 80° auf ein anderes Gleis
 - **region_vereina** GS: 1 → 4
-  - -724.1/-1929.9: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
-  - -589.7/-1840.7: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -915.8/2273.9: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -919.0/2268.4: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -724.7/-1930.8: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+  - -590.3/-1841.6: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -915.5/2274.1: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -918.7/2268.6: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
 - **region_vereina** GG: 5 → 9
-  - -716.1/-1925.3: zwei Gleise 22 px aufeinander
-  - -749.0/-1932.6: zwei Gleise 19 px aufeinander
-  - -748.0/-1932.0: zwei Gleise 22 px aufeinander
-  - -1121.8/1493.9: zwei Gleise 34 px aufeinander
-  - -917.0/2253.8: zwei Gleise 20 px aufeinander
-  - -1094.9/2274.8: zwei Gleise 13 px aufeinander
-  - -942.1/2182.7: zwei Gleise 93 px aufeinander
-  - -519.8/1307.7: zwei Gleise 22 px aufeinander
-  - -238.2/-1681.9: zwei Gleise 41 px aufeinander
+  - -716.7/-1926.2: zwei Gleise 22 px aufeinander
+  - -749.6/-1933.5: zwei Gleise 19 px aufeinander
+  - -748.6/-1932.9: zwei Gleise 22 px aufeinander
+  - -1121.7/1494.0: zwei Gleise 34 px aufeinander
+  - -916.7/2254.0: zwei Gleise 20 px aufeinander
+  - -1094.6/2275.0: zwei Gleise 13 px aufeinander
+  - -941.8/2182.9: zwei Gleise 93 px aufeinander
+  - -519.5/1307.8: zwei Gleise 22 px aufeinander
+  - -235.3/-1680.9: zwei Gleise 41 px aufeinander

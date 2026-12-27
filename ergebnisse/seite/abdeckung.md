@@ -8,7 +8,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
 | · | 0k4j | region |  | 318.6 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
-| ✓ | 33fs | konolfingen | MZ, VD1 | 29.5 | Gleis unter Gleis, sehr steil |
+| ✓ | 33fs | konolfingen | VD1 | 29.4 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 193.8 | Knubbel, keine Gegen-S-Kurve |
 | ✓ | 3d6h | konolfingen | MQ | 26.7 | Abstellgleise über Streckengleise |
 | · | 3za5 | region |  | 289.3 | 90 Grad, statt 2 Weichen nur eine |
@@ -30,11 +30,11 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | ✓ | fmlk | aarau | VB1, VD1 | 29.2 | Zwischengeraden |
 | · | foiy | solothurn |  | 584.9 | Gleis nicht mehr lang (Pfeil) |
-| · | fuyq | region_vereina |  | 537.9 | fettes Gleis endet an Perron/Autoverlad |
+| · | fuyq | region_vereina |  | 537.8 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 319.0 | Symbol Schiebebühne |
 | · | j57v | region |  | 772.9 | Knubbel vom geraden Strang |
 | · | jbs1 | region |  | 282.5 | fehlen Weichen |
-| · | jxpf | region_vereina |  | 454.0 | S-Kurve Klosters |
+| · | jxpf | region_vereina |  | 454.3 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 90.1 | Zwischengerade? |
 | · | k4qi | region_mob |  | 163.8 | Stumpen? |
 | · | ldor | aarau |  | 84.1 | was ist das für ein Gleis |
