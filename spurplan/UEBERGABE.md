@@ -380,7 +380,7 @@ Falle: Chur läuft mit `--hauptgleise` (region.json `optionen_je`), beim Einzelr
 Konfig `regionen/vereina` erweitert (Linien 915, 940, 959, 960; Perimeter REGELN 4.10). Der Ring Klosters – Davos – Filisur – Bever – Sagliains schliesst sich, Bever wie OSM.
 Cinuos-chel (Daniel 26.12. 22:29): ein Gleis zu viel wegen eines doppelten OSM-Punkts hinter der Weiche 12, behoben (REGELN 2.1), wirkt bei 210 Bahnhöfen nur dort. Samedan breit: IDEEN_REVIEW (f).
 Neue Regeln: REGELN 1.27 (`_gerader`), 2.4 (zwei Ketten durch eine Kreuzung, wirkt nur in Samedan), 4.5 (a–d). Olten, SZU, Killwangen, MOB rechnen im Regionalplan byte-gleich; Neuchâtel nur Biel – Nidau (kleiner Knick weg, 4.5 c).
-Betriebspunkte ohne OSM-Knoten (REGELN 3.4): Bergün/Bravuogn; «Anschlussgleis Davos Platz» ist ein beschreibender Name von Claude, kein SBB-Name.
+Betriebspunkte ohne OSM-Knoten (REGELN 3.4): Bergün/Bravuogn; «Anschlussgleis Gredig» (bis 27.12. «Anschlussgleis Davos Platz») nach der BAV-Liste «Adressaten Anschlussgleise» (Gredig & Co. AG, einziger Eintrag für Davos Platz; Brennstoffhandel, Hofstrasse 9A, heute Gredig Liegenschaften AG / Gredig Brennstoffe AG). Lage des Gleises gegenüber der Adresse noch nicht bestätigt.
 V3/S1/S2 bei Davos Dorf und Scuol-Tarasp sind Fehlalarm (Halt dazwischen), P1 Davos Dorf auch (Perron der Bushaltestelle). Reste: IDEEN_REVIEW «Reste aus RhB».
 Urteil v254: 3 falsch (Samedan 2 Kreuzungen im Depot, Daniel vor der Freigabe gesagt; Filisur Way 690318951, kommt mit der Runde «Abstände»), 3 Portale ungeeicht (REGELN 2.5, IDEEN_REVIEW g); Klosters Platz und Sagliains nur andere Zielnamen.
 
