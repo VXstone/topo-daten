@@ -171,7 +171,9 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **Reste aus der Erweiterung Neuchâtel (27.12.2026, Kallnach–Lyss–Busswil und Payerne–Yverdon):** (a) Aarberg: die zwei linken Pfeile und die
   Verbindung OSM 168913868 liegen in anderer Reihenfolge als in OSM. (b) Brügg, Biel Mett und Madretsch nennen verschiedene Ziele derselben Strecke
   (Bern/Lyss), weil jeder Plan den näheren Zielort selber wählt. (c) Grandson und Yverdon: die Ränder der zwei Pläne überlappen leicht.
-  (d) Mehrere Gleisnummern fehlen in SBB- und OSM-Daten («?»).
+  (d) Mehrere Gleisnummern fehlen in SBB- und OSM-Daten («?»). (e) Gleise unter 100 m, die in OSM nirgends angeschlossen sind, fallen neu überall weg
+  (REGELN 3.6), auch zwei echte: Davos Platz, Halle (OSM 116881115, 63 m), und Samedan hinter der Drehscheibe (208973097, 80 m). Sie kommen
+  zurück, sobald OSM den Anschluss oder die Drehscheibe als Verbindung zeigt.
 - **Reste aus RG2 (25.12.2026):** (a) erledigt am 27.12. (REGELN 3.6: lose Stücke unter 100 m werden nicht gezeichnet). (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».
   (c) erledigt am 25.12. (REGELN 1.4: die Doppelspur ist in Baden eng, der Versatz entfällt).
