@@ -4172,7 +4172,7 @@ for sg in diag:
         # vom entfernteren Gleis durch (nicht in der Weichenstrasse eines Abstellfelds, Giesshübel)
         _v = next(x for x in diag if succ.get(x["id"]) is best)
         _anf = lambda x: next((_anf(y) for y in diag if succ.get(y["id"]) is x), x)
-        if _HAND_KN or sg["pax"] or _v["pax"] or best["tags"].get("service") == "yard" or n in cand or abs(_anf(sg)["s0"] - _anf(_v)["s0"]) > 5 or abs(dlane(_anf(sg)["nodes"][0], n)) <= max(12, abs(dlane(_anf(_v)["nodes"][0], n))): continue      # erst ab rund drei Gleisabständen, darunter treffen sich die beiden (Solothurn)
+        if _HAND_KN or sg["pax"] or _v["pax"] or best["tags"].get("service") == "yard" or n in cand or abs(_anf(sg)["s0"] - _anf(_v)["s0"]) > 5 or abs(dlane(_anf(sg)["nodes"][0], n)) <= abs(dlane(_anf(_v)["nodes"][0], n)) or abs(dlane(n, best["nodes"][-1])) > 3: continue      # führt die Fortsetzung selbst noch ein Gleis weiter, bleibt es bei der Weichenstrasse (Solothurn)
         del succ[_v["id"]]
     succ[sg["id"]] = best; has_pred.add(best["id"])
 # REGELN 2.4 (T0 Kreuzungen, 24.12.2026, Giesshübel 1263316996): an einer DKW aus vier Schrägen zur selben Seite laufen beide Linien
