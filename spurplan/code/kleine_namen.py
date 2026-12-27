@@ -108,9 +108,11 @@ def _lesen(svg):
     return belegt, weichen, wege
 
 
-def _platz(p, name, baum, belegt, weit=PLATZ):
-    """Nächste freie Stelle für den Namen beim Punkt p: (x, y, Anker) oder None. y ist die Grundlinie."""
-    from shapely.geometry import box
+def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None):
+    """Nächste freie Stelle für den Namen beim Punkt p: (Abstand, x, y, Anker, Fläche) oder None. y ist die Grundlinie.
+    fremd: Gleise, die zwischen Punkt und Name nicht liegen dürfen."""
+    from shapely.geometry import LineString, Point, box
+    from shapely.ops import nearest_points
     b, bester = 0.58 * GR * len(name), None
     for dy in range(-weit, weit + 1, 3):
         for dx in range(-weit, weit + 1, 3):
@@ -121,6 +123,7 @@ def _platz(p, name, baum, belegt, weit=PLATZ):
                 if d > weit or (bester and d >= bester[0]): continue
                 f = box(*k)
                 if any(belegt[i].intersects(f) for i in baum.query(f)): continue
+                if fremd is not None and len(fremd.query(LineString(nearest_points(Point(p), f)), predicate="intersects")): continue
                 bester = (d, p[0] + dx, y, anker, f)
     return bester
 
@@ -183,8 +186,8 @@ def anschreiben(svg, osm, bp=None):
     def am_gleis(q):
         z = Point(q[1] * math.cos(math.radians(47)) * 111195, q[0] * 111195)
         return bool(gl) and z.distance(gl[glb.nearest(z)]) < GLEIS_M
-    def setzen(name, p, farbe, weit):
-        z = _platz(p, name, STRtree(belegt), belegt, weit)
+    def setzen(name, p, farbe, weit, fremd=None):
+        z = _platz(p, name, STRtree(belegt), belegt, weit, fremd)
         if not z: return False
         belegt.append(z[4])
         neu.append(f'<text x="{z[1]:.1f}" y="{z[2]:.1f}" font-size="{GR}" font-weight="400" text-anchor="{z[3]}" fill="{farbe}">{escape(name, quote=False)}</text>')
@@ -201,7 +204,9 @@ def anschreiben(svg, osm, bp=None):
         ls = [q for w in g["ways"] for q in wege.get(w, [])]
         if not ls: continue
         lg = max(ls, key=lambda q: math.dist(q[0], q[-1])); m = ((lg[0][0] + lg[-1][0]) / 2, (lg[0][1] + lg[-1][1]) / 2)
-        if not any(setzen(g["name"], p, SCHWARZ, PLATZ) for p in (m, lg[-1], lg[0])): fehlt.append(g["name"])
+        fremd = STRtree([LineString(q) for w, l in wege.items() if w not in g["ways"] for q in l if len(q) > 1])                    # der Name steht auf der Seite seiner Gleise
+        orte = [m, lg[-1], lg[0]] + sorted((p for q in ls for p in (q[0], q[-1])), key=lambda p: math.dist(p, m))
+        if not any(setzen(g["name"], p, SCHWARZ, PLATZ, fremd) for p in orte): fehlt.append(g["name"])
     print(f"Kleine Namen (REGELN 4.17): {klein_n} umgestellt, {len(neu)} neu" + (f", kein Platz: {', '.join(fehlt)}" if fehlt else ""))
     return svg.replace("</svg>", "".join(neu) + "</svg>")
 
