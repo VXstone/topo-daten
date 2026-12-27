@@ -123,6 +123,8 @@ for n in innen:
     if n["kind"] != "station" or b in REPO: continue
     liste.append(b); KR["bahnhoefe"][b] = K.get("optionen_je", {}).get(n["name"], [])
     for f in (f"{b}.json", f"{b}_fern.json"): shutil.copy(os.path.join(TMP, f), WS)
+    # Gleisenden, die auch in den Schweiz-Daten welche sind (region_vorbereiten): Stumpen, kein Datenrand (Payerne Gl. 55, 27.12.2026)
+    if BP[b].get("gleisenden"): schreib(dict(lies(os.path.join(WS, f"{b}_fern.json")), _gleisenden=BP[b]["gleisenden"]), os.path.join(WS, f"{b}_fern.json"))
     ov = os.path.join(EF[:-5], f"{b}_override.json")
     if os.path.exists(ov): shutil.copy(ov, WS)
     # Meterspur neben oder unter dem Bahnhof (REGELN 2.12, Daniel 25.12.2026): «meterspur» {Name: Ziel oder {"links", "rechts"}} –
