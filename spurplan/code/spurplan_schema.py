@@ -151,6 +151,7 @@ def _herkunft(sg, n, aus=None):
     return h_
 FERN = json.load(open(f"{(ARGS.station or ARGS.src.split('.')[0])}_fern.json")) if os.path.exists(f"{(ARGS.station or ARGS.src.split('.')[0])}_fern.json") else {}   # topologie_linien.py
 LINE_TOWNS = {k: v for k, v in (json.load(open("region_lines.json")).items() if os.path.exists("region_lines.json") else []) if not k.startswith("_")}
+LT_DIST_W = json.load(open("region_lines.json")).get("_naeher", 0) if os.path.exists("region_lines.json") else 0   # Gewicht für den näheren Zielort, für alle Bahnhöfe der Region
 ORTE_R = json.load(open("orte.json")) if os.path.exists("orte.json") else {}      # Orte der Region: Zielort einer Linie, der nicht in cfg.towns steht
 CFG["warp_file"] = ARGS.warp or f"{key}_warp.json"
 CFG["req_file"] = f"{key}_req.json"
@@ -884,6 +885,10 @@ def plat_score(pts):
     from scipy.spatial import cKDTree
     d_, _ = cKDTree(pts).query(plat_pts)
     return int((d_ < 30).sum())
+# REGELN 1.27 (27.12.2026, Busswil: die einspurige 415 geht gerade weiter, die doppelspurige 260 im Bogen): läuft eine Linie auf beiden
+# Seiten zweigleisig weiter, ist sie die Achse und nicht die eingleisige, die im Bahnhof beginnt
+_ENDREF = {n: next((w["tags"].get("ref") for w in ways.values() if n in (w["nodes"][0], w["nodes"][-1]) and not w["tags"].get("service")), None) for n in ends_}
+_ZWEIGL = {n for n in ends_ if _ENDREF[n] and any(m != n and _ENDREF[m] == _ENDREF[n] and math.dist(P[m], P[n]) < 15 for m in ends_)}
 best = None
 # Achswahl: Endpaar, dessen Weg nahe am Bahnhof vorbeiführt; findet sich keines < 150 m, Grenze lockern (Bern/Basel)
 for _lim in (150, 450, 1350):
@@ -909,7 +914,7 @@ for _lim in (150, 450, 1350):
         mainlen = sum(math.dist(P[a_], P[b_]) for w in ways.values() if w["tags"].get("usage") == "main"
                       for a_, b_ in zip(w["nodes"], w["nodes"][1:]) if a_ in pset and b_ in pset)
         totlen = sum(math.dist(P[a_], P[b_]) for a_, b_ in zip(p, p[1:]))
-        key_ = (round(refshare, 1), round(mainlen / max(totlen, 1), 1), score, length)
+        key_ = (round(refshare, 1), round(mainlen / max(totlen, 1), 1), A in _ZWEIGL and B in _ZWEIGL and _ENDREF[A] == _ENDREF[B], score, length)
         if best is None or key_ > best[0]: best = (key_, A, B, p)
 if best is None:      # Kopfbahnhof mit nur einem Streckenende (Lenk 21.10.): vom Gleisknoten am Bahnhof zum fernsten erreichbaren Knoten
     _n0 = min(P, key=lambda n: math.hypot(*P[n]))
@@ -4897,6 +4902,17 @@ def exit_ref(sg):
     for n in sg["nodes"]:
         for w in ways.values():
             if n in w["nodes"] and w["tags"].get("ref") and not w["tags"].get("service"): return w["tags"]["ref"]
+    # Streckengleis ohne Nummer am Planrand: Nummer der Fortsetzung draussen (Busswil 395458131 → 415, 27.12.2026, REGELN 1.21)
+    if not sg["tags"].get("service"):
+        for n, c_ in ((sg["nodes"][0], sg.get("cut0")), (sg["nodes"][-1], sg.get("cut1"))):
+            if not c_: continue
+            w = ways[sg["way"]]; inn = sg["nodes"][1] if n == sg["nodes"][0] else sg["nodes"][-2]; ges_ = {w["id"]}
+            q = w["nodes"][-1 if w["nodes"].index(inn) < w["nodes"].index(n) else 0]
+            for _ in range(4):
+                nx_ = [v for v in ways.values() if v["id"] not in ges_ and q in (v["nodes"][0], v["nodes"][-1]) and not v["tags"].get("service")]
+                if len(nx_) != 1: break
+                if nx_[0]["tags"].get("ref"): return nx_[0]["tags"]["ref"]
+                ges_.add(nx_[0]["id"]); q = nx_[0]["nodes"][-1] if nx_[0]["nodes"][0] == q else nx_[0]["nodes"][0]
     return None
 def exit_town(sg, n_cut):
     """Richtung des Abgangs: Ort, der in Fortsetzung der Strecke liegt (Peilung)."""
@@ -4922,7 +4938,7 @@ def exit_town(sg, n_cut):
             if math.hypot(la - lat0, (lo - lon0) * math.cos(math.radians(lat0))) < 0.004 or name == CFG.get("title"): continue
             bt = math.atan2(la - p0[0], (lo - p0[1]) * math.cos(math.radians(lat0)))
             _dd = math.hypot(la - lat0, (lo - lon0) * math.cos(math.radians(lat0)))
-            sc_.append((abs((bt - br + math.pi) % (2 * math.pi) - math.pi) + CFG.get("lt_dist_w", 0) * _dd, name))   # cfg.lt_dist_w: näherer Zielort bevorzugt (Region Neuchâtel)
+            sc_.append((abs((bt - br + math.pi) % (2 * math.pi) - math.pi) + CFG.get("lt_dist_w", LT_DIST_W) * _dd, name))   # cfg.lt_dist_w: näherer Zielort bevorzugt (Region Neuchâtel)
         if sc_: return min(sc_)[1]
     _le = LINIENENDEN.get(sg["tags"].get("ref") or exit_ref(sg) or "")
     if not (sg["tags"].get("ref") or exit_ref(sg)) and sg["tags"].get("railway:traffic_mode") == "freight":

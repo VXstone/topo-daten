@@ -114,6 +114,7 @@ QUER_AB = 75.0          # Kette geht um mehr als diesen Winkel von der Austritts
 QUER_VOR = 40.0
 AST_MAX = 60.0          # Strecke ohne Bahnhof von einem Abzweig zu einem Abgang: höchstens so schräg von der durchgehenden Achse weg (Rothrist West, Linie 400)
 KNICK_VOR = 30.0        # dasselbe bei einem schrägen Abgang mehrerer Gleise (8–75°): der Knick liegt auf der Achse der Kette, nicht schon vor dem Anschluss
+RING_L = 300.0          # ab dieser Kettenlänge [px] gibt eine Kette im Ring im Verhältnis zu ihrer Länge nach
 LETZTE_ACHSEN = []      # für netz_lage (Lagedatei «achsen_auto») und lage_suche (eine Stellschraube je Achse)
 
 def _wink(a, b):
@@ -538,12 +539,19 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             elif 8 < w_ <= QUER_AB and ch.get("hart") and len(a_.get("pts") or []) > 1: vor[(h_, ch["ks"][j_])] = u_ * KNICK_VOR
     hidx = {n: i for i, n in enumerate(hubs)}
     KG = float(np.median([np.linalg.norm(ch["T"]) / max(1.0, np.linalg.norm(geo[ch["seq"][-1]] - geo[ch["seq"][0]])) for ch in chains]))
+    # Ring (REGELN 4.15, 27.12.2026, Biel – Lyss – Kerzers – Ins – Biel): schliessen sich mehrere Ketten zu einem Ring, verteilt die
+    # Ausgleichsrechnung den Rest gleichmässig, und eine kurze Kette (Biel – Madretsch) kann rückwärts laufen. Dann gilt für jede Kette
+    # zwischen zwei Knoten eine Mindestlänge in ihrer Richtung, und lange Ketten geben mehr nach als kurze (Fehler im Verhältnis zur Länge).
+    ring = {}                       # id(Kette) -> Mindestlänge, leer = kein Widerspruch
+    def _laengs(hp, ch):
+        a, b = ch["seq"][0], ch["seq"][-1]; T_ = np.asarray(ch["T"], float)
+        return float((hp[b] + port_gleis(b, ch["ks"][-1], ch["seq"][-2]) - hp[a] - port_gleis(a, ch["ks"][0], ch["seq"][1])) @ T_) / (np.linalg.norm(T_) or 1.0)
     def solve(extra):
         rows, rhs = [], []
         for ch in chains:
             a, b = ch["seq"][0], ch["seq"][-1]
             oa, ob = port_gleis(a, ch["ks"][0], ch["seq"][1]), port_gleis(b, ch["ks"][-1], ch["seq"][-2])
-            w_ = ch.get("w", 1.0)
+            w_ = ch.get("w", 1.0) * (min(1.0, RING_L / (np.linalg.norm(ch["T"]) or 1.0)) if ring else 1.0)
             # Achskette (REGELN 4.15, L1 24.12.2026): die Richtung ist hart, die Länge weich – quer zur Achse Gewicht ACHS_QUER,
             # längs normal; sonst verteilt die Ausgleichsrechnung Widersprüche aus Schleifen (Olten – Rothrist – Aarburg) als
             # Schrägen und Stufen auf die Achsen
@@ -563,7 +571,16 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         for (a, b, v, w) in extra:      # Trennung: (pb - pa) ≈ v (Gewicht w)
             for c in range(2):
                 r = np.zeros(2 * len(hubs)); r[2 * hidx[b] + c] = w; r[2 * hidx[a] + c] = -w; rows.append(r); rhs.append(w * v[c])
-        z = np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)[0]
+        if ring:
+            R_ = [ch for ch in chains if id(ch) in ring]; n0 = 2 * len(hubs)
+            A_ = np.zeros((len(rows) + len(R_), n0 + len(R_))); A_[:len(rows), :n0] = np.array(rows); b0 = list(rhs)
+            for i_, ch in enumerate(R_):       # Länge in Kettenrichtung = t, t >= Mindestlänge
+                a, b = ch["seq"][0], ch["seq"][-1]; u_ = np.asarray(ch["T"], float); u_ = u_ / (np.linalg.norm(u_) or 1.0)
+                for c in range(2): A_[len(rows) + i_, 2 * hidx[b] + c] = ACHS_QUER * u_[c]; A_[len(rows) + i_, 2 * hidx[a] + c] = -ACHS_QUER * u_[c]
+                A_[len(rows) + i_, n0 + i_] = -ACHS_QUER
+                b0.append(ACHS_QUER * float(u_ @ (port_gleis(a, ch["ks"][0], ch["seq"][1]) - port_gleis(b, ch["ks"][-1], ch["seq"][-2]))))
+            z = lsq_linear(A_, np.array(b0), bounds=(np.array([-np.inf] * n0 + [ring[id(ch)] for ch in R_]), np.inf), method="bvls").x
+        else: z = np.linalg.lstsq(np.array(rows), np.array(rhs), rcond=None)[0]
         return {n: z[2 * hidx[n]: 2 * hidx[n] + 2] for n in hubs}
     def place(hp):
         pos = dict(hp); _qn = {}
@@ -735,6 +752,10 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
         w, h = boxwh(n); a = math.radians(rot.get(n, 0)); c, s = abs(math.cos(a)), abs(math.sin(a))
         W, H = w * c + h * s, w * s + h * c; return (p[0] - W / 2, p[1] - H / 2, p[0] + W / 2, p[1] + H / 2)
     extra = []
+    _rueck = [ch for ch in chains if _laengs(solve([]), ch) < 0 and all(nodes[ch["seq"][i_]]["kind"] != "exit" for i_ in (0, -1))]
+    if _rueck:
+        ring = {id(ch): (need(ch) if len(ch["seq"]) > 2 else P["gap"]) * 1.02 for ch in chains if all(nodes[ch["seq"][i_]]["kind"] != "exit" for i_ in (0, -1))}
+        print("  Ring geschlossen, sonst rückwärts:", [f"{nodes[ch['seq'][0]]['name']} – {nodes[ch['seq'][-1]]['name']}" for ch in _rueck])
     for it in range(30):
         hp = solve(extra); pos = place(hp)
         ins = [n for n in MAJOR if nodes[n]["inset"]]

@@ -52,6 +52,9 @@ _DEG_D = collections.Counter(n for e in D if e["type"] == "way" and e.get("tags"
                              for n in e["nodes"])     # Knotengrad in den vollständigen Daten (Gleisenden)
 # Ausstellungsstück ohne Anschluss (railway:preserved, kein Knoten mit einem andern Gleis gemeinsam: Otelfingen, 5 m): nicht zeichnen (REGELN 3.6)
 ways = [w for w in ways if not (w.get("tags", {}).get("railway:preserved") == "yes" and w["tags"].get("service") and all(_DEG_D[n] == 1 for n in w["nodes"]))]
+# auch ohne diese Kennzeichnung: ein kurzes Gleis ohne Liniennummer, das an keinem anderen Gleis hängt (Busswil, 39 m mit dem Wagen eines Modellbahnclubs)
+ways = [w for w in ways if not (w.get("tags", {}).get("railway") in SCHMAL | {"rail"} and not w["tags"].get("ref") and all(_DEG_D[n] == 1 for n in w["nodes"])
+                                and LineString([xy(g) for g in w["geometry"]]).length < 100)]
 RAND = {}        # künstlicher Randknoten -> (innerer Knoten, äusserer Knoten), für die Fernpunkte
 def kreis_runs(w, c, R, innen=None):
     """Teilstücke eines Ways im Kreis R um c (oder im Bereich innen(p)). Am Rand wird ein Punkt eingefügt (29.10.2026,

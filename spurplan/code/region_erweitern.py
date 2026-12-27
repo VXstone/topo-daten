@@ -9,7 +9,8 @@ der Region eingetragen: Topologie (<name>_topologie.json), OSM-Daten des Regiona
   region            {"konfig": "region_ne.json", "name": "ne_region", "osm": "ne_region.json"}
   naht              Bahnhof, der schon in der Region liegt; an ihm wird angeschlossen (sein Abgang «naht_ref» entfällt).
                     Mehrere Nähte und andere Namen im Stück: {Bahnhof der Region: Betriebspunkt des Stücks} (Meterspur Biel – Ins)
-  naht_ref          Liniennummer des bisherigen Abgangs an der Naht (nur nötig, wenn es ihn gibt)
+  naht_ref          Liniennummer des bisherigen Abgangs an der Naht (nur nötig, wenn es ihn gibt); bei mehreren Nähten
+                    {Bahnhof der Region: Liniennummer}
   spur              "schmal": das Stück ist eine Meterspurstrecke (REGELN 2.12, 4.10); ohne Angabe Normalspur
   knoten            [{"haupt": …, "mitglieder": […]}] – Betriebspunkte in einem gemeinsamen Plan
   optionen_je       {Bahnhof: ["--hauptgleise"]}
@@ -66,14 +67,19 @@ def ohne(ids):
 ohne({n["id"] for n in T["nodes"] if n.get("erweiterung") == STUECK})
 NAHT = K["naht"] if isinstance(K["naht"], dict) else {K["naht"]: K["naht"]}      # Name in der Region -> Name im Stück
 naht = {k: next(n for n in T["nodes"] if n["name"] == k)["id"] for k in NAHT}
-if K.get("naht_ref"):
-    ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") == K["naht_ref"]
-          and any({n["id"], h} == {e["a"], e["b"]} for e in T["edges"] for h in naht.values())})
+NREF = K.get("naht_ref") or {}
+for k, r_ in (NREF.items() if isinstance(NREF, dict) else [(k, NREF) for k in NAHT]):
+    ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") == r_
+          and any({n["id"], naht[k]} == {e["a"], e["b"]} for e in T["edges"])})
 _alt = {w for e in O["elements"] if e.get("erweiterung") == STUECK for w in [(e["type"], e["id"])]}
 O["elements"] = [e for e in O["elements"] if (e["type"], e["id"]) not in _alt]
 
 # ---- OSM-Daten: neue Elemente anhängen, dann alles auf den neuen Bezugspunkt umrechnen
 _da = {(e["type"], e["id"]) for e in O["elements"]}
+# ein Gleis, das der Rand des bisherigen Perimeters abschnitt (künstlicher Randknoten < 0), geht im neuen Stück weiter: ganze Fassung nehmen
+_ganz = {e["id"]: e for e in lies(os.path.join(TMP, "region.json"))["elements"] if e["type"] == "way" and min(e["nodes"]) > 0}
+O["elements"] = [dict(_ganz[e["id"]], **({"erweiterung": e["erweiterung"]} if "erweiterung" in e else {}))
+                 if e["type"] == "way" and min(e["nodes"]) < 0 and e["id"] in _ganz else e for e in O["elements"]]
 O["elements"] += [dict(e, erweiterung=STUECK) for e in lies(os.path.join(TMP, "region.json"))["elements"] if (e["type"], e["id"]) not in _da]
 _anw = {e["id"]: e["tags"]["anschluss"] for e in lies(os.path.join(TMP, "region.json"))["elements"] if e["type"] == "node" and e.get("tags", {}).get("anschluss")}
 for e in O["elements"]:          # Kennzeichen von region_vorbereiten.py auch an Knoten, die schon in der Region lagen (REGELN 4.7)

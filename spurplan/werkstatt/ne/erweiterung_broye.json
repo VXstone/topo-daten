@@ -1,0 +1,20 @@
+{
+ "_zweck": "Dompierre – Payerne – Estavayer-le-Lac – Yverdon – Grandson (Daniel 27.12.2026 10:10) in der Region Neuchâtel; Abgänge Palézieux, Fribourg und Lausanne.",
+ "region": {"konfig": "region_ne.json", "name": "ne_region", "osm": "ne_region.json"},
+ "naht": {"Dompierre": "Dompierre", "Grandson": "Grandson"},
+ "naht_ref": {"Dompierre": "251", "Grandson": "210"},
+ "bbox": [46.768, 6.60, 46.868, 7.005],
+ "perimeter": [[46.772, 6.60], [46.812, 6.60], [46.812, 6.66], [46.81, 6.70], [46.85, 6.80], [46.862, 6.95], [46.862, 7.0], [46.845, 7.0], [46.835, 6.967], [46.806, 6.967], [46.806, 6.88], [46.79, 6.80], [46.772, 6.66]],
+ "linien": ["251", "252", "253", "210"],
+ "betreiber": ["SBB"],
+ "bp_typen": ["station", "halt"],
+ "weg_namen": ["William Barbey"],
+ "weiche_bp_m": 2500,
+ "radius": 700,
+ "radius_je": {"Yverdon-les-Bains": 1250, "Payerne": 900, "Estavayer-le-Lac": 800},
+ "optionen_je": {"Yverdon-les-Bains": ["--hauptgleise"]},
+ "meterspur": {"Yverdon-les-Bains": "Sainte-Croix (TRAVYS)"},
+ "orte": {"Payerne": [46.8197, 6.9398], "Palézieux": [46.5427, 6.8379], "Fribourg": [46.8032, 7.1510], "Lausanne": [46.5167, 6.6291]},
+ "linien_orte": {"252": ["Payerne", "Yverdon"], "253": ["Fribourg", "Payerne"], "251": ["Lyss", "Kerzers", "Murten", "Payerne", "Palézieux"], "210": ["Biel", "Neuchâtel", "Yverdon", "Lausanne"]},
+ "linien_orte_neu": ["251", "210"]
+}
