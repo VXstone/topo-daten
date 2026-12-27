@@ -7,18 +7,32 @@
   "5/6 Mittelperron 221.0 [1716] → 1508 1747 OSM-Perron",
   "geschrieben solothurn_override.json"
  ],
- "topologie": "{'B': 6}",
+ "topologie": "{'B': 5}",
  "verbindungen_abweichungen": 3,
  "verbindungen": [
-  "Abgang 410 Oensingen (edge y208 x1129): ABWEICHUNG",
+  "Abgang 410 Oensingen (edge y208 x1158): ABWEICHUNG",
   "fehlt im Plan: 415 Lyss (side y227 x394)",
-  "Abgang 410 Oensingen (edge y184 x1129): ABWEICHUNG",
+  "Abgang 410 Oensingen (edge y184 x1158): ABWEICHUNG",
   "fehlt im Plan: 415 Lyss (side y227 x394)",
   "Abgang 415 Lyss (side y227 x394): ABWEICHUNG",
-  "fehlt im Plan: 410 Oensingen (edge y208 x1129)",
-  "fehlt im Plan: 410 Oensingen (edge y184 x1129)"
+  "fehlt im Plan: 410 Oensingen (edge y208 x1158)",
+  "fehlt im Plan: 410 Oensingen (edge y184 x1158)"
  ],
  "regeln": [
+  {
+   "regel": "G2",
+   "x": 991.8,
+   "y": 328.4,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (60°)"
+  },
+  {
+   "regel": "G2",
+   "x": 943.9,
+   "y": 387.9,
+   "bahnhof": null,
+   "text": "Weiche ohne Ausrundung (30°)"
+  },
   {
    "regel": "G2",
    "x": 787.5,
@@ -39,13 +53,6 @@
    "y": 560.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (17°)"
-  },
-  {
-   "regel": "G6",
-   "x": 948.9,
-   "y": 354.8,
-   "bahnhof": null,
-   "text": "Linien stossen mit Knick 61° zusammen (Knubbel)"
   }
  ],
  "planrand": [],
@@ -54,11 +61,11 @@
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 985.8,
+   "x": 1014.8,
    "y": 173.0,
    "versatz": 28.7,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=985.8, y=173.0"
+   "text": "solothurn: Treppe bei x=1014.8, y=173.0"
   },
   {
    "regel": "T7",
@@ -81,11 +88,11 @@
   {
    "regel": "T7",
    "art": "Treppe",
-   "x": 1060.2,
+   "x": 1089.1,
    "y": 208.4,
    "versatz": 48.0,
    "plan": "solothurn",
-   "text": "solothurn: Treppe bei x=1060.2, y=208.4"
+   "text": "solothurn: Treppe bei x=1089.1, y=208.4"
   },
   {
    "regel": "T7",
@@ -99,15 +106,14 @@
  ],
  "qualitaet": {
   "topo_A": 0,
-  "topo_B": 6,
+  "topo_B": 5,
   "topo_C": 0,
   "topo_D": 0,
   "topo_E": 0,
   "topo_F": 0,
-  "regel_G2": 3,
-  "regel_G6": 1,
+  "regel_G2": 5,
   "boegen_pax": 20,
-  "boegen_alle": 107,
+  "boegen_alle": 109,
   "ruhe_treppen": 5,
   "ruhe_ecken": 0,
   "randabstand": 0

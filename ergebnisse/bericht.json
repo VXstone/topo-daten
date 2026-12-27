@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-12-27 17:13 UTC",
- "lauf": "https://github.com/VXstone/topo-daten/actions/runs/52142987292",
- "code_commit": "c5314e0f7950f9a96cdfe7b95818b6194b8405ab",
+ "erzeugt": "2026-12-27 17:16 UTC",
+ "lauf": "https://github.com/VXstone/topo-daten/actions/runs/52143098185",
+ "code_commit": "02f1a4e143fd033ebe649d85f3910646e94b63a2",
  "bahnhoefe": {
   "neuchatel": {
    "ok": true,
@@ -40,7 +40,7 @@
    "verbindungen_abweichungen": 2,
    "gleich_wie_vergleich": null,
    "regeln": {
-    "G2": 3,
+    "G2": 2,
     "G7": 1
    },
    "netz": {
@@ -59,7 +59,7 @@
      "netz_A1": -2,
      "netz_F7": -1,
      "randabstand": -1,
-     "regel_G2": -1,
+     "regel_G2": -2,
      "regel_G8": -3,
      "topo_A": -1,
      "topo_B": -2
@@ -69,7 +69,7 @@
      "ruhe_treppen": 0,
      "ruhe_ecken": 0
     },
-    "unruhe": 22,
+    "unruhe": 20,
     "unruhe_basis": 194
    }
   },
@@ -111,40 +111,38 @@
   "solothurn": {
    "ok": true,
    "fehler": null,
-   "topologie": "{'B': 6}",
+   "topologie": "{'B': 5}",
    "verbindungen_abweichungen": 3,
    "gleich_wie_vergleich": null,
    "regeln": {
-    "G2": 3,
-    "G6": 1
+    "G2": 5
    },
    "netz": {},
    "differenz_stellen": null,
    "qualitaet": {
     "status": "schlechter",
     "schlechter": {
-     "boegen_alle": 30,
+     "boegen_alle": 32,
      "boegen_pax": 9
     },
     "besser": {
      "netz_D11": -2,
      "netz_W1": -2,
      "netz_W2": -6,
-     "regel_G2": -2,
-     "regel_G6": -6,
+     "regel_G6": -7,
      "regel_G7": -3,
      "regel_G8": -7,
      "topo_A": -3,
-     "topo_B": -17
+     "topo_B": -18
     },
     "topologie_offen": {
-     "topo_B": 6
+     "topo_B": 5
     },
     "neu": {
      "ruhe_treppen": 5,
      "ruhe_ecken": 0
     },
-    "unruhe": 349,
+    "unruhe": 300,
     "unruhe_basis": 1442
    }
   },

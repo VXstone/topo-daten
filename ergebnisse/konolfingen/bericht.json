@@ -10,34 +10,27 @@
  "topologie": "{}",
  "verbindungen_abweichungen": 2,
  "verbindungen": [
-  "Abgang 460 Luzern (edge y200 x786): ABWEICHUNG",
-  "Abgang 430 Hasle-Rüegsau (side y200 x639): ABWEICHUNG"
+  "Abgang 460 Luzern (edge y200 x773): ABWEICHUNG",
+  "Abgang 430 Hasle-Rüegsau (side y200 x626): ABWEICHUNG"
  ],
  "regeln": [
   {
    "regel": "G2",
-   "x": 673.2,
+   "x": 660.2,
    "y": 272.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
   {
    "regel": "G2",
-   "x": 319.9,
-   "y": 149.6,
-   "bahnhof": null,
-   "text": "Weiche ohne Ausrundung (60°)"
-  },
-  {
-   "regel": "G2",
-   "x": 409.3,
+   "x": 403.4,
    "y": 296.0,
    "bahnhof": null,
    "text": "Weiche ohne Ausrundung (60°)"
   },
   {
    "regel": "G7",
-   "x": 611.1,
+   "x": 598.1,
    "y": 248.0,
    "bahnhof": null,
    "text": "Gleisende nicht angebunden, nächstes Gleis 3.5 px"
@@ -47,7 +40,7 @@
  "netz": [
   {
    "regel": "T10",
-   "x": 383.6,
+   "x": 377.1,
    "y": 224.0,
    "text": "Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet",
    "way": 23493308,
@@ -61,9 +54,9 @@
   },
   {
    "regel": "W2",
-   "x": 307.4,
+   "x": 307.5,
    "y": 129.8,
-   "text": "Gleisstück unter 127° (nur 0° und 60° erlaubt)"
+   "text": "Gleisstück unter 128° (nur 0° und 60° erlaubt)"
   }
  ],
  "ruhe": [],
@@ -74,7 +67,7 @@
   "topo_D": 0,
   "topo_E": 0,
   "topo_F": 0,
-  "regel_G2": 3,
+  "regel_G2": 2,
   "regel_G7": 1,
   "netz_T10": 1,
   "netz_D11": 1,

@@ -8,6 +8,7 @@ $ spurplan_schema.py --src konolfingen.json --nowarp
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
+REGELN 1.13 Gleis statt Verbindung: 176136325
 REGELN 1.4 Stufe weg: Way 1290597221 als Schräge, 4 Gleis(e) um eine Ebene näher ([156704985, 176136327, 156705029, 739586127])
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
 chains 18 lanes 13 segs 64 W 1449 H 507
@@ -21,36 +22,42 @@ $ spurplan_schema.py --src konolfingen.json
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
+REGELN 1.13 Gleis statt Verbindung: 176136325
 REGELN 1.4 Stufe weg: Way 1290597221 als Schräge, 4 Gleis(e) um eine Ebene näher ([156704985, 176136327, 156705029, 739586127])
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
+REGELN 2.4 Weichenfolge: Schräge [739598378, 739598378] an Ende a
 REGELN 1.30: Anschluss nachgeführt: 739598378 bei 462/260 gekürzt 17 px; 606745359 bei 612/248 verlängert 25 px
 G6: 2 Überstand(e) vor Ausrundung gekürzt
 chains 18 lanes 13 segs 64 W 1017 H 507
 
 $ spurplan_warp.py konolfingen
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
-REGELN 1.5 Schrägen nebeneinander: +6.0 px bei s 1440
-Breite linear 942 px -> entzerrt 609 px
+REGELN 1.5 Schrägen nebeneinander: +6.9 px bei s 1440
+Breite linear 942 px -> entzerrt 596 px
 
 $ spurplan_schema.py --src konolfingen.json
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
+REGELN 1.13 Gleis statt Verbindung: 176136325
 REGELN 1.4 Stufe weg: Way 1290597221 als Schräge, 4 Gleis(e) um eine Ebene näher ([156704985, 176136327, 156705029, 739586127])
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
-REGELN 1.30: Anschluss nachgeführt: 739598378 bei 461/260 gekürzt 17 px
+REGELN 2.4 Weichenfolge: Schräge [739598378, 739598378] an Ende a
+REGELN 1.30: Anschluss nachgeführt: 739598378 bei 448/260 herangeführt, 16 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
-chains 18 lanes 13 segs 64 W 1016 H 507
+chains 18 lanes 13 segs 64 W 1003 H 507
 
 $ spurplan_check.py --src konolfingen.json --out /tmp/spurplan_lauf/_check_konolfingen.svg
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
+REGELN 1.13 Gleis statt Verbindung: 176136325
 REGELN 1.4 Stufe weg: Way 1290597221 als Schräge, 4 Gleis(e) um eine Ebene näher ([156704985, 176136327, 156705029, 739586127])
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
-REGELN 1.30: Anschluss nachgeführt: 739598378 bei 461/260 gekürzt 17 px
+REGELN 2.4 Weichenfolge: Schräge [739598378, 739598378] an Ende a
+REGELN 1.30: Anschluss nachgeführt: 739598378 bei 448/260 herangeführt, 16 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
-chains 18 lanes 13 segs 64 W 1016 H 507
+chains 18 lanes 13 segs 64 W 1003 H 507
 Befunde: {}
 eindeutig: {}
 
@@ -58,11 +65,13 @@ $ spurplan_schema.py --src konolfingen.json --bare --out konolfingen_bare.svg
 Bahnhof Konolfingen: Achse 3695 m, Ausschnitt s=1206…2230, 29 Weichen, 3 Perrons
 REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1424 … 1549
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 2 Anschlüsse, s 2339 … 2339
+REGELN 1.13 Gleis statt Verbindung: 176136325
 REGELN 1.4 Stufe weg: Way 1290597221 als Schräge, 4 Gleis(e) um eine Ebene näher ([156704985, 176136327, 156705029, 739586127])
 REGELN 2.6 Abgang neben der Abstellgruppe: Weiche 1689230957 von s 1569 auf 1611 (Fuss 1689230955)
-REGELN 1.30: Anschluss nachgeführt: 739598378 bei 461/260 gekürzt 17 px
+REGELN 2.4 Weichenfolge: Schräge [739598378, 739598378] an Ende a
+REGELN 1.30: Anschluss nachgeführt: 739598378 bei 448/260 herangeführt, 16 px weg
 G6: 2 Überstand(e) vor Ausrundung gekürzt
-chains 18 lanes 13 segs 64 W 1016 H 438
+chains 18 lanes 13 segs 64 W 1003 H 438
 
 Verbindungsprüfung konolfingen: 2 Perrongleise, 5 Abgänge (Personenverkehr)
   Gleis  2 West OSM 1 / Plan 1  ok
@@ -70,18 +79,18 @@ Verbindungsprüfung konolfingen: 2 Perrongleise, 5 Abgänge (Personenverkehr)
   Gleis  4 West OSM 1 / Plan 1  ok
   Gleis  4 Ost  OSM 3 / Plan 3  ok
   Abgang 460 Bern (edge y200 x177): ok (3 Ziele)
-  Abgang 460 Luzern (edge y200 x786): ABWEICHUNG
-        zu viel im Plan: 430 Hasle-Rüegsau (side y200 x639)
-  Abgang 460 Luzern (edge y224 x786): ok (2 Ziele)
-  Abgang 430 Steffisburg (side y272 x437): ok (3 Ziele)
-  Abgang 430 Hasle-Rüegsau (side y200 x639): ABWEICHUNG
-        zu viel im Plan: 460 Luzern (edge y200 x786)
+  Abgang 460 Luzern (edge y200 x773): ABWEICHUNG
+        zu viel im Plan: 430 Hasle-Rüegsau (side y200 x626)
+  Abgang 460 Luzern (edge y224 x773): ok (2 Ziele)
+  Abgang 430 Steffisburg (side y272 x424): ok (3 Ziele)
+  Abgang 430 Hasle-Rüegsau (side y200 x626): ABWEICHUNG
+        zu viel im Plan: 460 Luzern (edge y200 x773)
 → 2 Abweichungen
 Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 2
-   x625 y224  36°
-   x639 y200  36°
+   x612 y224  36°
+   x626 y200  37°
 
 Netzprüfung konolfingen: {'D11': 1, 'T10': 1, 'W2': 1}; Durchfahrgleise 3
-  T10  x=383.6 y=224.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet  (way 23493308)
+  T10  x=377.1 y=224.0  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 489 m Nebengleis, service=siding) schwarz gezeichnet  (way 23493308)
   D11  x=None y=None  OSM-Perron ref 1 hat keine gleichnamige Gleisnummer im Plan
-  W2   x=307.4 y=129.8  Gleisstück unter 127° (nur 0° und 60° erlaubt)
+  W2   x=307.5 y=129.8  Gleisstück unter 128° (nur 0° und 60° erlaubt)
