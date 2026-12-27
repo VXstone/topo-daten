@@ -29,7 +29,7 @@ env:
 jobs:
   bauen:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60   # 25.12.2026: Regionen Olten und Neuchâtel sind mit RG1 grösser, 30 Minuten reichten nicht mehr
+    timeout-minutes: 90   # 27.12.2026: mit RG4, Neuchâtel und RhB braucht der Lauf rund 56 Minuten
     steps:
       - uses: actions/checkout@v6
         with: { ref: main }
