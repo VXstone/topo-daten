@@ -3641,6 +3641,9 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{minx:.0f} {miny:.0f} 
        f'font-family="Fira Sans, Source Sans 3, Helvetica, Arial, sans-serif"><rect x="{minx:.0f}" y="{miny:.0f}" width="{W:.0f}" height="{H:.0f}" fill="#fff"/>'
        + "".join(out) + f'<text x="{minx + 40:.0f}" y="{miny + 56:.0f}" font-size="32" font-weight="700" fill="{G}">{TITLE}</text>'
        f'<text x="{maxx - 40:.0f}" y="{maxy - 20:.0f}" font-size="12" text-anchor="end" fill="#888">Gleisdaten © OpenStreetMap-Mitwirkende (ODbL) · schematisch, nicht massstäblich</text></svg>')
+if "_D" in globals() and "--pruefen" not in sys.argv:       # Betriebspunkte und Anschlussgleise in kleiner Schrift (REGELN 4.17)
+    import kleine_namen
+    svg = kleine_namen.anschreiben(svg, _D, json.load(open("betriebspunkte.json")) if os.path.exists("betriebspunkte.json") else None)
 open(OUTF, "w").write(svg)
 if "_R" in globals() and "--pruefen" not in sys.argv:       # T0: Register-Eingang (Strecken in lat/lon, Zeichnung freie Strecke, Pläne)
     def _a_zuerst(r_, P_):          # Streckenpolygon von a nach b (wie die gezeichnete Linie «px»)

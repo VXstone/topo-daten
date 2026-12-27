@@ -24,7 +24,8 @@ OSM = sys.argv[sys.argv.index("--osm") + 1] if "--osm" in sys.argv else None    
 shutil.rmtree(TMP, ignore_errors=True); shutil.copytree(WS, TMP)
 # Code nur aus code/ (26.10.2026: eine Fassung für alle Regionen, die Werkstatt-Kopien sind gelöscht)
 for f in ("spurplan_schema.py", "spurplan_warp.py", "spurplan_check.py", "netz_pruefung.py", "netz_lage.py", "lage_auto.py",
-          "vorlage.py", "viewbox_text.py", "qualitaet.py", "osm_abgleich.py", "topologie_orte.py", "osm_ids.py"):   # osm_abgleich: vorlage.py legt das Netzmodell auf den Plan (V4c)
+          "vorlage.py", "viewbox_text.py", "qualitaet.py", "osm_abgleich.py", "topologie_orte.py", "osm_ids.py", "kleine_namen.py",
+          "../netz/betriebspunkte_klein.json", "../netz/anschlussgleise.json"):   # osm_abgleich: vorlage.py legt das Netzmodell auf den Plan (V4c)
     shutil.copy(os.path.join(HERE, f), TMP)
 py = sys.executable
 def sh(args, timeout=900, cwd=None):
