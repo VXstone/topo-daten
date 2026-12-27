@@ -1,17 +1,36 @@
-Urteil AS: NICHT veröffentlichbar – Topologie offen 41 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Sperre SP: 11 (SP1 bern, SP1 konolfingen, SP1 region, SP1 region_ne, SP1 rothrist, SP1 solothurn, SP2 bern, SP2 region, SP2 solothurn, SP3 olten, SP3 region)
+Urteil AS: NICHT veröffentlichbar – Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 14 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 7; Sperre SP: 21 (SP1 bern, SP1 konolfingen, SP1 mob__montreux, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 rothrist, SP1 solothurn, SP1 szu__zurich_giesshubel, SP1 vereina__klosters_platz, SP1 vereina__sagliains, SP2 bern, SP2 region, SP2 region_killwangen, SP2 region_vereina, SP2 solothurn, SP3 olten, SP3 region)
 SPERRE SP1 bern Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP2 bern G0 schlechter als veröffentlicht: GS 9→10
 SPERRE SP1 konolfingen Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP1 mob__montreux Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP1 region Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP2 region G0 schlechter als veröffentlicht: GS 1→2, GG 15→16, GT 7→11
+SPERRE SP1 region_killwangen Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 region_killwangen G0 schlechter als veröffentlicht: GS 3→5, GG 18→36, GQ 0→2, GP 1→5, GW 1→2, GT 1→4
+SPERRE SP1 region_mob Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP1 region_ne Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP1 region_szu Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP1 region_vereina Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP2 region_vereina G0 schlechter als veröffentlicht: GS 4→6, GG 9→16, GQ 0→2, GP 0→5, GW 0→2, GT 1→3, GE 0→2
 SPERRE SP1 rothrist Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP1 solothurn Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP2 solothurn G0 schlechter als veröffentlicht: GS 0→1
+SPERRE SP1 szu__zurich_giesshubel Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP1 vereina__klosters_platz Plan geändert, nicht in der Liste von Schritt – (keine)
+SPERRE SP1 vereina__sagliains Plan geändert, nicht in der Liste von Schritt – (keine)
 SPERRE SP3 olten Handlinien gezeichnet 97→98
 SPERRE SP3 region Handlinien gezeichnet 101→105
+FALSCH region_killwangen GE  -1294.8 1079.3 loses Gleisende, Stück 190 px
+FALSCH region_vereina GE untervaz_trimmis -3740.7 -3241.5 Gleisende 2.5 px neben einem Gleis (Stoss), Stück 13 px
+FALSCH region_vereina GE landquart -2878.2 -3868.2 Gleisende 0.0 px neben einem Gleis (Stoss), Stück 11 px
 FALSCH bern GS bern 713.6 182.0 Kreuzung ohne OSM-Grund (IDs): Way 380132133 × 65596812 – kein gemeinsamer Knoten, gleiche Ebene
 FALSCH bern HT2 bern 782.6 158.0 Einmündung ohne OSM-Verbindung: Way 64686625 × 65596803/65596812 (in OSM erst über 90 m verbunden)
 FALSCH bern HT2 bern 777.3 157.6 Einmündung ohne OSM-Verbindung: Way 64686625 × 380132133 (in OSM erst über 129 m verbunden)
 FALSCH region HT5 rupperswil 5226.0 -241.9 Fahrweg falsch an Weiche 1015789716: im Plan führt Way 1419700023 auf Way 87351104 weiter, in OSM is
+FALSCH region_killwangen GGk wurenlos 1394.8 -327.1 Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet
+FALSCH region_killwangen GGk brugg -945.2 -701.0 Knubbel: Gleisende sticht 0.4 px² neben dem Gleis heraus, in das es mündet
+FALSCH region_killwangen GGk brugg -629.2 -655.5 Knubbel: Gleisende sticht 0.9 px² neben dem Gleis heraus, in das es mündet
+FALSCH region_killwangen HT3 brugg -930.3 -757.1 Gleis an falscher Weiche: Way 114813695 hängt im Plan an Weiche 1299593233, in OSM an 1299593278
+FALSCH region_killwangen HT3 othmarsingen -993.1 576.7 Gleis an falscher Weiche: Way 108961540 hängt im Plan an Weiche 251699046, in OSM an 966025076
 FALSCH region_ne HT3 biel_bienne 3180.6 -3200.5 Gleis an falscher Weiche: Way 146658734 hängt im Plan an Weiche 1603626258, in OSM an 308685797
+FALSCH region_vereina GGk untervaz_trimmis -3742.0 -3239.3 Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet

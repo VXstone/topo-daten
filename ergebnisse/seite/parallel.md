@@ -1,7 +1,8 @@
-Parallel (REGELN 2.7): 9 Befunde GQ in 27 Plänen (dazu 47 an Weichenstücken, 57 Ebenenwechsel)
+Parallel (REGELN 2.7): 10 Befunde GQ in 27 Plänen (dazu 48 an Weichenstücken, 64 Ebenenwechsel)
 
 - bern: Abstand 24.0 → 20.1 px bei 1187/230
 - region: Abstand 20.1 → 10.2 px bei -2195/344
+- region_killwangen: Abstand 15.6 → 10.1 px bei 1371/-117
 - region_ne: Abstand 10.0 → 20.2 px bei -6027/2638
 - region_ne: Abstand 16.4 → 10.1 px bei 3589/-3203
 - region_ne: Abstand 10.1 → 9.0 px bei 3577/-3382

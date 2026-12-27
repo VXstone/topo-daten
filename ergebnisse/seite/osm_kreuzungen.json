@@ -76,51 +76,51 @@
   ]
  },
  "region_killwangen": {
-  "osm_kreuzungen": 6,
+  "osm_kreuzungen": 16,
   "befunde": [
    {
     "regel": "OK1",
-    "x": 54.3,
-    "y": -31.2,
+    "x": 867.4,
+    "y": -283.9,
     "ways": [
      114662107,
      1354212263
+    ],
+    "abstand": 42.5,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 114662107 (710 715, Ebene -3) × Way 1354212263 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 43 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": 836.4,
+    "y": -277.5,
+    "ways": [
+     114662107,
+     1354212264
     ],
     "abstand": 70.5,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 114662107 (710 715, Ebene -3) × Way 1354212263 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 71 px)"
+    "text": "OSM-Kreuzung fehlt im Plan: Way 114662107 (710 715, Ebene -3) × Way 1354212264 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 71 px)"
    },
    {
     "regel": "OK1",
-    "x": 38.2,
-    "y": -19.3,
-    "ways": [
-     114662107,
-     1354212264
-    ],
-    "abstand": 110.3,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 114662107 (710 715, Ebene -3) × Way 1354212264 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 110 px)"
-   },
-   {
-    "regel": "OK1",
-    "x": 50.5,
-    "y": -27.8,
+    "x": 866.3,
+    "y": -279.0,
     "ways": [
      8062817,
      1354212263
     ],
-    "abstand": 60.3,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 8062817 (710 615, Ebene -3) × Way 1354212263 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 60 px)"
+    "abstand": 32.6,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 8062817 (710 615, Ebene -3) × Way 1354212263 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 33 px)"
    },
    {
     "regel": "OK1",
-    "x": 34.3,
-    "y": -15.9,
+    "x": 835.5,
+    "y": -272.8,
     "ways": [
      8062817,
      1354212264
     ],
-    "abstand": 100.0,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 8062817 (710 615, Ebene -3) × Way 1354212264 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 100 px)"
+    "abstand": 60.9,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 8062817 (710 615, Ebene -3) × Way 1354212264 (, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 61 px)"
    }
   ]
  },
@@ -137,34 +137,56 @@
   "befunde": []
  },
  "region_vereina": {
-  "osm_kreuzungen": 9,
+  "osm_kreuzungen": 11,
   "befunde": [
    {
     "regel": "OK1",
-    "x": -616.5,
-    "y": -1694.0,
+    "x": 1627.0,
+    "y": -1114.5,
     "ways": [
      24484841,
      107325515
     ],
-    "abstand": 299.0,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 24484841 (910, Ebene -2) × Way 107325515 (915, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 299 px)"
+    "abstand": 487.7,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 24484841 (910, Ebene -2) × Way 107325515 (915, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 488 px)"
    },
    {
     "regel": "OK1",
-    "x": -616.5,
-    "y": -1694.0,
+    "x": 1627.0,
+    "y": -1114.5,
     "ways": [
      24484841,
      221512987
     ],
-    "abstand": 299.0,
-    "text": "OSM-Kreuzung fehlt im Plan: Way 24484841 (910, Ebene -2) × Way 221512987 (915, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 299 px)"
+    "abstand": 487.7,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 24484841 (910, Ebene -2) × Way 221512987 (915, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 488 px)"
    },
    {
     "regel": "OK1",
-    "x": -2002.0,
-    "y": 612.0,
+    "x": -5540.0,
+    "y": -37.0,
+    "ways": [
+     214787400,
+     257107124
+    ],
+    "abstand": 0.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 214787400 (, Ebene -2) × Way 257107124 (920, Ebene 0) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": -5531.0,
+    "y": -32.0,
+    "ways": [
+     214769757,
+     214787400
+    ],
+    "abstand": 0.0,
+    "text": "OSM-Kreuzung fehlt im Plan: Way 214769757 (920, Ebene 0) × Way 214787400 (, Ebene -2) kreuzen sich in OSM, im Plan nicht (nächster Abstand 0 px)"
+   },
+   {
+    "regel": "OK1",
+    "x": -1239.0,
+    "y": 1773.0,
     "ways": [
      29979119,
      29979127
@@ -174,8 +196,8 @@
    },
    {
     "regel": "OK1",
-    "x": -1349.0,
-    "y": 1254.0,
+    "x": 326.0,
+    "y": 2192.0,
     "ways": [
      308420234,
      558560249
@@ -185,8 +207,8 @@
    },
    {
     "regel": "OK1",
-    "x": -1349.0,
-    "y": 1254.0,
+    "x": 326.0,
+    "y": 2192.0,
     "ways": [
      29978771,
      207933376
@@ -196,8 +218,8 @@
    },
    {
     "regel": "OK1",
-    "x": -1349.0,
-    "y": 1254.0,
+    "x": 326.0,
+    "y": 2192.0,
     "ways": [
      29978771,
      558560249
@@ -207,8 +229,8 @@
    },
    {
     "regel": "OK1",
-    "x": -1349.0,
-    "y": 1254.0,
+    "x": 326.0,
+    "y": 2192.0,
     "ways": [
      59141328,
      558558654
@@ -218,8 +240,8 @@
    },
    {
     "regel": "OK1",
-    "x": -1349.0,
-    "y": 1254.0,
+    "x": 326.0,
+    "y": 2192.0,
     "ways": [
      59141329,
      558560249
@@ -229,8 +251,8 @@
    },
    {
     "regel": "OK1",
-    "x": -1620.0,
-    "y": 990.0,
+    "x": -453.0,
+    "y": 1983.0,
     "ways": [
      22986243,
      106777009

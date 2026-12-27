@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 41 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Sperre SP: 11 (SP1 bern, SP1 konolfingen, SP1 region, SP1 region_ne, SP1 rothrist, SP1 solothurn, SP2 bern, SP2 region, SP2 solothurn, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 14 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 7; Sperre SP: 21 (SP1 bern, SP1 konolfingen, SP1 mob__montreux, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 rothrist, SP1 solothurn, SP1 szu__zurich_giesshubel, SP1 vereina__klosters_platz, SP1 vereina__sagliains, SP2 bern, SP2 region, SP2 region_killwangen, SP2 region_vereina, SP2 solothurn, SP3 olten, SP3 region)",
  "seit": "832844b",
  "geeicht": [
   "GE",
@@ -41,14 +41,14 @@
    "falsch": 0
   },
   "region_killwangen": {
-   "offen": 2,
+   "offen": 6,
    "ungeeicht": 2,
-   "falsch": 0
+   "falsch": 6
   },
   "region_vereina": {
-   "offen": 2,
-   "ungeeicht": 3,
-   "falsch": 0
+   "offen": 5,
+   "ungeeicht": 6,
+   "falsch": 3
   },
   "region": {
    "offen": 1,
@@ -63,6 +63,8 @@
  },
  "abgenommen": {},
  "plan_geaendert": {
+  "region_killwangen": true,
+  "region_vereina": true,
   "bern": true,
   "region": true,
   "region_ne": true,
@@ -73,26 +75,54 @@
   "konolfingen": true,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": false,
+  "mob__montreux": true,
   "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region_killwangen": false,
-  "region_mob": false,
-  "region_szu": false,
-  "region_vereina": false,
+  "region_mob": true,
+  "region_szu": true,
   "rothrist": true,
   "solothurn": true,
-  "szu__zurich_giesshubel": false,
+  "szu__zurich_giesshubel": true,
   "thun": false,
-  "vereina__klosters_platz": false,
-  "vereina__sagliains": false,
+  "vereina__klosters_platz": true,
+  "vereina__sagliains": true,
   "zofingen": false
  },
  "messlatte": [],
  "neu_falsch": [
+  {
+   "schluessel": "region_killwangen:GE:-1295:1079",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 190 px",
+   "x": -1294.8,
+   "y": 1079.3,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:GE:-3741:-3242",
+   "plan": "region_vereina",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.5 px neben einem Gleis (Stoss), Stück 13 px",
+   "x": -3740.7,
+   "y": -3241.5,
+   "bahnhof": "untervaz_trimmis"
+  },
+  {
+   "schluessel": "region_vereina:GE:-2878:-3868",
+   "plan": "region_vereina",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": -2878.2,
+   "y": -3868.2,
+   "bahnhof": "landquart"
+  },
   {
    "schluessel": "bern:GS:714:182",
    "plan": "bern",
@@ -134,6 +164,56 @@
    "bahnhof": "rupperswil"
   },
   {
+   "schluessel": "region_killwangen:GGk:1395:-327",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
+   "x": 1394.8,
+   "y": -327.1,
+   "bahnhof": "wurenlos"
+  },
+  {
+   "schluessel": "region_killwangen:GGk:-945:-701",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.4 px² neben dem Gleis heraus, in das es mündet",
+   "x": -945.2,
+   "y": -701.0,
+   "bahnhof": "brugg"
+  },
+  {
+   "schluessel": "region_killwangen:GGk:-629:-656",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.9 px² neben dem Gleis heraus, in das es mündet",
+   "x": -629.2,
+   "y": -655.5,
+   "bahnhof": "brugg"
+  },
+  {
+   "schluessel": "region_killwangen:HT3:-930:-757",
+   "plan": "region_killwangen",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 114813695 hängt im Plan an Weiche 1299593233, in OSM an 1299593278",
+   "x": -930.3,
+   "y": -757.1,
+   "bahnhof": "brugg"
+  },
+  {
+   "schluessel": "region_killwangen:HT3:-993:577",
+   "plan": "region_killwangen",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 108961540 hängt im Plan an Weiche 251699046, in OSM an 966025076",
+   "x": -993.1,
+   "y": 576.7,
+   "bahnhof": "othmarsingen"
+  },
+  {
    "schluessel": "region_ne:HT3:3181:-3200",
    "plan": "region_ne",
    "regel": "HT3",
@@ -142,12 +222,93 @@
    "x": 3180.6,
    "y": -3200.5,
    "bahnhof": "biel_bienne"
+  },
+  {
+   "schluessel": "region_vereina:GGk:-3742:-3239",
+   "plan": "region_vereina",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
+   "x": -3742.0,
+   "y": -3239.3,
+   "bahnhof": "untervaz_trimmis"
   }
  ],
  "neu_gemessen": [],
- "neu_ungeeicht": [],
+ "neu_ungeeicht": [
+  {
+   "schluessel": "region_killwangen:PT3:1310:-94",
+   "plan": "region_killwangen",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 1310.3,
+   "y": -94.2,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:PT1:330039263",
+   "plan": "region_vereina",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Runplanas-Tunnel 501 m (OSM-Knoten 330039263, Tunnel-Way 130459185)",
+   "x": -3593.0,
+   "y": 1132.0,
+   "bahnhof": "sils_im_domleschg"
+  },
+  {
+   "schluessel": "region_vereina:PT1:234778764",
+   "plan": "region_vereina",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Runplanas-Tunnel 501 m (OSM-Knoten 234778764, Tunnel-Way 130459185)",
+   "x": -3593.0,
+   "y": 1132.0,
+   "bahnhof": "sils_im_domleschg"
+  },
+  {
+   "schluessel": "region_vereina:PT1:234788420",
+   "plan": "region_vereina",
+   "regel": "PT1",
+   "art": "Portale",
+   "text": "Portal fehlt: Nisellas-Tunnel 271 m (OSM-Knoten 234788420, Tunnel-Way 22985606) – Gegenstück gezeichnet",
+   "x": -2943.0,
+   "y": 1306.0,
+   "bahnhof": "tiefencastel"
+  }
+ ],
  "neu_pins": [],
  "behoben": [
+  {
+   "schluessel": "region_killwangen:GE:782:647",
+   "plan": "region_killwangen",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "loses Gleisende, Stück 197 px",
+   "x": 782.0,
+   "y": 646.6,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_killwangen:GGk:484:86",
+   "plan": "region_killwangen",
+   "regel": "GGk",
+   "art": "Gleis auf Gleis",
+   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
+   "x": 484.3,
+   "y": 86.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_killwangen:PT3:330:334",
+   "plan": "region_killwangen",
+   "regel": "PT3",
+   "art": "Portale",
+   "text": "Portal ohne OSM-Portalstelle",
+   "x": 330.1,
+   "y": 334.2,
+   "bahnhof": null
+  },
   {
    "schluessel": "region_ne:GS:3167:-3088",
    "plan": "region_ne",
@@ -207,6 +368,11 @@
   },
   {
    "sperre": "SP1",
+   "plan": "mob__montreux",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
@@ -217,8 +383,38 @@
   },
   {
    "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_killwangen",
+   "text": "G0 schlechter als veröffentlicht: GS 3→5, GG 18→36, GQ 0→2, GP 1→5, GW 1→2, GT 1→4"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_mob",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region_ne",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_szu",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_vereina",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GS 4→6, GG 9→16, GQ 0→2, GP 0→5, GW 0→2, GT 1→3, GE 0→2"
   },
   {
    "sperre": "SP1",
@@ -234,6 +430,21 @@
    "sperre": "SP2",
    "plan": "solothurn",
    "text": "G0 schlechter als veröffentlicht: GS 0→1"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "szu__zurich_giesshubel",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "vereina__klosters_platz",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "vereina__sagliains",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
    "sperre": "SP3",

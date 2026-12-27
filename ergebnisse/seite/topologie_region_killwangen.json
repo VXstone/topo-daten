@@ -1,13 +1,31 @@
 {
  "region": "region_killwangen",
  "plan": "region.svg",
- "weichen": 110,
+ "weichen": 211,
  "orte": {
-  "plan": 110
+  "plan": 201,
+  "strecke": 10
  },
  "offen": 0,
  "stellen": [],
  "register": [
+  {
+   "id": 25522428,
+   "lat": 47.4041754,
+   "lon": 8.2095447,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965087,
+    165513363,
+    165513365
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 15
+  },
   {
    "id": 25522432,
    "lat": 47.4212643,
@@ -21,8 +39,25 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 30
+  },
+  {
+   "id": 71035798,
+   "lat": 47.4832274,
+   "lon": 8.2162455,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797149,
+    114797157,
+    114797162
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 24
   },
   {
    "id": 76464546,
@@ -55,8 +90,108 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 5
+  },
+  {
+   "id": 251699043,
+   "lat": 47.4060175,
+   "lon": 8.2121659,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965086,
+    108965088,
+    108965091
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 30
+  },
+  {
+   "id": 251699045,
+   "lat": 47.4044873,
+   "lon": 8.2098875,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965075,
+    108965087,
+    108965090
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 22
+  },
+  {
+   "id": 251699046,
+   "lat": 47.4093265,
+   "lon": 8.2175901,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    104530607,
+    108961540,
+    108961567
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
+   "abstand_strecke_m": 33
+  },
+  {
+   "id": 254126722,
+   "lat": 47.4110199,
+   "lon": 8.2202293,
+   "orte": [
+    "strecke:Othmarsingen–Brunegg"
+   ],
+   "gleise": [
+    108962099,
+    108962103,
+    108962109
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Brunegg",
+   "_si": 21,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 254126794,
+   "lat": 47.439167,
+   "lon": 8.2167773,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    45975831,
+    118117071
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 254126796,
+   "lat": 47.4414834,
+   "lon": 8.216182,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    45975831,
+    118117085
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
+   "abstand_strecke_m": 8
   },
   {
    "id": 290215501,
@@ -72,8 +207,92 @@
    ],
    "hauptgleis": true,
    "strecke": "Gruemet–Mellingen",
-   "_si": 17,
+   "_si": 29,
    "abstand_strecke_m": 0
+  },
+  {
+   "id": 319344740,
+   "lat": 47.4781602,
+   "lon": 8.2060016,
+   "orte": [
+    "strecke:Holderbank AG–Brugg"
+   ],
+   "gleise": [
+    27781204,
+    114813707,
+    114813711
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 319345462,
+   "lat": 47.4800537,
+   "lon": 8.2083644,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114798701,
+    114813699,
+    1371896707
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg West",
+   "_si": 10,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 319345493,
+   "lat": 47.4786032,
+   "lon": 8.2068078,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    29037648,
+    114798701,
+    114813709
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 22
+  },
+  {
+   "id": 387614735,
+   "lat": 47.4139562,
+   "lon": 8.1616828,
+   "orte": [
+    "plan:wildegg"
+   ],
+   "gleise": [
+    199006548,
+    199007770
+   ],
+   "hauptgleis": true,
+   "strecke": "Wildegg–Abgang 640",
+   "_si": 24,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 631818915,
+   "lat": 47.3920473,
+   "lon": 8.2041656,
+   "orte": [
+    "strecke:Hendschiken–Gexi"
+   ],
+   "gleise": [
+    165513348,
+    165513375,
+    165513378
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Gexi",
+   "_si": 25,
+   "abstand_strecke_m": 12
   },
   {
    "id": 665098350,
@@ -89,7 +308,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 1
   },
   {
@@ -106,7 +325,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 4
   },
   {
@@ -128,6 +347,193 @@
    "abstand_strecke_m": 0
   },
   {
+   "id": 966015350,
+   "lat": 47.3929765,
+   "lon": 8.1957586,
+   "orte": [
+    "plan:gexi"
+   ],
+   "gleise": [
+    104367811,
+    104367813,
+    108980105
+   ],
+   "hauptgleis": true,
+   "strecke": "Gexi–Abgang 650",
+   "_si": 30,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 966015748,
+   "lat": 47.3871972,
+   "lon": 8.2101727,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513353,
+    165513354,
+    165513379
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Abgang 653",
+   "_si": 26,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 966025068,
+   "lat": 47.4063609,
+   "lon": 8.2124849,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    83027494,
+    108965092,
+    108965094
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 37
+  },
+  {
+   "id": 966025069,
+   "lat": 47.4105517,
+   "lon": 8.2194386,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108961518,
+    108962097,
+    108962108
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Brunegg",
+   "_si": 21,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 966025076,
+   "lat": 47.4097819,
+   "lon": 8.218562,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108961540,
+    456833912,
+    1254890329
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 966025079,
+   "lat": 47.4032593,
+   "lon": 8.208672,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    83027493,
+    165513365,
+    396274976
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 966025082,
+   "lat": 47.4056356,
+   "lon": 8.2114597,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    83027494,
+    104530627,
+    108965083
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 28
+  },
+  {
+   "id": 966025083,
+   "lat": 47.40528,
+   "lon": 8.2108978,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965079,
+    108965083,
+    108965091
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 27
+  },
+  {
+   "id": 966025087,
+   "lat": 47.3931676,
+   "lon": 8.1973443,
+   "orte": [
+    "plan:gexi"
+   ],
+   "gleise": [
+    104367813,
+    118036583,
+    165513348
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 966025098,
+   "lat": 47.403874,
+   "lon": 8.2091133,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965096,
+    137009751,
+    198758336
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 968809169,
+   "lat": 47.3925298,
+   "lon": 8.1926333,
+   "orte": [
+    "plan:gexi"
+   ],
+   "gleise": [
+    30434741,
+    83266647,
+    165513377
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Gexi",
+   "_si": 25,
+   "abstand_strecke_m": 0
+  },
+  {
    "id": 968829296,
    "lat": 47.4375102,
    "lon": 8.333145,
@@ -141,7 +547,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mellingen Heitersberg–Langacher",
-   "_si": 15,
+   "_si": 27,
    "abstand_strecke_m": 0
   },
   {
@@ -158,7 +564,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Langacher",
-   "_si": 6,
+   "_si": 11,
    "abstand_strecke_m": 0
   },
   {
@@ -175,7 +581,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 23
   },
   {
@@ -192,7 +598,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 7
   },
   {
@@ -209,7 +615,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Langacher",
-   "_si": 6,
+   "_si": 11,
    "abstand_strecke_m": 0
   },
   {
@@ -226,8 +632,41 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 6
+  },
+  {
+   "id": 1078952313,
+   "lat": 47.4194817,
+   "lon": 8.1667274,
+   "orte": [
+    "plan:wildegg"
+   ],
+   "gleise": [
+    93081049,
+    114309322,
+    137309369
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Wildegg",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1078952456,
+   "lat": 47.4195402,
+   "lon": 8.1667842,
+   "orte": [
+    "plan:wildegg"
+   ],
+   "gleise": [
+    137309369,
+    199004826
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Wildegg",
+   "_si": 4,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1166341659,
@@ -243,7 +682,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 0
   },
   {
@@ -260,7 +699,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 1
   },
   {
@@ -276,9 +715,9 @@
     384379569
    ],
    "hauptgleis": true,
-   "strecke": "Turgi–Abgang 710",
-   "_si": 13,
-   "abstand_strecke_m": 0
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 30
   },
   {
    "id": 1166341745,
@@ -294,7 +733,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 2
   },
   {
@@ -311,7 +750,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 3
   },
   {
@@ -326,9 +765,9 @@
     199586865
    ],
    "hauptgleis": true,
-   "strecke": "Turgi–Abgang 710",
-   "_si": 13,
-   "abstand_strecke_m": 13
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 32
   },
   {
    "id": 1166341764,
@@ -343,7 +782,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Turgi–Abgang 702",
-   "_si": 12,
+   "_si": 22,
    "abstand_strecke_m": 6
   },
   {
@@ -359,9 +798,9 @@
     114706196
    ],
    "hauptgleis": true,
-   "strecke": "Turgi–Abgang 710",
-   "_si": 13,
-   "abstand_strecke_m": 10
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1166341945,
@@ -377,7 +816,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 4
   },
   {
@@ -394,7 +833,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 4
   },
   {
@@ -411,7 +850,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 0
   },
   {
@@ -427,9 +866,9 @@
     384379569
    ],
    "hauptgleis": true,
-   "strecke": "Turgi–Abgang 710",
-   "_si": 13,
-   "abstand_strecke_m": 2
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 31
   },
   {
    "id": 1166342076,
@@ -444,7 +883,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 7
   },
   {
@@ -461,7 +900,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 6
   },
   {
@@ -478,7 +917,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Turgi–Abgang 702",
-   "_si": 12,
+   "_si": 22,
    "abstand_strecke_m": 4
   },
   {
@@ -495,8 +934,208 @@
    ],
    "hauptgleis": true,
    "strecke": "Turgi–Abgang 702",
-   "_si": 12,
+   "_si": 22,
    "abstand_strecke_m": 0
+  },
+  {
+   "id": 1203841549,
+   "lat": 47.4202037,
+   "lon": 8.1674791,
+   "orte": [
+    "plan:wildegg"
+   ],
+   "gleise": [
+    114309293,
+    199004826
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Wildegg",
+   "_si": 4,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1203841614,
+   "lat": 47.4147716,
+   "lon": 8.1623741,
+   "orte": [
+    "plan:wildegg"
+   ],
+   "gleise": [
+    104340184,
+    199007774
+   ],
+   "hauptgleis": true,
+   "strecke": "Wildegg–Abgang 640",
+   "_si": 24,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1205912011,
+   "lat": 47.3913623,
+   "lon": 8.2052893,
+   "orte": [
+    "strecke:Hendschiken–Gexi"
+   ],
+   "gleise": [
+    165513370,
+    165513378,
+    165513386
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Gexi",
+   "_si": 25,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1205912056,
+   "lat": 47.3880712,
+   "lon": 8.2091262,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513350,
+    165513361,
+    165513374
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Abgang 653",
+   "_si": 26,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 1205912077,
+   "lat": 47.3861472,
+   "lon": 8.2113545,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513353,
+    165513380
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Abgang 653",
+   "_si": 26,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1205912098,
+   "lat": 47.3909571,
+   "lon": 8.2057796,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    104524089,
+    165513370,
+    456816377
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1205912147,
+   "lat": 47.389816,
+   "lon": 8.2070322,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513355,
+    165513375,
+    456816378
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Gexi",
+   "_si": 25,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 1205912170,
+   "lat": 47.3871485,
+   "lon": 8.2101672,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513361,
+    165513380,
+    456816378
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Abgang 653",
+   "_si": 26,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1206065197,
+   "lat": 47.4058781,
+   "lon": 8.212059,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108961534,
+    108965077,
+    108965099
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 1206065416,
+   "lat": 47.408682,
+   "lon": 8.2163559,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108961548,
+    108961560,
+    456833912
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Brunegg",
+   "_si": 21,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 1206065772,
+   "lat": 47.4080629,
+   "lon": 8.2156282,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108961527,
+    108961571
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
+   "abstand_strecke_m": 22
+  },
+  {
+   "id": 1206066341,
+   "lat": 47.4051788,
+   "lon": 8.2107439,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965074,
+    108965079,
+    108965090
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 26
   },
   {
    "id": 1206066359,
@@ -511,9 +1150,77 @@
     1245194573
    ],
    "hauptgleis": true,
-   "strecke": "Mägenwil–Abgang 650",
-   "_si": 11,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
    "abstand_strecke_m": 11
+  },
+  {
+   "id": 1206066504,
+   "lat": 47.4081921,
+   "lon": 8.215829,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    104367806,
+    104530607,
+    108961571
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 1206066658,
+   "lat": 47.4117808,
+   "lon": 8.2213115,
+   "orte": [
+    "strecke:Othmarsingen–Brunegg"
+   ],
+   "gleise": [
+    108962101,
+    108962105,
+    108962109
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Brunegg",
+   "_si": 21,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1206066671,
+   "lat": 47.4047512,
+   "lon": 8.2101383,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965074,
+    108965084,
+    165513384
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 21
+  },
+  {
+   "id": 1206067362,
+   "lat": 47.4064079,
+   "lon": 8.2125572,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    24512635,
+    108965078,
+    108965094
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 37
   },
   {
    "id": 1207495570,
@@ -529,7 +1236,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 9
   },
   {
@@ -546,7 +1253,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 5
   },
   {
@@ -563,7 +1270,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 26
   },
   {
@@ -580,7 +1287,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 8
   },
   {
@@ -597,7 +1304,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Langacher",
-   "_si": 6,
+   "_si": 11,
    "abstand_strecke_m": 0
   },
   {
@@ -614,7 +1321,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mellingen Heitersberg–Langacher",
-   "_si": 15,
+   "_si": 27,
    "abstand_strecke_m": 4
   },
   {
@@ -631,7 +1338,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 13
   },
   {
@@ -648,7 +1355,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 6
   },
   {
@@ -665,7 +1372,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 10
   },
   {
@@ -682,7 +1389,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 6
   },
   {
@@ -699,7 +1406,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 0
   },
   {
@@ -716,7 +1423,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 13
   },
   {
@@ -733,7 +1440,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 27
   },
   {
@@ -750,7 +1457,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 4
   },
   {
@@ -767,7 +1474,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 9
   },
   {
@@ -784,7 +1491,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 13
   },
   {
@@ -801,7 +1508,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 11
   },
   {
@@ -817,7 +1524,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 12
   },
   {
@@ -834,7 +1541,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Langacher",
-   "_si": 6,
+   "_si": 11,
    "abstand_strecke_m": 23
   },
   {
@@ -851,7 +1558,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 9
   },
   {
@@ -868,7 +1575,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 6
   },
   {
@@ -884,8 +1591,8 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
-   "abstand_strecke_m": 6
+   "_si": 13,
+   "abstand_strecke_m": 7
   },
   {
    "id": 1219183256,
@@ -901,7 +1608,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 5
   },
   {
@@ -918,7 +1625,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 6
   },
   {
@@ -934,7 +1641,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 12
   },
   {
@@ -951,7 +1658,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Abgang 710",
-   "_si": 7,
+   "_si": 12,
    "abstand_strecke_m": 0
   },
   {
@@ -967,8 +1674,8 @@
     1245079836
    ],
    "hauptgleis": true,
-   "strecke": "Mägenwil–Abgang 650",
-   "_si": 11,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
    "abstand_strecke_m": 5
   },
   {
@@ -985,7 +1692,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 0
   },
   {
@@ -1002,7 +1709,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 67
   },
   {
@@ -1019,8 +1726,8 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden Oberstadt–Mellingen",
-   "_si": 18,
-   "abstand_strecke_m": 4
+   "_si": 33,
+   "abstand_strecke_m": 3
   },
   {
    "id": 1231019670,
@@ -1036,7 +1743,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Gruemet–Mellingen",
-   "_si": 17,
+   "_si": 29,
    "abstand_strecke_m": 0
   },
   {
@@ -1053,7 +1760,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 0
   },
   {
@@ -1069,8 +1776,8 @@
     1245194575
    ],
    "hauptgleis": true,
-   "strecke": "Mägenwil–Abgang 650",
-   "_si": 11,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
    "abstand_strecke_m": 0
   },
   {
@@ -1087,7 +1794,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 60
   },
   {
@@ -1104,8 +1811,127 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 5
+  },
+  {
+   "id": 1248839687,
+   "lat": 47.4066458,
+   "lon": 8.2133373,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108961534,
+    108961568,
+    108961571
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 21
+  },
+  {
+   "id": 1248843114,
+   "lat": 47.410954,
+   "lon": 8.220122,
+   "orte": [
+    "strecke:Othmarsingen–Brunegg"
+   ],
+   "gleise": [
+    108962103,
+    108962107,
+    108962108
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Brunegg",
+   "_si": 21,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1248843115,
+   "lat": 47.4100841,
+   "lon": 8.2187442,
+   "orte": [
+    "strecke:Othmarsingen–Brunegg"
+   ],
+   "gleise": [
+    108961548,
+    108962101,
+    108962107
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Brunegg",
+   "_si": 21,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1248868930,
+   "lat": 47.4040377,
+   "lon": 8.2092695,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965084,
+    108965092,
+    108965096
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Hendschiken",
+   "_si": 20,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1248868941,
+   "lat": 47.403722,
+   "lon": 8.2091107,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    45975808,
+    165513363,
+    165513368
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1248868964,
+   "lat": 47.4028216,
+   "lon": 8.2085029,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965081,
+    165513368,
+    396274977
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1248868966,
+   "lat": 47.4051019,
+   "lon": 8.2107178,
+   "orte": [
+    "plan:othmarsingen"
+   ],
+   "gleise": [
+    108965075,
+    108965077,
+    108965088
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Gexi",
+   "_si": 19,
+   "abstand_strecke_m": 30
   },
   {
    "id": 1295891113,
@@ -1224,7 +2050,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Wettingen–Baden Oberstadt",
-   "_si": 14,
+   "_si": 23,
    "abstand_strecke_m": 0
   },
   {
@@ -1241,7 +2067,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 4
   },
   {
@@ -1257,7 +2083,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 4
   },
   {
@@ -1274,7 +2100,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 1
   },
   {
@@ -1291,7 +2117,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 0
   },
   {
@@ -1308,7 +2134,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 4
   },
   {
@@ -1326,7 +2152,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 0
   },
   {
@@ -1343,7 +2169,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 0
   },
   {
@@ -1360,7 +2186,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 1
   },
   {
@@ -1377,7 +2203,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 3
   },
   {
@@ -1394,7 +2220,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 4
   },
   {
@@ -1411,7 +2237,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 69
   },
   {
@@ -1428,8 +2254,8 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
-   "abstand_strecke_m": 3
+   "_si": 6,
+   "abstand_strecke_m": 2
   },
   {
    "id": 1298342333,
@@ -1445,7 +2271,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 45
   },
   {
@@ -1462,7 +2288,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 0
   },
   {
@@ -1478,7 +2304,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 76
   },
   {
@@ -1495,7 +2321,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 73
   },
   {
@@ -1512,7 +2338,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Turgi",
-   "_si": 5,
+   "_si": 7,
    "abstand_strecke_m": 48
   },
   {
@@ -1528,9 +2354,26 @@
     199586865
    ],
    "hauptgleis": true,
-   "strecke": "Turgi–Abgang 710",
-   "_si": 13,
-   "abstand_strecke_m": 7
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1299453046,
+   "lat": 47.4832709,
+   "lon": 8.2162387,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797151,
+    114797163,
+    114798703
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 29
   },
   {
    "id": 1299453055,
@@ -1545,9 +2388,468 @@
     384379568
    ],
    "hauptgleis": true,
-   "strecke": "Turgi–Abgang 710",
-   "_si": 13,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299453060,
+   "lat": 47.4832059,
+   "lon": 8.2144887,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    29037653,
+    114798700,
+    198958685
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 73
+  },
+  {
+   "id": 1299453066,
+   "lat": 47.4830774,
+   "lon": 8.2136594,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797153,
+    114807476,
+    114807510
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 85
+  },
+  {
+   "id": 1299453069,
+   "lat": 47.4832673,
+   "lon": 8.2172047,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797149,
+    114797161,
+    198996679
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299453079,
+   "lat": 47.4833948,
+   "lon": 8.2190576,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797151,
+    114797161,
+    198996678
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1299453085,
+   "lat": 47.4830848,
+   "lon": 8.2138506,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797153,
+    114797155,
+    114797160
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 80
+  },
+  {
+   "id": 1299453088,
+   "lat": 47.4831583,
+   "lon": 8.2146261,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797160,
+    114797162,
+    114807491
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 65
+  },
+  {
+   "id": 1299562651,
+   "lat": 47.4793386,
+   "lon": 8.2080692,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114807494,
+    114807529,
+    114813706
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg Süd",
+   "_si": 9,
+   "abstand_strecke_m": 51
+  },
+  {
+   "id": 1299562715,
+   "lat": 47.4793571,
+   "lon": 8.2080901,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114807494,
+    114807512,
+    1371896706
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg Süd",
+   "_si": 9,
+   "abstand_strecke_m": 51
+  },
+  {
+   "id": 1299563091,
+   "lat": 47.4787828,
+   "lon": 8.2072149,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114807489,
+    114807529,
+    114813704
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 35
+  },
+  {
+   "id": 1299593173,
+   "lat": 47.471452,
+   "lon": 8.2085095,
+   "orte": [
+    "plan:brugg_sud"
+   ],
+   "gleise": [
+    114813697,
+    114813700,
+    114815020
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg Süd",
+   "_si": 9,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1299593203,
+   "lat": 47.471992,
+   "lon": 8.2080884,
+   "orte": [
+    "plan:brugg_sud"
+   ],
+   "gleise": [
+    114813694,
+    114813700,
+    114815025
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg Süd–Brugg West",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299593234,
+   "lat": 47.4785602,
+   "lon": 8.2068187,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114813690,
+    114813701,
+    114813705
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 25
+  },
+  {
+   "id": 1299593250,
+   "lat": 47.4777946,
+   "lon": 8.2057016,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114813694,
+    114813698,
+    114813706
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg Süd",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299593263,
+   "lat": 47.4703527,
+   "lon": 8.2090878,
+   "orte": [
+    "plan:brugg_sud"
+   ],
+   "gleise": [
+    114813718,
+    114815041,
+    198798225
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brugg Süd",
+   "_si": 15,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299593276,
+   "lat": 47.47792,
+   "lon": 8.204603,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114813714,
+    997754265,
+    997754266
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg West",
+   "_si": 10,
    "abstand_strecke_m": 4
+  },
+  {
+   "id": 1299593283,
+   "lat": 47.4776091,
+   "lon": 8.2050853,
+   "orte": [
+    "strecke:Holderbank AG–Brugg"
+   ],
+   "gleise": [
+    114813705,
+    114813707,
+    114813715
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1299593295,
+   "lat": 47.4713486,
+   "lon": 8.208583,
+   "orte": [
+    "plan:brugg_sud"
+   ],
+   "gleise": [
+    114813692,
+    114813697,
+    114813718
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg Süd",
+   "_si": 9,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1299593309,
+   "lat": 47.4787474,
+   "lon": 8.2071544,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114813690,
+    114813703,
+    114813704
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 34
+  },
+  {
+   "id": 1299636079,
+   "lat": 47.4803245,
+   "lon": 8.1988334,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815026,
+    114815028,
+    114815034
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg Süd–Brugg West",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299636098,
+   "lat": 47.4823347,
+   "lon": 8.1970709,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815031,
+    114815039,
+    114815040
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg West–Abgang 700",
+   "_si": 32,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 1299636121,
+   "lat": 47.4815545,
+   "lon": 8.1977442,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815019,
+    114815029,
+    114815040
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg West–Abgang 700",
+   "_si": 32,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1299636132,
+   "lat": 47.4816049,
+   "lon": 8.1977694,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815027,
+    114815031,
+    114815032
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg West–Abgang 700",
+   "_si": 32,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299636147,
+   "lat": 47.4787057,
+   "lon": 8.2002686,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815029,
+    114815037,
+    114815042
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg Süd–Brugg West",
+   "_si": 31,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1299636157,
+   "lat": 47.4796477,
+   "lon": 8.1993782,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815023,
+    114815026,
+    114815042
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg Süd–Brugg West",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299636163,
+   "lat": 47.4815389,
+   "lon": 8.1978288,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815021,
+    114815032,
+    114815035
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Brugg West",
+   "_si": 10,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1299636228,
+   "lat": 47.4723508,
+   "lon": 8.2076997,
+   "orte": [
+    "plan:brugg_sud"
+   ],
+   "gleise": [
+    114815020,
+    114815038,
+    114815041
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg Süd–Brugg West",
+   "_si": 31,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1299636271,
+   "lat": 47.4805361,
+   "lon": 8.1986588,
+   "orte": [
+    "plan:brugg_west"
+   ],
+   "gleise": [
+    114815019,
+    114815028,
+    114815035
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg West–Abgang 700",
+   "_si": 32,
+   "abstand_strecke_m": 1
   },
   {
    "id": 1314373385,
@@ -1563,8 +2865,89 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 3
+  },
+  {
+   "id": 1329125076,
+   "lat": 47.4382984,
+   "lon": 8.2170603,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    114813692,
+    118117071
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1329125091,
+   "lat": 47.4413453,
+   "lon": 8.216221,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    45975831,
+    118117062
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 1329125111,
+   "lat": 47.4422974,
+   "lon": 8.2160349,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    114813692,
+    118117085
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 1329125173,
+   "lat": 47.4496875,
+   "lon": 8.2140867,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    45975831,
+    118117047,
+    198798225
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brugg Süd",
+   "_si": 15,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1329125195,
+   "lat": 47.4506767,
+   "lon": 8.2138884,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    114813692,
+    198798235
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brugg Süd",
+   "_si": 15,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1496261408,
@@ -1579,8 +2962,109 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 2
+  },
+  {
+   "id": 1770521917,
+   "lat": 47.385313,
+   "lon": 8.2125773,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    104524077,
+    165513371,
+    165513379
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Abgang 653",
+   "_si": 26,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1770521918,
+   "lat": 47.3859961,
+   "lon": 8.2115507,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    113317582,
+    165513371,
+    165513380
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Abgang 653",
+   "_si": 26,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1770521920,
+   "lat": 47.387227,
+   "lon": 8.2101391,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513350,
+    165513354,
+    456816376
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Abgang 653",
+   "_si": 26,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1770522021,
+   "lat": 47.3901239,
+   "lon": 8.2066608,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513375,
+    165513387
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Gexi",
+   "_si": 25,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1770522048,
+   "lat": 47.3905346,
+   "lon": 8.2062635,
+   "orte": [
+    "plan:hendschiken"
+   ],
+   "gleise": [
+    165513355,
+    165513374,
+    456816377
+   ],
+   "hauptgleis": true,
+   "strecke": "Hendschiken–Gexi",
+   "_si": 25,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 2088531880,
+   "lat": 47.4102421,
+   "lon": 8.2198356,
+   "orte": [
+    "strecke:Mägenwil–Othmarsingen"
+   ],
+   "gleise": [
+    104530654,
+    456833911,
+    1254890329
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
+   "abstand_strecke_m": 0
   },
   {
    "id": 2088709290,
@@ -1595,7 +3079,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden Oberstadt–Mellingen",
-   "_si": 18,
+   "_si": 33,
    "abstand_strecke_m": 5
   },
   {
@@ -1612,8 +3096,121 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden Oberstadt–Mellingen",
-   "_si": 18,
+   "_si": 33,
    "abstand_strecke_m": 0
+  },
+  {
+   "id": 2088870949,
+   "lat": 47.4392793,
+   "lon": 8.216749,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    45975831,
+    198798237
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2088870996,
+   "lat": 47.4498008,
+   "lon": 8.2140569,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    198798225,
+    198798235
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brugg Süd",
+   "_si": 15,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2088871004,
+   "lat": 47.4511274,
+   "lon": 8.2137677,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    114813692,
+    198798239
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brugg Süd",
+   "_si": 15,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2088935364,
+   "lat": 47.4424119,
+   "lon": 8.2160044,
+   "orte": [
+    "plan:lupfig"
+   ],
+   "gleise": [
+    114813692,
+    198806340
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
+   "abstand_strecke_m": 16
+  },
+  {
+   "id": 2090221743,
+   "lat": 47.4832102,
+   "lon": 8.2147571,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114797157,
+    114797163,
+    198958685
+   ],
+   "hauptgleis": true,
+   "strecke": "Brugg–Turgi",
+   "_si": 8,
+   "abstand_strecke_m": 66
+  },
+  {
+   "id": 2090704454,
+   "lat": 47.4147093,
+   "lon": 8.162316,
+   "orte": [
+    "plan:wildegg"
+   ],
+   "gleise": [
+    199006548,
+    199007774
+   ],
+   "hauptgleis": true,
+   "strecke": "Wildegg–Abgang 640",
+   "_si": 24,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2090704459,
+   "lat": 47.4151962,
+   "lon": 8.1628334,
+   "orte": [
+    "plan:wildegg"
+   ],
+   "gleise": [
+    199006546,
+    199007770
+   ],
+   "hauptgleis": true,
+   "strecke": "Wildegg–Abgang 640",
+   "_si": 24,
+   "abstand_strecke_m": 3
   },
   {
    "id": 2095829274,
@@ -1628,7 +3225,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Turgi–Abgang 702",
-   "_si": 12,
+   "_si": 22,
    "abstand_strecke_m": 256
   },
   {
@@ -1645,7 +3242,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden–Wettingen",
-   "_si": 4,
+   "_si": 6,
    "abstand_strecke_m": 2
   },
   {
@@ -1662,7 +3259,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 33
   },
   {
@@ -1679,7 +3276,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 35
   },
   {
@@ -1728,8 +3325,25 @@
    ],
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
-   "_si": 8,
+   "_si": 13,
    "abstand_strecke_m": 39
+  },
+  {
+   "id": 4530665949,
+   "lat": 47.4106523,
+   "lon": 8.2213818,
+   "orte": [
+    "strecke:Mägenwil–Othmarsingen"
+   ],
+   "gleise": [
+    104367806,
+    456833911,
+    1254890328
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
+   "abstand_strecke_m": 4
   },
   {
    "id": 8130175342,
@@ -1744,8 +3358,8 @@
     1245079837
    ],
    "hauptgleis": true,
-   "strecke": "Mägenwil–Abgang 646",
-   "_si": 10,
+   "strecke": "Mägenwil–Brunegg",
+   "_si": 18,
    "abstand_strecke_m": 0
   },
   {
@@ -1761,8 +3375,25 @@
     873089065
    ],
    "hauptgleis": true,
-   "strecke": "Mägenwil–Abgang 646",
-   "_si": 10,
+   "strecke": "Mägenwil–Brunegg",
+   "_si": 18,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8130175345,
+   "lat": 47.4203979,
+   "lon": 8.2216467,
+   "orte": [
+    "plan:brunegg"
+   ],
+   "gleise": [
+    1245065583,
+    1246005878,
+    1465730528
+   ],
+   "hauptgleis": true,
+   "strecke": "Mägenwil–Brunegg",
+   "_si": 18,
    "abstand_strecke_m": 0
   },
   {
@@ -1778,8 +3409,8 @@
     1246003648
    ],
    "hauptgleis": true,
-   "strecke": "Mägenwil–Abgang 650",
-   "_si": 11,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
    "abstand_strecke_m": 4
   },
   {
@@ -1795,8 +3426,74 @@
     1246003649
    ],
    "hauptgleis": true,
-   "strecke": "Mägenwil–Abgang 650",
-   "_si": 11,
+   "strecke": "Mägenwil–Othmarsingen",
+   "_si": 17,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 11265569186,
+   "lat": 47.4784238,
+   "lon": 8.2064803,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    27781204,
+    1215876508
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 11265569189,
+   "lat": 47.478527,
+   "lon": 8.2066692,
+   "orte": [
+    "plan:brugg"
+   ],
+   "gleise": [
+    114813710,
+    1215876509
+   ],
+   "hauptgleis": true,
+   "strecke": "Holderbank AG–Brugg",
+   "_si": 5,
+   "abstand_strecke_m": 18
+  },
+  {
+   "id": 11574572477,
+   "lat": 47.4217019,
+   "lon": 8.2212615,
+   "orte": [
+    "plan:brunegg"
+   ],
+   "gleise": [
+    1245065584,
+    1246005877,
+    1246005879
+   ],
+   "hauptgleis": true,
+   "strecke": "Othmarsingen–Brunegg",
+   "_si": 21,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 11574572478,
+   "lat": 47.4206648,
+   "lon": 8.221578,
+   "orte": [
+    "plan:brunegg"
+   ],
+   "gleise": [
+    1245065583,
+    1245065584,
+    1246005876
+   ],
+   "hauptgleis": true,
+   "strecke": "Lupfig–Brunegg",
+   "_si": 14,
    "abstand_strecke_m": 0
   },
   {
@@ -1813,7 +3510,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 47
   },
   {
@@ -1830,7 +3527,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 28
   },
   {
@@ -1847,7 +3544,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Mägenwil–Gruemet",
-   "_si": 9,
+   "_si": 16,
    "abstand_strecke_m": 0
   },
   {
@@ -1863,7 +3560,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Baden Oberstadt–Mellingen",
-   "_si": 18,
+   "_si": 33,
    "abstand_strecke_m": 0
   }
  ]

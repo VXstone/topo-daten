@@ -1,6 +1,6 @@
 # Mass «Doppelspur-Abstand» (REGELN 1.4) – HD
 
-91 Befunde in 17 von 223 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
+111 Befunde in 22 von 272 Plänen (Doppelspur nicht auf benachbarten Ebenen, ohne Perron dazwischen). Nur Messung, keine Sperre.
 
 - **aarau** (19)
   - HD Doppelspur 33789989/109103532 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (314 m parallel)
@@ -44,14 +44,35 @@
   - HD Doppelspur 42761846/42761850 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (55 m parallel)
 - **killwangen__baden** (1)
   - HDz Doppelspur 114662116/114662117 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (48 m parallel), Gleis dazwischen [172564202]
+- **killwangen__brugg** (7)
+  - HD Doppelspur 29037648/114807489 (640): 2 Ebenen auseinander statt 1, kein Perron dazwischen (129 m parallel)
+  - HD Doppelspur 114797149/114797151 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (72 m parallel)
+  - HDz Doppelspur 114797157/114798703 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (112 m parallel), Gleis dazwischen [114797163]
+  - HD Doppelspur 114798700/114807491 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (229 m parallel)
+  - HD Doppelspur 114798796/114807491 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (73 m parallel)
+  - HD Doppelspur 114798796/114807526 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (204 m parallel)
+  - HD Doppelspur 1371896704/1371896705 (640): 2 Ebenen auseinander statt 1, kein Perron dazwischen (155 m parallel)
+- **killwangen__brugg_west** (3)
+  - HDz Doppelspur 114815019/114815021 (700): 2 Ebenen auseinander statt 1, kein Perron dazwischen (127 m parallel), Gleis dazwischen [114815035]
+  - HD Doppelspur 114815021/114815034 (700): 2 Ebenen auseinander statt 1, kein Perron dazwischen (257 m parallel)
+  - HDz Doppelspur 114815029/114815035 (648): 3 Ebenen auseinander statt 1, kein Perron dazwischen (128 m parallel), Gleis dazwischen [114815019]
+- **killwangen__hendschiken** (4)
+  - HD Doppelspur 165513350/456816378 (653): 3 Ebenen auseinander statt 1, kein Perron dazwischen (128 m parallel)
+  - HDz Doppelspur 165513361/456816376 (647): 2 Ebenen auseinander statt 1, kein Perron dazwischen (124 m parallel), Gleis dazwischen [165513350]
+  - HD Doppelspur 165513361/456816378 (653): 2 Ebenen auseinander statt 1, kein Perron dazwischen (46 m parallel)
+  - HD Doppelspur 165513375/456816377 (653): 3 Ebenen auseinander statt 1, kein Perron dazwischen (62 m parallel)
 - **killwangen__killwangen_spreitenbach** (4)
   - HDz Doppelspur 104855332/105877219 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (55 m parallel), Gleis dazwischen [105877214, 109246278]
   - HDz Doppelspur 105880304/105889530 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (87 m parallel), Gleis dazwischen [105889533]
   - HDz Doppelspur 105889533/105913893 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (147 m parallel), Gleis dazwischen [105889530]
   - HD Doppelspur 109246278/355535254 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (60 m parallel)
+- **killwangen__lupfig** (3)
+  - HD Doppelspur 45975831/114813692 (647): 2 Ebenen auseinander statt 1, kein Perron dazwischen (103 m parallel)
+  - HD Doppelspur 45975831/114813692 (647): 2 Ebenen auseinander statt 1, kein Perron dazwischen (242 m parallel)
+  - HDz Doppelspur 45975831/114813692 (647): 2 Ebenen auseinander statt 1, kein Perron dazwischen (96 m parallel), Gleis dazwischen [118117085]
 - **killwangen__turgi** (3)
   - HDz Doppelspur 100968387/114704205 (710): 3 Ebenen auseinander statt 1, kein Perron dazwischen (56 m parallel), Gleis dazwischen [114706198, 114706199]
-  - HD Doppelspur 100968387/114706191 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (90 m parallel)
+  - HDz Doppelspur 100968387/114706191 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (90 m parallel), Gleis dazwischen [100968383]
   - HD Doppelspur 100968387/114706199 (710): 2 Ebenen auseinander statt 1, kein Perron dazwischen (134 m parallel)
 - **lenzburg** (3)
   - HD Doppelspur 45975809/165513369 (650): 2 Ebenen auseinander statt 1, kein Perron dazwischen (45 m parallel)
@@ -88,9 +109,13 @@
   - HDz Doppelspur 87369578/773830214 (450): 3 Ebenen auseinander statt 1, kein Perron dazwischen (146 m parallel), Gleis dazwischen [15416684, 139097783]
 - **solothurn** (1)
   - HDz Doppelspur 28708038/750266421 (410): 2 Ebenen auseinander statt 1, kein Perron dazwischen (69 m parallel), Gleis dazwischen [1534903296]
-- **vereina__samedan** (2)
-  - HD Doppelspur 472475823/1417542414 (940): 2 Ebenen auseinander statt 1, kein Perron dazwischen (117 m parallel)
-  - HD Doppelspur 769055514/1417542414 (940): 2 Ebenen auseinander statt 1, kein Perron dazwischen (140 m parallel)
+- **vereina__chur** (4)
+  - HD Doppelspur 214803606/219079752 (920): 6 Ebenen auseinander statt 1, kein Perron dazwischen (59 m parallel)
+  - HD Doppelspur 214803606/245036298 (920): 6 Ebenen auseinander statt 1, kein Perron dazwischen (199 m parallel)
+  - HD Doppelspur 245036257/1186972914 (920): 6 Ebenen auseinander statt 1, kein Perron dazwischen (70 m parallel)
+  - HD Doppelspur 1186972909/1186972916 (920): 6 Ebenen auseinander statt 1, kein Perron dazwischen (43 m parallel)
+- **vereina__domat_ems** (1)
+  - HDz Doppelspur 827835171/1472615468 (920): 2 Ebenen auseinander statt 1, kein Perron dazwischen (150 m parallel), Gleis dazwischen [219077108, 1473237937]
 - **yverdon_les_bains** (18)
   - HD Doppelspur 19825797/79749151 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (181 m parallel)
   - HD Doppelspur 19825797/1417591584 (210): 2 Ebenen auseinander statt 1, kein Perron dazwischen (126 m parallel)

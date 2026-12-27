@@ -30,13 +30,13 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | ✓ | fmlk | aarau | VB1, VD1 | 29.2 | Zwischengeraden |
 | · | foiy | solothurn |  | 556.3 | Gleis nicht mehr lang (Pfeil) |
-| · | fuyq | region_vereina |  | 536.9 | fettes Gleis endet an Perron/Autoverlad |
-| · | i06s | region_mob |  | 318.0 | Symbol Schiebebühne |
+| · | fuyq | region_vereina |  | 378.8 | fettes Gleis endet an Perron/Autoverlad |
+| · | i06s | region_mob |  | 314.3 | Symbol Schiebebühne |
 | · | j57v | region |  | 618.7 | Knubbel vom geraden Strang |
 | · | jbs1 | region |  | 71.7 | fehlen Weichen |
-| · | jxpf | region_vereina |  | 454.4 | S-Kurve Klosters |
+| · | jxpf | region_vereina |  | 609.1 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 90.1 | Zwischengerade? |
-| · | k4qi | region_mob |  | 153.3 | Stumpen? |
+| · | k4qi | region_mob |  | 166.7 | Stumpen? |
 | · | ldor | aarau |  | 84.1 | was ist das für ein Gleis |
 | · | ldwo | mob__zweisimmen |  | 71.8 | Versatz? |
 | · | lhm4 | aarau |  | 118.4 | Stummel richtige Seite? |
@@ -48,16 +48,16 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | q31m | mob__zweisimmen | MQ | 15.5 | Meterspur an 6/7 nicht angebunden |
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
 | ✓ | r9xv | aarau | VD1 | 11.1 | Stummel korrekt? |
-| · | rap4 | region_mob |  | 614.7 | Nebengleis nicht fett |
+| · | rap4 | region_mob |  | 623.7 | Nebengleis nicht fett |
 | ✓ | t6x0 | solothurn | MX | 11.5 | Kreuzung in OSM? |
 | ✓ | tnvp | konolfingen | MQ, MQK | 9.1 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 49.2 | DKW? |
 | ✓ | u13h | mob__zweisimmen | MQ | 19.2 | Stumpen Normalspur? |
 | · | uyue | solothurn |  | 45.2 | Perron auf Gleis, gerader Knubbel |
-| · | v2w8 | region_mob |  | 211.2 | Riesenabstand Schiebebühne |
+| · | v2w8 | region_mob |  | 225.0 | Riesenabstand Schiebebühne |
 | ✓ | vnyq | aarau | VB1, VD1 | 9.2 | Zwischengerade |
 | · | wvrp | mob__zweisimmen |  | 53.4 | kreuzt das andere oder biegt von DKW falsch ab |
-| · | wyu2 | region_mob |  | 235.5 | dieser Perron? |
+| · | wyu2 | region_mob |  | 248.9 | dieser Perron? |
 | · | xke0 | solothurn |  | 105.1 | Zwischengerade, doppelter Abstand |
 | · | z6f2 | konolfingen |  | 63.0 | DKW? |
 | · | zcz3 | solothurn |  | 232.5 | nicht verbunden |

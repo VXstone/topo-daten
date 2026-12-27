@@ -1,7 +1,7 @@
-# OSM-Verdacht (35) – Register 47 Bahnhöfe, 27 Pläne
+# OSM-Verdacht (38) – Register 47 Bahnhöfe, 27 Pläne
 
 - OB Betriebspunkt im Perimeter ohne Plan: 21
-- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 6
+- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 9
 - OG Gleise mit Perron SBB ≠ OSM: 5
 - OR Abkürzung atlas ≠ OSM railway:ref: 1
 - OK Keine OSM-Station gefunden: 1
@@ -18,7 +18,10 @@
 | OL | SO | Solothurn: Linie SBB 292 (km 0.0) nicht unter den OSM-Linien im Plan (410, 415, 421) |
 | OG | ZGH | Zürich Giesshübel: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 1/2 · OSM 1) |
 | OZ | filisur | Plan filisur: Gleis 207932133 endet offen an Knoten 2181854992 (r27b, 7.33 m neben Gleis 324022469) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
+| OZ | felsberg | Plan felsberg: Gleis 219079744 endet offen an Knoten 2282865874 (r27b, 3.91 m neben Gleis 219050206) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
+| OZ | rodels_realta | Plan rodels_realta: Gleis 220800627 endet offen an Knoten 2298902266 (r27b, 10.83 m neben Gleis 257114239) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | rossiniere | Plan rossiniere: Gleis 230610188 endet offen an Knoten 2390971342 (r27b, 4.61 m neben Gleis 96700327) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
+| OZ | untervaz_trimmis | Plan untervaz_trimmis: Gleis 244690544 endet offen an Knoten 2519803104 (r27b, 5.3 m neben Gleis 93480918) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | corcelles_nord | Plan corcelles_nord: Gleis 321270773 endet offen an Knoten 1975603051 (r27b, 11.85 m neben Gleis 186888753) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | chamby | Plan chamby: Gleis 532529613 endet offen an Knoten 361187530 (r27b, 6.52 m neben Gleis 97681168) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | bever | Plan bever: Gleis 1034269711 endet offen an Knoten 2183455650 (r27b, 4.21 m neben Gleis 31926030) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
