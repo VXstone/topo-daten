@@ -1,0 +1,36 @@
+# Vorübergehend (27.12.2026): Absturz von netz_lage.py für Neuchâtel auf AMD-Rechnern suchen. Schreibt nichts, wird vor main gelöscht.
+name: diagnose_ne
+on:
+  push:
+    branches: ["claude/project-thread-e3di6l"]
+    paths: [".github/workflows/diagnose_ne.yml"]
+permissions:
+  contents: read
+env:
+  OPENBLAS_NUM_THREADS: "1"
+  OMP_NUM_THREADS: "1"
+  MKL_NUM_THREADS: "1"
+  PYTHONHASHSEED: "0"
+  PYTHONFAULTHANDLER: "1"
+  PYTHONUNBUFFERED: "1"
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6] } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get install -y -q libcairo2 >/dev/null
+          pip install -q numpy scipy shapely svgpathtools cairosvg pillow networkx
+          lscpu | grep "Model name"
+      - run: OPENBLAS_CORETYPE=Haswell python3 spurplan/code/region_olten_lauf.py --konfig spurplan/werkstatt/ne/region_ne.json --bericht /tmp/region_ne.json > /tmp/lauf.txt 2>&1 || true
+      - run: |
+          lscpu | grep "Model name"; grep -n -A40 "ABBRUCH\|Fatal" /tmp/lauf.txt | head -120; free -m | head -2
+          cd /tmp/region_ne
+          for v in "OPENBLAS_CORETYPE=Haswell" "OPENBLAS_CORETYPE=ZEN" "OPENBLAS_CORETYPE=SANDYBRIDGE" "OPENBLAS_CORETYPE=Haswell NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"; do
+            echo "=== $v"; rc=0; env $v python3 netz_lage.py ne_region "Region Neuchâtel" _probe.svg > /tmp/p.txt 2>&1 || rc=$?
+            echo "rc $rc"; md5sum _probe.svg 2>/dev/null; [ $rc -ne 0 ] && tail -30 /tmp/p.txt; rm -f _probe.svg; done
+          true
