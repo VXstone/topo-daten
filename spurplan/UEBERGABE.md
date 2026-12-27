@@ -493,4 +493,4 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 ### 27.12.2026 – Anschlussgleise und Betriebspunkte klein angeschrieben (Auftrag Daniel 27.12. 20:12, kommt nach v257)
 - REGELN 4.17, `kleine_namen.py` (ändert nur Text, Gleise bleiben gleich). Quellen: `netz/betriebspunkte_klein.json` (aus atlas, neu mit `kleine_namen.py --liste`), `netz/anschlussgleise.json` (BAV-Liste Nov. 2022, jede Lage mit der Adresse bei swisstopo geprüft; nicht eindeutige Orte stehen in `_zweck`).
 - Falle: die BAV-Liste ist unvollständig. Ein einziger Eintrag beim Bahnhof heisst nicht, dass das gezeichnete Gleis dazu gehört (Davos: KMA statt Gredig).
-- Ligerz und Onnens-Bonvillars sind klein, weil atlas dort keinen Bahnhalt mehr führt.
+- Ligerz und Onnens-Bonvillars sind klein, weil atlas dort keinen Bahnhalt mehr führt (Daniel 27.12. 22:19: gut so). Halte ohne Weiche stehen seither gross wie Bahnhöfe (Pin hp4r, REGELN 4.17).

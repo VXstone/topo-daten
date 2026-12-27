@@ -128,6 +128,31 @@ def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None):
     return bester
 
 
+HALT = re.compile(r'<text x="([-\d.]+)" y="([-\d.]+)" font-size="12" font-weight="400" text-anchor="(\w+)" fill="([^"]*)">([^<]+)</text>')
+
+
+def _halte(svg):
+    """Halte ohne Weiche gleich gross wie Bahnhöfe (Daniel 27.12.2026, Valmont). Hat der grössere Name keinen Platz, rückt er
+    an die nächste freie Stelle; die Seite des Perrons bleibt, wie netz_lage sie gewählt hat."""
+    from shapely.geometry import box
+    from shapely.strtree import STRtree
+    from html import unescape
+    belegt = _lesen(HALT.sub("", svg))[0]; eng = []
+    def gross(m):
+        x, y, anker = float(m[1]), float(m[2]), m[3]; b = 0.6 * 16 * len(unescape(m[5])); baum = STRtree(belegt)
+        x0 = x - (b if anker == "end" else b / 2 if anker == "middle" else 0)
+        def flaeche(dx, dy, r): return box(x0 + dx - r, y + dy - 12.5 - r, x0 + dx + b + r, y + dy + 3.5 + r)
+        wege = sorted(((math.hypot(dx, dy), dx, dy) for dx in range(-60, 61, 3) for dy in range(-45, 46, 3)))
+        ziel = next(((dx, dy) for _, dx, dy in wege if not len(baum.query(flaeche(dx, dy, 2), predicate="intersects"))), None)
+        if ziel is None: eng.append(unescape(m[5])); ziel = (0, 0)
+        elif math.hypot(*ziel) > 15: print(f"  Halt {unescape(m[5])}: Name um {ziel[0]}/{ziel[1]} px verschoben")
+        belegt.append(flaeche(*ziel, 0))
+        return f'<text x="{x + ziel[0]:.1f}" y="{y + ziel[1]:.1f}" font-size="16" font-weight="700" text-anchor="{anker}" fill="{m[4]}">{m[5]}</text>'
+    svg = HALT.sub(gross, svg)
+    if eng: print(f"  Halte ohne freie Stelle: {', '.join(eng)}")
+    return svg
+
+
 def anschreiben(svg, osm, bp=None):
     from shapely.geometry import LineString, Point
     from shapely.strtree import STRtree
@@ -172,6 +197,7 @@ def anschreiben(svg, osm, bp=None):
         if art == "punkt" and min((dist((a, o), q) for q in orte), default=1e9) < NAH_M: continue
         if art == "feld" and min((dist((a, o), q) for q in orte), default=1e9) < 150: continue     # Däniken Cargo und Däniken RB: derselbe Ort
         da.add(w); orte.append((a, o)); offen.append((re.sub(r" \([^)]*\)$", "", n), (a, o), False))
+    svg = _halte(svg)
     belegt, weichen, wege = _lesen(svg); neu, fehlt = [], []
     # freie Strecke: dort hat die ID-Schicht keine Weichen, nur Gleise. Der Ort ist die Mitte des Spurwechsels oder Nebengleises.
     sw = {e["id"] for e in osm if e["type"] == "node" and (e.get("tags") or {}).get("railway") == "switch"}
