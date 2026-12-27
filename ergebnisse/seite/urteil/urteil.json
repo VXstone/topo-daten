@@ -1,0 +1,251 @@
+{
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 41 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 4; Sperre SP: 11 (SP1 bern, SP1 konolfingen, SP1 region, SP1 region_ne, SP1 rothrist, SP1 solothurn, SP2 bern, SP2 region, SP2 solothurn, SP3 olten, SP3 region)",
+ "seit": "832844b",
+ "geeicht": [
+  "GE",
+  "GGk",
+  "GGv",
+  "GS",
+  "HT7",
+  "HT8a",
+  "HT8b",
+  "HT8c",
+  "HT8d",
+  "Pin"
+ ],
+ "ungeeicht": [
+  "GG",
+  "HT1",
+  "HT2",
+  "HT3",
+  "HT4",
+  "HT5",
+  "HT6",
+  "HT9"
+ ],
+ "je_plan": {
+  "basel": {
+   "offen": 25,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "bern": {
+   "offen": 9,
+   "ungeeicht": 0,
+   "falsch": 3
+  },
+  "mob__montreux": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region_killwangen": {
+   "offen": 2,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "region_vereina": {
+   "offen": 2,
+   "ungeeicht": 3,
+   "falsch": 0
+  },
+  "region": {
+   "offen": 1,
+   "ungeeicht": 1,
+   "falsch": 1
+  },
+  "region_ne": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 1
+  }
+ },
+ "abgenommen": {},
+ "plan_geaendert": {
+  "bern": true,
+  "region": true,
+  "region_ne": true,
+  "aarau": false,
+  "basel": false,
+  "ins": false,
+  "kerzers": false,
+  "konolfingen": true,
+  "mob__chamby": false,
+  "mob__montbovon": false,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
+  "murten": false,
+  "neuchatel": false,
+  "olten": false,
+  "olten_hammer": false,
+  "region_killwangen": false,
+  "region_mob": false,
+  "region_szu": false,
+  "region_vereina": false,
+  "rothrist": true,
+  "solothurn": true,
+  "szu__zurich_giesshubel": false,
+  "thun": false,
+  "vereina__klosters_platz": false,
+  "vereina__sagliains": false,
+  "zofingen": false
+ },
+ "messlatte": [],
+ "neu_falsch": [
+  {
+   "schluessel": "bern:GS:714:182",
+   "plan": "bern",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 380132133 × 65596812 – kein gemeinsamer Knoten, gleiche Ebene",
+   "x": 713.6,
+   "y": 182.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT2:783:158",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 65596803/65596812 (in OSM erst über 90 m verbunden)",
+   "x": 782.6,
+   "y": 158.0,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "bern:HT2:777:158",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686625 × 380132133 (in OSM erst über 129 m verbunden)",
+   "x": 777.3,
+   "y": 157.6,
+   "bahnhof": "bern"
+  },
+  {
+   "schluessel": "region:HT5:5226:-242",
+   "plan": "region",
+   "regel": "HT5",
+   "art": "Fahrwege wie OSM",
+   "text": "Fahrweg falsch an Weiche 1015789716: im Plan führt Way 1419700023 auf Way 87351104 weiter, in OSM ist der Weichenanfang Way 109104547",
+   "x": 5226.0,
+   "y": -241.9,
+   "bahnhof": "rupperswil"
+  },
+  {
+   "schluessel": "region_ne:HT3:3181:-3200",
+   "plan": "region_ne",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 146658734 hängt im Plan an Weiche 1603626258, in OSM an 308685797",
+   "x": 3180.6,
+   "y": -3200.5,
+   "bahnhof": "biel_bienne"
+  }
+ ],
+ "neu_gemessen": [],
+ "neu_ungeeicht": [],
+ "neu_pins": [],
+ "behoben": [
+  {
+   "schluessel": "region_ne:GS:3167:-3088",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
+   "x": 3166.6,
+   "y": -3087.9,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:807:132",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 396181864 × 65596799 (in OSM erst über 96 m verbunden)",
+   "x": 806.7,
+   "y": 132.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "bern:HT2:824:206",
+   "plan": "bern",
+   "regel": "HT2",
+   "art": "Fahrwege wie OSM",
+   "text": "Einmündung ohne OSM-Verbindung: Way 64686676 × 739839091 (in OSM erst über 170 m verbunden)",
+   "x": 824.5,
+   "y": 206.0,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_ne:HT3:-5626:2805",
+   "plan": "region_ne",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 1190923020 hängt im Plan an Weiche 930922292, in OSM an 930922268",
+   "x": -5625.9,
+   "y": 2804.9,
+   "bahnhof": null
+  }
+ ],
+ "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "bern",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "bern",
+   "text": "G0 schlechter als veröffentlicht: GS 9→10"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "konolfingen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region",
+   "text": "G0 schlechter als veröffentlicht: GS 1→2, GG 15→16, GT 7→11"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_ne",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "rothrist",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "solothurn",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "solothurn",
+   "text": "G0 schlechter als veröffentlicht: GS 0→1"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "olten",
+   "text": "Handlinien gezeichnet 97→98"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "region",
+   "text": "Handlinien gezeichnet 101→105"
+  }
+ ],
+ "sp_freigegeben": [],
+ "tests_nicht_bestanden": []
+}

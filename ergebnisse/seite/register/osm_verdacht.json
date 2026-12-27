@@ -1,0 +1,234 @@
+[
+ {
+  "code": "OG",
+  "abk": "AA",
+  "text": "Aarau: Gleis mit Perron laut SBB 10 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/10 · OSM 0/1/2/3/4/5/6)"
+ },
+ {
+  "code": "OR",
+  "abk": "ATOR",
+  "text": "Aarau Torfeld: Abkürzung atlas ATOR ≠ OSM railway:ref AATO"
+ },
+ {
+  "code": "OG",
+  "abk": "BS",
+  "text": "Basel SBB: Gleis mit Perron laut SBB 17 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/7/8/9/10/11/12/14/15/16/17/18/19/20/30/31/33/35 · OSM 1/10/11/12/14/15/16/18/19/2/20/3/30/31/33/35/4/5/6/7/8/9)"
+ },
+ {
+  "code": "OG",
+  "abk": "KF",
+  "text": "Konolfingen: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 2/3/4/5/6 · OSM 1/3/4/5/6)"
+ },
+ {
+  "code": "OG",
+  "abk": "NE",
+  "text": "Neuchâtel: Gleis mit Perron laut SBB 2/3/4/5/6/7 ohne Perron-ref in OSM (SBB 1/2/3/4/5/6/7 · OSM 1)"
+ },
+ {
+  "code": "OK",
+  "abk": "SAAV",
+  "text": "Sagliains Autoverlad: keine OSM-Station mit diesem Namen, dieser Abkürzung oder BPUIC"
+ },
+ {
+  "code": "OL",
+  "abk": "SO",
+  "text": "Solothurn: Linie SBB 292 (km 0.0) nicht unter den OSM-Linien im Plan (410, 415, 421)"
+ },
+ {
+  "code": "OG",
+  "abk": "ZGH",
+  "text": "Zürich Giesshübel: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 1/2 · OSM 1)"
+ },
+ {
+  "code": "OZ",
+  "abk": "filisur",
+  "text": "Plan filisur: Gleis 207932133 endet offen an Knoten 2181854992 (r27b, 7.33 m neben Gleis 324022469) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen",
+  "ll": [
+   46.6752508,
+   9.6805898
+  ],
+  "way": 207932133,
+  "knoten": 2181854992
+ },
+ {
+  "code": "OZ",
+  "abk": "rossiniere",
+  "text": "Plan rossiniere: Gleis 230610188 endet offen an Knoten 2390971342 (r27b, 4.61 m neben Gleis 96700327) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen",
+  "ll": [
+   46.4648258,
+   7.0819826
+  ],
+  "way": 230610188,
+  "knoten": 2390971342
+ },
+ {
+  "code": "OZ",
+  "abk": "corcelles_nord",
+  "text": "Plan corcelles_nord: Gleis 321270773 endet offen an Knoten 1975603051 (r27b, 11.85 m neben Gleis 186888753) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen",
+  "ll": [
+   46.8355168,
+   6.9603375
+  ],
+  "way": 321270773,
+  "knoten": 1975603051
+ },
+ {
+  "code": "OZ",
+  "abk": "chamby",
+  "text": "Plan chamby: Gleis 532529613 endet offen an Knoten 361187530 (r27b, 6.52 m neben Gleis 97681168) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen",
+  "ll": [
+   46.448948,
+   6.9138327
+  ],
+  "way": 532529613,
+  "knoten": 361187530
+ },
+ {
+  "code": "OZ",
+  "abk": "bever",
+  "text": "Plan bever: Gleis 1034269711 endet offen an Knoten 2183455650 (r27b, 4.21 m neben Gleis 31926030) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen",
+  "ll": [
+   46.5504757,
+   9.8888325
+  ],
+  "way": 1034269711,
+  "knoten": 2183455650
+ },
+ {
+  "code": "OZ",
+  "abk": "siselen_finsterhennen",
+  "text": "Plan siselen_finsterhennen: Gleis 1467913228 endet offen an Knoten 13463333442 (r27b, 6.35 m neben Gleis 282853073) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen",
+  "ll": [
+   47.030358,
+   7.1792363
+  ],
+  "way": 1467913228,
+  "knoten": 13463333442
+ },
+ {
+  "code": "OB",
+  "abk": "ALLI",
+  "text": "Region mob: Betriebspunkt Allières (ALLI) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "AVA",
+  "text": "Region mob: Betriebspunkt Les Avants (AVA) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "CASE",
+  "text": "Region mob: Betriebspunkt Les Cases (CASE) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "CHER",
+  "text": "Region mob: Betriebspunkt Chernex (CHER) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "GLCO",
+  "text": "Region mob: Betriebspunkt Glion-Collège (GLCO) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "GLI",
+  "text": "Region mob: Betriebspunkt Glion (GLI) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "JOR",
+  "text": "Region mob: Betriebspunkt Jor (JOR) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "SDY",
+  "text": "Region mob: Betriebspunkt Sendy-Sollard (SDY) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "SONZ",
+  "text": "Region mob: Betriebspunkt Sonzier (SONZ) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "TINE",
+  "text": "Region mob: Betriebspunkt La Tine (TINE) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "TREM",
+  "text": "Region mob: Betriebspunkt Le Tremblex (TREM) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "VUAR",
+  "text": "Region mob: Betriebspunkt Vuarennes (VUAR) im Perimeter ohne Plan",
+  "region": "mob"
+ },
+ {
+  "code": "OB",
+  "abk": "GZ",
+  "text": "Region ne: Betriebspunkt Galmiz (GZ) im Perimeter ohne Plan",
+  "region": "ne"
+ },
+ {
+  "code": "OB",
+  "abk": "MUN",
+  "text": "Region ne: Betriebspunkt Muntelier (MUN) im Perimeter ohne Plan",
+  "region": "ne"
+ },
+ {
+  "code": "OB",
+  "abk": "DN",
+  "text": "Region olten: Betriebspunkt Deitingen (DN) im Perimeter ohne Plan",
+  "region": "olten"
+ },
+ {
+  "code": "OB",
+  "abk": "HAE",
+  "text": "Region olten: Betriebspunkt Hägendorf (HAE) im Perimeter ohne Plan",
+  "region": "olten"
+ },
+ {
+  "code": "OB",
+  "abk": "LUT",
+  "text": "Region olten: Betriebspunkt Luterbach-Attisholz (LUT) im Perimeter ohne Plan",
+  "region": "olten"
+ },
+ {
+  "code": "OB",
+  "abk": "MGT",
+  "text": "Region olten: Betriebspunkt Murgenthal (MGT) im Perimeter ohne Plan",
+  "region": "olten"
+ },
+ {
+  "code": "OB",
+  "abk": "SWW",
+  "text": "Region olten: Betriebspunkt Solothurn West (Abzw) (SWW) im Perimeter ohne Plan",
+  "region": "olten"
+ },
+ {
+  "code": "OB",
+  "abk": "WAA",
+  "text": "Region olten: Betriebspunkt Wangen an der Aare (WAA) im Perimeter ohne Plan",
+  "region": "olten"
+ },
+ {
+  "code": "OB",
+  "abk": "WBOL",
+  "text": "Region olten: Betriebspunkt Wangen bei Olten (WBOL) im Perimeter ohne Plan",
+  "region": "olten"
+ }
+]
