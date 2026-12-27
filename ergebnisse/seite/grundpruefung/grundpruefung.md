@@ -23,7 +23,7 @@
 | region | 1 ↓8 | 15 ↓22 | 0 ↓2 | **4** (Basis 3) | 1 ↓3 | **7** (Basis 6) | 1 ↓27 | 10.08 |
 | region_killwangen | **3** (Basis 0) | **18** (Basis 0) | · | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
-| region_ne | 1 | 2 | 1 | · | · | · | 1 ↓3 | 10.08 |
+| region_ne | 1 | **7** (Basis 2) | **2** (Basis 1) | **2** (Basis 0) | **3** (Basis 0) | · | 0 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 1 ↓14 | 4 ↓8 | · | · | · | 0 ↓12 | 10.08 |
 | region_vereina | **4** (Basis 1) | **9** (Basis 5) | 0 ↓2 | · | · | 1 ↓2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
@@ -180,6 +180,24 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -1839.6/2955.4: zwei Gleise 50 px aufeinander
 - **region_mob** GT: 0 → 1
   - -3225.4/1248.0: Treppe, Versatz 98.2 px
+- **region_ne** GG: 2 → 7
+  - -2486.6/674.8: zwei Gleise 12 px aufeinander
+  - 118.0/-794.3: zwei Gleise 15 px aufeinander
+  - 3148.4/-2486.7: zwei Gleise 33 px aufeinander
+  - 3195.0/-2571.8: zwei Gleise 17 px aufeinander
+  - 2962.8/-2472.6: zwei Gleise 47 px aufeinander
+  - 3132.6/-2547.4: zwei Gleise 40 px aufeinander
+  - 3152.5/-2500.6: zwei Gleise 28 px aufeinander
+- **region_ne** GQ: 1 → 2
+  - 1031.3/-273.3: Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor
+  - 3572.6/-2459.8: Querabstand nach dem Knick 16.5 px statt 10.0 px wie davor
+- **region_ne** GP: 0 → 2
+  - 3169.9/-2427.9: Pfeil zeigt innert 15 px auf ein Gleis
+  - 3174.6/-2430.6: Pfeil zeigt innert 15 px auf ein Gleis
+- **region_ne** GW: 0 → 3
+  - 3195.6/-2430.4: Knick 120° im Gleis
+  - 3403.8/-2656.2: Knick 105° im Gleis
+  - 3309.5/-2591.2: Gleis stösst unter 80° auf ein anderes Gleis
 - **region_vereina** GS: 1 → 4
   - -724.7/-1930.8: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
   - -590.3/-1841.6: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung

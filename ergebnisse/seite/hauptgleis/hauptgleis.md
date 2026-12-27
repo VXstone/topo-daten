@@ -7,7 +7,6 @@
 | basel | **9** (Basis 0) | **16** (Basis 0) | **6** (Basis 0) | **1** (Basis 0) | **388** (Basis 0) | · | · | 420 |
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | bern | **10** (Basis 0) | **5** (Basis 0) | · | **1** (Basis 0) | **10** (Basis 0) | · | · | 26 |
-| region_ne | · | · | · | · | · | **13** (Basis 0) | 1 | 14 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | aarau | 3 | 0 ↓4 | · | 0 ↓1 | 0 ↓9 | · | · | 3 |
@@ -27,6 +26,7 @@
 | region | · | · | · | · | · | 0 ↓5 | 0 ↓10 | 0 |
 | region_killwangen | · | · | · | · | · | · | · | 0 |
 | region_mob | · | · | · | · | · | · | · | 0 |
+| region_ne | · | · | · | · | · | · | 0 ↓1 | 0 |
 | region_szu | · | · | · | · | · | · | · | 0 |
 | region_vereina | · | · | · | · | · | 0 ↓1 | · | 0 |
 
@@ -498,20 +498,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
 - **mob__zweisimmen** HT1: 0 → 1
   - 459.3/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
-- **region_ne** HT6: 0 → 13
-  - 1057.7/640.7: Avenches: Abgang Linie 251 (Murten) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 658.8/961.0: Avenches: Abgang Linie 251 (Payerne) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -2089.9/696.2: Boudry: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -2082.3/702.7: Boudry: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 139.1/-881.6: Neuchâtel: Abgang Linie 220 (Ins) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 129.0/-899.0: Neuchâtel: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 124.0/-907.7: Neuchâtel: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 244.1/-1033.8: Saint-Blaise CFF: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 250.2/-1025.9: Saint-Blaise CFF: Abgang Linie 210 (Biel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 1200.3/-847.7: Gampelen: Abgang Linie 220 (Ins) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - 1200.6/-837.6: Gampelen: Abgang Linie 220 (Ins) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -3047.4/1816.1: Onnens-Bonvillars: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
-  - -3055.1/1809.5: Onnens-Bonvillars: Abgang Linie 210 (Neuchâtel) ohne Fortsetzung im Regionalplan (kein Pfeil, keine Strecke)
 - **solothurn** HT1: 2 → 3
   - 1038.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
   - 1042.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
