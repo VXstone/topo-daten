@@ -341,7 +341,7 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29)
+### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29, Freigabe 27.12. 10:06)
 - Antwort auf die Frage: ja, der Zeitpunkt war falsch. Abstände wurden früh festgelegt und nach dem Zeichnen nie nachgeprüft. Regeln: REGELN 1.5, 2.10, 2.16.
 - Noch zu eng, weil kein Platz: Prellböcke Aarau (3 px) und Basel (5.8 px); Schrägen Basel, Bern, Solothurn siehe IDEEN_REVIEW.
 - Falle: eine zusätzliche Bedingung in `spurplan_warp` verschiebt auch unbeteiligte Weichen (gleich gute Lösungen kippen), darum «nach» erst nach der Lösung.
