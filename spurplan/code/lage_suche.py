@@ -54,7 +54,8 @@ def bewerten(drehung):
         for t in json.load(open(tr)): k[f"topo_{t['regel']}"] += 1
     # Kreuzung ohne Grund durch die Drehung = Topologiefehler (Sagliains 27.12.2026: −75° war ruhiger, ein Nebengleis lief um die Ecke
     # über zwei andere). Schnitte in den Bahnhofplänen selbst sind in jeder Drehung gleich und zählen darum im Vergleich nicht.
-    k["topo_GS"] = len(grundpruefung.schnitte(open(os.path.join(TMP, "suche.svg"), encoding="utf-8").read()))
+    # Erst ab 30°: flachere Schnitte sind Weichenausrundungen (Klosters, Chur 18°), je nach Drehung einmal gemeldet und einmal nicht.
+    k["topo_GS"] = sum(w >= 30 for _, w in grundpruefung.schnitte(open(os.path.join(TMP, "suche.svg"), encoding="utf-8").read()))
     lp = os.path.join(TMP, "lage_pruefung.json")                       # Grundsatz 2: Lage gegen die Karte
     if os.path.exists(lp):
         for t in json.load(open(lp)): k[f"lage_{t['regel']}"] += 1
