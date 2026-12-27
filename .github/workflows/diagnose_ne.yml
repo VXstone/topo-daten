@@ -11,13 +11,13 @@ env:
   OMP_NUM_THREADS: "1"
   MKL_NUM_THREADS: "1"
   PYTHONHASHSEED: "0"
-  PYTHONFAULTHANDLER: "1"
-  PYTHONUNBUFFERED: "1"
+  OPENBLAS_CORETYPE: Haswell
+  TG1_LUECKEN: "/tmp/seite/tg1_luecken.jsonl"
 jobs:
   test:
     runs-on: ubuntu-24.04
     timeout-minutes: 40
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6] } }
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] } }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -26,11 +26,17 @@ jobs:
           sudo apt-get install -y -q libcairo2 >/dev/null
           pip install -q numpy scipy shapely svgpathtools cairosvg pillow networkx
           lscpu | grep "Model name"
-      - run: OPENBLAS_CORETYPE=Haswell python3 spurplan/code/region_olten_lauf.py --konfig spurplan/werkstatt/ne/region_ne.json --bericht /tmp/region_ne.json > /tmp/lauf.txt 2>&1 || true
-      - run: |
-          lscpu | grep "Model name"; grep -n -A40 "ABBRUCH\|Fatal" /tmp/lauf.txt | head -120; free -m | head -2
-          cd /tmp/region_ne
-          for v in "OPENBLAS_CORETYPE=Haswell" "OPENBLAS_CORETYPE=ZEN" "OPENBLAS_CORETYPE=SANDYBRIDGE" "OPENBLAS_CORETYPE=Haswell NPY_DISABLE_CPU_FEATURES=AVX512F,AVX512CD,AVX512_SKX,AVX512_CLX,AVX512_CNL,AVX512_ICL,AVX512_SPR"; do
-            echo "=== $v"; rc=0; env $v python3 netz_lage.py ne_region "Region Neuchâtel" _probe.svg > /tmp/p.txt 2>&1 || rc=$?
-            echo "rc $rc"; md5sum _probe.svg 2>/dev/null; [ $rc -ne 0 ] && tail -30 /tmp/p.txt; rm -f _probe.svg; done
+      - name: wie Workflow seite, nur auf dem betroffenen Rechnertyp
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          lscpu | grep "Model name"; lscpu | grep -q 9V74 || exit 0
+          gh release download daten -p schweiz_bahn.json.gz -D /tmp --clobber; mkdir -p /tmp/seite
+          python3 spurplan/code/region_olten_lauf.py --osm /tmp/schweiz_bahn.json.gz --bericht /tmp/seite/region_olten.json > /tmp/lo.txt 2>&1 || true
+          (while sleep 5; do free -m | awk 'NR==2{print $3}'; done > /tmp/mem.txt) &
+          python3 spurplan/code/region_olten_lauf.py --konfig spurplan/werkstatt/ne/region_ne.json --bericht /tmp/seite/region_ne.json > /tmp/ln.txt 2>&1 || true
+          grep -n -A60 "ABBRUCH\|Fatal" /tmp/ln.txt | head -200; grep -n "Regionalplan nicht\|Region Neuch" /tmp/ln.txt | cut -c1-400
+          python3 -c "import json;d=json.load(open('/tmp/seite/region_ne.json'))['region'];print('OK',d['ok'],len(d['log']),d['log'][-1200:])"
+          cd /tmp/region_ne; md5sum _region_neu.svg
+          for v in A=1 PYTHONFAULTHANDLER=1 PYTHONUNBUFFERED=1; do rc=0; env $v python3 netz_lage.py ne_region "Region Neuchâtel" _probe.svg > /tmp/p.txt 2>&1 || rc=$?; echo "=== O $v rc $rc $(wc -c < /tmp/p.txt)"; md5sum _probe.svg; [ $rc -ne 0 ] && tail -40 /tmp/p.txt; rm -f _probe.svg; done
+          sort -n /tmp/mem.txt | tail -1; sudo dmesg | grep -i "segf\|killed\|trap" | tail -5
           true
