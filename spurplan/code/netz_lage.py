@@ -3356,6 +3356,10 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
         lab = p + nv * (half + 20)
         if k == 1 and _seite:          # Perronseite fest: liegt der Name dort auf einem Gleis, kommt er auf die andere Seite (Trimbach, L1)
             if _name_hits(n, p, -nv, half) < _name_hits(n, p, nv, half): nv = -nv; lab = p + nv * (half + 20)
+        # Doppelspur: liegt der Name auf einer anderen Strecke, kommt er auf die andere Seite (REGELN 0.8, Schinznach Bad, 27.12.2026)
+        if k >= 2:
+            _hb = _lab_hits(lab + np.array([0, 4]), nodes[n]["name"], "middle" if abs(nv[0]) < 0.4 else "start" if nv[0] > 0 else "end")[1]
+            if any(len(q_) > 1 and _LS2(q_).intersects(_hb) for q_ in POLYS) and not _name_hits(n, p, -nv, half): nv = -nv; lab = p + nv * (half + 20)
         if k >= 2 and (_hb := _lab_hits(lab + np.array([0, 4]), nodes[n]["name"], "middle")[1]) and any(t_.intersects(_hb) for t_ in LABS):      # Doppelspur: nicht auf den Namen des Nachbarhalts (Bellach – Solothurn Allmend)
             if _name_hits(n, p, -nv, half) < _name_hits(n, p, nv, half): nv = -nv; lab = p + nv * (half + 20)
             else: lab = lab + nv * 14
