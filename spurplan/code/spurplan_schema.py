@@ -1888,7 +1888,7 @@ for sg in ([] if _HAND_KN else segs):
 # Anfang einer Verbindung (Lenzburg 1459706489): ein Nebengleisstück bis 30 m, das von einer Weiche im Hauptgleis ohne weitere Weiche in eine Schräge
 # übergeht (in OSM nur ein neuer Way), gehört zur Schräge, sonst liegt sein erster Abschnitt als Gleis auf der Nachbarebene.
 for sg in segs:
-    if not sg["flat"] or sg["pax"] or sg["ref"] or sg["s1"] - sg["s0"] > 30 or sg["tags"].get("service") in ("yard", "spur"): continue
+    if not sg["flat"] or sg["pax"] or sg["ref"] or sg["tags"].get("ref") or sg["s1"] - sg["s0"] > 30 or sg["tags"].get("service") in ("yard", "spur"): continue
     for n_, m_ in (sg["nodes"][::len(sg["nodes"]) - 1], sg["nodes"][::1 - len(sg["nodes"])]):
         w_ = [o_ for o_ in segs if o_ is not sg and m_ in (o_["nodes"][0], o_["nodes"][-1])]
         if not any(o_["pax"] and n_ in o_["nodes"] for o_ in segs): continue      # nur ab einem Hauptgleis, nicht in einem Gleisfeld (Giesshübel)
@@ -4118,8 +4118,8 @@ for sg in diag:
     opts = [o for o in start_at[n] if dlane(n, o["nodes"][-1]) * dl > 0]
     opts = [o for o in opts if o["pax"] == sg["pax"]]   # gleiche Gleisklasse
     # REGELN 1.13 (RG4, 27.12.2026, Wildegg 109265438): kurzes Stück ohne Weiche am Knoten (nur ein neuer Way) gehört zur Schräge, auch wenn
-    # die echte Linie dort im Bogen die Seite wechselt
-    if not opts and use[n] == 2 and len(start_at[n]) == 1 and not sg["pax"] and min(x["s1"] - x["s0"] for x in (sg, start_at[n][0])) <= 30: opts = list(start_at[n])
+    # die echte Linie dort im Bogen die Seite wechselt (nicht im Abstellfeld, Zweisimmen)
+    if not opts and use[n] == 2 and len(start_at[n]) == 1 and not sg["pax"] and "yard" not in (sg["tags"].get("service"), start_at[n][0]["tags"].get("service")) and min(x["s1"] - x["s0"] for x in (sg, start_at[n][0])) <= 30: opts = list(start_at[n])
     same = [o for o in opts if o["way"] == sg["way"]]
     if sg["pax"] and same: opts = same                   # Personengleis: eigener Weiterlauf
     if n in cand:   # Knoten auf einem Gleis: nur als Kreuzung durchlaufen (gleicher Way)
@@ -4283,18 +4283,26 @@ def _ws_quer(zug, pts_, a_):
         if (df_ > 0.5).any() and (df_ < -0.5).any(): continue                    # kreuzt auch in OSM
         n_ += 1
     return n_
+# REGELN 1.13 (RG4, 27.12.2026, Brugg 114807511): ein Nebengleis, das am Planrand oder an einem Pfeil hinausgeht, liegt nicht weiter aussen als das
+# äusserste Gleis seines Gleisfelds (bis 100 m weiter innen, gleich weit von der Strecke); die Schätzung zählte sonst ins Leere weiter. Nur ein
+# einzelner Abgang auf einer dort freien Ebene: mehrere lägen sonst übereinander (Aarberg, Studen)
+_abgang = {}
+for g in ([] if _HAND_KN else groups):
+    if any(x["pax"] for x in g): continue
+    for n, c_ in ((g[0]["nodes"][0], g[0]["cut0"]), (g[-1]["nodes"][-1], g[-1]["cut1"])):
+        if n in home or not (c_ or use[n] < 3 and sum(n in (x["nodes"][0], x["nodes"][-1]) for x in segs) == 1): continue
+        _fl = [c for c in C if max(c["s0"] - SD[n][0], SD[n][0] - c["s1"]) <= 100 and not any(x["pax"] for x in c["segs"])]
+        for _c, _r in ((min(_fl, key=lambda c: c["lane"], default=None), 1), (max(_fl, key=lambda c: c["lane"], default=None), -1)):
+            if _c is not None and not _c["s0"] - 20 < SD[n][0] < _c["s1"] + 20 and (_c["lane"] - int(round(lane_guess(*SD[n], nah=True)))) * _r > 0 \
+                    and (d_at(_c, SD[n][0]) - SD[n][1]) * _r < 10: _abgang[n] = _c["lane"]
+_abgang = {n: l_ for n, l_ in _abgang.items() if not any(m != n and _abgang[m] == l_ and abs(SD[m][0] - SD[n][0]) <= 100 for m in _abgang)}
 for g in groups:
     a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
     _ng = not any(x["pax"] for x in g)
     for n in (a, b):
         if n not in home: home[n] = int(round(lane_guess(*SD[n], nah=_ng)))
-        # REGELN 1.13 (RG4, 27.12.2026, Brugg 114807511): ein Nebengleis, das am Planrand hinausgeht, liegt nicht weiter aussen als das äusserste
-        # Gleis seines Gleisfelds (bis 100 m weiter innen, gleich weit von der Strecke); die Schätzung zählte sonst ins Leere weiter
-        if _ng and not _HAND_KN and (n == a and g[0]["cut0"] or n == b and g[-1]["cut1"] or sum(n in (x["nodes"][0], x["nodes"][-1]) for x in segs) == 1):
-            _fl = [c for c in C if max(c["s0"] - SD[n][0], SD[n][0] - c["s1"]) <= 100 and not any(x["pax"] for x in c["segs"])]
-            for _c, _r in ((min(_fl, key=lambda c: c["lane"], default=None), 1), (max(_fl, key=lambda c: c["lane"], default=None), -1)):
-                if _c is not None and (_c["lane"] - home[n]) * _r > 0 and (d_at(_c, SD[n][0]) - SD[n][1]) * _r < 10:
-                    print("REGELN 1.13 Abgang auf der Ebene des äussersten Gleises:", n, home[n], "->", _c["lane"]); home[n] = _c["lane"]
+        if n in _abgang and home[n] != _abgang[n]:
+            print("REGELN 1.13 Abgang auf der Ebene des äussersten Gleises:", n, home[n], "->", _abgang[n]); home[n] = _abgang[n]
     if len(g) > 1:
         sa, sb = g[0]["s0"], g[-1]["s1"]
         la, lb = home[a], home[b]
@@ -4322,7 +4330,9 @@ for g in groups:
             if g[0]["anchor"] is None and _ng and not _HAND_KN and not (g[0]["cut0"] or g[-1]["cut1"]):
                 _fig = lambda x_: _ws_quer([(sa, la), (max(x_, sa + .1), la), (min(x_ + run_m, sb - .1), lb), (sb, lb)], pts, a)
                 _q0 = _fig(d0)
-                if _q0 and _fig(sa) < _q0: d0 = sa; g[0]["anchor"] = "a"
+                # nicht über ein Gleis hinweg, das auf dem Zielgleis schon vor der Weiche liegt (Yverdon 79761189)
+                _belegt = lambda x_: any(c["lane"] == lb and c["s0"] < sb - 1 and c["s1"] > x_ + run_m and not any(x in g for x in c["segs"]) for c in C)
+                if _q0 and _fig(sa) < _q0 and not _belegt(sa): d0 = sa; g[0]["anchor"] = "a"
             if g[0]["anchor"]: print(f"REGELN 2.4 Weichenfolge: Schräge {[x['way'] for x in g]} an Ende {g[0]['anchor']}")
         # Kreuzt die Diagonale unterwegs ein durchgehendes Gleis an einer Weiche,
         # muss sie genau dort durch -> Polygonzug durch die echten Weichenpunkte
