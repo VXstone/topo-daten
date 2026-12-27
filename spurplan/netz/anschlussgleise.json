@@ -1,1 +1,94 @@
-{"gleise":[]}
+{
+ "_zweck": "Namen der Anschlussgleise (REGELN 4.17). Nur wo der Bahnhof in der BAV-Liste Adressaten Anschlussgleise (Stand Nov. 2022) steht und die Adresse der Firma (swisstopo) zum Gleis passt. Nicht eindeutig und darum ohne Namen: Däniken, Rothrist, Olten Hammer, Egerkingen, Oberbuchsiten, Solothurn, Mägenwil, Birrfeld/Lupfig, Ins, Yvonand, Onnens-Bonvillars, Cornaux, Lyss, Busswil, Biel Mett.",
+ "gleise": [
+  {
+   "name": "Coop",
+   "bahnhof": "Wangen bei Olten",
+   "lage": "Grundstück Wangen Nr. 1226 und Rickenbach Nr. 144 (Nutzungsplanung NVZ Coop), 70–110 m vom Gleis",
+   "ways": [
+    145634090,
+    145634091,
+    145634092,
+    145634094,
+    145634095,
+    145634096,
+    145634097,
+    145634099,
+    263977260
+   ]
+  },
+  {
+   "name": "Coop",
+   "bahnhof": "Hunzenschwil",
+   "lage": "Verteilzentrum Schafisheim an der Industriestrasse, einzige Anlage beim Bahnhof",
+   "ways": [
+    104014148,
+    104014244,
+    104014257,
+    104014263,
+    104014305,
+    104014355,
+    104014419,
+    200195046,
+    377939496,
+    377939498,
+    377939509,
+    396453057,
+    396453058,
+    396453059,
+    396453061,
+    396453062,
+    396453063,
+    396453066,
+    1456802365
+   ]
+  },
+  {
+   "name": "Emil Frey",
+   "bahnhof": "Safenwil",
+   "lage": "Emil Frey Betriebs AG, Bahnhofstrasse 17, 40 m vom Gleis, einzige Anlage beim Bahnhof",
+   "ways": [
+    200823376,
+    200823377,
+    200823378,
+    200823379
+   ]
+  },
+  {
+   "name": "Jura-Cement",
+   "bahnhof": "Wildegg",
+   "lage": "Talstrasse 13, 50 m vom Gleis",
+   "ways": [
+    93081038,
+    104340186,
+    109265438,
+    199006550,
+    199006551,
+    199006552,
+    199006843,
+    199006845,
+    199006846,
+    199006847,
+    199006848,
+    199006849,
+    199006850,
+    199006852,
+    199006853,
+    199554916,
+    361961851,
+    1024657940,
+    1024657941,
+    1421414237
+   ]
+  },
+  {
+   "name": "Tankanlage Mellingen",
+   "bahnhof": "Mellingen Heitersberg",
+   "lage": "Birmenstorferstrasse 2, 290 m vom Gleis, einzige Anlage beim Bahnhof",
+   "ways": [
+    107066934,
+    114586436
+   ]
+  }
+ ]
+}

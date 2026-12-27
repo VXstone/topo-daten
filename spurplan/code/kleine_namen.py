@@ -156,6 +156,7 @@ def anschreiben(svg, osm, bp=None):
         if t in lage and dist(lage[t], ohne.get(woerter(t), (0, 0, 0))[1:3]) > 300:               # beschreibender Name: heisst der Ort in atlas anders, gilt atlas (Brugg West → Brugg AG Nord)
             a = min((x for x in L if x[3] == "art"), key=lambda x: dist(x[1:3], lage[t]), default=None)
             if a and dist(a[1:3], lage[t]) < 200 and not any(woerter(a[0]) == woerter(n) for n in lage): print(f"  {t} heisst in atlas {a[0]}"); t = ART.sub("", a[0])
+        if t.startswith("Anschlussgleis "): t = t[15:]; m = [m[0], re.sub(r'fill="[^"]*"', f'fill="{SCHWARZ}"', m[1]), t]      # KMA Davos: wie die übrigen Anschlussgleise
         return "<text" + m[1].replace('font-size="16"', f'font-size="{GR}"').replace('font-weight="700"', 'font-weight="400"') + f">{escape(t, quote=False)}</text>"
     svg = re.sub(r'<text((?=[^>]*font-size="16")(?=[^>]*font-weight="700")[^>]*)>([^<]+)</text>', name_, svg)
     da = {woerter(x) for t in re.findall(r"<text[^>]*>([^<]{3,})</text>", svg) for x in unescape(t).split(" · ")}
