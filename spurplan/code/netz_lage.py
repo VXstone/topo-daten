@@ -3099,9 +3099,10 @@ def _nebengleise():
                     if os.environ.get("NBDBG3"): print("NB3", round(sh_,2), np.round(q2[0],1), np.round(q2[-1],1))
                 if not ok_:
                     # kürzer zeichnen (Schafis 21.10.: Platz zwischen Spurwechsel und Bahnhof knapp, Reihenfolge geht vor Länge)
-                    for f_ in (0.6, 0.4, 0.25):
+                    # zuletzt in feinen Schritten: ein Platz, der nur auf 1 px passt, zählt auch (Selzach – Bellach, RG4 27.12.2026)
+                    for f_, sc_ in ((0.6, 0.01), (0.4, 0.01), (0.25, 0.01), (0.25, 0.002)):
                         ln_ = max(_mn, (tb - ta) * f_)
-                        for c_ in np.arange(0.04, 0.96, 0.01):
+                        for c_ in np.arange(0.04, 0.96, sc_):
                             ta2, tb2 = c_ - ln_ / 2, c_ + ln_ / 2
                             if ta2 < 0.03 or tb2 > 0.97: continue
                             q2 = _seq(ta2, tb2)

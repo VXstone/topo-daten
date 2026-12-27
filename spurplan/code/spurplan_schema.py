@@ -10173,9 +10173,11 @@ def _t4_auto():
               if set(wa_["nodes"]) & set(wb_["nodes"]): continue
               if not la_.crosses(lb_): continue
               # Schräge aus mehreren OSM-Stücken (Lenzburg 1199534200, RG4 27.12.2026): hängt ein anderes ihrer Stücke an derselben DKW
-              # wie das gekreuzte Gleis, ist die Kreuzung diese DKW, auch wenn das erste Stück eine Brücke ist (REGELN 2.5)
+              # wie das gekreuzte Gleis, ist die Kreuzung diese DKW, auch wenn das erste Stück eine Brücke ist, ausser die Ways
+              # kreuzen sich in OSM wirklich (Bern Gl. 12/13; REGELN 2.5)
               _gr = lambda s_: {n_ for x_ in ([] if s_.get("flat") else s_.get("group") or []) for n_ in ways[x_["way"]]["nodes"] if x_["way"] in ways}
-              if (_gr(sa_) & set(wb_["nodes"])) | (_gr(sb_) & set(wa_["nodes"])): continue
+              _dk = {n_ for X_, d_ in DKW_AUTO.items() for n_ in (X_, *d_["weichen"])} | {n_ for n_ in ntag if ntag[n_].get("railway:switch") in ("double_slip", "single_slip")}
+              if ((_gr(sa_) & set(wb_["nodes"])) | (_gr(sb_) & set(wa_["nodes"]))) & _dk and not _osm_ls(sa_["way"]).crosses(_osm_ls(sb_["way"])): continue
               # Weichenstrasse, die in OSM über Weichen am andern Gleis hängt, ohne es zu kreuzen: eine Weiche, keine Brücke (Wettingen
               # West: die Weichen liegen auf der Limmatbrücke, nur das erste Stück der Weichenstrasse trägt bridge=yes; RG2, 25.12.2026)
               if _weichenstrasse(sa_["way"], sb_["way"]) or _weichenstrasse(sb_["way"], sa_["way"]): continue
