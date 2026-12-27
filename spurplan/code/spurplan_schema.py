@@ -4065,6 +4065,22 @@ def _faecher_ebenen():
             if x["nodes"][0] in cand or z_ is None or len(z_) < 2 or not all(min(la, lb) < l_ < max(la, lb) for l_ in z_): continue
             _setzen(g, la); break
 _faecher_ebenen()
+MUENDET_HINTEN = set()
+def _muendung_hinten():
+    """REGELN 2.3/2.4 (27.12.2026, Yverdon Gl. 4/5): mündet in eine Weichenstrasse eine zweite, die von weiter aussen zum gleichen Zielgleis läuft,
+    laufen beide nebeneinander zum Zielgleis; die äussere mündet dort hinter der inneren. Sonst träfe sie deren Schräge nicht und endete lose daneben."""
+    for g in groups:
+        a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
+        if len(g) < 2 or any(x["pax"] for x in g) or a not in cand or b not in cand or a not in home or b not in home or home[a] == home[b]: continue
+        for x in g[1:]:
+            m = x["nodes"][0]
+            if m in cand or m in home: continue
+            for h in groups:
+                c = h[0]["nodes"][0]
+                if h is g or h[-1]["nodes"][-1] != m or any(y["pax"] for y in h) or c not in cand or c not in home: continue
+                if (home[c] - home[a]) * (home[a] - home[b]) > 0 and SD[c][0] < SD[m][0] and x is g[-1]:
+                    home[m] = home[b]; EBENE_FEST.add(m); MUENDET_HINTEN.add(m); print("REGELN 2.4 Mündung", m, "auf dem Zielgleis, Ebene", home[b])
+_muendung_hinten()
 _ws_eng_n = set()
 def _ws_quer(zug, pts_, a_):
     """REGELN 2.3 (17.12.): flache Ketten, die ein Polygonzug (s, Ebene) quert, ohne dass die echte Linie sie kreuzt."""
@@ -4257,6 +4273,11 @@ for sg in segs:
             if cur not in cand and not sg["pax"] and cur in home and C:
                 _h26 = min(max(home[cur], min(c["lane"] for c in C) - 2), max(c["lane"] for c in C) + 2)
                 if _h26 != home[cur]: home[cur] = _h26; NG_SEITLICH.add(cur)
+            # REGELN 1.6 (27.12.2026, Aarberg Zuckerfabrik): liegt die Verzweigung nur knapp neben der Ebene, auf der eines ihrer Gleise weiterläuft,
+            # liegt sie auf dieser Ebene – sonst lägen zwei Gleise 1 px versetzt aufeinander.
+            if cur not in cand and not sg["pax"] and cur in home and 0.01 < abs(home[cur] - round(home[cur])) < 0.3 and any(
+                    o["nodes"][k_] == cur and home.get(o["nodes"][k_ - 1]) == round(home[cur]) for o in segs if not o["flat"] for k_ in (0, -1)):
+                home[cur] = round(home[cur]); NG_SEITLICH.add(cur)
             for m in chainnodes:
                 LAT_CUT[m] = SD[cur][0]; home[m] = home[cur]; LAT_CUR[m] = cur
 
@@ -4445,7 +4466,7 @@ def _schraegen_reihenfolge():
             if min(u_[1], v_[1]) <= d_ <= max(u_[1], v_[1]) and u_[1] != v_[1]: return u_[0] + (v_[0] - u_[0]) * (d_ - u_[1]) / (v_[1] - u_[1])
         return None
     for u_, v_ in itertools.combinations(L_, 2):
-        if u_["r"] != v_["r"] or u_["kn"] & v_["kn"] or min(max(u_["la"], u_["lb"]), max(v_["la"], v_["lb"])) - max(min(u_["la"], u_["lb"]), min(v_["la"], v_["lb"])) < 1: continue
+        if u_["r"] != v_["r"] or (u_["kn"] & v_["kn"]) - MUENDET_HINTEN or min(max(u_["la"], u_["lb"]), max(v_["la"], v_["lb"])) - max(min(u_["la"], u_["lb"]), min(v_["la"], v_["lb"])) < 1: continue
         lo_ = max(min(q[1] for q in z_["p"]) for z_ in (u_, v_)); hi_ = min(max(q[1] for q in z_["p"]) for z_ in (u_, v_))
         if hi_ - lo_ < 3: continue
         df_ = [_s_bei(u_["p"], d_) - _s_bei(v_["p"], d_) for d_ in np.linspace(lo_ + 0.1, hi_ - 0.1, 9)]
@@ -5475,16 +5496,21 @@ for sg in segs:
             if str(gb) in OVR.get("knoten_x", {}): xb = xpos(gb, g[-1]["s1"])
             # R5b: seitlich abgeschnittenes Ende einer Weichenstrasse beginnt am inneren Ende (LAT_CUR), wie sein Pfeil;
             # ein gekürzter Stumpen an einer Diagonal-Weiche (STUMPEN_DIAG) beginnt an der Weiche (Rothrist 773837140)
+            _aus_eben = False
             if CFG.get("nebengleis_seitlich_aus", True):
                 _ngg = not any(x_["pax"] for x_ in g)
                 _stz = _ngg and (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG)       # Stumpen an einer Diagonal-Weiche
                 if LAT_CUR.get(ga) in NG_SEITLICH or (_stz and (ga in diag_dir or ga in STUMPEN_DIAG)): xa = xpos(ga, g[0]["s0"])
                 if LAT_CUR.get(gb) in NG_SEITLICH or (_stz and (gb in diag_dir or gb in STUMPEN_DIAG)): xb = xpos(gb, g[-1]["s1"])
+                # ebenso, wenn das Nebengleis bis zu seinem Abgang auf einer Ebene bleibt: kein loses Ende hinter dem Pfeil (Aarberg Gl. 103, 27.12.2026)
+                if _ngg and abs(ya - yb) < 0.5:
+                    if ga in LAT_CUR and xa + 1 < xpos(ga, g[0]["s0"]) < xb and _frei15(g, xa, xpos(ga, g[0]["s0"]), ya, yb): xa, _aus_eben = xpos(ga, g[0]["s0"]), True
+                    if gb in LAT_CUR and xa < xpos(gb, g[-1]["s1"]) < xb - 1 and _frei15(g, xpos(gb, g[-1]["s1"]), xb, ya, yb): xb, _aus_eben = xpos(gb, g[-1]["s1"]), True
             # Regel 15 für alle Gleise (T0 20.12.2026, Aarau West: Abgang 540 nach Schönenwerd liess einen losen Stummel
             # 302923818 auf der unteren Ebene liegen): ist das Ende einer Schräge zu einem seitlichen Abgang zusammengezogen
             # (Weg nach innen bis zum Gleis, LAT_CUR), beginnt sie dort, wo der Abgang beginnt – nicht am alten Ort.
-            _eben15 = False
-            if _frei15(g, xa, xb, ya, yb):
+            _eben15 = _aus_eben
+            if not _aus_eben and _frei15(g, xa, xb, ya, yb):
                 _eben15 = abs(ya - yb) < 0.5 and any(q_ in LAT_CUR and _seitlich15(q_) for q_ in (ga, gb))
                 if ga in LAT_CUR and _seitlich15(ga):
                     xa = xpos(ga, g[0]["s0"])
@@ -7314,6 +7340,16 @@ def _snap_stub(d_):
             if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sh_, st_[1], st_[2])
         _stub_end.add((round(x1_ + sh_, 1), round(y1_, 1)))
         return f"M{x0_ + sh_:.1f},{y0_:.1f}L{x1_ + sh_:.1f},{y1_:.1f}"
+    # biegt das Gleis schon ab, wo die Ausrundung des Pfeils begänne, sitzt der Pfeil um ihren Radius weiter hinten auf dem geraden Gleis –
+    # sonst steht ihr Anfang als Knubbel neben der Kurve (REGELN 1.14, 27.12.2026, Yverdon Gl. 5)
+    sx_ = 1 if x1_ >= x0_ else -1; _ab = lambda dx_: float(np.hypot(_samp[:, 0] - x0_ - dx_, _samp[:, 1] - y0_).min())
+    if abs(y1_ - y0_) >= 2 and dd_[i_] < 0.6 and _ab(-sx_ * 6) > 1.2 and max(_ab(sx_ * 3), _ab(sx_ * 6), _ab(sx_ * 9)) < 1.1:
+        if min(float(np.hypot(_samp[:, 0] - x0_ - sx_ * 6 - (x1_ - x0_) * t_, _samp[:, 1] - y0_ - (y1_ - y0_) * t_).min()) for t_ in (0.4, 0.7, 1.0)) < 3:
+            _no_round.add(k_); return d_             # dort läge er auf einem Nachbargleis: bleibt an der Weiche, ohne Ausrundung
+        for j_, st_ in enumerate(STUBS):
+            if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sx_ * 6, st_[1], st_[2])
+        _stub_end.add((round(x1_ + sx_ * 6, 1), round(y1_, 1)))
+        return f"M{x0_ + sx_ * 6:.1f},{y0_:.1f}L{x1_ + sx_ * 6:.1f},{y1_:.1f}"
     # Pfeilspitze trifft ein anderes Gleis (Thun: Überlappung mit Stumpengleis): Stummel kürzen
     de_ = np.hypot(_samp[:, 0] - x1_, _samp[:, 1] - y1_)
     if de_.min() < 6 and dd_[i_] < 2.5:
@@ -7579,6 +7615,10 @@ def _knubbel(svg_paths):
                 if any(abs(p_[0] - frei_) < 0.6 and abs(p_[1] - y_) < 0.6 and p_ not in PFEIL_WEITER for p_ in arrows): continue
                 if 0.5 < abs(frei_ - qx_) <= 9 and (qx_ - anf_) * (frei_ - anf_) > 0 and abs(qx_ - anf_) < abs(frei_ - anf_):
                     anz_ = sum(1 for (a_, b_) in starts + ends if abs(a_ - frei_) < 0.6 and abs(b_ - y_) < 0.6)
+                    # liegt ein zweites gerades Stück darauf, das am gleichen Ort frei endet, ist es derselbe Überstand (Aarberg, 27.12.2026)
+                    anz_ -= sum(1 for _, _, sp2_ in alle if sp2_ is not sp_ for m2_ in [re.fullmatch(r"M(-?[\d.]+),(-?[\d.]+)H(-?[\d.]+)", sp2_.strip())]
+                                if m2_ and abs(float(m2_[2]) - y_) < 0.6 for f2_, a2_ in ((float(m2_[1]), float(m2_[3])), (float(m2_[3]), float(m2_[1])))
+                                if abs(f2_ - frei_) < 0.6 and (qx_ - a2_) * (frei_ - a2_) > 0 and abs(qx_ - a2_) < abs(frei_ - a2_))
                     if anz_ <= 1:
                         neu_ = f"M{x0_:.1f},{y_:.1f}H{qx_:.1f}" if frei_ == x1_ else f"M{qx_:.1f},{y_:.1f}H{x1_:.1f}"
                         # S1b (16.11.2026, Prüfstand sagliains K): liegt der Rest ganz auf einem anderen geraden Gleis
@@ -8074,7 +8114,8 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         MS_PORTS.append(dict(kind="side" if dy else "edge", x=x, y=y, dx=dx, dy=dy, ref=ref, town=town, pax=True, way=_w, knoten=kn_[0], lat=la, lon=lo, ll=[la, lo],
                              bearing=math.degrees(math.atan2((z_[0] - la) * 110540, (z_[1] - lo) * 111320 * math.cos(math.radians(la)))) % 360, block=block))
         return f' data-ms-abgang="{_w}"' if ARGS.bare else ""
-    for e in json.load(open(OVR["meterspur"]))["elements"]:
+    _msj = json.load(open(OVR["meterspur"])); MS_WEITER = set(_msj.get("weiter", []))      # weiter: dort läuft die Strecke in den Bahndaten weiter (region_erweitern)
+    for e in _msj["elements"]:
         if e.get("type") != "way" or e["tags"].get("railway") != "narrow_gauge": continue
         _msd.append((e["id"], e["tags"], [project(xy(g)) for g in e["geometry"]], e.get("nodes", [None] * len(e["geometry"]))))
         MS_LL.update(zip(_msd[-1][3], [(g["lat"], g["lon"]) for g in e["geometry"]]))
@@ -8148,7 +8189,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         d0 = float(np.median([p_[1] for k_ in NR for p_ in k_[4]]))
         def _ab(k_, n_):                                      # n_ = freies Ende der Kante k_, das den Bahnhof verlässt
             return grad[n_] == 1 and not k_[2] and not k_[3] and \
-                (not CFG["s_min"] <= pos_[n_][0] <= CFG["s_max"] or abs(pos_[n_][1] - d0) > _ms_cfg.get("d_max", 40))
+                (n_ in MS_WEITER or not CFG["s_min"] <= pos_[n_][0] <= CFG["s_max"] or abs(pos_[n_][1] - d0) > _ms_cfg.get("d_max", 40))
         AB = {n_: k_ for k_ in K for n_ in k_[:2] if _ab(k_, n_)}
         # Längsrichtung = Richtung der nummerierten Gleise; stehen sie quer zur Normalspur (Bern RBS), zeigt sie zum Abgang
         ex = ey = 0.0
@@ -8295,7 +8336,12 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                 ux, uy = lr * 0.5, sq * math.sqrt(3) / 2; st_ = next((l_[3][-1:] + l_[3][-2:-1] for l_ in LI if l_[1] == n_ and l_[2] is FORT_IN.get(n_)), None) if lr == sg_ else \
                     next((l_[3][:2] for l_ in sorted(LI, key=lambda l_: l_[2] is not FORT.get(n_)) if l_[0] == n_), None)
                 r_ = _ri(*st_) if st_ else (-lr * sg_, 0.0)
-                duenn.append([(xa + sg_ * 5.0 * r_[0], ya + 5.0 * r_[1]), (xa, ya), (xq, yq)])
+                w_ = 5.0          # Ansatz auf dem Gleis davor, nicht weiter zurück als dieses auf der Ebene liegt (kein Knubbel, Yverdon Gl. 13)
+                if abs(r_[1]) < 0.01:
+                    vor_ = [abs(l_[3][-1][0] - l_[3][-2][0]) if abs(l_[3][-1][1] - l_[3][-2][1]) < 0.1 else 0.0 for l_ in LI if l_[1] == n_] if lr == sg_ else \
+                           [abs(l_[3][1][0] - l_[3][0][0]) if abs(l_[3][1][1] - l_[3][0][1]) < 0.1 else 0.0 for l_ in LI if l_[0] == n_]
+                    if vor_: w_ = min(5.0, max(vor_))
+                duenn.append([(xa + sg_ * w_ * r_[0], ya + w_ * r_[1]), (xa, ya), (xq, yq)])
                 pfeile.append(f'<path d="M{xq + ux * 7:.1f},{yq + uy * 7:.1f}L{xq - uy * 3:.1f},{yq + ux * 3:.1f}L{xq + uy * 3:.1f},{yq - ux * 3:.1f}Z" fill="{MS_COL}" stroke="none"/>')
             for a_, n_, k_, q_ in LI:
                 q2 = list(q_)

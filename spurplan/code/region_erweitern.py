@@ -132,7 +132,10 @@ for n in innen:
     if n["name"] in K.get("meterspur", {}):
         la_, lo_ = BP[b]["lat"], BP[b]["lon"]; kx_ = 111320 * math.cos(math.radians(la_))
         ms_ = [e for e in METER if any(math.hypot((p_["lat"] - la_) * 110540, (p_["lon"] - lo_) * kx_) < 700 for p_ in e.get("geometry", []) if p_)]
-        schreib({"elements": ms_}, os.path.join(WS, f"{b}_meter.json"))
+        # Enden, an denen die Strecke ausserhalb des Ausschnitts weiterläuft: Abgang mit Ziel statt Prellbock (Yverdon, 27.12.2026)
+        ids_ = {e["id"] for e in ms_}; kn_ = {n_ for e in METER if e["id"] not in ids_ for n_ in e.get("nodes", [])}
+        wt_ = sorted({e["nodes"][k_] for e in ms_ if e.get("nodes") for k_ in (0, -1)} & kn_)
+        schreib({"elements": ms_, **({"weiter": wt_} if wt_ else {})}, os.path.join(WS, f"{b}_meter.json"))
         o_ = lies(os.path.join(WS, f"{b}_override.json")) if os.path.exists(os.path.join(WS, f"{b}_override.json")) else {}
         o_.update(meterspur=f"{b}_meter.json", meterspur_cfg={"ziel": K["meterspur"][n["name"]]})
         schreib(o_, os.path.join(WS, f"{b}_override.json"), indent=1)
