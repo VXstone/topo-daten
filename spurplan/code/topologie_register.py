@@ -41,6 +41,11 @@ for w in WAYS.values():
     for n in w["nodes"]: INC[n].add(w["id"])
 def hauptgleis(w): return not WAYS[w]["tags"].get("service")
 SW = [n for n, e in NODE.items() if e.get("tags", {}).get("railway") == "switch" and n in INC and n in GEO]
+# HT8b (27.12.2026, Cugy–Estavayer 1447082278): zweigt an der Weiche in OSM nur ein stillgelegtes Gleis ab (railway=disused/abandoned), gibt es
+# keine Weiche zu zeichnen. Ob es so ist, zeigt der Grad ohne stillgelegte Gleise: 2 statt 3, und die Strecke läuft durch.
+_GRAD = collections.Counter(n for w in WAYS.values() for i, n in enumerate(w["nodes"]) for _ in range(1 if i in (0, len(w["nodes"]) - 1) else 2))
+STILL = [n for n in SW if _GRAD[n] == 2 and any(n in w["nodes"][1:-1] for w in WAYS.values())]
+if STILL: print("Weichen ohne befahrenes zweites Gleis (stillgelegt):", STILL); SW = [n for n in SW if n not in set(STILL)]
 # relevant: Weiche an einem Hauptgleis oder an einem Spurwechsel (crossover)
 SW = [n for n in SW if any(hauptgleis(w) or WAYS[w]["tags"].get("service") == "crossover" for w in INC[n])]
 KX = lambda lat: 111320 * math.cos(math.radians(lat))

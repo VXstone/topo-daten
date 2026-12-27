@@ -341,6 +341,15 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 27.12.2026 – Regionalplan Neuchâtel: Kallnach–Lyss–Busswil und Payerne–Yverdon (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12)
+Eingaben: `werkstatt/ne/erweiterung_lyss.json` und `erweiterung_broye.json` (mit `aeste`) über `region_erweitern.py`. Neue Bahnhöfe Lyss, Busswil, Studen, Aarberg, Payerne,
+Corcelles, Cugy, Estavayer-le-Lac, Cheyres, Yvonand, Yverdon-les-Bains; Anschluss in Brügg, Kallnach, Avenches/Domdidier und Grandson. Beide Ringe schliessen sich.
+Regeln: REGELN 1.6, 1.14, 1.21, 1.27, 2.4, 2.6, 2.12, 3.6, 4.15, HT8b. Keine Ausnahme, kein neuer Override-Schlüssel, keine Handlinie.
+Andere Pläne nebenbei: Knubbel an Pfeilen weg (Hägendorf, Oensingen, Solothurn, Bern), lose Stücke weg (Filisur, Wettingen), Depots Samedan und Montreux ruhiger, Brügg nennt «Bern» statt «Lyss».
+Prüfung lokal gegen main c4f85a5: Inventur 47 → 46. Zwei neue Meldungen sind Fehlalarm: Montreux GE (Abgang der 121 mit Schild), Yverdon HT3/GS (Weichen 930922292
+und 930922268 liegen 10 m auseinander und stehen im Plan als ein gemeinsames Stück vor Gl. 3, wie OSM).
+Falle: Regeln für neue Bahnhöfe änderten zuerst Bern (Ziel «Lyss» weg), Filisur (Prellbock auf der 915), Solothurn (loses Ende an der DKW) und Glion (Depot an der Schiebebühne weg); nur der Vergleich aller Bilder zeigte es. Reste: IDEEN_REVIEW «Erweiterung Neuchâtel».
+
 ### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29, Freigabe 27.12. 10:06, Seite v255, main c4f85a5, ergebnisse b19debb)
 - Antwort auf die Frage: ja, der Zeitpunkt war falsch. Abstände wurden früh festgelegt und nach dem Zeichnen nie nachgeprüft. Regeln: REGELN 1.5, 2.10, 2.16.
 - Noch zu eng, weil kein Platz: Prellböcke Aarau (3 px) und Basel (5.8 px); Schrägen Basel, Bern, Solothurn siehe IDEEN_REVIEW.
