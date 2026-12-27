@@ -104,31 +104,8 @@ def _drehscheibe():
             print(f"REGELN 2.16 Drehscheibe: Gleis {e['id']} schliesst an {q_[0]['id']} an ({l_:.1f} m)")
             e["nodes"][i_] = q_[0]["nodes"][q_[1]]; e["geometry"][i_] = dict(q_[0]["geometry"][q_[1]])
 _drehscheibe()
-def _doppelt_verknuepft(D):
-    """REGELN 2.1 (26.12.2026, Cinuos-chel-Brail, Hinweis Daniel «arg viele Gleise»): zwei Gleise teilen kurz hinter der Weiche (< 20 m) noch
-    einen Punkt und liegen dazwischen aufeinander. Das ist eine Weiche, kein Gleis mit Weichen an beiden Enden: der zweite gemeinsame
-    Punkt gehört nur dem Gleis, das dort nicht abzweigt."""
-    W = [e for e in D if e["type"] == "way" and (e.get("tags") or {}).get("railway") == "rail" and len(e.get("nodes", [])) == len(e.get("geometry", ()))]
-    m = lambda p, q: ((p["lat"] - q["lat"]) * 111200, (p["lon"] - q["lon"]) * 111320 * 0.683)
-    an = {}
-    for w in W:
-        for n in set(w["nodes"]): an.setdefault(n, []).append(w)
-    for v in W:
-        if not v["tags"].get("service"): continue          # das Streckengleis behält den Punkt
-        for s_, r_ in ((0, 1), (-1, -1)):
-            S = v["nodes"][s_]
-            for j in range(1, len(v["nodes"]) - 1):
-                k = j if r_ == 1 else len(v["nodes"]) - 1 - j
-                n, (dx, dy) = v["nodes"][k], m(v["geometry"][k], v["geometry"][s_])
-                L = (dx * dx + dy * dy) ** 0.5
-                if L > 20: break
-                w = next((w for w in an.get(n, ()) if w is not v and S in w["nodes"] and w["nodes"].count(n) == 1), None)
-                if w is None or L < 0.1 or len(an[n]) != 2: continue
-                zw = v["geometry"][min(k, s_ % len(v["nodes"])) + 1:max(k, s_ % len(v["nodes"]))]
-                if any(abs(m(g, v["geometry"][s_])[0] * dy - m(g, v["geometry"][s_])[1] * dx) / L > 1.5 for g in zw): continue
-                v["nodes"], v["geometry"] = v["nodes"][:k] + v["nodes"][k + 1:], v["geometry"][:k] + v["geometry"][k + 1:]
-                break
-_doppelt_verknuepft(D)
+import osm_ids
+osm_ids.doppelt_verknuepft(D)        # REGELN 2.1
 STN = [e for e in D if e["type"] == "node" and e.get("tags", {}).get("railway") == "station"
        and e["tags"].get("public_transport") in (None, "station")]
 CFG["out"] = ARGS.out or f"{key}_spurplan.svg"
@@ -1149,6 +1126,18 @@ _pd = [abs(SD[n][1]) for w in ways.values() if w["tags"].get("railway:track_ref"
        and w["tags"].get("service") not in ("yard",) for n in w["nodes"]
        if CFG["s_min"] <= SD[n][0] <= CFG["s_max"] and abs(SD[n][1]) < 250]
 D_BASE = CFG["d_lim"]; PZ = None
+# Ohne Angabe im Override aus OSM (27.12.2026, Chur Gl. 13, REGELN 1.30): Gleise mit Nummer an einem Perron (< 5 m), die knapp ausserhalb liegen
+# (bis 100 m neben der Achse) und mit einem Ende im Bahnhof hängen. Sonst endet das Perrongleis am Rand und wird zum Abgang.
+_pza = []
+if not OVR.get("pax") and CFG.get("hauptgleis_funktion"):
+    from shapely.geometry import LineString as _LSz
+    _pfz = [_LSz([xy(g) for g in e["geometry"]]) for e in PLAT if len(e.get("geometry", [])) > 1]
+    for w in ways.values():
+        n_ = [n for n in w["nodes"] if n in SD and CFG["s_min"] <= SD[n][0] <= CFG["s_max"]]
+        if not w["tags"].get("railway:track_ref") or len(n_) < 2 or not D_BASE - 25 < max(abs(SD[n][1]) for n in n_) < 100: continue
+        l_ = _LSz([xy(g) for g in w["geometry"]])
+        if any(l_.intersection(f_.buffer(5)).length > 30 for f_ in _pfz): _pza += [(SD[n][0], abs(SD[n][1])) for n in n_]
+    if _pza: PZ = (min(s_ for s_, _ in _pza) - 20, max(s_ for s_, _ in _pza) + 20, max(D_BASE, max(d_ for _, d_ in _pza) + 25)); print(f"REGELN 1.30 Perrongleise knapp ausserhalb: s {PZ[0]:.0f}…{PZ[1]:.0f}, bis {PZ[2]:.0f} m")
 if _pd and max(_pd) + 25 > D_BASE:
     _ps = [SD[n][0] for w in ways.values() if w["tags"].get("railway:track_ref") in OVR.get("pax", [])
            and w["tags"].get("service") not in ("yard",) for n in w["nodes"]

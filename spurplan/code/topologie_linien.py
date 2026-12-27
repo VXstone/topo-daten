@@ -11,7 +11,7 @@ Schreibt <name>_topologie.json (Format wie netz_topologie.py) und <slug>_axis.js
 import json, math, sys, os, collections, re, unicodedata
 import numpy as np
 import networkx as nx
-from shapely.geometry import LineString, Point
+from shapely.geometry import LineString, Point, MultiPoint
 from shapely.ops import substring
 
 SRC, BPF, KONF, NAME = sys.argv[1:5]
@@ -52,6 +52,28 @@ def spine(ref):
         if wref[w["id"]] != ref: continue
         for a, b in zip(w["nodes"], w["nodes"][1:]): H.add_edge(a, b, w=math.dist(P[a], P[b]))
     if not H.number_of_nodes(): return None
+    # Eine Linie, die ein Stück weit unter der Nummer einer anderen läuft, bleibt eine Linie (27.12.2026, 910 Landquart – Klosters – Sagliains:
+    # zwischen Klosters Dorf und Platz trägt das Gleis die 915; sonst fiel die kürzere Hälfte weg; REGELN 1.27). Nur Teile ab 1 km,
+    # höchstens 2 km Lücke, auf Gleisen derselben Spur; dafür zählen auch Spurwechsel und Bahnhofgleise (service=crossover, siding).
+    lang = lambda c: sum(d_["w"] for _, _, d_ in H.subgraph(c).edges(data=True))
+    teile = sorted((c for c in nx.connected_components(H) if lang(c) >= 1000), key=lang, reverse=True)
+    if len(teile) > 1 and ref in K.get("linien", []):             # nur Linien der Region, nicht die daneben gezeichnete Normalspur
+        sp_ = collections.Counter(WSP[w["id"]] for w in run if wref[w["id"]] == ref).most_common(1)[0][0]
+        A = nx.Graph()
+        for w in D:
+            if w["type"] != "way" or w["tags"].get("railway") != "rail" or w["tags"].get("service", "siding") not in ("siding", "crossover") or w["tags"].get("spur", "1435") != sp_: continue
+            for n, g in zip(w["nodes"], w["geometry"]): P.setdefault(n, xy(g["lat"], g["lon"]))
+            for a, b in zip(w["nodes"], w["nodes"][1:]): A.add_edge(a, b, w=math.dist(P[a], P[b]))
+        ganz = set(teile.pop(0))
+        while teile:
+            d_, weg = nx.multi_source_dijkstra(A, {n for n in ganz if n in A}, cutoff=2000, weight="w")
+            mp_ = MultiPoint([P[n] for n in ganz])                    # Parallelgleis: verlängert die Linie nicht (Killwangen 710)
+            teile = [c for c in teile if max(mp_.distance(Point(P[n])) for n in c if H.degree(n) == 1 or len(c) < 3) >= 1000]
+            nah = [(min((d_[n], n) for n in c if n in d_), c) for c in teile if any(n in d_ for n in c)]
+            if not nah: break
+            (l_, n), c = min(nah, key=lambda t: t[0])
+            for a, b in zip(weg[n], weg[n][1:]): H.add_edge(a, b, w=math.dist(P[a], P[b]))
+            print(f"Linie {ref}: Teilstück angeschlossen ({l_:.0f} m unter anderer Nummer)"); ganz |= set(c) | set(weg[n]); teile.remove(c)
     comp = max(nx.connected_components(H), key=lambda c: sum(math.dist(P[a], P[b]) for a, b in H.subgraph(c).edges))
     Hc = H.subgraph(comp)
     # Enden = Knoten mit einem Nachbarn; das Paar mit dem grössten Luftlinienabstand, dazwischen der kürzeste Weg
@@ -243,15 +265,19 @@ for n in nodes:
     # Liegen mehrere Linien am Bahnhof (≤ 60 m), folgt die Achse der mehrgleisigen (RG2 25.12.2026, Wettingen: die zweigleisige 710
     # läuft beidseits weiter, die einspurige 703 lag 5 m näher am Stationsknoten und bog die 710 zum seitlichen Abgang; REGELN 1.27)
     # Nur Linien, die am Bahnhof mit dem nächsten Gleis verbunden sind (Baden Oberstadt: die 710 kreuzt nur, Brücke)
-    _r0 = min(SP, key=lambda r_: SP[r_].distance(pt)); _k0 = [k_ for k_ in GX if math.dist(P[k_], (pt.x, pt.y)) <= 80 and any(wref.get(GX[k_][m_]["way"]) == _r0 for m_ in GX[k_])]
+    # Eine Linie, die nur als Ast angedeutet ist (Konfig «aeste»), gibt keine Achse vor, wenn eine Linie der Region am Bahnhof liegt
+    # (27.12.2026, Chur: der Stationsknoten liegt am Vorplatz bei der Arosabahn 930, die Hauptgleise der 920 100 m daneben; REGELN 1.27)
+    _eig = [r_ for r_ in SP if r_ in K.get("linien", []) and SP[r_].distance(pt) <= 200]
+    SPA = {r_: l_ for r_, l_ in SP.items() if r_ in _eig or SPUR[r_] not in {SPUR[e_] for e_ in _eig}} if _eig else SP    # andere Spur (Montreux SBB) bleibt
+    _r0 = min(SPA, key=lambda r_: SP[r_].distance(pt)); _k0 = [k_ for k_ in GX if math.dist(P[k_], (pt.x, pt.y)) <= 80 and any(wref.get(GX[k_][m_]["way"]) == _r0 for m_ in GX[k_])]
     _err = nx.multi_source_dijkstra_path_length(GX, set(_k0), cutoff=800, weight="l") if _k0 else {}
     _verb = {wref.get(GX[k_][m_]["way"]) for k_ in _err for m_ in GX[k_]} | {_r0}
-    _nah = [r_ for r_ in SP if SP[r_].distance(pt) <= 60 and r_ in _verb]
+    _nah = [r_ for r_ in SPA if SP[r_].distance(pt) <= 60 and r_ in _verb]
     def _mehrgleisig(r_):
         l_ = SP[r_]; s0_ = l_.project(pt)
         q_ = [max(s0_ - 800, 30), min(s0_ + 800, l_.length - 30)]      # höchstens bis zum Datenrand, mindestens 300 m vom Bahnhof
         return all(abs(x_ - s0_) >= 300 and tracks_at(l_, x_, ref=r_) >= 2 for x_ in q_)
-    r = K.get("achse_linie", {}).get(n["name"]) or min(_nah or SP, key=lambda r_: (not _mehrgleisig(r_) if len(_nah) > 1 else 0, SP[r_].distance(pt)))
+    r = K.get("achse_linie", {}).get(n["name"]) or min(_nah or SPA, key=lambda r_: (not _mehrgleisig(r_) if len(_nah) > 1 else 0, SP[r_].distance(pt)))
     _ger = None if n["name"] in K.get("achse_linie", {}) else _gerader(r, pt, _nah)
     if _ger: r, ln = _ger; s_ = ln.project(pt)
     else:

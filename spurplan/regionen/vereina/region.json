@@ -1,16 +1,17 @@
 {
  "_zweck": "Region Vereina (29.10.2026, Test D. Eckenstein): RhB Meterspur Klosters Dorf – Klosters Platz – Vereinatunnel – Sagliains und Sagliains – Susch, mit Autoverlad Selfranga/Sagliains. Linien nach Landquart, Davos, Zernez und Scuol nur angedeutet. Refs (Lauf 1): 910 Landquart–Klosters–Vereinatunnel, 960 Engadin, 915 Klosters–Davos (nur Ast), 914 Sasslatsch–Susch (Tunnelast Vereina). 19.12.2026 (Daniel): Klosters Dorf aufgenommen (bbox Nord 46.876 → 46.893) für die Doppelspur Klosters.",
- "titel": "Region Vereina (Klosters – Davos – Filisur – Bever – Samedan – Scuol)",
+ "titel": "Region Vereina (Landquart – Chur – Thusis – Filisur – Davos – Klosters – Bever – Samedan – Scuol)",
  "bbox": [
   46.52,
-  9.64,
-  46.893,
+  9.36,
+  47.0,
   10.34
  ],
  "linien": [
   "910",
   "914",
   "915",
+  "920",
   "940",
   "959",
   "960"
@@ -23,7 +24,9 @@
  "radius_je": {
   "Klosters Platz": 900,
   "Sagliains": 900,
-  "Bergün/Bravuogn": 700
+  "Bergün/Bravuogn": 700,
+  "Chur": 1000,
+  "Landquart": 1000
  },
  "name": "vereina_region",
  "override_standard": {
@@ -97,6 +100,26 @@
     "Scuol-Tarasp": [
      46.7938,
      10.2868
+    ],
+    "Chur": [
+     46.8536,
+     9.5296
+    ],
+    "Arosa": [
+     46.7839,
+     9.6794
+    ],
+    "Sargans": [
+     47.0447,
+     9.4463
+    ],
+    "Disentis": [
+     46.7067,
+     8.8545
+    ],
+    "Reichenau-Tamins": [
+     46.8241,
+     9.4133
     ]
    }
   }
@@ -116,7 +139,9 @@
    "915": "#9a5b1e",
    "914": "#9a5b1e",
    "940": "#9a5b1e",
-   "959": "#9a5b1e"
+   "959": "#9a5b1e",
+   "920": "#9a5b1e",
+   "930": "#9a5b1e"
   },
   "cfg": {
    "cover_m": 200,
@@ -126,68 +151,80 @@
  },
  "perimeter": [
   [
+   46.995,
+   9.5
+  ],
+  [
+   46.995,
+   9.75
+  ],
+  [
+   46.93,
+   9.9
+  ],
+  [
    46.8935,
-   9.862
-  ],
-  [
-   46.88,
-   9.862
-  ],
-  [
-   46.8775,
-   9.85
-  ],
-  [
-   46.865,
-   9.8
-  ],
-  [
-   46.7,
-   9.7
-  ],
-  [
-   46.69,
-   9.664
-  ],
-  [
-   46.66,
-   9.664
-  ],
-  [
-   46.6,
-   9.7
-  ],
-  [
-   46.527,
-   9.8
-  ],
-  [
-   46.527,
-   9.8705
-  ],
-  [
-   46.53,
-   9.8708
-  ],
-  [
-   46.53,
    9.95
-  ],
-  [
-   46.75,
-   10.335
-  ],
-  [
-   46.82,
-   10.335
   ],
   [
    46.82,
    10.0
   ],
   [
-   46.8935,
+   46.82,
+   10.335
+  ],
+  [
+   46.75,
+   10.335
+  ],
+  [
+   46.53,
    9.95
+  ],
+  [
+   46.53,
+   9.8708
+  ],
+  [
+   46.527,
+   9.8705
+  ],
+  [
+   46.527,
+   9.8
+  ],
+  [
+   46.6,
+   9.7
+  ],
+  [
+   46.65,
+   9.664
+  ],
+  [
+   46.65,
+   9.5
+  ],
+  [
+   46.68,
+   9.42
+  ],
+  [
+   46.68,
+   9.38
+  ],
+  [
+   46.8242,
+   9.38
+  ],
+  [
+   46.8242,
+   9.3966
+  ],
+  [
+   46.86,
+   9.398
   ]
  ],
  "betriebspunkte": {
@@ -198,6 +235,56 @@
   "Anschlussgleis Davos Platz": [
    46.7815,
    9.8123
+  ]
+ },
+ "aeste": {
+  "Chur": 350
+ },
+ "perimeter_ohne": [
+  [
+   [
+    46.8505,
+    9.533
+   ],
+   [
+    46.88,
+    9.6
+   ],
+   [
+    46.88,
+    9.76
+   ],
+   [
+    46.78,
+    9.76
+   ],
+   [
+    46.73,
+    9.7
+   ],
+   [
+    46.74,
+    9.6
+   ],
+   [
+    46.8,
+    9.5
+   ],
+   [
+    46.845,
+    9.525
+   ]
+  ]
+ ],
+ "optionen_je": {
+  "Chur": [
+   "--hauptgleise"
+  ],
+  "Landquart": [
+   "--hauptgleise"
+  ],
+  "Ems Werk": [
+   "--hauptgleise"
   ]
  }
 }
