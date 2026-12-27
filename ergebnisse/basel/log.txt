@@ -34,6 +34,9 @@ REGELN 2.4 DKW 1900400050 zwischen zwei Schrägen bei 1510/316
 R5b Abgang Way 1304230210: Ebene bis x 1629 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 1654, 1670)] []
 REGELN 2.10 Stumpfgleis endet vor dem Abgang 102315425: 1798/309 -> 1704
+REGELN 2.10 Prellbock 510/573 -> 514: 2.9 -> 6.4 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1704/309 -> 1699: 1.9 -> 6.2 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 546/645: nur 5.8 px Luft, kein Platz zum Rücken (Spiel 20 px)
 chains 51 lanes 29 segs 259 W 2110 H 812
 
 $ spurplan_warp.py basel
@@ -55,6 +58,12 @@ REGELN 2.10: 1 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 R5b Abgang Way 1304230210: Ebene bis x 2023 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 2026, 2065), (525938502, 2001, 2005)] []
+REGELN 2.10 Prellbock 2049/237 -> 2055: 0.8 -> 6.0 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 468/573 -> 495: 2.0 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1129/333 -> 1116: -3.4 -> 6.4 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 2100/309 -> 2093: -0.1 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1142/309 -> 1130: -2.7 -> 6.2 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 841/645: nur 5.8 px Luft, kein Platz zum Rücken (Spiel 20 px)
 chains 51 lanes 29 segs 259 W 2386 H 812
 
 $ spurplan_warp.py basel
@@ -78,6 +87,12 @@ REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 R5b Abgang Way 1304230210: Ebene bis x 2038 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 2041, 2080), (525938502, 2016, 2020)] []
+REGELN 2.10 Prellbock 2064/237 -> 2070: 0.8 -> 6.0 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1120/333 -> 1115: 1.9 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1113/285 -> 1108: 1.9 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 2116/309 -> 2108: -0.1 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1178/261 -> 1182: 2.9 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 900/645: nur 5.8 px Luft, kein Platz zum Rücken (Spiel 20 px)
 chains 51 lanes 29 segs 259 W 2401 H 812
 
 $ spurplan_check.py --src basel.json --out /tmp/spurplan_lauf/_check_basel.svg --hauptgleise
@@ -135,6 +150,10 @@ REGELN 2.10: 2 Stumpfgleis(e) vor dem Schnitt beendet
 REGELN 1.9: 1 Zwischengerade(n) zu einer Schräge zusammengelegt
 R5b Abgang Way 1304230210: Ebene bis x 2038 belegt, Kreuzungsort nicht verschoben
 R5b Abgang-Kreuzort: [(102315425, 2041, 2080), (525938502, 2016, 2020)] []
+REGELN 2.10 Prellbock 1120/333 -> 1115: 1.9 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1113/285 -> 1108: 1.9 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 1178/261 -> 1182: 2.9 -> 6.3 px Luft zum Nachbargleis
+REGELN 2.10 Prellbock 900/645: nur 5.8 px Luft, kein Platz zum Rücken (Spiel 20 px)
 chains 51 lanes 29 segs 259 W 2401 H 811
 
 Verbindungsprüfung basel: 0 Perrongleise, 9 Abgänge (Personenverkehr)

@@ -4,6 +4,7 @@ $ sbb_perrons.py
 $ spurplan_schema.py --src neuchatel_vauseyon.json --nowarp
 T13: Planfenster links bis serrieres gekürzt (276 -> 742)
 Bahnhof Neuchâtel Vauseyon: Achse 2345 m, Ausschnitt s=742…1995, 9 Weichen, 2 Perrons
+REGELN 2.10 Prellbock 690/182: nur -1.0 px Luft, kein Platz zum Rücken (Spiel 2 px)
 Portal an OSM-Stelle: Tunnel-Way 32115121 (2 Gleis/e) bei 599,206
 Portal an OSM-Stelle: Tunnel-Way 32115121 (2 Gleis/e) bei 552,206
 chains 6 lanes 6 segs 26 W 1582 H 336
