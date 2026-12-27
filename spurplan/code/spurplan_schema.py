@@ -160,10 +160,12 @@ STUMPF_M = 15          # so viele Meter darf ein Stumpengleis über das Planfens
 KLEIN_ENDEN, KLEIN_GLEISE, KLEIN_GRUPPE = 2, 3, 5         # kleine Anlage: immer auszeichnen, bis KLEIN_GRUPPE Gleisenden beieinander liegen
 GROSS_ENDEN, GROSS_GLEISE, GROSS_M, GROSS_WEIT_M = 10, 8, 1200, 200           # Pfeil erst, wenn die Anlage mehr Gleisenden, Gleise oder Gleismeter hat oder weiter wegführt (Daniel 24.12.2026)
 _GROSS_KN = set()          # Weichen grösserer Anlagen (bleiben Pfeile)
+DICHT_M = 15               # näher liegt nur ein Gleis gleich neben dem Streckengleis
 LANG_M = 300               # «sehr langes Anschlussgleis» (Daniel 24.12.2026): führt es weiter von seiner Weiche weg, steht ein Pfeil (Suhr, RG4)
 def _fuehrt_weg(kn, ansch, weg):
     """Das Anschlussgleis führt mehr als LANG_M von seiner Weiche und mehr als GROSS_WEIT_M vom nächsten gezeichneten Gleis weg. Liegt es
-    neben den gezeichneten Gleisen (Landquart, Ems Werk 27.12.2026), bleibt es im Plan."""
+    neben den gezeichneten Gleisen (Landquart, Ems Werk 27.12.2026), bleibt es im Plan; ausser es läuft auf der ganzen Länge dicht am
+    Streckengleis entlang (Brugg Ost), dann drängte es die Hauptgleise von ihrer Ebene."""
     q_ = 111320 * math.cos(math.radians(_ALL_LL[next(iter(kn))][0])); X_ = lambda n: (_ALL_LL[n][1] * q_, _ALL_LL[n][0] * 110540)
     fern = [n for n in kn if min(math.dist(X_(n), X_(a_)) for a_ in ansch) > LANG_M]
     if not fern: return False
@@ -171,7 +173,8 @@ def _fuehrt_weg(kn, ansch, weg):
         dx, dy = b_[0] - a_[0], b_[1] - a_[1]; t = max(0.0, min(1.0, ((p_[0] - a_[0]) * dx + (p_[1] - a_[1]) * dy) / ((dx * dx + dy * dy) or 1.0)))
         return math.hypot(p_[0] - a_[0] - t * dx, p_[1] - a_[1] - t * dy)
     st_ = [(X_(a_), X_(b_)) for i_, w in _NORM.items() if i_ not in weg for a_, b_ in zip(w["nodes"], w["nodes"][1:])]
-    return any(min(quer(X_(n), a_, b_) for a_, b_ in st_) > GROSS_WEIT_M for n in fern)
+    ab_ = max(min(quer(X_(n), a_, b_) for a_, b_ in st_) for n in fern)
+    return ab_ > GROSS_WEIT_M or ab_ < DICHT_M
 def _nah(a, b, m=40):
     return any(math.hypot((_ALL_LL[x][0] - _ALL_LL[y][0]) * 110540, (_ALL_LL[x][1] - _ALL_LL[y][1]) * 111320 * math.cos(math.radians(_ALL_LL[x][0]))) <= m
                for x in a for y in b)
