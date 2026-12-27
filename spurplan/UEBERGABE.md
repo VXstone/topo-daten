@@ -360,6 +360,7 @@ Falle: Regeln für neue Bahnhöfe änderten zuerst Bern (Ziel «Lyss» weg), Fil
 ### 27.12.2026 – RhB bis Landquart, Chur und Thusis (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12 «Alle neuen Pläne …»)
 Konfig `regionen/vereina` erweitert: Klosters – Landquart, Filisur – Thusis – Chur, Landquart – Chur (Perimeter REGELN 4.10). SBB-Normalspur in Chur und Landquart fehlt, Arosa und Disentis nur angedeutet.
 Neue Regeln: REGELN 2.1 (Rhäzüns, Untervaz-Trimmis, Rothenbrunnen), 3.6 (Chur), 4.15 (Kette kehrt um, Landquart; Linie 910 in zwei Teilen, Klosters), dazu 1.22, 1.27, 1.30, 3.4. 155 Bahnhöfe der anderen Regionen rechnen gleich.
+Lagesuche zählt Kreuzungen ohne Grund (REGELN 4.15): bei −75° kreuzte in Sagliains ein Nebengleis zwei andere. Die Suche der Region dauert rund 20 von erlaubten 25 Minuten, die Startlage in `veroeffentlicht.json` ist nachgeführt.
 Falle: Chur läuft mit `--hauptgleise` (region.json `optionen_je`), beim Einzelrechnen mitgeben. Reste: IDEEN_REVIEW «Reste aus RhB» (h).
 
 ### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 22:27, Seite v254, main e954db5, ergebnisse 7c28d02)
