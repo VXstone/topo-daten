@@ -151,6 +151,17 @@ ap.add_argument("--hauptgleise", action="store_true", help="nur Strecken-, Perro
 ARGS, _ = ap.parse_known_args()
 _DROP = set(CFG.get("drop_service", [])) | ({"yard", "spur"} if ARGS.hauptgleise else set())
 ntag = {e["id"]: e["tags"] for e in D if e["type"] == "node"}
+def _osm_luecken_datei():    # Schema läuft oft als Kopie in /tmp: Umgebung OSM_LUECKEN, sonst Repo über GITHUB_WORKSPACE oder aufwärts suchen
+    if os.environ.get("OSM_LUECKEN"): return os.environ["OSM_LUECKEN"]
+    for d_ in (os.path.dirname(os.path.abspath(__file__)), os.getcwd(), os.environ.get("GITHUB_WORKSPACE", "")):
+        while d_ and d_ != os.path.dirname(d_):
+            for r_ in (("spurplan", "netz"), ("netz",)):
+                if os.path.exists(os.path.join(d_, *r_, "osm_luecken.json")): return os.path.join(d_, *r_, "osm_luecken.json")
+            d_ = os.path.dirname(d_)
+    return None
+# REGELN 1.20 (Daniel 27.12.2026, Nidau und Brüttelen): Gleisnummer als Ortswissen, steht nur dort, wo sonst «?» stünde (Zeichnung bleibt gleich)
+try: _NR_ORT = {e_["way"]: str(e_["nr"]) for e_ in json.load(open(_osm_luecken_datei() or "osm_luecken.json")).get("gleisnummern", [])}
+except (OSError, KeyError, ValueError): _NR_ORT = {}
 _NORM = {e["id"]: e for e in D if e["type"] == "way" and e["tags"].get("railway") == "rail" and e["tags"].get("gauge", "1435") == "1435"}
 _bleibt = lambda e: (e["tags"].get("service") not in _DROP or e["tags"].get("railway:track_ref") in OVR.get("pax", [])
                      or e["id"] in OVR.get("behalten", []))                      # Personengleise bleiben (Neuchâtel 19.10.)
@@ -734,14 +745,6 @@ if CFG.get("hauptgleis_funktion", False):
 
 # TG1 (Daniel 15.12. «Lücken als Ortswissen», REGELN 6): nur Lücken aus spurplan/netz/osm_luecken.json werden geschlossen.
 # Die Geometrie (alt R27/R27b) findet nur noch Kandidaten; fehlt einer in der Liste, bleibt das Gleis offen (OSM-Befund «OZ»).
-def _osm_luecken_datei():    # Schema läuft oft als Kopie in /tmp: Umgebung OSM_LUECKEN, sonst Repo über GITHUB_WORKSPACE oder aufwärts suchen
-    if os.environ.get("OSM_LUECKEN"): return os.environ["OSM_LUECKEN"]
-    for d_ in (os.path.dirname(os.path.abspath(__file__)), os.getcwd(), os.environ.get("GITHUB_WORKSPACE", "")):
-        while d_ and d_ != os.path.dirname(d_):
-            for r_ in (("spurplan", "netz"), ("netz",)):
-                if os.path.exists(os.path.join(d_, *r_, "osm_luecken.json")): return os.path.join(d_, *r_, "osm_luecken.json")
-            d_ = os.path.dirname(d_)
-    return None
 _OSM_LUECKEN = set()
 try:
     for e_ in json.load(open(_osm_luecken_datei() or "osm_luecken.json"))["luecken"]:
@@ -9471,7 +9474,8 @@ for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()) + _ohne:
         _kd = [x_ for x_ in np.arange(p_[0] + 14, p_[1] - 13, 2.0) if all(abs(x_ - w_) >= 22 for w_ in _sw)]
         if _kd: xs = float(min(_kd, key=lambda x_: abs(x_ - xs)))
     out.append(f'<rect x="{xs - 13:.1f}" y="{y - 8:.1f}" width="26" height="16" fill="#fff"/>')
-    out.append(f'<text x="{xs:.1f}" y="{y + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{_nr_farbe(r, l)}">{r}</text>')
+    _t = r if r != "?" else next((_NR_ORT[sg["way"]] for c in C if c["lane"] == l and c["s0"] == a and c["s1"] == b for sg in c["segs"] if sg["way"] in _NR_ORT), r)
+    out.append(f'<text x="{xs:.1f}" y="{y + 6.5:.1f}" font-size="19" text-anchor="middle" fill="{_nr_farbe(r, l)}">{_t}</text>')
 TITLE_X = X(pax_mid)
 
 json.dump(dict(W=W, H=H, s_lo=s_lo, maxlane=maxlane,
