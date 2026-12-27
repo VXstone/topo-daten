@@ -60,6 +60,13 @@
    "text": "Weiche ohne Ausrundung (27°)"
   },
   {
+   "regel": "G6",
+   "x": 474.9,
+   "y": 302.0,
+   "bahnhof": null,
+   "text": "Linien stossen mit Knick 60° zusammen (Knubbel)"
+  },
+  {
    "regel": "G7",
    "x": 1104.9,
    "y": 575.6,
@@ -201,6 +208,7 @@
   "topo_E": 0,
   "topo_F": 3,
   "regel_G2": 4,
+  "regel_G6": 1,
   "regel_G7": 1,
   "regel_G8": 2,
   "netz_T10": 4,
@@ -210,7 +218,7 @@
   "netz_F10": 1,
   "netz_A1": 1,
   "boegen_pax": 63,
-  "boegen_alle": 237,
+  "boegen_alle": 236,
   "ruhe_treppen": 1,
   "ruhe_ecken": 1,
   "randabstand": 1

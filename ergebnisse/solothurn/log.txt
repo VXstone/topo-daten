@@ -7,15 +7,15 @@ geschrieben solothurn_override.json
 $ spurplan_schema.py --src solothurn.json --nowarp
 REGELN 3.2: Planfenster bis zur Mündung des Nebengleises (429…2531 -> 242…2531)
 T13: Planfenster links bis solothurn_west gekürzt (242 -> 952)
-Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
+Bahnhof Solothurn: Achse 2810 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1605
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1618
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2570 … 2746
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195478 bei 1334/376 verlängert 7 px; 251195480 bei 1273/421 Pfeil; 1529724775 bei 778/394 verlängert 23 px; 136053985 bei 1301/421 Pfeil schräg
 REGELN 2.4 DKW 630417549 zwischen zwei Schrägen bei 745/452
-chains 33 lanes 22 segs 129 W 2136 H 718
+chains 33 lanes 22 segs 129 W 2103 H 718
 
 $ spurplan_warp.py solothurn
 Optimization terminated successfully. (HiGHS Status 7: Optimal)
@@ -24,11 +24,11 @@ Breite linear 1453 px -> entzerrt 928 px
 $ spurplan_schema.py --src solothurn.json
 REGELN 3.2: Planfenster bis zur Mündung des Nebengleises (429…2531 -> 242…2531)
 T13: Planfenster links bis solothurn_west gekürzt (242 -> 952)
-Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
+Bahnhof Solothurn: Achse 2810 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1605
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1618
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2570 … 2746
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 888/421 Pfeil; 136053985 bei 915/421 Prellbock; 136053985 bei 980/355 herangeführt, 10 px weg
 REGELN 2.4 DKW 630417549 zwischen zwei Schrägen bei 651/450
@@ -42,11 +42,11 @@ Breite linear 1453 px -> entzerrt 907 px
 $ spurplan_schema.py --src solothurn.json
 REGELN 3.2: Planfenster bis zur Mündung des Nebengleises (429…2531 -> 242…2531)
 T13: Planfenster links bis solothurn_west gekürzt (242 -> 952)
-Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
+Bahnhof Solothurn: Achse 2810 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1605
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1618
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2570 … 2746
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 894/421 Pfeil; 1529724775 bei 682/394 verlängert 23 px; 136053985 bei 905/421 Pfeil schräg; 136053985 bei 958/355 herangeführt, 10 px weg
 REGELN 2.4 DKW 630417549 zwischen zwei Schrägen bei 650/450
@@ -56,11 +56,11 @@ chains 33 lanes 22 segs 129 W 1359 H 718
 $ spurplan_check.py --src solothurn.json --out /tmp/spurplan_lauf/_check_solothurn.svg
 REGELN 3.2: Planfenster bis zur Mündung des Nebengleises (429…2531 -> 242…2531)
 T13: Planfenster links bis solothurn_west gekürzt (242 -> 952)
-Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
+Bahnhof Solothurn: Achse 2810 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1605
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1618
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2570 … 2746
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 894/421 Pfeil; 1529724775 bei 682/394 verlängert 23 px; 136053985 bei 905/421 Pfeil schräg; 136053985 bei 958/355 herangeführt, 10 px weg
 REGELN 2.4 DKW 630417549 zwischen zwei Schrägen bei 650/450
@@ -76,11 +76,11 @@ B x=  1038 y=  232  Scheinverbindung: 901 (way 49565915) berührt siding (way 12
 $ spurplan_schema.py --src solothurn.json --bare --out solothurn_bare.svg
 REGELN 3.2: Planfenster bis zur Mündung des Nebengleises (429…2531 -> 242…2531)
 T13: Planfenster links bis solothurn_west gekürzt (242 -> 952)
-Bahnhof Solothurn: Achse 2830 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1605 … 1605
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 1618 … 1674
+Bahnhof Solothurn: Achse 2810 m, Ausschnitt s=952…2531, 57 Weichen, 8 Perrons
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1605
+REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan: 1 Gleisenden, s 1618
 REGELN 3.6 Anlage am Planrand ganz im Plan: 2 Gleisenden, 4 Anschlüsse, s 1695 … 1861
-REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2571 … 2782
+REGELN 3.6 Anlage am Planrand ganz im Plan: 1 Gleisenden, 1 Anschlüsse, s 2570 … 2746
 REGELN 1.4 Ebene 16 zwischen Perrongleisen eingespart: Ways [49565915, 137733186, 1534903298]
 REGELN 1.30: Anschluss nachgeführt: 251195480 bei 894/421 Pfeil; 1529724775 bei 682/394 verlängert 23 px; 136053985 bei 905/421 Pfeil schräg; 136053985 bei 958/355 herangeführt, 10 px weg
 REGELN 2.4 DKW 630417549 zwischen zwei Schrägen bei 650/450
