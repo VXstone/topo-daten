@@ -1847,6 +1847,16 @@ for sg in ([] if _HAND_KN else segs):                 # neben Hand-Linien (Olten
     if sg.get("r13") and not sg["flat"] and sg["tags"].get("service") != "yard" and any(
             len(q_) > 1 and not any(o_["flat"] for o_ in q_) for q_ in ([o_ for o_ in segs if o_ is not sg and n_ in (o_["nodes"][0], o_["nodes"][-1])] for n_ in (sg["nodes"][0], sg["nodes"][-1]))):
         sg["flat"] = True; print("REGELN 1.13 Gleis statt Verbindung:", sg["way"])
+# Mittleres Gleis einer Gleisgruppe (Wildegg J15, 1421414237): ein langes Stück, das mindestens 100 m im Gleisabstand neben einem Gleis
+# herläuft, ist selbst ein Gleis, auch wenn es am Anfang schräg aus der Weiche kommt; als Schräge lag es auf der Ebene des Nachbargleises.
+for sg in ([] if _HAND_KN else segs):
+    if sg["flat"] or sg["pax"] or sg["tags"].get("service") in ("yard", "crossover") or sg["s1"] - sg["s0"] < 100: continue
+    for o_ in segs:
+        a_, b_ = max(sg["s0"], o_["s0"]), min(sg["s1"], o_["s1"])
+        if not o_["flat"] or o_["pax"] or b_ - a_ < 100: continue
+        z_ = np.linspace(a_, b_, 21); w_ = np.interp(z_, sg["p"][:, 0], sg["p"][:, 1]) - np.interp(z_, o_["p"][:, 0], o_["p"][:, 1])
+        if 1.5 <= np.abs(w_).min() and np.abs(w_).max() <= 6.5 and np.ptp(w_) < 3:
+            sg["flat"] = True; print("REGELN 1.13 Gleis neben Gleis:", sg["way"]); break
 # Anfang einer Verbindung (Lenzburg 1459706489): ein Nebengleisstück bis 30 m, das von einer Weiche im Hauptgleis ohne weitere Weiche in eine Schräge
 # übergeht (in OSM nur ein neuer Way), gehört zur Schräge, sonst liegt sein erster Abschnitt als Gleis auf der Nachbarebene.
 for sg in segs:
@@ -4079,6 +4089,9 @@ for sg in diag:
     dl = dlane(sg["nodes"][0], n)
     opts = [o for o in start_at[n] if dlane(n, o["nodes"][-1]) * dl > 0]
     opts = [o for o in opts if o["pax"] == sg["pax"]]   # gleiche Gleisklasse
+    # REGELN 1.13 (RG4, 27.12.2026, Wildegg 109265438): kurzes Stück ohne Weiche am Knoten (nur ein neuer Way) gehört zur Schräge, auch wenn
+    # die echte Linie dort im Bogen die Seite wechselt
+    if not opts and use[n] == 2 and len(start_at[n]) == 1 and not sg["pax"] and min(x["s1"] - x["s0"] for x in (sg, start_at[n][0])) <= 30: opts = list(start_at[n])
     same = [o for o in opts if o["way"] == sg["way"]]
     if sg["pax"] and same: opts = same                   # Personengleis: eigener Weiterlauf
     if n in cand:   # Knoten auf einem Gleis: nur als Kreuzung durchlaufen (gleicher Way)
