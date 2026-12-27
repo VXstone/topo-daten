@@ -454,6 +454,10 @@ for st in betr:
     _GANZ.update({i_: st["id"] for i_ in feld_})
     _neu = sorted(i_ for i_, w in feld_.items() if not all(in_(xy(g)) for g in w["geometry"]))
     print(f"  Anlage ganz bei {st['tags']['name']}: {len(feld_)} Nebengleise, über die Bereichsgrenze: {_neu}")
+def _abst(p, a, b):          # Abstand Punkt – Strecke
+    dx, dy = b[0] - a[0], b[1] - a[1]; L2 = dx * dx + dy * dy
+    t = min(max(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, 0), 1) if L2 else 0
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
 for st in betr:
     name = st["tags"]["name"]; key = slug(name); R = _radius(st)
     c = xy(st); el = []; innen_ = _bereich(st["id"], c, R)
@@ -466,6 +470,10 @@ for st in betr:
             el.append(e); continue
         if innen_(xy(e)) or e["id"] in _gkn: el.append(e)
     sp_here = {w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail" and min(math.dist(xy(g), xy(m_)) for g in w["geometry"] for m_ in _ms) < 100}   # 100 m: Betriebsstellenknoten liegen in OSM oft neben dem Gleis (Selfranga Süd 61 m)
+    # Liegt auf einem langen geraden Gleis kein Gleispunkt innert 100 m, zählt der Abstand zur Linie (Zizers Altlöser: Kreuzungsstelle ohne
+    # Spur galt als Halt, ihr Kreuzungsgleis fehlte im Plan, 27.12.2026)
+    if not sp_here:
+        sp_here = {w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail" and min(_abst(xy(m_), xy(a_), xy(b_)) for a_, b_ in zip(w["geometry"], w["geometry"][1:]) for m_ in _ms) < 100}
     for w in out_w:
         if w["tags"].get("railway") == "rail" and w["tags"].get("spur", "1435") not in sp_here: continue   # nur die Spuren dieses Betriebspunkts (Belmont: keine SBB-Gleise)
         if w["tags"].get("railway") == "platform" or w["tags"].get("public_transport") == "platform":
@@ -485,7 +493,7 @@ for st in betr:
     _ge = sorted({v["nodes"][k_] for v in el if v["type"] == "way" and v["tags"].get("railway") in SCHMAL | {"rail"}
                   for k_ in (0, -1) if v["nodes"][k_] > 0 and _DEG_D[v["nodes"][k_]] == 1})
     spuren = sorted({w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail"
-                     and min(math.dist(xy(g), c) for g in w["geometry"]) < 100})
+                     and min(math.dist(xy(g), c) for g in w["geometry"]) < 100}) or sorted(sp_here)
     BP[key] = dict(name=name, id=st["id"], lat=st["lat"], lon=st["lon"], radius=R, spuren=spuren, gleisenden=_ge,
                    weichen=sum(1 for e in out_n if e.get("tags", {}).get("railway") == "switch" and math.dist(xy(e), c) < min(R, 600)),
                    normalspur=name in K.get("normalspur", {}), dienst=name in dienst)
