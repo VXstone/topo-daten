@@ -12,6 +12,7 @@ Konfig (Beispiel spurplan/regionen/mob/region.json):
   integriert      {"Halt": "Bahnhof"} – kein eigener Plan, liegt im Spurplan des Bahnhofs (R14)
   perimeter       [[lat, lon], …] – Vieleck der Region (REGELN 4.10): Gleise werden an seinem Rand geschnitten (offenes Ende =
                   Abgang), alles ausserhalb fehlt; ohne Angabe gilt nur bbox
+  perimeter_ohne  [[[lat, lon], …], …] – Löcher im Perimeter (Linie, die im Innern eines Rings liegt und nicht dazugehört: Chur – Arosa)
   betriebspunkte  {"Name": [lat, lon]} – SBB-Betriebspunkte (atlas), die in OSM keinen benannten Knoten haben (REGELN 3.4)
   weg_namen       Teilstrings von Stationsnamen, die nicht gezeichnet werden (z. B. "(funi)")
 
@@ -21,6 +22,7 @@ eigene Stationsknoten als railway=station), betriebspunkte.json.
 """
 import gzip, json, math, os, re, sys, unicodedata, collections
 from shapely.geometry import LineString, Point
+import osm_ids
 
 SRC, KONF, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 K = json.load(open(KONF))
@@ -57,6 +59,10 @@ _DEG_D = collections.Counter(n for e in D if e["type"] == "way" and e.get("tags"
                              for n in e["nodes"])     # Knotengrad in den vollständigen Daten (Gleisenden)
 # Ausstellungsstück ohne Anschluss (railway:preserved, kein Knoten mit einem andern Gleis gemeinsam: Otelfingen, 5 m): nicht zeichnen (REGELN 3.6)
 ways = [w for w in ways if not (w.get("tags", {}).get("railway:preserved") == "yes" and w["tags"].get("service") and all(_DEG_D[n] == 1 for n in w["nodes"]))]
+osm_ids.doppelt_verknuepft(ways)        # zwei gemeinsame Punkte kurz hintereinander = eine Weiche (REGELN 2.1)
+# Industriegleis ohne «service» (usage=industrial, 27.12.2026, Untervaz-Trimmis: das Werkgleis galt als Strecke nach Chur) ist ein Anschlussgleis (REGELN 3.6)
+for w in ways:
+    if w.get("tags", {}).get("usage") == "industrial" and not w["tags"].get("service") and not w["tags"].get("ref"): w["tags"] = {**w["tags"], "service": "spur"}
 # auch ohne diese Kennzeichnung: ein kurzes Stück ohne Liniennummer, das an keinem anderen Gleis hängt (Busswil, 39 m mit dem Wagen eines
 # Modellbahnclubs; Filisur, zwei lose Stücke von 16 und 27 m vor dem Prellbock). Es zählt das ganze zusammenhängende Stück, nicht der einzelne Way.
 # Gleise an einer Schiebebühne (Erkennung wie spurplan_schema, OSM lässt dort eine Lücke) sind angeschlossen und bleiben (Glion).
@@ -142,7 +148,8 @@ def kreis(w, name, R):
 if K.get("perimeter"):
     from shapely.geometry import Polygon
     from shapely.prepared import prep
-    _pp = prep(Polygon([xy(dict(lat=a, lon=b)) for a, b in K["perimeter"]])); _pin = lambda p_: _pp.contains(Point(p_))
+    _ring = lambda r_: [xy(dict(lat=a, lon=b)) for a, b in r_]
+    _pp = prep(Polygon(_ring(K["perimeter"]), [_ring(r_) for r_ in K.get("perimeter_ohne", [])])); _pin = lambda p_: _pp.contains(Point(p_))
     _wn = []
     for w in ways:
         if all(_pin(xy(g)) for g in w["geometry"]): _wn.append(w); continue
@@ -160,6 +167,10 @@ LIN, BET = set(K["linien"]), set(K.get("betreiber", []))
 # nur narrow_gauge als Linie galt). Schmalspur bleibt immer Linientyp; Normalspur nur, wenn eine Linie der Region als
 # railway=rail getaggt ist (MOB/Vereina unverändert: dort ist keine Linie Normalspur).
 LINIE_RW = SCHMAL | {w["tags"].get("railway") for w in ways if w["tags"].get("railway") == "rail" and w["tags"].get("ref") in LIN}
+# Dreischienengleis der Meterspurlinie (27.12.2026, RhB Chur – Ems, OSM railway=rail, gauge 1000;1435; REGELN 1.22): es gehört zur Linie, macht
+# aber die reine Normalspur daneben (SBB Chur, Werkgleise Ems) nicht zur Spur der Region – die kommt nur über «normalspur» dazu.
+NUR_SCHMAL = "rail" in LINIE_RW and all("1000" in w["tags"].get("gauge", "") for w in ways if w["tags"].get("railway") == "rail" and w["tags"].get("ref") in LIN)
+def _linienspur(t): return t.get("railway") in LINIE_RW and (not NUR_SCHMAL or t["railway"] in SCHMAL or "1000" in t.get("gauge", ""))
 haupt = [w for w in ways if w["tags"].get("railway") in LINIE_RW and w["tags"].get("ref") in LIN]
 H = [LineString([xy(g) for g in w["geometry"]]) for w in haupt]
 def nah(w, m):
@@ -172,7 +183,7 @@ _HN = {n for w in ways if w["tags"].get("railway") in LINIE_RW and w["tags"].get
 def _muendet(w): return K.get("aeste_muendung", True) and not w["tags"].get("ref") and (w["nodes"][0] in _HN or w["nodes"][-1] in _HN)
 for w in ways:
     t = w["tags"]; rw = t.get("railway")
-    if rw in LINIE_RW:
+    if _linienspur(t):
         if t.get("ref") in LIN or (t.get("operator") in BET and not t.get("ref")) or (not t.get("operator") and not t.get("ref") and nah(w, 60)) or _muendet(w):
             keep.append(w); continue
         for st_, R in K.get("aeste", {}).items(): keep += kreis(w, st_, R)
@@ -188,7 +199,7 @@ for w in ways:
 _kid = {w["id"] for w in keep}
 for _ in range(5):
     _kn = {n for w in keep if w["tags"].get("railway") in SCHMAL | {"rail"} for n in w["nodes"]}
-    neu_ = [w for w in ways if w["tags"].get("railway") in LINIE_RW and w["id"] not in _kid and not w["tags"].get("ref")
+    neu_ = [w for w in ways if _linienspur(w["tags"]) and w["id"] not in _kid and not w["tags"].get("ref")
             and w["nodes"][0] in _kn and w["nodes"][-1] in _kn and w["nodes"][0] != w["nodes"][-1]]
     if not neu_: break
     print("Lücke zwischen übernommenen Gleisen geschlossen:", sorted(w["id"] for w in neu_))
@@ -241,6 +252,19 @@ weg = K.get("weg_namen", [])
 BP_TYP = K.get("bp_typen", ["station", "halt", "yard", "junction", "spur_junction", "crossover", "service_station", "car_shuttle", "site"])
 RANG = {t_: i for i, t_ in enumerate(BP_TYP)}
 sw_nodes = [e for e in nodes if e.get("tags", {}).get("railway") == "switch" and e["id"] in used]
+# Weiche, die in OSM nicht als railway=switch erfasst ist (27.12.2026, Serneus, Trimmis Abzweigung; REGELN 3.4): auf den Streckengleisen der
+# Linien treffen sich drei Gleisstücke. Zählt wie eine erfasste Weiche.
+_nb = collections.defaultdict(set)
+for w in keep:
+    if w["tags"].get("railway") in SCHMAL | {"rail"} and w["tags"].get("ref") in LIN | {None} and not w["tags"].get("service"):
+        for a_, b_ in zip(w["nodes"], w["nodes"][1:]): _nb[a_].add(b_); _nb[b_].add(a_)
+_swi = {e["id"] for e in sw_nodes} | {e["id"] for e in nodes if e.get("tags", {}).get("railway") in ("railway_crossing", "buffer_stop")}
+_gg = {n: g for w in keep for n, g in zip(w["nodes"], w["geometry"])}
+for n_ in sorted(n_ for n_, v_ in _nb.items() if len(v_) == 3 and n_ not in _swi):
+    print(f"  Weiche ohne OSM-Tag: Knoten {n_} bei {_gg[n_]['lat']:.5f},{_gg[n_]['lon']:.5f}")
+    _alt = next((e for e in nodes if e["id"] == n_), {})
+    sw_nodes.append(dict(type="node", id=n_, lat=_gg[n_]["lat"], lon=_gg[n_]["lon"], tags={**_alt.get("tags", {}), "railway": "switch"}))
+    nodes = [e for e in nodes if e["id"] != n_] + [sw_nodes[-1]]
 def n_weichen(e, R=250): return sum(1 for q in sw_nodes if math.dist(xy(q), xy(e)) < R)
 kand = [e for e in nodes if e.get("tags", {}).get("railway") in BP_TYP and e["tags"].get("name")]
 gruppen = {}
@@ -250,13 +274,13 @@ for e in sorted(kand, key=lambda e: RANG[e["tags"]["railway"]]):
         nah_ = [k_ for k_, g_ in gruppen.items() if g_[0]["tags"]["name"] == t["name"] or math.dist(xy(g_[0]), xy(e)) < 150]
         key_ = nah_[0] if nah_ else f"_{e['id']}"
     gruppen.setdefault(key_, []).append(e)
-betr, dienst = [], set()
+betr, dienst = [], set(); ohne_w = []
 for key_, g_ in gruppen.items():
     st = g_[0]; name = st["tags"]["name"]; typ = st["tags"]["railway"]
     if any(x in name for x in weg) or name in K.get("integriert", {}): continue      # integriert: Halt liegt im Plan des Nachbarbahnhofs (Regel R14)
     pv = any(e["tags"]["railway"] in ("station", "halt") for e in g_)
     if min((Point(xy(st)).distance(g) for g in G), default=1e9) > (40 if pv else 80): continue
-    if not pv and n_weichen(st) == 0: print(f"  ohne Weiche, kein Plan: {name} ({typ})"); continue
+    if not pv and n_weichen(st) == 0: print(f"  ohne Weiche, kein Plan: {name} ({typ})"); ohne_w.append(st); continue
     stations[name] = st; betr.append(st)
     if not pv: dienst.add(name)
 # Netz: jede Weiche auf einem Streckengleis der Linien gehört zu einem Betriebspunkt. Bis «weiche_bp_m» (1000 m) wird sie
@@ -270,6 +294,13 @@ for q in sw_nodes:
     b_ = min(betr, key=lambda b: math.dist(xy(q), xy(b))); d_ = math.dist(xy(q), xy(b_))
     if d_ <= K.get("weiche_bp_m", 1000): R_MIN[b_["tags"]["name"]] = max(R_MIN.get(b_["tags"]["name"], 0), d_ + 150)
     else: frei.append(q)
+# Streckenweichen fern jedes Betriebspunkts: liegt eine benannte Betriebsstelle näher als «weiche_bp_m», die nur keine Weiche im engen
+# Umkreis hat (27.12.2026, Kreuzungsstelle Capäls: beide Weichen 450 m entfernt), gehören sie ihr (REGELN 3.4), sonst «?».
+for q in list(frei):
+    b_ = min(ohne_w, key=lambda b: math.dist(xy(q), xy(b)), default=None)
+    if b_ is None or math.dist(xy(q), xy(b_)) > K.get("weiche_bp_m", 1000): continue
+    nm = b_["tags"]["name"]; frei.remove(q); R_MIN[nm] = max(R_MIN.get(nm, 0), math.dist(xy(q), xy(b_)) + 150)
+    if b_ not in betr: print(f"  Betriebspunkt mit fernen Weichen: {nm}"); stations[nm] = b_; betr.append(b_); dienst.add(nm)
 cl = []
 for q in frei:
     c_ = next((c_ for c_ in cl if any(math.dist(xy(q), xy(r_)) < 300 for r_ in c_)), None)
@@ -457,6 +488,10 @@ for st in betr:
     _GANZ.update({i_: st["id"] for i_ in feld_})
     _neu = sorted(i_ for i_, w in feld_.items() if not all(in_(xy(g)) for g in w["geometry"]))
     print(f"  Anlage ganz bei {st['tags']['name']}: {len(feld_)} Nebengleise, über die Bereichsgrenze: {_neu}")
+def _abst(p, a, b):          # Abstand Punkt – Strecke
+    dx, dy = b[0] - a[0], b[1] - a[1]; L2 = dx * dx + dy * dy
+    t = min(max(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, 0), 1) if L2 else 0
+    return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
 for st in betr:
     name = st["tags"]["name"]; key = slug(name); R = _radius(st)
     c = xy(st); el = []; innen_ = _bereich(st["id"], c, R)
@@ -469,6 +504,10 @@ for st in betr:
             el.append(e); continue
         if innen_(xy(e)) or e["id"] in _gkn: el.append(e)
     sp_here = {w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail" and min(math.dist(xy(g), xy(m_)) for g in w["geometry"] for m_ in _ms) < 100}   # 100 m: Betriebsstellenknoten liegen in OSM oft neben dem Gleis (Selfranga Süd 61 m)
+    # Liegt auf einem langen geraden Gleis kein Gleispunkt innert 100 m, zählt der Abstand zur Linie (Zizers Altlöser: Kreuzungsstelle ohne
+    # Spur galt als Halt, ihr Kreuzungsgleis fehlte im Plan, 27.12.2026)
+    if not sp_here:
+        sp_here = {w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail" and min(_abst(xy(m_), xy(a_), xy(b_)) for a_, b_ in zip(w["geometry"], w["geometry"][1:]) for m_ in _ms) < 100}
     for w in out_w:
         if w["tags"].get("railway") == "rail" and w["tags"].get("spur", "1435") not in sp_here: continue   # nur die Spuren dieses Betriebspunkts (Belmont: keine SBB-Gleise)
         if w["tags"].get("railway") == "platform" or w["tags"].get("public_transport") == "platform":
@@ -488,7 +527,7 @@ for st in betr:
     _ge = sorted({v["nodes"][k_] for v in el if v["type"] == "way" and v["tags"].get("railway") in SCHMAL | {"rail"}
                   for k_ in (0, -1) if v["nodes"][k_] > 0 and _DEG_D[v["nodes"][k_]] == 1})
     spuren = sorted({w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail"
-                     and min(math.dist(xy(g), c) for g in w["geometry"]) < 100})
+                     and min(math.dist(xy(g), c) for g in w["geometry"]) < 100}) or sorted(sp_here)
     BP[key] = dict(name=name, id=st["id"], lat=st["lat"], lon=st["lon"], radius=R, spuren=spuren, gleisenden=_ge,
                    weichen=sum(1 for e in out_n if e.get("tags", {}).get("railway") == "switch" and math.dist(xy(e), c) < min(R, 600)),
                    normalspur=name in K.get("normalspur", {}), dienst=name in dienst)

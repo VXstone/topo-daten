@@ -68,6 +68,7 @@ def messen(b, check=None, regeln=None):
 GEWICHTE = {
     # Topologie (hart): Bahnhofsplan A–F, Region T1–T8, Verkettung V/S, Perron fehlt P1
     **{f"topo_{x}": 50 for x in "ABCDEF"}, **{f"topo_T{i}": 50 for i in range(1, 9)},
+    "topo_GS": 50,      # Lagesuche: Kreuzung ohne Grund im Regionalplan (27.12.2026)
     **{f"verk_{x}": 50 for x in ("V1", "V2", "V3", "S1", "S2", "S3")}, "perron_P1": 30,
     # Ruhe (D. Eckenstein 4.11.: Treppen sehr unruhig, dann unmotivierte Ecken)
     "ruhe_treppen": 8, "ruhe_ecken": 4,

@@ -2291,6 +2291,21 @@ for r in routes:
             q1_ = np.array(_PLh.interpolate(min(_PLh.length, s_ + 6)).coords[0]); u_ = (q1_ - q0_) / (np.linalg.norm(q1_ - q0_) or 1)
             HALT_AT[nid] = (p_, u_, k)
             HALT_RT[nid] = id(r)
+    # REGELN 1.17 (27.12.2026, Malans): die Lage oben folgt der Strecke vor dem Glätten. Liegt der Perron neben dem gezeichneten Gleis oder
+    # quer dazu, kommt der Halt auf das längste gerade Stück der gezeichneten Gleise (gleicher Anteil)
+    _gz = [_LS([tuple(map(float, q_)) for q_ in l_]) for l_ in g_["lines"] if len(l_) > 1]
+    for nid in _hl if _gz else []:
+        p_, u_, _ = HALT_AT[nid]; m_ = _Pt(p_)
+        def _winkel(l_, s_):
+            q0_, q1_ = (np.array(l_.interpolate(min(max(s_ + d_, 0), l_.length)).coords[0]) for d_ in (-20, 20)); v_ = (q1_ - q0_) / (np.linalg.norm(q1_ - q0_) or 1)
+            return math.degrees(math.acos(min(1.0, abs(float(v_ @ np.asarray(u_, float))))))
+        if all(l_.distance(m_) <= (k - 1) / 2 * TG + 8 and _winkel(l_, l_.project(m_)) < 10 for l_ in _gz): continue
+        c_ = np.asarray(g_["lines"][0], float); i_ = int(np.argmax(np.hypot(*np.diff(c_, axis=0).T))); A_, B_ = c_[i_], c_[i_ + 1]
+        if np.linalg.norm(B_ - A_) < 60: continue
+        s_ = min(max(LineString(c_).project(m_) / (LineString(c_).length or 1), 0.2), 0.8) if len(_hl) == 1 else (_hl.index(nid) + 1) / (len(_hl) + 1)
+        q_ = A_ + (B_ - A_) * s_; v_ = (B_ - A_) / np.linalg.norm(B_ - A_)
+        q_ = np.mean([l_.interpolate(l_.project(_Pt(q_))).coords[0] for l_ in _gz], axis=0)
+        print(f"REGELN 1.17 Halt {nodes[nid]['name']} auf das gerade Gleis gelegt ({p_[0]:.0f}/{p_[1]:.0f} -> {q_[0]:.0f}/{q_[1]:.0f})"); HALT_AT[nid] = (q_, v_, k)
 print(f"  Spurwechsel gezeichnet: {XO_N[0]}")
 # Stösse zwischen Strecken an Abzweigen (Vauseyon 20.10.: "Doppelspur Achsabstand springt oder Winkel"): enden zwei Linien
 # verschiedener Strecken fast am selben Punkt in ähnlicher Richtung, werden beide Enden auf den Mittelpunkt gelegt und

@@ -301,16 +301,32 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             if all(v is not None for v in vs) and vs[0]["v"][0] * vs[1]["v"][0] < 0: inner.add(n)
     hubs = [n for n in MAJOR if n not in inner]
     # Ketten ablaufen
-    chains, seen = [], set()
-    for h in hubs:
-        for k in inc[h]:
-            if k in seen: continue
-            seq, ks, cur, kk = [h], [k], h, k
-            while True:
-                seen.add(kk); nxt = other(kk, cur); seq.append(nxt)
-                if nxt not in inner: break
-                kk = [x for x in inc[nxt] if x != kk][0]; ks.append(kk); cur = nxt
-            chains.append(dict(seq=seq, ks=ks, km=sum(routes[x]["length"] for x in ks) / 1000.0))
+    def _ketten():
+        chains, seen = [], set()
+        for h in hubs:
+            for k in inc[h]:
+                if k in seen: continue
+                seq, ks, cur, kk = [h], [k], h, k
+                while True:
+                    seen.add(kk); nxt = other(kk, cur); seq.append(nxt)
+                    if nxt not in inner: break
+                    kk = [x for x in inc[nxt] if x != kk][0]; ks.append(kk); cur = nxt
+                chains.append(dict(seq=seq, ks=ks, km=sum(routes[x]["length"] for x in ks) / 1000.0))
+        return chains
+    chains = _ketten()
+    # Kehrt eine Kette in der Karte an einem Bahnhof ohne Abzweig um (27.12.2026, Landquart zwischen Chur und Klosters: Knick 105°), wird er
+    # ein Knoten: die Achse darf dort knicken (REGELN 4.15). Gemessen zu den Enden der Kette, nicht zum Nachbarn (Kehrschleifen zählen nicht).
+    while True:
+        kand = []
+        for ch in chains:
+            for i in range(2, len(ch["seq"]) - 2):
+                n = ch["seq"][i]; v0, v1 = geo[n] - geo[ch["seq"][0]], geo[ch["seq"][-1]] - geo[n]
+                if ch["seq"][0] == ch["seq"][-1] or min(np.linalg.norm(v0), np.linalg.norm(v1)) < 5000: continue
+                kand.append((_wink(v0, v1), n))
+        kand = [k_ for k_ in kand if k_[0] > float(P.get("kette_umkehr", 100))]
+        if not kand: break
+        w_, n = max(kand, key=lambda t: (t[0], -t[1] if isinstance(t[1], int) else 0)); inner.discard(n); hubs.append(n)
+        print(f"  Kette kehrt um, eigener Knoten: {nodes[n]['name']} ({w_:.0f}°)"); chains = _ketten()
     # Drehung der Knoten-Bahnhöfe
     rot = dict(fix)
     # Achsen-Gerüst (REGELN 4.15, Schritt L1, 27.11.2026): durchgehende Strecken über Knoten hinweg sind Achsen; Drehung der

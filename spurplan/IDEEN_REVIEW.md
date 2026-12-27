@@ -166,6 +166,8 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   nebeneinander liegen, auf dieselbe Ebene legen; das wirkt auf alle Depots und braucht einen eigenen Vergleich.
   (g) Wiesen II, Bärentritt, Brail II: Tunnel mit weniger als 80 m Abstand zeichnet der Regionalplan als einen, darum fehlen die
   Portale dazwischen (10–60 m offene Strecke). So in allen Regionen.
+  (h) 27.12.2026: Chur Wiesental zwei kurze Stümpfe mit Pfeil; Chur Gl. 37 rechts mit kleinem Buckel und Lücke vor dem Pfeil;
+  Reichenau-Tamins Buckel im Gleis nach Disentis; Titel «Domat» statt «Domat/Ems».
 - **Reste aus der Meterspur Biel – Ins (26.12.2026):** (a) Biel Gl. 11: das Tunnelportal liegt in OSM zwischen den beiden Weichen der
   Ausfahrt und wird nicht gezeichnet. (b) Nidau, Brüttelen, Ins Dorf und weitere: Gleisnummern fehlen in SBB- und OSM-Daten, darum «?» (REGELN 1.20).
 - **Reste aus der Erweiterung Neuchâtel (27.12.2026, Kallnach–Lyss–Busswil und Payerne–Yverdon):** (a) Aarberg: die zwei linken Pfeile und die
