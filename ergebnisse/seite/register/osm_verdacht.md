@@ -1,8 +1,8 @@
-# OSM-Verdacht (34) – Register 47 Bahnhöfe, 27 Pläne
+# OSM-Verdacht (35) – Register 47 Bahnhöfe, 27 Pläne
 
 - OB Betriebspunkt im Perimeter ohne Plan: 21
+- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 6
 - OG Gleise mit Perron SBB ≠ OSM: 5
-- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 5
 - OR Abkürzung atlas ≠ OSM railway:ref: 1
 - OK Keine OSM-Station gefunden: 1
 - OL Linie SBB nicht unter den OSM-Linien im Plan: 1
@@ -17,6 +17,7 @@
 | OK | SAAV | Sagliains Autoverlad: keine OSM-Station mit diesem Namen, dieser Abkürzung oder BPUIC |
 | OL | SO | Solothurn: Linie SBB 292 (km 0.0) nicht unter den OSM-Linien im Plan (410, 415, 421) |
 | OG | ZGH | Zürich Giesshübel: Gleis mit Perron laut SBB 2 ohne Perron-ref in OSM (SBB 1/2 · OSM 1) |
+| OZ | filisur | Plan filisur: Gleis 207932133 endet offen an Knoten 2181854992 (r27b, 7.33 m neben Gleis 324022469) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | rossiniere | Plan rossiniere: Gleis 230610188 endet offen an Knoten 2390971342 (r27b, 4.61 m neben Gleis 96700327) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | corcelles_nord | Plan corcelles_nord: Gleis 321270773 endet offen an Knoten 1975603051 (r27b, 11.85 m neben Gleis 186888753) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | chamby | Plan chamby: Gleis 532529613 endet offen an Knoten 361187530 (r27b, 6.52 m neben Gleis 97681168) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |

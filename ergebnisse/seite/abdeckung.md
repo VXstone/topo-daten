@@ -9,16 +9,16 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | 0k4j | region |  | 318.6 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | VD1 | 29.4 | Gleis unter Gleis, sehr steil |
-| · | 3ctb | mob__montreux |  | 193.8 | Knubbel, keine Gegen-S-Kurve |
+| · | 3ctb | mob__montreux |  | 196.7 | Knubbel, keine Gegen-S-Kurve |
 | ✓ | 3d6h | konolfingen | MQ | 26.7 | Abstellgleise über Streckengleise |
 | · | 3za5 | region |  | 289.3 | 90 Grad, statt 2 Weichen nur eine |
 | · | 4xdm | region |  | 420.8 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MX | 28.7 | Perron zwischen 4 und 3 |
 | ✓ | 6gk4 | mob__zweisimmen | VB1, VD1 | 10.0 | noch ein Gleis links raus |
 | · | 6rwy | mob__montreux |  | 81.6 | keine Mittelperrons Normalspur |
-| ✓ | 7ma7 | solothurn | VB1 | 8.5 | Fenster bis Abzweig |
+| ✓ | 7ma7 | solothurn | VB1, VD1 | 8.5 | Fenster bis Abzweig |
 | · | 8bce | konolfingen |  | 71.9 | Gleise hin und her, Pfeile retour |
-| · | 8gyi | mob__montreux |  | 45.9 | Knick vor Tunnelportal |
+| · | 8gyi | mob__montreux |  | 48.8 | Knick vor Tunnelportal |
 | · | afkt | mob__montreux |  | 86.3 | Mindestabstand |
 | · | b3j5 | mob__zweisimmen |  | 50.4 | DKW? |
 | · | bhlv | aarau |  | 152.3 | 4/5 Hauptachsen gerade |
@@ -30,13 +30,13 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | ✓ | fmlk | aarau | VB1, VD1 | 29.2 | Zwischengeraden |
 | · | foiy | solothurn |  | 584.9 | Gleis nicht mehr lang (Pfeil) |
-| · | fuyq | region_vereina |  | 537.8 | fettes Gleis endet an Perron/Autoverlad |
-| · | i06s | region_mob |  | 319.0 | Symbol Schiebebühne |
+| · | fuyq | region_vereina |  | 536.9 | fettes Gleis endet an Perron/Autoverlad |
+| · | i06s | region_mob |  | 318.0 | Symbol Schiebebühne |
 | · | j57v | region |  | 772.9 | Knubbel vom geraden Strang |
 | · | jbs1 | region |  | 282.5 | fehlen Weichen |
-| · | jxpf | region_vereina |  | 454.3 | S-Kurve Klosters |
+| · | jxpf | region_vereina |  | 454.4 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 90.1 | Zwischengerade? |
-| · | k4qi | region_mob |  | 163.8 | Stumpen? |
+| · | k4qi | region_mob |  | 153.3 | Stumpen? |
 | · | ldor | aarau |  | 84.1 | was ist das für ein Gleis |
 | · | ldwo | mob__zweisimmen |  | 71.8 | Versatz? |
 | · | lhm4 | aarau |  | 118.4 | Stummel richtige Seite? |
@@ -48,16 +48,16 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | q31m | mob__zweisimmen | MQ | 15.5 | Meterspur an 6/7 nicht angebunden |
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
 | ✓ | r9xv | aarau | VD1 | 11.1 | Stummel korrekt? |
-| · | rap4 | region_mob |  | 622.3 | Nebengleis nicht fett |
+| · | rap4 | region_mob |  | 614.7 | Nebengleis nicht fett |
 | ✓ | t6x0 | solothurn | G6, MX | 9.7 | Kreuzung in OSM? |
 | ✓ | tnvp | konolfingen | MQ | 28.4 | Knubbel kurz gerade |
 | · | ttv8 | konolfingen |  | 49.3 | DKW? |
 | ✓ | u13h | mob__zweisimmen | MQ | 19.2 | Stumpen Normalspur? |
 | · | uyue | solothurn |  | 45.2 | Perron auf Gleis, gerader Knubbel |
-| · | v2w8 | region_mob |  | 222.1 | Riesenabstand Schiebebühne |
+| · | v2w8 | region_mob |  | 211.2 | Riesenabstand Schiebebühne |
 | ✓ | vnyq | aarau | VB1, VD1 | 9.2 | Zwischengerade |
 | · | wvrp | mob__zweisimmen |  | 53.4 | kreuzt das andere oder biegt von DKW falsch ab |
-| · | wyu2 | region_mob |  | 246.2 | dieser Perron? |
-| · | xke0 | solothurn |  | 119.6 | Zwischengerade, doppelter Abstand |
+| · | wyu2 | region_mob |  | 235.5 | dieser Perron? |
+| · | xke0 | solothurn |  | 119.8 | Zwischengerade, doppelter Abstand |
 | · | z6f2 | konolfingen |  | 63.1 | DKW? |
 | · | zcz3 | solothurn |  | 232.5 | nicht verbunden |
