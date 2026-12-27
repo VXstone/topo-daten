@@ -18,6 +18,7 @@ import json, os, sys, shutil, subprocess, time, tempfile, collections
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import grundpruefung
 import qualitaet as Q
 
 NAME = sys.argv[1]
@@ -51,6 +52,9 @@ def bewerten(drehung):
     tr = os.path.join(TMP, "topologie_region.json")
     if os.path.exists(tr):
         for t in json.load(open(tr)): k[f"topo_{t['regel']}"] += 1
+    # Kreuzung ohne Grund durch die Drehung = Topologiefehler (Sagliains 27.12.2026: −75° war ruhiger, ein Nebengleis lief um die Ecke
+    # über zwei andere). Schnitte in den Bahnhofplänen selbst sind in jeder Drehung gleich und zählen darum im Vergleich nicht.
+    k["topo_GS"] = len(grundpruefung.schnitte(open(os.path.join(TMP, "suche.svg"), encoding="utf-8").read()))
     lp = os.path.join(TMP, "lage_pruefung.json")                       # Grundsatz 2: Lage gegen die Karte
     if os.path.exists(lp):
         for t in json.load(open(lp)): k[f"lage_{t['regel']}"] += 1

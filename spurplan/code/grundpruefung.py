@@ -174,6 +174,56 @@ def ebene_schaetzen(linien):
     return 24.0
 
 
+def _richtung(G, i, p, weg=3.0):
+    L_ = G[i]; t = L_.project(Point(p))
+    q0, q1 = L_.interpolate(max(0, t - weg)), L_.interpolate(min(L_.length, t + weg))
+    u = np.array([q1.x - q0.x, q1.y - q0.y]); n = np.linalg.norm(u)
+    return u / n if n > 1e-9 else None
+
+
+def _schnitte(D, G, tree, kreuz=()):
+    """GS: [(Punkt, Winkel)] der Schnitte ohne Grund (eigene Suche über ganze Linien, auch an Ecken der Polylinie, dann Ausnahmen).
+    kreuz = Orte der OSM-Kreuzungsknoten im Netzmodell des Plans."""
+    linien = D["linien"]
+    enden = [g["echt"][k] for g in linien for k in (0, -1)]
+    in_luecke = lambda p: any(l_.contains(Point(p)) for l_ in D["luecken"])
+    unter_schild = lambda p: any(s_.buffer(0.5).contains(Point(p)) for s_ in D["schilder"])
+
+    gesehen = []
+    for i in range(len(G)):
+        for j in tree.query(G[i]):
+            j = int(j)
+            if j <= i: continue
+            x = G[i].intersection(G[j])
+            if x.is_empty: continue
+            for q in getattr(x, "geoms", [x]):
+                if q.geom_type != "Point": continue
+                p = np.array([q.x, q.y])
+                if any(np.linalg.norm(p - e) < 2.0 for e in enden): continue                # Knoten (Weiche, Stoss)
+                ui, uj = _richtung(G, i, p), _richtung(G, j, p)
+                if ui is None or uj is None: continue
+                w = math.degrees(math.acos(min(1.0, abs(float(ui @ uj)))))
+                if w < 10: continue                                                     # tangential (Weichenbogen)
+                # sichtbar ein Schnitt nur, wenn beide Gleise über die Strichbreite des anderen hinaus weiterlaufen; sonst
+                # ist es eine Einmündung mit Überstand (Weiche, im Regionalplan oft 1–4 px)
+                rest = lambda a, b: min(G[a].project(Point(p)), G[a].length - G[a].project(Point(p))) * math.sin(math.radians(w))
+                if rest(i, j) <= linien[j]["w"] / 2 + 1.0 or rest(j, i) <= linien[i]["w"] / 2 + 1.0: continue
+                if unter_schild(p): continue
+                if sum(np.linalg.norm(p - b) < 14 for b in D["boegen"]) >= 2: continue  # DKW-Symbol
+                if any(np.linalg.norm(p - k) <= 9 for k in kreuz): continue              # OSM-Kreuzung (gleiche Ebene)
+                if in_luecke(p) or any(np.linalg.norm(p - f) < 12 for f in D["fluegel"]): continue   # Niveautrennung
+                if any(np.linalg.norm(p - g) < 3 for g in gesehen): continue
+                gesehen.append(p)
+                yield p, w
+
+
+def schnitte(svg_text):
+    """Schnitte ohne Grund eines Plans ohne die übrigen (langsamen) Prüfungen, für die Lagesuche."""
+    D = lesen(re.sub(r"</(\w+)<", r"</\1><", svg_text))
+    G = [LineString(g["echt"]) for g in D["linien"]]
+    return list(_schnitte(D, G, STRtree(G))) if G else []
+
+
 def pruefen(svg_text, netz=None, lane=None):
     svg_text = re.sub(r"</(\w+)<", r"</\1><", svg_text)        # Basel/Bern (fest): «</text<circle» – Browser verzeiht es
     D = lesen(svg_text)
@@ -187,12 +237,6 @@ def pruefen(svg_text, netz=None, lane=None):
     in_luecke = lambda p: any(l_.contains(Point(p)) for l_ in D["luecken"])
     unter_schild = lambda p: any(s_.buffer(0.5).contains(Point(p)) for s_ in D["schilder"])
 
-    def richtung(i, p, weg=3.0):
-        L_ = G[i]; t = L_.project(Point(p))
-        q0, q1 = L_.interpolate(max(0, t - weg)), L_.interpolate(min(L_.length, t + weg))
-        u = np.array([q1.x - q0.x, q1.y - q0.y]); n = np.linalg.norm(u)
-        return u / n if n > 1e-9 else None
-
     # Messungen aus dem Prüfstand (gleiche Definitionen): X, QK, K
     M = PM.messen(svg_text, lane)
     kreuz = []
@@ -200,32 +244,9 @@ def pruefen(svg_text, netz=None, lane=None):
         kreuz = [np.array([v["x"], v["y"]]) for v in netz.get("knoten", {}).values()
                  if v.get("typ") == "railway_crossing" and v.get("y") is not None]
 
-    # GS Schnitt: eigene Suche über ganze Linien (auch an Ecken der Polylinie), dann Ausnahmen
-    gesehen = []
-    for i in range(len(G)):
-        for j in tree.query(G[i]):
-            j = int(j)
-            if j <= i: continue
-            x = G[i].intersection(G[j])
-            if x.is_empty: continue
-            for q in getattr(x, "geoms", [x]):
-                if q.geom_type != "Point": continue
-                p = np.array([q.x, q.y])
-                if any(np.linalg.norm(p - e) < 2.0 for _, e in enden): continue           # Knoten (Weiche, Stoss)
-                ui, uj = richtung(i, p), richtung(j, p)
-                if ui is None or uj is None: continue
-                w = math.degrees(math.acos(min(1.0, abs(float(ui @ uj)))))
-                if w < 10: continue                                                     # tangential (Weichenbogen)
-                # sichtbar ein Schnitt nur, wenn beide Gleise über die Strichbreite des anderen hinaus weiterlaufen; sonst
-                # ist es eine Einmündung mit Überstand (Weiche, im Regionalplan oft 1–4 px)
-                rest = lambda a, b: min(G[a].project(Point(p)), G[a].length - G[a].project(Point(p))) * math.sin(math.radians(w))
-                if rest(i, j) <= linien[j]["w"] / 2 + 1.0 or rest(j, i) <= linien[i]["w"] / 2 + 1.0: continue
-                if unter_schild(p): continue
-                if sum(np.linalg.norm(p - b) < 14 for b in D["boegen"]) >= 2: continue  # DKW-Symbol
-                if any(np.linalg.norm(p - k) <= 9 for k in kreuz): continue              # OSM-Kreuzung (gleiche Ebene)
-                if in_luecke(p) or any(np.linalg.norm(p - f) < 12 for f in D["fluegel"]): continue   # Niveautrennung
-                if any(np.linalg.norm(p - g) < 3 for g in gesehen): continue
-                gesehen.append(p); bef("GS", p, f"Gleise kreuzen sich ({w:.0f}°) ohne DKW, Kreuzung oder Niveautrennung")
+    # GS Schnitt
+    for p, w in _schnitte(D, G, tree, kreuz):
+        bef("GS", p, f"Gleise kreuzen sich ({w:.0f}°) ohne DKW, Kreuzung oder Niveautrennung")
 
     # GG Gleis auf Gleis (VD1-Definition)
     for i in range(len(G)):
@@ -261,7 +282,7 @@ def pruefen(svg_text, netz=None, lane=None):
         for k in (tree.query(Point(tip).buffer(0.5 * lane)) if tree else []):
             k = int(k)
             if k in eigene or G[k].distance(Point(tip)) >= 0.5 * lane: continue
-            u = richtung(k, (lambda q: (q.x, q.y))(G[k].interpolate(G[k].project(Point(tip)))))
+            u = _richtung(G, k, (lambda q: (q.x, q.y))(G[k].interpolate(G[k].project(Point(tip)))))
             if u is not None and abs(float(u @ d)) > 0.97: continue    # paralleles Nachbargleis: Abstand regeln Q/F
             nah.append(G[k].distance(Point(tip)))
         if nah: bef("GP", tip, f"Pfeilspitze {min(nah):.1f} px neben einem Gleis (< ½ Ebene)")
@@ -286,7 +307,7 @@ def pruefen(svg_text, netz=None, lane=None):
                 if k == i or G[k].distance(Point(e)) > 1.2: continue
                 t_ = G[k].project(Point(e))
                 if t_ < 1.5 or t_ > G[k].length - 1.5: continue                          # Stoss/Fortsetzung
-                u = richtung(k, e)
+                u = _richtung(G, k, e)
                 if u is None: continue
                 a = math.degrees(math.acos(min(1.0, abs(float(u @ v)))))
                 if a >= 75: bef("GW", e, f"Gleis stösst unter {a:.0f}° auf ein anderes Gleis"); break
