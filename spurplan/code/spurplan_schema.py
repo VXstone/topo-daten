@@ -161,7 +161,17 @@ KLEIN_ENDEN, KLEIN_GLEISE, KLEIN_GRUPPE = 2, 3, 5         # kleine Anlage: immer
 GROSS_ENDEN, GROSS_GLEISE, GROSS_M, GROSS_WEIT_M = 10, 8, 1200, 200           # Pfeil erst, wenn die Anlage mehr Gleisenden, Gleise oder Gleismeter hat oder weiter wegführt (Daniel 24.12.2026)
 _GROSS_KN = set()          # Weichen grösserer Anlagen (bleiben Pfeile)
 LANG_M = 300               # «sehr langes Anschlussgleis» (Daniel 24.12.2026): führt es weiter von seiner Weiche weg, steht ein Pfeil (Suhr, RG4)
-_LANG = lambda kn, ansch: max(min(math.dist(*(((_ALL_LL[x][0] * 110540), _ALL_LL[x][1] * 111320 * math.cos(math.radians(_ALL_LL[n][0]))) for x in (n, q))) for q in ansch) for n in kn)
+def _fuehrt_weg(kn, ansch, weg):
+    """Das Anschlussgleis führt mehr als LANG_M von seiner Weiche und mehr als GROSS_WEIT_M vom nächsten gezeichneten Gleis weg. Liegt es
+    neben den gezeichneten Gleisen (Landquart, Ems Werk 27.12.2026), bleibt es im Plan."""
+    q_ = 111320 * math.cos(math.radians(_ALL_LL[next(iter(kn))][0])); X_ = lambda n: (_ALL_LL[n][1] * q_, _ALL_LL[n][0] * 110540)
+    fern = [n for n in kn if min(math.dist(X_(n), X_(a_)) for a_ in ansch) > LANG_M]
+    if not fern: return False
+    def quer(p_, a_, b_):
+        dx, dy = b_[0] - a_[0], b_[1] - a_[1]; t = max(0.0, min(1.0, ((p_[0] - a_[0]) * dx + (p_[1] - a_[1]) * dy) / ((dx * dx + dy * dy) or 1.0)))
+        return math.hypot(p_[0] - a_[0] - t * dx, p_[1] - a_[1] - t * dy)
+    st_ = [(X_(a_), X_(b_)) for i_, w in _NORM.items() if i_ not in weg for a_, b_ in zip(w["nodes"], w["nodes"][1:])]
+    return any(min(quer(X_(n), a_, b_) for a_, b_ in st_) > GROSS_WEIT_M for n in fern)
 def _nah(a, b, m=40):
     return any(math.hypot((_ALL_LL[x][0] - _ALL_LL[y][0]) * 110540, (_ALL_LL[x][1] - _ALL_LL[y][1]) * 111320 * math.cos(math.radians(_ALL_LL[x][0]))) <= m
                for x in a for y in b)
@@ -194,7 +204,7 @@ def _kleine_anlagen(weg, da):
         gl = len(ansch) + len(enden) - 1
         teile.append(dict(komp=komp, ansch=ansch, enden=len(enden), m=_laenge(komp),
                           sehr_klein=not offen and len(enden) <= KLEIN_ENDEN and gl <= KLEIN_GLEISE
-                          and not (enden and _LANG(kn, ansch) > LANG_M),
+                          and not (enden and _fuehrt_weg(kn, ansch, weg)),
                           klein=not offen and len(enden) <= GROSS_ENDEN and gl <= (GROSS_GLEISE if enden else KLEIN_GLEISE)))
     # Pfeil nur bei einem grossen Gleisfeld (Aarau GB, Depot Montbovon) oder einem sehr langen Anschlussgleis; sonst auszeichnen.
     # Teile, die am gleichen gezeichneten Nebengleis hängen, sind ein Gleisfeld, mit dessen schon gezeichneten Gleisenden (Depot Montreux: acht hinter einer Weichenstrasse, Pfeile).
@@ -311,7 +321,6 @@ def _durchgehende_nebengleise(schon=(), min_m=180, max_m=600):
             n_, y, l_ = y, c_, l_ + l2; weg.add(w2)
         return weg if l_ <= 60 and any(x in da and vor(n_, y, c_) for x, c_, _ in an[y]) else None
     for b_, t_ in treff.items():
-        if len(t_) == 2 and _nah({t_[0][2]}, {t_[1][2]}, 60): continue      # beginnt an derselben Weichenstrasse: Teil des Gleisfelds, Pfeil (Brugg B9/B10, RG4)
         # gabelt sich das Gleis erst an seinem Ende und münden beide Äste gleich danach in gezeichnete Gleise, gilt es als durchgehend
         # (Chur Gl. 69 nach Gl. 12 und 13, 27.12.2026: sonst stand an Gl. 12 ein Stumpen mit Prellbock quer über Gl. 13)
         for v_, weg, _, L_ in t_:
@@ -319,7 +328,7 @@ def _durchgehende_nebengleise(schon=(), min_m=180, max_m=600):
             ast_ = [bis_gleis(b_, w_, y, l_) if vor(v_, b_, y) else None for w_, y, l_ in an[b_] if y != v_]
             if len(ast_) == 2 and all(ast_): neu |= weg | ast_[0] | ast_[1]
         if len(t_) == 2 and t_[0][2] != t_[1][2] and max(t_[0][3], t_[1][3]) >= min_m and all(any(y not in (t_[0][0], t_[1][0]) and vor(z_[0], b_, y) for _, y, _ in an[b_]) for z_ in t_):
-            neu |= t_[0][1] | t_[1][1]
+            strang = None
             # führt der gemeinsame Strang über die nächsten Weichen kurz bis an ein gezeichnetes Gleis, bleibt auch er im Plan
             # (Chur Gl. 63/64, 27.12.2026: sonst endeten beide Gleise lose)
             hq, ges = [(0.0, b_, z_[0], ()) for z_ in t_], set()
@@ -328,10 +337,13 @@ def _durchgehende_nebengleise(schon=(), min_m=180, max_m=600):
                 if (n_, v_) in ges or L_ > STRANG_M: continue
                 ges.add((n_, v_))
                 if weg and n_ in kn:
-                    if any(x in da and vor(v_, n_, y) for x, y, _ in an[n_]): neu |= set(weg); break
+                    if any(x in da and vor(v_, n_, y) for x, y, _ in an[n_]): strang = set(weg); break
                     continue
                 for w_, y, l_ in an[n_]:
                     if y not in (v_, t_[0][0], t_[1][0]) and w_ not in da and vor(v_, n_, y): heapq.heappush(hq, (L_ + l_, y, n_, weg if w_ in weg else weg + (w_,)))
+            # beginnen beide an derselben Weichenstrasse und führt ihr Strang nur in die Anlage, sind sie Teil des Gleisfelds: Pfeil (Brugg B9/B10, RG4)
+            if strang is None and _nah({t_[0][2]}, {t_[1][2]}, 60): continue
+            neu |= t_[0][1] | t_[1][1] | (strang or set())
     return neu
 DURCH = _durchgehende_nebengleise() if _DROP else set()
 if DURCH: DURCH = DURCH | _durchgehende_nebengleise(DURCH)          # an ein durchgezogenes Gleis schliesst oft das nächste an
@@ -1888,6 +1900,10 @@ for i, sg in enumerate(segs):
 for sg in ([] if _HAND_KN else segs):                 # neben Hand-Linien (Olten) sind die Ebenen fest
     if sg.get("r13") and not sg["flat"] and sg["tags"].get("service") != "yard" and any(
             len(q_) > 1 and not any(o_["flat"] for o_ in q_) for q_ in ([o_ for o_ in segs if o_ is not sg and n_ in (o_["nodes"][0], o_["nodes"][-1])] for n_ in (sg["nodes"][0], sg["nodes"][-1]))):
+        # nur dicht neben einem Gleis (Suhr 6 m); mit Platz dazwischen (Untervaz 12 m, dort liegt der Perron) bleibt es Verbindung
+        _nb = [(o_, max(sg["s0"], o_["s0"]), min(sg["s1"], o_["s1"])) for o_ in segs if o_ is not sg and o_["flat"]]
+        if not any(b_ - a_ > 40 and np.median(np.abs(np.interp(z_, sg["p"][:, 0], sg["p"][:, 1]) - np.interp(z_, o_["p"][:, 0], o_["p"][:, 1]))) < 10
+                   for o_, a_, b_ in _nb for z_ in [np.linspace(a_, b_, 15)]): continue
         sg["flat"] = True; print("REGELN 1.13 Gleis statt Verbindung:", sg["way"])
 # Doppelter Spurwechsel (Brugg 1299563126): läuft ein Way an der Durchschneidung in der Mitte als Schräge ein, ist auch sein kurzes Stück dahinter
 # Schräge; als Gleis bekam es eine eigene Ebene und einen Haken
