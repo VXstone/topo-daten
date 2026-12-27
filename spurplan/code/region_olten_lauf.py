@@ -28,8 +28,15 @@ for f in ("spurplan_schema.py", "spurplan_warp.py", "spurplan_check.py", "netz_p
     shutil.copy(os.path.join(HERE, f), TMP)
 py = sys.executable
 def sh(args, timeout=900, cwd=None):
-    r = subprocess.run([py] + args, cwd=cwd or TMP, capture_output=True, text=True, timeout=timeout)
-    return r.returncode, (r.stdout or "") + (r.stderr or "")
+    # Abbruch durch ein Signal (27.12.2026, netz_lage.py für Neuchâtel auf GitHub-Rechnern mit AMD EPYC 9V74, leeres Log): einmal nachholen,
+    # und Signal samt Aufrufstelle (faulthandler) ins Log schreiben
+    log = ""
+    for _ in range(2):
+        r = subprocess.run([py] + args, cwd=cwd or TMP, capture_output=True, text=True, timeout=timeout, env=dict(os.environ, PYTHONFAULTHANDLER="1", PYTHONUNBUFFERED="1"))
+        log += (r.stdout or "") + (r.stderr or "")
+        if r.returncode >= 0: break
+        log += f"\nABBRUCH durch Signal {-r.returncode}: {' '.join(args)}\n"; print(log[-3000:], flush=True)
+    return r.returncode, log if r.returncode < 0 else (r.stdout or "") + (r.stderr or "")
 lesen = lambda p: open(p, "rb").read() if os.path.exists(p) else None
 
 bericht = dict(bahnhoefe={}, varianten={}, region={}, osm={})
@@ -234,3 +241,5 @@ bericht["qualitaet"] = _Q.vergleichen(_mess, json.load(open(_Q.BASIS)) if os.pat
 print("Kennzahlen gegen die Basis:")
 for b, e in bericht["qualitaet"].items(): print(f"  {b:22} {e['status']}", e.get("schlechter") or "", e.get("besser") or "", ("| Topologie offen: " + str(e["topologie_offen"])) if e.get("topologie_offen") else "")
 if BER: json.dump(bericht, open(BER, "w"), ensure_ascii=False, indent=1)
+# Der Regionalplan ist nicht neu gezeichnet: der Lauf wird rot, sonst käme still der alte Plan auf die Seite (27.12.2026)
+if not bericht["region"]["ok"]: sys.exit(f"{R['titel']}: Regionalplan nicht gezeichnet – " + bericht["region"]["log"][-500:])
