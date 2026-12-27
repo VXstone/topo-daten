@@ -1396,6 +1396,265 @@
     "boegen_alle": 4,
     "randabstand": 0
    }
+  },
+  "aarberg": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 1
+   },
+   "topologie": "{'B': 17, 'F': 2}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 17,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 2,
+    "netz_T10": 1,
+    "boegen_pax": 0,
+    "boegen_alle": 26,
+    "randabstand": 0
+   }
+  },
+  "busswil_be": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "A1": 1
+   },
+   "topologie": "{'B': 1}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 1,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_A1": 1,
+    "boegen_pax": 2,
+    "boegen_alle": 10,
+    "randabstand": 0
+   }
+  },
+  "lyss": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "W2": 1
+   },
+   "topologie": "{'B': 2}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 2,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_W2": 1,
+    "boegen_pax": 12,
+    "boegen_alle": 46,
+    "randabstand": 0
+   }
+  },
+  "studen": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{'A': 1}",
+   "qualitaet": {
+    "topo_A": 1,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 0,
+    "boegen_alle": 15,
+    "randabstand": 0
+   }
+  },
+  "corcelles_nord": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 0,
+    "boegen_alle": 2,
+    "randabstand": 0
+   }
+  },
+  "cugy": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 1
+   },
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 1,
+    "boegen_pax": 0,
+    "boegen_alle": 8,
+    "randabstand": 0
+   }
+  },
+  "estavayer_le_lac": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 0,
+    "boegen_alle": 26,
+    "randabstand": 0
+   }
+  },
+  "payerne": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 1,
+    "D11": 2,
+    "F10": 1
+   },
+   "topologie": "{'B': 6}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 6,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 1,
+    "netz_D11": 2,
+    "netz_F10": 1,
+    "boegen_pax": 15,
+    "boegen_alle": 64,
+    "randabstand": 0
+   }
+  },
+  "yverdon_les_bains": {
+   "ok": true,
+   "optionen": [
+    "--hauptgleise"
+   ],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 2,
+    "F10": 1,
+    "A1": 1
+   },
+   "topologie": "{'B': 2}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 2,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 2,
+    "netz_F10": 1,
+    "netz_A1": 1,
+    "boegen_pax": 4,
+    "boegen_alle": 59,
+    "randabstand": 2
+   }
+  },
+  "yvonand": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 1
+   },
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 1,
+    "boegen_pax": 2,
+    "boegen_alle": 8,
+    "randabstand": 0
+   }
+  },
+  "cheyres": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 4,
+    "boegen_alle": 4,
+    "randabstand": 0
+   }
+  },
+  "corcelles_sud": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 0,
+    "boegen_alle": 0,
+    "randabstand": 0
+   }
   }
  },
  "varianten": {
@@ -1411,34 +1670,58 @@
  },
  "region": {
   "ok": true,
-  "log": "st: freie Anschlüsse [(None, 49)]\n  Gleise nach OSM gepaart: Biel/Bienne Ost – Biel Mett/Bienne Mâche, 3 Gleise\n  Gleise nach OSM gepaart: Biel/Bienne – Biel/Bienne Ost, 3 Gleise\nsenkrecht: []\n  Platz für Anlagen der freien Strecke: Gorgier-Saint-Aubin Concise 2\n  Achsen: 16 Achsen, 16 Abschnitte, 11 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Überlappungen: [('Bôle', 'Colombier'), ('Les Deurres', 'Neuchâtel Vauseyon')]\n  Lage Ketten: 27 Ketten, 25 Knoten, 58 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 2\nF11 quer ausgerichtet: {'La Neuveville': -10.1, 'Le Landeron': -10.1, 'Cressier': -10.1, 'Cornaux': -10.1, 'Saint-Blaise CFF': -10.1}\n  Abgang Abgang 220 #64: +5.0 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 3.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, +7 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Siselen-Finsterhennen: um 6/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 18/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 11082 7028\n",
+  "log": "Saint-Aubin Concise 2\n  Platz für Anlagen der freien Strecke: Aarberg Lyss 2\n  Achsen: 19 Achsen, 22 Abschnitte, 12 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Ring geschlossen, sonst rückwärts: ['Neuchâtel – Neuchâtel Vauseyon', 'Biel/Bienne – Madretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']\n  Überlappungen: [('Grandson', 'Yverdon-les-Bains')]\n  Lage Ketten: 34 Ketten, 30 Knoten, 66 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'La Neuveville': -10.1, 'Le Landeron': -10.1, 'Cressier': -10.1, 'Cornaux': -10.1, 'Saint-Blaise CFF': -10.1}\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.3° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -9 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 42/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 12219 9218\n",
   "geaendert": true,
-  "pruefung": ": 95\n  Biel/Bienne Ost: freie Anschlüsse [(None, 49)]\n  Gleise nach OSM gepaart: Biel/Bienne Ost – Biel Mett/Bienne Mâche, 3 Gleise\n  Gleise nach OSM gepaart: Biel/Bienne – Biel/Bienne Ost, 3 Gleise\nsenkrecht: []\n  Platz für Anlagen der freien Strecke: Gorgier-Saint-Aubin Concise 2\n  Achsen: 16 Achsen, 16 Abschnitte, 11 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Überlappungen: [('Bôle', 'Colombier'), ('Les Deurres', 'Neuchâtel Vauseyon')]\n  Lage Ketten: 27 Ketten, 25 Knoten, 58 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 2\nF11 quer ausgerichtet: {'La Neuveville': -10.1, 'Le Landeron': -10.1, 'Cressier': -10.1, 'Cornaux': -10.1, 'Saint-Blaise CFF': -10.1}\n  Abgang Abgang 220 #64: +5.0 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 3.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, +7 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Siselen-Finsterhennen: um 6/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 18/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 11082 7028\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n\n== Topologie Region (T1–T6) ==\n  T6 Biel/Bienne – Nidau: 1 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Biel/Bienne Ost: 1 Abgänge des Spurplans ohne Strecke\n  → 1 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Lattrigen liegt 12.2 km westlich von Bern Brünnen Westside, im Plan rechts davon\n  Täuffelen liegt 10.3 km westlich von Riedbach, im Plan rechts davon\n  Täuffelen liegt 2.8 km westlich von Kallnach, im Plan rechts davon\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 4 Befunde\n  L4 Biel/Bienne: Abgang 225 #85 weicht im Plan 115° von der Kartenrichtung ab\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  Madretsch: seitlicher Abgang 260 (Biel) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 1 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 71 von 71 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Tüscherz – Biel/Bienne: 3905–3980 m ab Tüscherz: OSM 4 Gleise, Plan 2\n  Biel Mett/Bienne Mâche – Biel/Bienne Ost: 730–855 m ab Biel Mett/Bienne Mâche: OSM 2 Gleise, Plan 3\n  → 3 Befunde\n",
+  "pruefung": "adretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']\n  Überlappungen: [('Grandson', 'Yverdon-les-Bains')]\n  Lage Ketten: 34 Ketten, 30 Knoten, 66 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'La Neuveville': -10.1, 'Le Landeron': -10.1, 'Cressier': -10.1, 'Cornaux': -10.1, 'Saint-Blaise CFF': -10.1}\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.3° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -9 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 42/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 12219 9218\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n\n== Topologie Region (T1–T6) ==\n  T6 Grandson – Yverdon-les-Bains: 2 Haken (Umkehr > 110° auf kurzem Stück)\n  T6 Biel/Bienne – Nidau: 1 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Biel/Bienne Ost: 1 Abgänge des Spurplans ohne Strecke\n  → 1 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Yvonand liegt 4.8 km südlich von Estavayer-le-Lac, im Plan darüber\n  Lyss liegt 3.6 km östlich von Madretsch, im Plan links davon\n  Cheyres liegt 3.0 km südlich von Estavayer-le-Lac, im Plan darüber\n  Cheyres liegt 1.8 km nördlich von Yvonand, im Plan darunter\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 5 Befunde\n  L4 Biel/Bienne: Abgang 225 #85 weicht im Plan 115° von der Kartenrichtung ab\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  Madretsch: seitlicher Abgang 260 (Biel) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 1 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 83 von 83 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Tüscherz – Biel/Bienne: 3905–3980 m ab Tüscherz: OSM 4 Gleise, Plan 2\n  Biel Mett/Bienne Mâche – Biel/Bienne Ost: 730–855 m ab Biel Mett/Bienne Mâche: OSM 2 Gleise, Plan 3\n  Corcelles-Nord – Payerne: 1005–1580 m ab Corcelles-Nord: OSM 2 Gleise, Plan 1\n  Payerne – Corcelles-Sud: 755–1330 m ab Payerne: OSM 2 Gleise, Plan 1\n  → 5 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg",
-   "achse": 10.096653744326613,
+   "achse": 10.084689600581607,
    "befunde": [
     {
      "regel": "A1",
-     "x": 5524.9,
-     "y": -3940.2,
+     "x": 3258.7,
+     "y": -666.5,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 5740.3,
+     "y": -4666.1,
      "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 5529.9,
-     "y": -3931.5,
-     "text": "zwei Streckengleise 16.1 px auseinander (1.59 Achsen) über 34 px"
+     "x": 5745.3,
+     "y": -4657.4,
+     "text": "zwei Streckengleise 16.1 px auseinander (1.60 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 4625.8,
-     "y": -3409.4,
+     "x": 4830.8,
+     "y": -4129.4,
+     "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 3673.8,
+     "y": -3205.2,
+     "text": "zwei Streckengleise 16.5 px auseinander (1.64 Achsen) über 107 px"
+    },
+    {
+     "regel": "A1",
+     "x": 3585.2,
+     "y": -1079.6,
      "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 5737.3,
+     "y": -4671.3,
+     "text": "zwei Streckengleise 22.2 px auseinander (2.20 Achsen) über 34 px"
     }
    ]
   },
-  "topologie_register": "Topologie-Register region_ne: 597 Weichen, Orte {'plan': 313, 'strecke': 5}, Stellen offen 0 (Counter())"
+  "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [430900029, 434086861, 649104824, 708527558, 721019736, 768931676, 768931702, 1447082278, 2042322861, 4972435114, 9349873816, 11459833703, 12487269587, 14028202862]\nTopologie-Register region_ne: 593 Weichen, Orte {'plan': 391, 'strecke': 8}, Stellen offen 0 (Counter())"
  },
  "osm": {},
  "repo": {
@@ -2245,9 +2528,155 @@
    "boegen_pax": 0,
    "boegen_alle": 4,
    "randabstand": 0
+  },
+  "aarberg": {
+   "topo_A": 0,
+   "topo_B": 17,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 2,
+   "netz_T10": 1,
+   "boegen_pax": 0,
+   "boegen_alle": 26,
+   "randabstand": 0
+  },
+  "busswil_be": {
+   "topo_A": 0,
+   "topo_B": 1,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_A1": 1,
+   "boegen_pax": 2,
+   "boegen_alle": 10,
+   "randabstand": 0
+  },
+  "lyss": {
+   "topo_A": 0,
+   "topo_B": 2,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_W2": 1,
+   "boegen_pax": 12,
+   "boegen_alle": 46,
+   "randabstand": 0
+  },
+  "studen": {
+   "topo_A": 1,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 0,
+   "boegen_alle": 15,
+   "randabstand": 0
+  },
+  "corcelles_nord": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 0,
+   "boegen_alle": 2,
+   "randabstand": 0
+  },
+  "cugy": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 1,
+   "boegen_pax": 0,
+   "boegen_alle": 8,
+   "randabstand": 0
+  },
+  "estavayer_le_lac": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 0,
+   "boegen_alle": 26,
+   "randabstand": 0
+  },
+  "payerne": {
+   "topo_A": 0,
+   "topo_B": 6,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 1,
+   "netz_D11": 2,
+   "netz_F10": 1,
+   "boegen_pax": 15,
+   "boegen_alle": 64,
+   "randabstand": 0
+  },
+  "yverdon_les_bains": {
+   "topo_A": 0,
+   "topo_B": 2,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 2,
+   "netz_F10": 1,
+   "netz_A1": 1,
+   "boegen_pax": 4,
+   "boegen_alle": 59,
+   "randabstand": 2
+  },
+  "yvonand": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 1,
+   "boegen_pax": 2,
+   "boegen_alle": 8,
+   "randabstand": 0
+  },
+  "cheyres": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 4,
+   "boegen_alle": 4,
+   "randabstand": 0
+  },
+  "corcelles_sud": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 0,
+   "boegen_alle": 0,
+   "randabstand": 0
   }
  },
  "qualitaet": {
+  "aarberg": {
+   "status": "neu"
+  },
   "auvernier": {
    "status": "neu"
   },
@@ -2284,10 +2713,16 @@
   "bruttelen": {
    "status": "neu"
   },
+  "busswil_be": {
+   "status": "neu"
+  },
   "chambrelien": {
    "status": "neu"
   },
   "champ_du_moulin": {
+   "status": "neu"
+  },
+  "cheyres": {
    "status": "neu"
   },
   "colombier": {
@@ -2296,7 +2731,13 @@
   "concise": {
    "status": "neu"
   },
+  "corcelles_nord": {
+   "status": "neu"
+  },
   "corcelles_peseux": {
+   "status": "neu"
+  },
+  "corcelles_sud": {
    "status": "neu"
   },
   "cornaux": {
@@ -2314,10 +2755,16 @@
   "cressier_fr": {
    "status": "neu"
   },
+  "cugy": {
+   "status": "neu"
+  },
   "domdidier": {
    "status": "neu"
   },
   "dompierre": {
+   "status": "neu"
+  },
+  "estavayer_le_lac": {
    "status": "neu"
   },
   "faoug": {
@@ -2394,6 +2841,9 @@
   "ligerz": {
    "status": "neu"
   },
+  "lyss": {
+   "status": "neu"
+  },
   "madretsch": {
    "status": "neu"
   },
@@ -2424,6 +2874,9 @@
   "onnens_bonvillars": {
    "status": "neu"
   },
+  "payerne": {
+   "status": "neu"
+  },
   "pensier": {
    "status": "neu"
   },
@@ -2445,6 +2898,9 @@
   "siselen_finsterhennen": {
    "status": "neu"
   },
+  "studen": {
+   "status": "neu"
+  },
   "sugiez": {
    "status": "neu"
   },
@@ -2458,6 +2914,12 @@
    "status": "neu"
   },
   "twann": {
+   "status": "neu"
+  },
+  "yverdon_les_bains": {
+   "status": "neu"
+  },
+  "yvonand": {
    "status": "neu"
   },
   "zihlbruecke": {

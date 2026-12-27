@@ -1,104 +1,164 @@
 {
  "ebene": 10.08,
  "zaehl": {
-  "GS": 1,
-  "GG": 7,
-  "GQ": 2,
+  "GS": 2,
+  "GG": 9,
+  "GQ": 4,
   "GP": 2,
-  "GW": 3,
-  "GT": 0,
+  "GW": 7,
+  "GT": 1,
   "GE": 0
  },
  "befunde": [
   {
    "regel": "GS",
-   "x": 3007.9,
-   "y": -2394.6,
+   "x": 3166.6,
+   "y": -3087.8,
    "text": "Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung"
   },
   {
+   "regel": "GS",
+   "x": -5628.5,
+   "y": 2793.6,
+   "text": "Gleise kreuzen sich (16°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
    "regel": "GG",
-   "x": -2486.6,
-   "y": 674.8,
+   "x": -3601.1,
+   "y": 720.5,
    "text": "zwei Gleise 12 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 118.0,
-   "y": -794.3,
+   "x": -689.9,
+   "y": -926.6,
    "text": "zwei Gleise 15 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 3148.4,
-   "y": -2486.7,
+   "x": 3307.1,
+   "y": -3179.9,
    "text": "zwei Gleise 33 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 3195.0,
-   "y": -2571.8,
+   "x": 3353.7,
+   "y": -3265.0,
    "text": "zwei Gleise 17 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 2962.8,
-   "y": -2472.6,
+   "x": 3121.5,
+   "y": -3165.8,
    "text": "zwei Gleise 47 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 3132.6,
-   "y": -2547.4,
+   "x": 3291.3,
+   "y": -3240.6,
    "text": "zwei Gleise 40 px aufeinander"
   },
   {
    "regel": "GG",
-   "x": 3152.5,
-   "y": -2500.6,
+   "x": 3311.2,
+   "y": -3193.8,
    "text": "zwei Gleise 28 px aufeinander"
   },
   {
+   "regel": "GG",
+   "x": 3647.1,
+   "y": -1074.7,
+   "text": "zwei Gleise 18 px aufeinander"
+  },
+  {
+   "regel": "GG",
+   "x": -5628.1,
+   "y": 2799.1,
+   "text": "zwei Gleise 14 px aufeinander"
+  },
+  {
    "regel": "GQ",
-   "x": 1031.3,
-   "y": -273.3,
+   "x": 2053.0,
+   "y": -204.2,
    "text": "Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 3572.6,
-   "y": -2459.8,
-   "text": "Querabstand nach dem Knick 16.5 px statt 10.0 px wie davor"
+   "x": 3345.3,
+   "y": -779.7,
+   "text": "Querabstand nach dem Knick 17.5 px statt 5.5 px wie davor"
+  },
+  {
+   "regel": "GQ",
+   "x": -2491.5,
+   "y": 3629.1,
+   "text": "Querabstand nach dem Knick 19.4 px statt 10.1 px wie davor"
+  },
+  {
+   "regel": "GQ",
+   "x": 3610.2,
+   "y": -3196.7,
+   "text": "Querabstand nach dem Knick 16.4 px statt 10.1 px wie davor"
   },
   {
    "regel": "GP",
-   "x": 3169.9,
-   "y": -2427.9,
+   "x": 3328.6,
+   "y": -3121.1,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GP",
-   "x": 3174.6,
-   "y": -2430.6,
+   "x": 3333.3,
+   "y": -3123.8,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
   {
    "regel": "GW",
-   "x": 3195.6,
-   "y": -2430.4,
+   "x": 3354.3,
+   "y": -3123.6,
    "text": "Knick 120° im Gleis"
   },
   {
    "regel": "GW",
-   "x": 3403.8,
-   "y": -2656.2,
+   "x": 3595.1,
+   "y": -3368.2,
    "text": "Knick 105° im Gleis"
   },
   {
    "regel": "GW",
-   "x": 3309.5,
-   "y": -2591.2,
+   "x": -5977.1,
+   "y": 2625.5,
+   "text": "Knick 112° im Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": -6003.5,
+   "y": 2633.6,
+   "text": "Knick 112° im Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 4149.8,
+   "y": -3782.8,
+   "text": "Gleis stösst unter 77° auf ein anderes Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 4149.8,
+   "y": -3782.8,
+   "text": "Gleis stösst unter 77° auf ein anderes Gleis"
+  },
+  {
+   "regel": "GW",
+   "x": 3468.2,
+   "y": -3284.4,
    "text": "Gleis stösst unter 80° auf ein anderes Gleis"
+  },
+  {
+   "regel": "GT",
+   "x": 3570.9,
+   "y": -3419.4,
+   "text": "Treppe, Versatz 20.1 px"
   }
  ]
 }

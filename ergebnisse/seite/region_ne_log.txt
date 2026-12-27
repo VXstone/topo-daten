@@ -68,20 +68,38 @@ lattrigen {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert":
 nidau {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 4, "randabstand": 0}}
 tauffelen {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_T10": 1, "boegen_pax": 0, "boegen_alle": 17, "randabstand": 0}}
 bruttelen {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"F10": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_F10": 1, "boegen_pax": 0, "boegen_alle": 4, "randabstand": 0}}
+aarberg {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 1}, "topologie": "{'B': 17, 'F': 2}", "qualitaet": {"topo_A": 0, "topo_B": 17, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 2, "netz_T10": 1, "boegen_pax": 0, "boegen_alle": 26, "randabstand": 0}}
+busswil_be {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"A1": 1}, "topologie": "{'B': 1}", "qualitaet": {"topo_A": 0, "topo_B": 1, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_A1": 1, "boegen_pax": 2, "boegen_alle": 10, "randabstand": 0}}
+lyss {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"W2": 1}, "topologie": "{'B': 2}", "qualitaet": {"topo_A": 0, "topo_B": 2, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_W2": 1, "boegen_pax": 12, "boegen_alle": 46, "randabstand": 0}}
+studen {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{'A': 1}", "qualitaet": {"topo_A": 1, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 15, "randabstand": 0}}
+corcelles_nord {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 2, "randabstand": 0}}
+cugy {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_T10": 1, "boegen_pax": 0, "boegen_alle": 8, "randabstand": 0}}
+estavayer_le_lac {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 26, "randabstand": 0}}
+payerne {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 1, "D11": 2, "F10": 1}, "topologie": "{'B': 6}", "qualitaet": {"topo_A": 0, "topo_B": 6, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_T10": 1, "netz_D11": 2, "netz_F10": 1, "boegen_pax": 15, "boegen_alle": 64, "randabstand": 0}}
+yverdon_les_bains {"ok": true, "optionen": ["--hauptgleise"], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 2, "F10": 1, "A1": 1}, "topologie": "{'B': 2}", "qualitaet": {"topo_A": 0, "topo_B": 2, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_T10": 2, "netz_F10": 1, "netz_A1": 1, "boegen_pax": 4, "boegen_alle": 59, "randabstand": 2}}
+yvonand {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {"T10": 1}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "netz_T10": 1, "boegen_pax": 2, "boegen_alle": 8, "randabstand": 0}}
+cheyres {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 4, "boegen_alle": 4, "randabstand": 0}}
+corcelles_sud {"ok": true, "optionen": [], "plan_geaendert": true, "bare_geaendert": true, "netz": {}, "topologie": "{}", "qualitaet": {"topo_A": 0, "topo_B": 0, "topo_C": 0, "topo_D": 0, "topo_E": 0, "topo_F": 0, "boegen_pax": 0, "boegen_alle": 0, "randabstand": 0}}
 HT8: boudry ohne 2 fremde Weiche(n) neu gebaut ok
 Biel/Bienne              ↔ Biel/Bienne Ost          3:3  Biel/Bienne: pfei(N), pfei(N), pfei(N) / Biel/Bienne Ost: pfei(N), pfei(N), pfei(N)
   Biel/Bienne Ost          ↔ Biel Mett/Bienne Mâche   0:3  Biel Mett/Bienne Mâche: pfei(N), pfei(N), pfei(N)
   Biel Mett/Bienne Mâche   ↔ Bözingenfeld/Champs-de-Boujean 1:1  Bözingenfeld/Champs-de-Boujean: pfei(N) / Biel Mett/Bienne Mâche: pfei(N)
 V3 Biel Mett/Bienne Mâche: 3 Gleis(e) nach Biel/Bienne Ost, dort kommt keines zurück
 Verkettung: 3 Nachbarpaare, Counter({'V3': 1})
-Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg: Achse 10.1 px, 120 Streckenpfade; {'A1': 3}
-  A1  x=5524.9 y=-3940.2  zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px
-  A1  x=5529.9 y=-3931.5  zwei Streckengleise 16.1 px auseinander (1.59 Achsen) über 34 px
-  A1  x=4625.8 y=-3409.4  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+Regionalgeometrie /home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg: Achse 10.08 px, 142 Streckenpfade; {'A1': 7}
+  A1  x=3258.7 y=-666.5  zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px
+  A1  x=5740.3 y=-4666.1  zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px
+  A1  x=5745.3 y=-4657.4  zwei Streckengleise 16.1 px auseinander (1.60 Achsen) über 34 px
+  A1  x=4830.8 y=-4129.4  zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px
+  A1  x=3673.8 y=-3205.2  zwei Streckengleise 16.5 px auseinander (1.64 Achsen) über 107 px
+  A1  x=3585.2 y=-1079.6  zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px
+  A1  x=5737.3 y=-4671.3  zwei Streckengleise 22.2 px auseinander (2.20 Achsen) über 34 px
 
-Topologie-Register region_ne: 597 Weichen, Orte {'plan': 313, 'strecke': 5}, Stellen offen 0 (Counter())
-Region Neuchâtel: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg", "achse": 10.096653744326613, "befunde": [{"regel": "A1", "x": 5524.9, "y": -3940.2, "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 5529.9, "y": -3931.5, "text": "zwei Streckengleise 16.1 px auseinander (1.59 Achsen) über 34 px"}, {"regel": "A1", "x": 4625.8, "y": -3409.4, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}]}, "topologie_register": "Topologie-Register region_ne: 597 Weichen, Orte {'plan': 313, 'strecke': 5}, Stellen offen 0 (Counter())"}
+Weichen ohne befahrenes zweites Gleis (stillgelegt): [430900029, 434086861, 649104824, 708527558, 721019736, 768931676, 768931702, 1447082278, 2042322861, 4972435114, 9349873816, 11459833703, 12487269587, 14028202862]
+Topologie-Register region_ne: 593 Weichen, Orte {'plan': 391, 'strecke': 8}, Stellen offen 0 (Counter())
+Region Neuchâtel: {"ok": true, "geaendert": true, "geometrie": {"plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg", "achse": 10.084689600581607, "befunde": [{"regel": "A1", "x": 3258.7, "y": -666.5, "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 5740.3, "y": -4666.1, "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 5745.3, "y": -4657.4, "text": "zwei Streckengleise 16.1 px auseinander (1.60 Achsen) über 34 px"}, {"regel": "A1", "x": 4830.8, "y": -4129.4, "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"}, {"regel": "A1", "x": 3673.8, "y": -3205.2, "text": "zwei Streckengleise 16.5 px auseinander (1.64 Achsen) über 107 px"}, {"regel": "A1", "x": 3585.2, "y": -1079.6, "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"}, {"regel": "A1", "x": 5737.3, "y": -4671.3, "text": "zwei Streckengleise 22.2 px auseinander (2.20 Achsen) über 34 px"}]}, "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [430900029, 434086861, 649104824, 708527558, 721019736, 768931676, 768931702, 1447082278, 2042322861, 4972435114, 9349873816, 11459833703, 12487269587, 14028202862]\nTopologie-Register region_ne: 593 Weichen, Orte {'plan': 391, 'strecke': 8}, Stellen offen 0 (Counter())"}
 Kennzahlen gegen die Basis:
+  aarberg                neu   
   auvernier              neu   
   avenches               neu   
   bern_brunnen_westside  neu   
@@ -94,18 +112,24 @@ Kennzahlen gegen die Basis:
   bozingenfeld_champs_de_boujean neu   
   brugg                  neu   
   bruttelen              neu   
+  busswil_be             neu   
   chambrelien            neu   
   champ_du_moulin        neu   
+  cheyres                neu   
   colombier              neu   
   concise                neu   
+  corcelles_nord         neu   
   corcelles_peseux       neu   
+  corcelles_sud          neu   
   cornaux                neu   
   courtepin              neu   
   couvet                 neu   
   cressier               neu   
   cressier_fr            neu   
+  cugy                   neu   
   domdidier              neu   
   dompierre              neu   
+  estavayer_le_lac       neu   
   faoug                  neu   
   fraschels              neu   
   galmiz                 neu   
@@ -127,6 +151,7 @@ Kennzahlen gegen die Basis:
   les_geneveys_sur_coffrane neu   
   les_hauts_geneveys     neu   
   ligerz                 neu   
+  lyss                   neu   
   madretsch              neu   
   marin_epagnier         neu   
   motiers                neu   
@@ -137,6 +162,7 @@ Kennzahlen gegen die Basis:
   nidau                  neu   
   noiraigue              neu   
   onnens_bonvillars      neu   
+  payerne                neu   
   pensier                neu   
   riedbach               neu   
   rosshausern            neu   
@@ -144,9 +170,12 @@ Kennzahlen gegen die Basis:
   saint_blaise_lac       neu   
   serrieres              neu   
   siselen_finsterhennen  neu   
+  studen                 neu   
   sugiez                 neu   
   tauffelen              neu   
   travers                neu   
   tuscherz               neu   
   twann                  neu   
+  yverdon_les_bains      neu   
+  yvonand                neu   
   zihlbruecke            neu   

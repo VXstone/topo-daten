@@ -7,7 +7,7 @@
   "GP": 4,
   "GW": 1,
   "GT": 7,
-  "GE": 1
+  "GE": 0
  },
  "befunde": [
   {
@@ -24,9 +24,9 @@
   },
   {
    "regel": "GG",
-   "x": 265.2,
+   "x": 266.5,
    "y": 477.9,
-   "text": "zwei Gleise 75 px aufeinander"
+   "text": "zwei Gleise 73 px aufeinander"
   },
   {
    "regel": "GG",
@@ -114,7 +114,7 @@
   },
   {
    "regel": "GP",
-   "x": -1272.9,
+   "x": -1275.5,
    "y": 446.3,
    "text": "Pfeil zeigt innert 15 px auf ein Gleis"
   },
@@ -134,7 +134,7 @@
    "regel": "GW",
    "x": -1266.4,
    "y": 457.7,
-   "text": "Gleis stösst unter 86° auf ein anderes Gleis"
+   "text": "Gleis stösst unter 89° auf ein anderes Gleis"
   },
   {
    "regel": "GT",
@@ -177,12 +177,6 @@
    "x": 3182.9,
    "y": -153.6,
    "text": "Treppe, Versatz 82.1 px"
-  },
-  {
-   "regel": "GE",
-   "x": -1263.9,
-   "y": 457.6,
-   "text": "Gleisende 2.1 px neben einem Gleis (Stoss), Stück 11 px"
   }
  ]
 }

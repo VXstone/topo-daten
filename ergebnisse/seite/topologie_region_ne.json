@@ -1,10 +1,10 @@
 {
  "region": "region_ne",
  "plan": "region_ne.svg",
- "weichen": 597,
+ "weichen": 593,
  "orte": {
-  "plan": 313,
-  "strecke": 5
+  "plan": 391,
+  "strecke": 8
  },
  "offen": 0,
  "stellen": [],
@@ -255,7 +255,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Kallnach–Fräschels",
-   "_si": 45,
+   "_si": 44,
    "abstand_strecke_m": 4
   },
   {
@@ -271,9 +271,9 @@
     507810965
    ],
    "hauptgleis": true,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 3
+   "strecke": "Kallnach–Aarberg",
+   "_si": 45,
+   "abstand_strecke_m": 0
   },
   {
    "id": 206958822,
@@ -285,80 +285,106 @@
     1292302050
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 527
   },
   {
    "id": 213881629,
    "lat": 46.8158858,
    "lon": 6.8856833,
-   "orte": [],
+   "orte": [
+    "plan:cugy"
+   ],
    "gleise": [
     139081933,
     187372664
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Estavayer-le-Lac",
+   "_si": 92,
+   "abstand_strecke_m": 0
   },
   {
    "id": 213881792,
    "lat": 46.8375314,
    "lon": 6.8630827,
-   "orte": [],
+   "orte": [
+    "strecke:Cugy–Estavayer-le-Lac"
+   ],
    "gleise": [
     306378561,
     470215560
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Estavayer-le-Lac",
+   "_si": 92,
+   "abstand_strecke_m": 0
   },
   {
    "id": 213881852,
    "lat": 46.8453402,
    "lon": 6.8459613,
-   "orte": [],
+   "orte": [
+    "plan:estavayer_le_lac"
+   ],
    "gleise": [
     470220683,
     470224370
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Estavayer-le-Lac",
+   "_si": 92,
+   "abstand_strecke_m": 0
   },
   {
    "id": 213881875,
    "lat": 46.8432231,
    "lon": 6.8389478,
-   "orte": [],
+   "orte": [
+    "plan:estavayer_le_lac"
+   ],
    "gleise": [
     65706583,
     470224368,
     470224369
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Estavayer-le-Lac–Cheyres",
+   "_si": 93,
+   "abstand_strecke_m": 0
   },
   {
    "id": 213882059,
    "lat": 46.8001897,
    "lon": 6.7509276,
-   "orte": [],
+   "orte": [
+    "plan:yvonand"
+   ],
    "gleise": [
     187380074,
     581171036
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Yvonand–Cheyres",
+   "_si": 98,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 213882205,
+   "lat": 46.7798121,
+   "lon": 6.6483423,
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
+   "gleise": [
+    23365466,
+    79760649
+   ],
+   "hauptgleis": true,
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 0
   },
   {
    "id": 240238653,
@@ -422,7 +448,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Grandson–Onnens-Bonvillars",
-   "_si": 41,
+   "_si": 40,
    "abstand_strecke_m": 7
   },
   {
@@ -502,7 +528,7 @@
     155817174
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
+   "strecke": "Brügg–Studen",
    "_si": 72,
    "abstand_strecke_m": 0
   },
@@ -510,30 +536,34 @@
    "id": 240248382,
    "lat": 47.0842661,
    "lon": 7.3070802,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     395188859,
     1092695143,
     1092695145
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3285
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 4
   },
   {
    "id": 246111789,
    "lat": 47.0792544,
    "lon": 7.2985377,
-   "orte": [],
+   "orte": [
+    "strecke:Aarberg–Lyss"
+   ],
    "gleise": [
     156336629,
     185265487
    ],
    "hauptgleis": true,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 5786
+   "strecke": "Aarberg–Lyss",
+   "_si": 85,
+   "abstand_strecke_m": 0
   },
   {
    "id": 249162307,
@@ -984,9 +1014,9 @@
     998404402
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 14321
   },
   {
    "id": 335689744,
@@ -1024,16 +1054,18 @@
    "id": 355559209,
    "lat": 46.7827916,
    "lon": 6.6374405,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     31763460,
     33851884,
     508167118
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1818
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 84
   },
   {
    "id": 359125844,
@@ -1192,16 +1224,18 @@
    "id": 392476249,
    "lat": 46.7809202,
    "lon": 6.6435248,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     34223523,
     34223525,
     79749149
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2202
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 5
   },
   {
    "id": 393419061,
@@ -1524,15 +1558,17 @@
    "id": 419859399,
    "lat": 47.1103389,
    "lon": 7.3017913,
-   "orte": [],
+   "orte": [
+    "plan:studen"
+   ],
    "gleise": [
     116723014,
     413158944
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 399
+   "strecke": "Busswil BE–Studen",
+   "_si": 86,
+   "abstand_strecke_m": 4
   },
   {
    "id": 420299558,
@@ -3258,19 +3294,6 @@
    "abstand_strecke_m": 2379
   },
   {
-   "id": 708527558,
-   "lat": 46.9501931,
-   "lon": 7.4154525,
-   "orte": [],
-   "gleise": [
-    59355660
-   ],
-   "hauptgleis": true,
-   "strecke": "Bern Brünnen Westside–Abgang 220",
-   "_si": 17,
-   "abstand_strecke_m": 2486
-  },
-  {
    "id": 708527921,
    "lat": 46.9462446,
    "lon": 7.4068603,
@@ -3463,36 +3486,6 @@
    "abstand_strecke_m": 903
   },
   {
-   "id": 768931676,
-   "lat": 46.9125407,
-   "lon": 6.6115208,
-   "orte": [
-    "plan:motiers"
-   ],
-   "gleise": [
-    696950940
-   ],
-   "hauptgleis": true,
-   "strecke": "Môtiers–Couvet",
-   "_si": 3,
-   "abstand_strecke_m": 3
-  },
-  {
-   "id": 768931702,
-   "lat": 46.9114633,
-   "lon": 6.6097241,
-   "orte": [
-    "plan:motiers"
-   ],
-   "gleise": [
-    696950940
-   ],
-   "hauptgleis": true,
-   "strecke": "Môtiers–Abgang 221",
-   "_si": 2,
-   "abstand_strecke_m": 2
-  },
-  {
    "id": 768931731,
    "lat": 46.9113213,
    "lon": 6.6095822,
@@ -3513,160 +3506,198 @@
    "id": 930731333,
    "lat": 46.7840137,
    "lon": 6.6352718,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     79749151,
     79756610,
     1417591584
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1638
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 106
   },
   {
    "id": 930731501,
    "lat": 46.786783,
    "lon": 6.6332178,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     184796219,
     322912797
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1302
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 0
   },
   {
    "id": 930767945,
    "lat": 46.7825262,
    "lon": 6.6381289,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     31763461,
     508167117,
     508167118
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1864
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 68
+  },
+  {
+   "id": 930922097,
+   "lat": 46.7794061,
+   "lon": 6.6497835,
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
+   "gleise": [
+    79760649,
+    79760651
+   ],
+   "hauptgleis": true,
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 5
   },
   {
    "id": 930922135,
    "lat": 46.7806811,
    "lon": 6.64446,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     79760650,
     79760651
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2261
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 1
   },
   {
    "id": 930922268,
    "lat": 46.7808731,
    "lon": 6.6440609,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     23365473,
     79760629,
     1190923020
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2227
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 12
   },
   {
    "id": 930922457,
    "lat": 46.7809091,
    "lon": 6.6435665,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     34223523,
     79760615
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2205
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 4
   },
   {
    "id": 930922480,
    "lat": 46.7804486,
    "lon": 6.6456534,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     23365466,
     33851883,
     79760650
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2330
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 5
   },
   {
    "id": 930937202,
    "lat": 46.7803128,
    "lon": 6.646257,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     23365466,
     79761194
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2368
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 4
   },
   {
    "id": 930937213,
    "lat": 46.7805155,
    "lon": 6.645548,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     23365473,
     79761194
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2320
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 9
   },
   {
    "id": 930937229,
    "lat": 46.7800835,
    "lon": 6.647434,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     23365473,
     184802869,
     1240849476
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2439
+   "strecke": "Yverdon-les-Bains–Yvonand",
+   "_si": 97,
+   "abstand_strecke_m": 0
   },
   {
    "id": 930937294,
    "lat": 46.7808328,
    "lon": 6.6442113,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     23365473,
     79761190
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2237
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 11
   },
   {
    "id": 1156502245,
@@ -3956,9 +3987,9 @@
     753696420
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 11970
   },
   {
    "id": 1419909126,
@@ -3985,9 +4016,9 @@
     380552768
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 7048
   },
   {
    "id": 1419909520,
@@ -4000,9 +4031,9 @@
     380552771
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 7279
   },
   {
    "id": 1423830980,
@@ -4076,22 +4107,26 @@
    "id": 1427022728,
    "lat": 46.8218145,
    "lon": 6.9427732,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     140658916,
     186818940,
     470629289
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Payerne",
+   "_si": 91,
+   "abstand_strecke_m": 328
   },
   {
    "id": 1427022751,
    "lat": 46.8222517,
    "lon": 6.943251,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     186864800,
     186899527,
@@ -4099,37 +4134,26 @@
     470629289
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3284
+   "strecke": "Corcelles-Nord–Payerne",
+   "_si": 90,
+   "abstand_strecke_m": 32
   },
   {
    "id": 1427022787,
    "lat": 46.8243224,
    "lon": 6.9450388,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     186888753,
     470629290,
     470629291
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3021
-  },
-  {
-   "id": 1447082278,
-   "lat": 46.8400951,
-   "lon": 6.8566917,
-   "orte": [],
-   "gleise": [
-    306378561
-   ],
-   "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Nord–Payerne",
+   "_si": 90,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1514802619,
@@ -4152,60 +4176,68 @@
    "id": 1516461405,
    "lat": 46.8179147,
    "lon": 6.9379282,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     186818937,
     380552766,
     470629287
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3912
+   "strecke": "Payerne–Abgang 251",
+   "_si": 95,
+   "abstand_strecke_m": 6
   },
   {
    "id": 1516461431,
    "lat": 46.8181762,
    "lon": 6.9382565,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     186818937,
     547083125,
     1136504385
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3874
+   "strecke": "Payerne–Abgang 251",
+   "_si": 95,
+   "abstand_strecke_m": 8
   },
   {
    "id": 1516461432,
    "lat": 46.8183594,
    "lon": 6.9385627,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     470629287,
     547051835
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3843
+   "strecke": "Payerne–Abgang 251",
+   "_si": 95,
+   "abstand_strecke_m": 13
   },
   {
    "id": 1516461439,
    "lat": 46.8185324,
    "lon": 6.9388269,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     138315524,
     186816599,
     470629287
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3816
+   "strecke": "Payerne–Abgang 251",
+   "_si": 95,
+   "abstand_strecke_m": 17
   },
   {
    "id": 1519295703,
@@ -4310,45 +4342,51 @@
    "id": 1519472917,
    "lat": 46.8169742,
    "lon": 6.9365211,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     138315528,
     138569056
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Payerne",
+   "_si": 91,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1519472928,
    "lat": 46.8171665,
    "lon": 6.9369762,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     138569070,
     267656059,
     267656060
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 4022
+   "strecke": "Payerne–Abgang 251",
+   "_si": 95,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1519472954,
    "lat": 46.8177724,
    "lon": 6.9377492,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     138569066,
     267656060,
     380552766
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3933
+   "strecke": "Payerne–Abgang 251",
+   "_si": 95,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1534532110,
@@ -4444,38 +4482,42 @@
     140658915
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 1083
   },
   {
    "id": 1540616376,
    "lat": 46.8221268,
    "lon": 6.943148,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     138315522,
     191472119,
     470629284
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3300
+   "strecke": "Corcelles-Nord–Payerne",
+   "_si": 90,
+   "abstand_strecke_m": 34
   },
   {
    "id": 1540616408,
    "lat": 46.8229732,
    "lon": 6.9439451,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     186887858,
     380552770
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Payerne–Corcelles-Sud",
+   "_si": 94,
+   "abstand_strecke_m": 15
   },
   {
    "id": 1556318377,
@@ -5040,9 +5082,9 @@
     530787094
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 5
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1662292718,
@@ -5057,9 +5099,9 @@
     530787095
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1662292724,
@@ -5074,9 +5116,9 @@
     530787093
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1662292733,
@@ -5090,23 +5132,25 @@
     153576917
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 4
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 6
   },
   {
    "id": 1673367698,
    "lat": 47.053635,
    "lon": 7.2887892,
-   "orte": [],
+   "orte": [
+    "strecke:Aarberg–Lyss"
+   ],
    "gleise": [
     154868333,
     168910590
    ],
    "hauptgleis": true,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 3212
+   "strecke": "Aarberg–Lyss",
+   "_si": 85,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1674923197,
@@ -5194,30 +5238,34 @@
    "id": 1681680544,
    "lat": 47.0989922,
    "lon": 7.3184463,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     156191677,
     156191682,
     395458136
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2165
+   "strecke": "Busswil BE–Studen",
+   "_si": 86,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1681680545,
    "lat": 47.0999099,
    "lon": 7.3187402,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     156191677,
     395458135
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2106
+   "strecke": "Busswil BE–Studen",
+   "_si": 86,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1681758727,
@@ -5231,7 +5279,7 @@
     155817176
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
+   "strecke": "Brügg–Studen",
    "_si": 72,
    "abstand_strecke_m": 6
   },
@@ -5264,145 +5312,165 @@
    ],
    "hauptgleis": true,
    "strecke": "Grandson–Onnens-Bonvillars",
-   "_si": 41,
+   "_si": 40,
    "abstand_strecke_m": 6
   },
   {
    "id": 1684731808,
    "lat": 47.0836476,
    "lon": 7.3063586,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     395188859,
     1092695142,
     1092695144
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3343
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1684731846,
    "lat": 47.0942321,
    "lon": 7.3158181,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     156191672,
     186895910
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2472
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1684731849,
    "lat": 47.0950304,
    "lon": 7.3162376,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     156191672,
     186895911
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2413
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1684731851,
    "lat": 47.0952194,
    "lon": 7.3163566,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     156191667,
     156191682,
     186895911
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2400
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 1
   },
   {
    "id": 1684731852,
    "lat": 47.0957043,
    "lon": 7.3167097,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     156191667,
     186895910,
     1289725576
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2370
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 1
   },
   {
    "id": 1684731857,
    "lat": 47.0961598,
    "lon": 7.3169841,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     185263684,
     186895908,
     1289725576
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2341
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 1
   },
   {
    "id": 1684731933,
    "lat": 47.1005039,
    "lon": 7.3191016,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     156191683,
     395458131
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2079
+   "strecke": "Busswil BE–Abgang 415",
+   "_si": 88,
+   "abstand_strecke_m": 2
   },
   {
    "id": 1684731937,
    "lat": 47.1007348,
    "lon": 7.3191849,
-   "orte": [],
+   "orte": [
+    "plan:busswil_be"
+   ],
    "gleise": [
     186895914,
     395458131
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 2067
+   "strecke": "Busswil BE–Abgang 415",
+   "_si": 88,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1684753320,
    "lat": 47.0802125,
    "lon": 7.3045987,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     156194398,
     186895907,
     584219394
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3702
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 131
   },
   {
    "id": 1685957753,
    "lat": 47.0778271,
    "lon": 7.3057631,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     185265078,
     187636707,
@@ -5410,15 +5478,17 @@
     1529709066
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3974
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 41
   },
   {
    "id": 1685957759,
    "lat": 47.0782988,
    "lon": 7.3054158,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     185265078,
     380130836,
@@ -5426,24 +5496,26 @@
     1529709065
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3919
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 68
   },
   {
    "id": 1685957777,
    "lat": 47.0805611,
    "lon": 7.3046991,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     584219391,
     584219396,
     584219397
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3664
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 124
   },
   {
    "id": 1687506037,
@@ -5456,9 +5528,9 @@
     1092196570
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 9873
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 4886
   },
   {
    "id": 1687506156,
@@ -5471,9 +5543,9 @@
     1065951357
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 7319
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 1936
   },
   {
    "id": 1687506159,
@@ -5486,38 +5558,42 @@
     1065951355
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 7404
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 2026
   },
   {
    "id": 1687506437,
    "lat": 47.072731,
    "lon": 7.3082711,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     156510233,
     162050738,
     170083705
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 4558
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1687506440,
    "lat": 47.0736456,
    "lon": 7.3078544,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     26826961,
     156510222
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 4453
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 1
   },
   {
    "id": 1687518220,
@@ -5530,9 +5606,9 @@
     1092196574
    ],
    "hauptgleis": false,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 9867
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 5281
   },
   {
    "id": 1687518222,
@@ -5545,9 +5621,9 @@
     1092196572
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 10145
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 5209
   },
   {
    "id": 1687518251,
@@ -5560,9 +5636,9 @@
     1092444395
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 6566
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 1238
   },
   {
    "id": 1688389740,
@@ -5767,9 +5843,9 @@
     1092196569
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 10571
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 5709
   },
   {
    "id": 1695917368,
@@ -5781,9 +5857,9 @@
     157371784
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 10490
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 5616
   },
   {
    "id": 1695917370,
@@ -5796,9 +5872,9 @@
     1092196572
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 10454
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 5574
   },
   {
    "id": 1695917384,
@@ -5811,9 +5887,9 @@
     1092196573
    ],
    "hauptgleis": false,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 10086
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 5500
   },
   {
    "id": 1735712726,
@@ -5836,133 +5912,151 @@
    "id": 1771446952,
    "lat": 47.1111313,
    "lon": 7.301138,
-   "orte": [],
+   "orte": [
+    "plan:studen"
+   ],
    "gleise": [
     26983593,
     165597549
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
+   "strecke": "Brügg–Studen",
    "_si": 72,
-   "abstand_strecke_m": 298
+   "abstand_strecke_m": 0
   },
   {
    "id": 1771446955,
    "lat": 47.1114394,
    "lon": 7.3008331,
-   "orte": [],
+   "orte": [
+    "plan:studen"
+   ],
    "gleise": [
     154867864,
     165597549
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 257
+   "strecke": "Busswil BE–Studen",
+   "_si": 86,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1800940960,
    "lat": 47.0428328,
    "lon": 7.2774316,
-   "orte": [],
+   "orte": [
+    "plan:aarberg"
+   ],
    "gleise": [
     168910588,
     491938228,
     584226686
    ],
    "hauptgleis": true,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 1867
+   "strecke": "Kallnach–Aarberg",
+   "_si": 45,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1800941012,
    "lat": 47.0461375,
    "lon": 7.2804703,
-   "orte": [],
+   "orte": [
+    "plan:aarberg"
+   ],
    "gleise": [
     168910589,
     185273001,
     491930231
    ],
    "hauptgleis": true,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 2232
+   "strecke": "Aarberg–Lyss",
+   "_si": 85,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1800941024,
    "lat": 47.0481651,
    "lon": 7.2829988,
-   "orte": [],
+   "orte": [
+    "plan:aarberg"
+   ],
    "gleise": [
     491930229,
     491930230,
     491930231
    ],
    "hauptgleis": true,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 2510
+   "strecke": "Aarberg–Lyss",
+   "_si": 85,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1812340818,
    "lat": 47.0734693,
    "lon": 7.3079436,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     26826961,
     170083705
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 4474
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1812340832,
    "lat": 47.0807648,
    "lon": 7.304632,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     380130836,
     584219392,
     584219394
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3641
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 129
   },
   {
    "id": 1812434169,
    "lat": 47.0829244,
    "lon": 7.3056461,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     170091123,
     584219391,
     1092695143
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3414
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 54
   },
   {
    "id": 1812434170,
    "lat": 47.0835755,
    "lon": 7.3062809,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     170091123,
     584219392,
     1092695142
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 3350
+   "strecke": "Busswil BE–Lyss",
+   "_si": 87,
+   "abstand_strecke_m": 6
   },
   {
    "id": 1821345664,
@@ -6199,9 +6293,9 @@
     507935161
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 14293
   },
   {
    "id": 1944281946,
@@ -6543,7 +6637,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Grandson–Onnens-Bonvillars",
-   "_si": 41,
+   "_si": 40,
    "abstand_strecke_m": 5
   },
   {
@@ -6559,7 +6653,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Grandson–Onnens-Bonvillars",
-   "_si": 41,
+   "_si": 40,
    "abstand_strecke_m": 3
   },
   {
@@ -6575,7 +6669,7 @@
    ],
    "hauptgleis": true,
    "strecke": "Grandson–Onnens-Bonvillars",
-   "_si": 41,
+   "_si": 40,
    "abstand_strecke_m": 3
   },
   {
@@ -6614,29 +6708,33 @@
    "id": 1953197863,
    "lat": 46.7878009,
    "lon": 6.6325963,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     184796219,
     322912800
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1181
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1953322798,
    "lat": 46.7802645,
    "lon": 6.6464701,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     23365466,
     184802869
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 2381
+   "strecke": "Yverdon-les-Bains–Abgang 210",
+   "_si": 96,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1975565235,
@@ -6738,73 +6836,83 @@
    "id": 1975603032,
    "lat": 46.8341587,
    "lon": 6.9585071,
-   "orte": [],
+   "orte": [
+    "plan:corcelles_nord"
+   ],
    "gleise": [
     186811498,
     186888753
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 1532
+   "strecke": "Corcelles-Nord–Payerne",
+   "_si": 90,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1975660514,
    "lat": 46.8227742,
    "lon": 6.9437734,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     186816599,
     186864800,
     380552770
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Payerne–Corcelles-Sud",
+   "_si": 94,
+   "abstand_strecke_m": 19
   },
   {
    "id": 1975660534,
    "lat": 46.8233571,
    "lon": 6.9442752,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     131405673,
     186816616,
     380552770
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Payerne–Corcelles-Sud",
+   "_si": 94,
+   "abstand_strecke_m": 8
   },
   {
    "id": 1975660538,
    "lat": 46.8235594,
    "lon": 6.9444492,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     131405673,
     186816620
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Payerne–Corcelles-Sud",
+   "_si": 94,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1975660543,
    "lat": 46.8237908,
    "lon": 6.944646,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     131405673,
     470629290
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Payerne–Corcelles-Sud",
+   "_si": 94,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1976353738,
@@ -6888,101 +6996,115 @@
    "id": 1980772165,
    "lat": 46.8162107,
    "lon": 6.8914079,
-   "orte": [],
+   "orte": [
+    "plan:cugy"
+   ],
    "gleise": [
     139081933,
     187372664
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Payerne",
+   "_si": 91,
+   "abstand_strecke_m": 4
   },
   {
    "id": 1980772173,
    "lat": 46.8162493,
    "lon": 6.892372,
-   "orte": [],
+   "orte": [
+    "plan:cugy"
+   ],
    "gleise": [
     139081933,
     187372658
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Payerne",
+   "_si": 91,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1980830051,
    "lat": 46.8449594,
    "lon": 6.8447017,
-   "orte": [],
+   "orte": [
+    "plan:estavayer_le_lac"
+   ],
    "gleise": [
     127103634,
     470224369,
     470224370
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Estavayer-le-Lac",
+   "_si": 92,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1980869043,
    "lat": 46.7997073,
    "lon": 6.7529006,
-   "orte": [],
+   "orte": [
+    "plan:yvonand"
+   ],
    "gleise": [
     187380071,
     187380075
    ],
    "hauptgleis": true,
-   "strecke": "Concise–Onnens-Bonvillars",
-   "_si": 7,
-   "abstand_strecke_m": 5741
+   "strecke": "Yvonand–Cheyres",
+   "_si": 98,
+   "abstand_strecke_m": 12
   },
   {
    "id": 1980869078,
    "lat": 46.800079,
    "lon": 6.7515414,
-   "orte": [],
+   "orte": [
+    "plan:yvonand"
+   ],
    "gleise": [
     156140524,
     187380077,
     581171036
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Yvonand–Cheyres",
+   "_si": 98,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1980869138,
    "lat": 46.801224,
    "lon": 6.7452514,
-   "orte": [],
+   "orte": [
+    "plan:yvonand"
+   ],
    "gleise": [
     581171036,
     581171045
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Yverdon-les-Bains–Yvonand",
+   "_si": 97,
+   "abstand_strecke_m": 5
   },
   {
    "id": 1980869144,
    "lat": 46.8013886,
    "lon": 6.7443498,
-   "orte": [],
+   "orte": [
+    "plan:yvonand"
+   ],
    "gleise": [
     187380077,
     581171045
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Yverdon-les-Bains–Yvonand",
+   "_si": 97,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1982596570,
@@ -6995,9 +7117,9 @@
     1092444395
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 6522
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 1198
   },
   {
    "id": 1982596575,
@@ -7010,9 +7132,9 @@
     584335787
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 6445
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 1128
   },
   {
    "id": 1982604145,
@@ -7024,9 +7146,9 @@
     1065951355
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 9967
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 4998
   },
   {
    "id": 2023062806,
@@ -7421,9 +7543,9 @@
     193705368
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 14271
   },
   {
    "id": 2041750138,
@@ -7450,9 +7572,9 @@
     193652549
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 14320
   },
   {
    "id": 2041750146,
@@ -7495,9 +7617,9 @@
     380255202
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 14339
   },
   {
    "id": 2041750163,
@@ -7524,9 +7646,9 @@
     753696420
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 11954
   },
   {
    "id": 2041950139,
@@ -7554,9 +7676,9 @@
     726831331
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 12217
   },
   {
    "id": 2041993961,
@@ -7598,9 +7720,9 @@
     380552768
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 7098
   },
   {
    "id": 2042048791,
@@ -7613,9 +7735,9 @@
     380552771
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 7755
   },
   {
    "id": 2042138560,
@@ -7627,9 +7749,9 @@
     380552768
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 7019
   },
   {
    "id": 2042322737,
@@ -7750,19 +7872,6 @@
    "abstand_strecke_m": 1000000000
   },
   {
-   "id": 2042322861,
-   "lat": 46.8014766,
-   "lon": 7.1495801,
-   "orte": [],
-   "gleise": [
-    193714326
-   ],
-   "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
-  },
-  {
    "id": 2042381928,
    "lat": 46.7916308,
    "lon": 7.1452361,
@@ -7787,9 +7896,9 @@
     998671964
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 5585
   },
   {
    "id": 2082130789,
@@ -8306,16 +8415,18 @@
    "id": 3980944255,
    "lat": 47.0745589,
    "lon": 7.3073341,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     584219403,
     1289723589,
     1529709060
    ],
    "hauptgleis": true,
-   "strecke": "Brügg–Abgang 260",
-   "_si": 72,
-   "abstand_strecke_m": 4348
+   "strecke": "Lyss–Abgang 260",
+   "_si": 89,
+   "abstand_strecke_m": 3
   },
   {
    "id": 3993637773,
@@ -8371,22 +8482,26 @@
    "id": 4648036149,
    "lat": 46.8172179,
    "lon": 6.9369438,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     138315528,
     138569066,
     380552772
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Cugy–Payerne",
+   "_si": 91,
+   "abstand_strecke_m": 7
   },
   {
    "id": 4648036153,
    "lat": 46.8229199,
    "lon": 6.9438284,
-   "orte": [],
+   "orte": [
+    "plan:payerne"
+   ],
    "gleise": [
     186816616,
     186899527,
@@ -8394,9 +8509,9 @@
     470629291
    ],
    "hauptgleis": true,
-   "strecke": "Dompierre–Abgang 251",
-   "_si": 15,
-   "abstand_strecke_m": 3199
+   "strecke": "Corcelles-Nord–Payerne",
+   "_si": 90,
+   "abstand_strecke_m": 22
   },
   {
    "id": 4973267695,
@@ -8632,9 +8747,9 @@
     753696420
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 11785
   },
   {
    "id": 6811968191,
@@ -8647,39 +8762,43 @@
     753696433
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 12955
   },
   {
    "id": 7288249558,
    "lat": 46.8158487,
    "lon": 6.784469,
-   "orte": [],
+   "orte": [
+    "plan:cheyres"
+   ],
    "gleise": [
     156140524,
     780504206,
     780504207
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Yvonand–Cheyres",
+   "_si": 98,
+   "abstand_strecke_m": 0
   },
   {
    "id": 7288249571,
    "lat": 46.8185951,
    "lon": 6.7889541,
-   "orte": [],
+   "orte": [
+    "plan:cheyres"
+   ],
    "gleise": [
     780504205,
     780504206,
     780504207
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Estavayer-le-Lac–Cheyres",
+   "_si": 93,
+   "abstand_strecke_m": 0
   },
   {
    "id": 7365097834,
@@ -8812,9 +8931,9 @@
     998404407
    ],
    "hauptgleis": true,
-   "strecke": null,
-   "_si": null,
-   "abstand_strecke_m": 1000000000
+   "strecke": "Corcelles-Sud–Abgang 253",
+   "_si": 99,
+   "abstand_strecke_m": 14326
   },
   {
    "id": 9246942404,
@@ -8834,16 +8953,18 @@
    "id": 9306563248,
    "lat": 46.7862921,
    "lon": 6.633556,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     322912797,
     1271684952,
     1271684953
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1360
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 20
   },
   {
    "id": 9349873630,
@@ -9271,16 +9392,18 @@
    "id": 11809207600,
    "lat": 46.785434,
    "lon": 6.6341935,
-   "orte": [],
+   "orte": [
+    "plan:yverdon_les_bains"
+   ],
    "gleise": [
     19825797,
     1271684950,
     1271684951
    ],
    "hauptgleis": true,
-   "strecke": "Grandson–Abgang 210",
-   "_si": 40,
-   "abstand_strecke_m": 1464
+   "strecke": "Grandson–Yverdon-les-Bains",
+   "_si": 41,
+   "abstand_strecke_m": 53
   },
   {
    "id": 11851408258,
@@ -9318,7 +9441,9 @@
    "id": 11958983135,
    "lat": 47.0786286,
    "lon": 7.3051761,
-   "orte": [],
+   "orte": [
+    "plan:lyss"
+   ],
    "gleise": [
     156194398,
     1289723586,
@@ -9326,9 +9451,9 @@
     1289723588
    ],
    "hauptgleis": true,
-   "strecke": "Kallnach–Abgang 251",
-   "_si": 44,
-   "abstand_strecke_m": 6035
+   "strecke": "Aarberg–Lyss",
+   "_si": 85,
+   "abstand_strecke_m": 188
   },
   {
    "id": 12033378168,
@@ -9420,19 +9545,6 @@
    "strecke": "Bern Brünnen Westside–Abgang 220",
    "_si": 17,
    "abstand_strecke_m": 2427
-  },
-  {
-   "id": 14028202862,
-   "lat": 46.9494754,
-   "lon": 7.4143142,
-   "orte": [],
-   "gleise": [
-    1540933825
-   ],
-   "hauptgleis": true,
-   "strecke": "Bern Brünnen Westside–Abgang 220",
-   "_si": 17,
-   "abstand_strecke_m": 2385
   }
  ]
 }

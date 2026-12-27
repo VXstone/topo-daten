@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 40 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 13 (SP1 aarau, SP1 basel, SP1 konolfingen, SP1 mob__montreux, SP1 mob__zweisimmen, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_vereina, SP2 region_ne, SP3 olten, SP3 region)",
- "seit": "7c28d02",
+ "zusammenfassung": "Topologie offen 40 (geeicht) + 6 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 5 (SP1 region, SP1 region_ne, SP2 region_ne, SP3 olten, SP3 region)",
+ "seit": "b19debb",
  "geeicht": [
   "GE",
   "GGk",
@@ -35,49 +35,49 @@
    "ungeeicht": 0,
    "falsch": 0
   },
-  "region": {
-   "offen": 1,
-   "ungeeicht": 1,
-   "falsch": 0
-  },
   "region_killwangen": {
    "offen": 2,
    "ungeeicht": 2,
    "falsch": 0
   },
   "region_ne": {
-   "offen": 1,
+   "offen": 2,
    "ungeeicht": 0,
-   "falsch": 0
+   "falsch": 1
   },
   "region_vereina": {
    "offen": 2,
    "ungeeicht": 3,
    "falsch": 0
+  },
+  "region": {
+   "offen": 0,
+   "ungeeicht": 1,
+   "falsch": 0
   }
  },
  "abgenommen": {},
  "plan_geaendert": {
-  "aarau": true,
-  "basel": true,
+  "region_ne": true,
+  "aarau": false,
+  "basel": false,
   "bern": false,
   "ins": false,
   "kerzers": false,
-  "konolfingen": true,
+  "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
-  "mob__montreux": true,
-  "mob__zweisimmen": true,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
   "murten": false,
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_killwangen": true,
-  "region_mob": true,
-  "region_ne": true,
+  "region_killwangen": false,
+  "region_mob": false,
   "region_szu": false,
-  "region_vereina": true,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -87,61 +87,37 @@
   "zofingen": false
  },
  "messlatte": [],
- "neu_falsch": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_ne:HT3:-5626:2805",
+   "plan": "region_ne",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 1190923020 hängt im Plan an Weiche 930922292, in OSM an 930922268",
+   "x": -5625.9,
+   "y": 2804.9,
+   "bahnhof": "yverdon_les_bains"
+  }
+ ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [
   {
-   "schluessel": "region_vereina:HT7:-2093:478",
-   "plan": "region_vereina",
-   "regel": "HT7",
-   "art": "Kreuzungen",
-   "text": "Linie der Region (915) kreuzt Gleis filisur Way 690318951 ohne OSM-Kreuzung",
-   "x": -2092.7,
-   "y": 477.5,
+   "schluessel": "region:GE:-1264:458",
+   "plan": "region",
+   "regel": "GE",
+   "art": "lose Enden",
+   "text": "Gleisende 2.1 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": -1263.9,
+   "y": 457.6,
    "bahnhof": null
   }
  ],
  "sperre_sp": [
   {
    "sperre": "SP1",
-   "plan": "aarau",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "basel",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "konolfingen",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "mob__montreux",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "mob__zweisimmen",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
    "plan": "region",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_killwangen",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_mob",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
@@ -152,12 +128,7 @@
   {
    "sperre": "SP2",
    "plan": "region_ne",
-   "text": "G0 schlechter als veröffentlicht: GP 1→2"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_vereina",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+   "text": "G0 schlechter als veröffentlicht: GS 1→2, GG 7→9, GQ 2→4, GW 3→7, GT 0→1"
   },
   {
    "sperre": "SP3",
