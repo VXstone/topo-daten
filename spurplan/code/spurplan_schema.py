@@ -1871,14 +1871,14 @@ for sg in ([] if _HAND_KN else segs):                 # neben Hand-Linien (Olten
 # Schräge; als Gleis bekam es eine eigene Ebene und einen Haken
 for n_ in ([] if _HAND_KN else [q for q in ntag if ntag[q].get("railway") == "railway_crossing"]):
     a_ = [x for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])]
-    if len(a_) != 4 or any(x["pax"] or x["ref"] for x in a_): continue
+    if len(a_) != 4 or any(x["pax"] or x["ref"] or x["tags"].get("ref") for x in a_): continue      # nur Nebengleise ohne Liniennummer (nicht Basel)
     for x in a_:
         if x["flat"] and x["s1"] - x["s0"] < 60 and all(use[q] > 1 for q in (x["nodes"][0], x["nodes"][-1])) and any(y is not x and y["way"] == x["way"] and not y["flat"] for y in a_):
             x["flat"] = False; print("REGELN 1.13 zweite Hälfte des Spurwechsels:", x["way"])
 # Mittleres Gleis einer Gleisgruppe (Wildegg J15, 1421414237): ein langes Stück, das mindestens 100 m im Gleisabstand neben einem Gleis
 # herläuft, ist selbst ein Gleis, auch wenn es am Anfang schräg aus der Weiche kommt; als Schräge lag es auf der Ebene des Nachbargleises.
 for sg in ([] if _HAND_KN else segs):
-    if sg["flat"] or sg["pax"] or sg["tags"].get("service") in ("yard", "crossover") or sg["s1"] - sg["s0"] < 100: continue
+    if sg["flat"] or sg["pax"] or sg["tags"].get("ref") or sg["tags"].get("service") in ("yard", "crossover") or sg["s1"] - sg["s0"] < 100: continue
     for o_ in segs:
         a_, b_ = max(sg["s0"], o_["s0"]), min(sg["s1"], o_["s1"])
         if not o_["flat"] or o_["pax"] or b_ - a_ < 100: continue
@@ -4293,7 +4293,7 @@ for g in ([] if _HAND_KN else groups):
         if n in home or not (c_ or use[n] < 3 and sum(n in (x["nodes"][0], x["nodes"][-1]) for x in segs) == 1): continue
         _fl = [c for c in C if max(c["s0"] - SD[n][0], SD[n][0] - c["s1"]) <= 100 and not any(x["pax"] for x in c["segs"])]
         for _c, _r in ((min(_fl, key=lambda c: c["lane"], default=None), 1), (max(_fl, key=lambda c: c["lane"], default=None), -1)):
-            if _c is not None and not _c["s0"] - 20 < SD[n][0] < _c["s1"] + 20 and (_c["lane"] - int(round(lane_guess(*SD[n], nah=True)))) * _r > 0 \
+            if _c is not None and not _c["s0"] - 20 < SD[n][0] < _c["s1"] + 20 and (_c["lane"] - int(round(lane_guess(*SD[n], nah=True)))) * _r > 1 \
                     and (d_at(_c, SD[n][0]) - SD[n][1]) * _r < 10: _abgang[n] = _c["lane"]
 _abgang = {n: l_ for n, l_ in _abgang.items() if not any(m != n and _abgang[m] == l_ and abs(SD[m][0] - SD[n][0]) <= 100 for m in _abgang)}
 for g in groups:

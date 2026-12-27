@@ -58,6 +58,11 @@ def spine(ref):
     # (nicht der längste Weg: der läuft in Bahnhöfen über Parallelgleise hin und zurück, Zweisimmen 320)
     ends = [n for n in Hc if Hc.degree(n) == 1] or list(Hc)
     a, b = max(((u, v) for i, u in enumerate(ends) for v in ends[i + 1:]), key=lambda t: math.dist(P[t[0]], P[t[1]]), default=(ends[0], ends[0]))
+    # Am Rand des Ausschnitts (geschnittene Knoten, negative Nummer) enden Parallelgleise fast gleich weit weg; dann entscheidet nicht der Zufall von
+    # einem Meter, sondern der kürzeste Weg (RG4 27.12.2026: die 710 sprang in Killwangen aufs Nachbargleis, als der Plan im Westen länger wurde)
+    _lw = lambda u, v: nx.shortest_path_length(Hc, u, v, weight="w")
+    a, b = min(((u, v) for u in [a] + [n for n in ends if n < 0 and a < 0] for v in [b] + [n for n in ends if n < 0 and b < 0]
+                if u != v and math.dist(P[u], P[v]) > math.dist(P[a], P[b]) - 1.2 and math.dist(P[u], P[a]) < 30 and math.dist(P[v], P[b]) < 30), key=lambda t: _lw(*t), default=(a, b))
     p = nx.shortest_path(Hc, a, b, weight="w")
     return LineString([P[n] for n in p]) if len(p) > 1 else None
 
