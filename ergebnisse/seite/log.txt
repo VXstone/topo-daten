@@ -1,0 +1,85 @@
+44 Felder
+18 Einträge
+Karten: 21 Bahnhofpläne, 212 nur im Regionalplan
+kappen (REGELN 1.6): 41 Enden ausgerichtet, 23 Enden gekürzt
+index.html 4794 KB, 33 Pläne
+21 Hinweise, 21 Ausschnitte
+Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
+✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
+✓ 0fpo solothurn                    G6                         7.0  sauberes Gleis ins Nichts
+· 0k4j region                       -                        164.5  Eppenbergtunnel Weichen/Stummel
+· 2vxh mob__chamby                  -                        165.3  Perron und Gleis verdreht, Mittelperron?
+✓ 33fs konolfingen                  VD1                       29.4  Gleis unter Gleis, sehr steil
+· 3ctb mob__montreux                -                        196.7  Knubbel, keine Gegen-S-Kurve
+✓ 3d6h konolfingen                  MQ                        20.0  Abstellgleise über Streckengleise
+· 3za5 region                       -                         45.8  90 Grad, statt 2 Weichen nur eine
+· 4xdm region                       -                        159.3  Gleisanschluss dazwischen, Verbindungen prüfen
+✓ 5yz7 mob__montreux                MX                        28.7  Perron zwischen 4 und 3
+✓ 6gk4 mob__zweisimmen              VB1,VD1                   10.0  noch ein Gleis links raus
+· 6rwy mob__montreux                -                         81.6  keine Mittelperrons Normalspur
+✓ 7ma7 solothurn                    VB1,VD1                    8.5  Fenster bis Abzweig
+· 8bce konolfingen                  -                         71.9  Gleise hin und her, Pfeile retour
+· 8gyi mob__montreux                -                         48.8  Knick vor Tunnelportal
+· afkt mob__montreux                -                         86.3  Mindestabstand
+· b3j5 mob__zweisimmen              -                         50.4  DKW?
+· bhlv aarau                        -                        152.3  4/5 Hauptachsen gerade
+✓ ce8r solothurn                    G6                        12.7  90 Grad
+· cw2j aarau                        -                        255.8  Tunnel nur ein Gleis unter den anderen durch
+· dmr7 region                       -                        617.6  Weichen sehen wie DKW aus
+· es9y mob__montreux                -                        111.3  Perronnummern braun Meterspur
+· ezxj konolfingen                  -                         75.6  grünes Perron?
+✓ f3mp olten                        VB1                       36.9  nicht ausgerundeter Knick
+✓ fmlk aarau                        VB1,VD1                   29.2  Zwischengeraden
+· foiy solothurn                    -                        584.9  Gleis nicht mehr lang (Pfeil)
+· fuyq region_vereina               -                        378.8  fettes Gleis endet an Perron/Autoverlad
+· i06s region_mob                   -                        314.3  Symbol Schiebebühne
+· j57v region                       -                        618.6  Knubbel vom geraden Strang
+· jbs1 region                       -                         69.2  fehlen Weichen
+· jxpf region_vereina               -                        609.1  S-Kurve Klosters
+· jy8r mob__zweisimmen              -                         90.1  Zwischengerade?
+· k4qi region_mob                   -                        166.7  Stumpen?
+· ldor aarau                        -                         84.1  was ist das für ein Gleis
+· ldwo mob__zweisimmen              -                         71.8  Versatz?
+· lhm4 aarau                        -                        118.4  Stummel richtige Seite?
+· lld9 olten                        -                        119.8  Anschlussgleise südlich Olten
+· lotw mob__chamby                  -                         60.4  Pfeil andere Seite, Stumpen am Perron
+✓ mkad aarau                        VD1                       30.1  Meterspur-Perron?
+· mp8h mob__montreux                -                        110.2  90 Grad?
+✓ obvp solothurn                    MK,MZ                      2.5  90 Grad Knick?
+✓ q31m mob__zweisimmen              MQ                        15.5  Meterspur an 6/7 nicht angebunden
+· qotw vereina__klosters_platz      -                         83.2  Mittelperron zwischen 2 und 3
+✓ r9xv aarau                        VD1                       11.1  Stummel korrekt?
+· rap4 region_mob                   -                        623.7  Nebengleis nicht fett
+✓ t6x0 solothurn                    G6,MX                      9.7  Kreuzung in OSM?
+✓ tnvp konolfingen                  MQ,MQK                     9.1  Knubbel kurz gerade
+· ttv8 konolfingen                  -                         49.2  DKW?
+✓ u13h mob__zweisimmen              MQ                        19.2  Stumpen Normalspur?
+· uyue solothurn                    -                         45.2  Perron auf Gleis, gerader Knubbel
+· v2w8 region_mob                   -                        225.0  Riesenabstand Schiebebühne
+✓ vnyq aarau                        VB1,VD1                    9.2  Zwischengerade
+· wvrp mob__zweisimmen              -                         53.4  kreuzt das andere oder biegt von DKW falsch ab
+· wyu2 region_mob                   -                        248.9  dieser Perron?
+· xke0 solothurn                    -                        119.8  Zwischengerade, doppelter Abstand
+· z6f2 konolfingen                  -                         63.0  DKW?
+· zcz3 solothurn                    -                        232.5  nicht verbunden
+index.html 4804 KB, 34 Pläne
+Topologie-Inventur: offen 57 (Kreuzungen 23, Gleis auf Gleis 7, Weichen-Orte 0, Fahrwege wie OSM 13, lose Enden 6, Portale 8, Perrons 0), Ausnahmen 2
+index.html 4822 KB, 35 Pläne
+/home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
+region                       veröffentlicht                     14 Stellen  Topologie offen: 1  Zahlen: gleichwertig
+region_ne                    veröffentlicht                     94 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G1? 6→3, G2 58→59, G4 1→0, G7 0→1, GG 9→8, W53 19→18 (Wunsch-Summe -6)
+region_vereina               veröffentlicht                      1 Stellen  Topologie offen: 5  Zahlen: gleichwertig
+wirkung                      veröffentlicht                      5 Stellen  gleichwertig  
+thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
+olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
+olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  W56 2→1 (Wunsch-Summe -3)
+rothrist                     Archivbeginn (Abnahme 2026-10-29)    0 Stellen  gleichwertig  
+zofingen                     bestätigt 2026-11-08                9 Stellen  gleichwertig  
+ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  schlechter?  T7 1→2 (Wunsch-Summe +8)
+kerzers                      bestätigt 2026-11-07                2 Stellen  gleichwertig  
+neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
+murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
+Regression: 31 Pläne, 11 geändert {'Topologie offen': 2, 'falsch': 1, 'gleichwertig': 4, 'vermutlich besser': 3, 'schlechter?': 1}
+Ausnahmen: 791 Einträge, 130 Orte: {'Ortswissen': 160, 'Geometrie': 177, 'Schalter': 329, 'Typvorlage': 125} | ohne Grund: 6
+Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340

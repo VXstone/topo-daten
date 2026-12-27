@@ -1,0 +1,4869 @@
+{
+ "region": "region_vereina",
+ "plan": "region.svg",
+ "weichen": 291,
+ "orte": {
+  "plan": 289,
+  "strecke": 2
+ },
+ "offen": 0,
+ "stellen": [],
+ "register": [
+  {
+   "id": 26032219,
+   "lat": 46.9155854,
+   "lon": 9.7619211,
+   "orte": [
+    "plan:kublis_ariesch"
+   ],
+   "gleise": [
+    428989101,
+    428989105,
+    557592719
+   ],
+   "hauptgleis": true,
+   "strecke": "Küblis–Küblis Ariesch",
+   "_si": 12,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 26032267,
+   "lat": 46.9314333,
+   "lon": 9.7156698,
+   "orte": [
+    "plan:jenaz"
+   ],
+   "gleise": [
+    24442667,
+    993011639,
+    1049384524
+   ],
+   "hauptgleis": true,
+   "strecke": "Jenaz–Furna",
+   "_si": 2,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 26032290,
+   "lat": 46.9425136,
+   "lon": 9.7068131,
+   "orte": [
+    "plan:fuchsenwinkel"
+   ],
+   "gleise": [
+    80403514,
+    557590984,
+    557590985
+   ],
+   "hauptgleis": true,
+   "strecke": "Furna–Fuchsenwinkel",
+   "_si": 71,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 60621720,
+   "lat": 46.8436948,
+   "lon": 9.4841228,
+   "orte": [
+    "plan:felsberg"
+   ],
+   "gleise": [
+    87366025,
+    219079764,
+    509549270
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 85763801,
+   "lat": 46.5502359,
+   "lon": 9.88876,
+   "orte": [
+    "plan:bever"
+   ],
+   "gleise": [
+    26166442,
+    31926030,
+    1178266254
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Spinas",
+   "_si": 7,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 85767935,
+   "lat": 46.5881144,
+   "lon": 9.777348,
+   "orte": [
+    "plan:preda"
+   ],
+   "gleise": [
+    27255975,
+    207933380
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda–Spinas",
+   "_si": 56,
+   "abstand_strecke_m": 14
+  },
+  {
+   "id": 234778771,
+   "lat": 46.7015018,
+   "lon": 9.4621174,
+   "orte": [
+    "plan:sils_im_domleschg"
+   ],
+   "gleise": [
+    324022476,
+    803907022,
+    942704886
+   ],
+   "hauptgleis": true,
+   "strecke": "Thusis–Sils im Domleschg",
+   "_si": 53,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 234788411,
+   "lat": 46.6657499,
+   "lon": 9.5706886,
+   "orte": [
+    "plan:tiefencastel"
+   ],
+   "gleise": [
+    29979241,
+    208764191,
+    324022462
+   ],
+   "hauptgleis": true,
+   "strecke": "Tiefencastel–Solis",
+   "_si": 54,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 241737797,
+   "lat": 46.6302224,
+   "lon": 9.7488096,
+   "orte": [
+    "plan:bergun_bravuogn"
+   ],
+   "gleise": [
+    22529826,
+    22987154,
+    324022475
+   ],
+   "hauptgleis": true,
+   "strecke": "Bergün/Bravuogn–Muot",
+   "_si": 84,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 245552711,
+   "lat": 46.6755004,
+   "lon": 9.6844223,
+   "orte": [
+    "plan:filisur"
+   ],
+   "gleise": [
+    106774673,
+    992649389,
+    992649390
+   ],
+   "hauptgleis": true,
+   "strecke": "Filisur–Stugl/Stuls",
+   "_si": 67,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 245552714,
+   "lat": 46.6775187,
+   "lon": 9.6757748,
+   "orte": [
+    "plan:filisur_nord"
+   ],
+   "gleise": [
+    82117322,
+    207932122,
+    257114246
+   ],
+   "hauptgleis": true,
+   "strecke": "Schmitten GR Landwasserviadukt–Filisur Nord",
+   "_si": 73,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 247785748,
+   "lat": 46.7208163,
+   "lon": 9.4314982,
+   "orte": [
+    "plan:cazis"
+   ],
+   "gleise": [
+    220517702,
+    257114239,
+    257114245
+   ],
+   "hauptgleis": true,
+   "strecke": "Cazis–Rodels-Realta",
+   "_si": 49,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 247791182,
+   "lat": 46.6744964,
+   "lon": 9.6791596,
+   "orte": [
+    "plan:filisur"
+   ],
+   "gleise": [
+    207932132,
+    324022464,
+    324022474
+   ],
+   "hauptgleis": true,
+   "strecke": "Filisur–Filisur Nord",
+   "_si": 68,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 255007226,
+   "lat": 46.8502269,
+   "lon": 9.5136747,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219079747,
+    1209678003,
+    1209678004
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 95
+  },
+  {
+   "id": 255007229,
+   "lat": 46.8512515,
+   "lon": 9.5197553,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    221656246,
+    245036257
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 34
+  },
+  {
+   "id": 255007306,
+   "lat": 46.8523234,
+   "lon": 9.5257852,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    221656243,
+    245036271,
+    245036272
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 21
+  },
+  {
+   "id": 255076715,
+   "lat": 46.8553347,
+   "lon": 9.5312866,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    1124223791,
+    1173700050,
+    1352620008
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Chur Wiesental",
+   "_si": 39,
+   "abstand_strecke_m": 13
+  },
+  {
+   "id": 255076716,
+   "lat": 46.8556347,
+   "lon": 9.5315495,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    244945757,
+    1124223787,
+    1352620008
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Chur Wiesental",
+   "_si": 39,
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 255076719,
+   "lat": 46.8562533,
+   "lon": 9.5318284,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    244945757,
+    660269052
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Chur Wiesental",
+   "_si": 39,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 255076759,
+   "lat": 46.8972588,
+   "lon": 9.5428176,
+   "orte": [
+    "plan:trimmis_abzw"
+   ],
+   "gleise": [
+    93480918,
+    225161729,
+    1173700049
+   ],
+   "hauptgleis": true,
+   "strecke": "Haldenstein–Trimmis (Abzw)",
+   "_si": 70,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 255083569,
+   "lat": 46.8502628,
+   "lon": 9.5138851,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    214803601,
+    219079747
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 93
+  },
+  {
+   "id": 265633596,
+   "lat": 46.96156,
+   "lon": 9.5557602,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    225323418,
+    1225528848
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 157
+  },
+  {
+   "id": 265649368,
+   "lat": 46.9686177,
+   "lon": 9.6850726,
+   "orte": [
+    "plan:schiers"
+   ],
+   "gleise": [
+    219155136,
+    557587016,
+    557587026
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers–Mundaditsch",
+   "_si": 9,
+   "abstand_strecke_m": 39
+  },
+  {
+   "id": 265654447,
+   "lat": 46.871618,
+   "lon": 9.8792046,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    107134436,
+    556419548,
+    759370227
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Dorf",
+   "_si": 35,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 265654451,
+   "lat": 46.8678756,
+   "lon": 9.880929,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    560269363,
+    958584455,
+    958584456
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "_si": 34,
+   "abstand_strecke_m": 29
+  },
+  {
+   "id": 265654452,
+   "lat": 46.8677968,
+   "lon": 9.8807891,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336708,
+    556806232,
+    1417601743
+   ],
+   "hauptgleis": true,
+   "strecke": "Cavadürli–Klosters Platz",
+   "_si": 13,
+   "abstand_strecke_m": 23
+  },
+  {
+   "id": 265654606,
+   "lat": 46.8330974,
+   "lon": 9.8542474,
+   "orte": [
+    "plan:davos_wolfgang"
+   ],
+   "gleise": [
+    117138477,
+    864830284
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Laret–Davos Wolfgang",
+   "_si": 15,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 265654725,
+   "lat": 46.8085096,
+   "lon": 9.84086,
+   "orte": [
+    "plan:davos_dorf"
+   ],
+   "gleise": [
+    116881119,
+    758931630,
+    759808587
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Dorf–Davos Platz",
+   "_si": 33,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 265783666,
+   "lat": 46.7926708,
+   "lon": 9.8222204,
+   "orte": [
+    "plan:davos_platz"
+   ],
+   "gleise": [
+    31961306,
+    712452966,
+    759365153
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Dorf–Davos Platz",
+   "_si": 33,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 265790341,
+   "lat": 46.7442942,
+   "lon": 9.7795821,
+   "orte": [
+    "plan:davos_glaris"
+   ],
+   "gleise": [
+    116881135,
+    130589500
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Glaris–Davos Monstein",
+   "_si": 18,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 266203331,
+   "lat": 46.6391204,
+   "lon": 10.0220731,
+   "orte": [
+    "plan:cinuos_chel_brail"
+   ],
+   "gleise": [
+    827823858,
+    842879063,
+    842879064
+   ],
+   "hauptgleis": true,
+   "strecke": "Cinuos-chel-Brail–Carolina",
+   "_si": 22,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 266207905,
+   "lat": 46.753638,
+   "lon": 10.080702,
+   "orte": [
+    "plan:susch"
+   ],
+   "gleise": [
+    72848203,
+    225804273
+   ],
+   "hauptgleis": true,
+   "strecke": "Susch–Sasslatsch",
+   "_si": 23,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 266211412,
+   "lat": 46.7742773,
+   "lon": 10.1983933,
+   "orte": [
+    "plan:ardez"
+   ],
+   "gleise": [
+    209064306,
+    558306864,
+    558306866
+   ],
+   "hauptgleis": true,
+   "strecke": "Guarda–Ardez",
+   "_si": 27,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 266216967,
+   "lat": 46.9197875,
+   "lon": 9.5598046,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    848621803,
+    848621804,
+    1176325847
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Zizers",
+   "_si": 30,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 299144851,
+   "lat": 46.5898563,
+   "lon": 9.774213,
+   "orte": [
+    "plan:preda"
+   ],
+   "gleise": [
+    59141336,
+    207933375,
+    1278859618
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda–Preda Nord",
+   "_si": 55,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 373469887,
+   "lat": 46.9478253,
+   "lon": 9.7050302,
+   "orte": [
+    "plan:fuchsenwinkel"
+   ],
+   "gleise": [
+    80403514,
+    557590985,
+    993015160
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers Schlangenboden–Fuchsenwinkel",
+   "_si": 77,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 378498221,
+   "lat": 46.7619812,
+   "lon": 10.086504,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    89884064,
+    267701864,
+    560269362
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sasslatsch",
+   "_si": 75,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 501830142,
+   "lat": 46.8316982,
+   "lon": 9.4507804,
+   "orte": [
+    "plan:domat_ems"
+   ],
+   "gleise": [
+    41122842,
+    214795993,
+    219077106
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 505400212,
+   "lat": 46.8303315,
+   "lon": 9.439239,
+   "orte": [
+    "plan:ems_werk"
+   ],
+   "gleise": [
+    41122842,
+    41123274
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 531478746,
+   "lat": 46.5587549,
+   "lon": 9.8480754,
+   "orte": [
+    "plan:spinas"
+   ],
+   "gleise": [
+    26166578,
+    208048768,
+    1525067419
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Spinas",
+   "_si": 7,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 864151688,
+   "lat": 46.7657024,
+   "lon": 10.1062964,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    72821439,
+    957932437,
+    957932439
+   ],
+   "hauptgleis": true,
+   "strecke": "Lavin–Sagliains",
+   "_si": 26,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 937638969,
+   "lat": 46.765933,
+   "lon": 9.7982415,
+   "orte": [
+    "plan:davos_frauenkirch"
+   ],
+   "gleise": [
+    473904785,
+    759662099
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Frauenkirch–Davos Glaris",
+   "_si": 16,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 940138338,
+   "lat": 46.9138986,
+   "lon": 9.7856896,
+   "orte": [
+    "plan:capals"
+   ],
+   "gleise": [
+    455270546,
+    827844324,
+    827844325
+   ],
+   "hauptgleis": true,
+   "strecke": "Küblis–Capäls",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1162146577,
+   "lat": 46.8554165,
+   "lon": 9.8848883,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    24484840,
+    100532827
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "_si": 34,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1205591721,
+   "lat": 46.7899641,
+   "lon": 9.8193531,
+   "orte": [
+    "plan:davos_platz"
+   ],
+   "gleise": [
+    37334721,
+    116881102
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Platz–Anschlussgleis KMA Davos",
+   "_si": 63,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1205600745,
+   "lat": 46.781989,
+   "lon": 9.8127106,
+   "orte": [
+    "plan:anschlussgleis_kma_davos"
+   ],
+   "gleise": [
+    470810384,
+    848584547
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Frauenkirch–Anschlussgleis KMA Davos",
+   "_si": 17,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1226759490,
+   "lat": 46.6631946,
+   "lon": 9.5747237,
+   "orte": [
+    "plan:tiefencastel"
+   ],
+   "gleise": [
+    208764191,
+    257114241,
+    324022462
+   ],
+   "hauptgleis": true,
+   "strecke": "Surava–Tiefencastel",
+   "_si": 52,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1227981563,
+   "lat": 46.6304253,
+   "lon": 9.7479532,
+   "orte": [
+    "plan:bergun_bravuogn"
+   ],
+   "gleise": [
+    22987155,
+    22987156,
+    324022475
+   ],
+   "hauptgleis": true,
+   "strecke": "Bergün/Bravuogn–Muot",
+   "_si": 84,
+   "abstand_strecke_m": 25
+  },
+  {
+   "id": 1231713206,
+   "lat": 46.8711277,
+   "lon": 9.8796114,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    759370226,
+    759370227,
+    827844318
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Dorf",
+   "_si": 35,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1233778815,
+   "lat": 46.8473605,
+   "lon": 9.8714414,
+   "orte": [
+    "plan:davos_laret"
+   ],
+   "gleise": [
+    30404275,
+    134885956,
+    1046491902
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Laret–Davos Wolfgang",
+   "_si": 15,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1233778956,
+   "lat": 46.8485775,
+   "lon": 9.8747891,
+   "orte": [
+    "plan:davos_laret"
+   ],
+   "gleise": [
+    134885956,
+    1046491902,
+    1046491903
+   ],
+   "hauptgleis": true,
+   "strecke": "Cavadürli–Davos Laret",
+   "_si": 14,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1254096966,
+   "lat": 46.5356537,
+   "lon": 9.875403,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    52349386,
+    208973101
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 1316484531,
+   "lat": 46.6329634,
+   "lon": 9.7450173,
+   "orte": [
+    "plan:bergun_bravuogn"
+   ],
+   "gleise": [
+    22986158,
+    22987154,
+    22987155
+   ],
+   "hauptgleis": true,
+   "strecke": "Bergün/Bravuogn–Stugl/Stuls",
+   "_si": 85,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1316582810,
+   "lat": 46.745952,
+   "lon": 9.7798809,
+   "orte": [
+    "plan:davos_glaris"
+   ],
+   "gleise": [
+    116881135,
+    130589500
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Frauenkirch–Davos Glaris",
+   "_si": 16,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1316583389,
+   "lat": 46.7665745,
+   "lon": 9.7993111,
+   "orte": [
+    "plan:davos_frauenkirch"
+   ],
+   "gleise": [
+    116881128,
+    759662099
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Frauenkirch–Davos Glaris",
+   "_si": 16,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1316583403,
+   "lat": 46.7670057,
+   "lon": 9.800139,
+   "orte": [
+    "plan:davos_frauenkirch"
+   ],
+   "gleise": [
+    473904785,
+    759662099
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Frauenkirch–Anschlussgleis KMA Davos",
+   "_si": 17,
+   "abstand_strecke_m": 43
+  },
+  {
+   "id": 1316583603,
+   "lat": 46.7900361,
+   "lon": 9.8194252,
+   "orte": [
+    "plan:davos_platz"
+   ],
+   "gleise": [
+    37334721,
+    116881124,
+    758941542
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Platz–Anschlussgleis KMA Davos",
+   "_si": 63,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1316583643,
+   "lat": 46.790592,
+   "lon": 9.8199918,
+   "orte": [
+    "plan:davos_platz"
+   ],
+   "gleise": [
+    116881097,
+    116881124
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Platz–Anschlussgleis KMA Davos",
+   "_si": 63,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1316585219,
+   "lat": 46.81109,
+   "lon": 9.8435614,
+   "orte": [
+    "plan:davos_dorf"
+   ],
+   "gleise": [
+    116881119,
+    758931628,
+    758931629
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Dorf–Davos Wolfgang",
+   "_si": 32,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1319504477,
+   "lat": 46.8314536,
+   "lon": 9.8562491,
+   "orte": [
+    "plan:davos_wolfgang"
+   ],
+   "gleise": [
+    117138477,
+    180466191,
+    864830284
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Dorf–Davos Wolfgang",
+   "_si": 32,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1499123651,
+   "lat": 46.7185513,
+   "lon": 9.4350964,
+   "orte": [
+    "plan:cazis"
+   ],
+   "gleise": [
+    220517702,
+    257114243,
+    257114245
+   ],
+   "hauptgleis": true,
+   "strecke": "Cazis–Thusis",
+   "_si": 48,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1499154053,
+   "lat": 46.7659182,
+   "lon": 9.41978,
+   "orte": [
+    "plan:rothenbrunnen"
+   ],
+   "gleise": [
+    36346854,
+    257109754,
+    827835162
+   ],
+   "hauptgleis": true,
+   "strecke": "Rodels-Realta–Rothenbrunnen",
+   "_si": 50,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1499154381,
+   "lat": 46.8025584,
+   "lon": 9.3992786,
+   "orte": [
+    "plan:rhazuns"
+   ],
+   "gleise": [
+    221259907,
+    257109744,
+    1524989969
+   ],
+   "hauptgleis": true,
+   "strecke": "Bonaduz–Rhäzüns",
+   "_si": 45,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1499154546,
+   "lat": 46.8093664,
+   "lon": 9.3996092,
+   "orte": [
+    "plan:bonaduz"
+   ],
+   "gleise": [
+    214394227,
+    263866018
+   ],
+   "hauptgleis": true,
+   "strecke": "Bonaduz–Rhäzüns",
+   "_si": 45,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1499154806,
+   "lat": 46.8227957,
+   "lon": 9.4063695,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    31924915,
+    210857322,
+    642188345
+   ],
+   "hauptgleis": true,
+   "strecke": "Reichenau-Tamins–Abgang 920",
+   "_si": 46,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1573105353,
+   "lat": 46.8580377,
+   "lon": 9.5317981,
+   "orte": [
+    "plan:chur_wiesental"
+   ],
+   "gleise": [
+    143760952,
+    660269048,
+    1106590343
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Chur Wiesental",
+   "_si": 39,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2044838990,
+   "lat": 46.6799145,
+   "lon": 9.5275157,
+   "orte": [
+    "plan:solis"
+   ],
+   "gleise": [
+    69158863,
+    257114244
+   ],
+   "hauptgleis": true,
+   "strecke": "Tiefencastel–Solis",
+   "_si": 54,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2044838994,
+   "lat": 46.6816038,
+   "lon": 9.5234534,
+   "orte": [
+    "plan:solis"
+   ],
+   "gleise": [
+    69158863,
+    257114244,
+    827835156
+   ],
+   "hauptgleis": true,
+   "strecke": "Sils im Domleschg–Solis",
+   "_si": 82,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2178339239,
+   "lat": 46.7731017,
+   "lon": 10.2019656,
+   "orte": [
+    "plan:ardez"
+   ],
+   "gleise": [
+    72691276,
+    558306864,
+    839959578
+   ],
+   "hauptgleis": true,
+   "strecke": "Ardez–Scuol-Tarasp",
+   "_si": 28,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2181854963,
+   "lat": 46.6751074,
+   "lon": 9.6810773,
+   "orte": [
+    "plan:filisur"
+   ],
+   "gleise": [
+    207932135,
+    324022478,
+    1525067413
+   ],
+   "hauptgleis": true,
+   "strecke": "Filisur–Filisur Nord",
+   "_si": 68,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2181854971,
+   "lat": 46.6751966,
+   "lon": 9.6807402,
+   "orte": [
+    "plan:filisur"
+   ],
+   "gleise": [
+    207932132,
+    324022469,
+    759662102
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Wiesen–Filisur",
+   "_si": 61,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2181854978,
+   "lat": 46.6752075,
+   "lon": 9.6808303,
+   "orte": [
+    "plan:filisur"
+   ],
+   "gleise": [
+    207932127,
+    324022467,
+    759662102
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Wiesen–Filisur",
+   "_si": 61,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2181855047,
+   "lat": 46.6754756,
+   "lon": 9.6835469,
+   "orte": [
+    "plan:filisur"
+   ],
+   "gleise": [
+    4304618,
+    207932129,
+    1350666076
+   ],
+   "hauptgleis": true,
+   "strecke": "Filisur–Stugl/Stuls",
+   "_si": 67,
+   "abstand_strecke_m": 16
+  },
+  {
+   "id": 2181855070,
+   "lat": 46.6755991,
+   "lon": 9.6853407,
+   "orte": [
+    "plan:filisur"
+   ],
+   "gleise": [
+    207932123,
+    497912152,
+    683762604
+   ],
+   "hauptgleis": true,
+   "strecke": "Filisur–Stugl/Stuls",
+   "_si": 67,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2181898066,
+   "lat": 46.5902364,
+   "lon": 9.7739456,
+   "orte": [
+    "plan:preda"
+   ],
+   "gleise": [
+    207933374,
+    207933375,
+    1278859619
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda–Preda Nord",
+   "_si": 55,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2181898126,
+   "lat": 46.5913735,
+   "lon": 9.7666779,
+   "orte": [
+    "plan:preda_nord"
+   ],
+   "gleise": [
+    59141336,
+    207933374,
+    308420238
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda–Preda Nord",
+   "_si": 55,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2182644686,
+   "lat": 46.7923696,
+   "lon": 10.2819237,
+   "orte": [
+    "plan:scuol_tarasp"
+   ],
+   "gleise": [
+    72235336,
+    207987411,
+    558306869
+   ],
+   "hauptgleis": true,
+   "strecke": "Ardez–Scuol-Tarasp",
+   "_si": 28,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2182644710,
+   "lat": 46.7928843,
+   "lon": 10.2834266,
+   "orte": [
+    "plan:scuol_tarasp"
+   ],
+   "gleise": [
+    556234548,
+    558306869,
+    1417527382
+   ],
+   "hauptgleis": true,
+   "strecke": "Ardez–Scuol-Tarasp",
+   "_si": 28,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2182644721,
+   "lat": 46.793224,
+   "lon": 10.2843817,
+   "orte": [
+    "plan:scuol_tarasp"
+   ],
+   "gleise": [
+    1417527382,
+    1417527383,
+    1524989972
+   ],
+   "hauptgleis": true,
+   "strecke": "Ardez–Scuol-Tarasp",
+   "_si": 28,
+   "abstand_strecke_m": 14
+  },
+  {
+   "id": 2182644803,
+   "lat": 46.7944944,
+   "lon": 10.2884754,
+   "orte": [
+    "plan:scuol_tarasp"
+   ],
+   "gleise": [
+    272536619,
+    556234549,
+    1417527387
+   ],
+   "hauptgleis": true,
+   "strecke": "Ardez–Scuol-Tarasp",
+   "_si": 28,
+   "abstand_strecke_m": 152
+  },
+  {
+   "id": 2183455592,
+   "lat": 46.5476954,
+   "lon": 9.8874584,
+   "orte": [
+    "plan:bever"
+   ],
+   "gleise": [
+    472475823,
+    984758642,
+    984804691
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2183455600,
+   "lat": 46.5480808,
+   "lon": 9.887675,
+   "orte": [
+    "plan:bever"
+   ],
+   "gleise": [
+    208050383,
+    984804691
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2183455624,
+   "lat": 46.5490752,
+   "lon": 9.8881429,
+   "orte": [
+    "plan:bever"
+   ],
+   "gleise": [
+    26166442,
+    1034269711
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 2183455686,
+   "lat": 46.5506767,
+   "lon": 9.8891073,
+   "orte": [
+    "plan:bever"
+   ],
+   "gleise": [
+    208050388,
+    984758643
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–La Punt Chamues-ch",
+   "_si": 6,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2183455691,
+   "lat": 46.5511383,
+   "lon": 9.8893205,
+   "orte": [
+    "plan:bever"
+   ],
+   "gleise": [
+    24483359,
+    984758643,
+    1178266254
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–La Punt Chamues-ch",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2185146474,
+   "lat": 46.694817,
+   "lon": 10.0931814,
+   "orte": [
+    "plan:zernez"
+   ],
+   "gleise": [
+    72857750,
+    208188258
+   ],
+   "hauptgleis": true,
+   "strecke": "Zernez–Carolina",
+   "_si": 64,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2190227792,
+   "lat": 46.6642219,
+   "lon": 9.5724171,
+   "orte": [
+    "plan:tiefencastel"
+   ],
+   "gleise": [
+    208764190,
+    208764191
+   ],
+   "hauptgleis": true,
+   "strecke": "Tiefencastel–Solis",
+   "_si": 54,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 2191601555,
+   "lat": 46.6315541,
+   "lon": 9.7466473,
+   "orte": [
+    "plan:bergun_bravuogn"
+   ],
+   "gleise": [
+    22987154,
+    208905929
+   ],
+   "hauptgleis": true,
+   "strecke": "Bergün/Bravuogn–Stugl/Stuls",
+   "_si": 85,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 2192253309,
+   "lat": 46.5323568,
+   "lon": 9.8720654,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    208990303,
+    308420243,
+    1525067415
+   ],
+   "hauptgleis": true,
+   "strecke": "Samedan–Abgang 959",
+   "_si": 57,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2192253316,
+   "lat": 46.5323371,
+   "lon": 9.8719582,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    208973108,
+    1524989977,
+    1525067416
+   ],
+   "hauptgleis": true,
+   "strecke": "Samedan–Abgang 940",
+   "_si": 58,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2192253326,
+   "lat": 46.5327624,
+   "lon": 9.8725166,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    208973108,
+    308420245,
+    1350666075,
+    1525067415
+   ],
+   "hauptgleis": true,
+   "strecke": "Samedan–Abgang 959",
+   "_si": 57,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2192253327,
+   "lat": 46.5327968,
+   "lon": 9.872428,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    52349386,
+    308420239,
+    308420243,
+    1525067416
+   ],
+   "hauptgleis": true,
+   "strecke": "Samedan–Abgang 940",
+   "_si": 58,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2192253573,
+   "lat": 46.5358608,
+   "lon": 9.8756876,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    208973111,
+    257256205,
+    308420235
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2192253578,
+   "lat": 46.5370554,
+   "lon": 9.8769637,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    769055514,
+    831351282,
+    1417542415
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2192957123,
+   "lat": 46.7735589,
+   "lon": 10.2006018,
+   "orte": [
+    "plan:ardez"
+   ],
+   "gleise": [
+    209064308,
+    558306864
+   ],
+   "hauptgleis": true,
+   "strecke": "Guarda–Ardez",
+   "_si": 27,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 2193110218,
+   "lat": 46.6711773,
+   "lon": 9.6501887,
+   "orte": [
+    "plan:alvaneu"
+   ],
+   "gleise": [
+    106650478,
+    1525067414
+   ],
+   "hauptgleis": true,
+   "strecke": "Surava–Alvaneu",
+   "_si": 51,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2193110254,
+   "lat": 46.6719507,
+   "lon": 9.6549399,
+   "orte": [
+    "plan:alvaneu"
+   ],
+   "gleise": [
+    106650478,
+    209082406,
+    1390276330
+   ],
+   "hauptgleis": true,
+   "strecke": "Alvaneu–Schmitten GR Landwasserviadukt",
+   "_si": 66,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2193117371,
+   "lat": 46.6657817,
+   "lon": 9.6237232,
+   "orte": [
+    "plan:surava"
+   ],
+   "gleise": [
+    209083536,
+    314386926
+   ],
+   "hauptgleis": true,
+   "strecke": "Surava–Alvaneu",
+   "_si": 51,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2193117415,
+   "lat": 46.6669757,
+   "lon": 9.6208624,
+   "orte": [
+    "plan:surava"
+   ],
+   "gleise": [
+    209083536,
+    209083538
+   ],
+   "hauptgleis": true,
+   "strecke": "Surava–Alvaneu",
+   "_si": 51,
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 2193117418,
+   "lat": 46.6670557,
+   "lon": 9.6204737,
+   "orte": [
+    "plan:surava"
+   ],
+   "gleise": [
+    209083535,
+    209083536
+   ],
+   "hauptgleis": true,
+   "strecke": "Surava–Alvaneu",
+   "_si": 51,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 2193117419,
+   "lat": 46.6671223,
+   "lon": 9.6201455,
+   "orte": [
+    "plan:surava"
+   ],
+   "gleise": [
+    209083536,
+    209083537
+   ],
+   "hauptgleis": true,
+   "strecke": "Surava–Tiefencastel",
+   "_si": 52,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2193117423,
+   "lat": 46.6672947,
+   "lon": 9.6194859,
+   "orte": [
+    "plan:surava"
+   ],
+   "gleise": [
+    209083536,
+    827835151
+   ],
+   "hauptgleis": true,
+   "strecke": "Surava–Tiefencastel",
+   "_si": 52,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2197388978,
+   "lat": 46.5776197,
+   "lon": 9.9224565,
+   "orte": [
+    "plan:la_punt_chamues_ch"
+   ],
+   "gleise": [
+    209530214,
+    209535870,
+    557921220
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–La Punt Chamues-ch",
+   "_si": 6,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2197389146,
+   "lat": 46.5797216,
+   "lon": 9.9246714,
+   "orte": [
+    "plan:la_punt_chamues_ch"
+   ],
+   "gleise": [
+    209530215,
+    557921220,
+    1417548845
+   ],
+   "hauptgleis": true,
+   "strecke": "La Punt Chamues-ch–Zuoz",
+   "_si": 19,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2206406802,
+   "lat": 46.6118009,
+   "lon": 9.9808986,
+   "orte": [
+    "plan:s_chanf"
+   ],
+   "gleise": [
+    557923971,
+    557923972,
+    842879065
+   ],
+   "hauptgleis": true,
+   "strecke": "S-chanf–Zuoz",
+   "_si": 20,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2206406892,
+   "lat": 46.6129398,
+   "lon": 9.9839652,
+   "orte": [
+    "plan:s_chanf"
+   ],
+   "gleise": [
+    210560587,
+    557923970,
+    557923971
+   ],
+   "hauptgleis": true,
+   "strecke": "S-chanf–Cinuos-chel-Brail",
+   "_si": 21,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2206620874,
+   "lat": 46.6365006,
+   "lon": 10.0202852,
+   "orte": [
+    "plan:cinuos_chel_brail"
+   ],
+   "gleise": [
+    842879062,
+    1471914276,
+    1471914277
+   ],
+   "hauptgleis": true,
+   "strecke": "S-chanf–Cinuos-chel-Brail",
+   "_si": 21,
+   "abstand_strecke_m": 29
+  },
+  {
+   "id": 2207121767,
+   "lat": 46.6695332,
+   "lon": 10.0585346,
+   "orte": [
+    "plan:carolina"
+   ],
+   "gleise": [
+    24483779,
+    210636449
+   ],
+   "hauptgleis": true,
+   "strecke": "Cinuos-chel-Brail–Carolina",
+   "_si": 22,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2207122321,
+   "lat": 46.671259,
+   "lon": 10.0613579,
+   "orte": [
+    "plan:carolina"
+   ],
+   "gleise": [
+    24483779,
+    210636449
+   ],
+   "hauptgleis": true,
+   "strecke": "Zernez–Carolina",
+   "_si": 64,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2207315224,
+   "lat": 46.6963832,
+   "lon": 10.0900174,
+   "orte": [
+    "plan:zernez"
+   ],
+   "gleise": [
+    72857744,
+    210650707,
+    379777956
+   ],
+   "hauptgleis": true,
+   "strecke": "Zernez–Carolina",
+   "_si": 64,
+   "abstand_strecke_m": 98
+  },
+  {
+   "id": 2207316633,
+   "lat": 46.6995837,
+   "lon": 10.0897378,
+   "orte": [
+    "plan:zernez"
+   ],
+   "gleise": [
+    210650709,
+    379777956,
+    1417602915
+   ],
+   "hauptgleis": true,
+   "strecke": "Susch–Zernez",
+   "_si": 24,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2207316655,
+   "lat": 46.7002563,
+   "lon": 10.0896802,
+   "orte": [
+    "plan:zernez"
+   ],
+   "gleise": [
+    210650707,
+    379777955,
+    1417602915
+   ],
+   "hauptgleis": true,
+   "strecke": "Susch–Zernez",
+   "_si": 24,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215377067,
+   "lat": 46.7588733,
+   "lon": 10.086969,
+   "orte": [
+    "plan:sasslatsch"
+   ],
+   "gleise": [
+    24484305,
+    211549226,
+    557925892
+   ],
+   "hauptgleis": true,
+   "strecke": "Susch–Sasslatsch",
+   "_si": 23,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215377086,
+   "lat": 46.7614068,
+   "lon": 10.0912367,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    24484839,
+    267701864,
+    1046491021
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "_si": 60,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215377126,
+   "lat": 46.7631563,
+   "lon": 10.0962647,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549222,
+    957559140,
+    1417611897
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sasslatsch",
+   "_si": 59,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215377129,
+   "lat": 46.7632312,
+   "lon": 10.0964449,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549225,
+    1417611896,
+    1417611897
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sasslatsch",
+   "_si": 59,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2215377136,
+   "lat": 46.7636948,
+   "lon": 10.0974476,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549225,
+    1417611899,
+    1417611900
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "_si": 60,
+   "abstand_strecke_m": 54
+  },
+  {
+   "id": 2215379884,
+   "lat": 46.7683848,
+   "lon": 10.1096407,
+   "orte": [
+    "plan:lavin"
+   ],
+   "gleise": [
+    72821402,
+    211549578,
+    558308238
+   ],
+   "hauptgleis": true,
+   "strecke": "Lavin–Sagliains",
+   "_si": 26,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2215379914,
+   "lat": 46.7702399,
+   "lon": 10.1136233,
+   "orte": [
+    "plan:lavin"
+   ],
+   "gleise": [
+    72821402,
+    211549578,
+    1417611902
+   ],
+   "hauptgleis": true,
+   "strecke": "Lavin–Guarda",
+   "_si": 25,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2218494278,
+   "lat": 46.5892644,
+   "lon": 9.7749123,
+   "orte": [
+    "plan:preda"
+   ],
+   "gleise": [
+    211920345,
+    1278556935
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda–Preda Nord",
+   "_si": 55,
+   "abstand_strecke_m": 21
+  },
+  {
+   "id": 2223151627,
+   "lat": 46.9289449,
+   "lon": 9.7198594,
+   "orte": [
+    "plan:jenaz"
+   ],
+   "gleise": [
+    557590987,
+    993011638,
+    1049384524
+   ],
+   "hauptgleis": true,
+   "strecke": "Jenaz–Fideris",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2224957091,
+   "lat": 46.6486938,
+   "lon": 9.7248017,
+   "orte": [
+    "plan:stugl_stuls"
+   ],
+   "gleise": [
+    22986151,
+    212674304
+   ],
+   "hauptgleis": true,
+   "strecke": "Bergün/Bravuogn–Stugl/Stuls",
+   "_si": 85,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2224957462,
+   "lat": 46.6504218,
+   "lon": 9.7232091,
+   "orte": [
+    "plan:stugl_stuls"
+   ],
+   "gleise": [
+    22986151,
+    212674309
+   ],
+   "hauptgleis": true,
+   "strecke": "Filisur–Stugl/Stuls",
+   "_si": 67,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 2224957750,
+   "lat": 46.651732,
+   "lon": 9.7226869,
+   "orte": [
+    "plan:stugl_stuls"
+   ],
+   "gleise": [
+    22986151,
+    212674304
+   ],
+   "hauptgleis": true,
+   "strecke": "Filisur–Stugl/Stuls",
+   "_si": 67,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2235704172,
+   "lat": 46.9579593,
+   "lon": 9.5600402,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    213924021,
+    244692674
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2235705183,
+   "lat": 46.964644,
+   "lon": 9.5550529,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    213923977,
+    244461667,
+    244534072
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 82
+  },
+  {
+   "id": 2235705212,
+   "lat": 46.9649754,
+   "lon": 9.5550568,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    213923977,
+    244502528,
+    1215451461
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 68
+  },
+  {
+   "id": 2235705223,
+   "lat": 46.9648708,
+   "lon": 9.5550078,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    244534072,
+    887794445,
+    1352620007
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 76
+  },
+  {
+   "id": 2235705286,
+   "lat": 46.9657057,
+   "lon": 9.5549108,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    1215451461,
+    1215460876
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 49
+  },
+  {
+   "id": 2235705323,
+   "lat": 46.9658262,
+   "lon": 9.5548875,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    244467283,
+    1215451461,
+    1225528849
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 46
+  },
+  {
+   "id": 2235705348,
+   "lat": 46.9662629,
+   "lon": 9.5547341,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    887794445,
+    1225528849,
+    1352620006
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 39
+  },
+  {
+   "id": 2235705527,
+   "lat": 46.9694417,
+   "lon": 9.5542163,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    226668163,
+    887794457,
+    1524989975
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Malans Ost",
+   "_si": 36,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 2235705529,
+   "lat": 46.9700936,
+   "lon": 9.5541068,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    226668163,
+    887794456
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Malans Ost",
+   "_si": 36,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2239436357,
+   "lat": 46.8111907,
+   "lon": 9.3955801,
+   "orte": [
+    "plan:bonaduz"
+   ],
+   "gleise": [
+    214394227,
+    257107122
+   ],
+   "hauptgleis": true,
+   "strecke": "Bonaduz–Reichenau-Tamins",
+   "_si": 44,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2242426534,
+   "lat": 46.8230914,
+   "lon": 9.4107133,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    642188340,
+    642188343
+   ],
+   "hauptgleis": true,
+   "strecke": "Bonaduz–Reichenau-Tamins",
+   "_si": 44,
+   "abstand_strecke_m": 60
+  },
+  {
+   "id": 2242426681,
+   "lat": 46.8232519,
+   "lon": 9.4115667,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    214769755,
+    257107120,
+    257107123
+   ],
+   "hauptgleis": true,
+   "strecke": "Reichenau-Tamins–Abgang 920",
+   "_si": 46,
+   "abstand_strecke_m": 53
+  },
+  {
+   "id": 2242427168,
+   "lat": 46.8253437,
+   "lon": 9.4148764,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    324022468,
+    642188340,
+    1514074228
+   ],
+   "hauptgleis": true,
+   "strecke": "Bonaduz–Reichenau-Tamins",
+   "_si": 44,
+   "abstand_strecke_m": 183
+  },
+  {
+   "id": 2242427176,
+   "lat": 46.8253591,
+   "lon": 9.4148285,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    214769753,
+    257107120,
+    1514074227
+   ],
+   "hauptgleis": true,
+   "strecke": "Ems Werk–Reichenau-Tamins",
+   "_si": 43,
+   "abstand_strecke_m": 27
+  },
+  {
+   "id": 2242427191,
+   "lat": 46.8259297,
+   "lon": 9.4150836,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    526892798,
+    970119699,
+    1514074227
+   ],
+   "hauptgleis": true,
+   "strecke": "Ems Werk–Reichenau-Tamins",
+   "_si": 43,
+   "abstand_strecke_m": 60
+  },
+  {
+   "id": 2242427198,
+   "lat": 46.8264524,
+   "lon": 9.4155268,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    257107127,
+    970119699,
+    1514074228
+   ],
+   "hauptgleis": true,
+   "strecke": "Ems Werk–Reichenau-Tamins",
+   "_si": 43,
+   "abstand_strecke_m": 80
+  },
+  {
+   "id": 2242572598,
+   "lat": 46.8285805,
+   "lon": 9.4252523,
+   "orte": [
+    "plan:ems_werk"
+   ],
+   "gleise": [
+    214783249,
+    246317728
+   ],
+   "hauptgleis": true,
+   "strecke": "Ems Werk–Reichenau-Tamins",
+   "_si": 43,
+   "abstand_strecke_m": 43
+  },
+  {
+   "id": 2242681380,
+   "lat": 46.8285663,
+   "lon": 9.4308722,
+   "orte": [
+    "plan:ems_werk"
+   ],
+   "gleise": [
+    41122842,
+    214787399,
+    214793336
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 2242681387,
+   "lat": 46.8286584,
+   "lon": 9.431933,
+   "orte": [
+    "plan:ems_werk"
+   ],
+   "gleise": [
+    41122842,
+    214793325
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 2242709092,
+   "lat": 46.8300773,
+   "lon": 9.4384896,
+   "orte": [
+    "plan:ems_werk"
+   ],
+   "gleise": [
+    41122842,
+    41123494
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 2242709255,
+   "lat": 46.8321529,
+   "lon": 9.4514643,
+   "orte": [
+    "plan:domat_ems"
+   ],
+   "gleise": [
+    214795993,
+    219077111,
+    1472615468
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2242709256,
+   "lat": 46.8322408,
+   "lon": 9.4515248,
+   "orte": [
+    "plan:domat_ems"
+   ],
+   "gleise": [
+    219077103,
+    219077108,
+    827835171
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2242777967,
+   "lat": 46.8503494,
+   "lon": 9.5145722,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    85389640,
+    219079754
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 83
+  },
+  {
+   "id": 2242778017,
+   "lat": 46.8514041,
+   "lon": 9.5206258,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219079762,
+    245036257,
+    1186972915
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 26
+  },
+  {
+   "id": 2242778110,
+   "lat": 46.852645,
+   "lon": 9.5266718,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    218944629,
+    221656248,
+    1124223790
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 2269872442,
+   "lat": 46.5988073,
+   "lon": 9.9601971,
+   "orte": [
+    "plan:zuoz"
+   ],
+   "gleise": [
+    209542544,
+    217674811,
+    557921223
+   ],
+   "hauptgleis": true,
+   "strecke": "La Punt Chamues-ch–Zuoz",
+   "_si": 19,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2269872451,
+   "lat": 46.5991435,
+   "lon": 9.9606457,
+   "orte": [
+    "plan:zuoz"
+   ],
+   "gleise": [
+    557921223,
+    842879066
+   ],
+   "hauptgleis": true,
+   "strecke": "La Punt Chamues-ch–Zuoz",
+   "_si": 19,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 2269872473,
+   "lat": 46.6004844,
+   "lon": 9.9618642,
+   "orte": [
+    "plan:zuoz"
+   ],
+   "gleise": [
+    557921222,
+    827823861,
+    842879067
+   ],
+   "hauptgleis": true,
+   "strecke": "S-chanf–Zuoz",
+   "_si": 20,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2269872479,
+   "lat": 46.6009274,
+   "lon": 9.9622459,
+   "orte": [
+    "plan:zuoz"
+   ],
+   "gleise": [
+    37419403,
+    217674811,
+    557921222
+   ],
+   "hauptgleis": true,
+   "strecke": "S-chanf–Zuoz",
+   "_si": 20,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2281409583,
+   "lat": 46.8508497,
+   "lon": 9.5174587,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    218944634,
+    221656244
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 55
+  },
+  {
+   "id": 2281409662,
+   "lat": 46.8512058,
+   "lon": 9.5192855,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219096609,
+    1173653023,
+    1186972914
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 42
+  },
+  {
+   "id": 2281409819,
+   "lat": 46.8520378,
+   "lon": 9.5248226,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    214803606,
+    245036269,
+    245036271
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 2281409827,
+   "lat": 46.8519963,
+   "lon": 9.5248014,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219079752,
+    221656248,
+    1124223788
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 28
+  },
+  {
+   "id": 2281409893,
+   "lat": 46.8523819,
+   "lon": 9.5259337,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    31920886,
+    218944629,
+    221656243
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 19
+  },
+  {
+   "id": 2282559746,
+   "lat": 46.8421137,
+   "lon": 9.477855,
+   "orte": [
+    "plan:felsberg"
+   ],
+   "gleise": [
+    219050206,
+    246317731
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Felsberg",
+   "_si": 41,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2282865879,
+   "lat": 46.8423989,
+   "lon": 9.4791164,
+   "orte": [
+    "plan:felsberg"
+   ],
+   "gleise": [
+    87366025,
+    219079746
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Felsberg",
+   "_si": 41,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2282865965,
+   "lat": 46.8434679,
+   "lon": 9.4830876,
+   "orte": [
+    "plan:felsberg"
+   ],
+   "gleise": [
+    219050206,
+    219079744
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2282866094,
+   "lat": 46.8506949,
+   "lon": 9.5163541,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219079760,
+    219096610,
+    245036314
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 70
+  },
+  {
+   "id": 2282866102,
+   "lat": 46.8508214,
+   "lon": 9.5172973,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    95785100,
+    219079760,
+    221656244
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 57
+  },
+  {
+   "id": 2282866106,
+   "lat": 46.8509677,
+   "lon": 9.5181339,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219079758,
+    221656244,
+    221656246
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 49
+  },
+  {
+   "id": 2282866113,
+   "lat": 46.8511659,
+   "lon": 9.5190506,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219079758,
+    219096609,
+    245036314
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 44
+  },
+  {
+   "id": 2283340788,
+   "lat": 46.8520329,
+   "lon": 9.5287769,
+   "orte": [
+    "strecke:Chur–Abgang 930"
+   ],
+   "gleise": [
+    23555533,
+    219135208,
+    224984425
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Abgang 930",
+   "_si": 38,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2283340790,
+   "lat": 46.8524223,
+   "lon": 9.5287792,
+   "orte": [
+    "strecke:Chur–Abgang 930"
+   ],
+   "gleise": [
+    219135205,
+    219135208,
+    245036306
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Abgang 930",
+   "_si": 38,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2283528868,
+   "lat": 46.9608276,
+   "lon": 9.7015097,
+   "orte": [
+    "plan:schiers_schlangenboden"
+   ],
+   "gleise": [
+    24442669,
+    219155129,
+    557590988
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers Schlangenboden–Fuchsenwinkel",
+   "_si": 77,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2283528898,
+   "lat": 46.9683038,
+   "lon": 9.6863897,
+   "orte": [
+    "plan:schiers"
+   ],
+   "gleise": [
+    557587022,
+    557587026,
+    759826425
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers–Mundaditsch",
+   "_si": 9,
+   "abstand_strecke_m": 26
+  },
+  {
+   "id": 2283528941,
+   "lat": 46.9772387,
+   "lon": 9.6578774,
+   "orte": [
+    "plan:mundaditsch"
+   ],
+   "gleise": [
+    24442661,
+    219155134,
+    887851971
+   ],
+   "hauptgleis": true,
+   "strecke": "Grüsch–Mundaditsch",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2283528950,
+   "lat": 46.980343,
+   "lon": 9.6461589,
+   "orte": [
+    "plan:grusch"
+   ],
+   "gleise": [
+    26483216,
+    219155137,
+    1471656814
+   ],
+   "hauptgleis": true,
+   "strecke": "Grüsch–Mundaditsch",
+   "_si": 4,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2283967786,
+   "lat": 46.9225209,
+   "lon": 9.7322044,
+   "orte": [
+    "plan:fideris"
+   ],
+   "gleise": [
+    219200912,
+    557592727
+   ],
+   "hauptgleis": true,
+   "strecke": "Jenaz–Fideris",
+   "_si": 3,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 2283967793,
+   "lat": 46.9225648,
+   "lon": 9.7365302,
+   "orte": [
+    "plan:fideris"
+   ],
+   "gleise": [
+    219200912,
+    557592727,
+    1046470333
+   ],
+   "hauptgleis": true,
+   "strecke": "Fideris–Küblis Ariesch",
+   "_si": 31,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2283967806,
+   "lat": 46.9231431,
+   "lon": 9.7302279,
+   "orte": [
+    "plan:fideris"
+   ],
+   "gleise": [
+    219200911,
+    557590986,
+    557592727
+   ],
+   "hauptgleis": true,
+   "strecke": "Jenaz–Fideris",
+   "_si": 3,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2295214052,
+   "lat": 46.6961707,
+   "lon": 9.4416242,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    130459184,
+    970138698
+   ],
+   "hauptgleis": true,
+   "strecke": "Thusis–Sils im Domleschg",
+   "_si": 53,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2295214055,
+   "lat": 46.6962115,
+   "lon": 9.4416063,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    130459184,
+    220394972,
+    401315628
+   ],
+   "hauptgleis": true,
+   "strecke": "Thusis–Sils im Domleschg",
+   "_si": 53,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2295214069,
+   "lat": 46.6965699,
+   "lon": 9.4414502,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    220394957,
+    324022463,
+    401315628
+   ],
+   "hauptgleis": true,
+   "strecke": "Thusis–Sils im Domleschg",
+   "_si": 53,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2295214072,
+   "lat": 46.696776,
+   "lon": 9.4414122,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    220394972,
+    324022470,
+    401315629
+   ],
+   "hauptgleis": true,
+   "strecke": "Thusis–Sils im Domleschg",
+   "_si": 53,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2295214079,
+   "lat": 46.6968141,
+   "lon": 9.4413957,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    220394961,
+    324022466,
+    324022470
+   ],
+   "hauptgleis": true,
+   "strecke": "Thusis–Sils im Domleschg",
+   "_si": 53,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2295214233,
+   "lat": 46.7001056,
+   "lon": 9.440095,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    324022461,
+    324022463,
+    324022473
+   ],
+   "hauptgleis": true,
+   "strecke": "Cazis–Thusis",
+   "_si": 48,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2295214234,
+   "lat": 46.7001188,
+   "lon": 9.4401648,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    220394961,
+    220394963,
+    324022466
+   ],
+   "hauptgleis": true,
+   "strecke": "Cazis–Thusis",
+   "_si": 48,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2295214237,
+   "lat": 46.7001754,
+   "lon": 9.440145,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    220394953,
+    220394963
+   ],
+   "hauptgleis": true,
+   "strecke": "Cazis–Thusis",
+   "_si": 48,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2295214245,
+   "lat": 46.7007666,
+   "lon": 9.4399523,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    220394963,
+    257114235,
+    324022473
+   ],
+   "hauptgleis": true,
+   "strecke": "Cazis–Thusis",
+   "_si": 48,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2298902258,
+   "lat": 46.7329578,
+   "lon": 9.4320959,
+   "orte": [
+    "plan:rodels_realta"
+   ],
+   "gleise": [
+    220800628,
+    257114239
+   ],
+   "hauptgleis": true,
+   "strecke": "Cazis–Rodels-Realta",
+   "_si": 49,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2298902300,
+   "lat": 46.7360435,
+   "lon": 9.4333742,
+   "orte": [
+    "plan:rodels_realta"
+   ],
+   "gleise": [
+    220800627,
+    257114239
+   ],
+   "hauptgleis": true,
+   "strecke": "Rodels-Realta–Rothenbrunnen",
+   "_si": 50,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2298902307,
+   "lat": 46.7363878,
+   "lon": 9.4335193,
+   "orte": [
+    "plan:rodels_realta"
+   ],
+   "gleise": [
+    220800628,
+    257109752,
+    257114239
+   ],
+   "hauptgleis": true,
+   "strecke": "Rodels-Realta–Rothenbrunnen",
+   "_si": 50,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2303054844,
+   "lat": 46.7983253,
+   "lon": 9.3992145,
+   "orte": [
+    "plan:rhazuns"
+   ],
+   "gleise": [
+    221259907,
+    1173674230,
+    1525067421
+   ],
+   "hauptgleis": true,
+   "strecke": "Rhäzüns–Rothenbrunnen",
+   "_si": 47,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2304073772,
+   "lat": 46.8871929,
+   "lon": 9.856436,
+   "orte": [
+    "plan:buel"
+   ],
+   "gleise": [
+    221382237,
+    557594282,
+    827844321
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Dorf–Büel",
+   "_si": 65,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2304073835,
+   "lat": 46.8932803,
+   "lon": 9.8443211,
+   "orte": [
+    "plan:serneus"
+   ],
+   "gleise": [
+    221382253,
+    557594285,
+    557594289
+   ],
+   "hauptgleis": true,
+   "strecke": "Büel–Serneus",
+   "_si": 86,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2304073876,
+   "lat": 46.8959186,
+   "lon": 9.8399062,
+   "orte": [
+    "plan:serneus"
+   ],
+   "gleise": [
+    221382253,
+    221382265,
+    557594285
+   ],
+   "hauptgleis": true,
+   "strecke": "Saas–Serneus",
+   "_si": 1,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2304073951,
+   "lat": 46.9077183,
+   "lon": 9.8095107,
+   "orte": [
+    "plan:saas"
+   ],
+   "gleise": [
+    221382256,
+    221382261,
+    1417591818
+   ],
+   "hauptgleis": true,
+   "strecke": "Saas–Capäls",
+   "_si": 0,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2304073981,
+   "lat": 46.9119849,
+   "lon": 9.7951012,
+   "orte": [
+    "plan:capals"
+   ],
+   "gleise": [
+    80590218,
+    455270546,
+    557592715
+   ],
+   "hauptgleis": true,
+   "strecke": "Saas–Capäls",
+   "_si": 0,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2304074008,
+   "lat": 46.9140466,
+   "lon": 9.7691877,
+   "orte": [
+    "plan:kublis"
+   ],
+   "gleise": [
+    221382251,
+    1461938111,
+    1461938112
+   ],
+   "hauptgleis": true,
+   "strecke": "Küblis–Küblis Ariesch",
+   "_si": 12,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 2304074046,
+   "lat": 46.9149298,
+   "lon": 9.7742804,
+   "orte": [
+    "plan:kublis"
+   ],
+   "gleise": [
+    221382235,
+    384897474,
+    827844326
+   ],
+   "hauptgleis": true,
+   "strecke": "Küblis–Capäls",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2305399139,
+   "lat": 46.8698502,
+   "lon": 9.8699444,
+   "orte": [
+    "plan:cavadurli"
+   ],
+   "gleise": [
+    210438450,
+    221512993,
+    759812963
+   ],
+   "hauptgleis": true,
+   "strecke": "Cavadürli–Davos Laret",
+   "_si": 14,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2305399183,
+   "lat": 46.8713424,
+   "lon": 9.8665225,
+   "orte": [
+    "plan:cavadurli"
+   ],
+   "gleise": [
+    221512981,
+    221512986,
+    759812964
+   ],
+   "hauptgleis": true,
+   "strecke": "Cavadürli–Klosters Platz",
+   "_si": 13,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2323477999,
+   "lat": 46.6048164,
+   "lon": 9.756179,
+   "orte": [
+    "plan:muot"
+   ],
+   "gleise": [
+    29978895,
+    29978897,
+    223451363
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda Nord–Muot",
+   "_si": 81,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2323478041,
+   "lat": 46.6067338,
+   "lon": 9.7576358,
+   "orte": [
+    "plan:muot"
+   ],
+   "gleise": [
+    223451364,
+    1290895766
+   ],
+   "hauptgleis": true,
+   "strecke": "Bergün/Bravuogn–Muot",
+   "_si": 84,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 2323478088,
+   "lat": 46.6080665,
+   "lon": 9.758507,
+   "orte": [
+    "plan:muot"
+   ],
+   "gleise": [
+    683762602,
+    1290895766,
+    1290895767
+   ],
+   "hauptgleis": true,
+   "strecke": "Bergün/Bravuogn–Muot",
+   "_si": 84,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2339746093,
+   "lat": 46.9168039,
+   "lon": 9.5582188,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    244690565,
+    1176325847
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2339746133,
+   "lat": 46.9197005,
+   "lon": 9.5598176,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    244690548,
+    244690550,
+    244690553,
+    244690565
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Zizers",
+   "_si": 30,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 2339746137,
+   "lat": 46.9199685,
+   "lon": 9.5599019,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    225161719,
+    848621804,
+    993876220
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Zizers",
+   "_si": 30,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2339746235,
+   "lat": 46.9363166,
+   "lon": 9.5593371,
+   "orte": [
+    "plan:zizers_altloser"
+   ],
+   "gleise": [
+    31924088,
+    225161711,
+    558303936
+   ],
+   "hauptgleis": true,
+   "strecke": "Zizers–Zizers Altlöser",
+   "_si": 72,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2339746251,
+   "lat": 46.9407347,
+   "lon": 9.5588548,
+   "orte": [
+    "plan:zizers_altloser"
+   ],
+   "gleise": [
+    225161711,
+    558303936,
+    848621805
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2345320102,
+   "lat": 46.7713116,
+   "lon": 10.1491706,
+   "orte": [
+    "plan:guarda"
+   ],
+   "gleise": [
+    72784702,
+    225777652,
+    558308240
+   ],
+   "hauptgleis": true,
+   "strecke": "Lavin–Guarda",
+   "_si": 25,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2345320115,
+   "lat": 46.7715148,
+   "lon": 10.1531204,
+   "orte": [
+    "plan:guarda"
+   ],
+   "gleise": [
+    225777652,
+    558308239,
+    558308240
+   ],
+   "hauptgleis": true,
+   "strecke": "Guarda–Ardez",
+   "_si": 27,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2345851668,
+   "lat": 46.7513352,
+   "lon": 10.0790765,
+   "orte": [
+    "plan:susch"
+   ],
+   "gleise": [
+    72848203,
+    841070451,
+    841070452
+   ],
+   "hauptgleis": true,
+   "strecke": "Susch–Zernez",
+   "_si": 24,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2347318879,
+   "lat": 46.6950943,
+   "lon": 9.7148254,
+   "orte": [
+    "plan:davos_wiesen"
+   ],
+   "gleise": [
+    31961396,
+    225909173,
+    363720764
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Wiesen–Filisur",
+   "_si": 61,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2347318906,
+   "lat": 46.6957161,
+   "lon": 9.7163595,
+   "orte": [
+    "plan:davos_wiesen"
+   ],
+   "gleise": [
+    225909173,
+    225909174
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Wiesen–Davos Monstein",
+   "_si": 62,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2347318914,
+   "lat": 46.6959231,
+   "lon": 9.7169269,
+   "orte": [
+    "plan:davos_wiesen"
+   ],
+   "gleise": [
+    225909173,
+    363720764,
+    363720765
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Wiesen–Davos Monstein",
+   "_si": 62,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2519803114,
+   "lat": 46.9168318,
+   "lon": 9.558176,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    244690551,
+    1173700048
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 2519803118,
+   "lat": 46.9171529,
+   "lon": 9.5584573,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    244690550,
+    244690565
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 2519815998,
+   "lat": 46.9082059,
+   "lon": 9.5516195,
+   "orte": [
+    "plan:trimmis"
+   ],
+   "gleise": [
+    225161729,
+    244691972
+   ],
+   "hauptgleis": true,
+   "strecke": "Trimmis (Abzw)–Trimmis",
+   "_si": 83,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2519816000,
+   "lat": 46.9083341,
+   "lon": 9.5517374,
+   "orte": [
+    "plan:trimmis"
+   ],
+   "gleise": [
+    93480918,
+    244691971
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2522099406,
+   "lat": 46.8790253,
+   "lon": 9.533479,
+   "orte": [
+    "plan:haldenstein"
+   ],
+   "gleise": [
+    40661728,
+    244939220
+   ],
+   "hauptgleis": true,
+   "strecke": "Haldenstein–Trimmis (Abzw)",
+   "_si": 70,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2522164805,
+   "lat": 46.8534542,
+   "lon": 9.5297436,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    224984426,
+    244947405,
+    1514004245
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Abgang 930",
+   "_si": 38,
+   "abstand_strecke_m": 12
+  },
+  {
+   "id": 2522972732,
+   "lat": 46.8518974,
+   "lon": 9.5240934,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    219079752,
+    245036269,
+    245036298
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 19
+  },
+  {
+   "id": 2522972735,
+   "lat": 46.8530764,
+   "lon": 9.5274643,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    245036247,
+    245036294,
+    993699049
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 10
+  },
+  {
+   "id": 2522972737,
+   "lat": 46.8534017,
+   "lon": 9.5281807,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    221656242,
+    245036247,
+    993699050
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 2533670557,
+   "lat": 46.8418111,
+   "lon": 9.4768473,
+   "orte": [
+    "plan:felsberg"
+   ],
+   "gleise": [
+    87366025,
+    246317731
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Felsberg",
+   "_si": 41,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 2627167902,
+   "lat": 46.7689347,
+   "lon": 9.4196323,
+   "orte": [
+    "plan:rothenbrunnen"
+   ],
+   "gleise": [
+    36346854,
+    827835162,
+    827835163
+   ],
+   "hauptgleis": true,
+   "strecke": "Rhäzüns–Rothenbrunnen",
+   "_si": 47,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731239301,
+   "lat": 46.8021596,
+   "lon": 9.9993137,
+   "orte": [
+    "plan:vereina_sud"
+   ],
+   "gleise": [
+    267701867,
+    267701869,
+    267706830
+   ],
+   "hauptgleis": true,
+   "strecke": "Vereina Süd–Sagliains Nord",
+   "_si": 80,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731239306,
+   "lat": 46.8133486,
+   "lon": 9.9749855,
+   "orte": [
+    "plan:vereina_nord"
+   ],
+   "gleise": [
+    267701861,
+    267701869,
+    1046491022
+   ],
+   "hauptgleis": true,
+   "strecke": "Selfranga Süd–Vereina Nord",
+   "_si": 78,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731301812,
+   "lat": 46.7620811,
+   "lon": 10.0863729,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    267701865,
+    1046491025,
+    1046491027
+   ],
+   "hauptgleis": false,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "_si": 76,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2731301821,
+   "lat": 46.7697268,
+   "lon": 10.0697371,
+   "orte": [
+    "plan:sagliains_nord"
+   ],
+   "gleise": [
+    267706830,
+    1046491026,
+    1046491028
+   ],
+   "hauptgleis": true,
+   "strecke": "Vereina Süd–Sagliains Nord",
+   "_si": 80,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731301823,
+   "lat": 46.8442064,
+   "lon": 9.907726,
+   "orte": [
+    "plan:selfranga_sud"
+   ],
+   "gleise": [
+    100532811,
+    201994930,
+    267701861
+   ],
+   "hauptgleis": true,
+   "strecke": "Selfranga Süd–Vereina Nord",
+   "_si": 78,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2731398811,
+   "lat": 46.8702363,
+   "lon": 9.8802858,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    267720879,
+    759370228,
+    827844319
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Dorf",
+   "_si": 35,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 3137080971,
+   "lat": 46.5876871,
+   "lon": 9.7785993,
+   "orte": [
+    "plan:preda"
+   ],
+   "gleise": [
+    434377217,
+    434377218,
+    1034271434
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda–Spinas",
+   "_si": 56,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 3882533616,
+   "lat": 46.9148135,
+   "lon": 9.7738937,
+   "orte": [
+    "plan:kublis"
+   ],
+   "gleise": [
+    221382269,
+    384897463,
+    384897474
+   ],
+   "hauptgleis": true,
+   "strecke": "Küblis–Capäls",
+   "_si": 11,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 4679362856,
+   "lat": 46.7721683,
+   "lon": 9.8024801,
+   "orte": [
+    "plan:davos_frauenkirch"
+   ],
+   "gleise": [
+    473904782,
+    848584547
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Frauenkirch–Anschlussgleis KMA Davos",
+   "_si": 17,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 5365767248,
+   "lat": 46.8534147,
+   "lon": 9.8889083,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    100532811,
+    556241675,
+    556756583
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Selfranga–Selfranga Süd",
+   "_si": 74,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 5370336807,
+   "lat": 46.8527948,
+   "lon": 9.8899973,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    201994930,
+    556756583
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Selfranga–Selfranga Süd",
+   "_si": 74,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 5370336808,
+   "lat": 46.85334,
+   "lon": 9.8889667,
+   "orte": [
+    "plan:klosters_selfranga"
+   ],
+   "gleise": [
+    201994930,
+    556756584,
+    1046491029
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Selfranga–Selfranga Süd",
+   "_si": 74,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 5370737688,
+   "lat": 46.8716733,
+   "lon": 9.879208,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    556806236,
+    759370228,
+    760020474
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Dorf",
+   "_si": 35,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 6457413518,
+   "lat": 46.7152118,
+   "lon": 9.7594736,
+   "orte": [
+    "plan:davos_monstein"
+   ],
+   "gleise": [
+    106522826,
+    688577978
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Wiesen–Davos Monstein",
+   "_si": 62,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 6457413521,
+   "lat": 46.7163227,
+   "lon": 9.7603481,
+   "orte": [
+    "plan:davos_monstein"
+   ],
+   "gleise": [
+    688577978,
+    688577979
+   ],
+   "hauptgleis": false,
+   "strecke": "Davos Glaris–Davos Monstein",
+   "_si": 18,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 6457413524,
+   "lat": 46.7166533,
+   "lon": 9.7607258,
+   "orte": [
+    "plan:davos_monstein"
+   ],
+   "gleise": [
+    106522826,
+    688577979
+   ],
+   "hauptgleis": true,
+   "strecke": "Davos Glaris–Davos Monstein",
+   "_si": 18,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 7035536074,
+   "lat": 46.9682653,
+   "lon": 9.6865356,
+   "orte": [
+    "plan:schiers"
+   ],
+   "gleise": [
+    219155128,
+    752945615,
+    759826425
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers–Mundaditsch",
+   "_si": 9,
+   "abstand_strecke_m": 25
+  },
+  {
+   "id": 7092864123,
+   "lat": 46.9693762,
+   "lon": 9.5541359,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    887794456,
+    1524989976
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Malans Ost",
+   "_si": 36,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 7092864125,
+   "lat": 46.9701764,
+   "lon": 9.5540347,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    759346121,
+    887794457,
+    1524989976
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Malans Ost",
+   "_si": 36,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 7092864139,
+   "lat": 46.9687516,
+   "lon": 9.5541535,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    759346124,
+    993048834,
+    993048835
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Malans Ost",
+   "_si": 36,
+   "abstand_strecke_m": 18
+  },
+  {
+   "id": 7096454651,
+   "lat": 46.8229808,
+   "lon": 9.4093132,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    31925072,
+    759674740
+   ],
+   "hauptgleis": true,
+   "strecke": "Reichenau-Tamins–Abgang 920",
+   "_si": 46,
+   "abstand_strecke_m": 38
+  },
+  {
+   "id": 7762221475,
+   "lat": 46.5361134,
+   "lon": 9.8758947,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    831351282,
+    1097478077,
+    1417542414
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 7762221476,
+   "lat": 46.5380645,
+   "lon": 9.8779736,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    109585513,
+    831351283,
+    1417542414
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 7762221477,
+   "lat": 46.53708,
+   "lon": 9.87699,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    472475823,
+    831351283,
+    1417542415
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 7762464937,
+   "lat": 46.534054,
+   "lon": 9.8739359,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    308420226,
+    831379141
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 8859518609,
+   "lat": 46.7626043,
+   "lon": 10.0948328,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549222,
+    211549231,
+    1417611898
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "_si": 60,
+   "abstand_strecke_m": 22
+  },
+  {
+   "id": 8863709857,
+   "lat": 46.7632952,
+   "lon": 10.0964886,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549231,
+    957932435,
+    1417611899
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "_si": 60,
+   "abstand_strecke_m": 43
+  },
+  {
+   "id": 8869515801,
+   "lat": 46.8674132,
+   "lon": 9.8804048,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336709,
+    556806232,
+    1417601744
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "_si": 34,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8869515804,
+   "lat": 46.8677718,
+   "lon": 9.8808438,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336709,
+    556417799,
+    560269363
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Platz–Klosters Selfranga",
+   "_si": 34,
+   "abstand_strecke_m": 25
+  },
+  {
+   "id": 8869515805,
+   "lat": 46.8674445,
+   "lon": 9.8803649,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    30336708,
+    556417799,
+    560269364
+   ],
+   "hauptgleis": true,
+   "strecke": "Cavadürli–Klosters Platz",
+   "_si": 13,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8869533720,
+   "lat": 46.8689416,
+   "lon": 9.8808355,
+   "orte": [
+    "plan:klosters_platz"
+   ],
+   "gleise": [
+    107134443,
+    1350666077
+   ],
+   "hauptgleis": true,
+   "strecke": "Cavadürli–Klosters Platz",
+   "_si": 13,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 8977419636,
+   "lat": 46.8278522,
+   "lon": 9.4205627,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    257107124,
+    970119698,
+    1173674231
+   ],
+   "hauptgleis": true,
+   "strecke": "Ems Werk–Reichenau-Tamins",
+   "_si": 43,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 8977419637,
+   "lat": 46.8276944,
+   "lon": 9.4190105,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    214769757,
+    970119698,
+    1173653024
+   ],
+   "hauptgleis": true,
+   "strecke": "Ems Werk–Reichenau-Tamins",
+   "_si": 43,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8977438274,
+   "lat": 46.8230706,
+   "lon": 9.4105432,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    642188343,
+    759674740
+   ],
+   "hauptgleis": true,
+   "strecke": "Bonaduz–Reichenau-Tamins",
+   "_si": 44,
+   "abstand_strecke_m": 59
+  },
+  {
+   "id": 8977454169,
+   "lat": 46.8227187,
+   "lon": 9.404956,
+   "orte": [
+    "plan:reichenau_tamins"
+   ],
+   "gleise": [
+    642188345,
+    642188347,
+    1196704641
+   ],
+   "hauptgleis": true,
+   "strecke": "Bonaduz–Reichenau-Tamins",
+   "_si": 44,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 8977556054,
+   "lat": 46.695799,
+   "lon": 9.4418447,
+   "orte": [
+    "plan:thusis"
+   ],
+   "gleise": [
+    401315629,
+    970138698
+   ],
+   "hauptgleis": true,
+   "strecke": "Thusis–Sils im Domleschg",
+   "_si": 53,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 9104268673,
+   "lat": 46.5483415,
+   "lon": 9.8877507,
+   "orte": [
+    "plan:bever"
+   ],
+   "gleise": [
+    560269361,
+    984758642,
+    1097478076
+   ],
+   "hauptgleis": true,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 3
+  },
+  {
+   "id": 9137371912,
+   "lat": 46.5337206,
+   "lon": 9.8736461,
+   "orte": [
+    "plan:samedan"
+   ],
+   "gleise": [
+    308420227,
+    831379141
+   ],
+   "hauptgleis": false,
+   "strecke": "Bever–Samedan",
+   "_si": 8,
+   "abstand_strecke_m": 30
+  },
+  {
+   "id": 9174115163,
+   "lat": 46.9391018,
+   "lon": 9.7092341,
+   "orte": [
+    "plan:furna"
+   ],
+   "gleise": [
+    557590984,
+    993013384
+   ],
+   "hauptgleis": true,
+   "strecke": "Furna–Fuchsenwinkel",
+   "_si": 71,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9174235602,
+   "lat": 46.9677149,
+   "lon": 9.6883288,
+   "orte": [
+    "plan:schiers"
+   ],
+   "gleise": [
+    219155136,
+    993029107
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers–Schiers Schlangenboden",
+   "_si": 10,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9174313141,
+   "lat": 46.9703958,
+   "lon": 9.6820341,
+   "orte": [
+    "plan:schiers"
+   ],
+   "gleise": [
+    219155134,
+    993032401
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers–Mundaditsch",
+   "_si": 9,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 9174313143,
+   "lat": 46.9697198,
+   "lon": 9.6829186,
+   "orte": [
+    "plan:schiers"
+   ],
+   "gleise": [
+    24442661,
+    993032401
+   ],
+   "hauptgleis": true,
+   "strecke": "Schiers–Mundaditsch",
+   "_si": 9,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9174328050,
+   "lat": 46.9796406,
+   "lon": 9.6474113,
+   "orte": [
+    "plan:grusch"
+   ],
+   "gleise": [
+    26483216,
+    219155139,
+    1524989971
+   ],
+   "hauptgleis": true,
+   "strecke": "Grüsch–Mundaditsch",
+   "_si": 4,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9174398270,
+   "lat": 46.968809,
+   "lon": 9.5542668,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    24440790,
+    993047426,
+    993589430
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Malans Ost",
+   "_si": 36,
+   "abstand_strecke_m": 8
+  },
+  {
+   "id": 9174441864,
+   "lat": 46.9687225,
+   "lon": 9.5541544,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    759346124,
+    993047424,
+    1524989970
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Malans Ost",
+   "_si": 36,
+   "abstand_strecke_m": 18
+  },
+  {
+   "id": 9182291081,
+   "lat": 46.9167329,
+   "lon": 9.5581793,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    993868613,
+    1176325847
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 7
+  },
+  {
+   "id": 9182291082,
+   "lat": 46.9151261,
+   "lon": 9.5572982,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    225161729,
+    993868612,
+    1176325847
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 9182291083,
+   "lat": 46.9159823,
+   "lon": 9.5577096,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    93480918,
+    993868612,
+    1173700048
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9182291089,
+   "lat": 46.9162254,
+   "lon": 9.557843,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    993868613,
+    1173700048
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Trimmis",
+   "_si": 29,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 9182342433,
+   "lat": 46.9200859,
+   "lon": 9.5599679,
+   "orte": [
+    "plan:untervaz_trimmis"
+   ],
+   "gleise": [
+    848621804,
+    993876218
+   ],
+   "hauptgleis": true,
+   "strecke": "Untervaz-Trimmis–Zizers",
+   "_si": 30,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9527980516,
+   "lat": 46.5604081,
+   "lon": 9.8441918,
+   "orte": [
+    "plan:spinas"
+   ],
+   "gleise": [
+    308423083,
+    1034270370,
+    1525067418
+   ],
+   "hauptgleis": true,
+   "strecke": "Preda–Spinas",
+   "_si": 56,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9623442701,
+   "lat": 46.9758131,
+   "lon": 9.5821606,
+   "orte": [
+    "plan:malans_ost"
+   ],
+   "gleise": [
+    864830289,
+    1046460913,
+    1046470334
+   ],
+   "hauptgleis": true,
+   "strecke": "Grüsch–Malans Ost",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9623661034,
+   "lat": 46.8126626,
+   "lon": 9.9764116,
+   "orte": [
+    "plan:vereina_nord"
+   ],
+   "gleise": [
+    267701867,
+    1046491022,
+    1046491023
+   ],
+   "hauptgleis": true,
+   "strecke": "Vereina Nord–Vereina Süd",
+   "_si": 79,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9623661039,
+   "lat": 46.7634773,
+   "lon": 10.0833347,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    1046491024,
+    1046491025,
+    1046491028
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "_si": 76,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 9623661040,
+   "lat": 46.7628059,
+   "lon": 10.0846966,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    1046491024,
+    1046491026,
+    1524989973
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "_si": 76,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 9623661046,
+   "lat": 46.7626755,
+   "lon": 10.0849746,
+   "orte": [
+    "plan:sagliains_sasslatsch"
+   ],
+   "gleise": [
+    560269362,
+    1046491027,
+    1524989973
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains Sasslatsch–Sagliains Nord",
+   "_si": 76,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 10128162173,
+   "lat": 46.8442789,
+   "lon": 9.4868936,
+   "orte": [
+    "plan:felsberg"
+   ],
+   "gleise": [
+    509549270,
+    1106843619
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 10128162174,
+   "lat": 46.8441104,
+   "lon": 9.4858148,
+   "orte": [
+    "plan:felsberg"
+   ],
+   "gleise": [
+    219050206,
+    1106843619
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Felsberg",
+   "_si": 40,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 11261307594,
+   "lat": 46.9632003,
+   "lon": 9.5551537,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    213924018,
+    848621807
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 133
+  },
+  {
+   "id": 11261334654,
+   "lat": 46.9639034,
+   "lon": 9.5551709,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    887851032,
+    1215451461
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 104
+  },
+  {
+   "id": 11261342344,
+   "lat": 46.9625387,
+   "lon": 9.5553403,
+   "orte": [
+    "plan:landquart"
+   ],
+   "gleise": [
+    848621807,
+    1215451461,
+    1225528848
+   ],
+   "hauptgleis": true,
+   "strecke": "Landquart–Zizers Altlöser",
+   "_si": 37,
+   "abstand_strecke_m": 147
+  },
+  {
+   "id": 11646245698,
+   "lat": 46.8536862,
+   "lon": 9.5302609,
+   "orte": [
+    "plan:chur"
+   ],
+   "gleise": [
+    244947405,
+    1124223779
+   ],
+   "hauptgleis": true,
+   "strecke": "Chur–Abgang 930",
+   "_si": 38,
+   "abstand_strecke_m": 49
+  },
+  {
+   "id": 13020207197,
+   "lat": 46.9050698,
+   "lon": 9.8148225,
+   "orte": [
+    "plan:saas"
+   ],
+   "gleise": [
+    221382238,
+    1416892974,
+    1417591819
+   ],
+   "hauptgleis": true,
+   "strecke": "Saas–Serneus",
+   "_si": 1,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 13027118566,
+   "lat": 46.8850659,
+   "lon": 9.8701884,
+   "orte": [
+    "plan:klosters_dorf"
+   ],
+   "gleise": [
+    116881134,
+    1417601213,
+    1417601214
+   ],
+   "hauptgleis": true,
+   "strecke": "Klosters Dorf–Büel",
+   "_si": 65,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 13504114176,
+   "lat": 46.9802685,
+   "lon": 9.6414436,
+   "orte": [
+    "plan:grusch"
+   ],
+   "gleise": [
+    219155127,
+    557585480,
+    1524989968
+   ],
+   "hauptgleis": true,
+   "strecke": "Grüsch–Malans Ost",
+   "_si": 5,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 13506256568,
+   "lat": 46.6360463,
+   "lon": 10.01907,
+   "orte": [
+    "plan:cinuos_chel_brail"
+   ],
+   "gleise": [
+    26165794,
+    1471914276,
+    1473258322
+   ],
+   "hauptgleis": true,
+   "strecke": "S-chanf–Cinuos-chel-Brail",
+   "_si": 21,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 13509593492,
+   "lat": 46.8352321,
+   "lon": 9.4566046,
+   "orte": [
+    "plan:domat_ems"
+   ],
+   "gleise": [
+    214795994,
+    1472615467
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Felsberg",
+   "_si": 41,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 13511490248,
+   "lat": 46.8313233,
+   "lon": 9.4499457,
+   "orte": [
+    "plan:domat_ems"
+   ],
+   "gleise": [
+    827835170,
+    1472615468,
+    1473237937
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Ems Werk",
+   "_si": 42,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 13511490249,
+   "lat": 46.8359764,
+   "lon": 9.4579485,
+   "orte": [
+    "plan:domat_ems"
+   ],
+   "gleise": [
+    31987507,
+    1472615467
+   ],
+   "hauptgleis": true,
+   "strecke": "Domat/Ems–Felsberg",
+   "_si": 41,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 14057057691,
+   "lat": 46.7645191,
+   "lon": 10.1012316,
+   "orte": [
+    "plan:sagliains"
+   ],
+   "gleise": [
+    211549218,
+    1545501209
+   ],
+   "hauptgleis": true,
+   "strecke": "Sagliains–Sagliains Sasslatsch",
+   "_si": 60,
+   "abstand_strecke_m": 24
+  }
+ ]
+}
