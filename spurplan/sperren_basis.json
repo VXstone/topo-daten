@@ -45,15 +45,6 @@
    },
    "daniel": "26.12.2026 09:40 (Karte «Ja, veröffentlichen»: die Sperren für Meterspur und Prüfmeldungen gelten als freigegeben)",
    "anlass": "Meterspur Biel, Oensingen, Niederbipp (meterspur, meterspur_cfg) wie Solothurn und Bern"
-  },
-  {
-   "feld": "override_schluessel",
-   "von": null,
-   "auf": {
-    "suhr@olten": 2
-   },
-   "daniel": "27.12.2026 11:44 (Karte «Ja, wie in Oensingen»)",
-   "anlass": "RG4: Meterspur WSB in Suhr (meterspur, meterspur_cfg) wie Oensingen und Niederbipp"
   }
  ],
  "schalter_ohne_regel": [
@@ -259,8 +250,7 @@
   "bern@repo": 2,
   "biel_bienne@ne": 2,
   "niederbipp@olten": 2,
-  "oensingen@olten": 2,
-  "suhr@olten": 2
+  "oensingen@olten": 2
  },
  "ausnahmen": {
   "hauptgleis": 1,

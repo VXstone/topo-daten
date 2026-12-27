@@ -57,6 +57,35 @@ _DEG_D = collections.Counter(n for e in D if e["type"] == "way" and e.get("tags"
                              for n in e["nodes"])     # Knotengrad in den vollständigen Daten (Gleisenden)
 # Ausstellungsstück ohne Anschluss (railway:preserved, kein Knoten mit einem andern Gleis gemeinsam: Otelfingen, 5 m): nicht zeichnen (REGELN 3.6)
 ways = [w for w in ways if not (w.get("tags", {}).get("railway:preserved") == "yes" and w["tags"].get("service") and all(_DEG_D[n] == 1 for n in w["nodes"]))]
+# auch ohne diese Kennzeichnung: ein kurzes Stück ohne Liniennummer, das an keinem anderen Gleis hängt (Busswil, 39 m mit dem Wagen eines
+# Modellbahnclubs; Filisur, zwei lose Stücke von 16 und 27 m vor dem Prellbock). Es zählt das ganze zusammenhängende Stück, nicht der einzelne Way.
+# Gleise an einer Schiebebühne (Erkennung wie spurplan_schema, OSM lässt dort eine Lücke) sind angeschlossen und bleiben (Glion).
+def _lose_stuecke(ws, grenze=100):
+    an = collections.defaultdict(list)
+    buehnen = [LineString([xy(g) for g in e["geometry"]]) for e in D if e["type"] == "way" and len(e.get("geometry", [])) > 1 and e.get("tags", {}).get("railway")
+               and (e["tags"]["railway"] == "traverser" or any(k_ in e["tags"].get("note", "").lower() for k_ in ("shifting", "traverser", "schiebeb")))]
+    for e in D:
+        if e["type"] == "way" and e.get("tags", {}).get("railway") not in (None, "platform"):
+            for n in e["nodes"]: an[n].append(e)
+    weg, gesehen, lose = set(), set(), []
+    for w in ws:
+        if w["id"] in gesehen or w.get("tags", {}).get("railway") not in SCHMAL | {"rail"}: continue
+        teil, st, lang = {}, [w], 0.0
+        while st and lang < grenze:
+            v = st.pop()
+            if v["id"] in teil: continue
+            if v["tags"]["railway"] not in SCHMAL | {"rail"}: lang = grenze; break        # hängt an einem stillgelegten Gleis oder einer Drehscheibe
+            teil[v["id"]] = v; lang += LineString([xy(g) for g in v["geometry"]]).length
+            st += [u for n in v["nodes"] for u in an[n] if u["id"] not in teil]
+        gesehen.add(w["id"])
+        if lang < grenze and not any(v["tags"].get("ref") for v in teil.values()): weg |= set(teil); lose.append([LineString([xy(g) for g in v["geometry"]]) for v in teil.values()] + [set(teil)])
+    while buehnen:          # an der Bühne liegen die Gleise nebeneinander: vom nächsten aus der Reihe nach
+        nah = [t for t in lose if any(b_.distance(l_) < 15 for b_ in buehnen for l_ in t[:-1])]
+        if not nah: break
+        for t in nah: weg -= t[-1]; buehnen += t[:-1]; lose.remove(t)
+    return weg
+_LOSE = _lose_stuecke(ways)
+ways = [w for w in ways if w["id"] not in _LOSE]
 RAND = {}        # künstlicher Randknoten -> (innerer Knoten, äusserer Knoten), für die Fernpunkte
 def kreis_runs(w, c, R, innen=None):
     """Teilstücke eines Ways im Kreis R um c (oder im Bereich innen(p)). Am Rand wird ein Punkt eingefügt (29.10.2026,

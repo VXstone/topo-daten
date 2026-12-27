@@ -1,0 +1,17 @@
+{
+ "_zweck": "Kallnach – Aarberg – Lyss – Busswil – Brügg (Daniel 27.12.2026 10:10) in der Region Neuchâtel, von Kallnach bis Brügg; Abgänge Bern und Büren an der Aare.",
+ "region": {"konfig": "region_ne.json", "name": "ne_region", "osm": "ne_region.json"},
+ "naht": {"Kallnach": "Kallnach", "Brügg": "Brügg"},
+ "naht_ref": {"Kallnach": "251", "Brügg": "260"},
+ "bbox": [47.018, 7.225, 47.13, 7.335],
+ "perimeter": [[47.018, 7.22], [47.13, 7.22], [47.13, 7.30], [47.108, 7.34], [47.09, 7.34], [47.062, 7.322], [47.018, 7.30]],
+ "linien": ["251", "260", "415"],
+ "betreiber": ["SBB"],
+ "bp_typen": ["station", "halt"],
+ "weiche_bp_m": 2500,
+ "radius": 700,
+ "radius_je": {"Lyss": 1200, "Busswil BE": 700},
+ "orte": {"Büren an der Aare": [47.1407, 7.3735], "Busswil": [47.0985, 7.3186], "Bern": [46.949, 7.4391]},
+ "linien_orte": {"415": ["Büren an der Aare", "Busswil"], "260": ["Lyss", "Biel", "Bern"]},
+ "linien_orte_neu": ["260"]
+}

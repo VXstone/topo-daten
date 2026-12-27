@@ -134,6 +134,10 @@ STN = [e for e in D if e["type"] == "node" and e.get("tags", {}).get("railway") 
 CFG["out"] = ARGS.out or f"{key}_spurplan.svg"
 import os
 OVR = json.load(open(f"{key}_override.json")) if os.path.exists(f"{key}_override.json") else {}
+# REGELN 2.12: Meterspur neben dem Bahnhof steht mit ihrem Ziel in <b>_meter.json (region_erweitern), ohne Eintrag im Override
+if "meterspur" not in OVR and os.path.exists(f"{key}_meter.json"):
+    _mz = json.load(open(f"{key}_meter.json")).get("ziel")
+    if _mz: OVR.update(meterspur=f"{key}_meter.json", meterspur_cfg={"ziel": _mz})
 for k_, v_ in OVR.get("cfg", {}).items():
     if k_ == "rules": CFG["rules"].update(v_)
     else: CFG[k_] = v_
@@ -160,7 +164,9 @@ def _herkunft(sg, n, aus=None):
     if aus is not None: h_.update(aus=aus, aus_ll=list(LL[aus]) if aus in LL else None)
     return h_
 FERN = json.load(open(f"{(ARGS.station or ARGS.src.split('.')[0])}_fern.json")) if os.path.exists(f"{(ARGS.station or ARGS.src.split('.')[0])}_fern.json") else {}   # topologie_linien.py
+if "_gleisenden" in FERN: CFG["gleisenden"] = sorted(set(CFG.get("gleisenden", [])) | set(FERN.pop("_gleisenden")))      # region_erweitern: auch in den Schweiz-Daten ein Gleisende
 LINE_TOWNS = {k: v for k, v in (json.load(open("region_lines.json")).items() if os.path.exists("region_lines.json") else []) if not k.startswith("_")}
+LT_DIST_W = json.load(open("region_lines.json")).get("_naeher", 0) if os.path.exists("region_lines.json") else 0   # Gewicht für den näheren Zielort, für alle Bahnhöfe der Region
 ORTE_R = json.load(open("orte.json")) if os.path.exists("orte.json") else {}      # Orte der Region: Zielort einer Linie, der nicht in cfg.towns steht
 CFG["warp_file"] = ARGS.warp or f"{key}_warp.json"
 CFG["req_file"] = f"{key}_req.json"
@@ -173,6 +179,7 @@ _bleibt = lambda e: (e["tags"].get("service") not in _DROP or e["tags"].get("rai
                      or e["id"] in OVR.get("behalten", []))                      # Personengleise bleiben (Neuchâtel 19.10.)
 # REGELN 3.6 «auszeichnen statt Pfeil» (T0 lose Enden, Daniel 23.12.2026: «wenn es nur noch 1–2 Gleise sind, die im Bahnhof
 # fehlen, kein Pfeil, sondern auszeichnen»): eine weggelassene Anlage mit höchstens zwei Gleisenden wird ganz gezeichnet.
+STUMPF_M = 15          # so viele Meter darf ein Stumpengleis über das Planfenster hinausreichen und wird trotzdem ganz gezeichnet
 KLEIN_ENDEN, KLEIN_GLEISE, KLEIN_GRUPPE = 2, 3, 5         # kleine Anlage: immer auszeichnen, bis KLEIN_GRUPPE Gleisenden beieinander liegen
 GROSS_ENDEN, GROSS_GLEISE, GROSS_M, GROSS_WEIT_M = 10, 8, 1200, 200           # Pfeil erst, wenn die Anlage mehr Gleisenden, Gleise oder Gleismeter hat oder weiter wegführt (Daniel 24.12.2026)
 _GROSS_KN = set()          # Weichen grösserer Anlagen (bleiben Pfeile)
@@ -899,7 +906,11 @@ def plat_score(pts):
     from scipy.spatial import cKDTree
     d_, _ = cKDTree(pts).query(plat_pts)
     return int((d_ < 30).sum())
-best = None
+# REGELN 1.27 (27.12.2026, Busswil: die einspurige 415 geht gerade weiter, die doppelspurige 260 im Bogen): läuft eine Linie auf beiden
+# Seiten zweigleisig weiter, ist sie die Achse und nicht die eingleisige, die im Bahnhof beginnt
+_ENDREF = {n: next((w["tags"].get("ref") for w in ways.values() if n in (w["nodes"][0], w["nodes"][-1]) and not w["tags"].get("service")), None) for n in ends_}
+_ZWEIGL = {n for n in ends_ if _ENDREF[n] and any(m != n and _ENDREF[m] == _ENDREF[n] and math.dist(P[m], P[n]) < 15 for m in ends_)}
+best = best_z = None
 # Achswahl: Endpaar, dessen Weg nahe am Bahnhof vorbeiführt; findet sich keines < 150 m, Grenze lockern (Bern/Basel)
 for _lim in (150, 450, 1350):
   if best is not None: break
@@ -926,6 +937,8 @@ for _lim in (150, 450, 1350):
         totlen = sum(math.dist(P[a_], P[b_]) for a_, b_ in zip(p, p[1:]))
         key_ = (round(refshare, 1), round(mainlen / max(totlen, 1), 1), score, length)
         if best is None or key_ > best[0]: best = (key_, A, B, p)
+        if A in _ZWEIGL and B in _ZWEIGL and _ENDREF[A] == _ENDREF[B] and (best_z is None or key_ > best_z[0]): best_z = (key_, A, B, p)
+if best and best_z and len(plat_pts) and _ENDREF[best[1]] != _ENDREF[best[2]] and best_z[0][:2] == best[0][:2]: best = best_z       # nur wo die Achse sonst von einer Linie auf eine andere wechselt
 if best is None:      # Kopfbahnhof mit nur einem Streckenende (Lenk 21.10.): vom Gleisknoten am Bahnhof zum fernsten erreichbaren Knoten
     _n0 = min(P, key=lambda n: math.hypot(*P[n]))
     _far = sorted(ends_ or list(P), key=lambda n: -math.dist(P[n], P[_n0]))
@@ -1491,7 +1504,7 @@ def _klein_am_fenster():
         # läuft in ein weggelassenes Gleis oder aus den Daten weiter: nicht zeichenbar, zählt aber für die Grösse der Anlage
         offen = any(grad[q] != 1 and len(nb[q]) == 1 for q in komp) or any(ntag.get(q, {}).get("railway") != "buffer_stop" and _daten_rand(q) for q in enden)
         s_, d_ = [SD[q][0] for q in komp], [SD[q][1] for q in komp]
-        kand.append(dict(komp=komp, ansch=len(ansch), enden=len(enden), offen=offen, s=(min(s_), max(s_)), laengs=min(s_) < CFG["s_min"] or max(s_) > CFG["s_max"], oben=sum(d_) > 0))
+        kand.append(dict(komp=komp, ansch=len(ansch), enden=len(enden), offen=offen, s=(min(s_), max(s_)), lang=max(max(abs(SD[q][1]) - d_lim_at(SD[q][0]), CFG["s_min"] - SD[q][0], SD[q][0] - CFG["s_max"]) for q in komp), laengs=min(s_) < CFG["s_min"] or max(s_) > CFG["s_max"], oben=sum(d_) > 0))
     hand = [SD[q][0] for q in _HAND_KN if q in SD]          # Hand-Linien liegen auf festen Ebenen: daneben kein neues Gleis einfügen
     if hand: kand = [k_ for k_ in kand if k_["s"][1] < min(hand) or k_["s"][0] > max(hand)]
     # nebeneinander abgeschnittene Gleise (gleiche Seite, gleicher Abschnitt) sind eine Anlage: Solothurn West, vier Abstellgleise
@@ -1502,6 +1515,12 @@ def _klein_am_fenster():
         else: gruppen.append([k_])
     for g_ in gruppen:
         en, an = sum(k_["enden"] for k_ in g_), sum(k_["ansch"] for k_ in g_)
+        # nur die letzten Meter von Stumpengleisen liegen draussen (je Gleis ein Ende, höchstens STUMPF_M): so viele es auch sind, sie
+        # kommen ganz in den Plan (Payerne, Depot mit drei Gleisen bis 10 m neben dem Fenster; 27.12.2026)
+        if all(k_["ansch"] == k_["enden"] == 1 and not k_["offen"] and not k_["laengs"] and k_["lang"] <= STUMPF_M for k_ in g_):
+            for k_ in g_: KLEIN_INNEN.update(k_["komp"])
+            print("REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan:", en, "Gleisenden, s", round(g_[0]["s"][0]))
+            continue
         _l = all(k_["laengs"] for k_ in g_)                 # nur am Längsende abgeschnitten: daneben liegt keine andere Anlage
         if all(k_["komp"] <= _AZ_KN and not k_["offen"] for k_ in g_):       # ausgezeichnete Anlage (3.6): kommt ganz in den Plan
             for k_ in g_: KLEIN_INNEN.update(k_["komp"])
@@ -4178,6 +4197,62 @@ def _an_leiter_teilen():
         neu_.append(teil_)
     return neu_
 groups = _an_leiter_teilen()
+FAECHER = set()
+def _faecher_ebenen():
+    """REGELN 2.4 (27.12.2026, Payerne Depot Gl. 2–4): verzweigen sich hinter einer Weiche mitten in einer Weichenstrasse nochmals zwei oder mehr
+    Gleise, deren Ebenen alle zwischen Anfang und Ziel der Strasse liegen, liegt die Weiche auf der ersten dieser Ebenen. Das Gleis dort läuft
+    gerade weiter und gibt die anderen der Reihe nach ab; sonst lägen die Weichen irgendwo auf der Schräge, und die Gleise hingen lose daneben."""
+    ab_ = collections.defaultdict(list)
+    for g in groups: ab_[g[0]["nodes"][0]].append(g)
+    arme_ = collections.defaultdict(set)          # Kreuzung oder DKW (vier Äste): dort kreuzen sich zwei Strassen, kein Fächer (Solothurn 630417549)
+    for w in ways.values():
+        for u_, v_ in zip(w["nodes"], w["nodes"][1:]): arme_[u_].add(v_); arme_[v_].add(u_)
+    def _ziele(m, tief=0):          # Ebenen aller Gleise, die an m beginnen (auch über weitere Weichen); None, wo eines keine eigene Ebene hat
+        erg_ = []
+        if len(arme_[m]) > 3: return None
+        for g in ab_.get(m, []):
+            b = g[-1]["nodes"][-1]
+            if b not in cand or b not in home or tief > 4 or any(x["pax"] for x in g): return None
+            erg_.append(home[b])
+            for x in g[1:]:
+                z_ = _ziele(x["nodes"][0], tief + 1)
+                if z_ is None: return None
+                erg_ += z_
+        return erg_
+    def _setzen(g, la):
+        lb = home.get(g[-1]["nodes"][-1])
+        for x in g[1:]:
+            m = x["nodes"][0]
+            z_ = _ziele(m)
+            if m in cand or m in home or not z_: continue
+            e_ = min(z_) if lb > la else max(z_)
+            home[m] = e_; EBENE_FEST.add(m); FAECHER.add(m); print("REGELN 2.4 Fächer: Weiche", m, "auf Ebene", e_)
+            for h in ab_[m]: _setzen(h, e_)
+    for g in groups:
+        a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
+        if len(g) < 2 or any(x["pax"] for x in g) or a not in cand or b not in cand or a not in home or b not in home: continue
+        la, lb = home[a], home[b]
+        for x in g[1:]:
+            z_ = _ziele(x["nodes"][0])
+            if x["nodes"][0] in cand or z_ is None or len(z_) < 2 or not all(min(la, lb) < l_ < max(la, lb) for l_ in z_): continue
+            _setzen(g, la); break
+_faecher_ebenen()
+MUENDET_HINTEN = set()
+def _muendung_hinten():
+    """REGELN 2.3/2.4 (27.12.2026, Yverdon Gl. 4/5): mündet in eine Weichenstrasse eine zweite, die von der Nachbarebene aussen zum gleichen Zielgleis läuft,
+    laufen beide nebeneinander zum Zielgleis; die äussere mündet dort hinter der inneren. Sonst träfe sie deren Schräge nicht und endete lose daneben."""
+    for g in groups:
+        a, b = g[0]["nodes"][0], g[-1]["nodes"][-1]
+        if len(g) < 2 or any(x["pax"] for x in g) or a not in cand or b not in cand or a not in home or b not in home or home[a] == home[b]: continue
+        for x in g[1:]:
+            m = x["nodes"][0]
+            if m in cand or m in home: continue
+            for h in groups:
+                c = h[0]["nodes"][0]
+                if h is g or h[-1]["nodes"][-1] != m or any(y["pax"] for y in h) or c not in cand or c not in home: continue
+                if (home[c] - home[a]) * (home[a] - home[b]) > 0 and abs(home[c] - home[a]) < 1.01 and SD[c][0] < SD[m][0] and x is g[-1] and SD[b][0] - SD[m][0] < 15:
+                    home[m] = home[b]; EBENE_FEST.add(m); MUENDET_HINTEN.add(m); print("REGELN 2.4 Mündung", m, "auf dem Zielgleis, Ebene", home[b])
+_muendung_hinten()
 _ws_eng_n = set()
 def _ws_quer(zug, pts_, a_):
     """REGELN 2.3 (17.12.): flache Ketten, die ein Polygonzug (s, Ebene) quert, ohne dass die echte Linie sie kreuzt."""
@@ -4370,6 +4445,11 @@ for sg in segs:
             if cur not in cand and not sg["pax"] and cur in home and C:
                 _h26 = min(max(home[cur], min(c["lane"] for c in C) - 2), max(c["lane"] for c in C) + 2)
                 if _h26 != home[cur]: home[cur] = _h26; NG_SEITLICH.add(cur)
+            # REGELN 1.6 (27.12.2026, Aarberg Zuckerfabrik): liegt die Verzweigung nur knapp neben der Ebene, auf der eines ihrer Gleise weiterläuft,
+            # liegt sie auf dieser Ebene – sonst lägen zwei Gleise 1 px versetzt aufeinander.
+            if cur not in cand and not sg["pax"] and cur in home and 0.01 < abs(home[cur] - round(home[cur])) < 0.3 and any(
+                    o["nodes"][k_] == cur and home.get(o["nodes"][k_ - 1]) == round(home[cur]) for o in segs if not o["flat"] for k_ in (0, -1)):
+                home[cur] = round(home[cur]); NG_SEITLICH.add(cur)
             for m in chainnodes:
                 LAT_CUT[m] = SD[cur][0]; home[m] = home[cur]; LAT_CUR[m] = cur
 
@@ -4558,7 +4638,7 @@ def _schraegen_reihenfolge():
             if min(u_[1], v_[1]) <= d_ <= max(u_[1], v_[1]) and u_[1] != v_[1]: return u_[0] + (v_[0] - u_[0]) * (d_ - u_[1]) / (v_[1] - u_[1])
         return None
     for u_, v_ in itertools.combinations(L_, 2):
-        if u_["r"] != v_["r"] or u_["kn"] & v_["kn"] or min(max(u_["la"], u_["lb"]), max(v_["la"], v_["lb"])) - max(min(u_["la"], u_["lb"]), min(v_["la"], v_["lb"])) < 1: continue
+        if u_["r"] != v_["r"] or (u_["kn"] & v_["kn"]) - MUENDET_HINTEN or min(max(u_["la"], u_["lb"]), max(v_["la"], v_["lb"])) - max(min(u_["la"], u_["lb"]), min(v_["la"], v_["lb"])) < 1: continue
         lo_ = max(min(q[1] for q in z_["p"]) for z_ in (u_, v_)); hi_ = min(max(q[1] for q in z_["p"]) for z_ in (u_, v_))
         if hi_ - lo_ < 3: continue
         df_ = [_s_bei(u_["p"], d_) - _s_bei(v_["p"], d_) for d_ in np.linspace(lo_ + 0.1, hi_ - 0.1, 9)]
@@ -4593,9 +4673,13 @@ for g in groups:
     # mit den endgültigen Ebenen neu bemessen (Standardfigur in Pixeln, Lage um die Mitte)
     need_px = abs(LY(lb) - LY(la)) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"]
     lo_px, hi_px = Xm(g[0]["s0"]), Xm(g[-1]["s1"])
+    if a in FAECHER and a in xs_over and la != lb:          # das nächste Gleis des Fächers zweigt erst hinter der Weiche ab, der Warp gibt den Platz
+        lo_px = max(lo_px, Xm(xs_over[a]) + CFG["sw_radius"] + 2)
+        WEICHE_START.append((SD[a][0], g[-1]["s1"], need_px + CFG["sw_radius"] + 6, 1.0))
     c_px = (Xm(d0) + Xm(d1)) / 2
     q0p = min(max(c_px - need_px / 2, lo_px), max(hi_px - need_px, lo_px))
-    if g[0].get("anchor") == "b": q0p = max(hi_px - need_px, lo_px)
+    if any(x_["nodes"][0] in FAECHER for x_ in g[1:]) and a not in FAECHER: q0p = lo_px
+    elif g[0].get("anchor") == "b": q0p = max(hi_px - need_px, lo_px)
     elif g[0].get("anchor") == "a": q0p = lo_px
     if TEIL_AB.get(g[0]["id"]) is not None: q0p = min(max(lo_px, Xm(TEIL_AB[g[0]["id"]])), max(hi_px - need_px, lo_px))
     if g[0]["id"] in SCHRAEG_X: q0p = min(max(lo_px, SCHRAEG_X[g[0]["id"]]), max(hi_px - need_px, lo_px))
@@ -5059,6 +5143,19 @@ def exit_ref(sg):
     for n in sg["nodes"]:
         for w in ways.values():
             if n in w["nodes"] and w["tags"].get("ref") and not w["tags"].get("service"): return w["tags"]["ref"]
+    # Streckengleis ohne Nummer am Planrand: Nummer der Fortsetzung draussen (Busswil 395458131 → 415, 27.12.2026, REGELN 1.21)
+    if not sg["tags"].get("service"):
+        for n, c_ in ((sg["nodes"][0], sg.get("cut0")), (sg["nodes"][-1], sg.get("cut1"))):
+            if not c_: continue
+            w = ways[sg["way"]]; inn = sg["nodes"][1] if n == sg["nodes"][0] else sg["nodes"][-2]; ges_ = {w["id"]}
+            q = w["nodes"][-1 if w["nodes"].index(inn) < w["nodes"].index(n) else 0]
+            for _ in range(4):
+                nx_ = [v for v in ways.values() if v["id"] not in ges_ and q in (v["nodes"][0], v["nodes"][-1]) and not v["tags"].get("service")]
+                if len(nx_) != 1: break
+                if (r_ := nx_[0]["tags"].get("ref")):          # verlässt die Linie den Plan schon auf eigenen Gleisen, ist dies ein Nebenast (Bern, Gleis 1 neben der 250)
+                    if any(o_["tags"].get("ref") == r_ and (o_.get("cut0") or o_.get("cut1")) and not o_["tags"].get("service") for o_ in segs): break
+                    return r_
+                ges_.add(nx_[0]["id"]); q = nx_[0]["nodes"][-1] if nx_[0]["nodes"][0] == q else nx_[0]["nodes"][0]
     return None
 def exit_town(sg, n_cut):
     """Richtung des Abgangs: Ort, der in Fortsetzung der Strecke liegt (Peilung)."""
@@ -5084,7 +5181,7 @@ def exit_town(sg, n_cut):
             if math.hypot(la - lat0, (lo - lon0) * math.cos(math.radians(lat0))) < 0.004 or name == CFG.get("title"): continue
             bt = math.atan2(la - p0[0], (lo - p0[1]) * math.cos(math.radians(lat0)))
             _dd = math.hypot(la - lat0, (lo - lon0) * math.cos(math.radians(lat0)))
-            sc_.append((abs((bt - br + math.pi) % (2 * math.pi) - math.pi) + CFG.get("lt_dist_w", 0) * _dd, name))   # cfg.lt_dist_w: näherer Zielort bevorzugt (Region Neuchâtel)
+            sc_.append((abs((bt - br + math.pi) % (2 * math.pi) - math.pi) + CFG.get("lt_dist_w", LT_DIST_W) * _dd, name))   # cfg.lt_dist_w: näherer Zielort bevorzugt (Region Neuchâtel)
         if sc_: return min(sc_)[1]
     _le = LINIENENDEN.get(sg["tags"].get("ref") or exit_ref(sg) or "")
     if not (sg["tags"].get("ref") or exit_ref(sg)) and sg["tags"].get("railway:traffic_mode") == "freight":
@@ -5409,10 +5506,12 @@ def _frei15(g_, xa_, xb_, ya_, yb_, nur_pax=False):
     Verbindung – Sasslatsch 914); nur_pax: nur Personengleise zählen (Biel 225: darunter läuft ein Nebengleis durch)"""
     if abs(ya_ - yb_) > 0.5: return True
     lo_, hi_ = min(xa_, xb_) + 1, max(xa_, xb_) - 1
+    # ein Gleis, das genau am Abgangspunkt endet, stört nicht: das Stück beginnt danach dort (Payerne 252 mit Anschlussgleis N1, 27.12.2026)
+    neu_ = [xpos(q_, SD[q_][0]) for q_ in (g_[0]["nodes"][0], g_[-1]["nodes"][-1]) if q_ in LAT_CUR and _seitlich15(q_)]
     for o_ in segs:
         if o_ in g_ or nur_pax and not o_["pax"]: continue
         for n_, s_ in ((o_["nodes"][0], o_["s0"]), (o_["nodes"][-1], o_["s1"])):
-            if n_ in SD and n_ in home and abs(ypos(n_) - ya_) < 0.5 and lo_ < xpos(n_, s_) < hi_: return False
+            if n_ in SD and n_ in home and abs(ypos(n_) - ya_) < 0.5 and lo_ < xpos(n_, s_) < hi_ and not any(abs(xpos(n_, s_) - x_) < 1 for x_ in neu_): return False
     return True
 def _seitlich15(n_):
     """verlässt der Plan am Randknoten n_ seitlich (wie SIDE weiter unten), nicht am Längsrand – nur dann beginnt der Abgang
@@ -5429,6 +5528,22 @@ def _zus15(n_):
     """liegt der Knoten auf einem Weg, der zu einem seitlichen Abgang zusammengezogen wurde (RG1, Oensingen 412: der Weg besteht aus
     zwei Weichenstrassen, die innere blieb als loses Stück liegen)"""
     return n_ in LAT_CUR and any(c_ == LAT_CUR[n_] and _seitlich15(m_) for m_, c_ in LAT_CUR.items())
+def _neben_abgang(n_, xe_, ye_, dr_, up_):
+    """REGELN 2.6 (27.12.2026, Payerne N1): verlässt eine Strecke den Plan am gleichen Punkt schräg in dieselbe Richtung, läge der Pfeil
+    des Nebengleises auf ihr. Zweigt es auf der inneren Seite ab, beginnt er weiter innen auf ihrem Gleis und läuft parallel daneben,
+    sonst geht er waagrecht weg. Gibt den Rücksprung in px zurück, 0 für waagrecht, None wenn keine Strecke im Weg ist."""
+    for c_ in segs:
+        for e_ in (0, 1):
+            m_ = c_["nodes"][-1 if e_ else 0]
+            if not (c_["pax"] and c_.get("cut%d" % e_) and (1 if e_ else -1) == dr_ and m_ in home and _seitlich15(m_)): continue
+            if (-1 if SD[m_][1] > 0 else 1) != up_ or abs(xpos(m_, SD[m_][0]) - xe_) > 1 or abs(ypos(m_) - ye_) > 0.5: continue
+            def _steil(q_): return abs(SD[q_][1] - SD[n_][1]) / max(1.0, dr_ * (SD[q_][0] - SD[n_][0]))
+            fern_ = [q_ for q_ in _nbr.get(n_, ()) if not inside(q_)] or [n_]
+            innen_ = _steil(fern_[0]) > _steil(m_) if m_ != n_ else False
+            k_ = (c_.get("group") or [c_])[0 if e_ else -1]["nodes"][0 if e_ else -1]          # inneres Ende des Abgangsgleises
+            platz_ = abs(xpos(k_, SD[k_][0]) - xe_) if abs(ypos(k_) - ye_) < 0.5 else 0
+            return min(16.0, platz_ - 6) if innen_ and platz_ >= 18 else 0.0
+    return None
 def _xpos_sg(n, s_def, sg):
     if n in LAT_OWN and LAT_OWN[n] != sg["id"] and xs_over.get(n) == LAT_CUT.get(n): return X(SD[n][0])
     return xpos(n, s_def)
@@ -5555,16 +5670,21 @@ for sg in segs:
             if str(gb) in OVR.get("knoten_x", {}): xb = xpos(gb, g[-1]["s1"])
             # R5b: seitlich abgeschnittenes Ende einer Weichenstrasse beginnt am inneren Ende (LAT_CUR), wie sein Pfeil;
             # ein gekürzter Stumpen an einer Diagonal-Weiche (STUMPEN_DIAG) beginnt an der Weiche (Rothrist 773837140)
+            _aus_eben = False
             if CFG.get("nebengleis_seitlich_aus", True):
                 _ngg = not any(x_["pax"] for x_ in g)
                 _stz = _ngg and (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG)       # Stumpen an einer Diagonal-Weiche
                 if LAT_CUR.get(ga) in NG_SEITLICH or (_stz and (ga in diag_dir or ga in STUMPEN_DIAG)): xa = xpos(ga, g[0]["s0"])
                 if LAT_CUR.get(gb) in NG_SEITLICH or (_stz and (gb in diag_dir or gb in STUMPEN_DIAG)): xb = xpos(gb, g[-1]["s1"])
+                # ebenso, wenn das Nebengleis bis zu seinem Abgang auf einer Ebene bleibt: kein loses Ende hinter dem Pfeil (Aarberg Gl. 103, 27.12.2026)
+                if _ngg and abs(ya - yb) < 0.5:
+                    if ga in LAT_CUR and xa + 1 < xpos(ga, g[0]["s0"]) < xb and _frei15(g, xa, xpos(ga, g[0]["s0"]), ya, yb): xa, _aus_eben = xpos(ga, g[0]["s0"]), True
+                    if gb in LAT_CUR and xa < xpos(gb, g[-1]["s1"]) < xb - 1 and _frei15(g, xpos(gb, g[-1]["s1"]), xb, ya, yb): xb, _aus_eben = xpos(gb, g[-1]["s1"]), True
             # Regel 15 für alle Gleise (T0 20.12.2026, Aarau West: Abgang 540 nach Schönenwerd liess einen losen Stummel
             # 302923818 auf der unteren Ebene liegen): ist das Ende einer Schräge zu einem seitlichen Abgang zusammengezogen
             # (Weg nach innen bis zum Gleis, LAT_CUR), beginnt sie dort, wo der Abgang beginnt – nicht am alten Ort.
-            _eben15 = False
-            if _frei15(g, xa, xb, ya, yb):
+            _eben15 = _aus_eben
+            if not _aus_eben and _frei15(g, xa, xb, ya, yb):
                 _eben15 = abs(ya - yb) < 0.5 and any(q_ in LAT_CUR and _seitlich15(q_) for q_ in (ga, gb))
                 if ga in LAT_CUR and _seitlich15(ga):
                     xa = xpos(ga, g[0]["s0"])
@@ -5706,6 +5826,9 @@ for sg in segs:
             _cd = LAT_CUR.get(n_out)          # REGELN 2.6 (RG1, Niederbipp Industrie): Verzweigung auf einer Schräge, die in dieselbe Richtung läuft –
             if _cd in diag_dir and not sg["pax"] and dr * diag_dir[_cd][0] * up * diag_dir[_cd][1] > 0:      # der Pfeil geht waagrecht weg, sonst läge er auf ihr
                 ex, ey = xe + dr * 14, ye
+            elif not sg["pax"] and (_rs := _neben_abgang(n_out, xe, ye, dr, up)) is not None:
+                if _rs: xe -= dr * _rs; ex -= dr * _rs
+                else: ex, ey = xe + dr * 14, ye
             svg_paths[False].append(f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}"); D_ID.append(({"data-w": int(sg["way"])}, f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}"))
             ang = math.atan2(ey - ye, ex - xe)
             STUBS.append((ex, ey, ang)); STUB_SRC.append((sg["way"], f"M{xe:.1f},{ye:.1f}L{ex:.1f},{ey:.1f}", (ex, ey, ang)))
@@ -7396,6 +7519,17 @@ def _snap_stub(d_):
             if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sh_, st_[1], st_[2])
         _stub_end.add((round(x1_ + sh_, 1), round(y1_, 1)))
         return f"M{x0_ + sh_:.1f},{y0_:.1f}L{x1_ + sh_:.1f},{y1_:.1f}"
+    # biegt das Gleis schon ab, wo die Ausrundung des Pfeils begänne, sitzt der Pfeil um ihren Radius weiter hinten auf dem geraden Gleis –
+    # sonst steht ihr Anfang als Knubbel neben der Kurve (REGELN 1.14, 27.12.2026, Yverdon Gl. 5)
+    sx_ = 1 if x1_ >= x0_ else -1; _ab = lambda dx_: float(np.hypot(_samp[:, 0] - x0_ - dx_, _samp[:, 1] - y0_).min())
+    if abs(y1_ - y0_) >= 2 and dd_[i_] < 0.6 and _ab(-sx_ * 6) > 1.2 and max(_ab(sx_ * 3), _ab(sx_ * 6), _ab(sx_ * 9)) < 1.1:
+        eng_ = lambda t_: float(np.hypot(_samp[:, 0] - x0_ - sx_ * 6 - (x1_ - x0_) * t_, _samp[:, 1] - y0_ - (y1_ - y0_) * t_).min())
+        if min(eng_(0.4), eng_(0.7)) < 3 or eng_(1.0) < 6: _no_round.add(k_)      # dort läge er auf oder dicht neben einem Gleis: bleibt an der Weiche, ohne Ausrundung
+        else:
+            for j_, st_ in enumerate(STUBS):
+                if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sx_ * 6, st_[1], st_[2])
+            _stub_end.add((round(x1_ + sx_ * 6, 1), round(y1_, 1)))
+            return f"M{x0_ + sx_ * 6:.1f},{y0_:.1f}L{x1_ + sx_ * 6:.1f},{y1_:.1f}"
     # Pfeilspitze trifft ein anderes Gleis (Thun: Überlappung mit Stumpengleis): Stummel kürzen
     de_ = np.hypot(_samp[:, 0] - x1_, _samp[:, 1] - y1_)
     if de_.min() < 6 and dd_[i_] < 2.5:
@@ -7403,6 +7537,7 @@ def _snap_stub(d_):
         for j_, st_ in enumerate(STUBS):
             if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (nx1_, ny1_, st_[2])
         _stub_end.add((round(nx1_, 1), round(ny1_, 1)))
+        if k_ in _no_round: _no_round.add((round(nx1_, 1), round(ny1_, 1)))
         return f"M{x0_:.1f},{y0_:.1f}L{nx1_:.1f},{ny1_:.1f}"
     if dd_[i_] < 2.5 or dd_[i_] > 40: return d_
     sx_, sy_ = _samp[i_] - (x0_, y0_)
@@ -7661,6 +7796,10 @@ def _knubbel(svg_paths):
                 if any(abs(p_[0] - frei_) < 0.6 and abs(p_[1] - y_) < 0.6 and p_ not in PFEIL_WEITER for p_ in arrows): continue
                 if 0.5 < abs(frei_ - qx_) <= 9 and (qx_ - anf_) * (frei_ - anf_) > 0 and abs(qx_ - anf_) < abs(frei_ - anf_):
                     anz_ = sum(1 for (a_, b_) in starts + ends if abs(a_ - frei_) < 0.6 and abs(b_ - y_) < 0.6)
+                    # liegt ein zweites gerades Stück darauf, das am gleichen Ort frei endet, ist es derselbe Überstand (Aarberg, 27.12.2026)
+                    anz_ -= sum(1 for _, _, sp2_ in alle if sp2_ is not sp_ for m2_ in [re.fullmatch(r"M(-?[\d.]+),(-?[\d.]+)H(-?[\d.]+)", sp2_.strip())]
+                                if m2_ and abs(float(m2_[2]) - y_) < 0.6 for f2_, a2_ in ((float(m2_[1]), float(m2_[3])), (float(m2_[3]), float(m2_[1])))
+                                if abs(f2_ - frei_) < 0.6 and (qx_ - a2_) * (frei_ - a2_) > 0 and abs(qx_ - a2_) < abs(frei_ - a2_))
                     if anz_ <= 1:
                         neu_ = f"M{x0_:.1f},{y_:.1f}H{qx_:.1f}" if frei_ == x1_ else f"M{qx_:.1f},{y_:.1f}H{x1_:.1f}"
                         # S1b (16.11.2026, Prüfstand sagliains K): liegt der Rest ganz auf einem anderen geraden Gleis
@@ -8156,7 +8295,8 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         MS_PORTS.append(dict(kind="side" if dy else "edge", x=x, y=y, dx=dx, dy=dy, ref=ref, town=town, pax=True, way=_w, knoten=kn_[0], lat=la, lon=lo, ll=[la, lo],
                              bearing=math.degrees(math.atan2((z_[0] - la) * 110540, (z_[1] - lo) * 111320 * math.cos(math.radians(la)))) % 360, block=block))
         return f' data-ms-abgang="{_w}"' if ARGS.bare else ""
-    for e in json.load(open(OVR["meterspur"]))["elements"]:
+    _msj = json.load(open(OVR["meterspur"])); MS_WEITER = set(_msj.get("weiter", []))      # weiter: dort läuft die Strecke in den Bahndaten weiter (region_erweitern)
+    for e in _msj["elements"]:
         if e.get("type") != "way" or e["tags"].get("railway") != "narrow_gauge": continue
         _msd.append((e["id"], e["tags"], [project(xy(g)) for g in e["geometry"]], e.get("nodes", [None] * len(e["geometry"]))))
         MS_LL.update(zip(_msd[-1][3], [(g["lat"], g["lon"]) for g in e["geometry"]]))
@@ -8230,7 +8370,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         d0 = float(np.median([p_[1] for k_ in NR for p_ in k_[4]]))
         def _ab(k_, n_):                                      # n_ = freies Ende der Kante k_, das den Bahnhof verlässt
             return grad[n_] == 1 and not k_[2] and not k_[3] and \
-                (not CFG["s_min"] <= pos_[n_][0] <= CFG["s_max"] or abs(pos_[n_][1] - d0) > _ms_cfg.get("d_max", 40))
+                (n_ in MS_WEITER or not CFG["s_min"] <= pos_[n_][0] <= CFG["s_max"] or abs(pos_[n_][1] - d0) > _ms_cfg.get("d_max", 40))
         AB = {n_: k_ for k_ in K for n_ in k_[:2] if _ab(k_, n_)}
         # Längsrichtung = Richtung der nummerierten Gleise; stehen sie quer zur Normalspur (Bern RBS), zeigt sie zum Abgang
         ex = ey = 0.0
@@ -8381,7 +8521,12 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                 ux, uy = lr * 0.5, sq * math.sqrt(3) / 2; st_ = next((l_[3][-1:] + l_[3][-2:-1] for l_ in LI if l_[1] == n_ and l_[2] is FORT_IN.get(n_)), None) if lr == sg_ else \
                     next((l_[3][:2] for l_ in sorted(LI, key=lambda l_: l_[2] is not FORT.get(n_)) if l_[0] == n_), None)
                 r_ = _ri(*st_) if st_ else (-lr * sg_, 0.0)
-                duenn.append([(xa + sg_ * 5.0 * r_[0], ya + 5.0 * r_[1]), (xa, ya), (xq, yq)])
+                w_ = 5.0          # Ansatz auf dem Gleis davor, nicht weiter zurück als dieses auf der Ebene liegt (kein Knubbel, Yverdon Gl. 13)
+                if abs(r_[1]) < 0.01:
+                    vor_ = [abs(l_[3][-1][0] - l_[3][-2][0]) if abs(l_[3][-1][1] - l_[3][-2][1]) < 0.1 else 0.0 for l_ in LI if l_[1] == n_] if lr == sg_ else \
+                           [abs(l_[3][1][0] - l_[3][0][0]) if abs(l_[3][1][1] - l_[3][0][1]) < 0.1 else 0.0 for l_ in LI if l_[0] == n_]
+                    if vor_: w_ = min(5.0, max(vor_))
+                duenn.append([(xa + sg_ * w_ * r_[0], ya + w_ * r_[1]), (xa, ya), (xq, yq)])
                 pfeile.append(f'<path d="M{xq + ux * 7:.1f},{yq + uy * 7:.1f}L{xq - uy * 3:.1f},{yq + ux * 3:.1f}L{xq + uy * 3:.1f},{yq - ux * 3:.1f}Z" fill="{MS_COL}" stroke="none"/>')
             for a_, n_, k_, q_ in LI:
                 q2 = list(q_)

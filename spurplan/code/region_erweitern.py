@@ -9,7 +9,8 @@ der Region eingetragen: Topologie (<name>_topologie.json), OSM-Daten des Regiona
   region            {"konfig": "region_ne.json", "name": "ne_region", "osm": "ne_region.json"}
   naht              Bahnhof, der schon in der Region liegt; an ihm wird angeschlossen (sein Abgang «naht_ref» entfällt).
                     Mehrere Nähte und andere Namen im Stück: {Bahnhof der Region: Betriebspunkt des Stücks} (Meterspur Biel – Ins)
-  naht_ref          Liniennummer des bisherigen Abgangs an der Naht (nur nötig, wenn es ihn gibt; mehrere als Liste)
+  naht_ref          Liniennummer des bisherigen Abgangs an der Naht (nur nötig, wenn es ihn gibt; mehrere als Liste); bei mehreren Nähten
+                    {Bahnhof der Region: Liniennummer}
   spur              "schmal": das Stück ist eine Meterspurstrecke (REGELN 2.12, 4.10); ohne Angabe Normalspur
   knoten            [{"haupt": …, "mitglieder": […]}] – Betriebspunkte in einem gemeinsamen Plan
   optionen_je       {Bahnhof: ["--hauptgleise"]}
@@ -66,15 +67,19 @@ def ohne(ids):
 ohne({n["id"] for n in T["nodes"] if n.get("erweiterung") == STUECK})
 NAHT = K["naht"] if isinstance(K["naht"], dict) else {K["naht"]: K["naht"]}      # Name in der Region -> Name im Stück
 naht = {k: next(n for n in T["nodes"] if n["name"] == k)["id"] for k in NAHT}
-if K.get("naht_ref"):
-    _nr = K["naht_ref"] if isinstance(K["naht_ref"], list) else [K["naht_ref"]]
-    ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") in _nr
-          and any({n["id"], h} == {e["a"], e["b"]} for e in T["edges"] for h in naht.values())})
+NREF = K.get("naht_ref") or {}
+for k, r_ in (NREF.items() if isinstance(NREF, dict) else [(k, NREF) for k in NAHT]):
+    ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") in (r_ if isinstance(r_, list) else [r_])
+          and any({n["id"], naht[k]} == {e["a"], e["b"]} for e in T["edges"])})
 _alt = {w for e in O["elements"] if e.get("erweiterung") == STUECK for w in [(e["type"], e["id"])]}
 O["elements"] = [e for e in O["elements"] if (e["type"], e["id"]) not in _alt]
 
 # ---- OSM-Daten: neue Elemente anhängen, dann alles auf den neuen Bezugspunkt umrechnen
 _da = {(e["type"], e["id"]) for e in O["elements"]}
+# ein Gleis, das der Rand des bisherigen Perimeters abschnitt (künstlicher Randknoten < 0), geht im neuen Stück weiter: ganze Fassung nehmen
+_ganz = {e["id"]: e for e in lies(os.path.join(TMP, "region.json"))["elements"] if e["type"] == "way" and min(e["nodes"]) > 0}
+O["elements"] = [dict(_ganz[e["id"]], **({"erweiterung": e["erweiterung"]} if "erweiterung" in e else {}))
+                 if e["type"] == "way" and min(e["nodes"]) < 0 and e["id"] in _ganz else e for e in O["elements"]]
 O["elements"] += [dict(e, erweiterung=STUECK) for e in lies(os.path.join(TMP, "region.json"))["elements"] if (e["type"], e["id"]) not in _da]
 _anw = {e["id"]: e["tags"]["anschluss"] for e in lies(os.path.join(TMP, "region.json"))["elements"] if e["type"] == "node" and e.get("tags", {}).get("anschluss")}
 for e in O["elements"]:          # Kennzeichen von region_vorbereiten.py auch an Knoten, die schon in der Region lagen (REGELN 4.7)
@@ -118,6 +123,8 @@ for n in innen:
     if n["kind"] != "station" or b in REPO: continue
     liste.append(b); KR["bahnhoefe"][b] = K.get("optionen_je", {}).get(n["name"], [])
     for f in (f"{b}.json", f"{b}_fern.json"): shutil.copy(os.path.join(TMP, f), WS)
+    # Gleisenden, die auch in den Schweiz-Daten welche sind (region_vorbereiten): Stumpen, kein Datenrand (Payerne Gl. 55, 27.12.2026)
+    if BP[b].get("gleisenden"): schreib(dict(lies(os.path.join(WS, f"{b}_fern.json")), _gleisenden=BP[b]["gleisenden"]), os.path.join(WS, f"{b}_fern.json"))
     ov = os.path.join(EF[:-5], f"{b}_override.json")
     if os.path.exists(ov): shutil.copy(ov, WS)
     # Meterspur neben oder unter dem Bahnhof (REGELN 2.12, Daniel 25.12.2026): «meterspur» {Name: Ziel oder {"links", "rechts"}} –
@@ -125,10 +132,10 @@ for n in innen:
     if n["name"] in K.get("meterspur", {}):
         la_, lo_ = BP[b]["lat"], BP[b]["lon"]; kx_ = 111320 * math.cos(math.radians(la_))
         ms_ = [e for e in METER if any(math.hypot((p_["lat"] - la_) * 110540, (p_["lon"] - lo_) * kx_) < 700 for p_ in e.get("geometry", []) if p_)]
-        schreib({"elements": ms_}, os.path.join(WS, f"{b}_meter.json"))
-        o_ = lies(os.path.join(WS, f"{b}_override.json")) if os.path.exists(os.path.join(WS, f"{b}_override.json")) else {}
-        o_.update(meterspur=f"{b}_meter.json", meterspur_cfg={"ziel": K["meterspur"][n["name"]]})
-        schreib(o_, os.path.join(WS, f"{b}_override.json"), indent=1)
+        # Enden, an denen die Strecke ausserhalb des Ausschnitts weiterläuft: Abgang mit Ziel statt Prellbock (Yverdon, 27.12.2026)
+        ids_ = {e["id"] for e in ms_}; kn_ = {n_ for e in METER if e["id"] not in ids_ for n_ in e.get("nodes", [])}
+        wt_ = sorted({e["nodes"][k_] for e in ms_ if e.get("nodes") for k_ in (0, -1)} & kn_)
+        schreib({"elements": ms_, "ziel": K["meterspur"][n["name"]], **({"weiter": wt_} if wt_ else {})}, os.path.join(WS, f"{b}_meter.json"))
 KR.setdefault("erweiterung", {})[STUECK] = liste
 # Umkreis über 900 m (radius_je, REGELN 3.2): alle Weichen darin gehören in den Bahnhofplan (Rupperswil: Spurwechsel hinter der Überwerfung, dort
 # laufen 640 und 641 als Doppelspur weiter); region_olten_lauf.py gibt den Wert als SPUR_WEICHEN_M weiter

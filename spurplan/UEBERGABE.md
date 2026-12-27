@@ -345,13 +345,24 @@ Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der 
 - Olten bis Rupperswil und über Suhr bis Lenzburg (`werkstatt/olten/erweiterung_lenzburg.json`), Killwangen bis Wildegg, Brugg, Othmarsingen, Hendschiken. Naht: 640 Rupperswil – Wildegg, 650 Lenzburg – Gexi.
 - Regeln: REGELN 1.4, 1.13, 1.20, 2.4, 2.5, 2.12, 3.2, 3.6, 4.5, 4.7, 4.10, 4.15 (Kennzeichen RG4).
 - Betriebspunkte ohne OSM-Knoten: Gexi; «Brugg Süd» und «Brugg West» sind beschreibende Namen von Claude, keine SBB-Namen (REGELN 3.4).
-- Suhr zeichnet die WSB wie Oensingen und Niederbipp (REGELN 2.12); der Override-Eintrag dafür steht in sperren_basis.
+- Suhr zeichnet die WSB wie Oensingen und Niederbipp (REGELN 2.12, Daniel 27.12. 11:44 «Ja, wie in Oensingen»); seit der Erweiterung Neuchâtel braucht es dafür keinen Override-Schlüssel mehr.
 - Falle: Abgänge am Planrand brauchen den Knoten nach aussen (`aus`), sonst findet verkettung.py den Nachbarn nicht oder den falschen (Langacher stand quer). topologie.json nach jedem vollen Lauf lesen: HT8b zeigt fehlende Weichen, die im Bild kaum auffallen.
 - Reste: IDEEN_REVIEW «Reste aus RG4».
 
-### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29, Freigabe 27.12. 10:06)
+### 27.12.2026 – Regionalplan Neuchâtel: Kallnach–Lyss–Busswil und Payerne–Yverdon (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12)
+Eingaben: `werkstatt/ne/erweiterung_lyss.json` und `erweiterung_broye.json` (mit `aeste`) über `region_erweitern.py`. Neue Bahnhöfe Lyss, Busswil, Studen, Aarberg, Payerne,
+Corcelles, Cugy, Estavayer-le-Lac, Cheyres, Yvonand, Yverdon-les-Bains; Anschluss in Brügg, Kallnach, Avenches/Domdidier und Grandson. Beide Ringe schliessen sich.
+Regeln: REGELN 1.6, 1.14, 1.21, 1.27, 2.4, 2.6, 2.12, 3.6, 4.15, HT8b. Keine Ausnahme, kein neuer Override-Schlüssel, keine Handlinie.
+Andere Pläne nebenbei: Knubbel an Pfeilen weg (Hägendorf, Oensingen, Solothurn, Bern), lose Stücke weg (Filisur, Wettingen), Depots Samedan und Montreux ruhiger, Brügg nennt «Bern» statt «Lyss».
+Prüfung lokal gegen main c4f85a5: Inventur 47 → 46. Zwei neue Meldungen sind Fehlalarm: Montreux GE (Abgang der 121 mit Schild), Yverdon HT3/GS (Weichen 930922292
+und 930922268 liegen 10 m auseinander und stehen im Plan als ein gemeinsames Stück vor Gl. 3, wie OSM).
+Falle: Regeln für neue Bahnhöfe änderten zuerst Bern (Ziel «Lyss» weg), Filisur (Prellbock auf der 915), Solothurn (loses Ende an der DKW) und Glion (Depot an der Schiebebühne weg); nur der Vergleich aller Bilder zeigte es. Reste: IDEEN_REVIEW «Erweiterung Neuchâtel».
+
+### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29, Freigabe 27.12. 10:06, Seite v255, main c4f85a5, ergebnisse b19debb)
 - Antwort auf die Frage: ja, der Zeitpunkt war falsch. Abstände wurden früh festgelegt und nach dem Zeichnen nie nachgeprüft. Regeln: REGELN 1.5, 2.10, 2.16.
 - Noch zu eng, weil kein Platz: Prellböcke Aarau (3 px) und Basel (5.8 px); Schrägen Basel, Bern, Solothurn siehe IDEEN_REVIEW.
+- Falle: im ersten Lauf «seite» brach `netz_lage.py` für Neuchâtel auf dem Runner still ab (region_ne.json «ok: false», leeres Log), der Lauf blieb grün und die
+  Seite enthielt einen alten Regionalplan. Neu gestartet lief er durch. Vor dem Veröffentlichen region_ne.json und region_olten.json auf «ok» prüfen.
 - Falle: eine zusätzliche Bedingung in `spurplan_warp` verschiebt auch unbeteiligte Weichen (gleich gute Lösungen kippen), darum «nach» erst nach der Lösung.
 
 ### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 22:27, Seite v254, main e954db5, ergebnisse 7c28d02)

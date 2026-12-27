@@ -168,8 +168,13 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   Portale dazwischen (10–60 m offene Strecke). So in allen Regionen.
 - **Reste aus der Meterspur Biel – Ins (26.12.2026):** (a) Biel Gl. 11: das Tunnelportal liegt in OSM zwischen den beiden Weichen der
   Ausfahrt und wird nicht gezeichnet. (b) Nidau, Brüttelen, Ins Dorf und weitere: Gleisnummern fehlen in SBB- und OSM-Daten, darum «?» (REGELN 1.20).
-- **Reste aus RG2 (25.12.2026):** (a) Wettingen Ost: drei kurze Gleise ohne Anschluss hinter der früheren Drehscheibe (OSM 114515818,
-  114515827, 114515860) stehen als einzelne Stumpen da. (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
+- **Reste aus der Erweiterung Neuchâtel (27.12.2026, Kallnach–Lyss–Busswil und Payerne–Yverdon):** (a) Aarberg: die zwei linken Pfeile und die
+  Verbindung OSM 168913868 liegen in anderer Reihenfolge als in OSM. (b) Brügg, Biel Mett und Madretsch nennen verschiedene Ziele derselben Strecke
+  (Bern/Lyss), weil jeder Plan den näheren Zielort selber wählt. (c) Grandson und Yverdon: die Ränder der zwei Pläne überlappen leicht.
+  (d) Mehrere Gleisnummern fehlen in SBB- und OSM-Daten («?»). (e) Gleise unter 100 m, die in OSM nirgends angeschlossen sind, fallen neu überall weg
+  (REGELN 3.6), auch zwei echte: Davos Platz, Halle (OSM 116881115, 63 m), und Samedan hinter der Drehscheibe (208973097, 80 m). Sie kommen
+  zurück, sobald OSM den Anschluss oder die Drehscheibe als Verbindung zeigt.
+- **Reste aus RG2 (25.12.2026):** (a) erledigt am 27.12. (REGELN 3.6: lose Stücke unter 100 m werden nicht gezeichnet). (b) Killwangen: der Name des Knotenplans ist lang («Killwangen-Spreitenbach ·
   Heitersberglinie Ost · Killwangen West»); die Fortsetzung von Gl. 6 hat in OSM keine Liniennummer und trägt darum ein eigenes Schild «Dietikon».
   (c) erledigt am 25.12. (REGELN 1.4: die Doppelspur ist in Baden eng, der Versatz entfällt).
   (d) Baden Oberstadt: die zwei Nebengleise liegen in OSM noch über dem Tunnel der 710, im Plan enden sie vorher (Meldung OK1, 4 Mal).
