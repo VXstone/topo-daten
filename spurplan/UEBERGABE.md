@@ -341,12 +341,15 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 27.12.2026 – RG4: Pläne Olten und Killwangen bis zur gemeinsamen Naht (Auftrag Daniel 27.12. 10:10, Umfang «Passt so» 11:11, Freigabe 11:12 «Alle neuen Pläne darfst Du veröffentlichen ausser es hat erfundene Gleise und topologische Fehler»)
+### 27.12.2026 – RG4: Pläne Olten und Killwangen bis zur gemeinsamen Naht (Auftrag Daniel 27.12. 10:10, Umfang «Passt so» 11:11, Freigabe 11:12 «Alle neuen Pläne darfst Du veröffentlichen ausser es hat erfundene Gleise und topologische Fehler», Seite v257, main e2aa5711, ergebnisse daae7c9)
 - Olten bis Rupperswil und über Suhr bis Lenzburg (`werkstatt/olten/erweiterung_lenzburg.json`), Killwangen bis Wildegg, Brugg, Othmarsingen, Hendschiken. Naht: 640 Rupperswil – Wildegg, 650 Lenzburg – Gexi.
 - Regeln: REGELN 0.8, 1.4, 1.13, 1.20, 1.27, 2.3, 2.4, 2.5, 2.7, 2.12, 3.2, 3.6, 4.5, 4.7, 4.10, 4.15 (Kennzeichen RG4).
 - Betriebspunkte ohne OSM-Knoten: Gexi; «Brugg Süd» und «Brugg West» sind beschreibende Namen von Claude, keine SBB-Namen (REGELN 3.4).
 - Suhr zeichnet die WSB wie Oensingen und Niederbipp (REGELN 2.12, Daniel 27.12. 11:44 «Ja, wie in Oensingen»); seit der Erweiterung Neuchâtel braucht es dafür keinen Override-Schlüssel mehr.
 - Falle: Abgänge am Planrand brauchen den Knoten nach aussen (`aus`), sonst findet verkettung.py den Nachbarn nicht oder den falschen (Langacher stand quer). topologie.json nach jedem vollen Lauf lesen: HT8b zeigt fehlende Weichen, die im Bild kaum auffallen.
+- Falle: nach jeder neuen Schema-Regel alle 270 Bahnhöfe gegen den Code der veröffentlichten Seite rechnen; so kamen Solothurn (falsche Kreuzung), Däniken und Rothrist (abgenommen) ans Licht.
+- urteil.md meldet 14 «falsch», alle angesehen: Fehlalarme oder wie v256 (Bern DKW 713/182, Planrand 650, Portale Vereina).
+- Der Lauf «seite» braucht jetzt rund 56 Minuten, Zeitlimit darum 90.
 - Reste: IDEEN_REVIEW «Reste aus RG4».
 
 ### 27.12.2026 – Regionalplan Neuchâtel: Kallnach–Lyss–Busswil und Payerne–Yverdon (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12, Seite v256, main 253b53b6, ergebnisse 832844b)
@@ -368,7 +371,7 @@ Falle: Regeln für neue Bahnhöfe änderten zuerst Bern (Ziel «Lyss» weg), Fil
   Seite enthielt einen alten Regionalplan. Neu gestartet lief er durch. Vor dem Veröffentlichen region_ne.json und region_olten.json auf «ok» prüfen.
 - Falle: eine zusätzliche Bedingung in `spurplan_warp` verschiebt auch unbeteiligte Weichen (gleich gute Lösungen kippen), darum «nach» erst nach der Lösung.
 
-### 27.12.2026 – RhB bis Landquart, Chur und Thusis (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12 «Alle neuen Pläne …»)
+### 27.12.2026 – RhB bis Landquart, Chur und Thusis (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12 «Alle neuen Pläne …», Seite v257, main e2aa5711, ergebnisse daae7c9)
 Konfig `regionen/vereina` erweitert: Klosters – Landquart, Filisur – Thusis – Chur, Landquart – Chur (Perimeter REGELN 4.10). SBB-Normalspur in Chur und Landquart fehlt, Arosa und Disentis nur angedeutet.
 Neue Regeln: REGELN 2.1 (Rhäzüns, Untervaz-Trimmis, Rothenbrunnen), 3.6 (Chur), 4.15 (Kette kehrt um, Landquart; Linie 910 in zwei Teilen, Klosters), dazu 1.22, 1.27, 1.30, 3.4. 155 Bahnhöfe der anderen Regionen rechnen gleich.
 Lagesuche zählt Kreuzungen ohne Grund (REGELN 4.15): bei −75° kreuzte in Sagliains ein Nebengleis zwei andere. Die Suche der Region dauert rund 20 von erlaubten 25 Minuten, die Startlage in `veroeffentlicht.json` ist nachgeführt.
