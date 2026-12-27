@@ -4172,7 +4172,7 @@ for sg in diag:
         # vom entfernteren Gleis durch (nicht in der Weichenstrasse eines Abstellfelds, Giesshübel)
         _v = next(x for x in diag if succ.get(x["id"]) is best)
         _anf = lambda x: next((_anf(y) for y in diag if succ.get(y["id"]) is x), x)
-        if _HAND_KN or sg["pax"] or _v["pax"] or best["tags"].get("service") == "yard" or n in cand or abs(_anf(sg)["s0"] - _anf(_v)["s0"]) > 5 or abs(dlane(_anf(sg)["nodes"][0], n)) <= abs(dlane(_anf(_v)["nodes"][0], n)): continue
+        if _HAND_KN or sg["pax"] or _v["pax"] or best["tags"].get("service") == "yard" or n in cand or abs(_anf(sg)["s0"] - _anf(_v)["s0"]) > 5 or abs(dlane(_anf(sg)["nodes"][0], n)) <= max(12, abs(dlane(_anf(_v)["nodes"][0], n))): continue      # erst ab rund drei Gleisabständen, darunter treffen sich die beiden (Solothurn)
         del succ[_v["id"]]
     succ[sg["id"]] = best; has_pred.add(best["id"])
 # REGELN 2.4 (T0 Kreuzungen, 24.12.2026, Giesshübel 1263316996): an einer DKW aus vier Schrägen zur selben Seite laufen beide Linien
@@ -4422,10 +4422,10 @@ for g in groups:
 ANLAUF = {}
 def _in_die_schraege():
     """REGELN 2.3 (RG4, 27.12.2026, Wildegg): mündet eine Nebengleis-Schräge mitten in eine längere, die vom Nachbargleis aus gleich steil und
-    gleichzeitig beginnt, treffen sich die beiden nie. Das nähere Gleis läuft auf seiner Ebene bis an die Schräge, die Weiche liegt dort."""
+    gleichzeitig beginnt, treffen sich die beiden nie. Liegt ein Gleis dazwischen (Solothurn), bleibt es dabei. Das nähere Gleis läuft auf seiner Ebene bis an die Schräge, die Weiche liegt dort."""
     tn_ = math.tan(math.radians(CFG["sw_angle"]))
     for g in groups:
-        if len(g) < 2 or "anchors" in g[0] or any(x["pax"] for x in g): continue
+        if len(g) < 2 or "anchors" in g[0] or any(x["pax"] or x["tags"].get("service") == "yard" for x in g): continue      # nicht im Abstellfeld (Cornaux, Giesshübel)
         la, lb = home[g[0]["nodes"][0]], home[g[-1]["nodes"][-1]]; x0_ = Xm(g[0]["diag"][0])
         if abs(la - lb) < 2: continue
         for x in g[1:]:
@@ -4434,7 +4434,7 @@ def _in_die_schraege():
             for h in groups:
                 if h is g or h[-1]["nodes"][-1] != n or h[0]["cut0"] or any(y["pax"] for y in h): continue
                 l_ = home[h[0]["nodes"][0]]
-                if abs(h[0]["s0"] - g[0]["s0"]) > 5 or not min(la, lb) < l_ < max(la, lb) or (l_ - home[n]) * (la - home[n]) <= 0: continue
+                if abs(h[0]["s0"] - g[0]["s0"]) > 5 or abs(l_ - la) > 1.01 or not min(la, lb) < l_ < max(la, lb) or (l_ - home[n]) * (la - home[n]) <= 0: continue
                 xn_ = x0_ + abs(LY(home[n]) - LY(la)) / tn_ + CFG["sw_radius"]
                 if Xm(h[0]["s0"]) + abs(LY(l_) - LY(home[n])) / tn_ + 2 * CFG["sw_radius"] + 12 <= xn_: continue          # Platz für die eigene Schräge
                 for y in h: home[y["nodes"][-1]] = l_
@@ -4908,6 +4908,7 @@ for w_ in [n_ for n_ in diag_dir if n_ in xs_over and n_ in SD]:
         if (xm_ - xw_) * r_ >= 0: continue
         fl_ = [Xm(SD[q_][0]) for x in segs if x is not o and m_ in (x["nodes"][0], x["nodes"][-1]) for q_ in (x["nodes"][0], x["nodes"][-1]) if q_ != m_ and (SD[q_][0] - SD[m_][0]) * r_ > 0]
         soll_ = xw_ + r_ * CFG["sw_radius"]
+        if abs(soll_ - xm_) < 10: continue             # so wenig deckt die Ausrundung; verschoben stünde das Gleis über die Schräge vor (Däniken)
         if any((f_ - soll_) * r_ < 20 for f_ in fl_): continue             # nicht über die übernächste hinaus
         xs_over[m_] = Xm_inv(soll_); print(f"REGELN 2.1 Weiche {m_} rückt {abs(soll_ - xm_):.0f} px nach (hinter {w_} auf der Schräge)")
 STUMPEN_DIAG = set()
