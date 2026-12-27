@@ -341,14 +341,15 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
-### 27.12.2026 – Regionalplan Neuchâtel: Kallnach–Lyss–Busswil und Payerne–Yverdon (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12)
+### 27.12.2026 – Regionalplan Neuchâtel: Kallnach–Lyss–Busswil und Payerne–Yverdon (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12, Seite v256, main 253b53b6, ergebnisse 832844b)
 Eingaben: `werkstatt/ne/erweiterung_lyss.json` und `erweiterung_broye.json` (mit `aeste`) über `region_erweitern.py`. Neue Bahnhöfe Lyss, Busswil, Studen, Aarberg, Payerne,
 Corcelles, Cugy, Estavayer-le-Lac, Cheyres, Yvonand, Yverdon-les-Bains; Anschluss in Brügg, Kallnach, Avenches/Domdidier und Grandson. Beide Ringe schliessen sich.
 Regeln: REGELN 1.6, 1.14, 1.21, 1.27, 2.4, 2.6, 2.12, 3.6, 4.15, HT8b. Keine Ausnahme, kein neuer Override-Schlüssel, keine Handlinie.
 Andere Pläne nebenbei: Knubbel an Pfeilen weg (Hägendorf, Oensingen, Solothurn, Bern), lose Stücke weg (Filisur, Wettingen), Depots Samedan und Montreux ruhiger, Brügg nennt «Bern» statt «Lyss».
 Prüfung lokal gegen main c4f85a5: Inventur 47 → 46. Zwei neue Meldungen sind Fehlalarm: Montreux GE (Abgang der 121 mit Schild), Yverdon HT3/GS (Weichen 930922292
 und 930922268 liegen 10 m auseinander und stehen im Plan als ein gemeinsames Stück vor Gl. 3, wie OSM; OSM führt dort die Ways 79760629 und 1190923020 zwischen denselben zwei Knoten).
-Falle: `netz_lage.py` für Neuchâtel stürzte im Workflow «seite» viermal ohne Log ab, immer auf Rechnern mit AMD EPYC 9V74; zwei Testläufe dort liefen durch, Ursache offen.
+Falle: `netz_lage.py` für Neuchâtel stürzte im Workflow «seite» dreimal ohne Log ab, immer auf Rechnern mit AMD EPYC 9V74. Stelle seit Lauf 253b53b6 bekannt: Segmentation fault
+in `numpy.linalg.lstsq`, aufgerufen über `scipy.optimize.lsq_linear` in `lage_auto.py` (`solve`), nur zeitweise auf diesem Rechnertyp. Der zweite Versuch lief durch; warum numpy dort abstürzt, ist offen.
 `region_olten_lauf.py` holt einen Abbruch durch ein Signal jetzt einmal nach, schreibt die Aufrufstelle ins Log und macht den Lauf rot, wenn der Regionalplan fehlt.
 Falle: Regeln für neue Bahnhöfe änderten zuerst Bern (Ziel «Lyss» weg), Filisur (Prellbock auf der 915), Solothurn (loses Ende an der DKW) und Glion (Depot an der Schiebebühne weg); nur der Vergleich aller Bilder zeigte es. Reste: IDEEN_REVIEW «Erweiterung Neuchâtel».
 
