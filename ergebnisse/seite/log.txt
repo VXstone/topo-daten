@@ -67,8 +67,7 @@ Topologie-Inventur: offen 47 (Kreuzungen 23, Gleis auf Gleis 4, Weichen-Orte 0, 
 index.html 4243 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
-region_vereina               veröffentlicht                      7 Stellen  falsch: 3 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G1? 0→2, G2 2→7, G4 0→1, G6 0→1, GG 4→9, GS 1→4, T7 0→1, W53 2→9, W55 8→9 (Wunsch-Summe +53)
+wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  W56 2→1 (Wunsch-Summe -3)
@@ -78,8 +77,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  sch
 kerzers                      bestätigt 2026-11-07                2 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-vereina__klosters_platz      veröffentlicht                      9 Stellen  gleichwertig  
-vereina__sagliains           veröffentlicht                      2 Stellen  gleichwertig  
-Regression: 31 Pläne, 10 geändert {'falsch': 1, 'vermutlich besser': 3, 'gleichwertig': 5, 'schlechter?': 1}
+Regression: 31 Pläne, 8 geändert {'gleichwertig': 4, 'vermutlich besser': 3, 'schlechter?': 1}
 Ausnahmen: 787 Einträge, 126 Orte: {'Ortswissen': 160, 'Geometrie': 177, 'Schalter': 325, 'Typvorlage': 125} | ohne Grund: 6
 Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340
