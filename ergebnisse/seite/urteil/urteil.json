@@ -1,0 +1,146 @@
+{
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 4 (SP1 region, SP1 region_ne, SP3 olten, SP3 region)",
+ "seit": "daae7c9",
+ "geeicht": [
+  "GE",
+  "GGk",
+  "GGv",
+  "GS",
+  "HT7",
+  "HT8a",
+  "HT8b",
+  "HT8c",
+  "HT8d",
+  "Pin"
+ ],
+ "ungeeicht": [
+  "GG",
+  "HT1",
+  "HT2",
+  "HT3",
+  "HT4",
+  "HT5",
+  "HT6",
+  "HT9"
+ ],
+ "je_plan": {
+  "basel": {
+   "offen": 25,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "bern": {
+   "offen": 9,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "mob__montreux": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region_killwangen": {
+   "offen": 6,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "region_vereina": {
+   "offen": 5,
+   "ungeeicht": 6,
+   "falsch": 0
+  },
+  "region_ne": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 1
+  },
+  "region": {
+   "offen": 1,
+   "ungeeicht": 1,
+   "falsch": 0
+  }
+ },
+ "abgenommen": {},
+ "plan_geaendert": {
+  "region_ne": true,
+  "aarau": false,
+  "basel": false,
+  "bern": false,
+  "ins": false,
+  "kerzers": false,
+  "konolfingen": false,
+  "mob__chamby": false,
+  "mob__montbovon": false,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
+  "murten": false,
+  "neuchatel": false,
+  "olten": false,
+  "olten_hammer": false,
+  "region": true,
+  "region_killwangen": false,
+  "region_mob": false,
+  "region_szu": false,
+  "region_vereina": false,
+  "rothrist": false,
+  "solothurn": false,
+  "szu__zurich_giesshubel": false,
+  "thun": false,
+  "vereina__klosters_platz": false,
+  "vereina__sagliains": false,
+  "zofingen": false
+ },
+ "messlatte": [],
+ "neu_falsch": [
+  {
+   "schluessel": "region_ne:GS:3162:-3092",
+   "plan": "region_ne",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
+   "x": 3162.1,
+   "y": -3091.6,
+   "bahnhof": "biel_bienne"
+  }
+ ],
+ "neu_gemessen": [],
+ "neu_ungeeicht": [],
+ "neu_pins": [],
+ "behoben": [
+  {
+   "schluessel": "region_ne:HT3:3181:-3200",
+   "plan": "region_ne",
+   "regel": "HT3",
+   "art": "Fahrwege wie OSM",
+   "text": "Gleis an falscher Weiche: Way 146658734 hängt im Plan an Weiche 1603626258, in OSM an 308685797",
+   "x": 3180.6,
+   "y": -3200.5,
+   "bahnhof": null
+  }
+ ],
+ "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "region",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_ne",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "olten",
+   "text": "Handlinien gezeichnet 97→98"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "region",
+   "text": "Handlinien gezeichnet 101→105"
+  }
+ ],
+ "sp_freigegeben": [],
+ "tests_nicht_bestanden": []
+}
