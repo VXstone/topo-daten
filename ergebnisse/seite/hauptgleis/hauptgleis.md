@@ -499,6 +499,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **mob__zweisimmen** HT1: 0 → 1
   - 459.3/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
 - **solothurn** HT1: 2 → 3
-  - 1067.2/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
-  - 1071.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
-  - 1157.9/184.4: OSM-Weiche 630418379 ohne Abzweig im Plan
+  - 1038.3/232.4: OSM-Weiche 630418303 ohne Abzweig im Plan
+  - 1042.5/184.4: OSM-Weiche 1599161050 ohne Abzweig im Plan
+  - 1128.9/184.4: OSM-Weiche 630418379 ohne Abzweig im Plan

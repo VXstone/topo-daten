@@ -1,16 +1,14 @@
-31 Pläne, 18 geändert: 5 falsch, 5 vermutlich besser, 4 gleichwertig, 1 Fehler? Topologie, 2 schlechter?, 1 Topologie offen
+31 Pläne, 16 geändert: 5 falsch, 5 vermutlich besser, 4 gleichwertig, 1 schlechter?, 1 Topologie offen
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
-| region_ne | Region | veröffentlicht | 69 | falsch: 1 neue Topologie-Zeile(n) | Zahlen: vermutlich besser; G2 57→58, G6 7→6, G7 1→0, GS 2→1 | GS 1 · **GG 9 (Basis 2)** · **GQ 4 (Basis 1)** · **GP 2 (Basis 0)** · **GW 7 (Basis 0)** | 0 | 2026-12-27T18:15 |
-| region | Region | veröffentlicht | 57 | falsch: 1 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G2 32→39, GG 15→16, GS 1→2, T7 17→15, W53 16→17 (Wunsch-Summe -10) | GS 2 · GG 16 · **GP 4 (Basis 3)** · GW 1 · **GT 11 (Basis 6)** | 0 | 2026-12-27T18:15 |
+| region_ne | Region | veröffentlicht | 69 | falsch: 1 neue Topologie-Zeile(n) | Zahlen: vermutlich besser; G2 57→58, G6 7→6, G7 1→0, GS 2→1 | GS 1 · **GG 9 (Basis 2)** · **GQ 4 (Basis 1)** · **GP 2 (Basis 0)** · **GW 7 (Basis 0)** | 0 | 2026-12-27T20:47 |
+| region | Region | veröffentlicht | 52 | falsch: 1 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G2 32→38, GS 1→2, T7 17→15, W53 16→18 (Wunsch-Summe -4) | GS 2 · GG 15 · **GP 4 (Basis 3)** · GW 1 · **GT 11 (Basis 6)** | 0 | 2026-12-27T20:47 |
 | region_vereina | Region | veröffentlicht | 33 | falsch: 3 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G1? 2→7, G2 6→23, G4 0→1, G6 1→2, GE 0→2, GG 9→16, GP 0→5, GQ 0→2, GS 4→6, GW 0→2, T7 1→4, W53 9→19, W55 9→7 (Wunsch-Summe +78) | **GS 6 (Basis 1)** · **GG 16 (Basis 5)** · GQ 2 · **GP 5 (Basis 0)** · **GW 2 (Basis 0)** · **GT 3 (Basis 2)** · GE 2 | 0 | 2026-12-27T18:48 |
 | region_killwangen | Region | veröffentlicht | 15 | falsch: 6 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G1? 0→1, G2 7→14, GG 18→36, GP 1→5, GQ 0→2, GS 3→5, GW 1→2, W53 7→10, W55 5→6 (Wunsch-Summe +21) | **GS 5 (Basis 0)** · **GG 36 (Basis 0)** · **GQ 2 (Basis 0)** · **GP 5 (Basis 0)** · **GW 2 (Basis 0)** · **GT 4 (Basis 0)** · **GE 1 (Basis 0)** | 0 | 2026-12-27T18:48 |
 | bern | Grosse Knoten | veröffentlicht | 2 | falsch: 3 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; GS 12→13 | GS 10 · **GG 32 (Basis 25)** · GQ 1 · GP 5 · GW 1 · GT 1 · GE 1 | **HT1 10 (Basis 0)** · **HT2 5 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 10 (Basis 0)** | 2026-12-27T18:15 |
-| solothurn | Olten 5 · Olten – Solothurn | veröffentlicht | 13 | Fehler? Topologie | G2 3→5, G6 1→0, GS 0→1 | GS 1 · GG 3 | **HT1 3 (Basis 2)** | 2026-12-27T18:15 |
 | mob__montreux | MOB · Bahnhöfe | veröffentlicht | 15 | Topologie offen: 1 | Zahlen: gleichwertig | GG 2 · **GE 1 (Basis 0)** | 0 | 2026-12-27T18:48 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 6 | schlechter? | T7 1→2 (Wunsch-Summe +8) | GQ 1 | **HT5 2 (Basis 0)** | 2026-12-27T18:15 |
-| szu__zurich_giesshubel | SZU · Bahnhöfe | veröffentlicht | 1 | schlechter? | G2 5→6 | GG 6 · GQ 5 · GT 1 | HT5 2 | 2026-12-27T18:48 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 9 | gleichwertig |  | GG 1 | HT1 1 | 2026-12-27T18:15 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 2 | gleichwertig |  | GG 2 | – | 2026-12-27T18:15 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-08 | 2 | gleichwertig |  | GG 1 · GT 1 | 0 | 2026-12-27T18:15 |
