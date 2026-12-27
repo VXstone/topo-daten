@@ -6003,7 +6003,11 @@ if ARGS.hauptgleise and RU.get("r38", True):
         if len(an_) != 1 or n_ not in (an_[0]["nodes"][0], an_[0]["nodes"][-1]) or passenger(an_[0]["tags"]) or not inside(n_): continue
         s_ = SD[n_][0] - np.mean([SD[q][0] for q in an_[0]["nodes"] if q != n_ and q in SD])
         fort_ = [SD[q][0] - SD[n_][0] for sg in _weg35 if n_ in (sg["nodes"][0], sg["nodes"][-1]) for q in sg["nodes"] if q != n_ and q in SD]
-        if fort_ and np.mean(fort_) * s_ > 0: _done38.add(n_); CONT38[n_] = 1 if s_ > 0 else -1
+        # nicht, wenn auf derselben Ebene ein Hauptgleis liegt oder in Pfeilrichtung gleich beginnt: der Pfeil läge darauf (Brugg, Verbindung Gl. 5 – 4)
+        voraus_ = sorted((SD[n_][0], SD[n_][0] + math.copysign(100, s_)))
+        auf_ = any(sg["pax"] and n_ not in sg["nodes"] and sg["s0"] <= voraus_[1] and sg["s1"] >= voraus_[0]
+                   and all(q in home and abs(ypos(q) - ypos(n_)) < 2 for q in (sg["nodes"][0], sg["nodes"][-1])) for sg in segs)
+        if fort_ and np.mean(fort_) * s_ > 0 and not auf_: _done38.add(n_); CONT38[n_] = 1 if s_ > 0 else -1
     for e in D:
         if e["type"] != "way" or e["tags"].get("railway") != "rail" or e["id"] in ways: continue
         if e["tags"].get("gauge", "1435") != "1435": continue
