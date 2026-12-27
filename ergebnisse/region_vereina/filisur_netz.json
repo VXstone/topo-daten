@@ -379,23 +379,6 @@
 },
 {
 "id": 18,
-"way": 257592662,
-"knoten": [
-6476493163,
-2181854990
-],
-"ebene": 5,
-"y": 110.0,
-"pax": false,
-"service": "yard",
-"usage": null,
-"ref": null,
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 19,
 "way": 324022464,
 "knoten": [
 247791182,
@@ -424,7 +407,7 @@
 "stillgelegt": false
 },
 {
-"id": 20,
+"id": 19,
 "way": 324022467,
 "knoten": [
 2181854978,
@@ -442,7 +425,7 @@
 "stillgelegt": false
 },
 {
-"id": 21,
+"id": 20,
 "way": 324022469,
 "knoten": [
 11653007744,
@@ -485,7 +468,7 @@
 "stillgelegt": false
 },
 {
-"id": 22,
+"id": 21,
 "way": 324022474,
 "knoten": [
 245552712,
@@ -504,7 +487,7 @@
 "stillgelegt": false
 },
 {
-"id": 23,
+"id": 22,
 "way": 324022478,
 "knoten": [
 2181854799,
@@ -537,7 +520,7 @@
 "stillgelegt": false
 },
 {
-"id": 24,
+"id": 23,
 "way": 497912152,
 "knoten": [
 2181855070,
@@ -557,7 +540,7 @@
 "stillgelegt": false
 },
 {
-"id": 25,
+"id": 24,
 "way": 683762604,
 "knoten": [
 446725341,
@@ -575,24 +558,7 @@
 "stillgelegt": false
 },
 {
-"id": 26,
-"way": 690318951,
-"knoten": [
-2181854986,
-6476493163
-],
-"ebene": 5,
-"y": 110.0,
-"pax": false,
-"service": "yard",
-"usage": null,
-"ref": null,
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 27,
+"id": 25,
 "way": 759662102,
 "knoten": [
 2181854971,
@@ -609,7 +575,7 @@
 "stillgelegt": false
 },
 {
-"id": 28,
+"id": 26,
 "way": 827835149,
 "knoten": [
 247791184,
@@ -630,24 +596,7 @@
 "stillgelegt": false
 },
 {
-"id": 29,
-"way": 831657953,
-"knoten": [
-2181854990,
-2181854992
-],
-"ebene": 5,
-"y": 110.0,
-"pax": false,
-"service": "yard",
-"usage": null,
-"ref": null,
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 30,
+"id": 27,
 "way": 992649389,
 "knoten": [
 9171254924,
@@ -664,7 +613,7 @@
 "stillgelegt": false
 },
 {
-"id": 31,
+"id": 28,
 "way": 992649390,
 "knoten": [
 9171254925,
@@ -681,7 +630,7 @@
 "stillgelegt": false
 },
 {
-"id": 32,
+"id": 29,
 "way": 1350666076,
 "knoten": [
 10048996470,
@@ -701,7 +650,7 @@
 "stillgelegt": false
 },
 {
-"id": 33,
+"id": 30,
 "way": 1525067413,
 "knoten": [
 2181854963,
@@ -1186,7 +1135,7 @@
 "2181854992": {
 "lat": 46.6752508,
 "lon": 9.6805898,
-"x": 313.6,
+"x": 314.1,
 "y": 110.0,
 "typ": null
 },
@@ -1364,20 +1313,6 @@
 "x": 486.6,
 "y": null,
 "typ": "milestone"
-},
-"6476493163": {
-"lat": 46.6752503,
-"lon": 9.6803158,
-"x": 310.9,
-"y": 110.0,
-"typ": null
-},
-"2181854990": {
-"lat": 46.6752508,
-"lon": 9.6803853,
-"x": 311.6,
-"y": 110.0,
-"typ": null
 },
 "291890346": {
 "lat": 46.6747253,
@@ -1832,13 +1767,6 @@
 "lon": 9.6849201,
 "x": 592.5,
 "y": null,
-"typ": null
-},
-"2181854986": {
-"lat": 46.6752478,
-"lon": 9.6800299,
-"x": 314.2,
-"y": 110.0,
 "typ": null
 },
 "12869830440": {

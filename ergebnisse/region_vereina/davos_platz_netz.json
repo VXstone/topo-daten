@@ -2,7 +2,7 @@
 "bahnhof": "davos_platz",
 "titel": "Davos Platz",
 "W": 893.1,
-"H": 387.8,
+"H": 374.6,
 "gleise": [
 {
 "id": 0,
@@ -20,7 +20,7 @@
 9171852116,
 11656391335
 ],
-"ebene": 7,
+"ebene": 6,
 "y": 147.2,
 "pax": true,
 "service": null,
@@ -37,7 +37,7 @@
 1205591721,
 1316583603
 ],
-"ebene": 7,
+"ebene": 6,
 "y": 147.2,
 "pax": true,
 "service": null,
@@ -79,7 +79,7 @@
 9623728050,
 1316583665
 ],
-"ebene": 2,
+"ebene": 1,
 "y": 256.4,
 "pax": false,
 "service": "yard",
@@ -145,7 +145,7 @@
 1316583604
 ],
 "ebene": 0,
-"y": 282.8,
+"y": 269.6,
 "pax": false,
 "service": "yard",
 "usage": null,
@@ -162,7 +162,7 @@
 11654974345,
 9623728051
 ],
-"ebene": 3,
+"ebene": 2,
 "y": 243.2,
 "pax": false,
 "service": "yard",
@@ -174,26 +174,6 @@
 },
 {
 "id": 8,
-"way": 116881115,
-"knoten": [
-1316583583,
-9171888978,
-9171888977,
-1316583595,
-1316583606
-],
-"ebene": 1,
-"y": 269.6,
-"pax": false,
-"service": "yard",
-"usage": null,
-"ref": null,
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 9,
 "way": 116881116,
 "knoten": [
 1316583648,
@@ -207,7 +187,7 @@
 1316583665
 ],
 "ebene": 0,
-"y": 282.8,
+"y": 269.6,
 "pax": false,
 "service": "yard",
 "usage": null,
@@ -217,7 +197,7 @@
 "stillgelegt": false
 },
 {
-"id": 10,
+"id": 9,
 "way": 116881121,
 "knoten": [
 1316583503,
@@ -230,7 +210,7 @@
 11654974344,
 1316583617
 ],
-"ebene": 9,
+"ebene": 8,
 "y": 110.0,
 "pax": false,
 "service": "yard",
@@ -241,7 +221,7 @@
 "stillgelegt": false
 },
 {
-"id": 11,
+"id": 10,
 "way": 116881122,
 "knoten": [
 1316583627,
@@ -250,7 +230,7 @@
 1316583648
 ],
 "ebene": 0,
-"y": 282.8,
+"y": 269.6,
 "pax": false,
 "service": "yard",
 "usage": null,
@@ -260,7 +240,7 @@
 "stillgelegt": false
 },
 {
-"id": 12,
+"id": 11,
 "way": 116881123,
 "knoten": [
 1316583498,
@@ -268,7 +248,7 @@
 9171812037,
 1205591692
 ],
-"ebene": 6,
+"ebene": 5,
 "y": 171.2,
 "pax": false,
 "service": "yard",
@@ -279,13 +259,30 @@
 "stillgelegt": false
 },
 {
-"id": 13,
+"id": 12,
 "way": 116881124,
 "knoten": [
 1316583603,
 1316583643
 ],
-"ebene": 7,
+"ebene": 6,
+"y": 147.2,
+"pax": true,
+"service": null,
+"usage": "branch",
+"ref": "915",
+"gleis": null,
+"spur": "1000",
+"stillgelegt": false
+},
+{
+"id": 13,
+"way": 116881124,
+"knoten": [
+1316583643,
+1316583660
+],
+"ebene": 6,
 "y": 147.2,
 "pax": true,
 "service": null,
@@ -297,23 +294,6 @@
 },
 {
 "id": 14,
-"way": 116881124,
-"knoten": [
-1316583643,
-1316583660
-],
-"ebene": 7,
-"y": 147.2,
-"pax": true,
-"service": null,
-"usage": "branch",
-"ref": "915",
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 15,
 "way": 116881126,
 "knoten": [
 1205591692,
@@ -330,7 +310,7 @@
 "stillgelegt": false
 },
 {
-"id": 16,
+"id": 15,
 "way": 116881126,
 "knoten": [
 1316583646,
@@ -347,13 +327,30 @@
 "stillgelegt": false
 },
 {
-"id": 17,
+"id": 16,
 "way": 116881130,
 "knoten": [
 1316583617,
 1316583631
 ],
-"ebene": 8,
+"ebene": 7,
+"y": 123.2,
+"pax": false,
+"service": "yard",
+"usage": null,
+"ref": null,
+"gleis": null,
+"spur": "1000",
+"stillgelegt": false
+},
+{
+"id": 17,
+"way": 116881130,
+"knoten": [
+1316583565,
+1316583617
+],
+"ebene": 7,
 "y": 123.2,
 "pax": false,
 "service": "yard",
@@ -367,10 +364,10 @@
 "id": 18,
 "way": 116881130,
 "knoten": [
-1316583565,
-1316583617
+1316583500,
+1316583565
 ],
-"ebene": 8,
+"ebene": 7,
 "y": 123.2,
 "pax": false,
 "service": "yard",
@@ -382,23 +379,6 @@
 },
 {
 "id": 19,
-"way": 116881130,
-"knoten": [
-1316583500,
-1316583565
-],
-"ebene": 8,
-"y": 123.2,
-"pax": false,
-"service": "yard",
-"usage": null,
-"ref": null,
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 20,
 "way": 116881131,
 "knoten": [
 1316583570,
@@ -409,7 +389,7 @@
 11654976790,
 1316583646
 ],
-"ebene": 5,
+"ebene": 4,
 "y": 195.2,
 "pax": false,
 "service": "yard",
@@ -420,13 +400,13 @@
 "stillgelegt": false
 },
 {
-"id": 21,
+"id": 20,
 "way": 258744615,
 "knoten": [
 1316583568,
 1316583652
 ],
-"ebene": 4,
+"ebene": 3,
 "y": 219.2,
 "pax": false,
 "service": "yard",
@@ -437,7 +417,7 @@
 "stillgelegt": false
 },
 {
-"id": 22,
+"id": 21,
 "way": 258744616,
 "knoten": [
 1316583652,
@@ -457,7 +437,7 @@
 "stillgelegt": false
 },
 {
-"id": 23,
+"id": 22,
 "way": 258744616,
 "knoten": [
 1316583659,
@@ -472,7 +452,7 @@
 11654974353,
 1316583676
 ],
-"ebene": 3,
+"ebene": 2,
 "y": 243.2,
 "pax": false,
 "service": "siding",
@@ -483,7 +463,7 @@
 "stillgelegt": false
 },
 {
-"id": 24,
+"id": 23,
 "way": 258744616,
 "knoten": [
 1316583676,
@@ -503,7 +483,7 @@
 "stillgelegt": false
 },
 {
-"id": 25,
+"id": 24,
 "way": 712452966,
 "knoten": [
 10311559903,
@@ -515,7 +495,7 @@
 11654974346,
 265783666
 ],
-"ebene": 7,
+"ebene": 6,
 "y": 147.2,
 "pax": true,
 "service": null,
@@ -526,7 +506,7 @@
 "stillgelegt": false
 },
 {
-"id": 26,
+"id": 25,
 "way": 712452967,
 "knoten": [
 1316583651,
@@ -535,7 +515,7 @@
 9171858817,
 265783667
 ],
-"ebene": 6,
+"ebene": 5,
 "y": 171.2,
 "pax": true,
 "service": "siding",
@@ -546,7 +526,7 @@
 "stillgelegt": false
 },
 {
-"id": 27,
+"id": 26,
 "way": 712452968,
 "knoten": [
 1316583652,
@@ -562,7 +542,7 @@
 9171856244,
 1316583687
 ],
-"ebene": 4,
+"ebene": 3,
 "y": 219.2,
 "pax": true,
 "service": "siding",
@@ -573,7 +553,7 @@
 "stillgelegt": false
 },
 {
-"id": 28,
+"id": 27,
 "way": 712452969,
 "knoten": [
 1316583687,
@@ -593,13 +573,13 @@
 "stillgelegt": false
 },
 {
-"id": 29,
+"id": 28,
 "way": 758941541,
 "knoten": [
 1205591692,
 1316583651
 ],
-"ebene": 6,
+"ebene": 5,
 "y": 171.2,
 "pax": true,
 "service": "siding",
@@ -610,7 +590,7 @@
 "stillgelegt": false
 },
 {
-"id": 30,
+"id": 29,
 "way": 758941542,
 "knoten": [
 1316583603,
@@ -629,7 +609,7 @@
 "stillgelegt": false
 },
 {
-"id": 31,
+"id": 30,
 "way": 759365153,
 "knoten": [
 265783667,
@@ -649,7 +629,7 @@
 "stillgelegt": false
 },
 {
-"id": 32,
+"id": 31,
 "way": 1046494883,
 "knoten": [
 9623728051,
@@ -657,7 +637,7 @@
 11654974361,
 1316583659
 ],
-"ebene": 3,
+"ebene": 2,
 "y": 243.2,
 "pax": false,
 "service": "yard",
@@ -668,7 +648,7 @@
 "stillgelegt": false
 },
 {
-"id": 33,
+"id": 32,
 "way": 1046494884,
 "knoten": [
 1316583584,
@@ -679,7 +659,7 @@
 1316583639,
 9623728050
 ],
-"ebene": 2,
+"ebene": 1,
 "y": 256.4,
 "pax": false,
 "service": "yard",
@@ -690,7 +670,7 @@
 "stillgelegt": false
 },
 {
-"id": 34,
+"id": 33,
 "way": 1046494885,
 "knoten": [
 9623728051,
@@ -713,47 +693,13 @@
 "stillgelegt": false
 },
 {
-"id": 35,
+"id": 34,
 "way": 1092699129,
 "knoten": [
 1316583604,
 1316583627
 ],
 "ebene": 0,
-"y": 282.8,
-"pax": false,
-"service": "yard",
-"usage": null,
-"ref": null,
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 36,
-"way": 1092699131,
-"knoten": [
-10007198037,
-1316583584
-],
-"ebene": 2,
-"y": 256.4,
-"pax": false,
-"service": "yard",
-"usage": null,
-"ref": null,
-"gleis": null,
-"spur": "1000",
-"stillgelegt": false
-},
-{
-"id": 37,
-"way": 1092699132,
-"knoten": [
-10007198038,
-1316583583
-],
-"ebene": 1,
 "y": 269.6,
 "pax": false,
 "service": "yard",
@@ -764,14 +710,14 @@
 "stillgelegt": false
 },
 {
-"id": 38,
-"way": 1092699133,
+"id": 35,
+"way": 1092699131,
 "knoten": [
-10007198039,
-1316583581
+10007198037,
+1316583584
 ],
-"ebene": 0,
-"y": 282.8,
+"ebene": 1,
+"y": 256.4,
 "pax": false,
 "service": "yard",
 "usage": null,
@@ -781,13 +727,30 @@
 "stillgelegt": false
 },
 {
-"id": 39,
+"id": 36,
+"way": 1092699133,
+"knoten": [
+10007198039,
+1316583581
+],
+"ebene": 0,
+"y": 269.6,
+"pax": false,
+"service": "yard",
+"usage": null,
+"ref": null,
+"gleis": null,
+"spur": "1000",
+"stillgelegt": false
+},
+{
+"id": 37,
 "way": 1524989974,
 "knoten": [
 1316583660,
 10311559903
 ],
-"ebene": 7,
+"ebene": 6,
 "y": 147.2,
 "pax": true,
 "service": null,
@@ -1069,7 +1032,7 @@
 "lat": 46.7898387,
 "lon": 9.8197664,
 "x": 319.2,
-"y": 282.8,
+"y": 269.6,
 "typ": null
 },
 "9171888979": {
@@ -1097,7 +1060,7 @@
 "lat": 46.7900722,
 "lon": 9.819972,
 "x": 346.6,
-"y": 282.8,
+"y": 269.6,
 "typ": null
 },
 "1316583567": {
@@ -1121,46 +1084,11 @@
 "y": 243.2,
 "typ": "switch"
 },
-"1316583583": {
-"lat": 46.7898693,
-"lon": 9.8197018,
-"x": 319.1,
-"y": 269.6,
-"typ": null
-},
-"9171888978": {
-"lat": 46.789935,
-"lon": 9.8197672,
-"x": 327.1,
-"y": null,
-"typ": null
-},
-"9171888977": {
-"lat": 46.7899907,
-"lon": 9.8198282,
-"x": 334.1,
-"y": null,
-"typ": null
-},
-"1316583595": {
-"lat": 46.7900347,
-"lon": 9.8198798,
-"x": 339.7,
-"y": null,
-"typ": null
-},
-"1316583606": {
-"lat": 46.7900857,
-"lon": 9.8199439,
-"x": 346.6,
-"y": 269.6,
-"typ": null
-},
 "1316583648": {
 "lat": 46.7905317,
 "lon": 9.8203286,
 "x": 380.7,
-"y": 282.8,
+"y": 269.6,
 "typ": null
 },
 "11654974363": {
@@ -1279,7 +1207,7 @@
 "lat": 46.7902021,
 "lon": 9.8200621,
 "x": 353.2,
-"y": 282.8,
+"y": 269.6,
 "typ": null
 },
 "1316583635": {
@@ -1835,18 +1763,11 @@
 "y": 256.4,
 "typ": null
 },
-"10007198038": {
-"lat": 46.7896275,
-"lon": 9.8194608,
-"x": 292.9,
-"y": 269.6,
-"typ": null
-},
 "10007198039": {
 "lat": 46.7896,
 "lon": 9.8195357,
 "x": 293.2,
-"y": 282.8,
+"y": 269.6,
 "typ": null
 }
 },

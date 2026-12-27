@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-27 09:16 UTC",
- "code_commit": "c4f85a58bfd514c4512e180176dc4a040f72b5a4",
+ "erzeugt": "2026-12-27 13:44 UTC",
+ "code_commit": "8357308bb8996e11a8386aff7abc123b4c8d678c",
  "bahnhoefe": {
   "davos_frauenkirch": {
    "name": "Davos Frauenkirch",
@@ -33,14 +33,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "la_punt_chamues_ch": {
-   "name": "La Punt Chamues-ch",
+  "s_chanf": {
+   "name": "S-chanf",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "s_chanf": {
-   "name": "S-chanf",
+  "la_punt_chamues_ch": {
+   "name": "La Punt Chamues-ch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -75,14 +75,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_dorf": {
-   "name": "Davos Dorf",
+  "scuol_tarasp": {
+   "name": "Scuol-Tarasp",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "scuol_tarasp": {
-   "name": "Scuol-Tarasp",
+  "davos_dorf": {
+   "name": "Davos Dorf",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -231,14 +231,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "bergun_bravuogn": {
-   "name": "Bergün/Bravuogn",
+  "carolina": {
+   "name": "Carolina",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "carolina": {
-   "name": "Carolina",
+  "bergun_bravuogn": {
+   "name": "Bergün/Bravuogn",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -265,8 +265,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 84,
-  "ergebnis": 84,
+  "ausgang": 74,
+  "ergebnis": 74,
   "drehung": {},
   "varianten": 26
  },
@@ -280,7 +280,6 @@
  "regeln": {
   "G1?": 2,
   "G2": 7,
-  "G4": 1,
   "G6": 1,
   "G8": 1
  },
@@ -303,7 +302,6 @@
   "perron_P1": 1,
   "regel_G1?": 2,
   "regel_G2": 7,
-  "regel_G4": 1,
   "regel_G6": 1,
   "regel_G8": 1,
   "ruhe_treppen": 10,
@@ -313,7 +311,7 @@
   "lage_L3a": 5,
   "lage_L3": 1
  },
- "unruhe": 591,
+ "unruhe": 581,
  "unruhe_teile": {
   "verk_V3": 100,
   "verk_S1": 100,
@@ -321,7 +319,6 @@
   "perron_P1": 30,
   "regel_G1?": 2,
   "regel_G2": 14,
-  "regel_G4": 10,
   "regel_G6": 3,
   "regel_G8": 3,
   "ruhe_treppen": 80,
@@ -346,12 +343,11 @@
   "topologie_offen": {},
   "neu": {
    "regel_G1?": 2,
-   "regel_G4": 1,
    "regel_G6": 1,
    "lage_L2": 2,
    "lage_L3a": 5
   },
-  "unruhe": 591,
-  "unruhe_basis": 114
+  "unruhe": 581,
+  "unruhe_basis": 104
  }
 }

@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-27 09:09 UTC",
- "code_commit": "c4f85a58bfd514c4512e180176dc4a040f72b5a4",
+ "erzeugt": "2026-12-27 13:38 UTC",
+ "code_commit": "8357308bb8996e11a8386aff7abc123b4c8d678c",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "blankenburg": {
-   "name": "Blankenburg",
+  "st_stephan": {
+   "name": "St. Stephan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "st_stephan": {
-   "name": "St. Stephan",
+  "blankenburg": {
+   "name": "Blankenburg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -265,14 +265,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vernex": {
-   "name": "Vernex",
+  "glion_college": {
+   "name": "Glion-Collège",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion_college": {
-   "name": "Glion-Collège",
+  "vernex": {
+   "name": "Vernex",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -287,8 +287,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 243,
-  "ergebnis": 123,
+  "ausgang": 245,
+  "ergebnis": 125,
   "drehung": {
    "Lenk im Simmental": 90,
    "Zweisimmen": -45,
@@ -299,14 +299,14 @@
  },
  "netz_lage": 0,
  "topologie_region": {},
- "topologie_register": "Topologie-Register region_mob: 128 Weichen, Orte {'plan': 125, 'strecke': 3}, Stellen offen 0 (Counter())",
+ "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [3877871128, 12146544313]\nTopologie-Register region_mob: 127 Weichen, Orte {'plan': 124, 'strecke': 3}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 6,
   "ecken": 3
  },
  "regeln": {
   "G1?": 4,
-  "G2": 18,
+  "G2": 19,
   "G6": 1
  },
  "planrand": 1,
@@ -322,7 +322,7 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G1?": 4,
-  "regel_G2": 18,
+  "regel_G2": 19,
   "regel_G6": 1,
   "ruhe_treppen": 6,
   "ruhe_ecken": 3,
@@ -330,10 +330,10 @@
   "lage_L2": 6,
   "lage_L3a": 11
  },
- "unruhe": 168,
+ "unruhe": 170,
  "unruhe_teile": {
   "regel_G1?": 4,
-  "regel_G2": 36,
+  "regel_G2": 38,
   "regel_G6": 3,
   "ruhe_treppen": 48,
   "ruhe_ecken": 12,
@@ -348,7 +348,7 @@
   "besser": {
    "lage_L2": -28,
    "lage_L3": -7,
-   "regel_G2": -5,
+   "regel_G2": -4,
    "regel_G6": -2,
    "ruhe_treppen": -4,
    "topo_T6": -3
@@ -358,7 +358,7 @@
    "regel_G1?": 4,
    "lage_L3a": 11
   },
-  "unruhe": 168,
+  "unruhe": 170,
   "unruhe_basis": 781
  }
 }

@@ -122,7 +122,7 @@
    "drehung": {
     "Würenlos": 60
    },
-   "unruhe": 151,
+   "unruhe": 147,
    "kennzahlen": {
     "topo_T6": 1,
     "lage_L2": 1,
@@ -130,7 +130,7 @@
     "lage_L3": 3,
     "regel_G2": 6,
     "regel_G6": 1,
-    "ruhe_ecken": 4
+    "ruhe_ecken": 3
    }
   },
   {
@@ -219,15 +219,15 @@
    "drehung": {
     "Gruemet": 75
    },
-   "unruhe": 277,
+   "unruhe": 283,
    "kennzahlen": {
     "topo_T6": 2,
-    "lage_L2": 6,
+    "lage_L2": 8,
     "lage_L3": 4,
-    "lage_L3a": 6,
-    "regel_G2": 7,
+    "lage_L3a": 4,
+    "regel_G2": 6,
     "regel_G6": 1,
-    "ruhe_ecken": 5
+    "ruhe_ecken": 2
    }
   },
   {
@@ -235,17 +235,16 @@
    "drehung": {
     "Gruemet": -105
    },
-   "unruhe": 413,
+   "unruhe": 343,
    "kennzahlen": {
-    "topo_T6": 4,
-    "lage_L2": 6,
+    "topo_T6": 2,
+    "lage_L2": 13,
     "lage_L4": 1,
     "lage_L3": 3,
     "lage_L3a": 5,
-    "regel_G2": 7,
+    "regel_G2": 6,
     "regel_G6": 1,
-    "regel_G7": 1,
-    "ruhe_ecken": 9
+    "ruhe_ecken": 2
    }
   },
   {
@@ -334,14 +333,16 @@
    "drehung": {
     "Wettingen": -45
    },
-   "unruhe": 362,
+   "unruhe": 307,
    "kennzahlen": {
-    "topo_T6": 2,
+    "topo_T6": 1,
     "lage_L2": 18,
     "lage_L3a": 4,
     "lage_L3": 2,
-    "regel_G2": 9,
-    "ruhe_ecken": 6
+    "regel_G2": 6,
+    "regel_G6": 1,
+    "regel_G7": 1,
+    "ruhe_ecken": 3
    }
   }
  ]
