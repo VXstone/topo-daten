@@ -70,6 +70,7 @@ jobs:
           mkdir -p /tmp/vb && gh release download vorbereitung -p dienststellen.csv.gz -p betriebspunkte.json -p gleisnummern.json -D /tmp/vb --clobber   # V3 Bahnhofregister
       - name: Regionen Olten und Neuchâtel bauen (Bahnhofspläne + Regionalplan aus der Werkstatt, 26.10.2026)
         run: |
+          set -o pipefail      # bricht eine Region ab, wird der Lauf rot (27.12.2026)
           mkdir -p /tmp/seite
           { lscpu | grep -E "Model name|Flags" | cut -c1-200; python3 -c "import numpy, scipy, shapely; print('numpy', numpy.__version__, 'scipy', scipy.__version__, 'shapely', shapely.__version__)"; python3 -c "import numpy; numpy.show_runtime()" 2>&1 | grep -iE "architecture|internal_api|num_threads" ; } > /tmp/seite/umgebung.txt 2>&1 || true
           python3 spurplan/code/region_olten_lauf.py --osm /tmp/schweiz_bahn.json.gz --bericht /tmp/seite/region_olten.json 2>&1 | tee /tmp/seite/region_olten_log.txt
