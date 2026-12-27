@@ -486,3 +486,8 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 ### 27.12.2026 – PDF-Export der Regionalpläne (Wunsch Daniel 27.12. 19:07)
 - Feedback-Seite: Knopf «PDF herunterladen» neben «SVG herunterladen», nur bei Regionalplänen. `feedback/pdf_export.js` schreibt den Plan im Browser als Vektor-PDF (eine Seite, lange Seite höchstens A2: grössere Seiten zeigte das iPhone abgeschnitten, Daniel 27.12. 19:37); `bauen.py` setzt Code und Schrift (`feedback/pdf_schrift.json`, Fira Sans) in die Seite ein.
 - Falle: der Export kennt nur die SVG-Elemente der Regionalpläne. Kommt ein neues Element oder Zeichen in die Pläne (z. B. `clipPath`, «≥»), meldet der Knopf den Grund; dann `pdf_export.js` ergänzen bzw. `pdf_schrift.py` neu laufen lassen.
+
+### 27.12.2026 – Anschlussgleise und Betriebspunkte klein angeschrieben (Auftrag Daniel 27.12. 20:12, kommt nach v257)
+- REGELN 4.17, `kleine_namen.py` (ändert nur Text, Gleise bleiben gleich). Quellen: `netz/betriebspunkte_klein.json` (aus atlas, neu mit `kleine_namen.py --liste`), `netz/anschlussgleise.json` (BAV-Liste Nov. 2022, jede Lage mit der Adresse bei swisstopo geprüft; nicht eindeutige Orte stehen in `_zweck`).
+- Falle: die BAV-Liste ist unvollständig. Ein einziger Eintrag beim Bahnhof heisst nicht, dass das gezeichnete Gleis dazu gehört (Davos: KMA statt Gredig).
+- Ligerz und Onnens-Bonvillars sind klein, weil atlas dort keinen Bahnhalt mehr führt.
