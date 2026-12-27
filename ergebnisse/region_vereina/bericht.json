@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-27 17:24 UTC",
- "code_commit": "02f1a4e143fd033ebe649d85f3910646e94b63a2",
+ "erzeugt": "2026-12-27 20:02 UTC",
+ "code_commit": "e2aa5711ad9d8b4d4ba7e0c45ca006938c9a90bb",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -51,12 +51,6 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "la_punt_chamues_ch": {
-   "name": "La Punt Chamues-ch",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "davos_frauenkirch": {
    "name": "Davos Frauenkirch",
    "ok": true,
@@ -65,6 +59,12 @@
   },
   "davos_glaris": {
    "name": "Davos Glaris",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "la_punt_chamues_ch": {
+   "name": "La Punt Chamues-ch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -177,16 +177,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "reichenau_tamins": {
-   "name": "Reichenau-Tamins",
-   "ok": true,
-   "befunde": "Befunde: {'B': 4}",
-   "optionen": []
-  },
   "rhazuns": {
    "name": "Rhäzüns",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "reichenau_tamins": {
+   "name": "Reichenau-Tamins",
+   "ok": true,
+   "befunde": "Befunde: {'B': 4}",
    "optionen": []
   },
   "rodels_realta": {
@@ -459,14 +459,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "muot": {
-   "name": "Muot",
+  "zizers_altloser": {
+   "name": "Zizers Altlöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zizers_altloser": {
-   "name": "Zizers Altlöser",
+  "muot": {
+   "name": "Muot",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []

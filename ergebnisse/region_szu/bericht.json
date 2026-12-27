@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2026-12-27 17:22 UTC",
- "code_commit": "02f1a4e143fd033ebe649d85f3910646e94b63a2",
+ "erzeugt": "2026-12-27 20:01 UTC",
+ "code_commit": "e2aa5711ad9d8b4d4ba7e0c45ca006938c9a90bb",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -42,17 +42,17 @@
   "zurich_giesshubel": {
    "name": "Zürich Giesshübel",
    "ok": true,
-   "befunde": "Befunde: {'B': 1, 'D': 2, 'F': 2}",
-   "optionen": []
-  },
-  "berghof": {
-   "name": "Berghof",
-   "ok": true,
-   "befunde": "Befunde: {}",
+   "befunde": "Befunde: {'B': 1, 'D': 2, 'F': 3}",
    "optionen": []
   },
   "zurich_schweighof": {
    "name": "Zürich Schweighof",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "berghof": {
+   "name": "Berghof",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -73,8 +73,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 20,
-  "ergebnis": 20,
+  "ausgang": 18,
+  "ergebnis": 18,
   "drehung": {},
   "varianten": 1
  },
@@ -86,7 +86,7 @@
   "ecken": 0
  },
  "regeln": {
-  "G2": 5
+  "G2": 4
  },
  "planrand": 0,
  "lage": {
@@ -100,16 +100,16 @@
   "verk_S1": 0,
   "verk_S2": 0,
   "verk_S3": 0,
-  "regel_G2": 5,
+  "regel_G2": 4,
   "ruhe_treppen": 4,
   "ruhe_ecken": 0,
   "planrand": 0,
   "lage_L2": 1,
   "lage_L3a": 1
  },
- "unruhe": 52,
+ "unruhe": 50,
  "unruhe_teile": {
-  "regel_G2": 10,
+  "regel_G2": 8,
   "ruhe_treppen": 32,
   "lage_L2": 10
  }
