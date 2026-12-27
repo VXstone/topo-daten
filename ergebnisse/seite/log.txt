@@ -1,8 +1,8 @@
 44 Felder
 18 Einträge
 Karten: 21 Bahnhofpläne, 163 nur im Regionalplan
-kappen (REGELN 1.6): 40 Enden ausgerichtet, 15 Enden gekürzt
-index.html 3948 KB, 33 Pläne
+kappen (REGELN 1.6): 39 Enden ausgerichtet, 17 Enden gekürzt
+index.html 4335 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,13 +62,13 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.8  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         63.1  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 3955 KB, 34 Pläne
-Topologie-Inventur: offen 59 (Kreuzungen 23, Gleis auf Gleis 4, Weichen-Orte 0, Fahrwege wie OSM 10, lose Enden 5, Portale 17, Perrons 0), Ausnahmen 2
-index.html 3973 KB, 35 Pläne
+index.html 4344 KB, 34 Pläne
+Topologie-Inventur: offen 46 (Kreuzungen 22, Gleis auf Gleis 4, Weichen-Orte 0, Fahrwege wie OSM 11, lose Enden 4, Portale 5, Perrons 0), Ausnahmen 2
+index.html 4360 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      0 Stellen  vermutlich besser  G6 5→4, GE 1→0
-region_ne                    veröffentlicht                     29 Stellen  falsch: 3 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G1? 6→0, G2 41→32, G5 0→1, G6 5→3, GE 0→1, GG 7→2, GP 2→0, GQ 2→1, GW 3→0, T7 7→5, W53 14→6 (Wunsch-Summe -64)
+region_ne                    veröffentlicht                     70 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 41→57, G4 0→1, G6 5→7, G7 0→1, GG 7→9, GQ 2→4, GS 1→2, GW 3→7, T7 7→5, W53 14→19, W55 5→6 (Wunsch-Summe +17)
 region_mob                   veröffentlicht                      6 Stellen  schlechter?  G2 18→19
 region_vereina               veröffentlicht                     49 Stellen  Topologie offen: 2  Zahlen: vermutlich besser; G4 1→0
 region_killwangen            veröffentlicht                      1 Stellen  Topologie offen: 2  Zahlen: gleichwertig

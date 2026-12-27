@@ -2,7 +2,7 @@
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
-| region_ne | Region | veröffentlicht | 29 | falsch: 3 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G1? 6→0, G2 41→32, G5 0→1, G6 5→3, GE 0→1, GG 7→2, GP 2→0, GQ 2→1, GW 3→0, T7 7→5, W53 14→6 (Wunsch-Summe -64) | GS 1 · GG 2 · GQ 1 · GE 1 | **HT6 13 (Basis 0)** · HT7 1 | 2026-12-27T14:56 |
+| region_ne | Region | veröffentlicht | 70 | falsch: 1 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; G2 41→57, G4 0→1, G6 5→7, G7 0→1, GG 7→9, GQ 2→4, GS 1→2, GW 3→7, T7 7→5, W53 14→19, W55 5→6 (Wunsch-Summe +17) | **GS 2 (Basis 1)** · **GG 9 (Basis 2)** · **GQ 4 (Basis 1)** · **GP 2 (Basis 0)** · **GW 7 (Basis 0)** · **GT 1 (Basis 0)** | 0 | 2026-12-27T14:56 |
 | mob__montreux | MOB · Bahnhöfe | veröffentlicht | 18 | falsch: 1 neue Topologie-Zeile(n) | Zahlen: schlechter?; GE 0→1 | GG 2 · **GE 1 (Basis 0)** | 0 | 2026-12-27T14:56 |
 | solothurn | Olten 5 · Olten – Solothurn | veröffentlicht | 10 | Fehler? Topologie | GG 4→3, VD1 5→6 | GG 3 | **HT1 3 (Basis 2)** | 2026-12-27T14:56 |
 | bern | Grosse Knoten | veröffentlicht | 2 | Fehler? Topologie | G6 0→1, GE 2→1 | GS 9 · **GG 32 (Basis 25)** · GQ 1 · GP 5 · GW 1 · GT 1 · GE 1 | **HT1 10 (Basis 0)** · **HT2 5 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 10 (Basis 0)** | 2026-12-27T14:56 |
