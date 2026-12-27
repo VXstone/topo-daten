@@ -254,14 +254,14 @@ def _perron_ausfahrten(max_m=900):
 AUSFAHRT = _perron_ausfahrten() if _DROP else set()
 if AUSFAHRT: print("REGELN 3.6 Fortsetzung eines Perrongleises bleibt im Plan:", sorted(AUSFAHRT)); AUSGEZEICHNET = set(AUSGEZEICHNET) | AUSFAHRT
 STRANG_M = 250                                               # gemeinsamer Strang nach dem Zusammenlauf zweier Nebengleise (3.6)
-def _durchgehende_nebengleise(min_m=180, max_m=600):
+def _durchgehende_nebengleise(schon=(), min_m=180, max_m=600):
     """REGELN 3.6 (26.12.2026, Pins 7j07/jkgy/zy88, Biel Gl. 8 und 28): ein weggelassenes Gleis, das ohne weitere Weiche von einem
     gezeichneten Gleis zum nächsten führt und an beiden Enden ohne Richtungswechsel befahrbar ist, wird durchgezogen (dünn). Sonst
     stünden an seinen Enden ein Prellbock und ein Pfeil, die es nicht gibt. Ebenso zwei solche Gleise, die an derselben Weiche
     zusammenlaufen: gezeichnet bis dorthin (oder kurz weiter bis zum nächsten gezeichneten Gleis), erst dann der Pfeil in die Anlage. Nur Gleise ab min_m, keine kurzen Verbindungen;
     nicht in Plänen mit Hand-Linien (dort sind die Ebenen fest)."""
     if _HAND: return set()
-    da = {i_ for i_, e in _NORM.items() if _bleibt(e) or i_ in AUSGEZEICHNET}
+    da = {i_ for i_, e in _NORM.items() if _bleibt(e) or i_ in AUSGEZEICHNET or i_ in schon}
     an = collections.defaultdict(list)                       # Knoten -> (Way, Nachbarknoten, Länge)
     for i_, e in _NORM.items():
         for p_, q_ in zip(e["nodes"], e["nodes"][1:]):
@@ -283,7 +283,20 @@ def _durchgehende_nebengleise(min_m=180, max_m=600):
             if b_ in kn:
                 if L_ >= min_m and any(x in da and vor(a_, b_, y) for x, y, _ in an[b_]): neu |= weg
             elif len(an[b_]) == 3: treff[b_].append((a_, weg, u, L_))
+    def bis_gleis(n_, w_, y, l_):          # Ways ab n_ über y ohne weitere Weiche bis an ein gezeichnetes Gleis (höchstens 60 m), sonst None
+        weg = {w_}
+        while y not in kn:
+            if l_ > 60 or len(an[y]) != 2: return None
+            w2, c_, l2 = next(t for t in an[y] if t[1] != n_)
+            n_, y, l_ = y, c_, l_ + l2; weg.add(w2)
+        return weg if l_ <= 60 and any(x in da and vor(n_, y, c_) for x, c_, _ in an[y]) else None
     for b_, t_ in treff.items():
+        # gabelt sich das Gleis erst an seinem Ende und münden beide Äste gleich danach in gezeichnete Gleise, gilt es als durchgehend
+        # (Chur Gl. 69 nach Gl. 12 und 13, 27.12.2026: sonst stand an Gl. 12 ein Stumpen mit Prellbock quer über Gl. 13)
+        for v_, weg, _, L_ in t_:
+            if L_ + 60 < min_m: continue
+            ast_ = [bis_gleis(b_, w_, y, l_) if vor(v_, b_, y) else None for w_, y, l_ in an[b_] if y != v_]
+            if len(ast_) == 2 and all(ast_): neu |= weg | ast_[0] | ast_[1]
         if len(t_) == 2 and t_[0][2] != t_[1][2] and max(t_[0][3], t_[1][3]) >= min_m and all(any(y not in (t_[0][0], t_[1][0]) and vor(z_[0], b_, y) for _, y, _ in an[b_]) for z_ in t_):
             neu |= t_[0][1] | t_[1][1]
             # führt der gemeinsame Strang über die nächsten Weichen kurz bis an ein gezeichnetes Gleis, bleibt auch er im Plan
@@ -300,6 +313,7 @@ def _durchgehende_nebengleise(min_m=180, max_m=600):
                     if y not in (v_, t_[0][0], t_[1][0]) and w_ not in da and vor(v_, n_, y): heapq.heappush(hq, (L_ + l_, y, n_, weg if w_ in weg else weg + (w_,)))
     return neu
 DURCH = _durchgehende_nebengleise() if _DROP else set()
+if DURCH: DURCH = DURCH | _durchgehende_nebengleise(DURCH)          # an ein durchgezogenes Gleis schliesst oft das nächste an
 if DURCH: print("REGELN 3.6 Nebengleis durchgezogen:", sorted(DURCH)); AUSGEZEICHNET = set(AUSGEZEICHNET) | DURCH
 ways = {i_: e for i_, e in _NORM.items() if _bleibt(e) or i_ in AUSGEZEICHNET}
 # REGELN 2.4 (S2, 17.11.2026, Daniel Konolfingen 1689231106 «A ist eine einfache Weiche»): eine OSM-DKW/EKW mit weniger
@@ -4362,6 +4376,7 @@ for _n, _g in OVR.get("knoten", {}).items():
     if _ln and int(_n) in home: home[int(_n)] = max(set(_ln), key=_ln.count)
 for _n, _l in OVR.get("knoten_lane", {}).items():   # Override: Knoten auf eine bestimmte Ebene (Olten Nord, Gleis 314)
     home[int(_n)] = _l
+KEIN_DKW_SYMBOL = set()          # DKW, deren eine Schräge im Plan schon vorher auf der Ebene liegt (REGELN 2.1): einfache Weichen, ein Symbol hinge in der Luft
 xs_over = dict(LAT_CUT)
 WEICHE_NACH = []
 for _n, _ds in OVR.get("knoten_versatz_m", {}).items():   # Override: Weichenknoten längs verschieben (m), Platz für Schrägen
@@ -4439,6 +4454,19 @@ for g in groups:
     # mit den endgültigen Ebenen neu bemessen (Standardfigur in Pixeln, Lage um die Mitte)
     need_px = abs(LY(lb) - LY(la)) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"]
     lo_px, hi_px = Xm(g[0]["s0"]), Xm(g[-1]["s1"])
+    # REGELN 2.1 (27.12.2026, Chur Gl. 69 vor der DKW 2522155014): zweigt am Zielgleis schon vor dem Ende der Kette ein Gleis durch eine DKW
+    # auf eine andere Ebene ab, muss die Nebengleis-Schräge dort unten sein – sonst rutscht diese Weiche hinter die nächsten und der Fahrweg fehlt
+    if la != lb and not g[0].get("anchor") and g[0]["id"] not in DKW_LINIEN and not any(x_["pax"] for x_ in g):
+        for y_ in g[1:]:
+            n = y_["nodes"][0]
+            if n in SD and home.get(n) == lb and any(z_["nodes"][0] == n and not any(z_ is x_ for x_ in g) and not z_["pax"] and
+                                                     ntag.get(z_["nodes"][-1], {}).get("railway:switch") == "double_slip" and home.get(z_["nodes"][-1]) == lb and
+                                                     home.get((z_.get("group") or [z_])[-1]["nodes"][-1], lb) != lb for z_ in segs):
+                hn_ = Xm(SD[n][0]) - CFG["sw_radius"]
+                if lo_px + need_px <= hn_ < hi_px:
+                    hi_px = hn_; KEIN_DKW_SYMBOL.update(q_ for z_ in segs if n in z_["nodes"] for q_ in z_["nodes"] if q_ != n)      # ihre vierte Schräge ist jetzt schon unten
+                    print(f"REGELN 2.1 Schräge {g[0]['way']} endet vor der Weiche {n}")
+                break
     c_px = (Xm(d0) + Xm(d1)) / 2
     q0p = min(max(c_px - need_px / 2, lo_px), max(hi_px - need_px, lo_px))
     if g[0].get("anchor") == "b": q0p = max(hi_px - need_px, lo_px)
@@ -8782,6 +8810,7 @@ def _zwei_schraegen(xn_, yn_):
 _dbg = dict(DBG)
 for n, t in list(ntag.items()) + [(n_, {"railway:switch": "double_slip"}) for n_ in ALS_DKW if n_ not in ntag]:
     if (t.get("railway:switch") != "double_slip" and n not in ALS_DKW) or n not in home: continue
+    if n in KEIN_DKW_SYMBOL: continue
     if n in {int(a) for a, _ in OVR.get("dkw_symbol", [])}: continue      # Symbol per Override, nicht doppelt zeichnen
     _am = [x for x in segs if n in (x["nodes"][0], x["nodes"][-1])]; DKW_MS = SCHMAL_GEMISCHT and bool(_am) and all(x.get("schmal") for x in _am)
     _zs = _zwei_schraegen(*(R45_DKW[n][:2] if n in R45_DKW else (NETZ_X.get(n, xpos(n, SD[n][0])), ypos(n)))) if n in SD else None
