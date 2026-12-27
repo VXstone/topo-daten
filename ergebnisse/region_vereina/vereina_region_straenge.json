@@ -308,8 +308,8 @@
    "name": "Bergün/Bravuogn",
    "art": "station"
   },
-  "anschlussgleis_davos_platz": {
-   "name": "Anschlussgleis Davos Platz",
+  "anschlussgleis_kma_davos": {
+   "name": "Anschlussgleis KMA Davos",
    "art": "station"
   },
   "buel": {
@@ -4786,7 +4786,7 @@
   },
   {
    "a": "davos_platz",
-   "b": "anschlussgleis_davos_platz",
+   "b": "anschlussgleis_kma_davos",
    "knoten": [
     1205591721,
     265790247,
@@ -11768,7 +11768,7 @@
   },
   {
    "a": "davos_frauenkirch",
-   "b": "anschlussgleis_davos_platz",
+   "b": "anschlussgleis_kma_davos",
    "knoten": [
     4679362856,
     11654976694,
@@ -12392,7 +12392,7 @@
     "920"
    ]
   },
-  "anschlussgleis_davos_platz|davos_platz": {
+  "anschlussgleis_kma_davos|davos_platz": {
    "straenge": [
     29
    ],
@@ -12966,7 +12966,7 @@
     "960"
    ]
   },
-  "anschlussgleis_davos_platz|davos_frauenkirch": {
+  "anschlussgleis_kma_davos|davos_frauenkirch": {
    "straenge": [
     109
    ],
@@ -13040,12 +13040,12 @@
    "nach": "tiefencastel"
   },
   {
-   "von": "anschlussgleis_davos_platz",
+   "von": "anschlussgleis_kma_davos",
    "bp": "davos_frauenkirch",
    "nach": "davos_glaris"
   },
   {
-   "von": "anschlussgleis_davos_platz",
+   "von": "anschlussgleis_kma_davos",
    "bp": "davos_platz",
    "nach": "davos_kongress_eisstadion"
   },
@@ -13191,7 +13191,7 @@
   },
   {
    "von": "davos_frauenkirch",
-   "bp": "anschlussgleis_davos_platz",
+   "bp": "anschlussgleis_kma_davos",
    "nach": "davos_platz"
   },
   {
@@ -13202,7 +13202,7 @@
   {
    "von": "davos_glaris",
    "bp": "davos_frauenkirch",
-   "nach": "anschlussgleis_davos_platz"
+   "nach": "anschlussgleis_kma_davos"
   },
   {
    "von": "davos_glaris",
@@ -13217,7 +13217,7 @@
   {
    "von": "davos_kongress_eisstadion",
    "bp": "davos_platz",
-   "nach": "anschlussgleis_davos_platz"
+   "nach": "anschlussgleis_kma_davos"
   },
   {
    "von": "davos_laret",
@@ -13241,7 +13241,7 @@
   },
   {
    "von": "davos_platz",
-   "bp": "anschlussgleis_davos_platz",
+   "bp": "anschlussgleis_kma_davos",
    "nach": "davos_frauenkirch"
   },
   {
@@ -14043,7 +14043,7 @@
   "sils_im_domleschg": 86.3,
   "trimmis_abzw": 77.4,
   "bergun_bravuogn": 219.9,
-  "anschlussgleis_davos_platz": 62.5,
+  "anschlussgleis_kma_davos": 62.5,
   "buel": 80.8,
   "carolina": 277.6,
   "stugl_stuls": 207.8,

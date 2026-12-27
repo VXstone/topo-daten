@@ -419,18 +419,8 @@
    "drehung": {
     "Gexi": -15
    },
-   "unruhe": 326,
-   "kennzahlen": {
-    "topo_GS": 3,
-    "lage_L2": 1,
-    "lage_L3a": 2,
-    "lage_L3": 4,
-    "regel_G1?": 1,
-    "regel_G2": 13,
-    "regel_G6": 1,
-    "ruhe_treppen": 4,
-    "ruhe_ecken": 6
-   }
+   "unruhe": null,
+   "kennzahlen": {}
   },
   {
    "schritt": "Gexi -30",
@@ -483,8 +473,19 @@
    "drehung": {
     "Gexi": 45
    },
-   "unruhe": null,
-   "kennzahlen": {}
+   "unruhe": 420,
+   "kennzahlen": {
+    "topo_T6": 2,
+    "topo_GS": 3,
+    "lage_L2": 1,
+    "lage_L3a": 2,
+    "lage_L3": 4,
+    "regel_G1?": 1,
+    "regel_G2": 14,
+    "regel_G6": 1,
+    "ruhe_treppen": 4,
+    "ruhe_ecken": 4
+   }
   },
   {
    "schritt": "Gexi -90",

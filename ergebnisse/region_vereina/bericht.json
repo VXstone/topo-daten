@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-27 20:02 UTC",
- "code_commit": "e2aa5711ad9d8b4d4ba7e0c45ca006938c9a90bb",
+ "erzeugt": "2026-12-27 22:09 UTC",
+ "code_commit": "f95d8da40ca16505ed04d2b22d1bb10784b6aa83",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -57,14 +57,14 @@
    "befunde": "Befunde: {'A': 1}",
    "optionen": []
   },
-  "davos_glaris": {
-   "name": "Davos Glaris",
+  "la_punt_chamues_ch": {
+   "name": "La Punt Chamues-ch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "la_punt_chamues_ch": {
-   "name": "La Punt Chamues-ch",
+  "davos_glaris": {
+   "name": "Davos Glaris",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -171,14 +171,14 @@
     "--hauptgleise"
    ]
   },
-  "cazis": {
-   "name": "Cazis",
+  "rhazuns": {
+   "name": "Rhäzüns",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "rhazuns": {
-   "name": "Rhäzüns",
+  "cazis": {
+   "name": "Cazis",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -387,14 +387,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_sud": {
-   "name": "Vereina Süd",
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "vereina_sud": {
+   "name": "Vereina Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -429,20 +429,20 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "anschlussgleis_davos_platz": {
-   "name": "Anschlussgleis Davos Platz",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "buel": {
-   "name": "Büel",
+  "anschlussgleis_kma_davos": {
+   "name": "Anschlussgleis KMA Davos",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
   "carolina": {
    "name": "Carolina",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "buel": {
+   "name": "Büel",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
