@@ -938,7 +938,8 @@ for _lim in (150, 450, 1350):
         key_ = (round(refshare, 1), round(mainlen / max(totlen, 1), 1), score, length)
         if best is None or key_ > best[0]: best = (key_, A, B, p)
         if A in _ZWEIGL and B in _ZWEIGL and _ENDREF[A] == _ENDREF[B] and (best_z is None or key_ > best_z[0]): best_z = (key_, A, B, p)
-if best and best_z and len(plat_pts) and _ENDREF[best[1]] != _ENDREF[best[2]] and best_z[0][:2] == best[0][:2]: best = best_z       # nur wo die Achse sonst von einer Linie auf eine andere wechselt
+if best and best_z and len(plat_pts) and _ENDREF[best[1]] != _ENDREF[best[2]] and best_z[0][:2] == best[0][:2] \
+        and any(not any(m != n and math.dist(P[m], P[n]) < 15 for m in ends_) for n in best[1:3]): best = best_z       # nur wo die Achse sonst auf eine eingleisige Linie wechselt (Rupperswil: 640/641 bilden zusammen eine Doppelspur)
 if best is None:      # Kopfbahnhof mit nur einem Streckenende (Lenk 21.10.): vom Gleisknoten am Bahnhof zum fernsten erreichbaren Knoten
     _n0 = min(P, key=lambda n: math.hypot(*P[n]))
     _far = sorted(ends_ or list(P), key=lambda n: -math.dist(P[n], P[_n0]))
