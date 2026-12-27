@@ -11,7 +11,8 @@ zweier Spurwechsel, fehlende Depot-Anschlüsse und Gl. 43 auf der falschen Seite
   python3 hauptgleis.py --selbsttest <faelle_dir> --osm <...>   (Prüffälle <name>.svg + <name>_netz.json + <name>.json)
 
 Nur Pläne mit Netzmodell (<key>_netz.json aus spurplan_schema). Hauptgleis = grün (REGELN 1.21/1.24; im Netzmodell pax).
-  HT1  OSM-Weiche an einem Hauptgleis ohne Abzweig im Plan (= VB1 aus osm_abgleich, Hauptgleis beteiligt)
+  HT1  OSM-Weiche an einem Hauptgleis ohne Abzweig im Plan (= VB1 aus osm_abgleich, Hauptgleis beteiligt), seit 27.12.2026 nur,
+       wenn auch die Fahrwege über die Weiche im Plan fehlen (fahrwegkette.py)
   HT2  Abzweig an einem grünen Gleis im Plan ohne OSM-Weiche, z. B. Schere statt zweier Spurwechsel (= VB2, grün beteiligt)
   HT3  grünes Gleis an der falschen Weiche angebunden (= VC1, grün beteiligt)
   HT4  Abzweig zur falschen Seite: an einer OSM-Weiche mit Hauptgleis liegen die zwei Äste im Plan (Netzmodell-Lage) links/
@@ -30,7 +31,7 @@ from shapely.geometry import LineString, Point
 from shapely.strtree import STRtree
 
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-import osm_abgleich as OA
+import osm_abgleich as OA, fahrwegkette as FK
 
 REGELN = ["HT1", "HT2", "HT3", "HT4", "HT5", "HT6", "HT7"]
 TEXT = {"HT1": "OSM-Weiche am Hauptgleis ohne Abzweig im Plan", "HT2": "Abzweig am Hauptgleis im Plan ohne OSM-Weiche",
@@ -379,10 +380,20 @@ def pruefen(svg_text, N, osm):
             knoten_pax.update(g["knoten"])
     # HT1–HT3 aus dem OSM-Abgleich
     VA, info = OA.abgleich(svg_text, N, T, W)
+    FKZ, neben = None, []                               # neben: gezeichnete Weichen, die nur neben ihrer Stelle liegen
     for b in VA:
         r = b["regel"]
         if r == "VB1" and b.get("osm") in knoten_pax:
-            bef("HT1", b["x"], b["y"], b["text"], osm=b["osm"])
+            # 27.12.2026 (Daniel, Olten): nicht an ihrer Stelle gefunden -> Fahrwege durch die Umgebung vergleichen (fahrwegkette.py)
+            if FKZ is None:
+                FKZ = FK.Zeichnung(svg_text); an_ = collections.defaultdict(set)
+                for g in N["gleise"]:
+                    w_ = g["way"] if g["way"] in W else g["way"] // 100
+                    for m in W.get(w_, ()): an_[m].add(w_)
+                pl_ = {n: (v["x"], v["y"]) for n, v in KN.items() if v.get("x") is not None and v.get("y") is not None}
+            da, fehl = FK.kette(FKZ, pl_, b["osm"], W, K, T, an_)
+            if da: neben.append(b["osm"]); continue
+            bef("HT1", b["x"], b["y"], b["text"] + FK.text(fehl, WT), osm=b["osm"])
         elif r == "VB2" and (set(b.get("ways", ())) & pax_ways or "gruen" in b.get("farben", ())):
             bef("HT2", b["x"], b["y"], b["text"], ways=b.get("ways"))
         elif r == "VC1" and set(b.get("ways", ())) & pax_ways:
@@ -416,7 +427,7 @@ def pruefen(svg_text, N, osm):
     # HT5 Fahrwege
     BEF += _fahrwege(N, KN, GO, GP_, lage, gleise, pax_ways, knoten_pax, T, W, K)
     zaehl = {r: sum(1 for b in BEF if b["regel"] == r) for r in REGELN}
-    return dict(zaehl=zaehl, befunde=BEF, auf_plan=n_auf, osm_abgleich={r: sum(1 for b in VA if b["regel"] == r) for r in sorted({b["regel"] for b in VA})})
+    return dict(zaehl=zaehl, befunde=BEF, auf_plan=n_auf, weichen_neben_stelle=neben, osm_abgleich={r: sum(1 for b in VA if b["regel"] == r) for r in sorted({b["regel"] for b in VA})})
 
 
 def _plan_richtung(GO, KN, n, k, e, v):

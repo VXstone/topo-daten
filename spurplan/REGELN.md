@@ -40,7 +40,10 @@ Knoten in Plan und OSM gleich – Äste nach der Hauptrichtung in zwei Seiten, W
 Weiche nur geradeaus; DKW-Symbol = ein Knoten. Prüffälle `hauptgleis_faelle/` (Giesshübel, Spurwechsel fehlt, Schere, falsche
 Seite; je 0°/90°), Selbsttest in `seite` und `pruefstand`. Ziel ist **0** in jedem Plan; bis dahin Ausgangsstand als Basis
 (`hauptgleis_basis.json`), jeder **neue** Befund macht `seite` rot (wie G0). Berichte nennen G0 **und** HT. Zielbilder von Hand (ohne Netzmodell) nur aus der
-Weichenfolge je Hauptgleis aus OSM, die Liste wird mitgegeben. **Netzmodell = gezeichneter Plan (seit 21.11., V4c):** zeichnet
+Weichenfolge je Hauptgleis aus OSM, die Liste wird mitgegeben. **Fahrwege statt Weichenort (seit 27.12., Daniel zu Olten:
+«nicht einzelne Weiche, Ketten von Fahrwegen»):** findet HT1 eine Weiche nicht an ihrer Stelle, gilt sie trotzdem als gezeichnet, wenn
+alle Fahrwege über sie im Plan bestehen und ohne sie in OSM einer fehlte; sonst nennt der Befund die fehlenden Fahrwege von Gleis
+zu Gleis (`code/fahrwegkette.py`). **Netzmodell = gezeichneter Plan (seit 21.11., V4c):** zeichnet
 die Typvorlage den Bahnhof neu (`vorlage.py`), legt sie auch `<key>_netz.json` auf ihre Zeichnung – OSM-Weichen eins zu eins an
 den Abzweig der Vorlage (Reihenfolge längs bleibt), übrige Knoten über Abgänge/Gleisnummern abgebildet, OSM-Verbindungen
 zwischen zwei Weichen, die der allgemeine Lauf nicht zeichnete (Spurwechsel), ergänzt; Lauf-Fassung bleibt `<key>_netz_lauf.json`.

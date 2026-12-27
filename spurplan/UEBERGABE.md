@@ -486,3 +486,8 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 ### 27.12.2026 – PDF-Export der Regionalpläne (Wunsch Daniel 27.12. 19:07)
 - Feedback-Seite: Knopf «PDF herunterladen» neben «SVG herunterladen», nur bei Regionalplänen. `feedback/pdf_export.js` schreibt den Plan im Browser als Vektor-PDF (eine Seite, lange Seite höchstens A2: grössere Seiten zeigte das iPhone abgeschnitten, Daniel 27.12. 19:37); `bauen.py` setzt Code und Schrift (`feedback/pdf_schrift.json`, Fira Sans) in die Seite ein.
 - Falle: der Export kennt nur die SVG-Elemente der Regionalpläne. Kommt ein neues Element oder Zeichen in die Pläne (z. B. `clipPath`, «≥»), meldet der Knopf den Grund; dann `pdf_export.js` ergänzen bzw. `pdf_schrift.py` neu laufen lassen.
+
+### 27.12.2026 – HT1 vergleicht Fahrwege statt Weichenort (Auftrag nach Daniels Frage zu Olten, REGELN Kopf «HT»)
+- Neu `fahrwegkette.py`, aufgerufen von `hauptgleis.py` (HT1). Olten HT1 10 → 2 (635802715, 635804037 nicht entscheidbar); die drei Pin-Stellen gelten als gezeichnet. Prüffälle `hauptgleis_faelle` bestanden.
+- Gegenprobe an v255 (Zofingen, Murten, Ins, Olten, Aarau, Rothrist): Abzweig einer als gezeichnet geltenden Weiche gelöscht → 155 von 168 fallen durch. Die 13 übrigen sind nicht einzeln angesehen (am ehesten besteht dieselbe Verbindung auch auf einem anderen Weg).
+- Noch zu tun, bevor das auf main geht: `hauptgleis.py --alle` über alle Pläne gegen den Stand davor (auch Laufzeit), die 13 Stellen ansehen, Basel und Bern messen, die Daumenregel `_verbindung_da` in `id_topologie.py` (24.12.) durch denselben Vergleich ersetzen.
