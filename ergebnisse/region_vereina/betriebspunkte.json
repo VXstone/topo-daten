@@ -1,4 +1,66 @@
 {
+ "saas": {
+  "name": "Saas",
+  "id": 26032230,
+  "lat": 46.9075454,
+  "lon": 9.8101839,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   13849975568
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "jenaz": {
+  "name": "Jenaz",
+  "id": 26032254,
+  "lat": 46.9296373,
+  "lon": 9.7184824,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2223151638
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "grusch": {
+  "name": "Grüsch",
+  "id": 26032347,
+  "lat": 46.9806046,
+  "lon": 9.6458358,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2283528963
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "malans": {
+  "name": "Malans",
+  "id": 26032373,
+  "lat": 46.9777283,
+  "lon": 9.5737102,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
  "bever": {
   "name": "Bever",
   "id": 85763797,
@@ -13,6 +75,39 @@
    2183455684
   ],
   "weichen": 8,
+  "normalspur": false,
+  "dienst": false
+ },
+ "schiers": {
+  "name": "Schiers",
+  "id": 265649369,
+  "lat": 46.9680361,
+  "lon": 9.6879922,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   9174288625,
+   13849975527
+  ],
+  "weichen": 6,
+  "normalspur": false,
+  "dienst": false
+ },
+ "kublis": {
+  "name": "Küblis",
+  "id": 265649390,
+  "lat": 46.9142005,
+  "lon": 9.7717856,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   8874884009
+  ],
+  "weichen": 4,
   "normalspur": false,
   "dienst": false
  },
@@ -195,6 +290,28 @@
   "normalspur": false,
   "dienst": false
  },
+ "untervaz_trimmis": {
+  "name": "Untervaz-Trimmis",
+  "id": 266216968,
+  "lat": 46.9189285,
+  "lon": 9.5591582,
+  "radius": 700.0,
+  "spuren": [
+   "1000",
+   "1000;1435"
+  ],
+  "gleisenden": [
+   2519803104,
+   2519803109,
+   2519803116,
+   2519803154,
+   2519803186,
+   9181946627
+  ],
+  "weichen": 20,
+  "normalspur": false,
+  "dienst": false
+ },
  "scuol_tarasp": {
   "name": "Scuol-Tarasp",
   "id": 334580415,
@@ -215,6 +332,20 @@
    2182644815
   ],
   "weichen": 13,
+  "normalspur": false,
+  "dienst": false
+ },
+ "fideris": {
+  "name": "Fideris",
+  "id": 373469866,
+  "lat": 46.922243,
+  "lon": 9.7337452,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 4,
   "normalspur": false,
   "dienst": false
  },
@@ -250,6 +381,323 @@
    2731398821
   ],
   "weichen": 12,
+  "normalspur": false,
+  "dienst": false
+ },
+ "landquart": {
+  "name": "Landquart",
+  "id": 2517831407,
+  "lat": 46.9672858,
+  "lon": 9.5547012,
+  "radius": 1894.3198566946628,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2235704083,
+   2235704135,
+   2235704137,
+   2235704141,
+   2235704148,
+   2235704162,
+   2235704272,
+   2235704273,
+   2235704292,
+   2235704298,
+   2235704300,
+   2235704305,
+   2235704309,
+   2235704311,
+   2235704313,
+   2235704609,
+   2235704622,
+   2235704641,
+   2235704965,
+   2235704976,
+   2235705081,
+   2235705242,
+   2235705270,
+   2518257182,
+   2518257216,
+   2518257277,
+   2518257278,
+   2518257283,
+   2518561914,
+   2518561916,
+   2518561944,
+   2518561950,
+   2518561952,
+   8254245951,
+   8254245953,
+   8254614578,
+   8254614579,
+   8254614580,
+   8287502425,
+   8287502426,
+   9176581874,
+   9176581875,
+   9176581876,
+   9176620097,
+   9176720917,
+   11261307596,
+   11261334657,
+   12372473115,
+   12372473116,
+   12372473117,
+   13853589424,
+   13853589425
+  ],
+  "weichen": 98,
+  "normalspur": false,
+  "dienst": false,
+  "mitglieder": [
+   "Landquart",
+   "Landquart Ried",
+   "Landquart GB"
+  ],
+  "titel": "Landquart · Ried · GB"
+ },
+ "chur": {
+  "name": "Chur",
+  "id": 2522151337,
+  "lat": 46.8535563,
+  "lon": 9.5296459,
+  "radius": 2312.324796859582,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2242777935,
+   2242777997,
+   2242778003,
+   2242778010,
+   2242778016,
+   2242778023,
+   2242778035,
+   2242778037,
+   2242778040,
+   2242778041,
+   2242778045,
+   2242778049,
+   2242778054,
+   2281409555,
+   2281409815,
+   2281409832,
+   2281409846,
+   2283000203,
+   2283340808,
+   2283340810,
+   2522343760,
+   2522343762,
+   2522343763,
+   2522343764,
+   2522343765
+  ],
+  "weichen": 71,
+  "normalspur": false,
+  "dienst": false,
+  "mitglieder": [
+   "Chur",
+   "Chur West"
+  ],
+  "titel": "Chur · West"
+ },
+ "domat_ems": {
+  "name": "Domat/Ems",
+  "id": 2533670535,
+  "lat": 46.833235,
+  "lon": 9.4531304,
+  "radius": 700.0,
+  "spuren": [
+   "1000",
+   "1000;1435"
+  ],
+  "gleisenden": [
+   501830138
+  ],
+  "weichen": 6,
+  "normalspur": false,
+  "dienst": false
+ },
+ "ems_werk": {
+  "name": "Ems Werk",
+  "id": 2533670536,
+  "lat": 46.8286302,
+  "lon": 9.430671,
+  "radius": 700.0,
+  "spuren": [
+   "1000",
+   "1000;1435"
+  ],
+  "gleisenden": [
+   2242573391,
+   2242623989,
+   2242680907
+  ],
+  "weichen": 15,
+  "normalspur": false,
+  "dienst": false
+ },
+ "bonaduz": {
+  "name": "Bonaduz",
+  "id": 2627149261,
+  "lat": 46.8103405,
+  "lon": 9.3979824,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": false
+ },
+ "reichenau_tamins": {
+  "name": "Reichenau-Tamins",
+  "id": 2627149262,
+  "lat": 46.8240714,
+  "lon": 9.413344,
+  "radius": 1003.0309537454505,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2242427127,
+   2242427134,
+   2242427148,
+   2242427163,
+   2242427164,
+   5122914738,
+   6046437401
+  ],
+  "weichen": 22,
+  "normalspur": false,
+  "dienst": false,
+  "mitglieder": [
+   "Reichenau-Tamins",
+   "Reichenau Farsch"
+  ],
+  "titel": "Reichenau-Tamins · Reichenau Farsch"
+ },
+ "rhazuns": {
+  "name": "Rhäzüns",
+  "id": 2627149263,
+  "lat": 46.7997783,
+  "lon": 9.3992046,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": false
+ },
+ "cazis": {
+  "name": "Cazis",
+  "id": 2627167875,
+  "lat": 46.7198821,
+  "lon": 9.4327725,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": false
+ },
+ "rodels_realta": {
+  "name": "Rodels-Realta",
+  "id": 2627167878,
+  "lat": 46.7355716,
+  "lon": 9.4333104,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2298902266
+  ],
+  "weichen": 4,
+  "normalspur": false,
+  "dienst": false
+ },
+ "rothenbrunnen": {
+  "name": "Rothenbrunnen",
+  "id": 2627167879,
+  "lat": 46.7678771,
+  "lon": 9.4194974,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   423941748,
+   2627167890
+  ],
+  "weichen": 5,
+  "normalspur": false,
+  "dienst": false
+ },
+ "surava": {
+  "name": "Surava",
+  "id": 2627208364,
+  "lat": 46.6670236,
+  "lon": 9.6203088,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2193117358,
+   2193117379,
+   2193117381,
+   2193117424
+  ],
+  "weichen": 6,
+  "normalspur": false,
+  "dienst": false
+ },
+ "thusis": {
+  "name": "Thusis",
+  "id": 2627208365,
+  "lat": 46.6982369,
+  "lon": 9.4405157,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2295214039,
+   2295214053,
+   2295214054,
+   2295214057,
+   2295214063,
+   2295214068,
+   2295214076,
+   2295214239,
+   2295214272,
+   2295214273,
+   2627208374
+  ],
+  "weichen": 22,
+  "normalspur": false,
+  "dienst": false
+ },
+ "tiefencastel": {
+  "name": "Tiefencastel",
+  "id": 2627208366,
+  "lat": 46.6640465,
+  "lon": 9.5724984,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2190227766
+  ],
+  "weichen": 3,
   "normalspur": false,
   "dienst": false
  },
@@ -328,7 +776,7 @@
   "id": 2731339186,
   "lat": 46.7648182,
   "lon": 10.1030516,
-  "radius": 943.8858603396073,
+  "radius": 943.3990012295295,
   "spuren": [
    "1000"
   ],
@@ -451,6 +899,43 @@
   "normalspur": false,
   "dienst": false
  },
+ "felsberg": {
+  "name": "Felsberg",
+  "id": 8131642927,
+  "lat": 46.8430836,
+  "lon": 9.4812391,
+  "radius": 700.0,
+  "spuren": [
+   "1000",
+   "1000;1435"
+  ],
+  "gleisenden": [
+   2282865874,
+   2282865884,
+   2282866003,
+   8977342513,
+   8977377569,
+   8977377593,
+   8977377594
+  ],
+  "weichen": 16,
+  "normalspur": false,
+  "dienst": false
+ },
+ "alvaneu": {
+  "name": "Alvaneu",
+  "id": 12570975664,
+  "lat": 46.6710811,
+  "lon": 9.6516348,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": false
+ },
  "filisur": {
   "name": "Filisur",
   "id": 12999393359,
@@ -467,6 +952,57 @@
    2459793265
   ],
   "weichen": 11,
+  "normalspur": false,
+  "dienst": false
+ },
+ "haldenstein": {
+  "name": "Haldenstein",
+  "id": 13853589352,
+  "lat": 46.8769719,
+  "lon": 9.5330542,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2522099387,
+   2522099388
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": false
+ },
+ "furna": {
+  "name": "Furna",
+  "id": 26032291,
+  "lat": 46.9396016,
+  "lon": 9.7089565,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   9174115182
+  ],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": false
+ },
+ "chur_wiesental": {
+  "name": "Chur Wiesental",
+  "id": 255076727,
+  "lat": 46.8619098,
+  "lon": 9.5314603,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   1573105356,
+   2283340881,
+   2522151401
+  ],
+  "weichen": 2,
   "normalspur": false,
   "dienst": false
  },
@@ -514,6 +1050,20 @@
   "normalspur": false,
   "dienst": false
  },
+ "seewis_pardisla": {
+  "name": "Seewis-Pardisla",
+  "id": 266218277,
+  "lat": 46.9769883,
+  "lon": 9.6324631,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
  "s_chanf_marathon": {
   "name": "S-chanf Marathon",
   "id": 984712525,
@@ -525,6 +1075,20 @@
   ],
   "gleisenden": [],
   "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
+ "zizers": {
+  "name": "Zizers",
+  "id": 2519818871,
+  "lat": 46.9349377,
+  "lon": 9.5596096,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
   "normalspur": false,
   "dienst": false
  },
@@ -556,12 +1120,26 @@
   "normalspur": false,
   "dienst": false
  },
+ "igis": {
+  "name": "Igis",
+  "id": 13853589407,
+  "lat": 46.9496932,
+  "lon": 9.5647942,
+  "radius": 700.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
  "klosters_selfranga": {
   "name": "Klosters Selfranga",
   "id": 13849975746,
   "lat": 46.856284,
   "lon": 9.8831911,
-  "radius": 797.07255927947,
+  "radius": 796.6589908497684,
   "spuren": [
    "1000"
   ],
@@ -584,7 +1162,7 @@
   "id": 13839962935,
   "lat": 46.7618212,
   "lon": 10.0869529,
-  "radius": 480.20143621044303,
+  "radius": 479.88033438916466,
   "spuren": [
    "1000"
   ],
@@ -604,6 +1182,62 @@
   ],
   "gleisenden": [],
   "weichen": 4,
+  "normalspur": false,
+  "dienst": true
+ },
+ "malans_ost": {
+  "name": "Malans Ost",
+  "id": 13849975422,
+  "lat": 46.9760913,
+  "lon": 9.5813348,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": true
+ },
+ "mundaditsch": {
+  "name": "Mundaditsch",
+  "id": 13849975523,
+  "lat": 46.9769235,
+  "lon": 9.6595697,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": true
+ },
+ "schiers_schlangenboden": {
+  "name": "Schiers Schlangenboden",
+  "id": 13849975528,
+  "lat": 46.961712,
+  "lon": 9.7007634,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": true
+ },
+ "kublis_ariesch": {
+  "name": "Küblis Ariesch",
+  "id": 13849975559,
+  "lat": 46.9154068,
+  "lon": 9.7628842,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
   "normalspur": false,
   "dienst": true
  },
@@ -693,6 +1327,34 @@
   "normalspur": false,
   "dienst": true
  },
+ "sils_im_domleschg": {
+  "name": "Sils im Domleschg",
+  "id": 13853589232,
+  "lat": 46.7013029,
+  "lon": 9.4610235,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": true
+ },
+ "trimmis_abzw": {
+  "name": "Trimmis (Abzw)",
+  "id": 13853589358,
+  "lat": 46.89789,
+  "lon": 9.5432582,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 1,
+  "normalspur": false,
+  "dienst": true
+ },
  "bergun_bravuogn": {
   "name": "Bergün/Bravuogn",
   "id": -1001,
@@ -729,12 +1391,28 @@
   "normalspur": false,
   "dienst": true
  },
+ "buel": {
+  "name": "Büel",
+  "id": 13849975578,
+  "lat": 46.8875089,
+  "lon": 9.855481,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2304073801
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": true
+ },
  "carolina": {
   "name": "Carolina",
   "id": 266203375,
   "lat": 46.6696236,
   "lon": 10.058595,
-  "radius": 427.7822624672691,
+  "radius": 427.6235167295857,
   "spuren": [
    "1000"
   ],
@@ -761,6 +1439,22 @@
   "normalspur": false,
   "dienst": true
  },
+ "solis": {
+  "name": "Solis",
+  "id": 2627208363,
+  "lat": 46.6811698,
+  "lon": 9.5250314,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2627208370
+  ],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": true
+ },
  "muot": {
   "name": "Muot",
   "id": 2627264192,
@@ -774,6 +1468,82 @@
    2323478085
   ],
   "weichen": 3,
+  "normalspur": false,
+  "dienst": true
+ },
+ "zizers_altloser": {
+  "name": "Zizers Altlöser",
+  "id": 9541738210,
+  "lat": 46.93853,
+  "lon": 9.55912,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": true
+ },
+ "trimmis": {
+  "name": "Trimmis",
+  "id": 9542763333,
+  "lat": 46.9078465,
+  "lon": 9.551243,
+  "radius": 400.0,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [
+   2519815943,
+   2519815952,
+   2519815968,
+   2519816003,
+   2519816006
+  ],
+  "weichen": 5,
+  "normalspur": false,
+  "dienst": true
+ },
+ "serneus": {
+  "name": "Serneus",
+  "id": 9542763343,
+  "lat": 46.8942396,
+  "lon": 9.8423247,
+  "radius": 411.6537637153404,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
+  "normalspur": false,
+  "dienst": true
+ },
+ "fuchsenwinkel": {
+  "name": "Fuchsenwinkel",
+  "id": 12549142753,
+  "lat": 46.9435435,
+  "lon": 9.7056168,
+  "radius": 625.41948001744,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": true
+ },
+ "capals": {
+  "name": "Capäls",
+  "id": 12549142754,
+  "lat": 46.9123837,
+  "lon": 9.7914633,
+  "radius": 621.0734087957899,
+  "spuren": [
+   "1000"
+  ],
+  "gleisenden": [],
+  "weichen": 2,
   "normalspur": false,
   "dienst": true
  }

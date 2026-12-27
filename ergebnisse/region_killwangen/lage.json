@@ -14,90 +14,144 @@
   "merge_junction_m": 200
  },
  "Otelfingen": [
-  853,
-  -137
+  1764,
+  -551
  ],
  "Würenlos": [
-  548,
-  33
+  1459,
+  -381
+ ],
+ "Holderbank AG": [
+  -1154,
+  -385
  ],
  "Baden": [
-  -85,
-  -220
+  656,
+  -363
+ ],
+ "Brugg": [
+  -738,
+  -695
  ],
  "Killwangen-Spreitenbach": [
-  517,
-  387
+  1537,
+  -123
+ ],
+ "Lupfig": [
+  -1012,
+  -52
  ],
  "Mägenwil": [
-  -909,
-  651
+  -471,
+  366
+ ],
+ "Othmarsingen": [
+  -1001,
+  644
  ],
  "Turgi": [
-  -418,
-  -578
+  38,
+  -546
  ],
  "Wettingen": [
-  227,
-  63
+  1068,
+  -273
+ ],
+ "Wildegg": [
+  -1316,
+  -131
+ ],
+ "Hendschiken": [
+  -929,
+  1089
  ],
  "Mellingen Heitersberg": [
-  -223,
-  477
+  551,
+  103
+ ],
+ "Brunegg": [
+  -1006,
+  396
  ],
  "Langacher": [
-  258,
-  349
+  1192,
+  -67
  ],
  "Gruemet": [
-  -480,
-  535
+  294,
+  161
+ ],
+ "Gexi": [
+  -1132,
+  919
+ ],
+ "Brugg Süd": [
+  -1001,
+  -529
+ ],
+ "Brugg West": [
+  -1174,
+  -842
  ],
  "Baden Oberstadt": [
-  -26,
-  53
+  797,
+  -215
  ],
  "Mellingen": [
-  -272,
-  323
+  535,
+  -19
  ],
- "Abgang 702 #13": [
-  -560,
-  -856
+ "Abgang 702 #24": [
+  -197,
+  -729
  ],
- "Abgang 710 #14": [
-  -722,
-  -850
+ "Abgang 650 #25": [
+  -1295,
+  1094
  ],
- "Abgang 710 #15": [
-  770,
-  659
+ "Abgang 653 #26": [
+  -755,
+  1392
  ],
- "Abgang 646 #16": [
-  -1316,
-  657
+ "Abgang 710 #27": [
+  1899,
+  -11
  ],
- "Abgang 650 #17": [
-  -1305,
-  781
+ "Abgang 700 #28": [
+  -1451,
+  -917
  ],
- "Abgang 703 #18": [
-  1130,
-  -287
+ "Abgang 640 #29": [
+  -1458,
+  163
+ ],
+ "Abgang 703 #30": [
+  2041,
+  -700
  ],
  "drehung_auto": {
   "Otelfingen": -30.0,
   "Würenlos": -30,
-  "Baden": 45.0,
-  "Killwangen-Spreitenbach": 45.0,
+  "Holderbank AG": -61.1,
+  "Baden": 15.0,
+  "Brugg": 15,
+  "Killwangen-Spreitenbach": 15,
+  "Lupfig": 90.0,
   "Mägenwil": -15.0,
-  "Turgi": 45.0,
-  "Wettingen": 45.0,
+  "Othmarsingen": -90.0,
+  "Turgi": 15,
+  "Wettingen": 15,
+  "Wildegg": -61.1,
+  "Hendschiken": 60,
   "Mellingen Heitersberg": -14.9,
+  "Brunegg": -90.0,
   "Langacher": -14.9,
   "Gruemet": -15.0,
-  "Baden Oberstadt": -48.5,
-  "Mellingen": -48.5
+  "Gexi": -45.0,
+  "Brugg Süd": -90.0,
+  "Brugg West": 15,
+  "Baden Oberstadt": -37.8,
+  "Mellingen": -37.8
  },
  "achsen_auto": [
   {
@@ -123,13 +177,40 @@
   },
   {
    "knoten": [
+    "Brugg",
+    "Abgang 640"
+   ],
+   "richtung": 120.2,
+   "geo": 120.2,
+   "fest": null,
+   "eigen": []
+  },
+  {
+   "knoten": [
+    "Brugg",
+    "Brugg Süd",
+    "Brunegg",
+    "Othmarsingen",
+    "Hendschiken"
+   ],
+   "richtung": 90.0,
+   "geo": 90.6,
+   "fest": null,
+   "eigen": [
+    "Othmarsingen",
+    "Brugg Süd",
+    "Brunegg"
+   ]
+  },
+  {
+   "knoten": [
     "Killwangen-Spreitenbach",
     "Gruemet",
     "Mägenwil",
-    "Abgang 650"
+    "Othmarsingen"
    ],
    "richtung": 165.0,
-   "geo": 166.3,
+   "geo": 164.7,
    "fest": null,
    "eigen": [
     "Gruemet",
@@ -142,26 +223,42 @@
     "Killwangen-Spreitenbach",
     "Wettingen",
     "Turgi",
-    "Abgang 710"
+    "Brugg",
+    "Brugg West",
+    "Abgang 700"
    ],
-   "richtung": -135.0,
-   "geo": -142.2,
-   "fest": null,
+   "richtung": -165,
+   "geo": -155.9,
+   "fest": "Wettingen",
    "eigen": [
-    "Wettingen",
     "Killwangen-Spreitenbach",
-    "Turgi"
+    "Brugg",
+    "Turgi",
+    "Brugg West"
    ]
   },
   {
    "knoten": [
     "Mägenwil",
-    "Abgang 646"
+    "Brunegg"
    ],
-   "richtung": 167.0,
-   "geo": 167.0,
+   "richtung": -146.5,
+   "geo": -146.5,
    "fest": null,
    "eigen": []
+  },
+  {
+   "knoten": [
+    "Othmarsingen",
+    "Gexi",
+    "Abgang 650"
+   ],
+   "richtung": 135.0,
+   "geo": 137.5,
+   "fest": null,
+   "eigen": [
+    "Gexi"
+   ]
   },
   {
    "knoten": [
@@ -184,6 +281,27 @@
    "eigen": []
   },
   {
+   "knoten": [
+    "Gexi",
+    "Hendschiken",
+    "Abgang 653"
+   ],
+   "richtung": 60,
+   "geo": 32.8,
+   "fest": "Hendschiken",
+   "eigen": []
+  },
+  {
+   "knoten": [
+    "Brugg Süd",
+    "Brugg West"
+   ],
+   "richtung": -126.2,
+   "geo": -126.2,
+   "fest": null,
+   "eigen": []
+  },
+  {
    "knoten": [],
    "achswechsel": true,
    "richtung": null,
@@ -192,11 +310,15 @@
   }
  ],
  "drehung": {
-  "Würenlos": -30
+  "Würenlos": -30,
+  "Wettingen": 15,
+  "Hendschiken": 60
  },
  "suche": {
   "drehung": {
-   "Würenlos": -30
+   "Würenlos": -30,
+   "Wettingen": 15,
+   "Hendschiken": 60
   }
  }
 }

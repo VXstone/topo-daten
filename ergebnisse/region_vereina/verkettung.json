@@ -1,5 +1,85 @@
 {
  "paare": {
+  "capals|saas": {
+   "saas": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "capals": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "saas|serneus": {
+   "saas": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "serneus": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "furna|jenaz": {
+   "jenaz": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "furna": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "fideris|jenaz": {
+   "jenaz": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "fideris": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "grusch|mundaditsch": {
+   "grusch": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "mundaditsch": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
   "bever|la_punt_chamues_ch": {
    "bever": [
     [
@@ -55,6 +135,100 @@
      "ports",
      true,
      "940"
+    ]
+   ]
+  },
+  "mundaditsch|schiers": {
+   "schiers": [
+    [
+     "ports",
+     true,
+     null
+    ],
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "mundaditsch": [
+    [
+     "ports",
+     true,
+     "910"
+    ],
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "schiers|schiers_schlangenboden": {
+   "schiers": [
+    [
+     "ports",
+     true,
+     "910"
+    ],
+    [
+     "ports",
+     true,
+     null
+    ]
+   ],
+   "schiers_schlangenboden": [
+    [
+     "ports",
+     true,
+     "910"
+    ],
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "kublis|kublis_ariesch": {
+   "kublis": [
+    [
+     "ports",
+     true,
+     "910"
+    ],
+    [
+     "ports",
+     true,
+     null
+    ]
+   ],
+   "kublis_ariesch": [
+    [
+     "ports",
+     true,
+     null
+    ],
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "capals|kublis": {
+   "kublis": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "capals": [
+    [
+     "ports",
+     true,
+     "910"
     ]
    ]
   },
@@ -266,12 +440,70 @@
     ]
    ]
   },
+  "trimmis|untervaz_trimmis": {
+   "untervaz_trimmis": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "trimmis": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "untervaz_trimmis|zizers": {
+   "untervaz_trimmis": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "zizers": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
   "ardez|scuol_tarasp": {
    "scuol_tarasp": [
     [
      "ports",
      true,
      "960"
+    ]
+   ]
+  },
+  "fideris|kublis_ariesch": {
+   "fideris": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "kublis_ariesch": [
+    [
+     "ports",
+     true,
+     "910"
     ]
    ]
   },
@@ -339,6 +571,342 @@
      "ports",
      true,
      null
+    ]
+   ]
+  },
+  "landquart|zizers_altloser": {
+   "landquart": [
+    [
+     "pfeile",
+     false,
+     null
+    ]
+   ],
+   "zizers_altloser": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "chur|felsberg": {
+   "chur": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "felsberg": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "chur|chur_wiesental": {
+   "chur": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "pfeile",
+     false,
+     null
+    ],
+    [
+     "pfeile",
+     false,
+     null
+    ]
+   ],
+   "chur_wiesental": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "pfeile",
+     false,
+     null
+    ],
+    [
+     "pfeile",
+     false,
+     null
+    ]
+   ]
+  },
+  "domat_ems|felsberg": {
+   "domat_ems": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "felsberg": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "domat_ems|ems_werk": {
+   "domat_ems": [
+    [
+     "ports",
+     true,
+     null
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "ems_werk": [
+    [
+     "ports",
+     true,
+     null
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "ems_werk|reichenau_tamins": {
+   "ems_werk": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "reichenau_tamins": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "bonaduz|rhazuns": {
+   "bonaduz": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "rhazuns": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "bonaduz|reichenau_tamins": {
+   "bonaduz": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "reichenau_tamins": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "rhazuns|rothenbrunnen": {
+   "rhazuns": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "rothenbrunnen": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "cazis|rodels_realta": {
+   "cazis": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "rodels_realta": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "cazis|thusis": {
+   "cazis": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "thusis": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "rodels_realta|rothenbrunnen": {
+   "rodels_realta": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "rothenbrunnen": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "alvaneu|surava": {
+   "surava": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "alvaneu": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "surava|tiefencastel": {
+   "surava": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "tiefencastel": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "sils_im_domleschg|thusis": {
+   "thusis": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "sils_im_domleschg": [
+    [
+     "ports",
+     true,
+     "940"
+    ],
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "solis|tiefencastel": {
+   "tiefencastel": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "solis": [
+    [
+     "ports",
+     true,
+     "940"
     ]
    ]
   },
@@ -500,6 +1068,38 @@
     ]
    ]
   },
+  "buel|klosters_dorf": {
+   "klosters_dorf": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "buel": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "alvaneu|schmitten_gr_landwasserviadukt": {
+   "alvaneu": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "schmitten_gr_landwasserviadukt": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
   "filisur|filisur_nord": {
    "filisur": [
     [
@@ -539,6 +1139,70 @@
      "ports",
      true,
      "940"
+    ]
+   ]
+  },
+  "chur_wiesental|haldenstein": {
+   "haldenstein": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "chur_wiesental": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "haldenstein|trimmis_abzw": {
+   "haldenstein": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "trimmis_abzw": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
+  "fuchsenwinkel|furna": {
+   "furna": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "fuchsenwinkel": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
+  "zizers|zizers_altloser": {
+   "zizers": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "zizers_altloser": [
+    [
+     "ports",
+     true,
+     "920"
     ]
    ]
   },
@@ -626,6 +1290,22 @@
     ]
    ]
   },
+  "fuchsenwinkel|schiers_schlangenboden": {
+   "schiers_schlangenboden": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "fuchsenwinkel": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
+  },
   "selfranga_sud|vereina_nord": {
    "selfranga_sud": [
     [
@@ -700,6 +1380,48 @@
     ]
    ]
   },
+  "sils_im_domleschg|solis": {
+   "sils_im_domleschg": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ],
+   "solis": [
+    [
+     "ports",
+     true,
+     "940"
+    ]
+   ]
+  },
+  "trimmis|trimmis_abzw": {
+   "trimmis_abzw": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ],
+   "trimmis": [
+    [
+     "ports",
+     true,
+     "920"
+    ],
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
+  },
   "bergun_bravuogn|muot": {
    "bergun_bravuogn": [
     [
@@ -731,6 +1453,22 @@
      "940"
     ]
    ]
+  },
+  "buel|serneus": {
+   "buel": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ],
+   "serneus": [
+    [
+     "ports",
+     true,
+     "910"
+    ]
+   ]
   }
  },
  "befunde": [
@@ -747,6 +1485,12 @@
    "text": "Davos Dorf: 1 Gleis(e) nach Davos Platz, dort kommt keines zurück"
   },
   {
+   "regel": "V2",
+   "a": "landquart",
+   "b": "zizers_altloser",
+   "text": "Landquart – Zizers Altlöser: Gleis im einen Plan als Pfeil, im anderen als Abgang"
+  },
+  {
    "regel": "S1",
    "a": "scuol_tarasp",
    "b": "ftan_baraigla",
@@ -759,9 +1503,10 @@
    "text": "Davos Dorf: 0 Streckengleis(e) nach Davos Kongress/Eisstadion, Strangbild 1"
   },
   {
-   "regel": "S2",
-   "a": "klosters_dorf",
-   "text": "Klosters Dorf: Fahrbeziehung Abgang Landquart → Klosters Platz, im Plan fehlt der Abgang nach Abgang Landquart"
+   "regel": "S1",
+   "a": "zizers_altloser",
+   "b": "igis",
+   "text": "Zizers Altlöser: 0 Streckengleis(e) nach Igis, Strangbild 1"
   },
   {
    "regel": "S2",
@@ -775,8 +1520,13 @@
   },
   {
    "regel": "S2",
-   "a": "klosters_dorf",
-   "text": "Klosters Dorf: Fahrbeziehung Klosters Platz → Abgang Landquart, im Plan fehlt der Abgang nach Abgang Landquart"
+   "a": "zizers_altloser",
+   "text": "Zizers Altlöser: Fahrbeziehung Igis → Zizers, im Plan fehlt der Abgang nach Igis"
+  },
+  {
+   "regel": "S2",
+   "a": "zizers_altloser",
+   "text": "Zizers Altlöser: Fahrbeziehung Zizers → Igis, im Plan fehlt der Abgang nach Igis"
   }
  ]
 }

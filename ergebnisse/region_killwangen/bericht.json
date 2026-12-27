@@ -1,8 +1,14 @@
 {
  "region": "killwangen",
- "erzeugt": "2026-12-27 16:18 UTC",
- "code_commit": "253b53b6059d5a459d9d270d15d1619fd99754a1",
+ "erzeugt": "2026-12-27 17:12 UTC",
+ "code_commit": "02f1a4e143fd033ebe649d85f3910646e94b63a2",
  "bahnhoefe": {
+  "holderbank_ag": {
+   "name": "Holderbank AG",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "otelfingen": {
    "name": "Otelfingen",
    "ok": true,
@@ -21,20 +27,40 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "lupfig": {
+   "name": "Lupfig",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "magenwil": {
+   "name": "Mägenwil",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "brugg": {
+   "name": "Brugg",
+   "ok": true,
+   "befunde": "Befunde: {'B': 7}",
+   "optionen": [
+    "--hauptgleise"
+   ]
+  },
   "killwangen_spreitenbach": {
    "name": "Killwangen-Spreitenbach",
    "ok": true,
    "befunde": "Befunde: {'B': 1}",
    "optionen": []
   },
-  "turgi": {
-   "name": "Turgi",
+  "othmarsingen": {
+   "name": "Othmarsingen",
    "ok": true,
-   "befunde": "Befunde: {'A': 1}",
+   "befunde": "Befunde: {'D': 1}",
    "optionen": []
   },
-  "magenwil": {
-   "name": "Mägenwil",
+  "turgi": {
+   "name": "Turgi",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -45,8 +71,20 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "mellingen_heitersberg": {
-   "name": "Mellingen Heitersberg",
+  "wildegg": {
+   "name": "Wildegg",
+   "ok": true,
+   "befunde": "Befunde: {'B': 2, 'F': 1}",
+   "optionen": []
+  },
+  "hendschiken": {
+   "name": "Hendschiken",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "brunegg": {
+   "name": "Brunegg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -57,8 +95,32 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "mellingen_heitersberg": {
+   "name": "Mellingen Heitersberg",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "gruemet": {
    "name": "Gruemet",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "gexi": {
+   "name": "Gexi",
+   "ok": true,
+   "befunde": "Befunde: {'F': 1}",
+   "optionen": []
+  },
+  "brugg_sud": {
+   "name": "Brugg Süd",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "brugg_west": {
+   "name": "Brugg West",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -77,59 +139,72 @@
   }
  },
  "verkettung": {
-  "V1": 0,
-  "V2": 0,
-  "V3": 0,
-  "S1": 0,
-  "S2": 0,
+  "V1": 2,
+  "V2": 2,
+  "V3": 1,
+  "S1": 1,
+  "S2": 2,
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 79,
-  "ergebnis": 79,
+  "ausgang": 502,
+  "ergebnis": 308,
   "drehung": {
-   "Würenlos": -30
+   "Würenlos": -30,
+   "Wettingen": 15,
+   "Hendschiken": 60
   },
-  "varianten": 20
+  "varianten": 38
  },
  "netz_lage": 0,
  "topologie_region": {},
- "topologie_register": "Topologie-Register region_killwangen: 110 Weichen, Orte {'plan': 110}, Stellen offen 0 (Counter())",
+ "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [1203841563, 1251339626, 1251339721, 1251339867, 1295111497, 1295111538, 1295111610, 2090668365, 2090684940, 2090712427]\nTopologie-Register region_killwangen: 211 Weichen, Orte {'plan': 201, 'strecke': 10}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 4,
-  "ecken": 1
+  "treppen": 13,
+  "ecken": 5
  },
  "regeln": {
-  "G2": 6,
+  "G1?": 1,
+  "G2": 14,
   "G6": 1
  },
- "planrand": 1,
+ "planrand": 4,
  "lage": {
-  "L3": 3,
-  "L3a": 1
+  "L2": 1,
+  "L3a": 2,
+  "L3": 4
  },
  "kennzahlen": {
-  "verk_V1": 0,
-  "verk_V2": 0,
-  "verk_V3": 0,
-  "verk_S1": 0,
-  "verk_S2": 0,
+  "verk_V1": 2,
+  "verk_V2": 2,
+  "verk_V3": 1,
+  "verk_S1": 1,
+  "verk_S2": 2,
   "verk_S3": 0,
-  "regel_G2": 6,
+  "regel_G1?": 1,
+  "regel_G2": 14,
   "regel_G6": 1,
-  "ruhe_treppen": 4,
-  "ruhe_ecken": 1,
-  "planrand": 1,
-  "lage_L3": 3,
-  "lage_L3a": 1
+  "ruhe_treppen": 13,
+  "ruhe_ecken": 5,
+  "planrand": 4,
+  "lage_L2": 1,
+  "lage_L3a": 2,
+  "lage_L3": 4
  },
- "unruhe": 116,
+ "unruhe": 666,
  "unruhe_teile": {
-  "regel_G2": 12,
+  "verk_V1": 100,
+  "verk_V2": 100,
+  "verk_V3": 50,
+  "verk_S1": 50,
+  "verk_S2": 100,
+  "regel_G1?": 1,
+  "regel_G2": 28,
   "regel_G6": 3,
-  "ruhe_treppen": 32,
-  "ruhe_ecken": 4,
-  "planrand": 5,
-  "lage_L3": 60
+  "ruhe_treppen": 104,
+  "ruhe_ecken": 20,
+  "planrand": 20,
+  "lage_L2": 10,
+  "lage_L3": 80
  }
 }

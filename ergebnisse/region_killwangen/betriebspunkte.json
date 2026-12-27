@@ -43,6 +43,36 @@
   "normalspur": false,
   "dienst": false
  },
+ "schinznach_bad": {
+  "name": "Schinznach Bad",
+  "id": 2090657942,
+  "lat": 47.4517732,
+  "lon": 8.1668808,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 0,
+  "normalspur": false,
+  "dienst": false
+ },
+ "holderbank_ag": {
+  "name": "Holderbank AG",
+  "id": 2090662658,
+  "lat": 47.4286616,
+  "lon": 8.1666116,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   2090668372
+  ],
+  "weichen": 8,
+  "normalspur": false,
+  "dienst": false
+ },
  "baden": {
   "name": "Baden",
   "id": 3080695733,
@@ -61,12 +91,59 @@
   "normalspur": false,
   "dienst": false
  },
+ "brugg": {
+  "name": "Brugg",
+  "id": 3080695737,
+  "lat": 47.4808273,
+  "lon": 8.2087459,
+  "radius": 852.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1299453095,
+   1299562704,
+   1299562710,
+   1299562755,
+   1299562765,
+   1299562768,
+   1299562814,
+   1299562855,
+   1299562857,
+   1299562861,
+   1299562873,
+   1299562966,
+   1299593265,
+   1299915402,
+   1299915441,
+   1299915450,
+   1299915494,
+   1299915547,
+   1299915551,
+   1299915613,
+   1299915677,
+   1299915689,
+   1299919152,
+   1371995482,
+   1371995483,
+   2090165520,
+   9213251203,
+   9213251204,
+   9213251214,
+   9213251215,
+   9213674599,
+   9213674600
+  ],
+  "weichen": 73,
+  "normalspur": false,
+  "dienst": false
+ },
  "killwangen_spreitenbach": {
   "name": "Killwangen-Spreitenbach",
   "id": 3080695745,
   "lat": 47.4332976,
   "lon": 8.3541243,
-  "radius": 1806.3356548710467,
+  "radius": 1806.695433066939,
   "spuren": [
    "1435"
   ],
@@ -85,6 +162,43 @@
   ],
   "titel": "Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West"
  },
+ "lupfig": {
+  "name": "Lupfig",
+  "id": 3080695750,
+  "lat": 47.4451125,
+  "lon": 8.2149609,
+  "radius": 1674.0072563912436,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1329125078,
+   1329125114,
+   1329125116,
+   1329125191,
+   1329125194,
+   1329125213,
+   1329125274,
+   1329125315,
+   1329127222,
+   1329127224,
+   1329127229,
+   1329127231,
+   1329127235,
+   1329127236,
+   1329127272,
+   1329127280,
+   1329127281
+  ],
+  "weichen": 42,
+  "normalspur": false,
+  "dienst": false,
+  "mitglieder": [
+   "Lupfig",
+   "Birr"
+  ],
+  "titel": "Lupfig · Birr"
+ },
  "magenwil": {
   "name": "Mägenwil",
   "id": 3080695753,
@@ -99,9 +213,30 @@
    11687661566,
    11687691670,
    11687691717,
-   11687691719
+   11687691719,
+   13431554119,
+   13431554120
   ],
   "weichen": 16,
+  "normalspur": false,
+  "dienst": false
+ },
+ "othmarsingen": {
+  "name": "Othmarsingen",
+  "id": 3080695755,
+  "lat": 47.4073607,
+  "lon": 8.2148812,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1206067541,
+   1248839684,
+   1248839690,
+   1248868924
+  ],
+  "weichen": 30,
   "normalspur": false,
   "dienst": false
  },
@@ -150,6 +285,49 @@
   "normalspur": false,
   "dienst": false
  },
+ "wildegg": {
+  "name": "Wildegg",
+  "id": 3080695763,
+  "lat": 47.4155337,
+  "lon": 8.1631036,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1295111416,
+   1295111572,
+   1295111652,
+   13062310021,
+   13321572746,
+   13321572747,
+   13321572748,
+   13321572749
+  ],
+  "weichen": 30,
+  "normalspur": false,
+  "dienst": false
+ },
+ "hendschiken": {
+  "name": "Hendschiken",
+  "id": 4530557688,
+  "lat": 47.3892434,
+  "lon": 8.2073939,
+  "radius": 700.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1770522122,
+   2151866784,
+   2151866785,
+   2151866788,
+   2151866789
+  ],
+  "weichen": 13,
+  "normalspur": false,
+  "dienst": false
+ },
  "mellingen_heitersberg": {
   "name": "Mellingen Heitersberg",
   "id": 1248689899,
@@ -163,6 +341,20 @@
   "weichen": 13,
   "normalspur": false,
   "dienst": false
+ },
+ "brunegg": {
+  "name": "Brunegg",
+  "id": 11575992604,
+  "lat": 47.4205471,
+  "lon": 8.2216365,
+  "radius": 400.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": true
  },
  "langacher": {
   "name": "Langacher",
@@ -194,12 +386,57 @@
   "normalspur": false,
   "dienst": true
  },
+ "gexi": {
+  "name": "Gexi",
+  "id": -1006,
+  "lat": 47.3928,
+  "lon": 8.1945,
+  "radius": 400.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 3,
+  "normalspur": false,
+  "dienst": true
+ },
+ "brugg_sud": {
+  "name": "Brugg Süd",
+  "id": -1007,
+  "lat": 47.4713,
+  "lon": 8.2086,
+  "radius": 400.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   1299562635,
+   1299562730
+  ],
+  "weichen": 6,
+  "normalspur": false,
+  "dienst": true
+ },
+ "brugg_west": {
+  "name": "Brugg West",
+  "id": -1008,
+  "lat": 47.4805,
+  "lon": 8.1987,
+  "radius": 400.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [],
+  "weichen": 8,
+  "normalspur": false,
+  "dienst": true
+ },
  "baden_oberstadt": {
   "name": "Baden Oberstadt",
   "id": 3080689332,
   "lat": 47.4697081,
   "lon": 8.3043575,
-  "radius": 483.1917903722695,
+  "radius": 483.20003439402853,
   "spuren": [
    "1435"
   ],
@@ -216,7 +453,7 @@
   "id": 4989728167,
   "lat": 47.4301227,
   "lon": 8.2740526,
-  "radius": 623.519567589293,
+  "radius": 623.555871436694,
   "spuren": [
    "1435"
   ],

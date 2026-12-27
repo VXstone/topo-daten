@@ -1,5 +1,14 @@
 [
  {
+  "regel": "L2",
+  "text": "Baden Oberstadt liegt 2.7 km nördlich von Würenlos, im Plan darunter"
+ },
+ {
+  "regel": "L3a",
+  "plan": "Baden",
+  "text": "Baden: Achse im Plan nach O, auf der Karte nach S (73°)"
+ },
+ {
   "regel": "L3",
   "plan": "Killwangen-Spreitenbach",
   "text": "Killwangen-Spreitenbach: seitlicher Abgang 698 auf der falschen Seite"
@@ -12,7 +21,12 @@
  {
   "regel": "L3a",
   "plan": "Baden Oberstadt",
-  "text": "Baden Oberstadt: Achse im Plan nach NO, auf der Karte nach SO (84°)"
+  "text": "Baden Oberstadt: Achse im Plan nach NO, auf der Karte nach SO (73°)"
+ },
+ {
+  "regel": "L3",
+  "plan": "Brugg",
+  "text": "Brugg: Streckenreihenfolge ['Brugg Süd', 'Holderbank AG', 'Brugg West'] statt ['Holderbank AG', 'Brugg Süd', 'Brugg West']"
  },
  {
   "regel": "L3",

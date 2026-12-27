@@ -1,16 +1,40 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-27 16:25 UTC",
- "code_commit": "253b53b6059d5a459d9d270d15d1619fd99754a1",
+ "erzeugt": "2026-12-27 17:24 UTC",
+ "code_commit": "02f1a4e143fd033ebe649d85f3910646e94b63a2",
  "bahnhoefe": {
-  "davos_frauenkirch": {
-   "name": "Davos Frauenkirch",
+  "jenaz": {
+   "name": "Jenaz",
    "ok": true,
-   "befunde": "Befunde: {'A': 1}",
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "saas": {
+   "name": "Saas",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "bever": {
    "name": "Bever",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "grusch": {
+   "name": "Grüsch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "schiers": {
+   "name": "Schiers",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "kublis": {
+   "name": "Küblis",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -33,6 +57,12 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "davos_frauenkirch": {
+   "name": "Davos Frauenkirch",
+   "ok": true,
+   "befunde": "Befunde: {'A': 1}",
+   "optionen": []
+  },
   "davos_glaris": {
    "name": "Davos Glaris",
    "ok": true,
@@ -51,20 +81,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "guarda": {
-   "name": "Guarda",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "susch": {
    "name": "Susch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "ardez": {
-   "name": "Ardez",
+  "guarda": {
+   "name": "Guarda",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -75,8 +99,26 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "ardez": {
+   "name": "Ardez",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "scuol_tarasp": {
    "name": "Scuol-Tarasp",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "fideris": {
+   "name": "Fideris",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "untervaz_trimmis": {
+   "name": "Untervaz-Trimmis",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -87,14 +129,98 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "preda": {
-   "name": "Preda",
+  "klosters_platz": {
+   "name": "Klosters Platz",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "klosters_platz": {
-   "name": "Klosters Platz",
+  "landquart": {
+   "name": "Landquart",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": [
+    "--hauptgleise"
+   ]
+  },
+  "domat_ems": {
+   "name": "Domat/Ems",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "bonaduz": {
+   "name": "Bonaduz",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "ems_werk": {
+   "name": "Ems Werk",
+   "ok": true,
+   "befunde": "Befunde: {'D': 3}",
+   "optionen": [
+    "--hauptgleise"
+   ]
+  },
+  "chur": {
+   "name": "Chur",
+   "ok": true,
+   "befunde": "Befunde: {'A': 1, 'B': 5, 'D': 1}",
+   "optionen": [
+    "--hauptgleise"
+   ]
+  },
+  "cazis": {
+   "name": "Cazis",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "reichenau_tamins": {
+   "name": "Reichenau-Tamins",
+   "ok": true,
+   "befunde": "Befunde: {'B': 4}",
+   "optionen": []
+  },
+  "rhazuns": {
+   "name": "Rhäzüns",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "rodels_realta": {
+   "name": "Rodels-Realta",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "rothenbrunnen": {
+   "name": "Rothenbrunnen",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "surava": {
+   "name": "Surava",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "tiefencastel": {
+   "name": "Tiefencastel",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "thusis": {
+   "name": "Thusis",
+   "ok": true,
+   "befunde": "Befunde: {'F': 1}",
+   "optionen": []
+  },
+  "preda": {
+   "name": "Preda",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -111,14 +237,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zuoz": {
-   "name": "Zuoz",
+  "samedan": {
+   "name": "Samedan",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "samedan": {
-   "name": "Samedan",
+  "zuoz": {
+   "name": "Zuoz",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -141,14 +267,50 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "davos_wolfgang": {
+   "name": "Davos Wolfgang",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "klosters_dorf": {
    "name": "Klosters Dorf",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_wolfgang": {
-   "name": "Davos Wolfgang",
+  "felsberg": {
+   "name": "Felsberg",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "alvaneu": {
+   "name": "Alvaneu",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "haldenstein": {
+   "name": "Haldenstein",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "filisur": {
+   "name": "Filisur",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "furna": {
+   "name": "Furna",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "chur_wiesental": {
+   "name": "Chur Wiesental",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -159,8 +321,8 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "filisur": {
-   "name": "Filisur",
+  "zizers": {
+   "name": "Zizers",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -185,6 +347,30 @@
   },
   "sasslatsch": {
    "name": "Sasslatsch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "malans_ost": {
+   "name": "Malans Ost",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "mundaditsch": {
+   "name": "Mundaditsch",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "schiers_schlangenboden": {
+   "name": "Schiers Schlangenboden",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "kublis_ariesch": {
+   "name": "Küblis Ariesch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -225,14 +411,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "anschlussgleis_davos_platz": {
-   "name": "Anschlussgleis Davos Platz",
+  "sils_im_domleschg": {
+   "name": "Sils im Domleschg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "carolina": {
-   "name": "Carolina",
+  "trimmis_abzw": {
+   "name": "Trimmis (Abzw)",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -243,8 +429,32 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "anschlussgleis_davos_platz": {
+   "name": "Anschlussgleis Davos Platz",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "buel": {
+   "name": "Büel",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "carolina": {
+   "name": "Carolina",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "stugl_stuls": {
    "name": "Stugl/Stuls",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "solis": {
+   "name": "Solis",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -254,100 +464,145 @@
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
+  },
+  "zizers_altloser": {
+   "name": "Zizers Altlöser",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "trimmis": {
+   "name": "Trimmis",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "serneus": {
+   "name": "Serneus",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "fuchsenwinkel": {
+   "name": "Fuchsenwinkel",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "capals": {
+   "name": "Capäls",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
   }
  },
  "verkettung": {
   "V1": 0,
-  "V2": 0,
+  "V2": 1,
   "V3": 2,
-  "S1": 2,
+  "S1": 3,
   "S2": 4,
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 74,
-  "ergebnis": 74,
-  "drehung": {},
-  "varianten": 26
+  "ausgang": 750,
+  "ergebnis": 462,
+  "drehung": {
+   "Filisur": 15,
+   "Sagliains": -45,
+   "Landquart": -180
+  },
+  "varianten": 38
  },
  "netz_lage": 0,
- "topologie_region": {},
- "topologie_register": "Topologie-Register region_vereina: 134 Weichen, Orte {'plan': 134}, Stellen offen 0 (Counter())",
+ "topologie_region": {
+  "T6": 2
+ },
+ "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [501830134, 507656826, 2235704110, 2235704150, 2235704331, 2235704397, 2242681363, 2242681394, 2242709045, 2282865870, 2282865928, 2298902295, 2517671309, 2517671342, 9177571114, 11261353107]\nTopologie-Register region_vereina: 291 Weichen, Orte {'plan': 289, 'strecke': 2}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 10,
-  "ecken": 1
+  "treppen": 25,
+  "ecken": 6
  },
  "regeln": {
-  "G1?": 2,
-  "G2": 7,
-  "G6": 1,
+  "G1?": 7,
+  "G2": 24,
+  "G4": 1,
+  "G6": 2,
   "G8": 1
  },
  "perrons": {
-  "P1": 1
+  "P1": 2
  },
- "planrand": 1,
+ "planrand": 2,
  "lage": {
   "L2": 2,
-  "L3a": 5,
+  "L3a": 10,
   "L3": 1
  },
  "kennzahlen": {
+  "topo_T6": 2,
   "verk_V1": 0,
-  "verk_V2": 0,
+  "verk_V2": 1,
   "verk_V3": 2,
-  "verk_S1": 2,
+  "verk_S1": 3,
   "verk_S2": 4,
   "verk_S3": 0,
-  "perron_P1": 1,
-  "regel_G1?": 2,
-  "regel_G2": 7,
-  "regel_G6": 1,
+  "perron_P1": 2,
+  "regel_G1?": 7,
+  "regel_G2": 24,
+  "regel_G4": 1,
+  "regel_G6": 2,
   "regel_G8": 1,
-  "ruhe_treppen": 10,
-  "ruhe_ecken": 1,
-  "planrand": 1,
+  "ruhe_treppen": 25,
+  "ruhe_ecken": 6,
+  "planrand": 2,
   "lage_L2": 2,
-  "lage_L3a": 5,
+  "lage_L3a": 10,
   "lage_L3": 1
  },
- "unruhe": 581,
+ "unruhe": 1008,
  "unruhe_teile": {
+  "topo_T6": 100,
+  "verk_V2": 50,
   "verk_V3": 100,
-  "verk_S1": 100,
+  "verk_S1": 150,
   "verk_S2": 200,
-  "perron_P1": 30,
-  "regel_G1?": 2,
-  "regel_G2": 14,
-  "regel_G6": 3,
+  "perron_P1": 60,
+  "regel_G1?": 7,
+  "regel_G2": 48,
+  "regel_G4": 10,
+  "regel_G6": 6,
   "regel_G8": 3,
-  "ruhe_treppen": 80,
-  "ruhe_ecken": 4,
-  "planrand": 5,
+  "ruhe_treppen": 200,
+  "ruhe_ecken": 24,
+  "planrand": 10,
   "lage_L2": 20,
   "lage_L3": 20
  },
  "vergleich": {
   "status": "schlechter",
   "schlechter": {
-   "perron_P1": 1,
-   "planrand": 1,
-   "regel_G2": 3,
-   "ruhe_ecken": 1,
-   "ruhe_treppen": 4,
-   "verk_S1": 2,
+   "perron_P1": 2,
+   "planrand": 2,
+   "regel_G2": 20,
+   "ruhe_ecken": 6,
+   "ruhe_treppen": 19,
+   "topo_T6": 2,
+   "verk_S1": 3,
    "verk_S2": 4,
+   "verk_V2": 1,
    "verk_V3": 2
   },
   "besser": {},
   "topologie_offen": {},
   "neu": {
-   "regel_G1?": 2,
-   "regel_G6": 1,
+   "regel_G1?": 7,
+   "regel_G4": 1,
+   "regel_G6": 2,
    "lage_L2": 2,
-   "lage_L3a": 5
+   "lage_L3a": 10
   },
-  "unruhe": 581,
-  "unruhe_basis": 104
+  "unruhe": 1008,
+  "unruhe_basis": 122
  }
 }
