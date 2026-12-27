@@ -1,4 +1,4 @@
-/* PDF-Export (Daniel 27.12.2026): schreibt den Plan als Vektor-PDF, eine Seite, gleiche Grösse wie die SVG-Datei.
+/* PDF-Export (Daniel 27.12.2026): schreibt den Plan als Vektor-PDF, eine Seite, lange Seite höchstens A2.
    Bewusst ohne Bibliothek: die Pläne brauchen nur rect/circle/ellipse/line/polyline/polygon/path (M L H V Q C Z) und text.
    Unbekanntes wird nicht still weggelassen, sondern bricht mit einer Meldung ab. Schrift: pdf_schrift.json (pdf_schrift.py). */
 async function planPdf(svgText, titel, SCHRIFT){
@@ -6,7 +6,7 @@ async function planPdf(svgText, titel, SCHRIFT){
   if(wurzel.nodeName!=="svg")throw new Error("Plan nicht lesbar");
   const vb=(wurzel.getAttribute("viewBox")||"").split(/[\s,]+/).map(Number);
   if(vb.length!==4||!vb.every(isFinite))throw new Error("viewBox fehlt");
-  const [X,Y,W,H]=vb, S=Math.min(.75,14400/Math.max(W,H));   // 1 px = 0.75 pt; 14400 pt (5.08 m) ist die grösste PDF-Seite
+  const [X,Y,W,H]=vb, S=Math.min(.75,1684/Math.max(W,H));   // lange Seite höchstens A2 (1684 pt): grosse Seiten (Olten 8282 pt) zeigte das iPhone abgeschnitten (Daniel 27.12.2026)
   const z=v=>{if(!isFinite(v))throw new Error("ungültige Zahl");return String(+(+v).toFixed(3))};
   const zahlen=s=>(s||"").match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi)?.map(Number)||[];
   const out=[], deck=new Map(), benutzt={"400":new Map(),"600":new Map()};
@@ -85,7 +85,7 @@ async function planPdf(svgText, titel, SCHRIFT){
         const d=zahlen(st["stroke-dasharray"]);if(d.length)out.push("["+d.map(z).join(" ")+"] 0 d")}
       out.push(p,fu&&li?(el.getAttribute("fill-rule")==="evenodd"?"B*":"B"):fu?(el.getAttribute("fill-rule")==="evenodd"?"f*":"f"):"S")}
     out.push("Q")}
-  out.push(`${z(S)} 0 0 ${z(-S)} ${z(-X*S)} ${z((Y+H)*S)} cm`);
+  out.push(`${S.toFixed(8)} 0 0 ${(-S).toFixed(8)} ${z(-X*S)} ${z((Y+H)*S)} cm`);
   gehe(wurzel,START);
 
   /* Datei zusammensetzen: Objekte als Bytes, Ströme gepackt, wo der Browser es kann */
@@ -111,7 +111,7 @@ async function planPdf(svgText, titel, SCHRIFT){
     for(let i=0;i<gl.length;i+=100){const t=gl.slice(i,i+100);cm+=`${t.length} beginbfchar\n${t.map(([k,[c]])=>`<${k.toString(16).padStart(4,"0")}> <${u16(c)}>`).join("\n")}\nendbfchar\n`}
     await strom(a+4,cm+"endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n")}
   await strom(4,out.join("\n"));
-  obj(1,"<< /Type /Catalog /Pages 2 0 R /ViewerPreferences << /DisplayDocTitle true >> >>");
+  obj(1,"<< /Type /Catalog /Pages 2 0 R /PageLayout /SinglePage /OpenAction [3 0 R /Fit] /ViewerPreferences << /DisplayDocTitle true >> >>");
   obj(2,"<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
   obj(3,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${z(W*S)} ${z(H*S)}] /Contents 4 0 R /Resources << /Font << ${fonts.join(" ")} >> /ExtGState << ${[...deck.values()].map(d=>`/${d.n} << /CA ${z(d.a)} /ca ${z(d.f)} >>`).join(" ")} >> >> >>`);
   obj(nr,`<< /Title <feff${u16(titel)}> >>`);
