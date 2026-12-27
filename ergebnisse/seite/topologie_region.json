@@ -1,9 +1,9 @@
 {
  "region": "region",
  "plan": "region.svg",
- "weichen": 358,
+ "weichen": 397,
  "orte": {
-  "plan": 303,
+  "plan": 359,
   "strecke": 27,
   "knoten": 2
  },
@@ -23,13 +23,13 @@
     "an keinem Ort gezeichnet"
    ],
    "lage": [
-    1810.0,
-    474.0
+    1056.7,
+    329.8
    ],
    "lagen": [
     [
-     1810.0,
-     474.0
+     1056.7,
+     329.8
     ]
    ],
    "osm": [
@@ -122,6 +122,23 @@
    "abstand_strecke_m": 4
   },
   {
+   "id": 81945661,
+   "lat": 47.3925421,
+   "lon": 8.1665754,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    87346366,
+    165513357,
+    200208002
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 33
+  },
+  {
    "id": 81955697,
    "lat": 47.3675474,
    "lon": 7.9148084,
@@ -206,6 +223,23 @@
    "abstand_strecke_m": 12
   },
   {
+   "id": 251699036,
+   "lat": 47.3904572,
+   "lon": 8.1736253,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    103925374,
+    165513382,
+    191434558
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 27
+  },
+  {
    "id": 259476097,
    "lat": 47.3471708,
    "lon": 7.9071355,
@@ -239,6 +273,23 @@
    "abstand_strecke_m": 1
   },
   {
+   "id": 279013223,
+   "lat": 47.3936558,
+   "lon": 8.162928,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    25596591,
+    1459706489,
+    1460647401
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 2
+  },
+  {
    "id": 289414107,
    "lat": 47.2079922,
    "lon": 7.5297525,
@@ -268,9 +319,9 @@
     702696963
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 18
   },
   {
    "id": 305592935,
@@ -370,9 +421,9 @@
     1137808392
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 11
   },
   {
    "id": 386898726,
@@ -404,9 +455,9 @@
     588133263
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 10
   },
   {
    "id": 389697651,
@@ -438,9 +489,9 @@
     902335244
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 15
+   "abstand_strecke_m": 23
   },
   {
    "id": 389711776,
@@ -472,9 +523,9 @@
     377875378
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 12
+   "abstand_strecke_m": 22
   },
   {
    "id": 389711799,
@@ -489,9 +540,9 @@
     902335244
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 14
+   "abstand_strecke_m": 20
   },
   {
    "id": 390523655,
@@ -506,9 +557,9 @@
     109103543
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 15
   },
   {
    "id": 390523674,
@@ -523,9 +574,9 @@
     902335240
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 8
+   "abstand_strecke_m": 0
   },
   {
    "id": 390523781,
@@ -540,9 +591,9 @@
     902335241
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 1
   },
   {
    "id": 569321352,
@@ -595,6 +646,22 @@
    "abstand_strecke_m": 315
   },
   {
+   "id": 585490169,
+   "lat": 47.3928567,
+   "lon": 8.165139,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    103925388,
+    1352898793
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 23
+  },
+  {
    "id": 606951176,
    "lat": 47.3218859,
    "lon": 7.9816395,
@@ -630,15 +697,17 @@
    "id": 619525628,
    "lat": 47.3734386,
    "lon": 8.0847007,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158567,
     384391044
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 43543
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 55
   },
   {
    "id": 630417262,
@@ -1833,7 +1902,56 @@
    "hauptgleis": true,
    "strecke": "Däniken–Schönenwerd",
    "_si": 19,
-   "abstand_strecke_m": 4
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 639628301,
+   "lat": 47.392971,
+   "lon": 8.1639805,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    137007326,
+    1352898793
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 641278152,
+   "lat": 47.3889784,
+   "lon": 8.1325718,
+   "orte": [
+    "plan:hunzenschwil"
+   ],
+   "gleise": [
+    396453060,
+    1456802363
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 641278213,
+   "lat": 47.3888808,
+   "lon": 8.1318397,
+   "orte": [
+    "plan:hunzenschwil"
+   ],
+   "gleise": [
+    384391040,
+    396453064,
+    1456802364
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 8
   },
   {
    "id": 660166575,
@@ -1923,16 +2041,104 @@
    "id": 712911716,
    "lat": 47.3764313,
    "lon": 8.0861317,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     95412125,
     106158527,
     396449513
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 43781
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 38
+  },
+  {
+   "id": 966015381,
+   "lat": 47.3907611,
+   "lon": 8.1814525,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    108980105,
+    165513360,
+    165513369
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 966015399,
+   "lat": 47.3905311,
+   "lon": 8.17996,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    83267777,
+    165513356,
+    198742149
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 5
+  },
+  {
+   "id": 966015430,
+   "lat": 47.3908437,
+   "lon": 8.1719718,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    108980108,
+    165513352,
+    165513357
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 966025085,
+   "lat": 47.392774,
+   "lon": 8.1655452,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    122726609,
+    200208002,
+    384391029,
+    1352898793
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 26
+  },
+  {
+   "id": 1015718014,
+   "lat": 47.3900967,
+   "lon": 8.175641,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    104367807,
+    108980107,
+    108980108
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 38
   },
   {
    "id": 1016003731,
@@ -2020,48 +2226,139 @@
    "abstand_strecke_m": 1508
   },
   {
+   "id": 1099806427,
+   "lat": 47.4035616,
+   "lon": 8.1281557,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    9370111,
+    94721031,
+    94721034
+   ],
+   "hauptgleis": true,
+   "strecke": "Rupperswil–Abgang 640",
+   "_si": 48,
+   "abstand_strecke_m": 6
+  },
+  {
+   "id": 1099806445,
+   "lat": 47.4039612,
+   "lon": 8.1300318,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    94721039,
+    94721040,
+    198357025
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 1099806688,
+   "lat": 47.4038999,
+   "lon": 8.129897,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    94721034,
+    94721043,
+    94721077
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 1099806882,
+   "lat": 47.4037043,
+   "lon": 8.1281345,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    94721054,
+    109078475,
+    198357025
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 24
+  },
+  {
+   "id": 1100074827,
+   "lat": 47.3885244,
+   "lon": 8.1287568,
+   "orte": [
+    "plan:hunzenschwil"
+   ],
+   "gleise": [
+    51722334,
+    104014194,
+    384391040
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 7
+  },
+  {
    "id": 1106363391,
    "lat": 47.3745086,
    "lon": 8.0854639,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158527,
     200326155
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 43645
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 38
   },
   {
    "id": 1106363587,
    "lat": 47.3771842,
    "lon": 8.0866407,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     95412125,
     95412126,
     623035026
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
-   "_si": 27,
-   "abstand_strecke_m": 2150
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 52
   },
   {
    "id": 1106363682,
    "lat": 47.3773857,
    "lon": 8.0868302,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     95412132,
     95412158,
     623035026
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
-   "_si": 27,
-   "abstand_strecke_m": 2131
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 52
   },
   {
    "id": 1139244757,
@@ -2081,92 +2378,204 @@
    "abstand_strecke_m": 0
   },
   {
+   "id": 1199534146,
+   "lat": 47.3904667,
+   "lon": 8.1733966,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    165513352,
+    165513373,
+    198742149
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 29
+  },
+  {
+   "id": 1200393416,
+   "lat": 47.3884426,
+   "lon": 8.127764,
+   "orte": [
+    "plan:hunzenschwil"
+   ],
+   "gleise": [
+    104014194,
+    104014305
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1200393430,
+   "lat": 47.3882883,
+   "lon": 8.123513,
+   "orte": [
+    "plan:hunzenschwil"
+   ],
+   "gleise": [
+    51722334,
+    104014194,
+    384391035
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1200394588,
+   "lat": 47.3899856,
+   "lon": 8.1407424,
+   "orte": [
+    "plan:hunzenschwil"
+   ],
+   "gleise": [
+    45975805,
+    396453060,
+    396453062
+   ],
+   "hauptgleis": true,
+   "strecke": "Hunzenschwil–Lenzburg",
+   "_si": 43,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1203827430,
+   "lat": 47.4063022,
+   "lon": 8.1387283,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    104337910,
+    199007767
+   ],
+   "hauptgleis": true,
+   "strecke": "Solothurn–Abgang ",
+   "_si": 39,
+   "abstand_strecke_m": 48778
+  },
+  {
+   "id": 1204126198,
+   "lat": 47.3901653,
+   "lon": 8.1777873,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    104367807,
+    165513356,
+    165513366
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 0
+  },
+  {
    "id": 1222190288,
    "lat": 47.3701903,
    "lon": 8.0806556,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158567,
     545662592
    ],
    "hauptgleis": true,
-   "strecke": "Safenwil–Abgang 504",
-   "_si": 7,
-   "abstand_strecke_m": 7467
+   "strecke": "Kölliken–Suhr",
+   "_si": 49,
+   "abstand_strecke_m": 7
   },
   {
    "id": 1222190348,
    "lat": 47.3715498,
    "lon": 8.0824404,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158516,
     106175427,
     384391044
    ],
    "hauptgleis": true,
-   "strecke": "Safenwil–Abgang 504",
-   "_si": 7,
-   "abstand_strecke_m": 7668
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 28
   },
   {
    "id": 1222190351,
    "lat": 47.3699012,
    "lon": 8.0802281,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     51075632,
     384391025,
     545662592
    ],
    "hauptgleis": true,
-   "strecke": "Safenwil–Abgang 504",
-   "_si": 7,
-   "abstand_strecke_m": 7421
+   "strecke": "Kölliken–Suhr",
+   "_si": 49,
+   "abstand_strecke_m": 0
   },
   {
    "id": 1222190439,
    "lat": 47.3705981,
    "lon": 8.081257,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106175427,
     396449929,
     545662592
    ],
    "hauptgleis": true,
-   "strecke": "Safenwil–Abgang 504",
-   "_si": 7,
-   "abstand_strecke_m": 7531
+   "strecke": "Kölliken–Suhr",
+   "_si": 49,
+   "abstand_strecke_m": 18
   },
   {
    "id": 1222472284,
    "lat": 47.3754187,
    "lon": 8.085589,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158583,
     106195050
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
-   "_si": 27,
-   "abstand_strecke_m": 2324
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 10
   },
   {
    "id": 1222472296,
    "lat": 47.3742053,
    "lon": 8.0852706,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158583,
     396449512,
     396449514
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
-   "_si": 27,
-   "abstand_strecke_m": 2450
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 44
   },
   {
    "id": 1250100879,
@@ -2181,9 +2590,9 @@
     109104546
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 11
+   "abstand_strecke_m": 4
   },
   {
    "id": 1250100882,
@@ -2198,7 +2607,160 @@
     109104547
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
+   "_si": 27,
+   "abstand_strecke_m": 11
+  },
+  {
+   "id": 1250126380,
+   "lat": 47.4024441,
+   "lon": 8.122094,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    89041559,
+    109110920,
+    109110959
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Rupperswil",
+   "_si": 27,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1250126383,
+   "lat": 47.4017614,
+   "lon": 8.1188791,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    109110914,
+    109110921,
+    109110947
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Rupperswil",
+   "_si": 27,
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 1250126385,
+   "lat": 47.3946483,
+   "lon": 8.1597979,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    109078488,
+    109110916,
+    109110936
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1250126394,
+   "lat": 47.4039887,
+   "lon": 8.1302344,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    94721040,
+    109110929,
+    109110938
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1250126399,
+   "lat": 47.3946507,
+   "lon": 8.1599252,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    103925973,
+    109110927,
+    109187483
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 1250126400,
+   "lat": 47.4041464,
+   "lon": 8.1319848,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    94721077,
+    109110929,
+    109110950
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 4
+  },
+  {
+   "id": 1250126404,
+   "lat": 47.4022468,
+   "lon": 8.1214994,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    109110921,
+    109110958,
+    109110962
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Rupperswil",
+   "_si": 27,
+   "abstand_strecke_m": 9
+  },
+  {
+   "id": 1250126410,
+   "lat": 47.4017439,
+   "lon": 8.1187652,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    59688929,
+    109110914,
+    109110918
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Rupperswil",
+   "_si": 27,
+   "abstand_strecke_m": 15
+  },
+  {
+   "id": 1250126411,
+   "lat": 47.4020047,
+   "lon": 8.1197828,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    89041549,
+    109110910,
+    109110920
+   ],
+   "hauptgleis": true,
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
    "abstand_strecke_m": 4
   },
@@ -2890,7 +3452,7 @@
    "hauptgleis": true,
    "strecke": "Oberbuchsiten–Oensingen",
    "_si": 35,
-   "abstand_strecke_m": 1
+   "abstand_strecke_m": 0
   },
   {
    "id": 1550974851,
@@ -3393,6 +3955,23 @@
    "abstand_strecke_m": 2
   },
   {
+   "id": 1770522090,
+   "lat": 47.3909851,
+   "lon": 8.182649,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    45975809,
+    165513360,
+    165513377
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Abgang 650",
+   "_si": 45,
+   "abstand_strecke_m": 10
+  },
+  {
    "id": 1799626403,
    "lat": 47.3927351,
    "lon": 8.0574711,
@@ -3405,9 +3984,9 @@
     588133263
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 10
   },
   {
    "id": 1799626439,
@@ -3422,9 +4001,9 @@
     588133265
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 3
   },
   {
    "id": 1799626453,
@@ -3439,9 +4018,9 @@
     588133264
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 3
   },
   {
    "id": 1799626510,
@@ -3456,7 +4035,7 @@
     902335241
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
    "abstand_strecke_m": 0
   },
@@ -3473,9 +4052,9 @@
     377871836
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 15
   },
   {
    "id": 1799626709,
@@ -3490,9 +4069,9 @@
     197753128
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 4
+   "abstand_strecke_m": 11
   },
   {
    "id": 1799626782,
@@ -3506,9 +4085,9 @@
     168744386
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 15
+   "abstand_strecke_m": 0
   },
   {
    "id": 1799626803,
@@ -3523,9 +4102,9 @@
     902335233
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 15
+   "abstand_strecke_m": 0
   },
   {
    "id": 1799626827,
@@ -3540,9 +4119,9 @@
     168744385
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 10
+   "abstand_strecke_m": 4
   },
   {
    "id": 1799639073,
@@ -3556,9 +4135,9 @@
     1371903485
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 12
+   "abstand_strecke_m": 29
   },
   {
    "id": 1800054193,
@@ -3673,7 +4252,7 @@
    "hauptgleis": true,
    "strecke": "Olten–Tecknau",
    "_si": 15,
-   "abstand_strecke_m": 6
+   "abstand_strecke_m": 5
   },
   {
    "id": 1915831803,
@@ -3958,7 +4537,7 @@
    "hauptgleis": true,
    "strecke": "Aarburg-Oftringen–Abzweig",
    "_si": 3,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 1
   },
   {
    "id": 2055108159,
@@ -4440,9 +5019,9 @@
     1515277114
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 14
+   "abstand_strecke_m": 27
   },
   {
    "id": 2085171395,
@@ -4461,78 +5040,137 @@
    "abstand_strecke_m": 41855
   },
   {
+   "id": 2090717311,
+   "lat": 47.4066174,
+   "lon": 8.1397684,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    59690018,
+    199007767
+   ],
+   "hauptgleis": true,
+   "strecke": "Rupperswil–Abgang 640",
+   "_si": 48,
+   "abstand_strecke_m": 1
+  },
+  {
+   "id": 2090717312,
+   "lat": 47.4066565,
+   "lon": 8.1398803,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    59690018,
+    199007768
+   ],
+   "hauptgleis": true,
+   "strecke": "Rupperswil–Abgang 640",
+   "_si": 48,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 2090717315,
+   "lat": 47.4070369,
+   "lon": 8.1408834,
+   "orte": [
+    "plan:rupperswil"
+   ],
+   "gleise": [
+    104337910,
+    199007768,
+    1371896702
+   ],
+   "hauptgleis": true,
+   "strecke": "Rupperswil–Abgang 640",
+   "_si": 48,
+   "abstand_strecke_m": 4
+  },
+  {
    "id": 2102033093,
    "lat": 47.3776431,
    "lon": 8.0870522,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     48835271,
     95412132,
     95412173
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
-   "_si": 27,
-   "abstand_strecke_m": 2107
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 54
   },
   {
    "id": 2102033128,
    "lat": 47.3816436,
    "lon": 8.0917969,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     48835271,
     200208005,
     545662593
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 44413
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 0
   },
   {
    "id": 2103162195,
    "lat": 47.374032,
    "lon": 8.0852355,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158527,
     106158538,
     384391044
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 43607
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 52
   },
   {
    "id": 2103162196,
    "lat": 47.3749155,
    "lon": 8.0855688,
-   "orte": [],
+   "orte": [
+    "plan:suhr"
+   ],
    "gleise": [
     106158527,
     396449512
    ],
    "hauptgleis": true,
-   "strecke": "Solothurn–Abgang ",
-   "_si": 39,
-   "abstand_strecke_m": 43671
+   "strecke": "Hunzenschwil–Suhr",
+   "_si": 44,
+   "abstand_strecke_m": 19
   },
   {
    "id": 2107770178,
    "lat": 47.3357286,
    "lon": 8.026337,
-   "orte": [],
+   "orte": [
+    "plan:kolliken"
+   ],
    "gleise": [
     9977728,
     364740876,
     545662591
    ],
    "hauptgleis": true,
-   "strecke": "Safenwil–Abgang 504",
+   "strecke": "Safenwil–Kölliken",
    "_si": 7,
-   "abstand_strecke_m": 1878
+   "abstand_strecke_m": 0
   },
   {
    "id": 2107828520,
@@ -4547,7 +5185,7 @@
     396441215
    ],
    "hauptgleis": true,
-   "strecke": "Safenwil–Abgang 504",
+   "strecke": "Safenwil–Kölliken",
    "_si": 7,
    "abstand_strecke_m": 0
   },
@@ -5061,24 +5699,26 @@
     377871836
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 0
+   "abstand_strecke_m": 15
   },
   {
    "id": 3992498530,
    "lat": 47.3426528,
    "lon": 8.0298272,
-   "orte": [],
+   "orte": [
+    "plan:kolliken"
+   ],
    "gleise": [
     9977728,
     364740876,
     396443992
    ],
    "hauptgleis": true,
-   "strecke": "Safenwil–Abgang 504",
-   "_si": 7,
-   "abstand_strecke_m": 2638
+   "strecke": "Kölliken–Suhr",
+   "_si": 49,
+   "abstand_strecke_m": 0
   },
   {
    "id": 4361689033,
@@ -5802,9 +6442,9 @@
     1137808392
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 3
+   "abstand_strecke_m": 4
   },
   {
    "id": 12196972111,
@@ -5986,9 +6626,9 @@
     1419400916
    ],
    "hauptgleis": true,
-   "strecke": "Aarau–Abgang 650",
+   "strecke": "Aarau–Rupperswil",
    "_si": 27,
-   "abstand_strecke_m": 8
+   "abstand_strecke_m": 19
   },
   {
    "id": 13320413690,
@@ -6005,6 +6645,54 @@
    "strecke": "Egerkingen–Oberbuchsiten",
    "_si": 30,
    "abstand_strecke_m": 4
+  },
+  {
+   "id": 13875154381,
+   "lat": 47.3943198,
+   "lon": 8.1609769,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    109110936,
+    109187483
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 2
+  },
+  {
+   "id": 14131370203,
+   "lat": 47.3939341,
+   "lon": 8.1620507,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    109110916,
+    1553219900
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 0
+  },
+  {
+   "id": 14131370204,
+   "lat": 47.3942937,
+   "lon": 8.1610595,
+   "orte": [
+    "plan:lenzburg"
+   ],
+   "gleise": [
+    109187483,
+    1553219900
+   ],
+   "hauptgleis": true,
+   "strecke": "Lenzburg–Rupperswil",
+   "_si": 46,
+   "abstand_strecke_m": 3
   }
  ]
 }

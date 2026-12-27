@@ -508,6 +508,118 @@
     "boegen_alle": 16,
     "randabstand": 0
    }
+  },
+  "hunzenschwil": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 2
+   },
+   "topologie": "{'B': 2}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 2,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 2,
+    "boegen_pax": 4,
+    "boegen_alle": 32,
+    "randabstand": 0
+   }
+  },
+  "lenzburg": {
+   "ok": true,
+   "optionen": [
+    "--hauptgleise"
+   ],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 4,
+    "Z1": 1
+   },
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 4,
+    "netz_Z1": 1,
+    "boegen_pax": 10,
+    "boegen_alle": 27,
+    "randabstand": 1
+   }
+  },
+  "rupperswil": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 6,
+    "boegen_alle": 19,
+    "randabstand": 0
+   }
+  },
+  "kolliken": {
+   "ok": true,
+   "optionen": [],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {},
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "boegen_pax": 4,
+    "boegen_alle": 4,
+    "randabstand": 0
+   }
+  },
+  "suhr": {
+   "ok": true,
+   "optionen": [
+    "--hauptgleise"
+   ],
+   "plan_geaendert": true,
+   "bare_geaendert": true,
+   "netz": {
+    "T10": 1,
+    "D11": 1
+   },
+   "topologie": "{}",
+   "qualitaet": {
+    "topo_A": 0,
+    "topo_B": 0,
+    "topo_C": 0,
+    "topo_D": 0,
+    "topo_E": 0,
+    "topo_F": 0,
+    "netz_T10": 1,
+    "netz_D11": 1,
+    "boegen_pax": 4,
+    "boegen_alle": 50,
+    "randabstand": 0
+   }
   }
  },
  "varianten": {
@@ -524,82 +636,112 @@
  },
  "region": {
   "ok": true,
-  "log": "Gleise\n  Gleise nach OSM gepaart: Dulliken – Olten Ost, 4 Gleise\nsenkrecht: ['Olten']\n  Platz für Anlagen der freien Strecke: Hägendorf Egerkingen 6\n  Platz für Anlagen der freien Strecke: Olten Tecknau 4\n  Platz für Anlagen der freien Strecke: Luterbach-Attisholz Solothurn 2\n  Achsen: 16 Achsen, 16 Abschnitte, 5 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang  bleibt auf seiner Seite der Achse durch Solothurn\n  Lage Ketten: 28 Ketten, 26 Knoten, 15 Bahnhöfe auf Ketten, 4 Durchgänge, Rest-Überlappungen 0\n  Abgang Abgang 421 #58: +5.9 px quer auf die Linie von Solothurn\n  Spurfolge Abzweig #31: 450 | 450 | 400 | 400\n  Abgang Abgang 450 #41: Querlage vom Abzweig #31 übernommen (-10.1 px)\n  Spurwechsel auf freier Strecke: 9\n  Tunnel auf freier Strecke: 6\n  Ein Knick statt Haken: Olten – Olten Ost, 2 Gleise\n  Spurwechsel gezeichnet: 10\n  Abzweige an durchgehenden Gleisen ausgerundet: 2\n  Kreuzungen mit Brücke: 0\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 139097762) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 207931222) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 15244266) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 139097771) × Way 87369578\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 7\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 302923821\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 538685736\nok 11043 3270\n",
+  "log": "te der Achse durch Solothurn\n  Ring geschlossen, sonst rückwärts: ['Aarau – Rupperswil', 'Lenzburg – Rupperswil']\n  Lage Ketten: 32 Ketten, 29 Knoten, 18 Bahnhöfe auf Ketten, 8 Durchgänge, Rest-Überlappungen 0\nF11b Bündel ausgerichtet: {'Rupperswil': -5.0}\nF11 quer ausgerichtet: {'Rupperswil': -5.0}\n  Abgang Abgang 421 #58: +5.9 px quer auf die Linie von Solothurn\n  Spurfolge Abzweig #31: 450 | 450 | 400 | 400\n  Abgang Abgang 450 #41: Querlage vom Abzweig #31 übernommen (-10.1 px)\n  Spurwechsel auf freier Strecke: 9\n  Tunnel auf freier Strecke: 6\n  Ein Knick statt Haken: Olten – Olten Ost, 2 Gleise\n  Spurwechsel gezeichnet: 10\n  Stösse an Abzweigen zusammengeführt: 2\n  Abzweige an durchgehenden Gleisen ausgerundet: 1\n  Kreuzungen mit Brücke: 0\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 139097762) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 207931222) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 15244266) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 139097771) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rupperswil Abgang 650 (Way 103925970) × Way 94721031\n  R5 Abgang kreuzt Bahnhofsgleis: Rupperswil Abgang 650 (Way 59689700) × Way 94721031\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 7\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 302923821\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 538685736\nok 12303 3333\n",
   "geaendert": true,
-  "pruefung": "Strecke: Olten Tecknau 4\n  Platz für Anlagen der freien Strecke: Luterbach-Attisholz Solothurn 2\n  Achsen: 16 Achsen, 16 Abschnitte, 5 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang  bleibt auf seiner Seite der Achse durch Solothurn\n  Lage Ketten: 28 Ketten, 26 Knoten, 15 Bahnhöfe auf Ketten, 4 Durchgänge, Rest-Überlappungen 0\n  Abgang Abgang 421 #58: +5.9 px quer auf die Linie von Solothurn\n  Spurfolge Abzweig #31: 450 | 450 | 400 | 400\n  Abgang Abgang 450 #41: Querlage vom Abzweig #31 übernommen (-10.1 px)\n  Spurwechsel auf freier Strecke: 9\n  Tunnel auf freier Strecke: 6\n  Ein Knick statt Haken: Olten – Olten Ost, 2 Gleise\n  Spurwechsel gezeichnet: 10\n  Abzweige an durchgehenden Gleisen ausgerundet: 2\n  Kreuzungen mit Brücke: 0\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 139097762) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 207931222) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 15244266) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 139097771) × Way 87369578\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 7\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 302923821\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 538685736\nok 11043 3270\n  Ein Knick statt Haken: Olten – Olten Ost, 2 Gleise\n\n== Topologie Region (T1–T6) ==\n  keine Befunde\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Hinweis Abzweig #62: Gleis der Linie 453 (von Rothrist) wechselt auf Aarburg-Oftringen (451)\n  → 0 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Läufelfingen liegt 3.1 km westlich von Olten Hammer, im Plan rechts davon\n  Dulliken liegt 2.8 km westlich von Safenwil, im Plan rechts davon\n  → 2 Befunde\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Rothrist: seitlicher Abgang 400 (Bern) liegt auf der Karte links der Achse, im Plan auf der anderen Seite\n  Dulliken: Abgang 540 (Aarau) liegt auf der Karte links von 540 (Aarau), im Plan rechts (Blick in Achsrichtung)\n  Aarau: seitlicher Abgang 540 (Schönenwerd) liegt auf der Karte links der Achse, im Plan auf der anderen Seite\n  → 3 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 25 von 25 Spurplänen\n  Rothrist – Abzweig: 1755–1880 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Aarburg-Oftringen – Abzweig: 855–955 m ab Aarburg-Oftringen: OSM 3 Gleise, Plan 2\n  Olten – Olten Ost: 280–380 m ab Olten: OSM 4 Gleise, Plan 6\n  Dulliken – Däniken: 655–755 m ab Dulliken: OSM 5 Gleise, Plan 4\n  Schönenwerd – Aarau: 1210 m ab Schönenwerd: Spurwechsel (Way 369861204, crossover) nicht im Plan\n  Luterbach-Attisholz – Wangen an der Aare: 1630–1705 m ab Luterbach-Attisholz: OSM 4 Gleise, Plan 2\n  Luterbach-Attisholz – Solothurn: 2400 m ab Luterbach-Attisholz: Spurwechsel (Way 251194164, crossover) nicht im Plan\n  Solothurn – Abgang : 1055 m ab Solothurn: Spurwechsel (Way 251194164, crossover) nicht im Plan\n  → 8 Befunde\n",
+  "pruefung": "tet: {'Rupperswil': -5.0}\nF11 quer ausgerichtet: {'Rupperswil': -5.0}\n  Abgang Abgang 421 #58: +5.9 px quer auf die Linie von Solothurn\n  Spurfolge Abzweig #31: 450 | 450 | 400 | 400\n  Abgang Abgang 450 #41: Querlage vom Abzweig #31 übernommen (-10.1 px)\n  Spurwechsel auf freier Strecke: 9\n  Tunnel auf freier Strecke: 6\n  Ein Knick statt Haken: Olten – Olten Ost, 2 Gleise\n  Spurwechsel gezeichnet: 10\n  Stösse an Abzweigen zusammengeführt: 2\n  Abzweige an durchgehenden Gleisen ausgerundet: 1\n  Kreuzungen mit Brücke: 0\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 139097762) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 450 (Way 207931222) × Way 45838707\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 15244266) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rothrist Abgang 400 (Way 139097771) × Way 87369578\n  R5 Abgang kreuzt Bahnhofsgleis: Rupperswil Abgang 650 (Way 103925970) × Way 94721031\n  R5 Abgang kreuzt Bahnhofsgleis: Rupperswil Abgang 650 (Way 59689700) × Way 94721031\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 7\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 302923821\n  R5 Abgang kreuzt Bahnhofsgleis: Aarau Abgang 540 (Way 302923818) × Way 538685736\nok 12303 3333\n  Ein Knick statt Haken: Olten – Olten Ost, 2 Gleise\n\n== Topologie Region (T1–T6) ==\n  keine Befunde\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Hinweis Abzweig #72: Gleis der Linie 453 (von Rothrist) wechselt auf Aarburg-Oftringen (451)\n  → 0 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Läufelfingen liegt 3.1 km westlich von Olten Hammer, im Plan rechts davon\n  → 1 Befunde\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Rothrist: seitlicher Abgang 400 (Bern) liegt auf der Karte links der Achse, im Plan auf der anderen Seite\n  Dulliken: Abgang 540 (Aarau) liegt auf der Karte links von 540 (Aarau), im Plan rechts (Blick in Achsrichtung)\n  Aarau: seitlicher Abgang 540 (Schönenwerd) liegt auf der Karte links der Achse, im Plan auf der anderen Seite\n  Rupperswil: seitlicher Abgang 650 (Othmarsingen) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 4 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 30 von 30 Spurplänen\n  Rothrist – Abzweig: 1755–1880 m ab Rothrist: OSM 3 Gleise, Plan 2\n  Aarburg-Oftringen – Abzweig: 855–955 m ab Aarburg-Oftringen: OSM 3 Gleise, Plan 2\n  Olten – Olten Ost: 280–380 m ab Olten: OSM 4 Gleise, Plan 6\n  Dulliken – Däniken: 655–755 m ab Dulliken: OSM 5 Gleise, Plan 4\n  Schönenwerd – Aarau: 1210 m ab Schönenwerd: Spurwechsel (Way 369861204, crossover) nicht im Plan\n  Luterbach-Attisholz – Wangen an der Aare: 1630–1705 m ab Luterbach-Attisholz: OSM 4 Gleise, Plan 2\n  Luterbach-Attisholz – Solothurn: 2400 m ab Luterbach-Attisholz: Spurwechsel (Way 251194164, crossover) nicht im Plan\n  Solothurn – Abgang : 1055 m ab Solothurn: Spurwechsel (Way 251194164, crossover) nicht im Plan\n  → 8 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region.svg",
-   "achse": 10.089094643618633,
+   "achse": 10.088883974701886,
    "befunde": [
     {
      "regel": "A1",
-     "x": 1986.6,
-     "y": 1046.8,
+     "x": 1746.9,
+     "y": 887.0,
      "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 1933.8,
-     "y": 1087.6,
+     "x": 1411.2,
+     "y": 970.9,
      "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 1523.4,
-     "y": -702.9,
+     "x": 2658.6,
+     "y": 659.1,
      "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 1492.4,
-     "y": -762.6,
+     "x": 771.2,
+     "y": -844.3,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 740.3,
+     "y": -903.6,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 709.6,
+     "y": -962.8,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": -4848.9,
+     "y": 343.6,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": -4788.4,
+     "y": 343.6,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": -3525.1,
+     "y": 343.6,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": -4295.8,
+     "y": 408.7,
+     "text": "zwei Streckengleise 5.5 px auseinander (0.55 Achsen) über 73 px"
+    },
+    {
+     "regel": "A1",
+     "x": 3639.7,
+     "y": 413.9,
      "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 1461.4,
-     "y": -822.3,
-     "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
+     "x": -4848.9,
+     "y": 337.6,
+     "text": "zwei Streckengleise 22.1 px auseinander (2.19 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": -4018.6,
-     "y": 487.9,
-     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+     "x": -4788.4,
+     "y": 337.6,
+     "text": "zwei Streckengleise 22.1 px auseinander (2.19 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": -3957.7,
-     "y": 487.9,
-     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
-    },
-    {
-     "regel": "A1",
-     "x": -2713.2,
-     "y": 487.9,
-     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
-    },
-    {
-     "regel": "A1",
-     "x": -3464.3,
-     "y": 552.5,
-     "text": "zwei Streckengleise 5.5 px auseinander (0.54 Achsen) über 72 px"
+     "x": -3525.1,
+     "y": 337.6,
+     "text": "zwei Streckengleise 22.1 px auseinander (2.19 Achsen) über 34 px"
     },
     {
      "regel": "W6",
-     "x": 1774.7,
-     "y": -231.6,
-     "text": "Gleis endet stumpf neben einem durchlaufenden Gleis (9.3 px daneben) – mit Ausrundung einmünden"
+     "x": 1021.7,
+     "y": -375.1,
+     "text": "Gleis endet stumpf neben einem durchlaufenden Gleis (9.2 px daneben) – mit Ausrundung einmünden"
     },
     {
      "regel": "W8",
-     "x": 1797.5,
-     "y": 483.8,
+     "x": 1044.2,
+     "y": 339.5,
      "text": "kurzes Zwischenstück 9.6 px zwischen zwei Knicken (30°/60°)"
     }
    ]
   },
-  "topologie_register": "n ohne befahrenes zweites Gleis (stillgelegt): [2077491379, 2077491387, 386898795, 630417302, 663608558, 1550995093, 1550995148, 1589994422, 1590041965, 1590041971, 1590067927, 1590067928, 1590067963, 1590067966, 1820436658, 1820436676, 1820436727, 2696505532, 2696541326, 6481511948]\nTopologie-Register region: 358 Weichen, Orte {'plan': 303, 'strecke': 27, 'knoten': 2}, Stellen offen 0 (Counter())"
+  "topologie_register": "s Gleis (stillgelegt): [2077491379, 2077491387, 386898795, 630417302, 663608558, 1550995093, 1550995148, 1589994422, 1590041965, 1590041971, 1590067927, 1590067928, 1590067963, 1590067966, 1820436658, 1820436676, 1820436727, 2696505532, 2696541326, 6481511948, 1199534204, 2085130872]\nTopologie-Register region: 397 Weichen, Orte {'plan': 359, 'strecke': 27, 'knoten': 2}, Stellen offen 0 (Counter())"
  },
  "osm": {
   "aarburg_oftringen": {
@@ -935,6 +1077,66 @@
    "boegen_pax": 0,
    "boegen_alle": 16,
    "randabstand": 0
+  },
+  "hunzenschwil": {
+   "topo_A": 0,
+   "topo_B": 2,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 2,
+   "boegen_pax": 4,
+   "boegen_alle": 32,
+   "randabstand": 0
+  },
+  "lenzburg": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 4,
+   "netz_Z1": 1,
+   "boegen_pax": 10,
+   "boegen_alle": 27,
+   "randabstand": 1
+  },
+  "rupperswil": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 6,
+   "boegen_alle": 19,
+   "randabstand": 0
+  },
+  "kolliken": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "boegen_pax": 4,
+   "boegen_alle": 4,
+   "randabstand": 0
+  },
+  "suhr": {
+   "topo_A": 0,
+   "topo_B": 0,
+   "topo_C": 0,
+   "topo_D": 0,
+   "topo_E": 0,
+   "topo_F": 0,
+   "netz_T10": 1,
+   "netz_D11": 1,
+   "boegen_pax": 4,
+   "boegen_alle": 50,
+   "randabstand": 0
   }
  },
  "qualitaet": {
@@ -981,6 +1183,12 @@
   "hagendorf": {
    "status": "neu"
   },
+  "hunzenschwil": {
+   "status": "neu"
+  },
+  "kolliken": {
+   "status": "neu"
+  },
   "laufelfingen": {
    "status": "gleich",
    "schlechter": {},
@@ -989,6 +1197,9 @@
    "neu": {},
    "unruhe": 0,
    "unruhe_basis": 0
+  },
+  "lenzburg": {
+   "status": "neu"
   },
   "luterbach_attisholz": {
    "status": "neu"
@@ -1040,6 +1251,9 @@
    "unruhe": 6,
    "unruhe_basis": 8
   },
+  "rupperswil": {
+   "status": "neu"
+  },
   "safenwil": {
    "status": "gleich",
    "schlechter": {},
@@ -1062,6 +1276,9 @@
    "status": "neu"
   },
   "solothurn_west": {
+   "status": "neu"
+  },
+  "suhr": {
    "status": "neu"
   },
   "tecknau": {
