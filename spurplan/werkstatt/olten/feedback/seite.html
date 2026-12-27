@@ -154,6 +154,7 @@ nav.plans .nr{font-family:var(--f-mono);font-size:11px;color:var(--muted);width:
       <span class="spacer"></span>
       <label class="tog" id="befTog"><input type="checkbox" id="befChk" checked> Prüfbefunde zeigen</label>
       <button class="btn" id="dlBtn" hidden title="Regionalplan als SVG-Datei speichern (zum Weiterbearbeiten/Plotten)">SVG herunterladen</button>
+      <button class="btn" id="pdfBtn" hidden title="Regionalplan als PDF-Datei speichern (Vektor, eine Seite, zum Ansehen/Drucken/Plotten)">PDF herunterladen</button>
       <button class="btn" id="legBtn" aria-expanded="false">Legende</button>
       <span class="abn" id="abn"></span>
     </div>
@@ -311,7 +312,7 @@ function show(key){
      a.addEventListener("click",()=>show(altKey));z.appendChild(a);}}
   $("#pCounts").innerHTML=cur.counts?Object.entries(cur.counts).map(([k,v])=>`<span class="${v?"hit":""}" title="${k}">${k} ${v}</span>`).join(""):"";
   $("#befTog").hidden=!cur.counts;
-  $("#dlBtn").hidden=!(isReg(cur)&&dl);
+  dlZeigen();
   renderAll();
 }
 function fit(){const m=0.03;vb={x:base.x-base.w*m,y:base.y-base.h*m,w:base.w*(1+2*m),h:base.h*(1+2*m)};applyVB()}
@@ -326,7 +327,8 @@ $("#zIn").onclick=()=>zoomCenter(1/1.4);$("#zOut").onclick=()=>zoomCenter(1.4);$
 let dl=null;
 (async()=>{for(let k=0;k<50&&!(window.claude&&window.claude.use);k++)await new Promise(r=>setTimeout(r,200));
   try{dl=window.claude&&window.claude.use?await window.claude.use("downloads"):null}catch(e){dl=null}
-  $("#dlBtn").hidden=!(isReg(cur)&&dl)})();
+  dlZeigen()})();
+function dlZeigen(){$("#dlBtn").hidden=$("#pdfBtn").hidden=!(isReg(cur)&&dl)}
 function planSvgDatei(p){
   let t=p.svg.trim();const m=t.match(/<svg\b[^>]*>/);if(!m)return null;let tag=m[0];
   if(!/\sxmlns=/.test(tag))tag=tag.replace(/<svg\b/,'<svg xmlns="http://www.w3.org/2000/svg"');
@@ -334,11 +336,24 @@ function planSvgDatei(p){
   if(v&&!/\swidth=/.test(tag)){const n=v.split(/[\s,]+/).map(Number);if(n.length===4)tag=tag.replace(/<svg\b/,`<svg width="${n[2]}" height="${n[3]}"`)}
   return '<?xml version="1.0" encoding="UTF-8"?>\n'+t.slice(0,m.index)+tag+t.slice(m.index+m[0].length)+"\n";
 }
+async function planSpeichern(p,endung,d){
+  const st=new Date().toISOString().slice(0,10);
+  try{await dl.save({filename:`spurplan_${p.key}_${st}.${endung}`,data:d});toast(endung.toUpperCase()+" gespeichert")}
+  catch(e){const c=e&&e.code;toast(c==="declined"?"Nicht gespeichert":c==="rate_limited"?"Bitte kurz warten und nochmals":"Herunterladen geht hier nicht")}
+}
 $("#dlBtn").onclick=async()=>{
   if(!dl||!isReg(cur))return;const d=planSvgDatei(cur);if(!d){toast("Plan nicht lesbar");return}
-  const st=new Date().toISOString().slice(0,10);
-  try{await dl.save({filename:`spurplan_${cur.key}_${st}.svg`,data:d});toast("SVG gespeichert")}
-  catch(e){const c=e&&e.code;toast(c==="declined"?"Nicht gespeichert":c==="rate_limited"?"Bitte kurz warten und nochmals":"Herunterladen geht hier nicht")}
+  await planSpeichern(cur,"svg",d);
+};
+/* PDF (Daniel 27.12.2026): derselbe Plan wie die SVG-Datei, im Browser als Vektor-PDF geschrieben (pdf_export.js) */
+/*PDFEXPORT*/
+const PDFSCHRIFT = /*PDFSCHRIFT*/{};
+$("#pdfBtn").onclick=async()=>{
+  if(!dl||!isReg(cur))return;const p=cur,b=$("#pdfBtn"),t=planSvgDatei(p);if(!t){toast("Plan nicht lesbar");return}
+  b.disabled=true;
+  try{let d;try{d=await planPdf(t,"Spurplan "+p.name,PDFSCHRIFT)}catch(e){console.error(e);toast("PDF geht für diesen Plan nicht: "+(e&&e.message||e));return}
+    await planSpeichern(p,"pdf",d)}
+  finally{b.disabled=false}
 };
 $("#befChk").onchange=e=>$("#cv").classList.toggle("nobef",!e.target.checked);
 

@@ -306,6 +306,8 @@ leg = open(os.path.join(HERE, "legende.json")).read()
 tpl = open(os.path.join(HERE, "seite.html")).read().replace("/*LEGENDE*/[]", leg.replace("</", "<\\/"))
 _arb = os.path.join(HERE, "arbeit.json")   # Arbeitsliste: Reihenfolge, aktueller Bahnhof, "Neu in dieser Fassung"
 tpl = tpl.replace("/*ARBEIT*/{}", json.dumps(json.load(open(_arb)) if os.path.exists(_arb) else {}, ensure_ascii=False).replace("</", "<\\/"))
+tpl = tpl.replace("/*PDFEXPORT*/", open(os.path.join(HERE, "pdf_export.js")).read())   # PDF-Export (27.12.2026)
+tpl = tpl.replace("/*PDFSCHRIFT*/{}", open(os.path.join(HERE, "pdf_schrift.json")).read().replace("</", "<\\/"))
 for p_ in plans:
     if p_.get("gruppe") != "Region" and p_.get("key"):
         a_ = _anker(p_["key"])

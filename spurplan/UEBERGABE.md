@@ -482,3 +482,7 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Pins 1z5a, uyue, 1mgf «behoben» v229; e080 aus der Inventur.
 - Falle: Weichenrundung höchstens 5 px auf dem Gegengleis, sonst zählt G0 «Gleis auf Gleis» (> 12 px). hauptgleis.py meldet das nicht, grundpruefung.py auch lokal laufen lassen.
 - Nächster Teil (Vorschlag): Rest von Ursache A (Pfeile je Weiche, Überstand am Pfeil, Pfeil auf Nachbargleis).
+
+### 27.12.2026 – PDF-Export der Regionalpläne (Wunsch Daniel 27.12. 19:07)
+- Feedback-Seite: Knopf «PDF herunterladen» neben «SVG herunterladen», nur bei Regionalplänen. `feedback/pdf_export.js` schreibt den Plan im Browser als Vektor-PDF (eine Seite, gleiche Grösse wie die SVG-Datei, höchstens 5.08 m); `bauen.py` setzt Code und Schrift (`feedback/pdf_schrift.json`, Fira Sans) in die Seite ein.
+- Falle: der Export kennt nur die SVG-Elemente der Regionalpläne. Kommt ein neues Element oder Zeichen in die Pläne (z. B. `clipPath`, «≥»), meldet der Knopf den Grund; dann `pdf_export.js` ergänzen bzw. `pdf_schrift.py` neu laufen lassen.
