@@ -1866,6 +1866,14 @@ for sg in ([] if _HAND_KN else segs):                 # neben Hand-Linien (Olten
     if sg.get("r13") and not sg["flat"] and sg["tags"].get("service") != "yard" and any(
             len(q_) > 1 and not any(o_["flat"] for o_ in q_) for q_ in ([o_ for o_ in segs if o_ is not sg and n_ in (o_["nodes"][0], o_["nodes"][-1])] for n_ in (sg["nodes"][0], sg["nodes"][-1]))):
         sg["flat"] = True; print("REGELN 1.13 Gleis statt Verbindung:", sg["way"])
+# Doppelter Spurwechsel (Brugg 1299563126): läuft ein Way an der Durchschneidung in der Mitte als Schräge ein, ist auch sein kurzes Stück dahinter
+# Schräge; als Gleis bekam es eine eigene Ebene und einen Haken
+for n_ in ([] if _HAND_KN else [q for q in ntag if ntag[q].get("railway") == "railway_crossing"]):
+    a_ = [x for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])]
+    if len(a_) != 4 or any(x["pax"] or x["ref"] for x in a_): continue
+    for x in a_:
+        if x["flat"] and x["s1"] - x["s0"] < 60 and all(use[q] > 1 for q in (x["nodes"][0], x["nodes"][-1])) and any(y is not x and y["way"] == x["way"] and not y["flat"] for y in a_):
+            x["flat"] = False; print("REGELN 1.13 zweite Hälfte des Spurwechsels:", x["way"])
 # Mittleres Gleis einer Gleisgruppe (Wildegg J15, 1421414237): ein langes Stück, das mindestens 100 m im Gleisabstand neben einem Gleis
 # herläuft, ist selbst ein Gleis, auch wenn es am Anfang schräg aus der Weiche kommt; als Schräge lag es auf der Ebene des Nachbargleises.
 for sg in ([] if _HAND_KN else segs):
@@ -4117,7 +4125,12 @@ for sg in diag:
         opts = [o for o in opts if o["way"] == sg["way"]]
     if not opts: continue
     best = max(opts, key=lambda o: abs(dlane(n, o["nodes"][-1])))
-    if best["id"] in has_pred: continue
+    if best["id"] in has_pred:
+        # REGELN 2.3 (RG4, 27.12.2026, Wildegg): münden zwei Nebengleis-Schrägen in dieselbe Fortsetzung, läuft die vom entfernteren Gleis durch
+        _v = next(x for x in diag if succ.get(x["id"]) is best)
+        _anf = lambda x: next((_anf(y) for y in diag if succ.get(y["id"]) is x), x)
+        if _HAND_KN or sg["pax"] or _v["pax"] or n in cand or abs(dlane(_anf(sg)["nodes"][0], n)) <= abs(dlane(_anf(_v)["nodes"][0], n)): continue
+        del succ[_v["id"]]
     succ[sg["id"]] = best; has_pred.add(best["id"])
 # REGELN 2.4 (T0 Kreuzungen, 24.12.2026, Giesshübel 1263316996): an einer DKW aus vier Schrägen zur selben Seite laufen beide Linien
 # geradeaus durch – die obere von links geht rechts unten weiter und umgekehrt (Reihenfolge aus der Richtung am Knoten). Sonst nähme
@@ -4273,6 +4286,13 @@ for g in groups:
     _ng = not any(x["pax"] for x in g)
     for n in (a, b):
         if n not in home: home[n] = int(round(lane_guess(*SD[n], nah=_ng)))
+        # REGELN 1.13 (RG4, 27.12.2026, Brugg 114807511): ein Nebengleis, das am Planrand hinausgeht, liegt nicht weiter aussen als das äusserste
+        # Gleis seines Gleisfelds (bis 100 m weiter innen, gleich weit von der Strecke); die Schätzung zählte sonst ins Leere weiter
+        if _ng and not _HAND_KN and (n == a and g[0]["cut0"] or n == b and g[-1]["cut1"] or sum(n in (x["nodes"][0], x["nodes"][-1]) for x in segs) == 1):
+            _fl = [c for c in C if max(c["s0"] - SD[n][0], SD[n][0] - c["s1"]) <= 100 and not any(x["pax"] for x in c["segs"])]
+            for _c, _r in ((min(_fl, key=lambda c: c["lane"], default=None), 1), (max(_fl, key=lambda c: c["lane"], default=None), -1)):
+                if _c is not None and (_c["lane"] - home[n]) * _r > 0 and (d_at(_c, SD[n][0]) - SD[n][1]) * _r < 10:
+                    print("REGELN 1.13 Abgang auf der Ebene des äussersten Gleises:", n, home[n], "->", _c["lane"]); home[n] = _c["lane"]
     if len(g) > 1:
         sa, sb = g[0]["s0"], g[-1]["s1"]
         la, lb = home[a], home[b]
@@ -4296,6 +4316,12 @@ for g in groups:
             _d1 = Xm_inv(Xm(d0) + abs(LY(lb) - LY(la)) / math.tan(math.radians(CFG["sw_angle"])) + 2 * CFG["sw_radius"])
             if _fremd(lb, _d1, sb) and not _fremd(la, sa, sb - run_m): d0 = sb - run_m; g[0]["anchor"] = "b"
             elif _fremd(la, sa, d0) and not _fremd(lb, sa + run_m, sb): d0 = sa; g[0]["anchor"] = "a"
+            # REGELN 2.3 (RG4, 27.12.2026, Wildegg): Weichenstrasse, die an ihrem gewohnten Ort Gleise quert, an denen sie in OSM vorbeiläuft
+            if g[0]["anchor"] is None and _ng and not _HAND_KN and not (g[0]["cut0"] or g[-1]["cut1"]):
+                _fig = lambda x_: _ws_quer([(sa, la), (max(x_, sa + .1), la), (min(x_ + run_m, sb - .1), lb), (sb, lb)], pts, a)
+                _q0 = _fig(d0)
+                if _q0 and _fig(sa) < _q0: d0 = sa; g[0]["anchor"] = "a"
+                elif _q0 and _fig(sb - run_m) < _q0: d0 = sb - run_m; g[0]["anchor"] = "b"
             if g[0]["anchor"]: print(f"REGELN 2.4 Weichenfolge: Schräge {[x['way'] for x in g]} an Ende {g[0]['anchor']}")
         # Kreuzt die Diagonale unterwegs ein durchgehendes Gleis an einer Weiche,
         # muss sie genau dort durch -> Polygonzug durch die echten Weichenpunkte
@@ -4341,6 +4367,28 @@ for g in groups:
                 f = np.clip((sg["s0"] - d0) / max(run_m, 1e-6), 0, 1)
                 home[n] = la + (lb - la) * f
     for sg in g: sg["group"] = g
+ANLAUF = {}
+def _in_die_schraege():
+    """REGELN 2.3 (RG4, 27.12.2026, Wildegg): mündet eine Nebengleis-Schräge mitten in eine längere, die vom Nachbargleis aus gleich steil und
+    gleichzeitig beginnt, treffen sich die beiden nie. Das nähere Gleis läuft auf seiner Ebene bis an die Schräge, die Weiche liegt dort."""
+    tn_ = math.tan(math.radians(CFG["sw_angle"]))
+    for g in groups:
+        if len(g) < 2 or "anchors" in g[0] or any(x["pax"] for x in g): continue
+        la, lb = home[g[0]["nodes"][0]], home[g[-1]["nodes"][-1]]; x0_ = Xm(g[0]["diag"][0])
+        if abs(la - lb) < 2: continue
+        for x in g[1:]:
+            n = x["nodes"][0]
+            if n in cand or n in EBENE_FEST: continue
+            for h in groups:
+                if h is g or h[-1]["nodes"][-1] != n or h[0]["cut0"] or any(y["pax"] for y in h): continue
+                l_ = home[h[0]["nodes"][0]]
+                if not min(la, lb) < l_ < max(la, lb) or (l_ - home[n]) * (la - home[n]) <= 0: continue
+                xn_ = x0_ + abs(LY(home[n]) - LY(la)) / tn_ + CFG["sw_radius"]
+                if Xm(h[0]["s0"]) + abs(LY(l_) - LY(home[n])) / tn_ + 2 * CFG["sw_radius"] + 12 <= xn_: continue          # Platz für die eigene Schräge
+                for y in h: home[y["nodes"][-1]] = l_
+                ANLAUF[n] = [y["nodes"][-1] for y in h[:-1]]
+                EBENE_FEST.add(n); print("REGELN 2.3 näheres Gleis läuft bis an die Schräge:", h[0]["way"], "Weiche", n, "Ebene", l_)
+if not _HAND_KN: _in_die_schraege()
 for sg in segs:
     for n in (sg["nodes"][0], sg["nodes"][-1]):
         if n not in home: home[n] = int(round(lane_guess(*SD[n])))
@@ -4747,6 +4795,7 @@ for g in groups:
             WEICHE_NACH.append(n)
             continue
         xs_over[n] = Xm_inv(xa_p + f * (xb_p - xa_p))
+        for m_ in ANLAUF.get(n, []): xs_over[m_] = min(SD[m_][0], xs_over[n])
         e0, e1 = Xm_inv(xa_p), Xm_inv(xb_p)
         ddx = Xm(e1) - Xm(e0); ddy = LY(lb) - LY(la)
         L_ = math.hypot(ddx, ddy); diag_dir[n] = (ddx / L_, ddy / L_)
@@ -5695,7 +5744,7 @@ for sg in segs:
             if abs(ya - yb) < 0.5 and all(_zus15(q_) or q_ in LAT_CUR.values() for q_ in (ga, gb)) and (_zus15(ga) or _zus15(gb)) \
                     and (_frei15(g, xa, xb, ya, yb, True) or not any(_seitlich15(q_) and LAT_CUR.get(q_) == z_ for q_, z_ in ((ga, gb), (gb, ga)))):
                 xa, xb, _eben15 = xpos(ga, g[0]["s0"]), xpos(gb, g[-1]["s1"]), True
-            if _eben15 or (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
+            if _eben15 or gb in ANLAUF and abs(ya - yb) < 0.5 or (ga in STUMPEN_DIAG or gb in STUMPEN_DIAG) and abs(ya - yb) < 0.5:
                 d = f"M{xa:.1f},{ya:.1f}H{xb:.1f}"         # R5b: gekürzter Stumpen auf einer Ebene
             elif "anchors" in sg:
                 P_ = [(X(s_), Y(l_)) for s_, l_ in sg["anchors"]]
