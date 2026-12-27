@@ -8445,6 +8445,12 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
         U = {n_: pos_[n_][0] * ex + pos_[n_][1] * ey for n_ in da}
         quer = lambda q_: float(np.mean([-p_[0] * ey + p_[1] * ex for p_ in q_]))
         refs = sorted({k_[2] for k_ in NR}, key=lambda r_: -np.mean([quer(k_[4]) for k_ in NR if k_[2] == r_]))      # oben zuerst
+        # an derselben Stelle verglichen (RG4 27.12.2026, Suhr WSB Gl. 7/8 im Bogen): das Mittel über verschieden lange Gleise sagt nicht, welches oben liegt
+        _qs = {r_: sorted((a_ * ex + b_ * ey, -a_ * ey + b_ * ex) for k_ in NR if k_[2] == r_ for a_, b_ in k_[4]) for r_ in refs}
+        _u0, _u1 = max(q_[0][0] for q_ in _qs.values()), min(q_[-1][0] for q_ in _qs.values())
+        if _u1 - _u0 > 20:
+            _gr = np.linspace(_u0, _u1, 25)
+            refs.sort(key=lambda r_: -float(np.mean(np.interp(_gr, [a_ for a_, _ in _qs[r_]], [b_ for _, b_ in _qs[r_]]))))
         y0_ = _y0 - (L_ * (len(refs) - 1) if _oben else 0); YE = lambda e_: y0_ + L_ * e_
         eb = {r_: i_ for i_, r_ in enumerate(refs)}
         PFW = {}                                              # Weiche -> (Richtung längs, quer) in die weggelassene Anlage
@@ -8513,6 +8519,7 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                     if a_ in LA and k_[2] is None:
                         if a_ in FORT or k_[3] and any(not x_[3] or x_[2] for x_ in aus[a_]): continue      # Strecke und Perrongleis gehen gerade weiter
                         e_ = LA[a_]; frei = len([x_ for x_ in aus[a_] if x_ is not FORT.get(a_)])
+                    elif k_[2] and a_ in LA and len(aus[a_]) == 1: e_, frei = LA[a_], 1      # hinter der Einmündung bleibt das eine Gleis auf seiner Ebene (Suhr WSB)
                     elif k_[2]: e_, frei = eb[k_[2]], 1
                     else: continue
                     w_.append((frei, (-e_ if not _oben else e_) if quer_ else abs(e_ - mitte), i_, e_, a_, k_))

@@ -1408,6 +1408,43 @@ def route_geom(r):
         if _ka is not None: core = [core[0], _ka] + list(core[1:])
         _kb = _pk(np.array(core[-1], float), np.array(core[-2], float), vb, pb)
         if _kb is not None: core = list(core[:-1]) + [_kb, core[-1]]
+        # Abstand zur Strecke nebenan (REGELN 2.7, RG4 27.12.2026, Brugg 640 neben 647): biegen zwei Strecken, die am Anschluss desselben
+        # Bahnhofs nebeneinander liegen, zur selben Seite ab, lief die äussere quer über die innere. Sie läuft jetzt so weit gerade
+        # weiter, bis ihre Schräge im Gleisabstand neben der inneren liegt.
+        def _vor(n_, e_, C_, v_, pp_, c_):
+            """So viele px fehlen dem ersten Knick der Achse c_ (ab dem Anschluss C_ in Richtung v_) bis zum Gleisabstand"""
+            if not (AUTO and anchor.get((id(e_), n_))): return 0.0
+            v_ = v_ / (np.linalg.norm(v_) or 1); m_ = th_ = 0.0
+            for p_, q_ in zip(c_, c_[1:]):
+                d_ = (np.asarray(q_, float) - p_) / (np.linalg.norm(np.asarray(q_, float) - p_) or 1); th_ = turn(v_, d_)
+                if th_ > 8 and np.linalg.norm(np.asarray(q_, float) - p_) > 1: m_ = float((np.asarray(p_, float) - C_) @ v_); break
+            if not 20 < th_ <= 75: return 0.0
+            s_ = np.array([-v_[1], v_[0]]); s_ = s_ if float(d_ @ s_) > 0 else -s_; fehlt = 0.0          # s_: Seite, zu der die Strecke abbiegt
+            o_ = max(float((np.asarray(p_, float) - C_) @ s_) for p_ in pp_); ecke = m_ - o_ * math.tan(math.radians(th_ / 2))
+            for r2_ in routes:
+                e2_ = r2_["first"] if r2_["a"] == n_ else r2_["last"] if r2_["b"] == n_ else None
+                b_ = anchor.get((id(e2_), n_)) if e2_ is not None and r2_ is not r and not r2_.get("_vor") else None
+                if not b_ or float(np.asarray(b_["v"], float) @ v_) < 0.99 * float(np.linalg.norm(b_["v"])): continue
+                if not any(0 < float((pos[n_] + p_ - C_) @ s_) - o_ < 1.6 * TG for p_ in b_["pts"]): continue      # liegt am Anschluss gleich daneben
+                r["_vor"] = True
+                try: g2_ = route_geom(r2_)
+                finally: r.pop("_vor", None)
+                for l_ in g2_["lines"]:
+                    l_ = [np.asarray(p_, float) for p_ in (l_ if r2_["a"] == n_ else l_[::-1])]; q_ = float((l_[0] - C_) @ s_) - o_
+                    if not 0 < q_ < 1.6 * TG: continue
+                    w_ = next((p_ for p_, z_ in zip(l_, l_[1:]) if np.linalg.norm(z_ - p_) > 1 and turn(v_, (z_ - p_) / np.linalg.norm(z_ - p_)) > 8 and float((z_ - p_) @ s_) > 0), None)
+                    if w_ is not None: fehlt = max(fehlt, float((w_ - C_) @ v_) + (TG - q_ * math.cos(math.radians(th_))) / math.sin(math.radians(th_)) - ecke)
+            return fehlt
+        for ende_ in (0, 1):
+            n_, e_, C_, v_, pp_ = ((na, ea, A, va, pa), (nb, eb, B, vb, pb))[ende_]
+            f_ = _vor(n_, e_, C_, np.asarray(v_, float), pp_, core if not ende_ else core[::-1])
+            if not 1 < f_ < 6 * TG: continue
+            C2_ = C_ + np.asarray(v_, float) / (np.linalg.norm(v_) or 1) * f_
+            c2_ = connector(C2_, va, B, vb) if not ende_ else connector(A, va, C2_, vb)[::-1]
+            k2_ = _pk(np.array(c2_[0], float), np.array(c2_[1], float), v_, [np.asarray(p_, float) + C2_ - C_ for p_ in pp_])
+            c2_ = [C_] + ([k2_] if k2_ is not None else [c2_[0]]) + list(c2_[1:])
+            core = c2_ if not ende_ else c2_[::-1]
+            print(f"  REGELN 2.7: {nodes[na]['name']}–{nodes[nb]['name']} biegt {f_:.0f} px später ab (Strecke nebenan, {nodes[n_]['name']})")
     if os.environ.get("CDBG") and os.environ["CDBG"] in (nodes[na]["name"], nodes[nb]["name"]): print("CORE", nodes[na]["name"], nodes[nb]["name"], A.round(1), va.round(2), B.round(1), vb.round(2), [np.round(c_, 1).tolist() for c_ in core])
     col, w = (G, 2.4) if (xa and xb) else (BK, 1.3)
     offs = [(j - (k - 1) / 2) * TG for j in range(k)]
