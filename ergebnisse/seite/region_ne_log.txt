@@ -98,7 +98,7 @@ senkrecht: []
   Ring geschlossen, sonst rückwärts: ['Neuchâtel – Neuchâtel Vauseyon', 'Biel/Bienne – Madretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']
 Fatal Python error: Segmentation fault
 
-Current thread 0x00007efea4cb1b80 (most recent call first):
+Current thread 0x00007fbd9b4b3b80 (most recent call first):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556 in lstsq
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py", line 317 in lsq_linear
   File "/tmp/region_ne/lage_auto.py", line 582 in solve
