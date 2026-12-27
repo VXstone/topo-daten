@@ -1330,13 +1330,13 @@ def route_geom(r):
             u = v / (np.linalg.norm(v) or 1)
             _ao = anchor.get((id(eb if n == na else ea), other))
             if _ao and nodes[n]["kind"] == "exit" and float(np.linalg.norm(_ao["v"])) > 0 and sum(1 for r_ in routes if n in (r_["a"], r_["b"])) == 1:
-                # ein flacher Knick statt drei (REGELN 4.5, 26.12.2026, Samedan – Pontresina): liegt der Planrand weniger als eine halbe Ebene
+                # ein flacher Knick statt drei (REGELN 4.5, 26.12.2026, Samedan – Pontresina): liegt der Planrand weniger als einen Gleisabstand
                 # neben der Rasterrichtung (<= 32°) hinter dem Bahnhof, rückt er auf sie (vorher drei Knicke für 3 px).
                 Pe_ = pos[other] + np.asarray(_ao["off"], float); ve_ = np.asarray(_ao["v"], float) / float(np.linalg.norm(_ao["v"]))
                 for w_ in ([uvec(z_) for z_ in DIRS] if n not in RAND_ECKE and turn(ve_, -u) > 8 else []):          # w_: vom Bahnhof weg
                     if not 2 < turn(ve_, w_) <= 32: continue
                     t_, s_ = np.linalg.solve(np.array([ve_, w_]).T, pos[n] - Pe_)
-                    if s_ > 4 * CFG["R"] and 0 <= t_ * abs(_cr(ve_, w_)) < TG / 2:
+                    if s_ > 4 * CFG["R"] and 0 <= t_ * abs(_cr(ve_, w_)) < TG:
                         pos[n] = pos[n] - ve_ * t_; RAND_ECKE[n] = -w_; break
                 if n in RAND_ECKE: u = RAND_ECKE[n]
                 # Richtung vom Anschluss des Bahnhofs aus statt von seiner Mitte (REGELN 4.5, RG4 27.12.2026, Lenzburg – Abgang 651: der Anschluss
