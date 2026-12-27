@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 212 nur im Regionalplan
 kappen (REGELN 1.6): 40 Enden ausgerichtet, 23 Enden gekürzt
-index.html 4705 KB, 33 Pläne
+index.html 4788 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    ME,MZ                     11.6  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -12,7 +12,7 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ 33fs konolfingen                  VD1                       29.4  Gleis unter Gleis, sehr steil
 · 3ctb mob__montreux                -                        196.7  Knubbel, keine Gegen-S-Kurve
 ✓ 3d6h konolfingen                  MQ                        20.0  Abstellgleise über Streckengleise
-· 3za5 region                       -                         48.3  90 Grad, statt 2 Weichen nur eine
+· 3za5 region                       -                         48.1  90 Grad, statt 2 Weichen nur eine
 · 4xdm region                       -                        158.6  Gleisanschluss dazwischen, Verbindungen prüfen
 ✓ 5yz7 mob__montreux                MX                        28.7  Perron zwischen 4 und 3
 ✓ 6gk4 mob__zweisimmen              VB1,VD1                   10.0  noch ein Gleis links raus
@@ -34,7 +34,7 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · fuyq region_vereina               -                        378.8  fettes Gleis endet an Perron/Autoverlad
 · i06s region_mob                   -                        314.3  Symbol Schiebebühne
 · j57v region                       -                        618.7  Knubbel vom geraden Strang
-· jbs1 region                       -                         71.7  fehlen Weichen
+· jbs1 region                       -                         71.5  fehlen Weichen
 · jxpf region_vereina               -                        609.1  S-Kurve Klosters
 · jy8r mob__zweisimmen              -                         90.1  Zwischengerade?
 · k4qi region_mob                   -                        166.7  Stumpen?
@@ -62,12 +62,12 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        105.1  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         63.0  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4713 KB, 34 Pläne
+index.html 4798 KB, 34 Pläne
 Topologie-Inventur: offen 57 (Kreuzungen 22, Gleis auf Gleis 7, Weichen-Orte 0, Fahrwege wie OSM 14, lose Enden 6, Portale 8, Perrons 0), Ausnahmen 2
-index.html 4731 KB, 35 Pläne
+index.html 4817 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
-region                       veröffentlicht                     59 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 32→39, GG 15→16, GP 4→3, GS 1→2, T7 17→15, W53 16→17 (Wunsch-Summe -10)
+region                       veröffentlicht                     57 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G2 32→39, GG 15→16, GS 1→2, T7 17→15, W53 16→17 (Wunsch-Summe -10)
 region_ne                    veröffentlicht                     69 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: vermutlich besser; G2 57→58, G6 7→6, G7 1→0, GS 2→1
 region_mob                   veröffentlicht                     12 Stellen  vermutlich besser  G2 19→18
 region_vereina               veröffentlicht                     33 Stellen  falsch: 3 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; G1? 2→7, G2 6→23, G4 0→1, G6 1→2, GE 0→2, GG 9→16, GP 0→5, GQ 0→2, GS 4→6, GW 0→2, T7 1→4, W53 9→19, W55 9→7 (Wunsch-Summe +78)
@@ -79,7 +79,7 @@ thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  ver
 konolfingen                  veröffentlicht                     31 Stellen  vermutlich besser  G2 4→3
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  W56 2→1 (Wunsch-Summe -3)
-rothrist                     Archivbeginn (Abnahme 2026-10-29)   21 Stellen  gleichwertig  
+rothrist                     Archivbeginn (Abnahme 2026-10-29)    0 Stellen  gleichwertig  
 zofingen                     bestätigt 2026-11-08                9 Stellen  gleichwertig  
 solothurn                    veröffentlicht                     13 Stellen  Fehler? Topologie  G2 3→5, G6 1→0, GS 0→1
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  schlechter?  T7 1→2 (Wunsch-Summe +8)
@@ -90,6 +90,6 @@ mob__montreux                veröffentlicht                     15 Stellen  Top
 vereina__klosters_platz      veröffentlicht                      0 Stellen  gleichwertig  
 vereina__sagliains           veröffentlicht                      0 Stellen  gleichwertig  
 szu__zurich_giesshubel       veröffentlicht                      1 Stellen  schlechter?  G2 5→6
-Regression: 31 Pläne, 19 geändert {'falsch': 5, 'vermutlich besser': 5, 'gleichwertig': 5, 'Fehler? Topologie': 1, 'schlechter?': 2, 'Topologie offen': 1}
+Regression: 31 Pläne, 18 geändert {'falsch': 5, 'vermutlich besser': 5, 'gleichwertig': 4, 'Fehler? Topologie': 1, 'schlechter?': 2, 'Topologie offen': 1}
 Ausnahmen: 791 Einträge, 130 Orte: {'Ortswissen': 160, 'Geometrie': 177, 'Schalter': 329, 'Typvorlage': 125} | ohne Grund: 6
 Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340

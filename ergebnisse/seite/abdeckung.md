@@ -11,7 +11,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | 33fs | konolfingen | VD1 | 29.4 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 196.7 | Knubbel, keine Gegen-S-Kurve |
 | ✓ | 3d6h | konolfingen | MQ | 20.0 | Abstellgleise über Streckengleise |
-| · | 3za5 | region |  | 48.3 | 90 Grad, statt 2 Weichen nur eine |
+| · | 3za5 | region |  | 48.1 | 90 Grad, statt 2 Weichen nur eine |
 | · | 4xdm | region |  | 158.6 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MX | 28.7 | Perron zwischen 4 und 3 |
 | ✓ | 6gk4 | mob__zweisimmen | VB1, VD1 | 10.0 | noch ein Gleis links raus |
@@ -33,7 +33,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | fuyq | region_vereina |  | 378.8 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 314.3 | Symbol Schiebebühne |
 | · | j57v | region |  | 618.7 | Knubbel vom geraden Strang |
-| · | jbs1 | region |  | 71.7 | fehlen Weichen |
+| · | jbs1 | region |  | 71.5 | fehlen Weichen |
 | · | jxpf | region_vereina |  | 609.1 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 90.1 | Zwischengerade? |
 | · | k4qi | region_mob |  | 166.7 | Stumpen? |

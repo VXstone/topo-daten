@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 14 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 7; Sperre SP: 21 (SP1 bern, SP1 konolfingen, SP1 mob__montreux, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 rothrist, SP1 solothurn, SP1 szu__zurich_giesshubel, SP1 vereina__klosters_platz, SP1 vereina__sagliains, SP2 bern, SP2 region, SP2 region_killwangen, SP2 region_vereina, SP2 solothurn, SP3 olten, SP3 region)
+Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 14 falsch, 0 neu gemessen, 4 ungeeicht, 0 Pins; behoben 7; Sperre SP: 20 (SP1 bern, SP1 konolfingen, SP1 mob__montreux, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 solothurn, SP1 szu__zurich_giesshubel, SP1 vereina__klosters_platz, SP1 vereina__sagliains, SP2 bern, SP2 region, SP2 region_killwangen, SP2 region_vereina, SP2 solothurn, SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -19,7 +19,6 @@ Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 14 falsch
 | SP1 | region_szu | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP1 | region_vereina | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP2 | region_vereina | G0 schlechter als veröffentlicht: GS 4→6, GG 9→16, GQ 0→2, GP 0→5, GW 0→2, GT 1→3, GE 0→2 |
-| SP1 | rothrist | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP1 | solothurn | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP2 | solothurn | G0 schlechter als veröffentlicht: GS 0→1 |
 | SP1 | szu__zurich_giesshubel | Plan geändert, nicht in der Liste von Schritt – (keine) |

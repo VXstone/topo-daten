@@ -1,4 +1,4 @@
-Parallel (REGELN 2.7): 10 Befunde GQ in 27 Plänen (dazu 48 an Weichenstücken, 64 Ebenenwechsel)
+Parallel (REGELN 2.7): 10 Befunde GQ in 27 Plänen (dazu 49 an Weichenstücken, 64 Ebenenwechsel)
 
 - bern: Abstand 24.0 → 20.1 px bei 1187/230
 - region: Abstand 20.1 → 10.2 px bei -2195/344
