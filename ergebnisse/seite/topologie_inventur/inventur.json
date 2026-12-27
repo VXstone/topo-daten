@@ -62,12 +62,12 @@
    "nr": 42
   },
   {
-   "schluessel": "region:GE:-1260:458",
+   "schluessel": "region:GE:-1264:458",
    "plan": "region",
    "regel": "GE",
    "art": "lose Enden",
-   "text": "Gleisende 2.2 px neben einem Gleis (Stoss), Stück 11 px",
-   "x": -1260.0,
+   "text": "Gleisende 2.1 px neben einem Gleis (Stoss), Stück 11 px",
+   "x": -1263.9,
    "y": 457.6,
    "status": "offen",
    "nr": 43
@@ -347,8 +347,8 @@
    "regel": "GS",
    "art": "Kreuzungen",
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
-   "x": 3007.8,
-   "y": -2394.6,
+   "x": 3007.9,
+   "y": -2394.7,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
@@ -564,12 +564,12 @@
    "nr": 37
   },
   {
-   "schluessel": "region:HT4:1808:-192",
+   "schluessel": "region:HT4:1810:-192",
    "plan": "region",
    "regel": "HT4",
    "art": "Fahrwege wie OSM",
    "text": "Abzweig zur falschen Seite an Weiche 635804013: Way 136910725 liegt im Plan auf der anderen Seite als in OSM",
-   "x": 1808.1,
+   "x": 1809.9,
    "y": -191.5,
    "ways": [
     136910725,
@@ -658,14 +658,14 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)",
-   "x": 1808.1,
+   "x": 1810.0,
    "y": 474.0,
    "weichen": [
     635800748
    ],
    "lagen": [
     [
-     1808.1,
+     1810.0,
      474.0
     ]
    ],

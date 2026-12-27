@@ -6,13 +6,13 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | MX | 8.1 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
-| · | 0k4j | region |  | 318.7 | Eppenbergtunnel Weichen/Stummel |
+| · | 0k4j | region |  | 318.6 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | MZ, VD1 | 29.5 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 193.8 | Knubbel, keine Gegen-S-Kurve |
 | ✓ | 3d6h | konolfingen | MQ | 26.7 | Abstellgleise über Streckengleise |
-| · | 3za5 | region |  | 289.5 | 90 Grad, statt 2 Weichen nur eine |
-| · | 4xdm | region |  | 421.2 | Gleisanschluss dazwischen, Verbindungen prüfen |
+| · | 3za5 | region |  | 289.3 | 90 Grad, statt 2 Weichen nur eine |
+| · | 4xdm | region |  | 420.8 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MX | 28.7 | Perron zwischen 4 und 3 |
 | ✓ | 6gk4 | mob__zweisimmen | VB1, VD1 | 10.0 | noch ein Gleis links raus |
 | · | 6rwy | mob__montreux |  | 81.6 | keine Mittelperrons Normalspur |
@@ -24,7 +24,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | bhlv | aarau |  | 152.3 | 4/5 Hauptachsen gerade |
 | ✓ | ce8r | solothurn | G6 | 12.7 | 90 Grad |
 | · | cw2j | aarau |  | 255.8 | Tunnel nur ein Gleis unter den anderen durch |
-| · | dmr7 | region |  | 771.2 | Weichen sehen wie DKW aus |
+| · | dmr7 | region |  | 770.8 | Weichen sehen wie DKW aus |
 | · | es9y | mob__montreux |  | 111.3 | Perronnummern braun Meterspur |
 | · | ezxj | konolfingen |  | 75.6 | grünes Perron? |
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
@@ -32,8 +32,8 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | foiy | solothurn |  | 584.9 | Gleis nicht mehr lang (Pfeil) |
 | · | fuyq | region_vereina |  | 537.9 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 319.0 | Symbol Schiebebühne |
-| · | j57v | region |  | 773.3 | Knubbel vom geraden Strang |
-| · | jbs1 | region |  | 281.6 | fehlen Weichen |
+| · | j57v | region |  | 772.9 | Knubbel vom geraden Strang |
+| · | jbs1 | region |  | 282.5 | fehlen Weichen |
 | · | jxpf | region_vereina |  | 454.0 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 90.1 | Zwischengerade? |
 | · | k4qi | region_mob |  | 163.8 | Stumpen? |
@@ -42,7 +42,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | lhm4 | aarau |  | 118.4 | Stummel richtige Seite? |
 | · | lld9 | olten |  | 119.8 | Anschlussgleise südlich Olten |
 | · | lotw | mob__chamby |  | 60.4 | Pfeil andere Seite, Stumpen am Perron |
-| ✓ | mkad | aarau | VD1 | 29.8 | Meterspur-Perron? |
+| ✓ | mkad | aarau | VD1 | 30.1 | Meterspur-Perron? |
 | · | mp8h | mob__montreux |  | 110.2 | 90 Grad? |
 | ✓ | obvp | solothurn | MK, MZ | 2.5 | 90 Grad Knick? |
 | ✓ | q31m | mob__zweisimmen | MQ | 15.5 | Meterspur an 6/7 nicht angebunden |

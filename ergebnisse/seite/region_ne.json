@@ -1180,8 +1180,7 @@
    "plan_geaendert": true,
    "bare_geaendert": true,
    "netz": {
-    "D11": 2,
-    "A1": 1
+    "D11": 2
    },
    "topologie": "{'A': 1}",
    "qualitaet": {
@@ -1192,9 +1191,8 @@
     "topo_E": 0,
     "topo_F": 0,
     "netz_D11": 2,
-    "netz_A1": 1,
     "boegen_pax": 35,
-    "boegen_alle": 105,
+    "boegen_alle": 106,
     "randabstand": 0
    }
   },
@@ -1413,29 +1411,29 @@
  },
  "region": {
   "ok": true,
-  "log": "Knoten: Counter({'spurplan': 71, 'exit': 12, 'halt': 10}) Kanten: 95\n  Biel/Bienne Ost: freie Anschlüsse [(None, 49)]\n  Gleise nach OSM gepaart: Biel/Bienne Ost – Biel Mett/Bienne Mâche, 3 Gleise\n  Gleise nach OSM gepaart: Biel/Bienne – Biel/Bienne Ost, 3 Gleise\nsenkrecht: []\n  Platz für Anlagen der freien Strecke: Gorgier-Saint-Aubin Concise 2\n  Achsen: 16 Achsen, 16 Abschnitte, 11 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Überlappungen: [('Bôle', 'Colombier'), ('Les Deurres', 'Neuchâtel Vauseyon')]\n  Lage Ketten: 27 Ketten, 25 Knoten, 58 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 2\n  Abgang Abgang 220 #64: +5.0 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 3.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, +7 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Siselen-Finsterhennen: um 6/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 18/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 11083 7029\n",
+  "log": "st: freie Anschlüsse [(None, 49)]\n  Gleise nach OSM gepaart: Biel/Bienne Ost – Biel Mett/Bienne Mâche, 3 Gleise\n  Gleise nach OSM gepaart: Biel/Bienne – Biel/Bienne Ost, 3 Gleise\nsenkrecht: []\n  Platz für Anlagen der freien Strecke: Gorgier-Saint-Aubin Concise 2\n  Achsen: 16 Achsen, 16 Abschnitte, 11 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Überlappungen: [('Bôle', 'Colombier'), ('Les Deurres', 'Neuchâtel Vauseyon')]\n  Lage Ketten: 27 Ketten, 25 Knoten, 58 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 2\nF11 quer ausgerichtet: {'La Neuveville': -10.1, 'Le Landeron': -10.1, 'Cressier': -10.1, 'Cornaux': -10.1, 'Saint-Blaise CFF': -10.1}\n  Abgang Abgang 220 #64: +5.0 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 3.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, +7 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Siselen-Finsterhennen: um 6/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 18/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 11082 7028\n",
   "geaendert": true,
-  "pruefung": "Knoten: Counter({'spurplan': 71, 'exit': 12, 'halt': 10}) Kanten: 95\n  Biel/Bienne Ost: freie Anschlüsse [(None, 49)]\n  Gleise nach OSM gepaart: Biel/Bienne Ost – Biel Mett/Bienne Mâche, 3 Gleise\n  Gleise nach OSM gepaart: Biel/Bienne – Biel/Bienne Ost, 3 Gleise\nsenkrecht: []\n  Platz für Anlagen der freien Strecke: Gorgier-Saint-Aubin Concise 2\n  Achsen: 16 Achsen, 16 Abschnitte, 11 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Überlappungen: [('Bôle', 'Colombier'), ('Les Deurres', 'Neuchâtel Vauseyon')]\n  Lage Ketten: 27 Ketten, 25 Knoten, 58 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 2\n  Abgang Abgang 220 #64: +5.0 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 3.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, +7 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Siselen-Finsterhennen: um 6/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 18/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 11083 7029\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n\n== Topologie Region (T1–T6) ==\n  T6 Biel/Bienne – Nidau: 1 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Biel/Bienne Ost: 1 Abgänge des Spurplans ohne Strecke\n  → 1 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Lattrigen liegt 12.2 km westlich von Bern Brünnen Westside, im Plan rechts davon\n  Täuffelen liegt 10.3 km westlich von Riedbach, im Plan rechts davon\n  Täuffelen liegt 2.8 km westlich von Kallnach, im Plan rechts davon\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 4 Befunde\n  L4 Biel/Bienne: Abgang 225 #85 weicht im Plan 115° von der Kartenrichtung ab\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  Madretsch: seitlicher Abgang 260 (Biel) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 1 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 71 von 71 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Tüscherz – Biel/Bienne: 3905–3980 m ab Tüscherz: OSM 4 Gleise, Plan 2\n  Biel Mett/Bienne Mâche – Biel/Bienne Ost: 730–855 m ab Biel Mett/Bienne Mâche: OSM 2 Gleise, Plan 3\n  → 3 Befunde\n",
+  "pruefung": ": 95\n  Biel/Bienne Ost: freie Anschlüsse [(None, 49)]\n  Gleise nach OSM gepaart: Biel/Bienne Ost – Biel Mett/Bienne Mâche, 3 Gleise\n  Gleise nach OSM gepaart: Biel/Bienne – Biel/Bienne Ost, 3 Gleise\nsenkrecht: []\n  Platz für Anlagen der freien Strecke: Gorgier-Saint-Aubin Concise 2\n  Achsen: 16 Achsen, 16 Abschnitte, 11 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Überlappungen: [('Bôle', 'Colombier'), ('Les Deurres', 'Neuchâtel Vauseyon')]\n  Lage Ketten: 27 Ketten, 25 Knoten, 58 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 2\nF11 quer ausgerichtet: {'La Neuveville': -10.1, 'Le Landeron': -10.1, 'Cressier': -10.1, 'Cornaux': -10.1, 'Saint-Blaise CFF': -10.1}\n  Abgang Abgang 220 #64: +5.0 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 3.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 3\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, +7 px verschoben\n  Name Avenches: um 12/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Siselen-Finsterhennen: um 6/6 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 18/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nok 11082 7028\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n\n== Topologie Region (T1–T6) ==\n  T6 Biel/Bienne – Nidau: 1 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Biel/Bienne Ost: 1 Abgänge des Spurplans ohne Strecke\n  → 1 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Lattrigen liegt 12.2 km westlich von Bern Brünnen Westside, im Plan rechts davon\n  Täuffelen liegt 10.3 km westlich von Riedbach, im Plan rechts davon\n  Täuffelen liegt 2.8 km westlich von Kallnach, im Plan rechts davon\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 4 Befunde\n  L4 Biel/Bienne: Abgang 225 #85 weicht im Plan 115° von der Kartenrichtung ab\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  Madretsch: seitlicher Abgang 260 (Biel) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 1 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 71 von 71 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Tüscherz – Biel/Bienne: 3905–3980 m ab Tüscherz: OSM 4 Gleise, Plan 2\n  Biel Mett/Bienne Mâche – Biel/Bienne Ost: 730–855 m ab Biel Mett/Bienne Mâche: OSM 2 Gleise, Plan 3\n  → 3 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg",
-   "achse": 10.085949516756823,
+   "achse": 10.096653744326613,
    "befunde": [
     {
      "regel": "A1",
-     "x": 5525.0,
-     "y": -3940.3,
-     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+     "x": 5524.9,
+     "y": -3940.2,
+     "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 5530.1,
-     "y": -3931.6,
+     "x": 5529.9,
+     "y": -3931.5,
      "text": "zwei Streckengleise 16.1 px auseinander (1.59 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 4626.0,
-     "y": -3409.6,
+     "x": 4625.8,
+     "y": -3409.4,
      "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
     }
    ]
@@ -2131,9 +2129,8 @@
    "topo_E": 0,
    "topo_F": 0,
    "netz_D11": 2,
-   "netz_A1": 1,
    "boegen_pax": 35,
-   "boegen_alle": 105,
+   "boegen_alle": 106,
    "randabstand": 0
   },
   "bozingenfeld_champs_de_boujean": {
