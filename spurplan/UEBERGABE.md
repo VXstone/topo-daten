@@ -350,9 +350,11 @@ Prüfung lokal gegen main c4f85a5: Inventur 47 → 46. Zwei neue Meldungen sind 
 und 930922268 liegen 10 m auseinander und stehen im Plan als ein gemeinsames Stück vor Gl. 3, wie OSM).
 Falle: Regeln für neue Bahnhöfe änderten zuerst Bern (Ziel «Lyss» weg), Filisur (Prellbock auf der 915), Solothurn (loses Ende an der DKW) und Glion (Depot an der Schiebebühne weg); nur der Vergleich aller Bilder zeigte es. Reste: IDEEN_REVIEW «Erweiterung Neuchâtel».
 
-### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29, Freigabe 27.12. 10:06)
+### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29, Freigabe 27.12. 10:06, Seite v255, main c4f85a5, ergebnisse b19debb)
 - Antwort auf die Frage: ja, der Zeitpunkt war falsch. Abstände wurden früh festgelegt und nach dem Zeichnen nie nachgeprüft. Regeln: REGELN 1.5, 2.10, 2.16.
 - Noch zu eng, weil kein Platz: Prellböcke Aarau (3 px) und Basel (5.8 px); Schrägen Basel, Bern, Solothurn siehe IDEEN_REVIEW.
+- Falle: im ersten Lauf «seite» brach `netz_lage.py` für Neuchâtel auf dem Runner still ab (region_ne.json «ok: false», leeres Log), der Lauf blieb grün und die
+  Seite enthielt einen alten Regionalplan. Neu gestartet lief er durch. Vor dem Veröffentlichen region_ne.json und region_olten.json auf «ok» prüfen.
 - Falle: eine zusätzliche Bedingung in `spurplan_warp` verschiebt auch unbeteiligte Weichen (gleich gute Lösungen kippen), darum «nach» erst nach der Lösung.
 
 ### 26.12.2026 – Region Vereina bis Davos, Filisur, Bever, Samedan, Scuol (Auftrag Daniel 26.12. 18:50, Freigabe 26.12. 22:27, Seite v254, main e954db5, ergebnisse 7c28d02)
