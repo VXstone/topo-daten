@@ -350,6 +350,8 @@ Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der 
 - Falle: nach jeder neuen Schema-Regel alle 270 Bahnhöfe gegen den Code der veröffentlichten Seite rechnen; so kamen Solothurn (falsche Kreuzung), Däniken und Rothrist (abgenommen) ans Licht.
 - urteil.md meldet 14 «falsch», alle angesehen: Fehlalarme oder wie v256 (Bern DKW 713/182, Planrand 650, Portale Vereina).
 - Der Lauf «seite» braucht jetzt rund 56 Minuten, Zeitlimit darum 90.
+- Nachtrag nach v257 (Fund Thread Neuchâtel): in v257 fehlen zwei Nebengleise in Yverdon (OSM 79752571…, 79761190…) und eines in Biel (146660115, 1346435700…), ohne Pfeil. Ursache war `_fuehrt_weg` (REGELN 3.6, dicht am Streckengleis); jetzt erst ab `DICHT_LANG_M` 340 m. Yverdon hat wieder alle Gleise, Biel ist gleich wie v256, Brugg gleich wie v257. Kommt mit v258.
+- Falle: der Stationsvergleich muss `--hauptgleise` je Bahnhof mitgeben (region_*.json `bahnhoefe`, region.json `optionen_je`), sonst rechnet er Yverdon, Biel, Däniken, Olten Hammer, Aarau, Oensingen, Montreux, Zweisimmen falsch. Danach auch die OSM-Nummern (`data-w`) alt gegen neu vergleichen: fehlende Nebengleise meldet keine Prüfung. Bern, Hägendorf und Turgi verlieren nur Nummern, keine Gleise.
 - Reste: IDEEN_REVIEW «Reste aus RG4».
 
 ### 27.12.2026 – Regionalplan Neuchâtel: Kallnach–Lyss–Busswil und Payerne–Yverdon (Auftrag Daniel 27.12. 10:10, Freigabe 27.12. 11:12, Seite v256, main 253b53b6, ergebnisse 832844b)
