@@ -2299,7 +2299,20 @@ for r in routes:
         def _winkel(l_, s_):
             q0_, q1_ = (np.array(l_.interpolate(min(max(s_ + d_, 0), l_.length)).coords[0]) for d_ in (-20, 20)); v_ = (q1_ - q0_) / (np.linalg.norm(q1_ - q0_) or 1)
             return math.degrees(math.acos(min(1.0, abs(float(v_ @ np.asarray(u_, float))))))
-        if all(l_.distance(m_) <= (k - 1) / 2 * TG + 8 and _winkel(l_, l_.project(m_)) < 10 for l_ in _gz): continue
+        if all(l_.distance(m_) <= (k - 1) / 2 * TG + 8 and _winkel(l_, l_.project(m_)) < 10 for l_ in _gz):
+            # mehr als 3 Grad schräg oder 5 px daneben, der Balken läge auf dem Gleis (Malans, 27.12.2026): Mitte und Richtung vom Gleis an derselben Stelle, sofern es dort gerade ist
+            def _gerade(l_):
+                s0_ = l_.project(m_); q0_, qm_, q1_ = (np.array(l_.interpolate(min(max(s0_ + d_, 0), l_.length)).coords[0]) for d_ in (-20, 0, 20))
+                v0_, v1_ = qm_ - q0_, q1_ - qm_; n0_, n1_ = np.linalg.norm(v0_), np.linalg.norm(v1_)
+                return (q1_ - q0_) / np.linalg.norm(q1_ - q0_) if min(n0_, n1_) > 10 and turn(v0_ / n0_, v1_ / n1_) < 0.5 else None
+            r_ = [_gerade(l_) for l_ in _gz]
+            if any(v_ is None for v_ in r_) or any(abs(float(v_ @ r_[0])) < 0.9999 for v_ in r_): continue
+            v_ = r_[0] if float(r_[0] @ u_) > 0 else -r_[0]
+            q_ = np.mean([l_.interpolate(l_.project(m_)).coords[0] for l_ in _gz], axis=0)
+            if turn(v_, np.asarray(u_, float)) > 3 or np.linalg.norm(q_ - p_) > 5:
+                print(f"REGELN 1.17 Halt {nodes[nid]['name']} am Gleis ausgerichtet ({turn(v_, np.asarray(u_, float)):.1f} Grad, {np.linalg.norm(q_ - p_):.1f} px)")
+                HALT_AT[nid] = (q_, v_, k)
+            continue
         c_ = np.asarray(g_["lines"][0], float); i_ = int(np.argmax(np.hypot(*np.diff(c_, axis=0).T))); A_, B_ = c_[i_], c_[i_ + 1]
         if np.linalg.norm(B_ - A_) < 60: continue
         s_ = min(max(LineString(c_).project(m_) / (LineString(c_).length or 1), 0.2), 0.8) if len(_hl) == 1 else (_hl.index(nid) + 1) / (len(_hl) + 1)

@@ -5887,6 +5887,18 @@ for sg in segs:
         elif abs(xpos(_a15, _g15[0]["s0"]) - xpos(_b15, _g15[-1]["s1"])) < 1.0 and abs(ypos(_a15) - ypos(_b15)) < 0.5 and _zus15(_a15) and _zus15(_b15): d = ""
     if d and _g15 and sg is _g15[0] and not sg["flat"] and re.fullmatch(r"M(-?[\d.]+),-?[\d.]+H\1", d): d = ""       # ganz zusammengezogen
     if d and _g15 and sg is _g15[0] and not sg["flat"] and len({bool(x["pax"]) for x in _g15}) > 1: _GEMISCHT[d] = _g15
+    # REGELN 1.13 (27.12.2026, Chur Gl. 37): ein Nebengleis, das am Planrand längs hinausgeht und als Schräge gezeichnet ist, reicht bis zu
+    # seinem Pfeil. Sitzt der Randknoten weiter aussen als sein Ort nach Metern, stand die Pfeilspitze sonst lose neben dem Gleisende.
+    if d and _g15 and sg is _g15[0] and not sg["flat"] and not sg["pax"]:
+        for _e13, _s13, _r13 in ((_g15[0], "0", -1), (_g15[-1], "1", 1)):
+            _n13 = _e13["nodes"][0 if _r13 < 0 else -1]
+            if not _e13.get("cut" + _s13) or not (SD[_n13][0] <= CFG["s_min"] + 15 if _r13 < 0 else SD[_n13][0] >= CFG["s_max"] - 15): continue
+            _x13, _y13, _a13 = xpos(_n13, _e13["s" + _s13]), ypos(_n13), X(_e13["s" + _s13])
+            if not 1 < (_x13 - _a13) * _r13 < 30: continue
+            if _r13 > 0 and d.endswith(f",{_y13:.1f}H{_a13:.1f}"): d = d[:d.rindex("H")] + f"H{_x13:.1f}"
+            elif _r13 < 0 and d.startswith(f"M{_a13:.1f},{_y13:.1f}"): d = f"M{_x13:.1f},{_y13:.1f}H{_a13:.1f}" + d
+            else: continue
+            print("REGELN 1.13 Schräge bis zum Pfeil am Planrand:", sg["way"])
     if d: svg_paths[sg["pax"]].append(d); DBG.append((sg["id"], d)); D_ERST.append((sg["id"], d))
     if ARGS.dbg and d and "200.2" in d: print("DRAW", sg["way"], sg["tags"].get("service"), sg["flat"], d[:120])
     edge0 = SD[sg["nodes"][0]][0] <= CFG["s_min"] + 15
