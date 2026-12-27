@@ -761,10 +761,11 @@ def ketten(nodes, MAJOR, routes, anchor, PORTS, S, P, fix, L0):
             # auch eine Kette ohne Bahnhöfe an einem Abzweig (L1 24.12.2026, Kriegsschlaufe Rothrist – Aarburg – Zofingen: die drei
             # Abzweige lagen sonst aufeinander)
             abzw_ = [h_ for h_ in (a_, b_) if not nodes[h_]["inset"] and nodes[h_]["kind"] == "junction"]
-            if (len(ch["seq"]) < 3 and not (abzw_ and all(nodes[h_]["kind"] != "exit" for h_ in (a_, b_)))) or a_ not in hidx or b_ not in hidx: continue
+            # ebenso zwei Knotenbahnhöfe nebeneinander auf einer Achse (27.12.2026, Rupperswil – Lenzburg im Ring über Zofingen: Lenzburg lag vor Rupperswil)
+            if (len(ch["seq"]) < 3 and not ((abzw_ or ch.get("hart")) and all(nodes[h_]["kind"] != "exit" for h_ in (a_, b_)))) or a_ not in hidx or b_ not in hidx: continue
             A = hp[a_] + port(a_, ch["ks"][0]); B = hp[b_] + port(b_, ch["ks"][-1])
             Lt = float((B - A) @ ch["T"]) / (np.linalg.norm(ch["T"]) or 1.0) if len(ch["seq"]) < 3 else float(np.linalg.norm(B - A))
-            nd = need(ch) if len(ch["seq"]) >= 3 else P["gap"]
+            nd = need(ch) if len(ch["seq"]) >= 3 else P["gap"] if abzw_ else P["knoten_gap"]
             if Lt < nd * 0.98:
                 kurz.append(ch)
                 u_ = (B - A) / (Lt or 1.0) if len(ch["seq"]) >= 3 else np.asarray(ch["T"], float) / (np.linalg.norm(ch["T"]) or 1.0)

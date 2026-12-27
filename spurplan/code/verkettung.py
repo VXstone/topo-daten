@@ -19,7 +19,7 @@ Prüfung (Regel V, Befunde in verkettung.json und im Log):
   V2  ein Gleis ist im einen Plan ein Streckenabgang, im anderen ein Pfeil (Darstellung uneinheitlich)
   V3  ein Gleis kommt beim Nachbarn an, der Nachbar zeigt aber kein Gleis zurück (fehlt dort ganz)
 """
-import json, math, sys, os, re, unicodedata, collections
+import json, math, sys, os, re, unicodedata, collections, itertools
 import networkx as nx
 from shapely.geometry import LineString as _LSv, Point as _Ptv
 
@@ -99,6 +99,9 @@ def ziel(own, it):
     if w in WN and ll:
         ns = WN[w]; pt = xy(*ll); pr = _proj(pt, ns)
         if pr is None or pr[2] > 40: return None
+        # geht das Gleis am Planrand als anderer Way weiter, führt der Weg über diesen (RG4 27.12.2026, Langacher 650)
+        if it.get("knoten") in G and it.get("aus") in G[it["knoten"]] and it["aus"] not in ns and it["aus"] in P and it["knoten"] in P:
+            return _walk(own, it["knoten"], it["aus"])
         i, t, _ = pr
         vor = None
         if it.get("aus_ll"):
@@ -129,6 +132,8 @@ if SB:
 def ziel_strang(own, it):
     w = it.get("way")
     if w is None: return None, None
+    kn_, aus_ = it.get("knoten"), it.get("aus")
+    if kn_ in G and aus_ in G[kn_] and w in WN and aus_ not in WN[w]: w = G[kn_][aus_]["way"]      # weiter als anderer Way (Gexi 650, RG4)
     cand = STRW.get(w) or STRW.get(w // 100) or []
     ll = it.get("ll")
     best = None
@@ -145,7 +150,7 @@ def ziel_strang(own, it):
 BEF = []; PAAR = collections.defaultdict(lambda: collections.defaultdict(list))
 for k, p in PL.items():
     _pk = {it.get("knoten") for it in p.get("ports", [])}
-    _belegt = set()
+    _belegt = set(); _wahl = collections.defaultdict(list)      # Nachbar -> Abgänge, deren Strang erst nach einer Weiche beginnt
     _seen = set()
     for art in ("ports", "pfeile"):
         for it in p.get(art, []):
@@ -162,16 +167,27 @@ for k, p in PL.items():
                 # Abgang auf einem Gleis im Bahnhof, das erst nach einer weiteren Weiche in den Strang übergeht (Autoverlad
                 # 910 West): Strang zwischen den beiden Betriebspunkten, dessen eigenes Ende am nächsten liegt
                 if SB and art == "ports" and it.get("pax") and it["ziel"] and it.get("ll"):
-                    _c = [(math.dist(xy(*it["ll"]), P[st_["knoten"][0] if st_["a"] == k else st_["knoten"][-1]]), i_)
+                    _sp = set(SPUR.get(k) or ())
+                    _c = [(-len(_sp & set(st_["knoten"])), math.dist(xy(*it["ll"]), P[st_["knoten"][0] if st_["a"] == k else st_["knoten"][-1]]), i_)
                           for i_, st_ in enumerate(SB["straenge"]) if {st_["a"], st_["b"]} == {k, it["ziel"]}
-                          and (st_["knoten"][0] if st_["a"] == k else st_["knoten"][-1]) in P and i_ not in _belegt]
-                    if _c: it["strang"] = min(_c)[1]
+                          and (st_["knoten"][0] if st_["a"] == k else st_["knoten"][-1]) in P]
+                    _frei = [c_ for c_ in _c if c_[2] not in _belegt]
+                    if _frei: it["strang"] = min(_frei, key=lambda c_: c_[1:])[2]; _wahl[it["ziel"]].append((it, _c))
             if it.get("strang") is not None and art == "ports": _belegt.add(it["strang"])
             # derselbe Randknoten zweimal (Pfeil auf einem Abgang, zwei Pfeile übereinander): nur einmal zählen
             it["doppelt"] = (art == "pfeile" and it.get("knoten") in _pk) or (art, it.get("knoten"), it.get("way")) in _seen
             _seen.add((art, it.get("knoten"), it.get("way")))
             if it["ziel"] and not it["doppelt"] and it["ziel"] in PL:      # nur Pläne (ein Halt ohne Plan zeigt nichts zurück)
                 PAAR[tuple(sorted((k, it["ziel"])))][k].append((art, it.get("pax", False), it.get("ref")))
+    # Mehrere solche Abgänge zum gleichen Nachbarn (RG4 27.12.2026, Othmarsingen 650 und 647): jedes Gleis bekommt den Strang, auf dem es
+    # weiterläuft; laufen zwei auf denselben, zählt die beste Verteilung über alle. Vorher entschied nur der Abstand, und die Doppelspur kreuzte sich.
+    for l_ in _wahl.values():
+        st_ = sorted({it["strang"] for it, _ in l_})
+        if not 2 <= len(l_) <= 5 or len(st_) != len(l_): continue
+        wert = [{c_[2]: c_[:2] for c_ in c} for _, c in l_]
+        jetzt = tuple(it["strang"] for it, _ in l_)
+        best = min(itertools.permutations(st_), key=lambda v_: (sum(w_[x][0] for w_, x in zip(wert, v_)), v_ != jetzt))
+        for (it, _), x in zip(l_, best): it["strang"] = x
 
 # Welcher Pfeil des Nachbarplans dasselbe Gleis ist (25.12.2026, Pin 3i05; REGELN 4.7): beide Wege laufen über dasselbe Gleis und kein
 # dritter Pfeil läuft darauf ein. netz_lage verbindet nur solche Paare; die Reihenfolge quer allein verband auch Gleise, zwischen

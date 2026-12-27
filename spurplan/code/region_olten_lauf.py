@@ -65,6 +65,8 @@ for b in K.get("repo_bahnhoefe", []):
     bericht.setdefault("repo", {})[b] = os.path.exists(os.path.join(TMP, f"{b}_ports.json"))
 def kette(b, opt, cwd=None):
     """ganze Kette wie run.sh; gibt (rc, letzte Ausgabe) zurück"""
+    os.environ.pop("SPUR_WEICHEN_M", None)
+    if b in K.get("weichen_m", {}): os.environ["SPUR_WEICHEN_M"] = str(K["weichen_m"][b])      # REGELN 3.2, region_erweitern.py
     w = os.path.join(cwd or TMP, f"{b}_warp.json")
     if os.path.exists(w): os.remove(w)
     for a in (["spurplan_schema.py", "--src", f"{b}.json", "--nowarp"] + opt, ["spurplan_warp.py", b],

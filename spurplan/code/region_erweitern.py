@@ -9,7 +9,7 @@ der Region eingetragen: Topologie (<name>_topologie.json), OSM-Daten des Regiona
   region            {"konfig": "region_ne.json", "name": "ne_region", "osm": "ne_region.json"}
   naht              Bahnhof, der schon in der Region liegt; an ihm wird angeschlossen (sein Abgang «naht_ref» entfällt).
                     Mehrere Nähte und andere Namen im Stück: {Bahnhof der Region: Betriebspunkt des Stücks} (Meterspur Biel – Ins)
-  naht_ref          Liniennummer des bisherigen Abgangs an der Naht (nur nötig, wenn es ihn gibt)
+  naht_ref          Liniennummer des bisherigen Abgangs an der Naht (nur nötig, wenn es ihn gibt; mehrere als Liste)
   spur              "schmal": das Stück ist eine Meterspurstrecke (REGELN 2.12, 4.10); ohne Angabe Normalspur
   knoten            [{"haupt": …, "mitglieder": […]}] – Betriebspunkte in einem gemeinsamen Plan
   optionen_je       {Bahnhof: ["--hauptgleise"]}
@@ -67,7 +67,8 @@ ohne({n["id"] for n in T["nodes"] if n.get("erweiterung") == STUECK})
 NAHT = K["naht"] if isinstance(K["naht"], dict) else {K["naht"]: K["naht"]}      # Name in der Region -> Name im Stück
 naht = {k: next(n for n in T["nodes"] if n["name"] == k)["id"] for k in NAHT}
 if K.get("naht_ref"):
-    ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") == K["naht_ref"]
+    _nr = K["naht_ref"] if isinstance(K["naht_ref"], list) else [K["naht_ref"]]
+    ohne({n["id"] for n in T["nodes"] if n["kind"] == "exit" and n.get("ref") in _nr
           and any({n["id"], h} == {e["a"], e["b"]} for e in T["edges"] for h in naht.values())})
 _alt = {w for e in O["elements"] if e.get("erweiterung") == STUECK for w in [(e["type"], e["id"])]}
 O["elements"] = [e for e in O["elements"] if (e["type"], e["id"]) not in _alt]
@@ -129,6 +130,10 @@ for n in innen:
         o_.update(meterspur=f"{b}_meter.json", meterspur_cfg={"ziel": K["meterspur"][n["name"]]})
         schreib(o_, os.path.join(WS, f"{b}_override.json"), indent=1)
 KR.setdefault("erweiterung", {})[STUECK] = liste
+# Umkreis über 900 m (radius_je, REGELN 3.2): alle Weichen darin gehören in den Bahnhofplan (Rupperswil: Spurwechsel hinter der Überwerfung, dort
+# laufen 640 und 641 als Doppelspur weiter); region_olten_lauf.py gibt den Wert als SPUR_WEICHEN_M weiter
+for b in liste:
+    if BP[b]["radius"] > 900: KR.setdefault("weichen_m", {})[b] = round(BP[b]["radius"])
 # jeder neue Bahnhof zeigt im Regionalplan seinen eigenen Plan, auch nahe beim Nachbarn (REGELN 4.11; sonst wird er zum Halt)
 L["eigenes_feld"] = L.get("eigenes_feld", []) + [n["name"] for n in innen if n["kind"] == "station" and n["name"] not in L.get("eigenes_feld", [])]
 if REPO: KR["repo_bahnhoefe"] = sorted(set(KR.get("repo_bahnhoefe", [])) | REPO)

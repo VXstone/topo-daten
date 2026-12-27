@@ -1,0 +1,20 @@
+{
+ "_zweck": "RG4 (Daniel 27.12.2026 10:10): Region Olten von Aarau über Rupperswil und von Safenwil über Suhr bis Lenzburg. Nähte zur Region Killwangen zwischen Rupperswil und Wildegg (640) und zwischen Lenzburg und Othmarsingen (650).",
+ "region": {"konfig": "region_olten.json", "name": "olten_region", "osm": "olten_region_osm.json"},
+ "naht": {"Aarau": "Aarau", "Safenwil": "Safenwil"},
+ "naht_ref": ["650", "504"],
+ "bbox": [47.31, 7.97, 47.415, 8.2],
+ "perimeter": [[47.312, 7.975], [47.335, 7.975], [47.36, 8.035], [47.4, 8.035], [47.4055, 8.1], [47.4115, 8.1475], [47.404, 8.1475], [47.398, 8.191], [47.383, 8.191], [47.383, 8.15], [47.35, 8.095], [47.312, 8.05]],
+ "linien": ["650", "504", "645", "640", "641", "649"],
+ "betreiber": ["SBB"],
+ "aeste": {"Lenzburg": 1000},
+ "bp_typen": ["station", "halt"],
+ "weg_namen": ["AVA", "Torfeld"],
+ "weiche_bp_m": 3500,
+ "radius": 700,
+ "radius_je": {"Rupperswil": 1200, "Hunzenschwil": 1300, "Lenzburg": 1300, "Suhr": 1500},
+ "optionen_je": {"Lenzburg": ["--hauptgleise"], "Suhr": ["--hauptgleise"]},
+ "orte": {"Lenzburg": [47.3909, 8.1699], "Brugg AG": [47.4808, 8.2087], "Othmarsingen": [47.4074, 8.2149], "Luzern": [47.0502, 8.3102], "Wohlen": [47.3485, 8.2699], "Zofingen": [47.2884, 7.9427]},
+ "linien_orte": {"640": ["Brugg AG", "Aarau"], "641": ["Brugg AG", "Aarau"], "645": ["Zofingen", "Lenzburg"], "651": ["Luzern"], "650": ["Aarau", "Othmarsingen"]},
+ "meterspur": {"Suhr": {"links": "Aarau (WSB)", "rechts": "Menziken (WSB)"}}
+}

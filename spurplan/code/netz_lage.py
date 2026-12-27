@@ -1339,6 +1339,13 @@ def route_geom(r):
                     if s_ > 4 * CFG["R"] and 0 <= t_ * abs(_cr(ve_, w_)) < TG / 2:
                         pos[n] = pos[n] - ve_ * t_; RAND_ECKE[n] = -w_; break
                 if n in RAND_ECKE: u = RAND_ECKE[n]
+                # Richtung vom Anschluss des Bahnhofs aus statt von seiner Mitte (REGELN 4.5, RG4 27.12.2026, Lenzburg – Abgang 651: der Anschluss
+                # liegt weit neben der Mitte, der Rand 63° neben der Austrittsrichtung; die Strecke lief senkrecht und machte vor dem Rand
+                # einen Haken): der Rand dreht auf die nächste Rasterrichtung bis 61°, ein Knick statt drei
+                elif turn(ve_, (_dr := (pos[n] - Pe_) / (np.linalg.norm(pos[n] - Pe_) or 1))) > 61 and turn(_dr, -u) > 8:
+                    w_ = min((w_ for w_ in DV if 20 < turn(ve_, w_) <= 61), key=lambda w_: turn(w_, _dr), default=None)
+                    if w_ is not None and turn(w_, _dr) <= 45:
+                        pos[n] = Pe_ + w_ * float(np.linalg.norm(pos[n] - Pe_)); RAND_ECKE[n] = u = -w_
             if _ao and nodes[n]["kind"] == "junction":          # auf den Anschluss des Bahnhofs, nicht auf seine Mitte (L1, Aarburg)
                 u = pos[other] + np.asarray(_ao["off"], float) - pos[n]; u = u / (np.linalg.norm(u) or 1)
                 # ein Knick statt zwei: die durchgehende Doppelspur läuft auf ihrer Achse weiter, bis sie die Austrittsrichtung des
@@ -2912,11 +2919,14 @@ def _nebengleise():
                 if _weg: att = _mit; tracks_att = {main_n[_mit[0]]}
             if os.environ.get("NBDBG"): print("NB", nodes[r["a"]]["name"], nodes[r["b"]]["name"], sorted(comp), tracks_att, round(min(s_all)), round(max(s_all)), round(sA), round(sB))
             # Spurwechsel: kurze Verbindung zwischen zwei verschiedenen Hauptgleisen
-            if len(tracks_att) >= 2 and len(lines) >= 2 and max(s_all) - min(s_all) < 400:
+            # (Länge in OSM, nicht in der gespreizten Strecke: Othmarsingen – Brunegg stand sonst als Schlaufe an einem Gleis, RG4 27.12.2026)
+            if len(tracks_att) >= 2 and len(lines) >= 2 and min(max(s_all) - min(s_all), max(s_att) - min(s_att)) < 400:
                 sides = sorted(((geo_side(_P[n_], G.project(_P5(_P[n_]))), G.project(_P5(_P[n_])), main_n[n_]) for n_ in att))
                 (_, s_r, w_r), (_, s_l, w_l) = sides[0], sides[-1]          # rechtes / linkes Gleis (Karte)
                 tm = (_sp_(np.mean([s_l, s_r])) - sA) / ((sB - sA) or 1)
-                if not 0.03 < tm < 0.97: continue
+                # liegt er dicht hinter dem Plan eines Bahnhofs, rückt er auf die freie Strecke statt wegzufallen (RG4 27.12.2026, Brugg 640)
+                if not -0.02 < tm < 1.02: continue
+                tm = min(max(tm, 0.03), 0.97)
                 # Rang der beiden Gleise unter den OSM-Hauptgleisen an dieser Stelle (von rechts nach links)
                 sm_ = float(np.mean([s_l, s_r])); pm_ = G.interpolate(sm_)
                 here = sorted({w_["id"]: geo_side(np.array(wl[w_["id"]].interpolate(wl[w_["id"]].project(pm_)).coords[0]), sm_)

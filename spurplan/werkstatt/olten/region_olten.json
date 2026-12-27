@@ -33,7 +33,16 @@
   ],
   "wangen_an_der_aare": [],
   "solothurn_west": [],
-  "niederbipp_industrie": []
+  "niederbipp_industrie": [],
+  "hunzenschwil": [],
+  "lenzburg": [
+   "--hauptgleise"
+  ],
+  "rupperswil": [],
+  "kolliken": [],
+  "suhr": [
+   "--hauptgleise"
+  ]
  },
  "fest": {},
  "region": {
@@ -147,9 +156,22 @@
    "wangen_an_der_aare",
    "solothurn_west",
    "niederbipp_industrie"
+  ],
+  "erweiterung_lenzburg": [
+   "hunzenschwil",
+   "lenzburg",
+   "rupperswil",
+   "kolliken",
+   "suhr"
   ]
  },
  "repo_bahnhoefe": [
   "solothurn"
- ]
+ ],
+ "weichen_m": {
+  "hunzenschwil": 1300,
+  "lenzburg": 1300,
+  "rupperswil": 1200,
+  "suhr": 1500
+ }
 }

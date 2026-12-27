@@ -46,6 +46,11 @@ for w in (ways if K.get("gleisnummer_aus_ref", True) else []):     # Konfig «gl
     if t.get("railway") not in SCHMAL | {"rail"}: continue        # nur Gleise: Perron-ref ist die Perronnummer (MOB P1, 6.11.)
     if r_ and r_ not in K.get("linien", []) and (t.get("service") or _GLNR.match(r_)):
         t = dict(t); t.setdefault("railway:track_ref", r_); del t["ref"]; w["tags"] = t
+# Anschlussgleis (27.12.2026, Suhr Gl. 966 neben der 645; REGELN 4.7): usage=industrial ohne Liniennummer ist ein Nebengleis, auch wenn in
+# OSM «service» fehlt – sonst galt es als Streckengleis und machte aus seiner Weiche einen Abzweig ohne Betriebspunkt
+for w in ways:
+    t = w.get("tags", {})
+    if t.get("usage") == "industrial" and t.get("railway") in SCHMAL | {"rail"} and not t.get("service") and not t.get("ref"): w["tags"] = dict(t, service="siding")
 stations = {e["tags"]["name"]: e for e in nodes if e.get("tags", {}).get("railway") in ("station", "halt") and e["tags"].get("name")}
 
 _DEG_D = collections.Counter(n for e in D if e["type"] == "way" and e.get("tags", {}).get("railway") not in (None, "platform")

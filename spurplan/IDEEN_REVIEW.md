@@ -176,6 +176,10 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
   (e) Killwangen: der Pfeil des Gleises Richtung RB Limmattal (oben) zeigt gegen Gl. 6 (Meldung GP). (f) Der Knick der Linie Baden Oberstadt –
   Wettingen über dem Tunnel ist mit 94° spitz (Meldung GW), er hängt an der Lage von Mellingen.
   (g) Killwangen: das Ostportal des Heitersbergtunnels steht seit den Pins Runde 3 rund 30 px neben der berechneten Stelle (Meldung PT1/PT3, ungeeicht).
+- **Reste aus RG4 (27.12.2026, Olten – Lenzburg, Killwangen – Brugg – Othmarsingen):** (a) Holderbank: die 640 macht zwischen Schinznach Bad und
+  Holderbank einen Bogen, der Name «Schinznach Bad» steht auf der Linie der 647. (b) Brugg: im Depotfeld liegt ein Pfeil auf einem Nachbargleis und
+  ein kurzer Haken. (c) Othmarsingen Nord: zwei Anschlussgleise von je rund 350 m stehen als zwei Pfeile dicht nebeneinander. (d) Hunzenschwil:
+  das gedeckte Gleis 24 (OSM 200195040) hat in OSM keinen Anschluss und steht einzeln da.
 - **Reste aus der Abstandskontrolle (26.12.2026, REGELN 1.5 und 2.10):** (a) enge parallele Schrägen unter 6 px frei: Basel (1610/520, 560/412,
   1370/556, 804/362), Bern (792/146), Solothurn (1525/338); teils gewollt übereinander, einzeln ansehen. (b) Aarau 2805/189: Prellbock mit 3 px Luft, kein Platz.
 

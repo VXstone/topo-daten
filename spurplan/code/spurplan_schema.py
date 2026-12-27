@@ -137,6 +137,7 @@ OVR = json.load(open(f"{key}_override.json")) if os.path.exists(f"{key}_override
 for k_, v_ in OVR.get("cfg", {}).items():
     if k_ == "rules": CFG["rules"].update(v_)
     else: CFG[k_] = v_
+if os.environ.get("SPUR_WEICHEN_M"): CFG["sw_search_m"] = max(CFG["sw_search_m"], float(os.environ["SPUR_WEICHEN_M"]))   # Umkreis des Betriebspunkts (region_erweitern, REGELN 3.2)
 RU = CFG["rules"]
 LINIENENDEN = json.load(open("linienenden.json")) if os.path.exists("linienenden.json") else {}   # nur im Workflow «plaene»
 PFEIL_ZIEL = []        # (x, y, Winkel, Herkunft) bei der Entstehung eines Pfeils; beim Zeichnen nach Lage zugeordnet
@@ -146,6 +147,15 @@ def _herkunft(sg, n, aus=None):
         wn_ = ways[sg["way"]]["nodes"] if sg["way"] in ways else []
         i_ = wn_.index(n) if n in wn_ else None
         aus = next((wn_[j] for j in ((i_ - 1, i_ + 1) if i_ is not None else ()) if 0 <= j < len(wn_) and wn_[j] not in sg["nodes"]), None)
+    if aus is None and sg is not None and n in LL and sg["tags"].get("usage") == "main":      # das Gleis geht am Knoten als anderer Way weiter (Gexi 650, RG4)
+        in_ = next((m_ for m_ in (sg["nodes"][1:] if sg["nodes"][0] == n else sg["nodes"][-2::-1]) if m_ in LL), None)
+        def _ab(a_, b_, c_):
+            q_ = math.cos(math.radians(LL[b_][0])); u_ = ((LL[b_][1] - LL[a_][1]) * q_, LL[b_][0] - LL[a_][0]); v_ = ((LL[c_][1] - LL[b_][1]) * q_, LL[c_][0] - LL[b_][0])
+            return abs(math.degrees(math.remainder(math.atan2(u_[1], u_[0]) - math.atan2(v_[1], v_[0]), 2 * math.pi)))
+        zi_ = {k_ for x in segs for k_ in x["nodes"]}
+        wa_ = [(_ab(in_, n, o_), o_) for w in ways.values() if in_ is not None and w["id"] != sg["way"] and w["tags"].get("usage") == "main" and not w["tags"].get("service")
+               for o_ in ([w["nodes"][1]] if w["nodes"][0] == n else [w["nodes"][-2]] if w["nodes"][-1] == n else []) if o_ in LL and o_ not in zi_]
+        if wa_ and min(wa_)[0] < 20: aus = min(wa_)[1]
     h_ = dict(way=int(sg["way"]) if sg is not None else None, knoten=n, ll=list(LL[n]) if n in LL else None)
     if aus is not None: h_.update(aus=aus, aus_ll=list(LL[aus]) if aus in LL else None)
     return h_
@@ -166,6 +176,8 @@ _bleibt = lambda e: (e["tags"].get("service") not in _DROP or e["tags"].get("rai
 KLEIN_ENDEN, KLEIN_GLEISE, KLEIN_GRUPPE = 2, 3, 5         # kleine Anlage: immer auszeichnen, bis KLEIN_GRUPPE Gleisenden beieinander liegen
 GROSS_ENDEN, GROSS_GLEISE, GROSS_M, GROSS_WEIT_M = 10, 8, 1200, 200           # Pfeil erst, wenn die Anlage mehr Gleisenden, Gleise oder Gleismeter hat oder weiter wegführt (Daniel 24.12.2026)
 _GROSS_KN = set()          # Weichen grösserer Anlagen (bleiben Pfeile)
+LANG_M = 300               # «sehr langes Anschlussgleis» (Daniel 24.12.2026): führt es weiter von seiner Weiche weg, steht ein Pfeil (Suhr, RG4)
+_LANG = lambda kn, ansch: max(min(math.dist(*(((_ALL_LL[x][0] * 110540), _ALL_LL[x][1] * 111320 * math.cos(math.radians(_ALL_LL[n][0]))) for x in (n, q))) for q in ansch) for n in kn)
 def _nah(a, b, m=40):
     return any(math.hypot((_ALL_LL[x][0] - _ALL_LL[y][0]) * 110540, (_ALL_LL[x][1] - _ALL_LL[y][1]) * 111320 * math.cos(math.radians(_ALL_LL[x][0]))) <= m
                for x in a for y in b)
@@ -197,7 +209,8 @@ def _kleine_anlagen(weg, da):
         # Eine Anlage ohne eigenes Gleisende ist eine Verbindung zwischen gezeichneten Gleisen: bis KLEIN_GLEISE Gleise.
         gl = len(ansch) + len(enden) - 1
         teile.append(dict(komp=komp, ansch=ansch, enden=len(enden), m=_laenge(komp),
-                          sehr_klein=not offen and len(enden) <= KLEIN_ENDEN and gl <= KLEIN_GLEISE,
+                          sehr_klein=not offen and len(enden) <= KLEIN_ENDEN and gl <= KLEIN_GLEISE
+                          and not (enden and _LANG(kn, ansch) > LANG_M),
                           klein=not offen and len(enden) <= GROSS_ENDEN and gl <= (GROSS_GLEISE if enden else KLEIN_GLEISE)))
     # Pfeil nur bei einem grossen Gleisfeld (Aarau GB, Depot Montbovon) oder einem sehr langen Anschlussgleis; sonst auszeichnen.
     # Teile, die am gleichen gezeichneten Nebengleis hängen, sind ein Gleisfeld, mit dessen schon gezeichneten Gleisenden (Depot Montreux: acht hinter einer Weichenstrasse, Pfeile).
@@ -306,6 +319,7 @@ def _durchgehende_nebengleise(min_m=180, max_m=600):
                 if L_ >= min_m and any(x in da and vor(a_, b_, y) for x, y, _ in an[b_]): neu |= weg
             elif len(an[b_]) == 3: treff[b_].append((a_, weg, u, L_))
     for b_, t_ in treff.items():
+        if len(t_) == 2 and _nah({t_[0][2]}, {t_[1][2]}, 60): continue      # beginnt an derselben Weichenstrasse: Teil des Gleisfelds, Pfeil (Brugg B9/B10, RG4)
         if len(t_) == 2 and t_[0][2] != t_[1][2] and max(t_[0][3], t_[1][3]) >= min_m and all(any(y not in (t_[0][0], t_[1][0]) and vor(z_[0], b_, y) for _, y, _ in an[b_]) for z_ in t_):
             neu |= t_[0][1] | t_[1][1]
     return neu
@@ -388,7 +402,7 @@ for n_, linien_ in DKW_4ARME.items():
 # (railway:switch=double_slip wie in OSM getaggte DKW), die Bogen-Ways entfallen und ihre vier Weichen werden gewöhnliche
 # Punkte – das Symbol zeigt sie. Die beiden Linien bleiben unverändert (V4: die durchgehenden Gleise laufen gerade weiter;
 # die Schräge zieht R45 als eine Linie durch). Mit nur einem Bogen (EKW) bleibt alles wie in OSM. cfg «dkw_auto».
-DKW_AUTO = {}; LINIEN_X = {}
+DKW_AUTO = {}; LINIEN_X = {}; DKW_ZURUECK = {}
 if CFG.get("dkw_auto", False):
     def _gm(g1, g2): return math.hypot((g1["lon"] - g2["lon"]) * 111320 * math.cos(math.radians(g1["lat"])), (g1["lat"] - g2["lat"]) * 110540)
     _wn = collections.defaultdict(list)
@@ -443,6 +457,7 @@ if CFG.get("dkw_auto", False):
                 for kb in (0, 1):
                     if e_ == {nb[(0, ka)], nb[(1, kb)]}: boegen.append((w_["id"], ka, kb))
         if len(boegen) != 2 or {b_[1] for b_ in boegen} != {0, 1} or {b_[2] for b_ in boegen} != {0, 1}: continue
+        DKW_ZURUECK[X_] = ([ways[b_[0]] for b_ in boegen], {n_: dict(ntag.get(n_, {})) for n_ in [X_, *nb.values()]})
         for bid_, _, _ in boegen: ways.pop(bid_, None)
         for n_ in nb.values():                              # Bogenweichen: zeigt das Symbol
             ntag[n_] = {k_: v_ for k_, v_ in ntag.get(n_, {}).items() if k_ not in ("railway", "railway:switch", "railway:switch:configuration")}
@@ -459,7 +474,7 @@ lat0, lon0 = (ST["lat"], ST["lon"]) if ST else np.mean(allpts, axis=0)
 kx = 111320 * math.cos(math.radians(lat0)); ky = 110540
 xy = lambda p: ((p["lon"] - lon0) * kx, (p["lat"] - lat0) * ky)
 P = {}
-for w in ways.values():
+for w in [*ways.values(), *(b_ for v_ in DKW_ZURUECK.values() for b_ in v_[0])]:
     for n, g in zip(w["nodes"], w["geometry"]):
         P[n] = xy(g)
 LL = {n: (g["lat"], g["lon"]) for w in ways.values() for n, g in zip(w["nodes"], w["geometry"])}
@@ -1112,6 +1127,72 @@ if CFG.get("fenster_nebengleis", True):
             if len(v_) == 2 and CFG["s_min"] > max(v_) > _neu[0] > min(v_) - 25: _neu[0] = max(min(v_) - 25, SS[0] + 1)
         print(f"REGELN 3.2: Planfenster bis zur Mündung des Nebengleises ({CFG['s_min']:.0f}…{CFG['s_max']:.0f} -> {_neu[0]:.0f}…{_neu[1]:.0f})")
         CFG["s_min"], CFG["s_max"] = _neu
+# Gabel zweier Doppelspuren (REGELN 3.2, RG4 27.12.2026, Othmarsingen 650/647): laufen hinter dem Bahnhof zwei Linien auseinander und hat die
+# wegführende noch Spurwechsel zwischen ihren eigenen Gleisen, endet das Fenster vor dem ersten davon. Beide Doppelspuren verlassen den Plan
+# parallel, die Spurwechsel stehen auf der freien Strecke. Vorher lief das eine Gleis schräg über das andere, das zweite endete im Leeren.
+def _gabel():
+    hl = [w for w in ways.values() if w["tags"].get("ref") and not w["tags"].get("service") and w["tags"].get("usage") in ("main", "branch")]
+    ref_ = collections.defaultdict(set)
+    for w in hl:
+        for n in w["nodes"]: ref_[n].add(w["tags"]["ref"])
+    for sg_, k_ in ((1, "s_max"), (-1, "s_min")):
+        ax_ = {w["tags"]["ref"] for w in hl for n in w["nodes"] if n in SD and abs(SD[n][1]) < 8 and abs(SD[n][0] - CFG[k_]) < 60}
+        ab_ = []
+        for w in ways.values():
+            e_ = [n for n in (w["nodes"][0], w["nodes"][-1]) if n in SD]
+            if w["tags"].get("service") != "crossover" or len(e_) < 2: continue
+            r_ = ref_[e_[0]] | ref_[e_[1]]; s_ = min((SD[n][0] for n in e_), key=lambda v_: v_ * sg_)
+            if not (ref_[e_[0]] and ref_[e_[1]]) or r_ & ax_ or max(abs(SD[n][1]) for n in e_) < 12 or (s_ - _s_st) * sg_ < CFG["min_half_window_m"] or (CFG[k_] - s_) * sg_ < 0: continue
+            if min(abs(SD[n][1]) for n in e_) > CFG["d_lim"]: continue
+            # der Ast ist dort zweigleisig und führt weiter weg
+            q_ = [SD[n][1] for w2 in hl if w2["tags"]["ref"] in r_ for n in w2["nodes"] if n in SD and 40 < (SD[n][0] - s_) * sg_ < 250]
+            if q_ and min(abs(v_) for v_ in q_) > 6 and max(abs(v_) for v_ in q_) > CFG["d_lim"] / 2: ab_.append(s_)
+        # verzweigen sich dahinter noch Streckengleise (Brugg 700/648), bleibt das Fenster
+        s0_ = min(ab_, key=lambda v_: v_ * sg_) if ab_ else 0
+        if ab_ and any(sum(1 if n in (w["nodes"][0], w["nodes"][-1]) else 2 for w in hl if n in w["nodes"] and w["tags"].get("service") != "crossover") > 2
+                       for n in ref_ if n in SD and (SD[n][0] - s0_) * sg_ > 1 and (CFG[k_] - SD[n][0]) * sg_ > 0): continue
+        if ab_:
+            s1_ = min(ab_, key=lambda v_: v_ * sg_)
+            vor_ = max([v_ * sg_ for v_ in sw_s if v_ * sg_ < s1_ * sg_ - 1] or [-1e9])      # die letzte Weiche davor bleibt im Plan
+            s_ = max(s1_ * sg_ - 30, (vor_ + s1_ * sg_) / 2) * sg_
+            print(f"REGELN 3.2: Planfenster endet vor der Gabel ({k_} {CFG[k_]:.0f} -> {s_:.0f})"); CFG[k_] = s_
+            _gabel_anschluss(s_, sg_)
+def _gabel_anschluss(rand, sg, max_m=150):
+    """REGELN 3.2 (RG4 27.12.2026, Othmarsingen Nord, Brugg West): ein Nebengleis, das im Plan beginnt und bis max_m hinter dem gekürzten Rand
+    in ein Streckengleis mündet, mündet noch im Plan: seine Weiche rückt an den Planrand. Sonst fehlte sie,
+    weder der Bahnhof noch die freie Strecke zeichnete sie."""
+    aus = lambda n: n in SD and (SD[n][0] - rand) * sg > 0
+    hk = {}                                       # Knoten -> Streckengleise
+    nb = collections.defaultdict(list)            # Knoten -> Nebengleise
+    for w in ways.values():
+        if w["tags"].get("service") == "crossover": continue
+        for n in w["nodes"]:
+            (nb[n] if w["tags"].get("service") else hk.setdefault(n, [])).append(w)
+    for n0 in [n for n in hk if aus(n) and (SD[n][0] - rand) * sg < max_m and len(nb.get(n, ())) == 1]:
+        # kürzester Weg über Nebengleise zurück in den Plan
+        offen, weg, fertig = [(0.0, [n0])], None, set()
+        while offen:
+            offen.sort(key=lambda t_: t_[0]); l_, z_ = offen.pop(0); n = z_[-1]
+            if n in fertig: continue
+            fertig.add(n)
+            if n in SD and not aus(n): weg = z_[:-1]; break
+            if l_ > max_m + 50 or n not in P or n != n0 and n in hk: continue
+            for w in nb[n]:
+                for x, y in zip(w["nodes"], w["nodes"][1:]):
+                    if n in (x, y) and (m_ := y if x == n else x) in P: offen.append((l_ + math.dist(P[n], P[m_]), z_ + [m_]))
+        if not weg: continue
+        # Knoten des Streckengleises zwischen Rand und Weiche rücken mit, sonst liefe es aus dem Plan und wieder hinein
+        zug, n, vor = [], n0, None
+        while True:
+            nx_ = [m_ for w in hk[n] for x, y in zip(w["nodes"], w["nodes"][1:]) if n in (x, y)
+                   and (m_ := y if x == n else x) in SD and m_ != vor and (SD[m_][0] - SD[n][0]) * sg < 0]
+            if not nx_ or not aus(nx_[0]): break
+            vor, n = n, nx_[0]; zug.append(n)
+        for l_ in (weg, [n0] + zug):
+            for k_, x in enumerate(l_):
+                SD[x] = type(SD[x])((rand - sg * (4 + 8 * k_ / max(len(l_), 1)), *SD[x][1:]))
+        print(f"REGELN 3.2: Nebengleis {nb[n0][0]['id']} mündet am Planrand (Weiche {n0})")
+_gabel()
 # Regel T13 (27.10.2026, Vauseyon/Serrières, Hinweis 1zg2): das Planfenster endet, wo das Planfenster eines
 # Nachbarbahnhofs beginnt (keine Gleise des Nachbarn doppelt). SPUR_NACHBARN = JSON-Datei {Name: [[lat, lon], …]}
 # (Achsen der Nachbarfenster); nur Achspunkte nahe der eigenen Achse (< 60 m) zählen.
@@ -1144,6 +1225,45 @@ if not os.environ.get("SPUR_FENSTER"):
     elif os.path.exists(f"{key}_fremd.json"): os.remove(f"{key}_fremd.json")
 if CFG.get("s_min_fix") is not None: CFG["s_min"] = CFG["s_min_fix"]
 if CFG.get("s_max_fix") is not None: CFG["s_max"] = CFG["s_max_fix"]
+# REGELN 2.4 (RG4 27.12.2026, Brugg 640/Gl. 3): liegt eine automatisch erkannte DKW so nah am Planrand, dass ein Streckengleis gleich hinter
+# ihr den Plan verlässt (≤ 60 m, dazwischen keine Weiche), hat es dort keinen Platz für eine eigene Ebene und verlöre seinen Abgang.
+# Dann bleiben die vier Weichen einzeln stehen wie in OSM.
+for X_ in list(DKW_AUTO):
+    if X_ not in SD: continue
+    for l_ in DKW_AUTO[X_]["linien"]:
+        for w_ in (ways[i_] for i_ in l_ if i_ in ways):
+            if not w_["tags"].get("ref") or w_["tags"].get("service") or X_ not in (w_["nodes"][0], w_["nodes"][-1]): continue
+            o_ = w_["nodes"][-1 if w_["nodes"][0] == X_ else 0]
+            if o_ not in SD or CFG["s_min"] <= SD[o_][0] <= CFG["s_max"] or not CFG["s_min"] < SD[X_][0] < CFG["s_max"] or min(SD[X_][0] - CFG["s_min"], CFG["s_max"] - SD[X_][0]) > 60: continue
+            if X_ in DKW_AUTO:
+                for b_ in DKW_ZURUECK[X_][0]: ways[b_["id"]] = b_
+                ntag.update(DKW_ZURUECK[X_][1]); del DKW_AUTO[X_]; LINIEN_X.pop(X_, None)
+                print(f"REGELN 2.4: DKW {X_} am Planrand als einzelne Weichen gezeichnet (Gleis {w_['id']})")
+# REGELN 3.2 (RG4 27.12.2026, Hendschiken 647/654): laufen an einer Weiche am Planrand zwei Streckengleise auseinander und liegen ihre nächsten
+# Knoten schon hinter dem Rand, fehlte eines im Plan und auf der freien Strecke der Anschluss. Beide werden am Fensterrand geschnitten und
+# verlassen den Plan wie jedes andere Streckengleis.
+RAND_GLEIS = {}
+_aus_w = collections.Counter()                     # (Weiche, Seite) -> Streckengleise, die dort ohne weiteren Knoten aus dem Fenster laufen
+for w in ways.values():
+    if w["tags"].get("service") or w["tags"].get("usage") != "main" or not w["tags"].get("ref"): continue
+    for n_, o_ in ((w["nodes"][0], w["nodes"][1]), (w["nodes"][-1], w["nodes"][-2])):
+        if n_ in SD and o_ in SD and CFG["s_min"] < SD[n_][0] < CFG["s_max"] and not CFG["s_min"] <= SD[o_][0] <= CFG["s_max"]: _aus_w[(n_, SD[o_][0] > CFG["s_max"])] += 1
+_rand_s = set()                                    # Planränder mit einem solchen Gleis: dort reichen alle Streckengleise bis zum Rand (gleiche Länge, eigene Ebenen)
+for weiche_ in (True, False):
+    for w in list(ways.values()):
+        if w["tags"].get("service") or w["tags"].get("usage") != "main" or not (w["tags"].get("ref") or not weiche_): continue
+        for e_ in (0, -1):
+            for i_ in ((1, len(w["nodes"]) - 1)[e_],) if weiche_ else range(1, len(w["nodes"])):
+                n_, o_ = w["nodes"][i_ - 1], w["nodes"][i_]
+                if e_: n_, o_ = o_, n_
+                if n_ not in SD or o_ not in SD or not CFG["s_min"] + (15 if weiche_ else 5) < SD[n_][0] < CFG["s_max"] - (15 if weiche_ else 5) or CFG["s_min"] <= SD[o_][0] <= CFG["s_max"]: continue
+                r_ = CFG["s_max"] - 2 if SD[o_][0] > CFG["s_max"] else CFG["s_min"] + 2
+                if (_aus_w[(n_, SD[o_][0] > CFG["s_max"])] < 2) if weiche_ else (r_ not in _rand_s or abs(SD[n_][1]) > 40): continue
+                t_ = (r_ - SD[n_][0]) / (SD[o_][0] - SD[n_][0]); la_, lo_ = (LL[n_][k_] + t_ * (LL[o_][k_] - LL[n_][k_]) for k_ in (0, 1))
+                neu_ = -int(f"3{w['id']}{1 if e_ else 0}"); P[neu_] = xy(dict(lat=la_, lon=lo_)); LL[neu_] = (la_, lo_); SD[neu_] = project(P[neu_])
+                w = dict(w, nodes=w["nodes"][:i_] + [neu_] + w["nodes"][i_:], geometry=w["geometry"][:i_] + [dict(lat=la_, lon=lo_)] + w["geometry"][i_:])
+                ways[w["id"]] = w; RAND_GLEIS[neu_] = n_; _rand_s.add(r_)
+                print(f"REGELN 3.2: Streckengleis {w['id']} ab {n_} bis zum Planrand gezeichnet"); break
 # Regel 20: Seitenausschnitt so breit, dass alle Personengleise (Override) im Bahnhof hineinpassen
 _pd = [abs(SD[n][1]) for w in ways.values() if w["tags"].get("railway:track_ref") in OVR.get("pax", [])
        and w["tags"].get("service") not in ("yard",) for n in w["nodes"]
@@ -1670,7 +1790,7 @@ for i, sg in enumerate(segs):
             run_ = run_ + 1 if v else 0; best_ = max(best_, run_)
         if best_ * (sg_s[1] - sg_s[0]) < 15:
             if sg["flat"] and ARGS.dbg: print("R13", sg["way"], sg["tags"].get("service"), sg["tags"].get("railway:track_ref"), "L %.0f dd %.1f run %.0f" % (L, p[-1, 1] - p[0, 1], best_ * (sg_s[1] - sg_s[0])))
-            sg["flat"] = False
+            sg["r13"], sg["flat"] = sg["flat"], False
     # Override "schraeg": diese Ways sind Verbindungen (Diagonale), nicht Gleise (Tecknau Gl. 1 -> 2)
     if sg["way"] in OVR.get("schraeg", []):
         sg["flat"] = False
@@ -1719,6 +1839,23 @@ for i, sg in enumerate(segs):
     # Gleisnummern laut Override (OSM ohne/abweichende railway:track_ref), {"2": [way, ...]}
     for _r, _ws in OVR.get("gleise", {}).items():
         if sg["way"] in _ws: sg["ref"] = _r
+
+# REGELN 1.13 (RG4, 27.12.2026, Suhr Gl. 102): eine Verbindung landet auf einem Gleis. Schliessen an einem Ende nur Schrägen an (Weiche
+# zwischen zwei Gleisen, 7 m neben der Strecke), ist das lange Stück selbst das Gleis; als Schräge lag es dort auf dem Hauptgleis.
+# Nicht im Abstellfeld (yard): dort verteilt eine Weichenstrasse, das Stück bleibt Verbindung (Däniken, Gorgier-Saint-Aubin).
+for sg in ([] if _HAND_KN else segs):                 # neben Hand-Linien (Olten) sind die Ebenen fest
+    if sg.get("r13") and not sg["flat"] and sg["tags"].get("service") != "yard" and any(
+            len(q_) > 1 and not any(o_["flat"] for o_ in q_) for q_ in ([o_ for o_ in segs if o_ is not sg and n_ in (o_["nodes"][0], o_["nodes"][-1])] for n_ in (sg["nodes"][0], sg["nodes"][-1]))):
+        sg["flat"] = True; print("REGELN 1.13 Gleis statt Verbindung:", sg["way"])
+# Anfang einer Verbindung (Lenzburg 1459706489): ein Nebengleisstück bis 30 m, das von einer Weiche im Hauptgleis ohne weitere Weiche in eine Schräge
+# übergeht (in OSM nur ein neuer Way), gehört zur Schräge, sonst liegt sein erster Abschnitt als Gleis auf der Nachbarebene.
+for sg in segs:
+    if not sg["flat"] or sg["pax"] or sg["ref"] or sg["s1"] - sg["s0"] > 30 or sg["tags"].get("service") in ("yard", "spur"): continue
+    for n_, m_ in (sg["nodes"][::len(sg["nodes"]) - 1], sg["nodes"][::1 - len(sg["nodes"])]):
+        w_ = [o_ for o_ in segs if o_ is not sg and m_ in (o_["nodes"][0], o_["nodes"][-1])]
+        if not any(o_["pax"] and n_ in o_["nodes"] for o_ in segs): continue      # nur ab einem Hauptgleis, nicht in einem Gleisfeld (Giesshübel)
+        if use[n_] > 2 and len(w_) == 1 and use[m_] == 2 and not w_[0]["flat"] and not w_[0]["pax"]:
+            sg["flat"] = False; print("REGELN 1.13 Anfang der Verbindung:", sg["way"]); break
 
 # REGELN 1.4 (Präzisierung 25.11., Giesshübel): ein Stück einer durchgehenden Doppelspur, das nur leicht über der
 # Flachgrenze liegt (im Bogen), bleibt Gleis, wenn daneben (3–6,5 m) ein flaches Streckengleis derselben Linie gleich
@@ -2314,6 +2451,9 @@ for sg in ([] if _HAND_KN else segs):
     for e_, frei_ in ((0, sg["s0"] - CFG["s_min"]), (1, CFG["s_max"] - sg["s1"])):
         if sg[f"cut{e_}"] and 0 <= frei_ < 15 and _unterquert(sg, sg["nodes"][0 if e_ else -1]):
             sg["flat"] = True; print("REGELN 1.10 Streckengleis läuft am Planrand längs aus:", sg["way"]); break
+# REGELN 3.2 (RG4, Hendschiken 654): das am Planrand geschnittene Streckengleis ist ein Gleis mit eigener Ebene, auch wenn es dort gerade erst abzweigt
+for sg in ([] if _HAND_KN else segs):
+    if not sg["flat"] and any(n_ in RAND_GLEIS for n_ in (sg["nodes"][0], sg["nodes"][-1])): sg["flat"] = True
 # REGELN 1.4 (25.12.2026, Pin p1wq Killwangen-Spreitenbach «nicht fahrweglogisch»): an einer Weiche zwischen Hauptgleisen entscheidet die
 # Lage in OSM, welcher Ast gerade weiterläuft (Stamm) und welcher abzweigt. Ein Stück, das an beiden Enden Stamm ist, bleibt Gleis auf
 # seiner Ebene, wenn es höchstens 1:28 zur Achse läuft (flacher als jede Weiche) und an keiner Kreuzung endet; ein Lauf, der an beiden
@@ -2351,6 +2491,15 @@ for sg in segs:
         lauf_.append(nx_); n_ = nx_["nodes"][-1]
     if n_ in STAMM and STAMM[n_][2] is lauf_[-1] and sum(x["s1"] - x["s0"] for x in lauf_) <= 250 and any(x["flat"] for x in lauf_) \
             and not any(x["ref"] for x in lauf_):
+        # RG4 (27.12.2026, Brugg Süd 648): ist der gerade Ast an beiden Enden in OSM ein Spurwechsel (crossover) und der Lauf ein Streckengleis
+        # mit Liniennummer, ist der Lauf das Gleis und die geraden Äste sind die Verbindungen (doppelter Spurwechsel mit Mittelstück).
+        _sw = lambda n_: any(y["tags"].get("_service") == "crossover" for y in STAMM[n_][:2])
+        if _sw(sg["nodes"][0]) and _sw(n_) and all(x["tags"].get("ref") and not x["tags"].get("_service") for x in lauf_):
+            for m_, x in ((sg["nodes"][0], lauf_[0]), (n_, lauf_[-1])):
+                l_, r_, _ = STAMM[m_]; k_ = 0 if l_["tags"].get("_service") == "crossover" else 1
+                sw_ = (l_, r_)[k_]; sw_["flat"] = False; STAMM[m_] = (x, r_, sw_) if k_ == 0 else (l_, x, sw_)
+            for x in lauf_: x["flat"] = True
+            _neu_st |= {sg["nodes"][0], n_}; print("REGELN 1.4 Gleis zwischen zwei Spurwechseln bleibt Gleis:", [x["way"] for x in lauf_]); continue
         for x in lauf_: x["flat"] = False
         _neu_st |= {sg["nodes"][0], n_}; print("REGELN 1.4 Verbindung wird Schräge:", [x["way"] for x in lauf_])
 for n, (a_, b_, _) in STAMM.items():
@@ -2940,7 +3089,7 @@ if CFG.get("randzone", False):
                         neu = dict(id=max(c["id"] for c in C) + 1, segs=rand_, s0=r0, s1=r1, pts=_rz_pts(rand_), lane=t_)
                         mv["segs"] = rest; mv["s0"] = min(x["s0"] for x in rest); mv["s1"] = max(x["s1"] for x in rest)
                         mv["pts"] = _rz_pts(rest); C.append(neu)
-                        RANDZONE.append(dict(art="randstueck", rand=_rand, way=g_["way"], von=mv["lane"], nach=t_))
+                        RANDZONE.append(dict(art="randstueck", rand=_rand, way=g_["way"], von=mv["lane"], nach=t_, sg=g_))
                         if ARGS.dbg: print("RANDZONE stueck", _rand, "Way", g_["way"], mv["lane"], "->", t_, round(g_["s0"]), round(g_["s1"]))
                         _done = True; break
                     if _done: break
@@ -5811,6 +5960,11 @@ for c in C:
         for r2 in sorted(set(refs) - {r}):
             _s2 = [sg for sg in c["segs"] if sg["ref"] == r2]
             LABELS2.append((r2, c["lane"], min(x["s0"] for x in _s2), max(x["s1"] for x in _s2), a, b))
+# Perrongleis, das am Planrand die Ebene wechselt (Randzone), behält seine Nummer (RG4 27.12.2026, Hendschiken Gl. 2, REGELN 1.20)
+for r_ in RANDZONE:
+    g_ = r_.get("sg")
+    if g_ is not None and g_["ref"] and g_["ref"].isdigit() and int(g_["ref"]) < 30 and g_["pax"] and g_["ref"] not in labels and g_["ref"] not in OVR.get("nummern_weg", []):
+        labels[g_["ref"]] = (r_["nach"], g_["s0"], g_["s1"], g_["s1"] - g_["s0"])
 # gemeinsame x-Position im Perronbereich
 pax_mid = np.median([(v[1] + v[2]) / 2 for v in labels.values()]) if labels else S_PERRON   # Halte ohne Gleisnummern: Titel unter den Perrons
 
@@ -8103,7 +8257,11 @@ if OVR.get("meterspur") and os.path.exists(OVR["meterspur"]) and (not ARGS.bare 
                 qs = sorted((a_ * ex + b_ * ey, -a_ * ey + b_ * ex) for k_ in NR if k_[2] == r_ for a_, b_ in k_[4])
                 dq = mq - float(np.interp(mu, [a_ for a_, _ in qs], [b_ for _, b_ in qs]))
                 if abs(dq) < 12 and qs[0][0] - 30 <= mu <= qs[-1][0] + 30: nah.append((abs(dq), eb[r_], dq))
-            if nah: PM.append(mu); PLAT_FREMD.add(e["id"])      # steht im Meterspurbild, nicht nochmals an der Normalspur
+            if nah: PM.append(mu)
+            # steht im Meterspurbild, nicht nochmals an der Normalspur; nennt der Perron auch ein Gleis der Normalspur (Suhr
+            # «5;6;7», gemeinsamer Perron SBB/WSB), steht er an beiden (REGELN 2.12, RG4 27.12.2026)
+            if nah and not set(filter(None, re.split(r"[;,/ ]+", e["tags"].get("ref", "")))) & {w["tags"].get("railway:track_ref") for w in ways.values()}:
+                PLAT_FREMD.add(e["id"])
             if nah: PF.append(([(i_, dq) for _, i_, dq in sorted(nah)[:2]], min(CFG.get("perron_px", 110) or 110, max(pu) - min(pu))))
         HP = max([w_ for _, w_ in PF] + [40.0]) / 2 + 8; um = float(np.mean(PM or [(U[k_[0]] + U[k_[1]]) / 2 for k_ in NR]))
         xm = X(min(max(float(np.mean([p_[0] for k_ in NR for p_ in (k_[4][0], k_[4][-1])])), CFG["s_min"]), CFG["s_max"]))
@@ -9285,6 +9443,15 @@ for _k_side, (x, y, end, dy, sg, n) in enumerate(SIDE):
         NETZ_X[n] = _xs - dx_ * r_   # Netzmodell: Abgangsknoten am Beginn der gezeichneten Ausrundung (auf der Linie; HT wie gezeichnet)
     if sg["way"] in ZEICHNEN_PORT:
         x, y = ZEICHNEN_PORT[sg["way"]]; _fil = True
+    # REGELN 4.5 (RG4 27.12.2026, Mägenwil 646): im Regionalplan geht ein Abgang, der erst am Planrand auf eigener Ebene neben den
+    # Streckengleisen abbiegt, gerade hinaus. Die Strecke biegt dort ab, wo sie die andere Portgerade trifft; mit 60° am Planrand zeigte sie
+    # vom Ziel weg und kreuzte die Hauptstrecke zweimal ohne Grund.
+    if ARGS.bare and not _fil:
+        _er = [p_ for p_ in PORTS if p_["kind"] == "edge" and p_["dx"] == -(1 - 2 * end)]
+        if len(_er) > 1 and all(abs(p_["x"] - x) < 3 and abs(p_["y"] - y) > 0.8 * CFG["lane_px"] for p_ in _er):
+            PORTS.append(dict(kind="edge", x=x, y=y, dx=-(1 - 2 * end), dy=0, ref=exit_ref(sg), town=exit_town(sg, n), bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"],
+                              **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
+            print("Abgang am Planrand gerade hinaus:", sg["way"], PORTS[-1]["ref"]); continue
     _n_in = sg["nodes"][0 if end else -1]; _r45f = False
     if _n_in in R45_ENDE and not _fil:       # Abgang setzt die R45-Gerade durch die DKW fort (S2 Konolfingen)
         _xr, _yr, _sx, _sy = R45_ENDE[_n_in]
@@ -9787,6 +9954,10 @@ def _t4_auto():
               wa_, wb_ = ways[sa_["way"]], ways[sb_["way"]]
               if set(wa_["nodes"]) & set(wb_["nodes"]): continue
               if not la_.crosses(lb_): continue
+              # Schräge aus mehreren OSM-Stücken (Lenzburg 1199534200, RG4 27.12.2026): hängt ein anderes ihrer Stücke an derselben DKW
+              # wie das gekreuzte Gleis, ist die Kreuzung diese DKW, auch wenn das erste Stück eine Brücke ist (REGELN 2.5)
+              _gr = lambda s_: {n_ for x_ in ([] if s_.get("flat") else s_.get("group") or []) for n_ in ways[x_["way"]]["nodes"] if x_["way"] in ways}
+              if (_gr(sa_) & set(wb_["nodes"])) | (_gr(sb_) & set(wa_["nodes"])): continue
               # Weichenstrasse, die in OSM über Weichen am andern Gleis hängt, ohne es zu kreuzen: eine Weiche, keine Brücke (Wettingen
               # West: die Weichen liegen auf der Limmatbrücke, nur das erste Stück der Weichenstrasse trägt bridge=yes; RG2, 25.12.2026)
               if _weichenstrasse(sa_["way"], sb_["way"]) or _weichenstrasse(sb_["way"], sa_["way"]): continue

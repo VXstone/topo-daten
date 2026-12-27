@@ -341,6 +341,14 @@ Sperre SP2 (Killwangen GS 2→4, GG 18→22; Neuchâtel GE 2→4) von Daniel am 
 Falle: vor der Freigabefrage urteil.md lesen, nicht nur die Inventur.
 Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der Regionenlauf überschreibt die Werkstatt.
 
+### 27.12.2026 – RG4: Pläne Olten und Killwangen bis zur gemeinsamen Naht (Auftrag Daniel 27.12. 10:10, Umfang «Passt so» 11:11, Freigabe 11:12 «Alle neuen Pläne darfst Du veröffentlichen ausser es hat erfundene Gleise und topologische Fehler»)
+- Olten bis Rupperswil und über Suhr bis Lenzburg (`werkstatt/olten/erweiterung_lenzburg.json`), Killwangen bis Wildegg, Brugg, Othmarsingen, Hendschiken. Naht: 640 Rupperswil – Wildegg, 650 Lenzburg – Gexi.
+- Regeln: REGELN 1.4, 1.13, 1.20, 2.4, 2.5, 2.12, 3.2, 3.6, 4.5, 4.7, 4.10, 4.15 (Kennzeichen RG4).
+- Betriebspunkte ohne OSM-Knoten: Gexi; «Brugg Süd» und «Brugg West» sind beschreibende Namen von Claude, keine SBB-Namen (REGELN 3.4).
+- Suhr zeichnet die WSB wie Oensingen und Niederbipp (REGELN 2.12); der Override-Eintrag dafür steht in sperren_basis.
+- Falle: Abgänge am Planrand brauchen den Knoten nach aussen (`aus`), sonst findet verkettung.py den Nachbarn nicht oder den falschen (Langacher stand quer). topologie.json nach jedem vollen Lauf lesen: HT8b zeigt fehlende Weichen, die im Bild kaum auffallen.
+- Reste: IDEEN_REVIEW «Reste aus RG4».
+
 ### 26.12.2026 – Abstände am Schluss kontrollieren (Frage Daniel 26.12. 22:25, Filisur 22:29, Freigabe 27.12. 10:06)
 - Antwort auf die Frage: ja, der Zeitpunkt war falsch. Abstände wurden früh festgelegt und nach dem Zeichnen nie nachgeprüft. Regeln: REGELN 1.5, 2.10, 2.16.
 - Noch zu eng, weil kein Platz: Prellböcke Aarau (3 px) und Basel (5.8 px); Schrägen Basel, Bern, Solothurn siehe IDEEN_REVIEW.
