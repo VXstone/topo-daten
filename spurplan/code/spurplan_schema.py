@@ -4042,8 +4042,12 @@ def _faecher_ebenen():
     gerade weiter und gibt die anderen der Reihe nach ab; sonst lägen die Weichen irgendwo auf der Schräge, und die Gleise hingen lose daneben."""
     ab_ = collections.defaultdict(list)
     for g in groups: ab_[g[0]["nodes"][0]].append(g)
+    arme_ = collections.defaultdict(set)          # Kreuzung oder DKW (vier Äste): dort kreuzen sich zwei Strassen, kein Fächer (Solothurn 630417549)
+    for w in ways.values():
+        for u_, v_ in zip(w["nodes"], w["nodes"][1:]): arme_[u_].add(v_); arme_[v_].add(u_)
     def _ziele(m, tief=0):          # Ebenen aller Gleise, die an m beginnen (auch über weitere Weichen); None, wo eines keine eigene Ebene hat
         erg_ = []
+        if len(arme_[m]) > 3: return None
         for g in ab_.get(m, []):
             b = g[-1]["nodes"][-1]
             if b not in cand or b not in home or tief > 4 or any(x["pax"] for x in g): return None

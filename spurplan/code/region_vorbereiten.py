@@ -57,7 +57,7 @@ ways = [w for w in ways if not (w.get("tags", {}).get("railway:preserved") == "y
 def _lose_stuecke(ws, grenze=100):
     an = collections.defaultdict(list)
     for e in D:
-        if e["type"] == "way" and e.get("tags", {}).get("railway") in SCHMAL | {"rail"}:
+        if e["type"] == "way" and e.get("tags", {}).get("railway") not in (None, "platform"):
             for n in e["nodes"]: an[n].append(e)
     weg, gesehen = set(), set()
     for w in ws:
@@ -66,6 +66,7 @@ def _lose_stuecke(ws, grenze=100):
         while st and lang < grenze:
             v = st.pop()
             if v["id"] in teil: continue
+            if v["tags"]["railway"] not in SCHMAL | {"rail"}: lang = grenze; break        # Schiebebühne, Drehscheibe, stillgelegtes Gleis: angeschlossen (Glion)
             teil[v["id"]] = v; lang += LineString([xy(g) for g in v["geometry"]]).length
             st += [u for n in v["nodes"] for u in an[n] if u["id"] not in teil]
         gesehen.add(w["id"])
