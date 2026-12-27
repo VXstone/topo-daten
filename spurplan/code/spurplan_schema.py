@@ -134,6 +134,10 @@ STN = [e for e in D if e["type"] == "node" and e.get("tags", {}).get("railway") 
 CFG["out"] = ARGS.out or f"{key}_spurplan.svg"
 import os
 OVR = json.load(open(f"{key}_override.json")) if os.path.exists(f"{key}_override.json") else {}
+# REGELN 2.12: Meterspur neben dem Bahnhof steht mit ihrem Ziel in <b>_meter.json (region_erweitern), ohne Eintrag im Override
+if "meterspur" not in OVR and os.path.exists(f"{key}_meter.json"):
+    _mz = json.load(open(f"{key}_meter.json")).get("ziel")
+    if _mz: OVR.update(meterspur=f"{key}_meter.json", meterspur_cfg={"ziel": _mz})
 for k_, v_ in OVR.get("cfg", {}).items():
     if k_ == "rules": CFG["rules"].update(v_)
     else: CFG[k_] = v_
@@ -1393,7 +1397,7 @@ def _klein_am_fenster():
         en, an = sum(k_["enden"] for k_ in g_), sum(k_["ansch"] for k_ in g_)
         # nur die letzten Meter von Stumpengleisen liegen draussen (je Gleis ein Ende, höchstens STUMPF_M): so viele es auch sind, sie
         # kommen ganz in den Plan (Payerne, Depot mit drei Gleisen bis 10 m neben dem Fenster; 27.12.2026)
-        if all(k_["ansch"] == k_["enden"] == 1 and not k_["offen"] and k_["lang"] <= STUMPF_M for k_ in g_):
+        if all(k_["ansch"] == k_["enden"] == 1 and not k_["offen"] and not k_["laengs"] and k_["lang"] <= STUMPF_M for k_ in g_):
             for k_ in g_: KLEIN_INNEN.update(k_["komp"])
             print("REGELN 3.6 Enden von Stumpengleisen am Planrand ganz im Plan:", en, "Gleisenden, s", round(g_[0]["s"][0]))
             continue
@@ -4080,7 +4084,7 @@ def _muendung_hinten():
             for h in groups:
                 c = h[0]["nodes"][0]
                 if h is g or h[-1]["nodes"][-1] != m or any(y["pax"] for y in h) or c not in cand or c not in home: continue
-                if (home[c] - home[a]) * (home[a] - home[b]) > 0 and abs(home[c] - home[a]) < 1.01 and SD[c][0] < SD[m][0] and x is g[-1]:
+                if (home[c] - home[a]) * (home[a] - home[b]) > 0 and abs(home[c] - home[a]) < 1.01 and SD[c][0] < SD[m][0] and x is g[-1] and SD[b][0] - SD[m][0] < 15:
                     home[m] = home[b]; EBENE_FEST.add(m); MUENDET_HINTEN.add(m); print("REGELN 2.4 Mündung", m, "auf dem Zielgleis, Ebene", home[b])
 _muendung_hinten()
 _ws_eng_n = set()

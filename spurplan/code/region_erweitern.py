@@ -135,10 +135,7 @@ for n in innen:
         # Enden, an denen die Strecke ausserhalb des Ausschnitts weiterläuft: Abgang mit Ziel statt Prellbock (Yverdon, 27.12.2026)
         ids_ = {e["id"] for e in ms_}; kn_ = {n_ for e in METER if e["id"] not in ids_ for n_ in e.get("nodes", [])}
         wt_ = sorted({e["nodes"][k_] for e in ms_ if e.get("nodes") for k_ in (0, -1)} & kn_)
-        schreib({"elements": ms_, **({"weiter": wt_} if wt_ else {})}, os.path.join(WS, f"{b}_meter.json"))
-        o_ = lies(os.path.join(WS, f"{b}_override.json")) if os.path.exists(os.path.join(WS, f"{b}_override.json")) else {}
-        o_.update(meterspur=f"{b}_meter.json", meterspur_cfg={"ziel": K["meterspur"][n["name"]]})
-        schreib(o_, os.path.join(WS, f"{b}_override.json"), indent=1)
+        schreib({"elements": ms_, "ziel": K["meterspur"][n["name"]], **({"weiter": wt_} if wt_ else {})}, os.path.join(WS, f"{b}_meter.json"))
 KR.setdefault("erweiterung", {})[STUECK] = liste
 # jeder neue Bahnhof zeigt im Regionalplan seinen eigenen Plan, auch nahe beim Nachbarn (REGELN 4.11; sonst wird er zum Halt)
 L["eigenes_feld"] = L.get("eigenes_feld", []) + [n["name"] for n in innen if n["kind"] == "station" and n["name"] not in L.get("eigenes_feld", [])]
