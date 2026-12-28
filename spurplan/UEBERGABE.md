@@ -350,7 +350,7 @@ Falle: neue Eingaben für Region Olten/NE kommen aus `region_erweitern.py`, der 
 - Falle: nach jeder neuen Schema-Regel alle 270 Bahnhöfe gegen den Code der veröffentlichten Seite rechnen; so kamen Solothurn (falsche Kreuzung), Däniken und Rothrist (abgenommen) ans Licht.
 - urteil.md meldet 14 «falsch», alle angesehen: Fehlalarme oder wie v256 (Bern DKW 713/182, Planrand 650, Portale Vereina).
 - Der Lauf «seite» braucht jetzt rund 56 Minuten, Zeitlimit darum 90.
-- Nachtrag nach v257 (Fund Thread Neuchâtel): in v257 fehlen zwei Nebengleise in Yverdon (OSM 79752571…, 79761190…) und eines in Biel (146660115, 1346435700…), ohne Pfeil. Ursache war `_fuehrt_weg` (REGELN 3.6, dicht am Streckengleis); jetzt erst ab `DICHT_LANG_M` 340 m. Yverdon hat wieder alle Gleise, Biel ist gleich wie v256, Brugg gleich wie v257. Kommt mit v258.
+- Nachtrag nach v257 (Fund Thread Neuchâtel): in v257 fehlen zwei Nebengleise in Yverdon (OSM 79752571…, 79761190…) und eines in Biel (146660115, 1346435700…), ohne Pfeil. Ursache war `_fuehrt_weg` (REGELN 3.6, dicht am Streckengleis); jetzt erst ab `DICHT_LANG_M` 340 m. Yverdon hat wieder alle Gleise, Biel ist gleich wie v256, Brugg gleich wie v257. Seit v258 auf der Seite (28.12. 02:10).
 - Falle: der Stationsvergleich muss `--hauptgleise` je Bahnhof mitgeben (region_*.json `bahnhoefe`, region.json `optionen_je`), sonst rechnet er Yverdon, Biel, Däniken, Olten Hammer, Aarau, Oensingen, Montreux, Zweisimmen falsch. Danach auch die OSM-Nummern (`data-w`) alt gegen neu vergleichen: fehlende Nebengleise meldet keine Prüfung. Bern, Hägendorf und Turgi verlieren nur Nummern, keine Gleise.
 - Reste: IDEEN_REVIEW «Reste aus RG4».
 
@@ -492,7 +492,12 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Feedback-Seite: Knopf «PDF herunterladen» neben «SVG herunterladen», nur bei Regionalplänen. `feedback/pdf_export.js` schreibt den Plan im Browser als Vektor-PDF (eine Seite, lange Seite höchstens A2: grössere Seiten zeigte das iPhone abgeschnitten, Daniel 27.12. 19:37); `bauen.py` setzt Code und Schrift (`feedback/pdf_schrift.json`, Fira Sans) in die Seite ein.
 - Falle: der Export kennt nur die SVG-Elemente der Regionalpläne. Kommt ein neues Element oder Zeichen in die Pläne (z. B. `clipPath`, «≥»), meldet der Knopf den Grund; dann `pdf_export.js` ergänzen bzw. `pdf_schrift.py` neu laufen lassen.
 
-### 27.12.2026 – Anschlussgleise und Betriebspunkte klein angeschrieben (Auftrag Daniel 27.12. 20:12, kommt nach v257)
+### 27.12.2026 – Anschlussgleise und Betriebspunkte klein angeschrieben (Auftrag Daniel 27.12. 20:12, Freigabe 27.12. 11:12 «Alle neuen Pläne …», Seite v258 am 28.12. 02:10, main 583f4af7, ergebnisse 9d6d95a5 und 69f21b44)
 - REGELN 4.17, `kleine_namen.py` (ändert nur Text, Gleise bleiben gleich). Quellen: `netz/betriebspunkte_klein.json` (aus atlas, neu mit `kleine_namen.py --liste`), `netz/anschlussgleise.json` (BAV-Liste Nov. 2022, jede Lage mit der Adresse bei swisstopo geprüft; nicht eindeutige Orte stehen in `_zweck`).
 - Falle: die BAV-Liste ist unvollständig. Ein einziger Eintrag beim Bahnhof heisst nicht, dass das gezeichnete Gleis dazu gehört (Davos: KMA statt Gredig).
 - Ligerz und Onnens-Bonvillars sind klein, weil atlas dort keinen Bahnhalt mehr führt (Daniel 27.12. 22:19: gut so). Halte ohne Weiche stehen seither gross wie Bahnhöfe (Pin hp4r, REGELN 4.17).
+- Mit in v258: Gleisnummern Nidau, Brüttelen, Ins Dorf (REGELN 1.20), Korrektur Yverdon und Biel (REGELN 3.6), KMA Davos und Gredig. Pins 0jwz, 1ikk, yi2l, hp4r «behoben».
+- Falle: region_lauf.py ruft netz_lage.py zweimal auf, zuletzt mit `--pruefen`, und dieser Lauf schreibt den Plan. Was am fertigen SVG ändert, muss in beiden Läufen wirken; geprüft wird am region.svg auf «ergebnisse», nicht am Log.
+- Falle: der Regionalplan Neuchâtel stürzte in seite zweimal nacheinander ab (Signal 11, AMD EPYC 9V74, auch nach der Wiederholung im Lauf). v258 ist darum aus zwei Läufen zusammengesetzt: Seite 9d6d95a5 (Intel), Texte der vier Linien-Regionen aus 69f21b44; ohne Text sind die Pläne gleich. ergebnisse/seite ist erst wieder vollständig, wenn ein Lauf «seite» durchkommt.
+- urteil.md meldet 1 «falsch» (GS Biel 1346435716 × 1346435710): das Gleis fehlte in v257 in der Zählung, die Kreuzung steht seit v256 gleich im Plan; kein neuer Fehler.
+- Offen: die übrigen Pins vom 27.12. ab 22:36 (Biel, Biel Mett, Grenchen Süd, Montreux, Sagliains, Brugg).
