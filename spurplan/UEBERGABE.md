@@ -501,3 +501,6 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Falle: der Regionalplan Neuchâtel stürzte in seite zweimal nacheinander ab (Signal 11, AMD EPYC 9V74, auch nach der Wiederholung im Lauf). v258 ist darum aus zwei Läufen zusammengesetzt: Seite 9d6d95a5 (Intel), Texte der vier Linien-Regionen aus 69f21b44; ohne Text sind die Pläne gleich. ergebnisse/seite ist erst wieder vollständig, wenn ein Lauf «seite» durchkommt.
 - urteil.md meldet 1 «falsch» (GS Biel 1346435716 × 1346435710): das Gleis fehlte in v257 in der Zählung, die Kreuzung steht seit v256 gleich im Plan; kein neuer Fehler.
 - Offen: die übrigen Pins vom 27.12. ab 22:36 (Biel, Biel Mett, Grenchen Süd, Montreux, Sagliains, Brugg).
+
+### 28.12.2026 – Feedback-Seite auf dem Handy: Karte zuerst (Daniel 28.12. 08:26)
+- Nur `feedback/seite.html`: unter 900 px Breite ist die Karte 72 % der Bildschirmhöhe hoch; Seitenstand, Planstand und Prüfzahlen stehen zusammen hinter dem Knopf «Angaben» (orange, wenn der Plan veraltet oder eine Vorschau ist). Am Computer unverändert. Pläne nicht neu gerechnet; die Änderung ist direkt in die veröffentlichte v258 eingesetzt.

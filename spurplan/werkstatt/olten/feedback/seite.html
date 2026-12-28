@@ -136,6 +136,18 @@ nav.plans .nr{font-family:var(--f-mono);font-size:11px;color:var(--muted);width:
   aside.notes{border-left:0;border-top:1px solid var(--line)}
   html,body{height:auto}
 }
+/* Handy (Daniel 28.12.2026): Karte zuerst; Angaben zu Version und Prüfung nur auf Knopfdruck, alle an einer Stelle */
+#infBtn,.standz.seite{display:none}
+@media (max-width:900px){
+  .app{grid-template-rows:auto auto auto auto}
+  header.top{padding:6px 16px;flex-wrap:nowrap} header.top h1{font-size:16px} header.top .sub{display:none}
+  .bar{padding:8px 16px;gap:6px} .bar h2,.bar .spacer,.bar .lang{display:none}
+  .canvas{flex:none;height:max(380px,72vh);height:max(380px,72svh)}
+  .canvas:not(.sketching) .hint{display:none}
+  .btn#infBtn{display:block} #infBtn.warn{border-color:var(--warn);color:var(--warn);font-weight:600}
+  .bar .lab,.bar .counts,.standz{display:none}
+  .stage.info .lab,.stage.info .counts{display:block;order:9;flex-basis:100%} .stage.info .counts{display:flex;flex-wrap:wrap} .stage.info .counts:empty{display:none} .stage.info .standz{display:block;padding:4px 16px}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -153,12 +165,14 @@ nav.plans .nr{font-family:var(--f-mono);font-size:11px;color:var(--muted);width:
       <span class="counts" id="pCounts"></span>
       <span class="spacer"></span>
       <label class="tog" id="befTog"><input type="checkbox" id="befChk" checked> Prüfbefunde zeigen</label>
-      <button class="btn" id="dlBtn" hidden title="Regionalplan als SVG-Datei speichern (zum Weiterbearbeiten/Plotten)">SVG herunterladen</button>
-      <button class="btn" id="pdfBtn" hidden title="Regionalplan als PDF-Datei speichern (Vektor, eine Seite, zum Ansehen/Drucken/Plotten)">PDF herunterladen</button>
+      <button class="btn" id="dlBtn" hidden title="Regionalplan als SVG-Datei speichern (zum Weiterbearbeiten/Plotten)">SVG<span class="lang"> herunterladen</span></button>
+      <button class="btn" id="pdfBtn" hidden title="Regionalplan als PDF-Datei speichern (Vektor, eine Seite, zum Ansehen/Drucken/Plotten)">PDF<span class="lang"> herunterladen</span></button>
       <button class="btn" id="legBtn" aria-expanded="false">Legende</button>
+      <button class="btn" id="infBtn" aria-expanded="false">Angaben</button>
       <span class="abn" id="abn"></span>
     </div>
     <div class="standz" id="pStand"></div>
+    <div class="standz seite" id="pSeite"></div>
     <div class="canvas" id="cv">
       <div class="hint" id="hint">Klick auf eine Stelle = Hinweis · Ziehen = verschieben · Mausrad/zwei Finger = Zoom · ✎ = Skizze</div>
       <div class="legpanel" id="legPanel" hidden></div>
@@ -311,7 +325,7 @@ function show(key){
      a.textContent=cur.key.endsWith("__vorschau")?"← veröffentlichte Fassung":"Es gibt eine Alternative (neuer Code-Stand) – hier klicken →";
      a.addEventListener("click",()=>show(altKey));z.appendChild(a);}}
   $("#pCounts").innerHTML=cur.counts?Object.entries(cur.counts).map(([k,v])=>`<span class="${v?"hit":""}" title="${k}">${k} ${v}</span>`).join(""):"";
-  $("#befTog").hidden=!cur.counts;
+  $("#befTog").hidden=!cur.counts;$("#infBtn").classList.toggle("warn",!!(cur.vorschau||cur.stand_alt));
   dlZeigen();
   renderAll();
 }
@@ -460,6 +474,9 @@ function renderLegend(){
 }
 function toggleLegend(on){const p=$("#legPanel");p.hidden=on===undefined?!p.hidden:!on;$("#legBtn").setAttribute("aria-expanded",!p.hidden);if(!p.hidden)renderLegend()}
 $("#legBtn").onclick=()=>toggleLegend();
+/* Handy: Knopf «Angaben» zeigt Plan- und Seitenstand unter der Knopfzeile (Seitenkopf ohne den doppelten Anfang) */
+$("#pSeite").textContent=$("header.top .sub").textContent.replace(/^Seite v.*? aus Code \S+( · |$)/,"");
+$("#infBtn").onclick=()=>$("#infBtn").setAttribute("aria-expanded",$(".stage").classList.toggle("info"));
 $("#legPanel").addEventListener("click",e=>{
   if(e.target.closest("#legClose")){toggleLegend(false);return}
   const b=e.target.closest(".leg");if(!b||!pending||!LEG[+b.dataset.i])return;
