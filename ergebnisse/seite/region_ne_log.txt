@@ -98,7 +98,7 @@ senkrecht: []
   Ring geschlossen, sonst rückwärts: ['Neuchâtel – Neuchâtel Vauseyon', 'Biel/Bienne – Madretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']
 Fatal Python error: Segmentation fault
 
-Current thread 0x00007fde9f788b80 (most recent call first):
+Current thread 0x00007f1c2c0a5b80 (most recent call first):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556 in lstsq
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py", line 317 in lsq_linear
   File "/tmp/region_ne/lage_auto.py", line 598 in solve
@@ -121,7 +121,7 @@ senkrecht: []
   Ring geschlossen, sonst rückwärts: ['Neuchâtel – Neuchâtel Vauseyon', 'Biel/Bienne – Madretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']
 Fatal Python error: Segmentation fault
 
-Current thread 0x00007f41458f2b80 (most recent call first):
+Current thread 0x00007f1f7fc9db80 (most recent call first):
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556 in lstsq
   File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/scipy/optimize/_lsq/lsq_linear.py", line 317 in lsq_linear
   File "/tmp/region_ne/lage_auto.py", line 598 in solve
