@@ -144,6 +144,7 @@ nav.plans .nr{font-family:var(--f-mono);font-size:11px;color:var(--muted);width:
   .bar{padding:8px 16px;gap:6px} .bar h2,.bar .spacer,.bar .lang{display:none}
   .canvas{flex:none;height:max(380px,72vh);height:max(380px,72svh)}
   .canvas:not(.sketching) .hint{display:none}
+  .canvas{overflow-anchor:none;scroll-margin-top:56px} .composer{top:10px;bottom:auto} #replyTxt{scroll-margin-top:80px} textarea{font-size:16px}   /* Tastatur verdeckt nur unten (Daniel 28.12.2026); unter 16 px zoomt iOS beim Tippen */
   .btn#infBtn{display:block} #infBtn.warn{border-color:var(--warn);color:var(--warn);font-weight:600}
   .bar .lab,.bar .counts,.standz{display:none}
   .stage.info .lab,.stage.info .counts{display:block;order:9;flex-basis:100%} .stage.info .counts{display:flex;flex-wrap:wrap} .stage.info .counts:empty{display:none} .stage.info .standz{display:block;padding:4px 16px}
@@ -418,7 +419,15 @@ function startNote(cx,cy){
   const pt={x:+p.x.toFixed(1),y:+p.y.toFixed(1),st,osm:osmAt(cx,cy)};
   if(pending&&!$("#comp").hidden){pending.punkte.push(pt)}          // weitere Stelle zum selben Hinweis
   else{pending={punkte:[pt]};$("#compTxt").value=""}
-  renderWhere();$("#comp").hidden=false;drawPins();if(!$("#legPanel").hidden)renderLegend();$("#compTxt").focus({preventScroll:true});
+  renderWhere();$("#comp").hidden=false;drawPins();if(!$("#legPanel").hidden)renderLegend();$("#compTxt").focus({preventScroll:true});compFrei();
+}
+/* Handy: Eingabefeld an den oberen Bildschirmrand, der zuletzt gesetzte Pin bleibt zwischen Feld und Tastatur sichtbar */
+const HANDY=matchMedia("(max-width:900px)");
+function compFrei(){
+  if(!HANDY.matches||!pending)return;cv.scrollIntoView({block:"start"});
+  const q=pending.punkte[pending.punkte.length-1],m=svgEl.getScreenCTM();if(!m)return;
+  const y=q.y*m.d+m.f,lo=$("#comp").getBoundingClientRect().bottom+26,hi=Math.max(lo,innerHeight*.5),z=Math.min(Math.max(y,lo),hi);
+  if(z!==y){vb.y-=(z-y)/m.d;applyVB()}
 }
 /* ---------- Skizze (17.10.): Linien in den Plan zeichnen, werden mit dem Hinweis gespeichert ---------- */
 let sketchOn=false,stroke=null;
@@ -526,7 +535,7 @@ function renderList(){
     ${replyId===e.id?`<div class="reply"><textarea id="replyTxt" placeholder="Deine Antwort an Claude"></textarea><div class="row"><button class="btn quiet" data-a="replyNo">Abbrechen</button><button class="btn prim" data-a="replySave">Antwort senden</button></div></div>`:""}
     <div class="acts">${confirmDel===e.id?`<span style="font-size:12px;color:var(--muted)">Wirklich löschen?</span><button class="btn" data-a="delYes">Löschen</button><button class="btn" data-a="delNo">Behalten</button>`:
       `<button class="btn quiet" data-a="prio" title="Priorität umschalten">${e.prio?"prio → nice":"nice → prio"}</button>${e.antwort&&replyId!==e.id?`<button class="btn" data-a="reply">Antworten</button>`:""}${e.status!=="erledigt"?`<button class="btn" data-a="done">Erledigt</button>`:`<button class="btn" data-a="reopen">Wieder öffnen</button>`}<button class="btn quiet" data-a="del">Löschen</button>`}</div></div>`).join("");
-  const rt=document.getElementById("replyTxt");if(rt&&document.activeElement!==rt)rt.focus({preventScroll:true});
+  const rt=document.getElementById("replyTxt");if(rt&&document.activeElement!==rt){rt.focus({preventScroll:true});if(HANDY.matches)rt.scrollIntoView({block:"start"})}
 }
 $("#filter").addEventListener("click",e=>{const b=e.target.closest("button[data-f]");if(b){filterSt=b.dataset.f;renderAll()}});
 $("#list").addEventListener("click",async ev=>{

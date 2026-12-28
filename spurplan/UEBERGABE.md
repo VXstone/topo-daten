@@ -504,3 +504,4 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 
 ### 28.12.2026 – Feedback-Seite auf dem Handy: Karte zuerst (Daniel 28.12. 08:26)
 - Nur `feedback/seite.html`: unter 900 px Breite ist die Karte 72 % der Bildschirmhöhe hoch; Seitenstand, Planstand und Prüfzahlen stehen zusammen hinter dem Knopf «Angaben» (orange, wenn der Plan veraltet oder eine Vorschau ist). Am Computer unverändert. Pläne nicht neu gerechnet; die Änderung ist direkt in die veröffentlichte v258 eingesetzt.
+- Nachtrag gleichentags (Daniel 28.12. 08:47, Tastatur verdeckte das Textfeld): Auf dem Handy steht das Eingabefeld oben in der Karte, die Seite rückt dorthin und der Plan so, dass der Pin zwischen Feld und Tastatur sichtbar ist. Falle: ohne `overflow-anchor:none` schiebt der Browser die Seite mit dem Plan mit.
