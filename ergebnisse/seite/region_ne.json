@@ -1669,8 +1669,53 @@
   }
  },
  "region": {
-  "ok": false,
-  "log": "lg, numpy.random._common, numpy.random.bit_generator, numpy.random._bounded_integers, numpy.random._pcg64, numpy.random._generator, numpy.random._mt19937, numpy.random._philox, numpy.random._sfc64, numpy.random.mtrand, scipy.linalg._cythonized_array_utils, scipy.linalg._solve_toeplitz, scipy.linalg._internal_matfuncs, scipy.linalg._linalg_pythran, scipy.linalg.cython_blas, scipy.linalg.cython_lapack, scipy.linalg._decomp_update, scipy.sparse._sparsetools, _csparsetools, scipy.sparse._csparsetools, scipy.sparse.linalg._dsolve._superlu, scipy.sparse.linalg._eigen.arpack._arpacklib, scipy.sparse.linalg._propack, scipy.optimize._group_columns, scipy._lib.messagestream, scipy.optimize._trlib._trlib, scipy.optimize._lbfgsb, _moduleTNC, scipy.optimize._moduleTNC, scipy.optimize._slsqplib, scipy.optimize._minpack, scipy.optimize._lsq.givens_elimination, scipy.optimize._zeros, scipy._lib._uarray._uarray, scipy.special._ufuncs_cxx, scipy.special._ellip_harm_2, scipy.special._special_ufuncs, scipy.special._gufuncs, scipy.special._ufuncs, scipy.special._specfun, scipy.special._comb, scipy.linalg._decomp_interpolative, scipy.optimize._bglu_dense, scipy.optimize._lsap, scipy.spatial._ckdtree, scipy.spatial._hausdorff, scipy.spatial._distance_wrap, scipy.spatial._qhull, scipy.spatial._voronoi, scipy.spatial.transform._rotation_cy, scipy.spatial.transform._rigid_transform_cy, scipy.optimize._direct (total: 62)\n\nABBRUCH durch Signal 11: netz_lage.py ne_region Region Neuchâtel _region_neu.svg\n"
+  "ok": true,
+  "log": "eien Strecke: Aarberg Lyss 2\n  Achsen: 19 Achsen, 22 Abschnitte, 12 Knotenbahnhöfe aus der Achse gedreht\n  Abgang Abgang 232 bleibt auf seiner Seite der Achse durch Lengnau BE\n  Ring geschlossen, sonst rückwärts: ['Neuchâtel – Neuchâtel Vauseyon', 'Biel/Bienne – Madretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']\n  Überlappungen: [('Grandson', 'Yverdon-les-Bains')]\n  Lage Ketten: 34 Ketten, 30 Knoten, 66 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'Ligerz': 10.1, 'Twann': 10.1, 'Tüscherz': 10.1}\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -10 px verschoben\n  Name Avenches: um 6/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 42/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nKleine Namen (REGELN 4.17): 5 umgestellt, 11 neu\nok 12275 9256\n",
+  "geaendert": true,
+  "pruefung": "Yverdon-les-Bains')]\n  Lage Ketten: 34 Ketten, 30 Knoten, 66 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'Ligerz': 10.1, 'Twann': 10.1, 'Tüscherz': 10.1}\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -10 px verschoben\n  Name Avenches: um 6/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 42/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\nKleine Namen (REGELN 4.17): 5 umgestellt, 11 neu\nok 12275 9256\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n\n== Topologie Region (T1–T6) ==\n  T6 Grandson – Yverdon-les-Bains: 2 Haken (Umkehr > 110° auf kurzem Stück)\n  T6 Biel/Bienne – Nidau: 1 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Biel/Bienne Ost: 1 Abgänge des Spurplans ohne Strecke\n  → 1 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Yvonand liegt 4.8 km südlich von Estavayer-le-Lac, im Plan darüber\n  Lyss liegt 3.6 km östlich von Madretsch, im Plan links davon\n  Cheyres liegt 3.0 km südlich von Estavayer-le-Lac, im Plan darüber\n  Cheyres liegt 1.8 km nördlich von Yvonand, im Plan darunter\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 5 Befunde\n  L4 Biel/Bienne: Abgang 225 #85 weicht im Plan 115° von der Kartenrichtung ab\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  Madretsch: seitlicher Abgang 260 (Biel) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 1 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 83 von 83 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Tüscherz – Biel/Bienne: 3905–3980 m ab Tüscherz: OSM 4 Gleise, Plan 2\n  Biel Mett/Bienne Mâche – Biel/Bienne Ost: 730–855 m ab Biel Mett/Bienne Mâche: OSM 2 Gleise, Plan 3\n  Corcelles-Nord – Payerne: 1005–1580 m ab Corcelles-Nord: OSM 2 Gleise, Plan 1\n  Payerne – Corcelles-Sud: 755–1330 m ab Payerne: OSM 2 Gleise, Plan 1\n  → 5 Befunde\n",
+  "geometrie": {
+   "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg",
+   "achse": 10.084050801372054,
+   "befunde": [
+    {
+     "regel": "A1",
+     "x": 3268.6,
+     "y": -664.8,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 5768.7,
+     "y": -4688.8,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 4859.2,
+     "y": -4152.1,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 3677.4,
+     "y": -3236.2,
+     "text": "zwei Streckengleise 16.5 px auseinander (1.64 Achsen) über 153 px"
+    },
+    {
+     "regel": "A1",
+     "x": 3596.9,
+     "y": -1079.5,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 4862.3,
+     "y": -4146.9,
+     "text": "zwei Streckengleise 22.0 px auseinander (2.19 Achsen) über 34 px"
+    }
+   ]
+  },
+  "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [430900029, 434086861, 649104824, 708527558, 721019736, 768931676, 768931702, 1447082278, 2042322861, 4972435114, 9349873816, 11459833703, 12487269587, 14028202862]\nTopologie-Register region_ne: 593 Weichen, Orte {'plan': 391, 'strecke': 8}, Stellen offen 0 (Counter())"
  },
  "osm": {},
  "repo": {

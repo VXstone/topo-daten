@@ -1,0 +1,52 @@
+{
+ "zaehl": {
+  "HT1": 0,
+  "HT2": 0,
+  "HT3": 0,
+  "HT4": 0,
+  "HT5": 3,
+  "HT6": 0,
+  "HT7": 0
+ },
+ "befunde": [
+  {
+   "regel": "HT5",
+   "x": 465.6,
+   "y": 248.0,
+   "text": "Fahrweg Abgang 430 Steffisburg (4694358207) ↔ Gl. 3 im Plan, nicht in OSM",
+   "von": "Abgang 430 Steffisburg (4694358207)",
+   "nach": "Gl. 3",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 706.4,
+   "y": 200.0,
+   "text": "Fahrweg Abgang 460 Luzern (4694402432) ↔ Gl. 81 im Plan, nicht in OSM",
+   "von": "Abgang 460 Luzern (4694402432)",
+   "nach": "Gl. 81",
+   "art": "zusaetzlich"
+  },
+  {
+   "regel": "HT5",
+   "x": 632.8,
+   "y": 200.0,
+   "text": "Fahrweg Abgang 430 Hasle-Rüegsau (4694402331) ↔ Gl. 81 in OSM, fehlt im Plan",
+   "von": "Abgang 430 Hasle-Rüegsau (4694402331)",
+   "nach": "Gl. 81",
+   "art": "fehlt"
+  },
+  {
+   "regel": "_info",
+   "x": 0,
+   "y": 0,
+   "text": "Fahrwege: 16/16 Ziele im Plan gefunden, OSM 47, Plan 48",
+   "ohne_lage": []
+  }
+ ],
+ "auf_plan": 1,
+ "osm_abgleich": {
+  "VB1": 1,
+  "VD1": 2
+ }
+}

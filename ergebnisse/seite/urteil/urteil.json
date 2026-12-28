@@ -1,0 +1,139 @@
+{
+ "veroeffentlichbar": false,
+ "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 7 (SP1 region_killwangen, SP1 region_mob, SP1 region_szu, SP1 region_vereina, SP2 region_killwangen, SP3 olten, SP3 region)",
+ "seit": "9d6d95a5",
+ "geeicht": [
+  "GE",
+  "GGk",
+  "GGv",
+  "GS",
+  "HT7",
+  "HT8a",
+  "HT8b",
+  "HT8c",
+  "HT8d",
+  "Pin"
+ ],
+ "ungeeicht": [
+  "GG",
+  "HT1",
+  "HT2",
+  "HT3",
+  "HT4",
+  "HT5",
+  "HT6",
+  "HT9"
+ ],
+ "je_plan": {
+  "basel": {
+   "offen": 25,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "bern": {
+   "offen": 9,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "mob__montreux": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region_killwangen": {
+   "offen": 6,
+   "ungeeicht": 2,
+   "falsch": 0
+  },
+  "region_vereina": {
+   "offen": 5,
+   "ungeeicht": 6,
+   "falsch": 0
+  },
+  "region_ne": {
+   "offen": 1,
+   "ungeeicht": 0,
+   "falsch": 0
+  },
+  "region": {
+   "offen": 1,
+   "ungeeicht": 1,
+   "falsch": 0
+  }
+ },
+ "abgenommen": {},
+ "plan_geaendert": {
+  "aarau": false,
+  "basel": false,
+  "bern": false,
+  "ins": false,
+  "kerzers": false,
+  "konolfingen": false,
+  "mob__chamby": false,
+  "mob__montbovon": false,
+  "mob__montreux": false,
+  "mob__zweisimmen": false,
+  "murten": false,
+  "neuchatel": false,
+  "olten": false,
+  "olten_hammer": false,
+  "region": false,
+  "region_killwangen": true,
+  "region_mob": true,
+  "region_ne": false,
+  "region_szu": true,
+  "region_vereina": true,
+  "rothrist": false,
+  "solothurn": false,
+  "szu__zurich_giesshubel": false,
+  "thun": false,
+  "vereina__klosters_platz": false,
+  "vereina__sagliains": false,
+  "zofingen": false
+ },
+ "messlatte": [],
+ "neu_falsch": [],
+ "neu_gemessen": [],
+ "neu_ungeeicht": [],
+ "neu_pins": [],
+ "behoben": [],
+ "sperre_sp": [
+  {
+   "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_killwangen",
+   "text": "G0 schlechter als veröffentlicht: GS 5→6"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_mob",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_szu",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_vereina",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "olten",
+   "text": "Handlinien gezeichnet 97→98"
+  },
+  {
+   "sperre": "SP3",
+   "plan": "region",
+   "text": "Handlinien gezeichnet 101→105"
+  }
+ ],
+ "sp_freigegeben": [],
+ "tests_nicht_bestanden": []
+}

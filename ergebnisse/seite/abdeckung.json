@@ -1,0 +1,737 @@
+{
+ "abgedeckt": 18,
+ "offen": 57,
+ "radius": 40.0,
+ "ohne": [
+  "G2"
+ ],
+ "hinweise": [
+  {
+   "id": "0bw9nnym5m5luilotwzk",
+   "plan": "solothurn",
+   "x": 919.2,
+   "y": 391.9,
+   "text": "Gleis nach unten, Knick, über anderen Gleisen nach oben",
+   "abgedeckt": true,
+   "regeln": [
+    "MX"
+   ],
+   "naechster": 8.1,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "0fpodu3uvthbowtib2di",
+   "plan": "solothurn",
+   "x": 955.9,
+   "y": 354.2,
+   "text": "sauberes Gleis ins Nichts",
+   "abgedeckt": true,
+   "regeln": [
+    "G6"
+   ],
+   "naechster": 7.0,
+   "naechste_regel": "G6",
+   "plan_da": true
+  },
+  {
+   "id": "0k4jinypa0yqoixbgsqa",
+   "plan": "region",
+   "x": 2140,
+   "y": -436.5,
+   "text": "Eppenbergtunnel Weichen/Stummel",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 164.5,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "2vxh52qp9dvt8ftf9x4u",
+   "plan": "mob__chamby",
+   "x": 402.6,
+   "y": 122.4,
+   "text": "Perron und Gleis verdreht, Mittelperron?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 165.3,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "33fs1o9c5jw7adqa8kbo",
+   "plan": "konolfingen",
+   "x": 565.1,
+   "y": 283.9,
+   "text": "Gleis unter Gleis, sehr steil",
+   "abgedeckt": true,
+   "regeln": [
+    "VD1"
+   ],
+   "naechster": 29.4,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "3ctbr5ui9sy7up8oldd4",
+   "plan": "mob__montreux",
+   "x": 768.8,
+   "y": 57.2,
+   "text": "Knubbel, keine Gegen-S-Kurve",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 196.7,
+   "naechste_regel": "G6",
+   "plan_da": true
+  },
+  {
+   "id": "3d6h8ove5to3gkvyapj0",
+   "plan": "konolfingen",
+   "x": 390.9,
+   "y": 309.6,
+   "text": "Abstellgleise über Streckengleise",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ"
+   ],
+   "naechster": 20.0,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "3za5possrk2xb0k94bb1",
+   "plan": "region",
+   "x": -54,
+   "y": 763.7,
+   "text": "90 Grad, statt 2 Weichen nur eine",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 45.8,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "4xdm1q0bw47yeso6zkbv",
+   "plan": "region",
+   "x": 34.7,
+   "y": 924.7,
+   "text": "Gleisanschluss dazwischen, Verbindungen prüfen",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 159.3,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "5yz7wx21homjzvjtmvyq",
+   "plan": "mob__montreux",
+   "x": 592.4,
+   "y": 280.5,
+   "text": "Perron zwischen 4 und 3",
+   "abgedeckt": true,
+   "regeln": [
+    "MX"
+   ],
+   "naechster": 28.7,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "6gk4wv90y3k15001yh4l",
+   "plan": "mob__zweisimmen",
+   "x": 413.2,
+   "y": 129.6,
+   "text": "noch ein Gleis links raus",
+   "abgedeckt": true,
+   "regeln": [
+    "VB1",
+    "VD1"
+   ],
+   "naechster": 10.0,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "6rwynvciruw8szug0pe2",
+   "plan": "mob__montreux",
+   "x": 597.6,
+   "y": 341.9,
+   "text": "keine Mittelperrons Normalspur",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 81.6,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "7ma7j244xvt4xey2r2hg",
+   "plan": "solothurn",
+   "x": 1130.3,
+   "y": 192.8,
+   "text": "Fenster bis Abzweig",
+   "abgedeckt": true,
+   "regeln": [
+    "VB1",
+    "VD1"
+   ],
+   "naechster": 8.5,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "8bce2usmmz5hf4zrkuyo",
+   "plan": "konolfingen",
+   "x": 659.1,
+   "y": 270.5,
+   "text": "Gleise hin und her, Pfeile retour",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 71.9,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "8gyimaw4jzto45gfh0bn",
+   "plan": "mob__montreux",
+   "x": 642,
+   "y": 133.4,
+   "text": "Knick vor Tunnelportal",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 48.8,
+   "naechste_regel": "G6",
+   "plan_da": true
+  },
+  {
+   "id": "afktn50f0mufp2165915",
+   "plan": "mob__montreux",
+   "x": 648,
+   "y": 297.3,
+   "text": "Mindestabstand",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 86.3,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "b3j5iaapufv3ki8xrzqx",
+   "plan": "mob__zweisimmen",
+   "x": 340.5,
+   "y": 233.8,
+   "text": "DKW?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 50.4,
+   "naechste_regel": "VC1",
+   "plan_da": true
+  },
+  {
+   "id": "bhlvd3vjzxa9iyxg9rhe",
+   "plan": "aarau",
+   "x": 2126.7,
+   "y": 310.4,
+   "text": "4/5 Hauptachsen gerade",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 152.3,
+   "naechste_regel": "G7",
+   "plan_da": true
+  },
+  {
+   "id": "ce8rilwzf07i0nr6qe0x",
+   "plan": "solothurn",
+   "x": 949.9,
+   "y": 342.1,
+   "text": "90 Grad",
+   "abgedeckt": true,
+   "regeln": [
+    "G6"
+   ],
+   "naechster": 12.7,
+   "naechste_regel": "G6",
+   "plan_da": true
+  },
+  {
+   "id": "cw2juyevx8z26ipfyp3o",
+   "plan": "aarau",
+   "x": 692,
+   "y": 102.9,
+   "text": "Tunnel nur ein Gleis unter den anderen durch",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 255.8,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "dmr7iutmnhu3tb3dp0nr",
+   "plan": "region",
+   "x": 195.1,
+   "y": -295.1,
+   "text": "Weichen sehen wie DKW aus",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 617.6,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "es9y6uzudlyfzg4bzeru",
+   "plan": "mob__montreux",
+   "x": 473.6,
+   "y": 158.6,
+   "text": "Perronnummern braun Meterspur",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 111.3,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "ezxju35sv6pzpjgvpfud",
+   "plan": "konolfingen",
+   "x": 535.1,
+   "y": 173.4,
+   "text": "grünes Perron?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 75.6,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "f3mpjp2t1fhl7bkq6mth",
+   "plan": "olten",
+   "x": 1628,
+   "y": 374.9,
+   "text": "nicht ausgerundeter Knick",
+   "abgedeckt": true,
+   "regeln": [
+    "VB1"
+   ],
+   "naechster": 36.9,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "fmlk3ybhicj80yggwifb",
+   "plan": "aarau",
+   "x": 2482,
+   "y": 262.8,
+   "text": "Zwischengeraden",
+   "abgedeckt": true,
+   "regeln": [
+    "VB1",
+    "VD1"
+   ],
+   "naechster": 29.2,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "foiync5mm6ftfi9uy4j3",
+   "plan": "solothurn",
+   "x": 1706.2,
+   "y": 278.5,
+   "text": "Gleis nicht mehr lang (Pfeil)",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 584.9,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "fuyqocrigqz00qtkcehx",
+   "plan": "region_vereina",
+   "x": 587,
+   "y": 417.7,
+   "text": "fettes Gleis endet an Perron/Autoverlad",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 378.8,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "i06se1f40mrchsbf0g8p",
+   "plan": "region_mob",
+   "x": -3528.4,
+   "y": 2609.7,
+   "text": "Symbol Schiebebühne",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 314.3,
+   "naechste_regel": "G1?",
+   "plan_da": true
+  },
+  {
+   "id": "j57vc7k78xhb5qgqsbpp",
+   "plan": "region",
+   "x": 184.1,
+   "y": -296.1,
+   "text": "Knubbel vom geraden Strang",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 618.6,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "jbs12ofny2vyq8mel03r",
+   "plan": "region",
+   "x": -77.4,
+   "y": 762,
+   "text": "fehlen Weichen",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 69.2,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "jxpf1k85qn2fh3prrfzg",
+   "plan": "region_vereina",
+   "x": -194.7,
+   "y": -161.3,
+   "text": "S-Kurve Klosters",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 609.1,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "jy8ro0t1s42ghqu25tyk",
+   "plan": "mob__zweisimmen",
+   "x": 321.8,
+   "y": 182.9,
+   "text": "Zwischengerade?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 90.1,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "k4qi1w5enz2zcmznepym",
+   "plan": "region_mob",
+   "x": -1946.2,
+   "y": -8.5,
+   "text": "Stumpen?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 166.7,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "ldork0s4anwq6igtf5f9",
+   "plan": "aarau",
+   "x": 830.1,
+   "y": 419.6,
+   "text": "was ist das für ein Gleis",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 84.1,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "ldwowucfnh2qif6yluty",
+   "plan": "mob__zweisimmen",
+   "x": 529.4,
+   "y": 249.3,
+   "text": "Versatz?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 71.8,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "lhm4v13k2f7vl5lbeq5n",
+   "plan": "aarau",
+   "x": 2140.4,
+   "y": 377.5,
+   "text": "Stummel richtige Seite?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 118.4,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "lld9ys5a6ksdz6xxwrcy",
+   "plan": "olten",
+   "x": 79.3,
+   "y": 211.6,
+   "text": "Anschlussgleise südlich Olten",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 119.8,
+   "naechste_regel": "VB2",
+   "plan_da": true
+  },
+  {
+   "id": "lotw7vnqxq7t51c29rj2",
+   "plan": "mob__chamby",
+   "x": 508.9,
+   "y": 94.9,
+   "text": "Pfeil andere Seite, Stumpen am Perron",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 60.4,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "mkadt5lcknnodig435gz",
+   "plan": "aarau",
+   "x": 2923.4,
+   "y": 391.8,
+   "text": "Meterspur-Perron?",
+   "abgedeckt": true,
+   "regeln": [
+    "VD1"
+   ],
+   "naechster": 30.1,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "mp8hdojmwhdmhlb36ou3",
+   "plan": "mob__montreux",
+   "x": 446,
+   "y": 219.1,
+   "text": "90 Grad?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 110.2,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "obvpbw7iesse9tor1zun",
+   "plan": "solothurn",
+   "x": 647.8,
+   "y": 449.7,
+   "text": "90 Grad Knick?",
+   "abgedeckt": true,
+   "regeln": [
+    "MK",
+    "MZ"
+   ],
+   "naechster": 2.5,
+   "naechste_regel": "MK",
+   "plan_da": true
+  },
+  {
+   "id": "q31m0fj39c6p1jm54tpc",
+   "plan": "mob__zweisimmen",
+   "x": 536.7,
+   "y": 178.3,
+   "text": "Meterspur an 6/7 nicht angebunden",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ"
+   ],
+   "naechster": 15.5,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "qotw266rjaowjqktoj8c",
+   "plan": "vereina__klosters_platz",
+   "x": 489.2,
+   "y": 167.3,
+   "text": "Mittelperron zwischen 2 und 3",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 83.2,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "r9xva9h38qq0t8tavmi0",
+   "plan": "aarau",
+   "x": 2570,
+   "y": 256.9,
+   "text": "Stummel korrekt?",
+   "abgedeckt": true,
+   "regeln": [
+    "VD1"
+   ],
+   "naechster": 11.1,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "rap4p8fy16nt5unujzwl",
+   "plan": "region_mob",
+   "x": -3103.4,
+   "y": 2260.9,
+   "text": "Nebengleis nicht fett",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 623.7,
+   "naechste_regel": "MX",
+   "plan_da": true
+  },
+  {
+   "id": "t6x02b9nuadgwrwfht9z",
+   "plan": "solothurn",
+   "x": 942.0,
+   "y": 361.6,
+   "text": "Kreuzung in OSM?",
+   "abgedeckt": true,
+   "regeln": [
+    "G6",
+    "MX"
+   ],
+   "naechster": 9.7,
+   "naechste_regel": "G6",
+   "plan_da": true
+  },
+  {
+   "id": "tnvp35kihgn0yhzk5wmn",
+   "plan": "konolfingen",
+   "x": 417.7,
+   "y": 272.6,
+   "text": "Knubbel kurz gerade",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ",
+    "MQK"
+   ],
+   "naechster": 9.1,
+   "naechste_regel": "MQK",
+   "plan_da": true
+  },
+  {
+   "id": "ttv8jrr9c8gqpc23h0sj",
+   "plan": "konolfingen",
+   "x": 634.1,
+   "y": 199.8,
+   "text": "DKW?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 49.2,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "u13hvm3y403lpjp18hvb",
+   "plan": "mob__zweisimmen",
+   "x": 517.3,
+   "y": 168.9,
+   "text": "Stumpen Normalspur?",
+   "abgedeckt": true,
+   "regeln": [
+    "MQ"
+   ],
+   "naechster": 19.2,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "uyuegakpencttc2e6isq",
+   "plan": "solothurn",
+   "x": 703.4,
+   "y": 456.9,
+   "text": "Perron auf Gleis, gerader Knubbel",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 45.2,
+   "naechste_regel": "MZ",
+   "plan_da": true
+  },
+  {
+   "id": "v2w8ngtlrv27cgm80m85",
+   "plan": "region_mob",
+   "x": -3635,
+   "y": 2587.4,
+   "text": "Riesenabstand Schiebebühne",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 225.0,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "vnyq1jtx6sv6gc2scn80",
+   "plan": "aarau",
+   "x": 2600.6,
+   "y": 313.4,
+   "text": "Zwischengerade",
+   "abgedeckt": true,
+   "regeln": [
+    "VB1",
+    "VD1"
+   ],
+   "naechster": 9.2,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "wvrp8v21eugz9uefje0v",
+   "plan": "mob__zweisimmen",
+   "x": 407.8,
+   "y": 186.6,
+   "text": "kreuzt das andere oder biegt von DKW falsch ab",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 53.4,
+   "naechste_regel": "VB1",
+   "plan_da": true
+  },
+  {
+   "id": "wyu2ste46nymc9u2xskt",
+   "plan": "region_mob",
+   "x": -3619.6,
+   "y": 2620.4,
+   "text": "dieser Perron?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 248.9,
+   "naechste_regel": "MQ",
+   "plan_da": true
+  },
+  {
+   "id": "xke0q8que3hufliwbag9",
+   "plan": "solothurn",
+   "x": 852.7,
+   "y": 211.1,
+   "text": "Zwischengerade, doppelter Abstand",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 119.8,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "z6f23710rz65dpwpq6ky",
+   "plan": "konolfingen",
+   "x": 643.9,
+   "y": 258.7,
+   "text": "DKW?",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 63.0,
+   "naechste_regel": "VD1",
+   "plan_da": true
+  },
+  {
+   "id": "zcz3v5yhncmbd21obybz",
+   "plan": "solothurn",
+   "x": 465.4,
+   "y": 229.0,
+   "text": "nicht verbunden",
+   "abgedeckt": false,
+   "regeln": [],
+   "naechster": 232.5,
+   "naechste_regel": "VB2",
+   "plan_da": true
+  }
+ ]
+}
