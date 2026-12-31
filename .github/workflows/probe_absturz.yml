@@ -5,14 +5,20 @@ jobs:
   probe:
     runs-on: ubuntu-24.04
     timeout-minutes: 8
-    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } }
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8] } }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
       - run: |
-          echo "CPU $(lscpu | grep 'Model name')"
-          for v in 2.5.5 2.6.0; do pip install -q numpy==$v scipy; for c in Haswell Zen ""; do for a in numpy gelsd gelsy qr; do
+          set +e
+          echo "CPU $(lscpu | grep 'Model name')"; lscpu | grep -E 'L[123]'
+          grep -q avx512f /proc/cpuinfo && lscpu | grep -q AMD || exit 0
+          for v in 2.5.5 2.6.0; do pip install -q numpy==$v scipy; for c in Haswell Zen SkylakeX ""; do for a in numpy gelsd gelsy qr; do
             if [ -n "$c" ]; then export OPENBLAS_CORETYPE=$c; else unset OPENBLAS_CORETYPE; fi
-            r=$(python3 probe_absturz/probe.py $a 2>&1); s=$?; echo "ERG numpy=$v kern=${c:-auto} $a rc=$s $(echo "$r" | grep -E '^ok|Fatal|line .* in' | head -2 | tr '\n' ' ')"
+            r=$(python3 probe_absturz/probe.py $a 2>&1); s=$?; echo "ERG numpy=$v kern=${c:-auto} $a rc=$s $(echo "$r" | grep -E '^ok|^letzte|Fatal' | tail -2 | tr '\n' ' ')"
           done; done; done
+          pip install -q numpy==2.5.5; export OPENBLAS_CORETYPE=Haswell
+          sudo apt-get install -y -q gdb >/dev/null 2>&1
+          gdb -batch -ex run -ex bt -ex 'x/6i $pc-12' -ex 'info registers' --args python3 probe_absturz/probe.py numpy 2>&1 | grep -vE '^\[|warning' | cut -c1-220 | tail -60
+          exit 0
