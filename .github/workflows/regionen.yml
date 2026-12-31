@@ -30,7 +30,8 @@ jobs:
         with: { python-version: "3.12" }
       - run: |
           sudo apt-get install -y -q libcairo2 >/dev/null
-          pip install -q numpy scipy shapely svgpathtools cairosvg pillow networkx
+          # numpy fest (31.12.2026): 2.5.5 stürzt auf AMD EPYC 9V74/9V45 in linalg.lstsq ab (UEBERGABE Nachtrag 31.12.); neue Fassung zuerst dort testen
+          pip install -q "numpy==2.6.0" scipy shapely svgpathtools cairosvg pillow networkx
       - name: Daten (Release «daten»)
         env: { GH_TOKEN: "${{ github.token }}" }
         run: gh release download daten -p schweiz_bahn.json.gz -D . --clobber

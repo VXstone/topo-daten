@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
         with: { python-version: "3.12" }
-      - run: pip install -q numpy scipy shapely
+      - run: pip install -q numpy==2.6.0 scipy shapely
 
       - name: Daten holen (OSM-Abzug, Vormonat)
         id: osm

@@ -362,7 +362,7 @@ Andere Pläne nebenbei: Knubbel an Pfeilen weg (Hägendorf, Oensingen, Solothurn
 Prüfung lokal gegen main c4f85a5: Inventur 47 → 46. Zwei neue Meldungen sind Fehlalarm: Montreux GE (Abgang der 121 mit Schild), Yverdon HT3/GS (Weichen 930922292
 und 930922268 liegen 10 m auseinander und stehen im Plan als ein gemeinsames Stück vor Gl. 3, wie OSM; OSM führt dort die Ways 79760629 und 1190923020 zwischen denselben zwei Knoten).
 Falle: `netz_lage.py` für Neuchâtel stürzte im Workflow «seite» dreimal ohne Log ab, immer auf Rechnern mit AMD EPYC 9V74. Stelle seit Lauf 253b53b6 bekannt: Segmentation fault
-in `numpy.linalg.lstsq`, aufgerufen über `scipy.optimize.lsq_linear` in `lage_auto.py` (`solve`), nur zeitweise auf diesem Rechnertyp. Der zweite Versuch lief durch; warum numpy dort abstürzt, ist offen.
+in `numpy.linalg.lstsq`, aufgerufen über `scipy.optimize.lsq_linear` in `lage_auto.py` (`solve`), nur zeitweise auf diesem Rechnertyp. Der zweite Versuch lief durch; Ursache seit 31.12. bekannt und behoben, siehe Nachtrag 31.12.
 `region_olten_lauf.py` holt einen Abbruch durch ein Signal jetzt einmal nach, schreibt die Aufrufstelle ins Log und macht den Lauf rot, wenn der Regionalplan fehlt.
 Falle: Regeln für neue Bahnhöfe änderten zuerst Bern (Ziel «Lyss» weg), Filisur (Prellbock auf der 915), Solothurn (loses Ende an der DKW) und Glion (Depot an der Schiebebühne weg); nur der Vergleich aller Bilder zeigte es. Reste: IDEEN_REVIEW «Erweiterung Neuchâtel».
 
@@ -505,3 +505,9 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 ### 28.12.2026 – Feedback-Seite auf dem Handy: Karte zuerst (Daniel 28.12. 08:26)
 - Nur `feedback/seite.html`: unter 900 px Breite ist die Karte 72 % der Bildschirmhöhe hoch; Seitenstand, Planstand und Prüfzahlen stehen zusammen hinter dem Knopf «Angaben» (orange, wenn der Plan veraltet oder eine Vorschau ist). Am Computer unverändert. Pläne nicht neu gerechnet; die Änderung ist direkt in die veröffentlichte v258 eingesetzt.
 - Nachtrag gleichentags (Daniel 28.12. 08:47, Tastatur verdeckte das Textfeld): Auf dem Handy steht das Eingabefeld oben in der Karte, die Seite rückt dorthin und der Plan so, dass der Pin zwischen Feld und Tastatur sichtbar ist. Falle: ohne `overflow-anchor:none` schiebt der Browser die Seite mit dem Plan mit.
+
+### 31.12.2026 – Absturz des Regionalplans Neuchâtel auf AMD-Rechnern behoben (Auftrag Daniel 31.12. 22:15)
+- Ursache: numpy 2.5.5 (mitgelieferte OpenBLAS) stürzt mit `OPENBLAS_CORETYPE=Haswell` auf AMD EPYC 9V74 und 9V45 in `linalg.lstsq` ab. Unser Code und die Daten sind nicht schuld.
+- Beleg: die 374 Gleichungssysteme des Plans einzeln auf GitHub-Rechnern gerechnet, zwei EPYC 9V45, je 40 Läufe: 2.5.5 stürzt 80 von 80 Mal ab, 2.6.0 nie, Ergebnis bitgleich. Auf Intel und EPYC 7763 lief auch 2.5.5.
+- Behoben: alle Workflows installieren fest `numpy==2.6.0`. Vor einem Wechsel der Fassung den Lauf «seite» auf einem EPYC 9V74/9V45 abwarten (Rechnertyp steht in `ergebnisse/seite/umgebung.txt`).
+- Pläne mit 2.5.5 und 2.6.0 verglichen: Olten und Neuchâtel samt Bahnhofplänen, Anschlüssen und Netzmodellen bytegleich.
