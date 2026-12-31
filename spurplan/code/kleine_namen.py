@@ -9,14 +9,14 @@ netz_lage.py ruft anschreiben() mit dem fertigen Plan auf:
   2. Knotenplan («Killwangen-Spreitenbach · Heitersberglinie Ost · Killwangen West»): nur Bahnhöfe bleiben im Titel, die übrigen
      Betriebspunkte stehen klein an ihrer Weiche.
   3. Betriebspunkte aus atlas, die im Plan noch fehlen, stehen klein an ihrer Weiche, wenn dort Platz ist.
-  4. Anschlussgleise aus spurplan/netz/anschlussgleise.json stehen klein und schwarz an ihrem Gleis.
+  4. Anschlussgleise aus spurplan/netz/anschlussgleise.json stehen klein an ihrem Gleis.
 Der Ort kommt aus der ID-Schicht (osm_ids.py). Es ändert sich nur Text, nie ein Gleis.
 """
 import csv, gzip, json, math, os, re, sys, unicodedata
 import xml.etree.ElementTree as ET
 HERE = os.path.dirname(os.path.abspath(__file__)); NETZ = HERE if os.path.exists(os.path.join(HERE, "betriebspunkte_klein.json")) else os.path.join(os.path.dirname(HERE), "netz")     # Arbeitsordner von region_olten_lauf.py
 GR = 11                       # Schriftgrösse (Halte 12, Bahnhöfe 16)
-GRUEN, SCHWARZ = "#00862f", "#111"
+GRUEN = "#00862f"               # alle kleinen Namen grün wie die Bahnhöfe (Pin b15t, 31.12.2026; vorher Anschlussgleise schwarz)
 WEICHE_M = 300                # so nah muss eine gezeichnete Weiche beim Betriebspunkt liegen
 GLEIS_M = 25                  # und so nah ein gezeichnetes Gleis
 NAH_M = 600                   # ohne Art im Namen («Suhr Migros»): so weit weg vom nächsten angeschriebenen Ort
@@ -31,6 +31,20 @@ def woerter(s):
     s = unicodedata.normalize("NFKD", re.sub(r"\([^)]*\)", "", s).lower()).encode("ascii", "ignore").decode()
     w = re.sub(r"[^a-z0-9]+", " ", s).split()
     return frozenset("st" if x == "saint" else x for x in w if x not in KANTONE and x != "cff" and len(x) > 1)
+
+
+def kurz(n, L, svg=""):
+    """Anzeigename (Pins 749m, x7uu, nsyp, n5c8, 31.12.2026): ohne Art «(Spw)», ohne Bahnkürzel am Schluss («Wöschnau SBB») und ohne
+    Kantonskürzel («Bifang AG», «Schönenwerd SO Ost»), ausser der Name wäre sonst nicht eindeutig
+    oder der Bahnhof steht im Plan selber mit Kürzel («Brugg AG»). None: es bliebe nur der Name eines
+    Halts («Solothurn RM»), dann entfällt er."""
+    n = re.sub(r" \([^)]*\)$", "", n)
+    k = re.sub(r"(?<=\w) (SBB|CFF|RM)$", "", n)
+    k = " ".join(x for i, x in enumerate(k.split()) if not (i and x.isupper() and len(x) == 2 and x.lower() in KANTONE))
+    if k == n or any(f">{m}<" in svg for m in re.findall(r"^.+? [A-Z]{2}(?= |$)", n) if m != n): return n
+    rest = {ART.sub("", x[0]): x[3] for x in L}
+    if k not in rest: return k
+    return None if n.endswith((" SBB", " CFF", " RM")) and rest[k] == "halt" else n
 
 
 def dist(a, b):
@@ -184,7 +198,8 @@ def anschreiben(svg, osm, bp=None):
         if t in lage and dist(lage[t], ohne.get(woerter(t), (0, 0, 0))[1:3]) > 300:               # beschreibender Name: heisst der Ort in atlas anders, gilt atlas (Brugg West → Brugg AG Nord)
             a = min((x for x in L if x[3] == "art"), key=lambda x: dist(x[1:3], lage[t]), default=None)
             if a and dist(a[1:3], lage[t]) < 200 and not any(woerter(a[0]) == woerter(n) for n in lage): print(f"  {t} heisst in atlas {a[0]}"); t = ART.sub("", a[0])
-        if t.startswith("Anschlussgleis "): t = t[15:]; m = [m[0], re.sub(r'fill="[^"]*"', f'fill="{SCHWARZ}"', m[1]), t]      # KMA Davos: wie die übrigen Anschlussgleise
+        t = kurz(t, L, svg) or t
+        if t.startswith("Anschlussgleis "): t = t[15:]      # KMA Davos: wie die übrigen Anschlussgleise
         return "<text" + m[1].replace('font-size="16"', f'font-size="{GR}"').replace('font-weight="700"', 'font-weight="400"') + f">{escape(t, quote=False)}</text>"
     svg = re.sub(r'<text((?=[^>]*font-size="16")(?=[^>]*font-weight="700")[^>]*)>([^<]+)</text>', name_, svg)
     da = {woerter(x) for t in re.findall(r"<text[^>]*>([^<]{3,})</text>", svg) for x in unescape(t).split(" · ")}
@@ -196,7 +211,8 @@ def anschreiben(svg, osm, bp=None):
         if art == "halt" or w in da or w in pflicht or w in halt: continue
         if art == "punkt" and min((dist((a, o), q) for q in orte), default=1e9) < NAH_M: continue
         if art == "feld" and min((dist((a, o), q) for q in orte), default=1e9) < 150: continue     # Däniken Cargo und Däniken RB: derselbe Ort
-        da.add(w); orte.append((a, o)); offen.append((re.sub(r" \([^)]*\)$", "", n), (a, o), False))
+        da.add(w); orte.append((a, o)); z = kurz(n, L, svg)
+        if z: offen.append((z, (a, o), False))
     svg = _halte(svg)
     belegt, weichen, wege = _lesen(svg); neu, fehlt = [], []
     # freie Strecke: dort hat die ID-Schicht keine Weichen, nur Gleise. Der Ort ist die Mitte des Spurwechsels oder Nebengleises.
@@ -232,7 +248,7 @@ def anschreiben(svg, osm, bp=None):
         lg = max(ls, key=lambda q: math.dist(q[0], q[-1])); m = ((lg[0][0] + lg[-1][0]) / 2, (lg[0][1] + lg[-1][1]) / 2)
         fremd = STRtree([LineString(q) for w, l in wege.items() if w not in g["ways"] for q in l if len(q) > 1])                    # der Name steht auf der Seite seiner Gleise
         orte = [m, lg[-1], lg[0]] + sorted((p for q in ls for p in (q[0], q[-1])), key=lambda p: math.dist(p, m))
-        if not any(setzen(g["name"], p, SCHWARZ, PLATZ, fremd) for p in orte): fehlt.append(g["name"])
+        if not any(setzen(g["name"], p, GRUEN, PLATZ, fremd) for p in orte): fehlt.append(g["name"])
     print(f"Kleine Namen (REGELN 4.17): {klein_n} umgestellt, {len(neu)} neu" + (f", kein Platz: {', '.join(fehlt)}" if fehlt else ""))
     return svg.replace("</svg>", "".join(neu) + "</svg>")
 
