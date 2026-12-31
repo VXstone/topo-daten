@@ -1,0 +1,18 @@
+name: probe_absturz
+on: { push: { branches: [claude/project-thread-5q72jy], paths: ["probe_absturz/**", ".github/workflows/probe_absturz.yml"] } }
+env: { OPENBLAS_NUM_THREADS: "1", OMP_NUM_THREADS: "1" }
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy: { fail-fast: false, matrix: { n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: |
+          echo "CPU $(lscpu | grep 'Model name')"
+          for v in 2.5.5 2.6.0; do pip install -q numpy==$v scipy; for c in Haswell Zen ""; do for a in numpy gelsd gelsy qr; do
+            if [ -n "$c" ]; then export OPENBLAS_CORETYPE=$c; else unset OPENBLAS_CORETYPE; fi
+            r=$(python3 probe_absturz/probe.py $a 2>&1); s=$?; echo "ERG numpy=$v kern=${c:-auto} $a rc=$s $(echo "$r" | grep -E '^ok|Fatal|line .* in' | head -2 | tr '\n' ' ')"
+          done; done; done
