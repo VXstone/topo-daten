@@ -254,8 +254,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - -4688.0/-1500.1: zwei Gleise 25 px aufeinander
   - -4707.2/-1466.8: zwei Gleise 22 px aufeinander
   - -4528.0/-1898.0: zwei Gleise 42 px aufeinander
+  - -5211.7/-545.7: zwei Gleise 34 px aufeinander
   - -5247.2/-524.4: zwei Gleise 13 px aufeinander
-  - -5211.7/-545.8: zwei Gleise 34 px aufeinander
   - 642.9/2287.2: zwei Gleise 34 px aufeinander
   - 1271.6/2921.3: zwei Gleise 20 px aufeinander
   - 1112.2/2941.4: zwei Gleise 15 px aufeinander
