@@ -1355,6 +1355,29 @@ def passenger(t):
     if t.get("service"): return False
     return True
 
+# OSM-Haltepunkte (railway=stop) mit Gleisnummer: {Nummer: Ways}. REGELN 1.21 (1.1.2027, Pins n4s1, akpj): sie sagen, an welchem Gleis der Zug hält
+_HALT_NR = collections.defaultdict(set)
+for w in ways.values():
+    for n in w["nodes"]:
+        _t = ntag.get(n, {})
+        if _t.get("railway") == "stop" and (_t.get("local_ref") or _t.get("ref")): _HALT_NR[_t.get("local_ref") or _t["ref"]].add(w["id"])
+def _nur_stumpen(r_):           # alle Nebengleis-Ways mit dieser Nummer bilden ein Stumpengleis: ein Ende frei, nur ein Anschluss
+    ws_ = [w for w in ways.values() if w["tags"].get("railway:track_ref") == r_ and w["tags"].get("service") == "siding"]
+    kn_ = collections.Counter(n for w in ws_ for n in w["nodes"])
+    return any(use[n] == 1 for n in kn_) and sum(use[n] > c_ for n, c_ in kn_.items()) == 1
+def _halt_anderswo(sg):
+    """Stumpengleis mit Gleisnummer, der Haltepunkt dieser Nummer liegt aber auf dem Streckengleis daneben (Cinuos-chel-Brail Gl. 1)"""
+    r_ = sg["tags"].get("railway:track_ref"); h_ = _HALT_NR.get(r_, ())
+    return (sg["tags"].get("service") == "siding" and bool(h_) and _nur_stumpen(r_)
+            and all(not ways[w_]["tags"].get("service") and ways[w_]["tags"].get("railway:track_ref") != r_ for w_ in h_))
+def _stumpen_am_gleis(sg):
+    """Stumpen, der an einer Weiche vom Gleis derselben Nummer abzweigt (Reichenau-Tamins Gl. 4, 27 m, Pin yvjc): Nebengleis, dünn"""
+    for e_ in (0, -1):
+        n_ = sg["nodes"][e_]
+        if use[sg["nodes"][-1 - e_]] == 1 and any(w["id"] != sg["way"] and w["tags"].get("railway:track_ref") == sg["tags"]["railway:track_ref"]
+                                                  and n_ in w["nodes"][1:-1] for w in ways.values()): return True
+    return False
+
 segs = []
 for w in ways.values():
     ns = w["nodes"]; cur = [ns[0]]
@@ -1876,7 +1899,7 @@ for i, sg in enumerate(segs):
     sg["pax"] = passenger(sg["tags"]) or sg["tags"].get("railway:track_ref") in OVR.get("pax", []) or sg["way"] in OVR.get("pax_ways", [])
     # Perrongleis trotz service-Tag (29.10.2026, Klosters Platz Gl. 2 = service=siding am Perron «2;3»): die Gleisnummer
     # steht in der ref eines Perrons, der bis 15 m neben dem Gleis liegt
-    if not sg["pax"] and RU.get("r_perron_ref", True) and sg["tags"].get("railway:track_ref"):
+    if not sg["pax"] and RU.get("r_perron_ref", True) and sg["tags"].get("railway:track_ref") and not _halt_anderswo(sg) and not _stumpen_am_gleis(sg):
         _tr = sg["tags"]["railway:track_ref"]
         _pts = np.array([P[n] for n in sg["nodes"]], dtype=float)
         for _pl in PLAT:
@@ -2087,6 +2110,7 @@ for _q, _r in _p1:
 # Perron mit genau einer Nummer, daneben ein Gleis ohne railway:track_ref (29.10.2026, Susch: Gl. 2 = service=yard ohne
 # Nummer am Perron «2»): das nächste Gleis ohne Nummer bis 12 m bekommt die Nummer und ist Perrongleis. Gibt es im Plan
 # schon ein Gleis mit dieser Nummer, bleibt alles, wie es ist. cfg «perron_nummer»: false schaltet ab.
+_HALT21 = []              # (Way am Haltepunkt, Nummer, Way, der sie bisher trug)
 if CFG.get("perron_nummer", True):
     _hat = {sg["ref"] for sg in segs if sg["ref"]}
     for _pl in PLAT:
@@ -2101,6 +2125,11 @@ if CFG.get("perron_nummer", True):
             _pts = np.array([P[n] for n in sg["nodes"]], dtype=float)
             _d = min(_seg_dist(q, _pts) for q in _pp_)
             if _d < 12: _kand.append((_d, sg["way"]))
+        # OSM-Haltepunkt mit dieser Nummer auf einem Nebengleis am Perron: dort hält der Zug (Saas Gl. 1, Pin akpj; Lavin, Zernez, 1.1.2027).
+        # Wirkt wie _neu21 erst beim Zeichnen (Dicke, Nummer), die Ebenen bleiben (Untervaz-Trimmis Gl. 5)
+        _kh = [sg["way"] for sg in segs if not sg["ref"] and sg["tags"].get("service") == "siding" and sg["way"] not in OVR.get("kein_pax", []) and sg["way"] in _HALT_NR.get(_rs[0], ())
+               and min(_seg_dist(q, np.array([P[n] for n in sg["nodes"]], dtype=float)) for q in _pp_) < 12]
+        if _kh: _HALT21.append((_kh[0], _rs[0], min(_kand)[1] if _kand else None))
         if not _kand: continue
         _w = min(_kand)[1]
         for sg in segs:
@@ -2191,6 +2220,8 @@ _f21 = lambda sg: (sg["pax"] or (sg["tags"].get("service") in (None, "siding", "
 _an21 = collections.defaultdict(list)
 for sg in segs: _an21[sg["nodes"][0]].append(sg); _an21[sg["nodes"][-1]].append(sg)
 _neu21 = {}
+_h21 = [(sg, nr_, sg["pax"]) for w_, nr_, _ in _HALT21 for sg in segs if sg["way"] == w_]
+for sg, nr_, _ in _h21: sg["pax"], sg["ref"] = True, nr_
 for sg in segs:
     # Streckengleis (ohne service), das an einer Weiche nur dünn weitergeht: ebenso (Pins fuyq Sagliains 910, nycu Zweisimmen Gl. 805)
     if not (sg["pax"] and (sg["tags"].get("service") == "siding" and sg["ref"] or not sg["tags"].get("service"))): continue
@@ -2207,6 +2238,7 @@ for sg in segs:
             if n_ in ges_: continue
             ges_.add(n_)
             if weg_ and any(x["pax"] and x is not sg and (SD[x["nodes"][0] if x["nodes"][-1] == n_ else x["nodes"][-1]][0] - SD[n_][0]) * r_ > 0
+                            or x["pax"] and x is not sg and x["cut0" if x["nodes"][0] == n_ else "cut1"]      # Weiche am Planrand, das Streckengleis läuft draussen weiter (Saas Ost)
                             for x in _an21[n_] if x["nodes"][0] in SD and x["nodes"][-1] in SD):
                 for x in weg_: _neu21[id(x)] = x
                 if ARGS.dbg: print("PERRONGLEIS DICK", sg["ref"], [x["way"] for x in weg_])
@@ -2215,6 +2247,8 @@ for sg in segs:
                 m_ = x["nodes"][0] if x["nodes"][-1] == n_ else x["nodes"][-1]
                 if x["pax"] or not _f21(x) or m_ not in SD or (SD[m_][0] - SD[n_][0]) * r_ <= 0: continue
                 z_ += 1; heapq.heappush(hq_, (L_ + x["s1"] - x["s0"], z_, m_, weg_ + (x,)))
+for sg, nr_, p_ in _h21:
+    sg["pax"], sg["ref"] = p_, None; _neu21[id(sg)] = sg
 # Kurzes gerades Mittelstück einer Verbindung (beidseitig nur Verbindungsstücke, keine Abzweige)
 _inc = collections.defaultdict(list)
 for sg in segs:
@@ -5400,6 +5434,10 @@ MS_BRAUN = "#9a5b1e"
 SCHMAL_ALLE = bool(segs) and all(x.get("schmal") for x in segs)
 SCHMAL_GEMISCHT = any(x.get("schmal") for x in segs) and not SCHMAL_ALLE
 if SCHMAL_ALLE: CFG["green"] = CFG["black"] = MS_BRAUN        # reiner Schmalspurbahnhof: alles braun (dick = Hauptgleis, dünn = Nebengleis)
+# REGELN 1.22 (Pins lu51, 4lyt, y32x, 1.1.2027): hat ein Plan nur Meterspur- und Dreischienengleise (Chur – Ems, Felsberg), sind
+# Perrons, Nummern, Prellböcke und Pfeile braun; nur das Dreischienengleis selbst bleibt zweifarbig
+_mit_meter = lambda x: bool(x.get("schmal")) or "1000" in str(x["tags"].get("spur", "")) + str(x["tags"].get("gauge", ""))
+NUR_METER = SCHMAL_GEMISCHT and all(_mit_meter(x) for x in segs)
 green, black = CFG["green"], CFG["black"]
 # Regel 29: zweigen zwei Gleise derselben Richtung seitlich ab (Doppelspur, z. B. 451 in Aarburg), dürfen die
 # Abgänge nicht auf einer Linie liegen: der äussere Abgang wird stromaufwärts gelegt, so dass der innere
@@ -5523,6 +5561,10 @@ if not _HAND_KN:
                 xs_over[w_] = xs_over[m_] = _i14(xn_); xs_over[p_] = _i14(xn_ + r_ * _L14)
                 print(f"REGELN 1.14 Stumpen {st_['way']}: Weiche {w_} zum Fuss der Schräge ({xw:.0f} -> {xn_:.0f})")
 for x in _neu21.values(): x["pax"] = True      # REGELN 1.21: Anbindung der Perrongleise dick
+for w_, nr_, alt_ in _HALT21:                  # REGELN 1.20/1.21: Nummer am Gleis des Haltepunkts
+    for x in segs:
+        if x["way"] == alt_ and x["ref"] == nr_ and not x["tags"].get("railway:track_ref"): x["ref"] = None
+        if x["way"] == w_: x["ref"] = nr_
 for x in segs:                                 # REGELN 1.24: nur Dicke
     if x["way"] in _dick24: x["pax"] = True
     elif x["way"] in _duenn24 and id(x) not in _neu21: x["pax"] = False
@@ -9123,7 +9165,7 @@ for e in ([] if OVR.get("platforms") is not None else PLAT):
         # Montreux: MOB-Perrons waren grün wie die Normalspur)
         _nb_l = {r_[1] for r_ in (up[:1] + dn[-1:])}
         _sch = [x.get("schmal") for c in C if c["lane"] in _nb_l and c["s0"] <= sm_ <= c["s1"] for x in c["segs"]]
-        _pc = MS_BRAUN if _sch and all(_sch) else green
+        _pc = MS_BRAUN if NUR_METER or (_sch and all(_sch)) else green
         out.append(f'<rect x="{x0_:.1f}" y="{yb - 4:.1f}" width="{x1_ - x0_:.1f}" height="8" rx="1.5" fill="{_pc}"/>')
 out.extend(SCHIEBE_SVG)
 # Perron frei (3.11.2026, MOB: Perron länger als das gerade Stück seines Gleises deckte Weichenbögen und Gleise ab,
@@ -9331,7 +9373,7 @@ for (_y, _xw), (_dr, _e, _n, _k, _gf) in R38_WEITER.items():
 for d_ in dots:
     if any(abs(d_[0] - x_) < 1 and abs(d_[1] - y_) < 1 for x_, y_ in SCHIEBE_RAND): continue      # Rand der Schiebebühne
     x, y, pax = d_[:3]; _ms = len(d_) > 3 and d_[3]
-    out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{4.5 if pax else 3.2}" fill="{MS_BRAUN if _ms else (green if pax else black)}"/>')
+    out.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{4.5 if pax else 3.2}" fill="{MS_BRAUN if _ms or NUR_METER else (green if pax else black)}"/>')
 # REGELN 1.21 (T-SZU1, Entscheid Daniel 18.11.2026, 717 Giesshübel – Wiedikon): ein Gleis nur für Güterverkehr
 # (railway:traffic_mode=freight) ist schwarz, sein Abgang mit schwarzem Pfeil und schwarzer Beschriftung. Nur die Farbe:
 # Lage, Ebenen und Abgänge bleiben wie beim Streckengleis (pax), sonst verlöre z. B. Solothurn 415 seinen Streckenabgang.
@@ -9357,6 +9399,7 @@ def _pfeil_attr(x, y, a):
 # Pfeile an Meterspur braun (6.11.2026, D. Eckenstein): im reinen Schmalspurbahnhof ist «black» schon braun; im gemischten
 # Bahnhof (Montreux, Zweisimmen) bekommt jeder Pfeil die Farbe der Spur, deren Gleis seiner Wurzel am nächsten liegt.
 def _pfeil_farbe(x, y, a):
+    if NUR_METER: return MS_BRAUN
     if not SCHMAL_GEMISCHT or _ks is None: return black
     q_ = [(x - 6 * math.cos(a), y - 6 * math.sin(a))]
     ds_, _ = _ks.query(q_)
@@ -9435,7 +9478,7 @@ def _nr_ohne_perron(r_):
                for L_ in (np.array([P[n] for n in sg["nodes"]], dtype=float) for sg in sg_))
 def _nr_farbe(r_, l_):       # REGELN 1.22 (Pin es9y, 25.12.2026): im gemischten Bahnhof Nummer in der Farbe ihres Gleises
     sg_ = [sg for c in C if c["lane"] == l_ for sg in c["segs"] if sg["pax"] and (sg["ref"] == r_ or r_ == "?")]
-    return MS_BRAUN if SCHMAL_GEMISCHT and sg_ and all(sg.get("schmal") for sg in sg_) else green
+    return MS_BRAUN if NUR_METER or (SCHMAL_GEMISCHT and sg_ and all(sg.get("schmal") for sg in sg_)) else green
 def _nr_am_balken(l_, a_, b_, *_):      # im Plan liegt ein Perronbalken am Gleis (auch aus SBB-Daten oder vom Nachbarhalt: Zofingen 11, Zürich HB SZU 21/22)
     return any(6 <= abs(p_[2] - Y(l_)) <= CFG["lane_px"] + 1 and p_[1] > X(u_) and p_[0] < X(v_) for p_ in PERRON_PX
                for u_, v_ in [(a_, b_)] + [(c["s0"], c["s1"]) for c in C if c["lane"] == l_ and c["s0"] <= b_ + 1 and c["s1"] >= a_ - 1])
@@ -9559,6 +9602,7 @@ for sg in segs:
                         _xs = _hl
             D_ID.append(({"data-w": int(sg["way"])}, f"M{_xs:.1f},{y:.1f}H{x:.1f}"))
             out.append(f'<path d="M{_xs:.1f},{y:.1f}H{x:.1f}" stroke="{_c}" stroke-width="{_w}" fill="none"/>')   # Abgang bis an den Rand
+            if sg["id"] in _drei: out.append(f'<path d="M{_xs:.1f},{y:.1f}H{x:.1f}" stroke="{MS_BRAUN}" stroke-width="{_w}" stroke-dasharray="{"7 7" if _w > 2 else "4 4"}" fill="none"/>')     # REGELN 1.22 (Pin lu51)
             PORTS.append(dict(kind="edge", x=x, y=y, dx=1 if end else -1, dy=0, ref=exit_ref(sg), town=exit_town(sg, n),
                               bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"], **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
             EXITS.append((x + (12 if end else -12), y + 6, exit_ref(sg), "start" if end else "end", exit_town(sg, n)))

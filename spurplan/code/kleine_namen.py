@@ -122,17 +122,17 @@ def _lesen(svg):
     return belegt, weichen, wege
 
 
-def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None):
+def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None, gr=GR):
     """Nächste freie Stelle für den Namen beim Punkt p: (Abstand, x, y, Anker, Fläche) oder None. y ist die Grundlinie.
     fremd: Gleise, die zwischen Punkt und Name nicht liegen dürfen."""
     from shapely.geometry import LineString, Point, box
     from shapely.ops import nearest_points
-    b, bester = 0.58 * GR * len(name), None
+    b, bester = (0.58 if gr == GR else 0.62) * gr * len(name), None
     for dy in range(-weit, weit + 1, 3):
         for dx in range(-weit, weit + 1, 3):
             for anker, x0 in (("start", p[0] + dx), ("middle", p[0] + dx - b / 2), ("end", p[0] + dx - b)):
-                y = p[1] + dy + 0.36 * GR
-                k = (x0 - 3, y - 0.78 * GR - 2, x0 + b + 3, y + 0.22 * GR + 2)
+                y = p[1] + dy + 0.36 * gr
+                k = (x0 - 3, y - 0.78 * gr - 2, x0 + b + 3, y + 0.22 * gr + 2)
                 d = math.hypot(max(k[0] - p[0], 0, p[0] - k[2]), max(k[1] - p[1], 0, p[1] - k[3])) + 0.05 * abs(x0 + b / 2 - p[0])
                 if d > weit or (bester and d >= bester[0]): continue
                 f = box(*k)
@@ -165,6 +165,52 @@ def _halte(svg):
     svg = HALT.sub(gross, svg)
     if eng: print(f"  Halte ohne freie Stelle: {', '.join(eng)}")
     return svg
+
+
+def _knotenhalte(svg, osm, bp, L):
+    """Halt in einem Knotenplan mit eigenem Perron weit weg vom Titel («Landquart · Ried», Pin eym5, 1.1.2027): der Name steht beim
+    Perron, gleich gross wie ein Bahnhof. Ohne freie Stelle oder Perron bleibt er im Titel."""
+    from shapely.strtree import STRtree
+    from html import escape, unescape
+    ort = {x[0]: x[1:3] for x in L if x[3] == "halt"}
+    for v in (bp or {}).values():
+        for n in v.get("mitglieder", [])[1:] if v.get("titel") else []:
+            if n not in ort: continue
+            belegt, _, wege = _lesen(svg); q = ort[n]
+            kurzname = next((t for t in v["titel"].split(" · ")[1:] if n.endswith(t)), None)
+            t_ = kurzname and re.search(r'<text x="([-\d.]+)" y="([-\d.]+)"([^>]*)>([^<]* · %s(?: · [^<]*)?)</text>' % re.escape(escape(kurzname, quote=False)), svg)
+            if not t_ or not t_[4].startswith(escape(v["name"], quote=False)): continue
+            nah = [(min((dist(q, (g["lat"], g["lon"])), i) for i, g in enumerate(e["geometry"])), e) for e in osm if e["type"] == "way" and e["id"] in wege and len(e.get("geometry") or []) > 1]
+            if not nah: continue
+            (d, i), e = min(nah, key=lambda x: x[0])
+            if d > 120: continue
+            # Stelle im Plan: gleicher Anteil am Way wie in OSM (Richtung unbekannt: beide), dann der nächste Perronbalken
+            g = [(a["lat"], a["lon"]) for a in e["geometry"]]; lg = [0.0]
+            for a, b in zip(g, g[1:]): lg.append(lg[-1] + dist(a, b))
+            f = lg[i] / (lg[-1] or 1); li = max(wege[e["id"]], key=lambda l: math.dist(l[0], l[-1]))
+            pk = [(li[0][0] + (li[-1][0] - li[0][0]) * u, li[0][1] + (li[-1][1] - li[0][1]) * u) for u in (f, 1 - f)]
+            pe = [(min(math.dist(p, m) for p in pk), m) for m in _perrons(svg)]
+            if not pe: continue
+            d, m = min(pe)
+            if d > 150 or math.dist(m, (float(t_[1]), float(t_[2]))) < 150: continue
+            z = _platz(m, n, STRtree(belegt), belegt, PLATZ, None, 16)
+            if not z: continue
+            titel = escape(" · ".join(x for x in unescape(t_[4]).split(" · ") if x != kurzname), quote=False)
+            svg = svg.replace(t_[0], f'<text x="{t_[1]}" y="{t_[2]}"{t_[3]}>{titel}</text>'
+                              f'<text x="{z[1]:.1f}" y="{z[2]:.1f}" font-size="16" font-weight="700" text-anchor="{z[3]}" fill="{GRUEN}">{escape(n, quote=False)}</text>')
+            print(f"  Halt {n}: Name beim Perron statt im Titel")
+    return svg
+
+
+def _perrons(svg):
+    """Mitten der Perronbalken in Plankoordinaten."""
+    aus = []
+    def gehe(e, M):
+        g = e.attrib.get; M = _mal(M, _matrix(g("transform"))) if g("transform") else M
+        if e.tag.endswith("rect") and g("height") == "8" and g("rx") == "1.5":
+            x, y = float(g("x")) + float(g("width")) / 2, float(g("y")) + 4; aus.append((M[0] * x + M[2] * y + M[4], M[1] * x + M[3] * y + M[5]))
+        for k in e: gehe(k, M)
+    gehe(ET.fromstring(svg), (1, 0, 0, 1, 0, 0)); return aus
 
 
 def anschreiben(svg, osm, bp=None):
@@ -213,7 +259,7 @@ def anschreiben(svg, osm, bp=None):
         if art == "feld" and min((dist((a, o), q) for q in orte), default=1e9) < 150: continue     # Däniken Cargo und Däniken RB: derselbe Ort
         da.add(w); orte.append((a, o)); z = kurz(n, L, svg)
         if z: offen.append((z, (a, o), False))
-    svg = _halte(svg)
+    svg = _knotenhalte(_halte(svg), osm, bp, L)
     belegt, weichen, wege = _lesen(svg); neu, fehlt = [], []
     # freie Strecke: dort hat die ID-Schicht keine Weichen, nur Gleise. Der Ort ist die Mitte des Spurwechsels oder Nebengleises.
     sw = {e["id"] for e in osm if e["type"] == "node" and (e.get("tags") or {}).get("railway") == "switch"}

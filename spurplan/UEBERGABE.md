@@ -516,3 +516,11 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - REGELN 4.17: Kürzel in kleinen Namen nur wo nötig (Bifang, Schönenwerd Ost, Wöschnau; «Solothurn RM» entfällt), Anschlussgleise grün wie die übrigen Namen. Pins 749m, x7uu, nsyp, n5c8, b15t.
 - REGELN 1.20: Brügg Gl. 2/3 und Grenchen Süd Gl. 2 in `netz/osm_luecken.json`. Pins i1c5, tb6d, jurj. Grenchen Süd Gl. 3 fehlt noch: das Gleis ist als Nebengleis gezeichnet (Zeichnung, nicht nur Text).
 - REGELN 1.21: Solothurn 415 schwarz und dünn, «Anschlussgleis» statt «Lyss». Pin erj6. Im Bahnhofplan Solothurn steht noch «Lyss».
+
+### 1.1.2027 – Kleine Pins RhB, Farbe, Nummern, Namen (Branch claude/project-thread-tztxck, noch nicht auf der Seite)
+- REGELN 1.22: Perrons, Nummern, Prellböcke und Pfeile braun in Plänen ohne reine Normalspur; Dreischienengleis bis zum Planrand gestrichelt. Pins lu51, y32x, 4lyt (nur Farbe; die Gleisnummer 1 in Chur steht noch auf der Weiche).
+- REGELN 1.21: Stumpengleise dünn in Cinuos-chel-Brail (Gl. 1) und Reichenau-Tamins. Pins n4s1, yvjc.
+- REGELN 1.20: Gleisnummer am Gleis des OSM-Haltepunkts. Pin akpj (Saas), dazu Lavin, Zernez, Untervaz-Trimmis.
+- REGELN 4.17: Landquart Ried, Chur West und Birr (Region Killwangen) beim Perron statt im Titel. Pin eym5.
+- Region Vereina mit gleicher Lage wie auf dem Branch ergebnisse neu gezeichnet: Topologie-, Achsen- und Streckenprüfung ohne neue Befunde.
+- Gegenprobe: alle Bahnhofpläne der Regionen Killwangen, MOB, SZU, Olten und Neuchâtel sowie Basel, Bern, Konolfingen, Neuchâtel, Vauseyon und Solothurn bytegleich. Der Regionalplan Olten selbst ist lokal nicht neu gezeichnet.
