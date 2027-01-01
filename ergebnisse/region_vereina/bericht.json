@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2027-01-01 15:11 UTC",
- "code_commit": "ea67ead4513dd9b13f6844049cd5e3f4359ccae3",
+ "erzeugt": "2027-01-01 18:30 UTC",
+ "code_commit": "72f8dcaba6956fc7cb2728b25a4fa68517639347",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -51,10 +51,10 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_frauenkirch": {
-   "name": "Davos Frauenkirch",
+  "davos_glaris": {
+   "name": "Davos Glaris",
    "ok": true,
-   "befunde": "Befunde: {'A': 1}",
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "la_punt_chamues_ch": {
@@ -63,10 +63,10 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_glaris": {
-   "name": "Davos Glaris",
+  "davos_frauenkirch": {
+   "name": "Davos Frauenkirch",
    "ok": true,
-   "befunde": "Befunde: {}",
+   "befunde": "Befunde: {'A': 1}",
    "optionen": []
   },
   "s_chanf": {
@@ -171,14 +171,14 @@
     "--hauptgleise"
    ]
   },
-  "cazis": {
-   "name": "Cazis",
+  "rhazuns": {
+   "name": "Rhäzüns",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "rhazuns": {
-   "name": "Rhäzüns",
+  "cazis": {
+   "name": "Cazis",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -363,14 +363,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "kublis_ariesch": {
-   "name": "Küblis Ariesch",
+  "schiers_schlangenboden": {
+   "name": "Schiers Schlangenboden",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "schiers_schlangenboden": {
-   "name": "Schiers Schlangenboden",
+  "kublis_ariesch": {
+   "name": "Küblis Ariesch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -387,14 +387,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sagliains_nord": {
-   "name": "Sagliains Nord",
+  "vereina_sud": {
+   "name": "Vereina Süd",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vereina_sud": {
-   "name": "Vereina Süd",
+  "sagliains_nord": {
+   "name": "Sagliains Nord",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -411,14 +411,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "trimmis_abzw": {
-   "name": "Trimmis (Abzw)",
+  "sils_im_domleschg": {
+   "name": "Sils im Domleschg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sils_im_domleschg": {
-   "name": "Sils im Domleschg",
+  "trimmis_abzw": {
+   "name": "Trimmis (Abzw)",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -435,14 +435,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "carolina": {
-   "name": "Carolina",
+  "buel": {
+   "name": "Büel",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "buel": {
-   "name": "Büel",
+  "carolina": {
+   "name": "Carolina",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -459,14 +459,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zizers_altloser": {
-   "name": "Zizers Altlöser",
+  "muot": {
+   "name": "Muot",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "muot": {
-   "name": "Muot",
+  "zizers_altloser": {
+   "name": "Zizers Altlöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -483,14 +483,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "capals": {
-   "name": "Capäls",
+  "fuchsenwinkel": {
+   "name": "Fuchsenwinkel",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "fuchsenwinkel": {
-   "name": "Fuchsenwinkel",
+  "capals": {
+   "name": "Capäls",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -505,8 +505,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 747,
-  "ergebnis": 459,
+  "ausgang": 739,
+  "ergebnis": 473,
   "drehung": {
    "Filisur": 15,
    "Sagliains": -45,
@@ -521,7 +521,7 @@
  "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [501830134, 507656826, 2235704110, 2235704150, 2235704331, 2235704397, 2242681363, 2242681394, 2242709045, 2282865870, 2282865928, 2298902295, 2517671309, 2517671342, 9177571114, 11261353107]\nTopologie-Register region_vereina: 291 Weichen, Orte {'plan': 289, 'strecke': 2}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 26,
-  "ecken": 6
+  "ecken": 7
  },
  "regeln": {
   "G1?": 6,
@@ -535,7 +535,7 @@
  },
  "planrand": 2,
  "lage": {
-  "L2": 2,
+  "L2": 3,
   "L3a": 10,
   "L3": 1
  },
@@ -554,13 +554,13 @@
   "regel_G6": 2,
   "regel_G8": 1,
   "ruhe_treppen": 26,
-  "ruhe_ecken": 6,
+  "ruhe_ecken": 7,
   "planrand": 2,
-  "lage_L2": 2,
+  "lage_L2": 3,
   "lage_L3a": 10,
   "lage_L3": 1
  },
- "unruhe": 1013,
+ "unruhe": 1027,
  "unruhe_teile": {
   "topo_T6": 100,
   "verk_V2": 50,
@@ -574,9 +574,9 @@
   "regel_G6": 6,
   "regel_G8": 3,
   "ruhe_treppen": 208,
-  "ruhe_ecken": 24,
+  "ruhe_ecken": 28,
   "planrand": 10,
-  "lage_L2": 20,
+  "lage_L2": 30,
   "lage_L3": 20
  },
  "vergleich": {
@@ -585,7 +585,7 @@
    "perron_P1": 2,
    "planrand": 2,
    "regel_G2": 19,
-   "ruhe_ecken": 6,
+   "ruhe_ecken": 7,
    "ruhe_treppen": 20,
    "topo_T6": 2,
    "verk_S1": 3,
@@ -599,10 +599,10 @@
    "regel_G1?": 6,
    "regel_G4": 1,
    "regel_G6": 2,
-   "lage_L2": 2,
+   "lage_L2": 3,
    "lage_L3a": 10
   },
-  "unruhe": 1013,
-  "unruhe_basis": 121
+  "unruhe": 1027,
+  "unruhe_basis": 131
  }
 }

@@ -1,7 +1,7 @@
 {
  "region": "killwangen",
- "erzeugt": "2027-01-01 15:00 UTC",
- "code_commit": "ea67ead4513dd9b13f6844049cd5e3f4359ccae3",
+ "erzeugt": "2027-01-01 18:18 UTC",
+ "code_commit": "72f8dcaba6956fc7cb2728b25a4fa68517639347",
  "bahnhoefe": {
   "otelfingen": {
    "name": "Otelfingen",
@@ -33,12 +33,6 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "magenwil": {
-   "name": "Mägenwil",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "brugg": {
    "name": "Brugg",
    "ok": true,
@@ -46,6 +40,12 @@
    "optionen": [
     "--hauptgleise"
    ]
+  },
+  "magenwil": {
+   "name": "Mägenwil",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
   },
   "killwangen_spreitenbach": {
    "name": "Killwangen-Spreitenbach",
@@ -59,10 +59,10 @@
    "befunde": "Befunde: {'D': 1}",
    "optionen": []
   },
-  "turgi": {
-   "name": "Turgi",
+  "wildegg": {
+   "name": "Wildegg",
    "ok": true,
-   "befunde": "Befunde: {}",
+   "befunde": "Befunde: {'B': 2, 'F': 1}",
    "optionen": []
   },
   "wettingen": {
@@ -71,10 +71,10 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "wildegg": {
-   "name": "Wildegg",
+  "turgi": {
+   "name": "Turgi",
    "ok": true,
-   "befunde": "Befunde: {'B': 2, 'F': 1}",
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "hendschiken": {
@@ -83,14 +83,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "brunegg": {
-   "name": "Brunegg",
+  "langacher": {
+   "name": "Langacher",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "langacher": {
-   "name": "Langacher",
+  "brunegg": {
+   "name": "Brunegg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -139,16 +139,16 @@
   }
  },
  "verkettung": {
-  "V1": 2,
-  "V2": 2,
+  "V1": 1,
+  "V2": 1,
   "V3": 1,
   "S1": 1,
   "S2": 2,
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 502,
-  "ergebnis": 308,
+  "ausgang": 556,
+  "ergebnis": 317,
   "drehung": {
    "Würenlos": -30,
    "Wettingen": 15,
@@ -165,8 +165,8 @@
  },
  "regeln": {
   "G1?": 1,
-  "G2": 14,
-  "G6": 1
+  "G2": 17,
+  "G6": 2
  },
  "planrand": 4,
  "lage": {
@@ -175,15 +175,15 @@
   "L3": 4
  },
  "kennzahlen": {
-  "verk_V1": 2,
-  "verk_V2": 2,
+  "verk_V1": 1,
+  "verk_V2": 1,
   "verk_V3": 1,
   "verk_S1": 1,
   "verk_S2": 2,
   "verk_S3": 0,
   "regel_G1?": 1,
-  "regel_G2": 14,
-  "regel_G6": 1,
+  "regel_G2": 17,
+  "regel_G6": 2,
   "ruhe_treppen": 13,
   "ruhe_ecken": 5,
   "planrand": 4,
@@ -191,16 +191,16 @@
   "lage_L3a": 2,
   "lage_L3": 4
  },
- "unruhe": 666,
+ "unruhe": 575,
  "unruhe_teile": {
-  "verk_V1": 100,
-  "verk_V2": 100,
+  "verk_V1": 50,
+  "verk_V2": 50,
   "verk_V3": 50,
   "verk_S1": 50,
   "verk_S2": 100,
   "regel_G1?": 1,
-  "regel_G2": 28,
-  "regel_G6": 3,
+  "regel_G2": 34,
+  "regel_G6": 6,
   "ruhe_treppen": 104,
   "ruhe_ecken": 20,
   "planrand": 20,
