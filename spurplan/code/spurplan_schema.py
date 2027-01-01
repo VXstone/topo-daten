@@ -9587,7 +9587,7 @@ for sg in segs:
                 D_ID[:] = [r_ for r_ in D_ID if not re.fullmatch(_st14.replace('(?=[\\s\"])', ""), r_[1])]
                 PFEILE.remove(_q)
             _c, _w = (green, 3.6) if sg["pax"] and sg["id"] not in GUETER else (black, 1.6)
-            if sg.get("schmal"): _c = MS_BRAUN
+            if sg.get("schmal") or NUR_METER: _c = MS_BRAUN      # Randstück des Dreischienengleises braun wie die Strecke dahinter (Felsberg, Pin lu51)
             _xs = x - (1 if end else -1) * 22
             if sg["way"] in ZEICHNEN_PORT_AB and (ZEICHNEN_PORT_AB[sg["way"]][0] - _xs) * (1 if end else -1) > 0:
                 _xs = ZEICHNEN_PORT_AB[sg["way"]][0]     # neu gezeichneter Abgang: Randstück nicht vor den Linienanfang (Chambrelien 224, grüner Stummel)
@@ -9602,7 +9602,6 @@ for sg in segs:
                         _xs = _hl
             D_ID.append(({"data-w": int(sg["way"])}, f"M{_xs:.1f},{y:.1f}H{x:.1f}"))
             out.append(f'<path d="M{_xs:.1f},{y:.1f}H{x:.1f}" stroke="{_c}" stroke-width="{_w}" fill="none"/>')   # Abgang bis an den Rand
-            if sg["id"] in _drei: out.append(f'<path d="M{_xs:.1f},{y:.1f}H{x:.1f}" stroke="{MS_BRAUN}" stroke-width="{_w}" stroke-dasharray="{"7 7" if _w > 2 else "4 4"}" fill="none"/>')     # REGELN 1.22 (Pin lu51)
             PORTS.append(dict(kind="edge", x=x, y=y, dx=1 if end else -1, dy=0, ref=exit_ref(sg), town=exit_town(sg, n),
                               bearing=port_bearing(sg, n), lat=LL[n][0], lon=LL[n][1], pax=sg["pax"], **({"gueter": True} if sg["id"] in GUETER else {}), way=sg["way"], **{k_: v_ for k_, v_ in _herkunft(sg, n).items() if k_ != "way"}))
             EXITS.append((x + (12 if end else -12), y + 6, exit_ref(sg), "start" if end else "end", exit_town(sg, n)))
