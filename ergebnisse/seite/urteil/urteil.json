@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 7 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 8; Sperre SP: 10 (SP1 bern, SP1 kerzers, SP1 region, SP1 region_killwangen, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP2 region_vereina, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 46 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 8; Sperre SP: 9 (SP1 kerzers, SP1 region, SP1 region_killwangen, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP2 region_vereina, SP3 olten, SP3 region)",
  "seit": "43d1708",
  "geeicht": [
   "GE",
@@ -31,9 +31,9 @@
    "falsch": 0
   },
   "bern": {
-   "offen": 11,
+   "offen": 9,
    "ungeeicht": 0,
-   "falsch": 2
+   "falsch": 0
   },
   "mob__montreux": {
    "offen": 1,
@@ -64,9 +64,9 @@
  "abgenommen": {},
  "plan_geaendert": {
   "region_killwangen": true,
-  "bern": true,
   "aarau": false,
   "basel": false,
+  "bern": false,
   "ins": false,
   "kerzers": true,
   "konolfingen": false,
@@ -102,26 +102,6 @@
    "x": -1367.6,
    "y": 1203.6,
    "bahnhof": null
-  },
-  {
-   "schluessel": "bern:HT2:807:132",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 396181864 × 65596799 (in OSM erst über 96 m verbunden)",
-   "x": 806.7,
-   "y": 132.0,
-   "bahnhof": "bern"
-  },
-  {
-   "schluessel": "bern:HT2:824:206",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 64686676 × 739839091 (in OSM erst über 170 m verbunden)",
-   "x": 824.5,
-   "y": 206.0,
-   "bahnhof": "bern"
   },
   {
    "schluessel": "region_killwangen:GGk:1514:-357",
@@ -261,11 +241,6 @@
   }
  ],
  "sperre_sp": [
-  {
-   "sperre": "SP1",
-   "plan": "bern",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
   {
    "sperre": "SP1",
    "plan": "kerzers",

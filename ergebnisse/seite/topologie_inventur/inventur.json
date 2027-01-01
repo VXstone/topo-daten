@@ -1,11 +1,11 @@
 {
- "offen": 57,
+ "offen": 55,
  "ausnahmen": 2,
  "je_art": {
   "lose Enden": 4,
   "Kreuzungen": 23,
   "Gleis auf Gleis": 6,
-  "Fahrwege wie OSM": 16,
+  "Fahrwege wie OSM": 14,
   "Portale": 8
  },
  "je_regel": {
@@ -13,7 +13,7 @@
   "GS": 23,
   "GGk": 6,
   "HT3": 4,
-  "HT2": 10,
+  "HT2": 8,
   "HT4": 1,
   "HT5": 1,
   "PT1": 7,
@@ -21,7 +21,7 @@
  },
  "je_plan": {
   "basel": 25,
-  "bern": 11,
+  "bern": 9,
   "mob__montreux": 1,
   "region_killwangen": 9,
   "region_ne": 1,
@@ -38,7 +38,7 @@
    "x": 1790.3,
    "y": 309.2,
    "status": "offen",
-   "nr": 48
+   "nr": 46
   },
   {
    "schluessel": "bern:GE:409:278",
@@ -49,7 +49,7 @@
    "x": 409.2,
    "y": 278.0,
    "status": "offen",
-   "nr": 49
+   "nr": 47
   },
   {
    "schluessel": "mob__montreux:GE:652:67",
@@ -60,7 +60,7 @@
    "x": 652.4,
    "y": 67.1,
    "status": "offen",
-   "nr": 50
+   "nr": 48
   },
   {
    "schluessel": "region_killwangen:GE:-1368:1204",
@@ -71,7 +71,7 @@
    "x": -1367.6,
    "y": 1203.6,
    "status": "offen",
-   "nr": 51
+   "nr": 49
   },
   {
    "schluessel": "basel:GS:2057:237",
@@ -557,38 +557,6 @@
    "nr": 37
   },
   {
-   "schluessel": "bern:HT2:807:132",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 396181864 × 65596799 (in OSM erst über 96 m verbunden)",
-   "x": 806.7,
-   "y": 132.0,
-   "ways": [
-    65596799,
-    396181864
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 40
-  },
-  {
-   "schluessel": "bern:HT2:824:206",
-   "plan": "bern",
-   "regel": "HT2",
-   "art": "Fahrwege wie OSM",
-   "text": "Einmündung ohne OSM-Verbindung: Way 64686676 × 739839091 (in OSM erst über 170 m verbunden)",
-   "x": 824.5,
-   "y": 206.0,
-   "ways": [
-    64686676,
-    739839091
-   ],
-   "quelle": "id_topologie",
-   "status": "offen",
-   "nr": 41
-  },
-  {
    "schluessel": "region:HT4:1053:-336",
    "plan": "region",
    "regel": "HT4",
@@ -602,7 +570,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 42
+   "nr": 40
   },
   {
    "schluessel": "region:HT5:5222:-242",
@@ -618,7 +586,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 43
+   "nr": 41
   },
   {
    "schluessel": "region_killwangen:GGk:1514:-357",
@@ -673,7 +641,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 46
+   "nr": 44
   },
   {
    "schluessel": "region_killwangen:HT3:-1065:614",
@@ -689,7 +657,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 45
+   "nr": 43
   },
   {
    "schluessel": "region_killwangen:HT3:-1066:618",
@@ -705,7 +673,7 @@
    ],
    "quelle": "id_topologie",
    "status": "offen",
-   "nr": 44
+   "nr": 42
   },
   {
    "schluessel": "region_killwangen:PT1:251699066",
@@ -717,7 +685,7 @@
    "y": -91.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 52
+   "nr": 50
   },
   {
    "schluessel": "region_killwangen:PT3:1442:-117",
@@ -729,7 +697,7 @@
    "y": -117.1,
    "quelle": "portale",
    "status": "offen",
-   "nr": 53
+   "nr": 51
   },
   {
    "schluessel": "region_vereina:PT1:330039263",
@@ -741,7 +709,7 @@
    "y": 1144.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 54
+   "nr": 52
   },
   {
    "schluessel": "region_vereina:PT1:234778764",
@@ -753,7 +721,7 @@
    "y": 1144.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 55
+   "nr": 53
   },
   {
    "schluessel": "region_vereina:PT1:265790406",
@@ -765,7 +733,7 @@
    "y": 1390.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 58
+   "nr": 56
   },
   {
    "schluessel": "region_vereina:PT1:234788420",
@@ -777,7 +745,7 @@
    "y": 1318.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 56
+   "nr": 54
   },
   {
    "schluessel": "region_vereina:PT1:265790411",
@@ -789,7 +757,7 @@
    "y": 1425.5,
    "quelle": "portale",
    "status": "offen",
-   "nr": 57
+   "nr": 55
   },
   {
    "schluessel": "region_vereina:PT1:266203365",
@@ -801,7 +769,7 @@
    "y": 1308.0,
    "quelle": "portale",
    "status": "offen",
-   "nr": 59
+   "nr": 57
   },
   {
    "schluessel": "region:HT8b:635800748",
@@ -835,7 +803,7 @@
    "pin": "e065",
    "status": "ausnahme",
    "ausnahme": "Olten: Pfeil 864/302 statt der drei Abstellgleise Gl. 60–62 (50062930, 50062929, 313260121); neben Handlinien mit festen Ebenen bleibt der Pfeil (REGELN 3.6), bis die Handlinien dort weg sind",
-   "nr": 47
+   "nr": 45
   }
  ]
 }
