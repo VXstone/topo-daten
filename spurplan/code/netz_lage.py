@@ -1928,6 +1928,7 @@ for r in routes:
     # REGELN 1.21 (RG1, Biel – Biel Mett 265): ein reines Gütergleis bleibt auch zwischen zwei Plänen schwarz
     def _guet(l_):
         def _e(n_, e_, q_):
+            if nodes[n_]["kind"] == "exit": return True          # Abgang ohne Plan: der Bahnhof entscheidet (Solothurn 415, Pin erj6, 31.12.2026)
             a_ = anchor.get((id(e_), n_)) or {}
             return any(gu_ and np.linalg.norm(pos[n_] + p_ - np.asarray(q_, float)) < 1.5 for p_, gu_ in zip(a_.get("pts", []), a_.get("gueter", [])))
         return (_e(na, r["first"], l_[0]) and _e(nb, r["last"], l_[-1])) or (_e(na, r["first"], l_[-1]) and _e(nb, r["last"], l_[0]))
@@ -3422,9 +3423,10 @@ for n in [n for n in MAJOR if nodes[n]["kind"] == "exit"]:
     anc = "start" if v[0] > 0.3 else ("end" if v[0] < -0.3 else "middle")
     dy = -5 if abs(v[1]) < 0.7 else (-22 if v[1] < 0 else 14)
     _rl = nodes[n].get("refs") or [nodes[n].get("ref", "")]
-    if any(_rl): text(p[0], p[1] + dy, ("Linien " if len(_rl) > 1 else "Linie ") + " / ".join(str(x_) for x_ in _rl), 13, anc)     # Strecke ohne Nummer: nur der Ort
+    cx_ = BK if r.get("_schwarz") and all(r["_schwarz"]) else G          # reines Gütergleis: Beschriftung schwarz (REGELN 1.21)
+    if any(_rl): text(p[0], p[1] + dy, ("Linien " if len(_rl) > 1 else "Linie ") + " / ".join(str(x_) for x_ in _rl), 13, anc, color=cx_)     # Strecke ohne Nummer: nur der Ort
     town = nodes[n].get("town") or ""
-    text(p[0], p[1] + dy + 16, (f"{arrow} {town}" if anc == "end" else f"{town} {arrow}").strip(), 13, anc)
+    text(p[0], p[1] + dy + 16, (f"{arrow} {town}" if anc == "end" else f"{town} {arrow}").strip(), 13, anc, color=cx_)
 
 # HT-R (25.11.2026, REGELN 4.13, Giesshübel 717 – Daniel: «jede Linie kommt mit Pfeil an»): ein Abgang eines Bahnhofs, an den in
 # der Region keine Strecke anschliesst (Ziel ausserhalb der Region, z. B. 717 nach Wiedikon), behält Gleis und Pfeil wie im
