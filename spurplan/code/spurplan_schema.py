@@ -8023,6 +8023,8 @@ def _pfeil_geradeaus(d_):
     v_ = (_samp[:, 0] - x0_) * sx_; h_ = np.abs(_samp[:, 1] - y0_)
     if np.any((v_ > 14) & (v_ < 40) & (h_ < 10)) or np.any((v_ > 8) & (v_ < 40) & (h_ < 1.5)) or not np.any((v_ > -12) & (v_ < 1) & (h_ < 1)): return d_
     if any(math.hypot(t_[0] - x0_ - sx_ * 20, t_[1] - y0_) < 18 for t_ in list(dots) + list(arrows) + [t_ for t_ in STUBS if (round(t_[0], 1), round(t_[1], 1)) != k_]): return d_
+    # hört dort ein Streckengleis nur am Planrand auf, ist es ein Abgang mit eigener Beschriftung, kein Pfeil (Wettingen nach Würenlos)
+    if any(sg["pax"] and sg.get(c_) and abs(xpos(n_, SD[n_][0]) - x0_) < 2 and abs(ypos(n_) - y0_) < 1 for sg in segs for c_, n_ in (("cut0", sg["nodes"][0]), ("cut1", sg["nodes"][-1])) if n_ in home and n_ in SD): return d_
     nx_ = round(x0_ + sx_ * 14, 1); w_ = 0.0 if sx_ > 0 else math.pi
     for j_, st_ in enumerate(STUBS):
         if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (nx_, y0_, w_)
