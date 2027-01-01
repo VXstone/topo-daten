@@ -543,8 +543,9 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Falle: der geradeaus gedrehte Pfeil (1.14) nahm in Bern zuerst Gl. 8 den Anschluss; gefunden nur im Vergleich mit Bern, darum Basel und Bern immer mitrechnen. Lokal nur mit `SBB_PO` gleich wie auf GitHub; ohne diese Angabe sah der Vergleich einen falschen Pfeil in Bern nicht.
 - Offen: siehe IDEEN_REVIEW «Reste aus kurze Gleise und lose Enden».
 
-### 1.1.2027 – DKW und Pfeile (19 Pins; noch nicht freigegeben, nicht auf der Seite)
+### 1.1.2027 – DKW und Pfeile (19 Pins; Daniels Ja 1.1.2027 21:46, mit Korrektur Untervaz)
 - REGELN 1.14, 3.6: Pfeile. Pins s70u, zc15, z2a4, 0h19, rsh2, 2ow4, gx9i.
 - REGELN 2.4: Kreuzungen und DKW gerade durch, Weichen auseinander. Pins 61el, pa3m, 0vou, ugc7, m31s, 8dfm.
+- Untervaz-Trimmis nach Daniels Hinweis neu: Gl. 5 gerade durch die DKW, Stumpengleis eine Ebene tiefer (`_dkw_v`). Estavayer und Samedan sind in OSM Durchschneidungen; Yverdon ist eine EKW, Bogenseite bei Daniel gefragt. Prüfung GT +1 in Untervaz: der Umweg über die DKW, gewollt.
 - Falle: kurze Verbindungen (3.6) erst als letzter Durchgang und nicht an reinen Kreuzungspunkten, sonst verliert Bern die Brücke bei Gl. 12/13 und Chur ein Gleis.
 - Offen: rgid, 38fn, b7nn, r2n5, ub1o, fb53, siehe IDEEN_REVIEW «Reste aus DKW und Pfeile».
