@@ -15,7 +15,6 @@
   "port_am_gleisende",
   "port_bogen",
   "r28f",
-  "r36b",
   "spurgruppe_seite"
  ],
  "nur_hier": [
@@ -517,15 +516,6 @@
   {
    "plan": "linien_region (MOB, Vereina, SZU)",
    "schalter": "r28f",
-   "wert": true,
-   "standard": false,
-   "datei": "code/region_lauf.py",
-   "art": "nur Linien-Regionen an",
-   "ausnahme": false
-  },
-  {
-   "plan": "linien_region (MOB, Vereina, SZU)",
-   "schalter": "r36b",
    "wert": true,
    "standard": false,
    "datei": "code/region_lauf.py",

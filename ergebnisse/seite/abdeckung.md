@@ -6,13 +6,13 @@ Befund < 40 px im selben Plan, ohne G2.
 |---|---|---|---|---|---|
 | ✓ | 0bw9 | solothurn | MX | 8.1 | Gleis nach unten, Knick, über anderen Gleisen nach oben |
 | ✓ | 0fpo | solothurn | G6 | 7.0 | sauberes Gleis ins Nichts |
-| · | 0k4j | region |  | 164.5 | Eppenbergtunnel Weichen/Stummel |
+| · | 0k4j | region |  | 164.4 | Eppenbergtunnel Weichen/Stummel |
 | · | 2vxh | mob__chamby |  | 165.3 | Perron und Gleis verdreht, Mittelperron? |
 | ✓ | 33fs | konolfingen | VD1 | 29.4 | Gleis unter Gleis, sehr steil |
 | · | 3ctb | mob__montreux |  | 196.7 | Knubbel, keine Gegen-S-Kurve |
 | ✓ | 3d6h | konolfingen | MQ | 20.0 | Abstellgleise über Streckengleise |
-| · | 3za5 | region |  | 45.8 | 90 Grad, statt 2 Weichen nur eine |
-| · | 4xdm | region |  | 159.3 | Gleisanschluss dazwischen, Verbindungen prüfen |
+| · | 3za5 | region |  | 44.0 | 90 Grad, statt 2 Weichen nur eine |
+| · | 4xdm | region |  | 159.8 | Gleisanschluss dazwischen, Verbindungen prüfen |
 | ✓ | 5yz7 | mob__montreux | MX | 28.7 | Perron zwischen 4 und 3 |
 | ✓ | 6gk4 | mob__zweisimmen | VB1, VD1 | 10.0 | noch ein Gleis links raus |
 | · | 6rwy | mob__montreux |  | 81.6 | keine Mittelperrons Normalspur |
@@ -33,7 +33,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | fuyq | region_vereina |  | 378.8 | fettes Gleis endet an Perron/Autoverlad |
 | · | i06s | region_mob |  | 314.3 | Symbol Schiebebühne |
 | · | j57v | region |  | 618.6 | Knubbel vom geraden Strang |
-| · | jbs1 | region |  | 69.2 | fehlen Weichen |
+| · | jbs1 | region |  | 67.4 | fehlen Weichen |
 | · | jxpf | region_vereina |  | 609.1 | S-Kurve Klosters |
 | · | jy8r | mob__zweisimmen |  | 90.1 | Zwischengerade? |
 | · | k4qi | region_mob |  | 166.7 | Stumpen? |

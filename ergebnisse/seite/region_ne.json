@@ -388,7 +388,7 @@
     "topo_F": 0,
     "netz_D11": 1,
     "boegen_pax": 0,
-    "boegen_alle": 7,
+    "boegen_alle": 6,
     "randabstand": 0
    }
   },
@@ -454,7 +454,7 @@
     "topo_F": 0,
     "netz_D11": 1,
     "boegen_pax": 0,
-    "boegen_alle": 3,
+    "boegen_alle": 2,
     "randabstand": 0
    }
   },
@@ -754,7 +754,7 @@
     "topo_E": 0,
     "topo_F": 1,
     "boegen_pax": 0,
-    "boegen_alle": 7,
+    "boegen_alle": 6,
     "randabstand": 0
    }
   },
@@ -1534,7 +1534,7 @@
     "topo_D": 0,
     "topo_E": 0,
     "topo_F": 0,
-    "boegen_pax": 0,
+    "boegen_pax": 4,
     "boegen_alle": 26,
     "randabstand": 0
    }
@@ -1661,53 +1661,54 @@
    "topologie": "{}",
    "geaendert": [
     "kerzers_bare.svg",
+    "kerzers_ports.json",
     "kerzers_spurplan.svg"
    ]
   }
  },
  "region": {
   "ok": true,
-  "log": "g geschlossen, sonst rückwärts: ['Neuchâtel – Neuchâtel Vauseyon', 'Biel/Bienne – Madretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']\n  Überlappungen: [('Grandson', 'Yverdon-les-Bains')]\n  Lage Ketten: 34 Ketten, 30 Knoten, 66 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 1\nF11 quer ausgerichtet: {'Ligerz': 10.1, 'Twann': 10.1, 'Tüscherz': 10.1}\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -10 px verschoben\n  Halt Bettlach: Gleisnummern 1/2 (REGELN 1.20)\n  Halt Pieterlen: Gleisnummern 2/1 (REGELN 1.20)\n  Name Avenches: um 6/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 42/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\n  Bahnhof Avenches: Name zum Perron gerückt\n  Bahnhof Bôle: Name zum Perron gerückt\nKleine Namen (REGELN 4.17): 5 umgestellt, 11 neu\nok 12275 9256\n",
+  "log": " auf seiner Seite der Achse durch Lengnau BE\n  Ring geschlossen, sonst rückwärts: ['Neuchâtel – Neuchâtel Vauseyon', 'Biel/Bienne – Madretsch', 'Biel/Bienne – Biel/Bienne Ost', 'Madretsch – Biel/Bienne Ost']\n  Überlappungen: [('Bôle', 'Colombier'), ('Grandson', 'Yverdon-les-Bains')]\n  Lage Ketten: 34 Ketten, 30 Knoten, 66 Bahnhöfe auf Ketten, 30 Durchgänge, Rest-Überlappungen 2\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -10 px verschoben\n  Halt Bettlach: Gleisnummern 1/2 (REGELN 1.20)\n  Halt Pieterlen: Gleisnummern 2/1 (REGELN 1.20)\n  Name Avenches: um 6/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 54/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\n  Bahnhof Avenches: Name zum Perron gerückt\n  Bahnhof Bôle: Name zum Perron gerückt\nKleine Namen (REGELN 4.17): 5 umgestellt, 11 neu\nok 12276 9252\n",
   "geaendert": true,
-  "pruefung": "z': 10.1}\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -10 px verschoben\n  Halt Bettlach: Gleisnummern 1/2 (REGELN 1.20)\n  Halt Pieterlen: Gleisnummern 2/1 (REGELN 1.20)\n  Name Avenches: um 6/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 42/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\n  Bahnhof Avenches: Name zum Perron gerückt\n  Bahnhof Bôle: Name zum Perron gerückt\nKleine Namen (REGELN 4.17): 5 umgestellt, 11 neu\nok 12275 9256\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n\n== Topologie Region (T1–T6) ==\n  T6 Grandson – Yverdon-les-Bains: 2 Haken (Umkehr > 110° auf kurzem Stück)\n  T6 Biel/Bienne – Nidau: 1 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Biel/Bienne Ost: 1 Abgänge des Spurplans ohne Strecke\n  → 1 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Yvonand liegt 4.8 km südlich von Estavayer-le-Lac, im Plan darüber\n  Lyss liegt 3.6 km östlich von Madretsch, im Plan links davon\n  Cheyres liegt 3.0 km südlich von Estavayer-le-Lac, im Plan darüber\n  Cheyres liegt 1.8 km nördlich von Yvonand, im Plan darunter\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 5 Befunde\n  L4 Biel/Bienne: Abgang 225 #85 weicht im Plan 115° von der Kartenrichtung ab\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  Madretsch: seitlicher Abgang 260 (Biel) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 1 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 83 von 83 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Tüscherz – Biel/Bienne: 3905–3980 m ab Tüscherz: OSM 4 Gleise, Plan 2\n  Biel Mett/Bienne Mâche – Biel/Bienne Ost: 730–855 m ab Biel Mett/Bienne Mâche: OSM 2 Gleise, Plan 3\n  Corcelles-Nord – Payerne: 1005–1580 m ab Corcelles-Nord: OSM 2 Gleise, Plan 1\n  Payerne – Corcelles-Sud: 755–1330 m ab Payerne: OSM 2 Gleise, Plan 1\n  → 5 Befunde\n",
+  "pruefung": "ppungen 2\n  Abgang Abgang 220 #64: +5.1 px quer auf die Linie von Bern Brünnen Westside\n  Spurwechsel auf freier Strecke: 4\n  Tunnel auf freier Strecke: 7\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  REGELN 4.5: Biel/Bienne–Nidau Ecke auf der Geraden von Nidau (vorher 2.4° daneben)\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n  Spurwechsel gezeichnet: 3\n  Kreuzungen mit Brücke: 1\n  Nebengleise/Spurwechsel freie Strecke gezeichnet: 6\n  Portal Gorgier-Saint-Aubin–Concise: Reihenfolge wie OSM, -10 px verschoben\n  Halt Bettlach: Gleisnummern 1/2 (REGELN 1.20)\n  Halt Pieterlen: Gleisnummern 2/1 (REGELN 1.20)\n  Name Avenches: um 6/12 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Täuffelen: um 12/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Name Payerne: um 54/0 px verschoben (lag auf Linien, REGELN 0.8)\n  Biel/Bienne Ost: freier Abgang None (Biel RB) mit Pfeil gezeichnet\n  Bahnhof Avenches: Name zum Perron gerückt\n  Bahnhof Bôle: Name zum Perron gerückt\nKleine Namen (REGELN 4.17): 5 umgestellt, 11 neu\nok 12276 9252\n  Ein Knick statt Haken: Grandson – Yverdon-les-Bains, 2 Gleise\n  Ein Knick statt Haken: Biel/Bienne – Madretsch, 2 Gleise\n  Ein Knick statt Haken: Madretsch – Biel/Bienne Ost, 1 Gleise\n\n== Topologie Region (T1–T6) ==\n  T6 Grandson – Yverdon-les-Bains: 2 Haken (Umkehr > 110° auf kurzem Stück)\n  T6 Biel/Bienne – Nidau: 1 Haken (Umkehr > 110° auf kurzem Stück)\n\n== Prüfung 1: Gleise entlang der Strecken ==\n  Biel/Bienne Ost: 1 Abgänge des Spurplans ohne Strecke\n  → 1 Befunde\n\n== Prüfung 2: Lage Nord/Süd und Ost/West gegenüber Geografie ==\n  Yvonand liegt 4.8 km südlich von Estavayer-le-Lac, im Plan darüber\n  Lyss liegt 3.6 km östlich von Madretsch, im Plan links davon\n  Cheyres liegt 3.0 km südlich von Estavayer-le-Lac, im Plan darüber\n  Cheyres liegt 1.8 km nördlich von Yvonand, im Plan darunter\n  Chambrelien liegt 1.7 km westlich von Boudry, im Plan rechts davon\n  → 5 Befunde\n  L4 Biel/Bienne: Abgang 225 #85 weicht im Plan 115° von der Kartenrichtung ab\n\n== Prüfung 3: Achsen und Seiten der Spurpläne gegen die Karte ==\n  Bern Brünnen Westside: Achse zeigt im Plan nach SO, auf der Karte nach O (73°)\n  Riedbach: Achse zeigt im Plan nach SO, auf der Karte nach O (71°)\n  Rosshäusern: Achse zeigt im Plan nach SO, auf der Karte nach NO (85°)\n  Madretsch: seitlicher Abgang 260 (Biel) liegt auf der Karte rechts der Achse, im Plan auf der anderen Seite\n  → 1 Befunde\n\n== Prüfung 4: freie Strecke gegen OSM ==\n  Planfenster: 83 von 83 Spurplänen\n  Noiraigue – Champ du Moulin: 780–855 m ab Noiraigue: OSM 2 Gleise, Plan 1\n  Tüscherz – Biel/Bienne: 3905–3980 m ab Tüscherz: OSM 4 Gleise, Plan 2\n  Biel Mett/Bienne Mâche – Biel/Bienne Ost: 730–855 m ab Biel Mett/Bienne Mâche: OSM 2 Gleise, Plan 3\n  Corcelles-Nord – Payerne: 1005–1580 m ab Corcelles-Nord: OSM 2 Gleise, Plan 1\n  Payerne – Corcelles-Sud: 755–1330 m ab Payerne: OSM 2 Gleise, Plan 1\n  → 5 Befunde\n",
   "geometrie": {
    "plan": "/home/runner/work/topo-daten/topo-daten/spurplan/werkstatt/olten/feedback/region_ne.svg",
-   "achse": 10.084050801372054,
+   "achse": 10.079426210986043,
    "befunde": [
     {
      "regel": "A1",
-     "x": 3268.6,
-     "y": -664.8,
-     "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
-    },
-    {
-     "regel": "A1",
-     "x": 5768.7,
-     "y": -4688.8,
+     "x": 3269.3,
+     "y": -665.3,
      "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 4859.2,
-     "y": -4152.1,
+     "x": 5761.4,
+     "y": -4684.7,
+     "text": "zwei Streckengleise 6.1 px auseinander (0.60 Achsen) über 34 px"
+    },
+    {
+     "regel": "A1",
+     "x": 4859.9,
+     "y": -4152.7,
      "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 3677.4,
-     "y": -3236.2,
-     "text": "zwei Streckengleise 16.5 px auseinander (1.64 Achsen) über 153 px"
+     "x": 3678.2,
+     "y": -3236.8,
+     "text": "zwei Streckengleise 16.6 px auseinander (1.64 Achsen) über 153 px"
     },
     {
      "regel": "A1",
-     "x": 3596.9,
-     "y": -1079.5,
-     "text": "zwei Streckengleise 6.0 px auseinander (0.59 Achsen) über 34 px"
+     "x": 3597.6,
+     "y": -1080.2,
+     "text": "zwei Streckengleise 6.0 px auseinander (0.60 Achsen) über 34 px"
     },
     {
      "regel": "A1",
-     "x": 4862.3,
-     "y": -4146.9,
+     "x": 4863.0,
+     "y": -4147.5,
      "text": "zwei Streckengleise 22.0 px auseinander (2.19 Achsen) über 34 px"
     }
    ]
@@ -1955,7 +1956,7 @@
    "topo_F": 0,
    "netz_D11": 1,
    "boegen_pax": 0,
-   "boegen_alle": 7,
+   "boegen_alle": 6,
    "randabstand": 0
   },
   "dompierre": {
@@ -1991,7 +1992,7 @@
    "topo_F": 0,
    "netz_D11": 1,
    "boegen_pax": 0,
-   "boegen_alle": 3,
+   "boegen_alle": 2,
    "randabstand": 0
   },
   "courtepin": {
@@ -2160,7 +2161,7 @@
    "topo_E": 0,
    "topo_F": 1,
    "boegen_pax": 0,
-   "boegen_alle": 7,
+   "boegen_alle": 6,
    "randabstand": 0
   },
   "gorgier_saint_aubin": {
@@ -2596,7 +2597,7 @@
    "topo_D": 0,
    "topo_E": 0,
    "topo_F": 0,
-   "boegen_pax": 0,
+   "boegen_pax": 4,
    "boegen_alle": 26,
    "randabstand": 0
   },

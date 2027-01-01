@@ -356,13 +356,13 @@
    "nr": 19
   },
   {
-   "schluessel": "region_ne:GS:3162:-3092",
+   "schluessel": "region_ne:GS:3163:-3092",
    "plan": "region_ne",
    "regel": "GS",
    "art": "Kreuzungen",
    "text": "Kreuzung ohne OSM-Grund (IDs): Way 1346435716 × 1346435710 – kein gemeinsamer Knoten, gleiche Ebene (biel_bienne / biel_bienne)",
-   "x": 3162.1,
-   "y": -3091.6,
+   "x": 3162.8,
+   "y": -3092.2,
    "weichen": null,
    "quelle": "IDs",
    "status": "offen",
@@ -579,12 +579,12 @@
    "nr": 38
   },
   {
-   "schluessel": "region:HT4:1054:-336",
+   "schluessel": "region:HT4:1053:-336",
    "plan": "region",
    "regel": "HT4",
    "art": "Fahrwege wie OSM",
    "text": "Abzweig zur falschen Seite an Weiche 635804013: Way 136910725 liegt im Plan auf der anderen Seite als in OSM",
-   "x": 1054.4,
+   "x": 1052.6,
    "y": -335.8,
    "ways": [
     136910725,
@@ -595,12 +595,12 @@
    "nr": 41
   },
   {
-   "schluessel": "region:HT5:5224:-242",
+   "schluessel": "region:HT5:5222:-242",
    "plan": "region",
    "regel": "HT5",
    "art": "Fahrwege wie OSM",
    "text": "Fahrweg falsch an Weiche 1015789716: im Plan führt Way 1419700023 auf Way 87351104 weiter, in OSM ist der Weichenanfang Way 109104547",
-   "x": 5223.7,
+   "x": 5221.9,
    "y": -241.9,
    "ways": [
     87351104,
@@ -796,14 +796,14 @@
    "regel": "HT8b",
    "art": "Weichen-Orte",
    "text": "Weiche fehlt im Plan: Olten–Olten Hammer  an keinem Ort gezeichnet (OSM 635800748)",
-   "x": 1054.4,
+   "x": 1052.6,
    "y": 329.8,
    "weichen": [
     635800748
    ],
    "lagen": [
     [
-     1054.4,
+     1052.6,
      329.8
     ]
    ],

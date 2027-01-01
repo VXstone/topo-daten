@@ -3,8 +3,8 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | Plan | Gruppe | W53 | W55 | W56 | Summe |
 |---|---|---|---|---|---|
 | region_vereina | Region | 18 | 7 |  | 129 |
-| region_ne | Region | 18 | 6 |  | 126 |
 | region | Region | 18 | 5 |  | 123 |
+| region_ne | Region | 16 | 6 |  | 114 |
 | region_killwangen | Region | 10 | 6 |  | 78 |
 | aarau | Olten 3 · Olten – Aarau | 0 |  | 20 | 60 |
 | basel | Grosse Knoten | 6 |  | 2 | 42 |
@@ -15,8 +15,8 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 | region_szu | Region | 3 |  |  | 18 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 2 |  | 1 | 15 |
 | murten | NE 3 · Lyss – Kerzers – Murten – Payerne | 1 |  | 3 | 15 |
-| kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 1 |  | 1 | 9 |
 | thun | Bahnhöfe ohne Regionalplan | 1 |  | 0 | 6 |
+| kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 1 |  | 0 | 6 |
 | mob__chamby | MOB · Bahnhöfe | 1 |  | 0 | 6 |
 | vereina__sagliains | Vereina · Bahnhöfe | 0 |  | 2 | 6 |
 | szu__zurich_giesshubel | SZU · Bahnhöfe | 0 |  | 2 | 6 |

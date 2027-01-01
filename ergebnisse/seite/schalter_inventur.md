@@ -1,6 +1,6 @@
 # Schalter-Inventur (V2a)
 
-Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340
+Schalter ohne Regel: 16 · nur-hier-Schalter: 60 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340
 
 ## Schalter ohne Regel
 
@@ -19,7 +19,6 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parame
 - `port_am_gleisende`
 - `port_bogen`
 - `r28f`
-- `r36b`
 - `spurgruppe_seite`
 
 ## Schalter nur hier an/aus
@@ -60,7 +59,6 @@ Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parame
 | tecknau@olten | `r34n` | True | False | Standard aus, hier an | – |
 | olten@olten | `r34p` | False | True | Standard an, hier aus | – |
 | olten@olten | `r35` | False | True | Standard an, hier aus | – |
-| linien_region (MOB, Vereina, SZU) | `r36b` | True | False | nur Linien-Regionen an | – |
 | neuchatel@ne | `r38m` | True | False | Standard aus, hier an | – |
 | neuchatel@repo | `r38m` | True | False | Standard aus, hier an | – |
 | neuchatel@ne | `r40` | True | False | Standard aus, hier an | – |
