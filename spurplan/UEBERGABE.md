@@ -527,3 +527,9 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Region Vereina mit gleicher Lage wie auf dem Branch ergebnisse neu gezeichnet: Topologie-, Achsen- und Streckenprüfung ohne neue Befunde.
 - Gegenprobe: alle Bahnhofpläne der Regionen Killwangen, MOB, SZU, Olten und Neuchâtel sowie Basel, Bern, Konolfingen, Neuchâtel, Vauseyon und Solothurn bytegleich. Der Regionalplan Olten selbst ist lokal nicht neu gezeichnet.
 - Veröffentlicht als v260 (ergebnisse 1ae4b42), 6 Pins «behoben», 4lyt bleibt offen. Urteil: 0 neue Topologie-Zeilen; geändert nur die Regionalpläne Vereina und Killwangen (Name Birr), Olten und Neuchâtel bytegleich. Lage unverändert.
+
+### 1.1.2027 – Kleine Pins, Rest Schrift und Farbe (noch nicht auf der Seite, wartet auf Daniels Ja)
+- REGELN 1.20: Gleisnummern an Halten der Doppelspur (Pin 8kyo Bettlach; auch Pieterlen, Bellach, Solothurn Allmend, Deitingen, Schinznach Bad, Neuenhof, Malans), Seite an der OSM-Lage aller acht nachgeprüft. Chur Gl. 1 neben statt auf der Weiche (Pin 4lyt).
+- REGELN 1.21: Gütergleise unter dem grünen Gleis (Pin 3vkg). REGELN 2.10: Prellböcke gleich gross (Pin n9e8). REGELN 4.17: Namen (Pins i7mf, rvjc, nvl4).
+- Gegenprobe: von 268 Bahnhofplänen der sechs Regionen ändern 10 (neun nur in der Reihenfolge Schwarz/Grün, Chur die Nummer); Basel und Solothurn bildgleich, Bern, Neuchâtel, Vauseyon, Konolfingen bytegleich. In den sechs Regionalplänen ändern nur Texte, Punkte und diese Reihenfolge; `netz_lage.py --pruefen` ohne neue Meldung.
+- Offen: ys5f (Brückensymbol Brugg zu kurz, Regel für alle Drehungen): Zeichnung, nicht nur Schrift.
