@@ -9485,6 +9485,9 @@ def _nr_am_balken(l_, a_, b_, *_):      # im Plan liegt ein Perronbalken am Glei
 for _r in [r_ for r_, v_ in list(labels.items()) + list(_lab2.items()) if _nr_ohne_perron(r_) and not _nr_am_balken(*v_)]:
     print("Gleisnummer ohne Perron, weggelassen (REGELN 1.20):", _r); labels.pop(_r, None); _lab2.pop(_r, None)
 for r, (l, a, b, _) in list(labels.items()) + list(_lab2.items()) + _ohne:
+    if r != "?" and X(b) - X(a) < 40:      # REGELN 1.20 (Pin 4lyt Chur Gl. 1, 1.1.2027): zu kurzes Stück für die Nummer, das Gleis mit derselben Nummer geht daneben weiter
+        for c in sorted((c for c in C if c["lane"] == l and any(sg["ref"] == r for sg in c["segs"])), key=lambda c: abs(c["s0"] + c["s1"] - a - b)):
+            if X(c["s0"]) - X(b) < 20 and X(a) - X(c["s1"]) < 20: a, b = min(a, c["s0"]), max(b, c["s1"])
     xm = min(max(pax_mid, X(a) - X(s_lo) + CFG["margin_x"] + 30 and pax_mid), 1e9)
     xs = min(max(X(pax_mid if a <= pax_mid <= b else (a + b) / 2), X(a) + 20), X(b) - 20)
     y = Y(l)
@@ -10548,6 +10551,7 @@ if GUETER:
                 if len(_q) > 1: _gl.append(_LS(_q))
         _gz = _uu(_gl).buffer(3.0) if _gl else None
         if _gz is not None:
+            _unten = []
             for k_, o_ in enumerate(list(out)):
                 if not (o_.startswith('<path d="M') and f'stroke="{green}"' in o_ and 'stroke-width="3.6"' in o_): continue
                 d_ = o_.split('d="', 1)[1].split('"', 1)[0]
@@ -10560,8 +10564,10 @@ if GUETER:
                     # Teilpfad zu mindestens 80 % auf Güterverkehrsgleisen (Ausrundung/Rest am Ende zählt mit)
                     (sw_ if _q and sum(_gz.contains(_sP(q_)) for q_ in _q) >= 0.8 * len(_q) else gr_).append(sp_.strip())
                 if sw_:
+                    # schwarz unter grün (REGELN 1.21, Pin 3vkg Brugg Süd, 1.1.2027): an der Stelle des bisherigen Pfads, unter den grünen Teilen
                     out[k_] = o_.replace(f'd="{d_}"', f'd="{" ".join(gr_)}"') if gr_ else ""
-                    out.append(f'<path d="{" ".join(sw_)}" stroke="{black}" stroke-width="1.6" fill="none"/>')
+                    _unten.append((k_, f'<path d="{" ".join(sw_)}" stroke="{black}" stroke-width="1.6" fill="none"/>'))
+            for k_, o_ in reversed(_unten): out.insert(k_, o_)
             out = [o_ for o_ in out if o_]
     except Exception as e_:
         print("GUETER-Farbe:", e_)

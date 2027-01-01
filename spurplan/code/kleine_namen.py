@@ -20,6 +20,7 @@ GRUEN = "#00862f"               # alle kleinen Namen grün wie die Bahnhöfe (Pi
 WEICHE_M = 300                # so nah muss eine gezeichnete Weiche beim Betriebspunkt liegen
 GLEIS_M = 25                  # und so nah ein gezeichnetes Gleis
 NAH_M = 600                   # ohne Art im Namen («Suhr Migros»): so weit weg vom nächsten angeschriebenen Ort
+FELD_PX = 40                  # Gleise auf beiden Seiten so nah: der Name läge im Gleisfeld
 PLATZ = 46                    # so weit darf der Name vom Ort wegrücken (px)
 ART = re.compile(r" \((Abzw|bif|Spw|Agl|embr|diag)\)$")        # Abzweigung, Spurwechsel, Anschlussgleis
 FELD = re.compile(r" (GB|RB|Cargo|Triage)$|-Triage$")          # Güter- und Rangierbahnhof
@@ -122,9 +123,19 @@ def _lesen(svg):
     return belegt, weichen, wege
 
 
-def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None, gr=GR):
+def _seite(name, svg):
+    """«Chambrelien Nord» steht auf der Nordseite des Namens «Chambrelien» (Pin rvjc, 1.1.2027): Bedingung für die Mitte der Fläche."""
+    from html import escape
+    m = re.match(r"(.+) (Nord|Süd|Ost|West)$", name)
+    t = m and re.search(r'<text x="([-\d.]+)" y="([-\d.]+)" font-size="16"[^>]*text-anchor="(\w+)"[^>]*>%s</text>' % re.escape(escape(m[1], quote=False)), svg)
+    if not t: return None
+    b = 0.6 * 16 * len(m[1]); x = float(t[1]) + (b / 2 if t[3] == "start" else -b / 2 if t[3] == "end" else 0); y = float(t[2]) - 5
+    return {"Nord": lambda f: f[1] < y - 6, "Süd": lambda f: f[1] > y + 6, "Ost": lambda f: f[0] > x, "West": lambda f: f[0] < x}[m[2]]
+
+
+def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None, gr=GR, gut=None):
     """Nächste freie Stelle für den Namen beim Punkt p: (Abstand, x, y, Anker, Fläche) oder None. y ist die Grundlinie.
-    fremd: Gleise, die zwischen Punkt und Name nicht liegen dürfen."""
+    fremd: Gleise, die zwischen Punkt und Name nicht liegen dürfen. gut: Bedingung an die Fläche."""
     from shapely.geometry import LineString, Point, box
     from shapely.ops import nearest_points
     b, bester = (0.58 if gr == GR else 0.62) * gr * len(name), None
@@ -138,6 +149,7 @@ def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None, gr=GR):
                 f = box(*k)
                 if any(belegt[i].intersects(f) for i in baum.query(f)): continue
                 if fremd is not None and len(fremd.query(LineString(nearest_points(Point(p), f)), predicate="intersects")): continue
+                if gut and not gut(f): continue
                 bester = (d, p[0] + dx, y, anker, f)
     return bester
 
@@ -202,6 +214,32 @@ def _knotenhalte(svg, osm, bp, L):
     return svg
 
 
+def _titel_am_perron(svg):
+    """Bahnhof mit einem Perron (oder zwei nebeneinander), dessen Name weiter als 100 px davon weg steht, weil der Plan lange Nebengleise hat
+    (Bôle, Pin nvl4, 1.1.2027): der Name kommt an die nächste freie Stelle beim Perron."""
+    from shapely.strtree import STRtree
+    from html import unescape
+    teile = re.split(r'(?=<g data-st=")', svg); namen = []
+    for t in teile[1:]:
+        m = re.match(r'<g data-st="[^"]*" data-name="([^"]*)"[^>]*>', t); i, n = 0, 0
+        for g in re.finditer(r"<(/?)g\b[^>]*?(/?)>", t):
+            n += 0 if g[2] else -1 if g[1] else 1
+            if n == 0: i = g.end(); break
+        pe = _perrons("<svg>" + t[:i] + "</svg>") if i else []
+        if pe and max(math.dist(a, b) for a in pe for b in pe) <= 30: namen.append((m[1], pe))
+    for name, pe in namen:
+        t = re.search(r'<text x="([-\d.]+)" y="([-\d.]+)" font-size="16" font-weight="700" text-anchor="(\w+)"([^>]*)>%s</text>' % re.escape(name), svg)
+        if not t: continue
+        n = unescape(name); b = 0.6 * 16 * len(n); x = float(t[1]) - (b if t[3] == "end" else b / 2 if t[3] == "middle" else 0); y = float(t[2])
+        if min(math.hypot(max(x - q[0], 0, q[0] - x - b), max(y - 12 - q[1], 0, q[1] - y - 3)) for q in pe) <= 100: continue
+        belegt = _lesen(svg.replace(t[0], ""))[0]; m = (sum(q[0] for q in pe) / len(pe), sum(q[1] for q in pe) / len(pe))
+        z = _platz(m, n, STRtree(belegt), belegt, PLATZ, None, 16)
+        if not z: continue
+        svg = svg.replace(t[0], f'<text x="{z[1]:.1f}" y="{z[2]:.1f}" font-size="16" font-weight="700" text-anchor="{z[3]}"{t[4]}>{name}</text>')
+        print(f"  Bahnhof {n}: Name zum Perron gerückt")
+    return svg
+
+
 def _perrons(svg):
     """Mitten der Perronbalken in Plankoordinaten."""
     aus = []
@@ -259,8 +297,15 @@ def anschreiben(svg, osm, bp=None):
         if art == "feld" and min((dist((a, o), q) for q in orte), default=1e9) < 150: continue     # Däniken Cargo und Däniken RB: derselbe Ort
         da.add(w); orte.append((a, o)); z = kurz(n, L, svg)
         if z: offen.append((z, (a, o), False))
-    svg = _knotenhalte(_halte(svg), osm, bp, L)
+    svg = _titel_am_perron(_knotenhalte(_halte(svg), osm, bp, L))
     belegt, weichen, wege = _lesen(svg); neu, fehlt = [], []
+    gleise = [LineString(q) for l in wege.values() for q in l if len(q) > 1]; glp = STRtree(gleise)
+    def aussen(f):      # nicht mitten im Gleisfeld (Pin i7mf, 1.1.2027): nicht zwischen zwei Gleisen, die längs am Namen vorbeigehen
+        c = f.centroid
+        for w in range(0, 180, 30):
+            u = (math.cos(math.radians(w)), math.sin(math.radians(w)))
+            if all(len(glp.query(LineString([(c.x, c.y), (c.x + s * FELD_PX * u[0], c.y + s * FELD_PX * u[1])]), predicate="intersects")) for s in (1, -1)): return False
+        return True
     # freie Strecke: dort hat die ID-Schicht keine Weichen, nur Gleise. Der Ort ist die Mitte des Spurwechsels oder Nebengleises.
     sw = {e["id"] for e in osm if e["type"] == "node" and (e.get("tags") or {}).get("railway") == "switch"}
     gez = [e for e in osm if e["type"] == "way" and e["id"] in wege]
@@ -275,7 +320,9 @@ def anschreiben(svg, osm, bp=None):
         z = Point(q[1] * math.cos(math.radians(47)) * 111195, q[0] * 111195)
         return bool(gl) and z.distance(gl[glb.nearest(z)]) < GLEIS_M
     def setzen(name, p, farbe, weit, fremd=None):
-        z = _platz(p, name, STRtree(belegt), belegt, weit, fremd)
+        baum, seite = STRtree(belegt), _seite(name, svg)
+        z = seite and _platz(p, name, baum, belegt, weit, fremd, gut=lambda f: seite((f.centroid.x, f.centroid.y)) and aussen(f))
+        z = z or _platz(p, name, baum, belegt, weit, fremd, gut=aussen) or _platz(p, name, baum, belegt, weit, fremd)
         if not z: return False
         belegt.append(z[4])
         neu.append(f'<text x="{z[1]:.1f}" y="{z[2]:.1f}" font-size="{GR}" font-weight="400" text-anchor="{z[3]}" fill="{farbe}">{escape(name, quote=False)}</text>')

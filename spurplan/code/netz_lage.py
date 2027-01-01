@@ -2938,7 +2938,7 @@ def _nebengleise():
                 for h_ in _hand:
                     if h_.get("_gez") or not h_.get("pts"): continue        # leere pts: Nebengleis bewusst weglassen
                     h_["_gez"] = True; path([np.array(p_, float) for p_ in h_["pts"]], BK, 1.3)
-                    if h_.get("punkt", True): out.append(f'<circle cx="{h_["pts"][-1][0]:.1f}" cy="{h_["pts"][-1][1]:.1f}" r="2.4" fill="{BK}"/>')
+                    if h_.get("punkt", True): out.append(f'<circle cx="{h_["pts"][-1][0]:.1f}" cy="{h_["pts"][-1][1]:.1f}" r="{3.2 * S:.2f}" fill="{BK}"/>')
                     NEBEN_N[0] += 1; _zfs("hand_nebengleis", comp, r)
                 continue
             att = [n_ for x_ in comp for n_ in wby[x_]["nodes"] if n_ in main_n]
@@ -3191,7 +3191,7 @@ def _nebengleise():
                     d_ = np.asarray(q_, float) - np.asarray(seq[-2] if a_att else seq[1], float); d_ = d_ / (np.linalg.norm(d_) or 1); m_ = np.array([-d_[1], d_[0]])
                     p_ = [np.asarray(q_, float) + d_ * 6, np.asarray(q_, float) - d_ * 1.5 + m_ * 2.8, np.asarray(q_, float) - d_ * 1.5 - m_ * 2.8]
                     out.append(f'<path d="M{p_[0][0]:.1f},{p_[0][1]:.1f}L{p_[1][0]:.1f},{p_[1][1]:.1f}L{p_[2][0]:.1f},{p_[2][1]:.1f}Z" fill="{_nbc}" data-pfeil="n"/>')
-                else: out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="2.4" fill="{_nbc}"/>')
+                else: out.append(f'<circle cx="{q_[0]:.1f}" cy="{q_[1]:.1f}" r="{3.2 * S:.2f}" fill="{_nbc}"/>')      # Punkt gleich gross wie im Bahnhofplan (Pin n9e8, 1.1.2027)
             NEBEN_N[0] += 1; _zfs("nebengleis", comp, r, xy=[round(float(v_), 1) for v_ in seq[len(seq) // 2]])
     print(f"  Nebengleise/Spurwechsel freie Strecke gezeichnet: {NEBEN_N[0]}")
 if not L0.get("ohne_nebengleise"): _nebengleise()
@@ -3341,6 +3341,30 @@ def _halt_seite_osm(n):
         if sw_: stimmen[1 if sw_ > 0 else -1] += 1
     if len(stimmen) != 1: return 0
     return next(iter(stimmen))
+def _halt_nummern(n):
+    """(links, rechts) in Richtung a → b: Gleisnummern eines Halts an einer Doppelspur aus den zwei OSM-Haltepunkten
+    (REGELN 1.20, Daniel 27.12.2026, Pin 8kyo Bettlach: «Mehrgleisige Bahnhöfe brauchen Nummern»); None, wenn nicht eindeutig."""
+    if "_D" not in globals() or "_RPT" not in globals() or n not in HALT_RT: return None
+    _pl = next((v_ for k_, v_ in _RPT.items() if k_ == HALT_RT[n]), None)
+    if _pl is None or len(_pl) < 2: return None
+    q_ = np.array([float(nodes[n]["x"]), float(nodes[n]["y"])]); _ls = _LS2([tuple(map(float, x_)) for x_ in _pl])
+    s0_ = _ls.project(_Pt2(*q_)); ri_ = np.array(_ls.interpolate(min(_ls.length, s0_ + 60)).coords[0]) - np.array(_ls.interpolate(max(0.0, s0_ - 60)).coords[0])
+    halt_ = {}
+    for e_ in _D:
+        t_ = e_.get("tags") or {}; nr_ = t_.get("local_ref") or t_.get("ref") or ""
+        if e_["type"] != "node" or "lat" not in e_ or t_.get("railway") != "stop" or not re.fullmatch(r"\d{1,2}", nr_): continue
+        x_ = np.array(_xy(e_["lat"], e_["lon"]))
+        if np.linalg.norm(x_ - q_) > 200: continue
+        if nr_ in halt_: return None
+        w_ = next((w_ for w_ in _D if w_["type"] == "way" and w_.get("geometry") and e_["id"] in w_.get("nodes", []) and w_["tags"].get("railway") in ("rail", "narrow_gauge")), None)
+        if w_ is None: return None
+        g_ = [np.array(_xy(z_["lat"], z_["lon"])) for z_ in w_["geometry"]]; i_ = w_["nodes"].index(e_["id"])
+        u_ = g_[min(i_ + 1, len(g_) - 1)] - g_[max(i_ - 1, 0)]; u_ = u_ / (np.linalg.norm(u_) or 1)
+        halt_[nr_] = (x_, u_ if float(u_ @ ri_) > 0 else -u_)
+    if len(halt_) != 2: return None
+    (na_, (xa_, ua_)), (nb_, (xb_, ub_)) = halt_.items(); u_ = ua_ + ub_; u_ = u_ / (np.linalg.norm(u_) or 1)      # mittlere Richtung: stimmt auch im Bogen
+    v_ = float(u_[0] * (xb_ - xa_)[1] - u_[1] * (xb_ - xa_)[0])                                                     # b links von a: positiv
+    return None if abs(v_) < 2 else (nb_, na_) if v_ > 0 else (na_, nb_)
 from shapely.geometry import Point as _Pt2
 LABS = []
 for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
@@ -3367,6 +3391,14 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
     else:
         for o in ((-(half + 6), half + 6) if k >= 2 else (half + 6,)):
             _halt_perron(p + nv * o, d, _hc)
+        if k == 2 and (_hn := _halt_nummern(n)):      # Nummer in der Perronmitte wie im eingesetzten Bahnhofplan (Lücke 26 x 16, Schrift 22 mal Massstab)
+            for nr_, o_ in zip(_hn, (-half, half)):
+                m_ = p + np.array([-d[1], d[0]]) * o_; z_ = m_ - np.array([-d[1], d[0]]) * np.sign(o_) * 1.5 * S
+                a_, b_ = m_ - d * 13 * S, m_ + d * 13 * S
+                out.append(f'<path d="M{a_[0]:.1f},{a_[1]:.1f}L{b_[0]:.1f},{b_[1]:.1f}" stroke="#fff" stroke-width="{16 * S:.1f}" fill="none"/>')
+                out.append(f'<text x="{z_[0]:.1f}" y="{z_[1] + 0.36 * 22 * S:.1f}" font-size="{22 * S:.1f}" text-anchor="middle" fill="{_hc}">{nr_}</text>')
+            print(f"  Halt {nodes[n]['name']}: Gleisnummern {_hn[0]}/{_hn[1]} (REGELN 1.20)")
+        elif k == 2: print(f"  Halt {nodes[n]['name']}: Gleisnummern in OSM nicht eindeutig, keine gezeichnet")
         lab = p + nv * (half + 20)
         if k == 1 and _seite:          # Perronseite fest: liegt der Name dort auf einem Gleis, kommt er auf die andere Seite (Trimbach, L1)
             if _name_hits(n, p, -nv, half) < _name_hits(n, p, nv, half): nv = -nv; lab = p + nv * (half + 20)
