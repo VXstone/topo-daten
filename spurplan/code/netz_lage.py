@@ -726,6 +726,7 @@ def uvec(dg): return np.array([math.cos(math.radians(dg)), -math.sin(math.radian
 # ------------------------------------------------------------------ 5. Zeichnen
 out = []
 NAME_FLACH = {}         # Namen der übrigen Bahnhöfe, siehe _namen_flach
+BILD_LAGE = {}          # je eingesetztem Bahnhofplan (svg, body, cx, cy), für _gleise_lage
 NAME_STEIL = {}         # Namen steil liegender Bahnhöfe, siehe _namen_steil
 POLYS = []
 _LIN_REC = []       # alle gezeichneten Linien ausserhalb der Spurpläne (6.11.2026, Hinweis gx6s: «Portal auch auf den Nebengleisen»)
@@ -1127,6 +1128,7 @@ for n in [n for n in ids if nodes[n]["inset"]]:
     STOUT[n] = len(out)     # REGELN 4.12: Abgangswinkel im Regionalplan ändert den Stummel nachträglich
     out.append(f'<g data-st="{nodes[n]["inset"].replace("_regional", "")}" data-name="{nodes[n]["name"]}" transform="translate({pos[n][0]:.1f},{pos[n][1]:.1f}) rotate({a_}) translate({-cx * S:.1f},{-cy * S:.1f}) scale({S})">{body}</g>')
     bx_ = boxes()[n]
+    BILD_LAGE[n] = (svg, body, cx, cy)
     if abs(a_) == 90: text(bx_[2] + 8, pos[n][1] + 6, nodes[n].get("titel", nodes[n]["name"]), 16, "start", 700)
     elif a_ and abs(a_) != 180 and 40 < abs(a_) % 180 < 140: text(pos[n][0] + 34, pos[n][1] + 6, nodes[n].get("titel", nodes[n]["name"]), 16, "start", 700); NAME_STEIL[n] = (out[-1], svg, body, cx, cy)   # steil: rechts neben der Mitte
     elif a_ and abs(a_) != 180:       # leicht schräg: über dem Kasten, quer zur Achse versetzt
@@ -1622,6 +1624,10 @@ if os.path.exists(_OSM_F):
     import topologie_orte as _TO
     _SWN = {e["id"] for e in _D if e["type"] == "node" and e.get("tags", {}).get("railway") == "switch"}
     _ANW = {e["id"]: e["tags"]["anschluss"] for e in _D if e["type"] == "node" and e.get("tags", {}).get("anschluss")}   # region_vorbereiten.py: «weiter»/«ende»
+    # «weiter» gilt nur, solange das Gleis dahinter fehlt: hat eine Erweiterung es dazugeholt, ist die Anlage ganz bekannt und endet mit
+    # Prellbock (Aarberg – Lyss, Cugy – Estavayer; Pins 5b6e, ltyi, 1.1.2027, REGELN 4.7)
+    _anw_n = collections.Counter(n_ for w_ in _D if w_["type"] == "way" and w_.get("tags", {}).get("railway") in ("rail", "narrow_gauge") for i_, n_ in enumerate(w_["nodes"]) for _ in range(1 if i_ in (0, len(w_["nodes"]) - 1) else 2))
+    _ANW = {n_: v_ for n_, v_ in _ANW.items() if v_ != "weiter" or _anw_n[n_] < 2}
     _OWN = set(_TO.alle_plan_weichen(".", sorted({nodes[n_]["inset"].replace("_regional", "") for n_ in nodes if nodes[n_].get("inset")}),
                                      _TO.inzidenz([w_ for w_ in _D if w_["type"] == "way"]), _SWN,
                                      ways=[w_ for w_ in _D if w_["type"] == "way"]))
@@ -3299,6 +3305,11 @@ def _einm_kreuzungen():
         _ak_linie(n_, po_, l_, col_, w_)
 _einm_kreuzungen()
 from shapely.geometry import LineString as _LS2, box as _box
+def _gleise_lage(n):       # Gleise und Perrons eines eingesetzten Bahnhofplans in Plankoordinaten
+    svg_, body_, cx_, cy_ = BILD_LAGE[n]
+    tr_ = lambda x, y: tuple(pos[n] + rotv(np.array([(float(x) - cx_) * S, (float(y) - cy_) * S]), ROT.get(n, 0)))
+    l_ = [_LS2([tr_(*q_) for q_ in zip(z_[::2], z_[1::2])]) for z_ in (t_.replace(",", " ").split() for t_ in re.findall(r'<polyline points="([^"]+)"', svg_)) if len(z_) > 3]
+    return l_ + [_LS2([tr_(float(x), float(y) + 4), tr_(float(x) + float(w), float(y) + 4)]).buffer(3) for x, y, w in re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8"', body_)]
 def _lab_hits(lab, txt, anc, size=12):
     w_ = 0.56 * size * len(txt); x0 = lab[0] - (w_ if anc == "end" else w_ / 2 if anc == "middle" else 0)
     b_ = _box(x0 - 2, lab[1] - 0.75 * size, x0 + w_ + 2, lab[1] + 0.3 * size)
@@ -3405,7 +3416,7 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
         # Doppelspur: liegt der Name auf einer anderen Strecke, kommt er auf die andere Seite (REGELN 0.8, Schinznach Bad, 27.12.2026)
         if k >= 2:
             _hb = _lab_hits(lab + np.array([0, 4]), nodes[n]["name"], "middle" if abs(nv[0]) < 0.4 else "start" if nv[0] > 0 else "end")[1]
-            if any(len(q_) > 1 and _LS2(q_).intersects(_hb) for q_ in POLYS) and not _name_hits(n, p, -nv, half): nv = -nv; lab = p + nv * (half + 20)
+            if (any(len(q_) > 1 and _LS2(q_).intersects(_hb) for q_ in POLYS) or any(q_.intersects(_hb) for o_, b_ in boxes().items() if o_ in BILD_LAGE and _box(*b_).intersects(_hb) for q_ in _gleise_lage(o_))) and not _name_hits(n, p, -nv, half): nv = -nv; lab = p + nv * (half + 20)
         if k >= 2 and (_hb := _lab_hits(lab + np.array([0, 4]), nodes[n]["name"], "middle")[1]) and any(t_.intersects(_hb) for t_ in LABS):      # Doppelspur: nicht auf den Namen des Nachbarhalts (Bellach – Solothurn Allmend)
             if _name_hits(n, p, -nv, half) < _name_hits(n, p, nv, half): nv = -nv; lab = p + nv * (half + 20)
             else: lab = lab + nv * 14
@@ -3416,12 +3427,7 @@ for hi_, (n, (p, d, k)) in enumerate(HALT_AT.items()):
 # Stelle, zuerst nach oben (REGELN 0.8, 25.12.2026, Pin 7ala Montreux «nach oben wegziehen?»). Erst hier, weil Strecken und
 # Haltnamen vorher gezeichnet sein müssen.
 def _namen_steil():
-    def gleise_(n):
-        _, svg_, body_, cx_, cy_ = NAME_STEIL[n]
-        tr_ = lambda x, y: tuple(pos[n] + rotv(np.array([(float(x) - cx_) * S, (float(y) - cy_) * S]), ROT.get(n, 0)))
-        l_ = [_LS2([tr_(*q_) for q_ in zip(z_[::2], z_[1::2])]) for z_ in (t_.replace(",", " ").split() for t_ in re.findall(r'<polyline points="([^"]+)"', svg_)) if len(z_) > 3]
-        return l_ + [_LS2([tr_(float(x), float(y) + 4), tr_(float(x) + float(w), float(y) + 4)]).buffer(3) for x, y, w in re.findall(r'<rect x="([-\d.]+)" y="([-\d.]+)" width="([\d.]+)" height="8"', body_)]
-    bel_ = [q_ for n in NAME_STEIL for q_ in gleise_(n)] + [_LS2(q_) for q_ in POLYS if len(q_) > 1] + LABS + [_box(*b_) for n, b_ in boxes().items() if n not in NAME_STEIL]
+    bel_ = [q_ for n in NAME_STEIL for q_ in _gleise_lage(n)] + [_LS2(q_) for q_ in POLYS if len(q_) > 1] + LABS + [_box(*b_) for n, b_ in boxes().items() if n not in NAME_STEIL]
     for n, (alt_, *_r) in NAME_STEIL.items():
         if alt_ not in out: continue
         nm_ = nodes[n].get("titel", nodes[n]["name"]); br_ = 0.6 * 16 * len(nm_); x0_, y0_ = pos[n][0] + 34, pos[n][1] + 6

@@ -91,7 +91,6 @@ def _bahnhof(n):
     o["cfg"].setdefault("einspur_gerade", False)                     # Punkt 4 im Plan zerlegt die Weichenstrasse (Château-d'Oex) – stattdessen Kippen im Regionalplan
     o["cfg"]["rules"].setdefault("r49", True)                       # zu eng für 60°: volle Schräge statt 90° (Sagliains West)
     o["cfg"]["rules"].setdefault("r28f", True)                      # Streckengleis im Bogen läuft an den Planrand (Gruben, La Tine)
-    o["cfg"]["rules"].setdefault("r36b", True)                      # an der Randweiche läuft das Streckengleis weiter (Sendy-Sollard)
     # Fenster bis zur fernsten Weiche, an der ein Strang dieses Betriebspunkts beginnt (3.11.2026, Montbovon; Strangbild)
     _am = _SB_ANKER.get(b)
     if _am and not _eigen_sw and K.get("fenster_strangbild", True):
