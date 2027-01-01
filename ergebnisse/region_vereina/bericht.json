@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2026-12-27 22:57 UTC",
- "code_commit": "583f4af7e93ef4912b712be30d6b50d177ade1dc",
+ "erzeugt": "2027-01-01 03:49 UTC",
+ "code_commit": "24ef5963b9e3b9bc553e45d09cce8411908fac44",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -51,16 +51,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_glaris": {
-   "name": "Davos Glaris",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "davos_frauenkirch": {
    "name": "Davos Frauenkirch",
    "ok": true,
    "befunde": "Befunde: {'A': 1}",
+   "optionen": []
+  },
+  "davos_glaris": {
+   "name": "Davos Glaris",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "la_punt_chamues_ch": {
@@ -171,14 +171,14 @@
     "--hauptgleise"
    ]
   },
-  "cazis": {
-   "name": "Cazis",
+  "rhazuns": {
+   "name": "Rhäzüns",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "rhazuns": {
-   "name": "Rhäzüns",
+  "cazis": {
+   "name": "Cazis",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -207,16 +207,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "thusis": {
-   "name": "Thusis",
-   "ok": true,
-   "befunde": "Befunde: {'F': 1}",
-   "optionen": []
-  },
   "tiefencastel": {
    "name": "Tiefencastel",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "thusis": {
+   "name": "Thusis",
+   "ok": true,
+   "befunde": "Befunde: {'F': 1}",
    "optionen": []
   },
   "preda": {
@@ -267,14 +267,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "klosters_dorf": {
-   "name": "Klosters Dorf",
+  "davos_wolfgang": {
+   "name": "Davos Wolfgang",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_wolfgang": {
-   "name": "Davos Wolfgang",
+  "klosters_dorf": {
+   "name": "Klosters Dorf",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []

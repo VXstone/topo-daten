@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2026-12-27 22:46 UTC",
- "code_commit": "583f4af7e93ef4912b712be30d6b50d177ade1dc",
+ "erzeugt": "2027-01-01 03:43 UTC",
+ "code_commit": "24ef5963b9e3b9bc553e45d09cce8411908fac44",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -97,6 +97,12 @@
     "--hauptgleise"
    ]
   },
+  "chernex": {
+   "name": "Chernex",
+   "ok": true,
+   "befunde": "Befunde: {'B': 1, 'F': 1}",
+   "optionen": []
+  },
   "allieres": {
    "name": "Allières",
    "ok": true,
@@ -107,12 +113,6 @@
    "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "chernex": {
-   "name": "Chernex",
-   "ok": true,
-   "befunde": "Befunde: {'B': 1, 'F': 1}",
    "optionen": []
   },
   "jaman": {
@@ -265,14 +265,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vernex": {
-   "name": "Vernex",
+  "glion_college": {
+   "name": "Glion-Collège",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion_college": {
-   "name": "Glion-Collège",
+  "vernex": {
+   "name": "Vernex",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
