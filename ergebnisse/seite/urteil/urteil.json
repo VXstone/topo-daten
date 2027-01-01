@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 9 (SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP2 region_killwangen, SP3 olten, SP3 region)",
- "seit": "9d6d95a5",
+ "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "02b15c74",
  "geeicht": [
   "GE",
   "GGk",
@@ -77,12 +77,12 @@
   "neuchatel": false,
   "olten": false,
   "olten_hammer": false,
-  "region": true,
-  "region_killwangen": true,
-  "region_mob": true,
-  "region_ne": true,
-  "region_szu": true,
-  "region_vereina": true,
+  "region": false,
+  "region_killwangen": false,
+  "region_mob": false,
+  "region_ne": false,
+  "region_szu": false,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -98,41 +98,6 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP1",
-   "plan": "region",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_killwangen",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_killwangen",
-   "text": "G0 schlechter als veröffentlicht: GS 5→6"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_mob",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_ne",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_szu",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_vereina",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
