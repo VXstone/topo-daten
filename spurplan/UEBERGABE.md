@@ -534,3 +534,11 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Gegenprobe: von 268 Bahnhofplänen der sechs Regionen ändern 10 (neun nur in der Reihenfolge Schwarz/Grün, Chur die Nummer); Basel und Solothurn bildgleich, Bern, Neuchâtel, Vauseyon, Konolfingen bytegleich. In den sechs Regionalplänen ändern nur Texte, Punkte und diese Reihenfolge; `netz_lage.py --pruefen` ohne neue Meldung.
 - Offen: ys5f (Brückensymbol Brugg zu kurz, Regel für alle Drehungen): Zeichnung, nicht nur Schrift.
 - Veröffentlicht als v261 (ergebnisse 43d1708), 7 Pins «behoben» (8kyo, 4lyt, 3vkg, n9e8, i7mf, rvjc, nvl4). Urteil: 0 neue Topologie-Zeilen; Sperren SP1/SP3 nur formal (kein Schritt eingetragen). Prüfstand rot wie vorher, Tabelle unverändert. Lage unverändert.
+
+### 1.1.2027 – Kurze Gleise und lose Enden (23 Pins; Freigabe Daniel 1.1.2027 17:42, wird v262)
+- REGELN 3.6: kurze Reste hinter dem Rand des Datenausschnitts ganz zeichnen, nicht angebundene OSM-Stücke weglassen (`kurze_enden.py`). Die Werkstatt-Ausschnitte von Olten und Neuchâtel sind damit nachgeführt; wiederholbar mit `python3 kurze_enden.py <region_x.json> --daten schweiz_bahn.json.gz`.
+- REGELN 1.14, 1.21, 4.7: Pfeil an der Weichenspitze geradeaus, Gl. 1 Lenzburg und Gl. 2 Estavayer angebunden, Vermerk «weiter» nur bei fehlenden Daten.
+- Falle: ein Rest darf nur dazu, wenn er nahe am Plan bleibt. Die erste Fassung zog in Brugg ein anderes Gleisfeld herein und legte in Othmarsingen ein Abstellgleis in die Flucht von Gl. 4.
+- REGELN 0.8: die Seite eines Haltnamens an Doppelspur prüft auch die Gleise eingesetzter Bahnhofpläne (Schinznach Bad neben Brugg Süd).
+- Falle: der geradeaus gedrehte Pfeil (1.14) nahm in Bern zuerst Gl. 8 den Anschluss; gefunden nur im Vergleich mit Bern, darum Basel und Bern immer mitrechnen.
+- Offen: siehe IDEEN_REVIEW «Reste aus kurze Gleise und lose Enden».

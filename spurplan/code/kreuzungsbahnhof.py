@@ -156,6 +156,9 @@ def umlegen(s_, plan):
             return '<path d="M' + "L".join(f"{a:.1f},{c:.1f}" for a, c in q) + f'Z"{rest}'
         cx, cy = abb(x + w / 2, y + h / 2); return f'<rect x="{cx - w / 2:.1f}" y="{cy - h / 2:.1f}" width="{w:.0f}" height="{h:.0f}"{rest}'
     s_ = re.sub(r'<rect x="(%s)" y="(%s)" width="(%s)" height="(%s)"( rx="[\d.]+")?([^>]*>)' % (NUM, NUM, NUM, NUM), rect, s_)
+    def kreis(m):                                   # Prellbock
+        cx, cy = abb(float(m.group(1)), float(m.group(2))); return f'<circle cx="{cx:.1f}" cy="{cy:.1f}"'
+    s_ = re.sub(r'<circle cx="(%s)" cy="(%s)"' % (NUM, NUM), kreis, s_)
     # Gleisnummern: mitdrehen (aufrecht); Abgangs-Beschriftung und Titel: neu setzen
     def text(m):
         x, y, rest, t = float(m.group(1)), float(m.group(2)), m.group(3), m.group(4)

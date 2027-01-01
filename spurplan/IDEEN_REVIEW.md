@@ -191,6 +191,12 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **Reste aus der Abstandskontrolle (26.12.2026, REGELN 1.5 und 2.10):** (a) enge parallele Schrägen unter 6 px frei: Basel (1610/520, 560/412,
   1370/556, 804/362), Bern (792/146), Solothurn (1525/338); teils gewollt übereinander, einzeln ansehen. (b) Aarau 2805/189: Prellbock mit 3 px Luft, kein Platz.
 
+### Reste aus kurze Gleise und lose Enden (1.1.2027, zu REGELN 3.6)
+- Olten (Pin czsa, dahinter 477 m mit 2 Gleisenden) und Olten Ost (Pin hyat, 439 m mit 3 Gleisenden): neben Hand-Linien bleibt der Pfeil, bis die Hand-Linien gelöscht sind.
+- Payerne links (Pin 1sq7, 175 m, 3 Gleisenden): das Gleis faltet sich an der Kreuzung zurück, ganz gezeichnet läge ein Prellbock auf Gl. 1. Bleibt Pfeil.
+- Chernex (Pin 5ve1): drei Weichen auf 43 m, der Abgang liegt im Plan vor der Einmündung (Überstand 10 px). Reihenfolge der Weichen beim Entzerren.
+- Egerkingen Süd (Pin 9tdb): gehört zum Gleisfeld Richtung Oberbuchsiten und Hägendorf, Pfeile beidseits sind richtig.
+
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
 - **V5/V6** ein Lauf für alle Regionen / Netz West Neuchâtel–Biel–Solothurn–Olten

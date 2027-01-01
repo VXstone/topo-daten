@@ -22,7 +22,7 @@ eigene Stationsknoten als railway=station), betriebspunkte.json.
 """
 import gzip, json, math, os, re, sys, unicodedata, collections
 from shapely.geometry import LineString, Point
-import osm_ids
+import osm_ids, kurze_enden
 
 SRC, KONF, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
 K = json.load(open(KONF))
@@ -63,34 +63,10 @@ osm_ids.doppelt_verknuepft(ways)        # zwei gemeinsame Punkte kurz hintereina
 # Industriegleis ohne «service» (usage=industrial, 27.12.2026, Untervaz-Trimmis: das Werkgleis galt als Strecke nach Chur) ist ein Anschlussgleis (REGELN 3.6)
 for w in ways:
     if w.get("tags", {}).get("usage") == "industrial" and not w["tags"].get("service") and not w["tags"].get("ref"): w["tags"] = {**w["tags"], "service": "spur"}
-# auch ohne diese Kennzeichnung: ein kurzes Stück ohne Liniennummer, das an keinem anderen Gleis hängt (Busswil, 39 m mit dem Wagen eines
-# Modellbahnclubs; Filisur, zwei lose Stücke von 16 und 27 m vor dem Prellbock). Es zählt das ganze zusammenhängende Stück, nicht der einzelne Way.
-# Gleise an einer Schiebebühne (Erkennung wie spurplan_schema, OSM lässt dort eine Lücke) sind angeschlossen und bleiben (Glion).
-def _lose_stuecke(ws, grenze=100):
-    an = collections.defaultdict(list)
-    buehnen = [LineString([xy(g) for g in e["geometry"]]) for e in D if e["type"] == "way" and len(e.get("geometry", [])) > 1 and e.get("tags", {}).get("railway")
-               and (e["tags"]["railway"] == "traverser" or any(k_ in e["tags"].get("note", "").lower() for k_ in ("shifting", "traverser", "schiebeb")))]
-    for e in D:
-        if e["type"] == "way" and e.get("tags", {}).get("railway") not in (None, "platform"):
-            for n in e["nodes"]: an[n].append(e)
-    weg, gesehen, lose = set(), set(), []
-    for w in ws:
-        if w["id"] in gesehen or w.get("tags", {}).get("railway") not in SCHMAL | {"rail"}: continue
-        teil, st, lang = {}, [w], 0.0
-        while st and lang < grenze:
-            v = st.pop()
-            if v["id"] in teil: continue
-            if v["tags"]["railway"] not in SCHMAL | {"rail"}: lang = grenze; break        # hängt an einem stillgelegten Gleis oder einer Drehscheibe
-            teil[v["id"]] = v; lang += LineString([xy(g) for g in v["geometry"]]).length
-            st += [u for n in v["nodes"] for u in an[n] if u["id"] not in teil]
-        gesehen.add(w["id"])
-        if lang < grenze and not any(v["tags"].get("ref") for v in teil.values()): weg |= set(teil); lose.append([LineString([xy(g) for g in v["geometry"]]) for v in teil.values()] + [set(teil)])
-    while buehnen:          # an der Bühne liegen die Gleise nebeneinander: vom nächsten aus der Reihe nach
-        nah = [t for t in lose if any(b_.distance(l_) < 15 for b_ in buehnen for l_ in t[:-1])]
-        if not nah: break
-        for t in nah: weg -= t[-1]; buehnen += t[:-1]; lose.remove(t)
-    return weg
-_LOSE = _lose_stuecke(ways)
+# auch ohne diese Kennzeichnung: ein Stück ohne Liniennummer, das an keinem anderen Gleis hängt (Busswil, 39 m mit dem Wagen eines
+# Modellbahnclubs; Filisur; seit 1.1.2027 gleich wie lang, Daniel Pin ypqg: Hunzenschwil 245 m, Lupfig, SZU am HB). Es zählt das ganze
+# zusammenhängende Stück. Gleise an einer Schiebebühne (OSM lässt dort eine Lücke) sind angeschlossen und bleiben (Glion).
+_LOSE = kurze_enden.lose_stuecke(D, [w["id"] for w in ways if w.get("tags", {}).get("railway") in SCHMAL | {"rail"}])
 ways = [w for w in ways if w["id"] not in _LOSE]
 RAND = {}        # künstlicher Randknoten -> (innerer Knoten, äusserer Knoten), für die Fernpunkte
 def kreis_runs(w, c, R, innen=None):
@@ -492,6 +468,7 @@ def _abst(p, a, b):          # Abstand Punkt – Strecke
     dx, dy = b[0] - a[0], b[1] - a[1]; L2 = dx * dx + dy * dy
     t = min(max(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L2, 0), 1) if L2 else 0
     return math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy)
+_ausschnitt = []
 for st in betr:
     name = st["tags"]["name"]; key = slug(name); R = _radius(st)
     c = xy(st); el = []; innen_ = _bereich(st["id"], c, R)
@@ -520,11 +497,22 @@ for st in betr:
         for k, r in enumerate(runs):
             v = dict(w); v["id"] = w["id"] if k == 0 else w["id"] * 100 + k
             v["nodes"] = [n for n, _ in r]; v["geometry"] = [g for _, g in r]; el.append(v)
+    _ausschnitt.append([st, name, key, R, c, el, innen_, _ms, sp_here])
+# Liegt hinter dem Rand des Ausschnitts nur noch ein kurzes Stück Nebengleis, gehört es ganz zu diesem Bahnhof (REGELN 3.6, Pin 3u9s, 1.1.2027);
+# beim Nachbarn, in dessen Bereich es reicht, hängt es an keinem Gleis und fällt weg
+_CH = kurze_enden.Schweiz(D); _enden = {}
+for a_ in _ausschnitt:
+    a_[5], _enden[a_[2]], _reste = kurze_enden.ergaenze(a_[5], _CH)
+    if not _reste: continue
+    print(f"  Kurze Reste ganz bei {a_[1]}: {sorted(_reste)}")
+    for b_ in _ausschnitt:
+        if b_ is not a_: b_[5] = kurze_enden.fremde_teile(b_[5], _reste, _CH)
+for st, name, key, R, c, el, innen_, _ms, sp_here in _ausschnitt:
     json.dump({"elements": el}, open(os.path.join(OUT, f"{key}.json"), "w"))
     # Echte Gleisenden (5.11.2026, Rochers de Naye: das Endgleis der Zahnradbahn endet am Rand des Ausschnitts und galt
     # als Datenrand, also als Abgang «Linie 122 Glion →» mit Pfeil). Die Schweiz-Daten haben dort keinen Rand: ein Knoten,
     # der auch in den vollständigen Daten nur an einem Gleis hängt, ist ein Gleisende (Stumpen), kein Abgang.
-    _ge = sorted({v["nodes"][k_] for v in el if v["type"] == "way" and v["tags"].get("railway") in SCHMAL | {"rail"}
+    _ge = sorted({n_ for n_ in _enden.get(key, []) if n_ < 0} | {v["nodes"][k_] for v in el if v["type"] == "way" and v["tags"].get("railway") in SCHMAL | {"rail"}
                   for k_ in (0, -1) if v["nodes"][k_] > 0 and _DEG_D[v["nodes"][k_]] == 1})
     spuren = sorted({w["tags"].get("spur", "1435") for w in out_w if w["tags"].get("railway") == "rail"
                      and min(math.dist(xy(g), c) for g in w["geometry"]) < 100}) or sorted(sp_here)

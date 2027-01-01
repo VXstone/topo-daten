@@ -154,6 +154,7 @@ def _platz(p, name, baum, belegt, weit=PLATZ, fremd=None, gr=GR, gut=None):
     return bester
 
 
+HALT_PX = 100          # so weit vom eigenen Perron weg steht ein Haltname im gemeinsamen Titel höchstens
 HALT = re.compile(r'<text x="([-\d.]+)" y="([-\d.]+)" font-size="12" font-weight="400" text-anchor="(\w+)" fill="([^"]*)">([^<]+)</text>')
 
 
@@ -180,37 +181,48 @@ def _halte(svg):
 
 
 def _knotenhalte(svg, osm, bp, L):
-    """Halt in einem Knotenplan mit eigenem Perron weit weg vom Titel («Landquart · Ried», Pin eym5, 1.1.2027): der Name steht beim
-    Perron, gleich gross wie ein Bahnhof. Ohne freie Stelle oder Perron bleibt er im Titel."""
+    """Zwei Halte in einem Bahnhof («Landquart · Ried», Pin eym5; «Lupfig · Birr», Daniel 1.1.2027: für die S-Bahn zwei Halte): jeder
+    Name steht beim eigenen Perron, gleich gross wie ein Bahnhof. Ohne freie Stelle oder Perron bleibt der Name im Titel."""
     from shapely.strtree import STRtree
     from html import escape, unescape
     ort = {x[0]: x[1:3] for x in L if x[3] == "halt"}
+    def perron(n, wege, ps):
+        """Perronbalken des Halts n im Plan (Abstand zur berechneten Stelle ≤ 150 px) oder None."""
+        q = ort[n]
+        nah = [(min((dist(q, (g["lat"], g["lon"])), i) for i, g in enumerate(e["geometry"])), e) for e in osm if e["type"] == "way" and e["id"] in wege and len(e.get("geometry") or []) > 1]
+        if not nah: return None
+        (d, i), e = min(nah, key=lambda x: x[0])
+        if d > 120: return None
+        # Stelle im Plan: gleicher Anteil am Way wie in OSM (Richtung unbekannt: beide), dann der nächste Perronbalken
+        g = [(a["lat"], a["lon"]) for a in e["geometry"]]; lg = [0.0]
+        for a, b in zip(g, g[1:]): lg.append(lg[-1] + dist(a, b))
+        f = lg[i] / (lg[-1] or 1); li = max(wege[e["id"]], key=lambda l: math.dist(l[0], l[-1]))
+        pk = [(li[0][0] + (li[-1][0] - li[0][0]) * u, li[0][1] + (li[-1][1] - li[0][1]) * u) for u in (f, 1 - f)]
+        d, m = min(((min(math.dist(p, m) for p in pk), m) for m in ps), default=(1e9, None))
+        return m if d <= 150 else None
+    text_ = lambda z, n: f'<text x="{z[1]:.1f}" y="{z[2]:.1f}" font-size="16" font-weight="700" text-anchor="{z[3]}" fill="{GRUEN}">{escape(n, quote=False)}</text>'
     for v in (bp or {}).values():
+        weg = False
         for n in v.get("mitglieder", [])[1:] if v.get("titel") else []:
             if n not in ort: continue
-            belegt, _, wege = _lesen(svg); q = ort[n]
+            belegt, _, wege = _lesen(svg)
             kurzname = next((t for t in v["titel"].split(" · ")[1:] if n.endswith(t)), None)
             t_ = kurzname and re.search(r'<text x="([-\d.]+)" y="([-\d.]+)"([^>]*)>([^<]* · %s(?: · [^<]*)?)</text>' % re.escape(escape(kurzname, quote=False)), svg)
             if not t_ or not t_[4].startswith(escape(v["name"], quote=False)): continue
-            nah = [(min((dist(q, (g["lat"], g["lon"])), i) for i, g in enumerate(e["geometry"])), e) for e in osm if e["type"] == "way" and e["id"] in wege and len(e.get("geometry") or []) > 1]
-            if not nah: continue
-            (d, i), e = min(nah, key=lambda x: x[0])
-            if d > 120: continue
-            # Stelle im Plan: gleicher Anteil am Way wie in OSM (Richtung unbekannt: beide), dann der nächste Perronbalken
-            g = [(a["lat"], a["lon"]) for a in e["geometry"]]; lg = [0.0]
-            for a, b in zip(g, g[1:]): lg.append(lg[-1] + dist(a, b))
-            f = lg[i] / (lg[-1] or 1); li = max(wege[e["id"]], key=lambda l: math.dist(l[0], l[-1]))
-            pk = [(li[0][0] + (li[-1][0] - li[0][0]) * u, li[0][1] + (li[-1][1] - li[0][1]) * u) for u in (f, 1 - f)]
-            pe = [(min(math.dist(p, m) for p in pk), m) for m in _perrons(svg)]
-            if not pe: continue
-            d, m = min(pe)
-            if d > 150 or math.dist(m, (float(t_[1]), float(t_[2]))) < 150: continue
+            m = perron(n, wege, _perrons(svg))
+            if not m or math.dist(m, (float(t_[1]), float(t_[2]))) < HALT_PX: continue
             z = _platz(m, n, STRtree(belegt), belegt, PLATZ, None, 16)
             if not z: continue
             titel = escape(" · ".join(x for x in unescape(t_[4]).split(" · ") if x != kurzname), quote=False)
-            svg = svg.replace(t_[0], f'<text x="{t_[1]}" y="{t_[2]}"{t_[3]}>{titel}</text>'
-                              f'<text x="{z[1]:.1f}" y="{z[2]:.1f}" font-size="16" font-weight="700" text-anchor="{z[3]}" fill="{GRUEN}">{escape(n, quote=False)}</text>')
+            svg = svg.replace(t_[0], f'<text x="{t_[1]}" y="{t_[2]}"{t_[3]}>{titel}</text>' + text_(z, n)); weg = True
             print(f"  Halt {n}: Name beim Perron statt im Titel")
+        # der Hauptname stand in der Mitte zwischen den Halten: auch er kommt zum eigenen Perron
+        t_ = weg and v["name"] in ort and re.search(r'<text x="([-\d.]+)" y="([-\d.]+)"[^>]*font-size="16"[^>]*>%s</text>' % re.escape(escape(v["name"], quote=False)), svg)
+        if not t_: continue
+        m = perron(v["name"], _lesen(svg)[2], _perrons(svg))
+        if not m or math.dist(m, (float(t_[1]), float(t_[2]))) < HALT_PX: continue
+        belegt = _lesen(svg.replace(t_[0], ""))[0]; z = _platz(m, v["name"], STRtree(belegt), belegt, PLATZ, None, 16)
+        if z: svg = svg.replace(t_[0], text_(z, v["name"])); print(f"  Halt {v['name']}: Name beim Perron")
     return svg
 
 
