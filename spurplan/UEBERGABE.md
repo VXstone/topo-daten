@@ -518,3 +518,11 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - REGELN 1.21: Solothurn 415 schwarz und dünn, «Anschlussgleis» statt «Lyss». Pin erj6. Im Bahnhofplan Solothurn steht noch «Lyss».
 - Veröffentlicht als v259, 9 Pins «behoben». Der Lauf «seite» lief auf einem EPYC 9V74 ohne Absturz durch (ergebnisse 1e2d10e). Urteil: 0 neue Topologie-Zeilen; «Fehler? Topologie GS 5→6» in Killwangen kam schon im Lauf vom 28.12. (ergebnisse ad8e1f7), also vor den Pins.
 - Nebenwirkung von REGELN 1.21: Killwangen Gütergleis 2 Richtung Dietikon ist durchgehend schwarz (vorher nach dem Bahnhof grün).
+
+### 1.1.2027 – Kleine Pins RhB, Farbe, Nummern, Namen (Branch claude/project-thread-tztxck, noch nicht auf der Seite)
+- REGELN 1.22: Perrons, Nummern, Prellböcke und Pfeile braun in Plänen ohne reine Normalspur; letztes Stück des Dreischienengleises am Planrand braun. Pins lu51, y32x, 4lyt (nur Farbe; die Gleisnummer 1 in Chur steht noch auf der Weiche).
+- REGELN 1.21: Stumpengleise dünn in Cinuos-chel-Brail (Gl. 1) und Reichenau-Tamins. Pins n4s1, yvjc.
+- REGELN 1.20: Gleisnummer am Gleis des OSM-Haltepunkts. Pin akpj (Saas), dazu Lavin, Zernez, Untervaz-Trimmis.
+- REGELN 4.17: Landquart Ried, Chur West und Birr (Region Killwangen) beim Perron statt im Titel. Pin eym5.
+- Region Vereina mit gleicher Lage wie auf dem Branch ergebnisse neu gezeichnet: Topologie-, Achsen- und Streckenprüfung ohne neue Befunde.
+- Gegenprobe: alle Bahnhofpläne der Regionen Killwangen, MOB, SZU, Olten und Neuchâtel sowie Basel, Bern, Konolfingen, Neuchâtel, Vauseyon und Solothurn bytegleich. Der Regionalplan Olten selbst ist lokal nicht neu gezeichnet.
