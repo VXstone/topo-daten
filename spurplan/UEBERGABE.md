@@ -512,7 +512,9 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Behoben: alle Workflows installieren fest `numpy==2.6.0`. Vor einem Wechsel der Fassung den Lauf «seite» auf einem EPYC 9V74/9V45 abwarten (Rechnertyp steht in `ergebnisse/seite/umgebung.txt`).
 - Pläne mit 2.5.5 und 2.6.0 verglichen: Olten und Neuchâtel samt Bahnhofplänen, Anschlüssen und Netzmodellen bytegleich.
 
-### 31.12.2026 – Kleine Pins, nur Text und Farbe (Branch claude/project-thread-5q72jy, noch nicht auf der Seite)
+### 31.12.2026 – Kleine Pins, nur Text und Farbe (Freigabe Daniel 1.1.2027 09:16, Seite v259, main 24ef5963, ergebnisse 02b15c7)
 - REGELN 4.17: Kürzel in kleinen Namen nur wo nötig (Bifang, Schönenwerd Ost, Wöschnau; «Solothurn RM» entfällt), Anschlussgleise grün wie die übrigen Namen. Pins 749m, x7uu, nsyp, n5c8, b15t.
 - REGELN 1.20: Brügg Gl. 2/3 und Grenchen Süd Gl. 2 in `netz/osm_luecken.json`. Pins i1c5, tb6d, jurj. Grenchen Süd Gl. 3 fehlt noch: das Gleis ist als Nebengleis gezeichnet (Zeichnung, nicht nur Text).
 - REGELN 1.21: Solothurn 415 schwarz und dünn, «Anschlussgleis» statt «Lyss». Pin erj6. Im Bahnhofplan Solothurn steht noch «Lyss».
+- Veröffentlicht als v259, 9 Pins «behoben». Der Lauf «seite» lief auf einem EPYC 9V74 ohne Absturz durch (ergebnisse 1e2d10e). Urteil: 0 neue Topologie-Zeilen; «Fehler? Topologie GS 5→6» in Killwangen kam schon im Lauf vom 28.12. (ergebnisse ad8e1f7), also vor den Pins.
+- Nebenwirkung von REGELN 1.21: Killwangen Gütergleis 2 Richtung Dietikon ist durchgehend schwarz (vorher nach dem Bahnhof grün).
