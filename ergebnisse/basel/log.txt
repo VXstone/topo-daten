@@ -18,7 +18,9 @@ geschrieben basel_override.json
 $ spurplan_schema.py --src basel.json --nowarp --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 2 Anschlüsse, s 2577 … 2689 [(2, 0, False, 7)] quer
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 1 Anschlüsse, s 2821 … 3271 [(1, 0, True, 295)] längs
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1524 -> 1520
@@ -46,7 +48,9 @@ Breite linear 1735 px -> entzerrt 2011 px
 $ spurplan_schema.py --src basel.json --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 2 Anschlüsse, s 2577 … 2689 [(2, 0, False, 7)] quer
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 1 Anschlüsse, s 2821 … 3271 [(1, 0, True, 295)] längs
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.21 Dickenwechsel an DKW 1390731760 auf die Schräge gelegt: 1911 -> 1914
@@ -73,7 +77,9 @@ Breite linear 1735 px -> entzerrt 2026 px
 $ spurplan_schema.py --src basel.json --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 2 Anschlüsse, s 2577 … 2689 [(2, 0, False, 7)] quer
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 1 Anschlüsse, s 2821 … 3271 [(1, 0, True, 295)] längs
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1885 -> 1901
@@ -136,7 +142,9 @@ F x=  1733 y=  405  Weiche falsch herum: Weichenanfang in OSM siding (way 899275
 $ spurplan_schema.py --src basel.json --bare --out basel_bare.svg --hauptgleise
 REGELN 3.6 ausgezeichnet statt Pfeil: 14 Ways [27340179, 27340180, 102338419, 137354587, 137354595, 137354600, 137354613, 137354617, 179634229, 179893574, 941945020, 1005892338, 1006443916, 1304230207]
 Bahnhof Basel SBB: Achse 3520 m, Ausschnitt s=1091…2977, 112 Weichen, 97 Perrons
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 2 Anschlüsse, s 2577 … 2689 [(2, 0, False, 7)] quer
 REGELN 3.6 ausgezeichnete Anlage ganz im Plan: 1 Gleisenden, s 2716
+REGELN 3.6 am Planrand bleibt Pfeil: 0 Gleisenden, 1 Anschlüsse, s 2821 … 3271 [(1, 0, True, 295)] längs
 R1c Bündel kompakt: [('kette', 5, 4, 1672, 2391)]
 REGELN 2.4 Weichenfolge: Schräge [380726877, 1304230210] an Ende a
 REGELN 1.21 Dickenwechsel an DKW 299179733 auf die Schräge gelegt: 1885 -> 1901
