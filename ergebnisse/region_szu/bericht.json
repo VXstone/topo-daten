@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2027-01-01 10:20 UTC",
- "code_commit": "acfd0a02333c4c09f531464016b8ead1de0e5746",
+ "erzeugt": "2027-01-01 15:10 UTC",
+ "code_commit": "ea67ead4513dd9b13f6844049cd5e3f4359ccae3",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -21,14 +21,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zurich_binz": {
-   "name": "Zürich Binz",
+  "zurich_saalsporthalle": {
+   "name": "Zürich Saalsporthalle",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zurich_saalsporthalle": {
-   "name": "Zürich Saalsporthalle",
+  "zurich_binz": {
+   "name": "Zürich Binz",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -45,6 +45,12 @@
    "befunde": "Befunde: {'B': 1, 'D': 2, 'F': 3}",
    "optionen": []
   },
+  "borrweg": {
+   "name": "Borrweg",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "zurich_schweighof": {
    "name": "Zürich Schweighof",
    "ok": true,
@@ -53,12 +59,6 @@
   },
   "berghof": {
    "name": "Berghof",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "borrweg": {
-   "name": "Borrweg",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
