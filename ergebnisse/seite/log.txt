@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 212 nur im Regionalplan
 kappen (REGELN 1.6): 41 Enden ausgerichtet, 23 Enden gekürzt
-index.html 4798 KB, 33 Pläne
+index.html 4801 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,11 +62,13 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.8  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         63.0  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4806 KB, 34 Pläne
+index.html 4811 KB, 34 Pläne
 Topologie-Inventur: offen 57 (Kreuzungen 23, Gleis auf Gleis 7, Weichen-Orte 0, Fahrwege wie OSM 13, lose Enden 6, Portale 8, Perrons 0), Ausnahmen 2
-index.html 4824 KB, 35 Pläne
+index.html 4829 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
+region                       veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
+region_ne                    veröffentlicht                      5 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
 olten                        bestätigt 2026-11-08                3 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  W56 2→1 (Wunsch-Summe -3)
@@ -75,7 +77,6 @@ zofingen                     bestätigt 2026-11-08                9 Stellen  gle
 ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  schlechter?  T7 1→2 (Wunsch-Summe +8)
 kerzers                      bestätigt 2026-11-07                2 Stellen  gleichwertig  
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
-murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 31 Pläne, 7 geändert {'vermutlich besser': 3, 'gleichwertig': 3, 'schlechter?': 1}
+Regression: 31 Pläne, 8 geändert {'Topologie offen': 1, 'vermutlich besser': 3, 'gleichwertig': 3, 'schlechter?': 1}
 Ausnahmen: 791 Einträge, 130 Orte: {'Ortswissen': 160, 'Geometrie': 177, 'Schalter': 329, 'Typvorlage': 125} | ohne Grund: 6
 Schalter ohne Regel: 17 · nur-hier-Schalter: 61 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340

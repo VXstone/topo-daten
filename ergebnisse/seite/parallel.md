@@ -4,8 +4,8 @@ Parallel (REGELN 2.7): 10 Befunde GQ in 27 Plänen (dazu 49 an Weichenstücken, 
 - region: Abstand 20.1 → 10.2 px bei -2197/344
 - region_killwangen: Abstand 15.6 → 10.1 px bei 1371/-117
 - region_ne: Abstand 10.0 → 20.2 px bei -6027/2640
-- region_ne: Abstand 10.1 → 9.0 px bei 3581/-3380
-- region_ne: Abstand 11.2 → 10.1 px bei 3634/-3409
+- region_ne: Abstand 10.1 → 9.0 px bei 3576/-3388
+- region_ne: Abstand 11.2 → 10.1 px bei 3629/-3419
 - region_ne: Abstand 10.2 → 20.0 px bei 3582/-3432
 - region_ne: Abstand 10.1 → 16.6 px bei 3593/-3202
 - region_ne: Abstand 10.2 → 20.1 px bei 3590/-3420
