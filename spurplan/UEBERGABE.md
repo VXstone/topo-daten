@@ -542,3 +542,9 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - REGELN 0.8: die Seite eines Haltnamens an Doppelspur prüft auch die Gleise eingesetzter Bahnhofpläne (Schinznach Bad neben Brugg Süd).
 - Falle: der geradeaus gedrehte Pfeil (1.14) nahm in Bern zuerst Gl. 8 den Anschluss; gefunden nur im Vergleich mit Bern, darum Basel und Bern immer mitrechnen.
 - Offen: siehe IDEEN_REVIEW «Reste aus kurze Gleise und lose Enden».
+
+### 1.1.2027 – DKW und Pfeile (19 Pins; noch nicht freigegeben, nicht auf der Seite)
+- REGELN 1.14, 3.6: Pfeile. Pins s70u, zc15, z2a4, 0h19, rsh2, 2ow4, gx9i.
+- REGELN 2.4: Kreuzungen und DKW gerade durch, Weichen auseinander. Pins 61el, pa3m, 0vou, ugc7, m31s, 8dfm.
+- Falle: kurze Verbindungen (3.6) erst als letzter Durchgang und nicht an reinen Kreuzungspunkten, sonst verliert Bern die Brücke bei Gl. 12/13 und Chur ein Gleis.
+- Offen: rgid, 38fn, b7nn, r2n5, ub1o, fb53, siehe IDEEN_REVIEW «Reste aus DKW und Pfeile».
