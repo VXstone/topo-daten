@@ -1,7 +1,7 @@
 {
  "region": "mob",
- "erzeugt": "2027-01-01 03:43 UTC",
- "code_commit": "24ef5963b9e3b9bc553e45d09cce8411908fac44",
+ "erzeugt": "2027-01-01 10:12 UTC",
+ "code_commit": "acfd0a02333c4c09f531464016b8ead1de0e5746",
  "bahnhoefe": {
   "schonried": {
    "name": "Schönried",
@@ -97,12 +97,6 @@
     "--hauptgleise"
    ]
   },
-  "chernex": {
-   "name": "Chernex",
-   "ok": true,
-   "befunde": "Befunde: {'B': 1, 'F': 1}",
-   "optionen": []
-  },
   "allieres": {
    "name": "Allières",
    "ok": true,
@@ -113,6 +107,12 @@
    "name": "Chamby",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "chernex": {
+   "name": "Chernex",
+   "ok": true,
+   "befunde": "Befunde: {'B': 1, 'F': 1}",
    "optionen": []
   },
   "jaman": {
@@ -127,14 +127,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "saanenmoser": {
-   "name": "Saanenmöser",
+  "oeschseite": {
+   "name": "Oeschseite",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "oeschseite": {
-   "name": "Oeschseite",
+  "saanenmoser": {
+   "name": "Saanenmöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -265,14 +265,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "glion_college": {
-   "name": "Glion-Collège",
+  "vernex": {
+   "name": "Vernex",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "vernex": {
-   "name": "Vernex",
+  "glion_college": {
+   "name": "Glion-Collège",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
