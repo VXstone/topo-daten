@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 4 (SP1 region_killwangen, SP1 region_vereina, SP3 olten, SP3 region)",
- "seit": "02b15c74",
+ "zusammenfassung": "Topologie offen 48 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 2 (SP3 olten, SP3 region)",
+ "seit": "1ae4b42",
  "geeicht": [
   "GE",
   "GGk",
@@ -78,11 +78,11 @@
   "olten": false,
   "olten_hammer": false,
   "region": false,
-  "region_killwangen": true,
+  "region_killwangen": false,
   "region_mob": false,
   "region_ne": false,
   "region_szu": false,
-  "region_vereina": true,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -98,16 +98,6 @@
  "neu_pins": [],
  "behoben": [],
  "sperre_sp": [
-  {
-   "sperre": "SP1",
-   "plan": "region_killwangen",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_vereina",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
   {
    "sperre": "SP3",
    "plan": "olten",
