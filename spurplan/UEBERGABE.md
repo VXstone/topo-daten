@@ -528,13 +528,14 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Gegenprobe: alle Bahnhofpläne der Regionen Killwangen, MOB, SZU, Olten und Neuchâtel sowie Basel, Bern, Konolfingen, Neuchâtel, Vauseyon und Solothurn bytegleich. Der Regionalplan Olten selbst ist lokal nicht neu gezeichnet.
 - Veröffentlicht als v260 (ergebnisse 1ae4b42), 6 Pins «behoben», 4lyt bleibt offen. Urteil: 0 neue Topologie-Zeilen; geändert nur die Regionalpläne Vereina und Killwangen (Name Birr), Olten und Neuchâtel bytegleich. Lage unverändert.
 
-### 1.1.2027 – Kleine Pins, Rest Schrift und Farbe (noch nicht auf der Seite, wartet auf Daniels Ja)
+### 1.1.2027 – Kleine Pins, Rest Schrift und Farbe (seit 1.1.2027 17:34 auf der Seite, v261, main ea67ead4)
 - REGELN 1.20: Gleisnummern an Halten der Doppelspur (Pin 8kyo Bettlach; auch Pieterlen, Bellach, Solothurn Allmend, Deitingen, Schinznach Bad, Neuenhof, Malans), Seite an der OSM-Lage aller acht nachgeprüft. Chur Gl. 1 neben statt auf der Weiche (Pin 4lyt).
 - REGELN 1.21: Gütergleise unter dem grünen Gleis (Pin 3vkg). REGELN 2.10: Prellböcke gleich gross (Pin n9e8). REGELN 4.17: Namen (Pins i7mf, rvjc, nvl4).
 - Gegenprobe: von 268 Bahnhofplänen der sechs Regionen ändern 10 (neun nur in der Reihenfolge Schwarz/Grün, Chur die Nummer); Basel und Solothurn bildgleich, Bern, Neuchâtel, Vauseyon, Konolfingen bytegleich. In den sechs Regionalplänen ändern nur Texte, Punkte und diese Reihenfolge; `netz_lage.py --pruefen` ohne neue Meldung.
 - Offen: ys5f (Brückensymbol Brugg zu kurz, Regel für alle Drehungen): Zeichnung, nicht nur Schrift.
+- Veröffentlicht als v261 (ergebnisse 43d1708), 7 Pins «behoben» (8kyo, 4lyt, 3vkg, n9e8, i7mf, rvjc, nvl4). Urteil: 0 neue Topologie-Zeilen; Sperren SP1/SP3 nur formal (kein Schritt eingetragen). Prüfstand rot wie vorher, Tabelle unverändert. Lage unverändert.
 
-### 1.1.2027 – Kurze Gleise und lose Enden (23 Pins; noch nicht auf der Seite, wartet auf Daniels Ja)
+### 1.1.2027 – Kurze Gleise und lose Enden (23 Pins; Freigabe Daniel 1.1.2027 17:42, wird v262)
 - REGELN 3.6: kurze Reste hinter dem Rand des Datenausschnitts ganz zeichnen, nicht angebundene OSM-Stücke weglassen (`kurze_enden.py`). Die Werkstatt-Ausschnitte von Olten und Neuchâtel sind damit nachgeführt; wiederholbar mit `python3 kurze_enden.py <region_x.json> --daten schweiz_bahn.json.gz`.
 - REGELN 1.14, 1.21, 4.7: Pfeil an der Weichenspitze geradeaus, Gl. 1 Lenzburg und Gl. 2 Estavayer angebunden, Vermerk «weiter» nur bei fehlenden Daten.
 - Falle: ein Rest darf nur dazu, wenn er nahe am Plan bleibt. Die erste Fassung zog in Brugg ein anderes Gleisfeld herein und legte in Othmarsingen ein Abstellgleis in die Flucht von Gl. 4.
