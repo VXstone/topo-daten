@@ -540,5 +540,5 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - REGELN 1.14, 1.21, 4.7: Pfeil an der Weichenspitze geradeaus, Gl. 1 Lenzburg und Gl. 2 Estavayer angebunden, Vermerk «weiter» nur bei fehlenden Daten.
 - Falle: ein Rest darf nur dazu, wenn er nahe am Plan bleibt. Die erste Fassung zog in Brugg ein anderes Gleisfeld herein und legte in Othmarsingen ein Abstellgleis in die Flucht von Gl. 4.
 - REGELN 0.8: die Seite eines Haltnamens an Doppelspur prüft auch die Gleise eingesetzter Bahnhofpläne (Schinznach Bad neben Brugg Süd).
-- Falle: der geradeaus gedrehte Pfeil (1.14) nahm in Bern zuerst Gl. 8 den Anschluss; gefunden nur im Vergleich mit Bern, darum Basel und Bern immer mitrechnen.
+- Falle: der geradeaus gedrehte Pfeil (1.14) nahm in Bern zuerst Gl. 8 den Anschluss; gefunden nur im Vergleich mit Bern, darum Basel und Bern immer mitrechnen. Lokal nur mit `SBB_PO` gleich wie auf GitHub; ohne diese Angabe sah der Vergleich einen falschen Pfeil in Bern nicht.
 - Offen: siehe IDEEN_REVIEW «Reste aus kurze Gleise und lose Enden».

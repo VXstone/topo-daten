@@ -6042,6 +6042,13 @@ for sg in segs:
 
 # Regel 38 (nur --hauptgleise): Weichen in weggelassene Anlagen (Rangier-/Güter-/Anschlussgleise) als Abgang andeuten -
 # "eine Weiche ab Hauptgleis muss mindestens angedeutet werden"
+def _frei38(n_, r_, x_, y_, L_=34):
+    """Liegt geradeaus hinter der Weiche n_ auf ihrer Ebene auf L_ px kein anderes gezeichnetes Gleis?"""
+    for x in segs:
+        if n_ in (x["nodes"][0], x["nodes"][-1]) or not (x["nodes"][0] in home and x["nodes"][-1] in home and x["nodes"][0] in SD and x["nodes"][-1] in SD): continue
+        xa_, xb_ = sorted((xpos(x["nodes"][0], x["s0"]), xpos(x["nodes"][-1], x["s1"]))); u_, v_ = sorted((x_ + r_ * 1, x_ + r_ * L_))
+        if xa_ < v_ and xb_ > u_ and min(abs(ypos(x["nodes"][0]) - y_), abs(ypos(x["nodes"][-1]) - y_)) < 6: return False
+    return True
 CONT38 = dict(_GERADE38)
 R38_ST = {}
 R47_P = []
@@ -6222,9 +6229,10 @@ if ARGS.hauptgleise and RU.get("r38", True):
                 PFEIL_ZIEL.append((_xp, _yv, 0.0 if dr_ > 0 else math.pi, dict(way=int(e["id"]), knoten=n_, ll=list(LL[n_]) if n_ in LL else None))); continue
             # Endet das gezeichnete Gleis an dieser Weiche und käme der Pfeil rückwärts neben ihm zu liegen, läuft es in Wirklichkeit an der
             # Weichenspitze geradeaus weiter: der Pfeil zeigt dorthin (Untervaz-Trimmis 2339746150, Landquart; Pins xbz7, wr9m, 1.1.2027, REGELN 1.14).
-            # Nicht bei Streckengleisen, die nur am Planrand aufhören (Bern Gl. 8 und 9)
+            # Nicht bei Streckengleisen, die nur am Planrand aufhören (Bern Gl. 8 und 9) und nicht, wo auf derselben Ebene gleich ein
+            # anderes Gleis folgt (Bern 793916363: der Pfeil läge auf ihm)
             _an = [SD[x["nodes"][-1 if x["nodes"][0] == n_ else 0]][0] - SD[n_][0] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1]) and x["nodes"][0] in SD and x["nodes"][-1] in SD]
-            if n_ in home and _an and all(v_ * dr_ > 0 for v_ in _an) and not any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])): CONT38[n_] = -dr_; continue
+            if n_ in home and _an and all(v_ * dr_ > 0 for v_ in _an) and not any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])) and _frei38(n_, -dr_, xe_, ye_): CONT38[n_] = -dr_; continue
             L_ = 22; ex_, ey_ = xe_ + dr_ * L_ * 0.5, ye_ + up_ * L_ * 0.866
             svg_paths[False].append(f"M{xe_:.1f},{ye_:.1f}L{ex_:.1f},{ey_:.1f}"); D_ID.append(({"data-w": int(e["id"])}, f"M{xe_:.1f},{ye_:.1f}L{ex_:.1f},{ey_:.1f}"))
             STUBS.append((ex_, ey_, math.atan2(ey_ - ye_, ex_ - xe_)))
