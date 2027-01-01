@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2027-01-01 18:30 UTC",
- "code_commit": "72f8dcaba6956fc7cb2728b25a4fa68517639347",
+ "erzeugt": "2027-01-01 19:57 UTC",
+ "code_commit": "cafe515b3e9e59e9a370586481399f5f7941da1d",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -57,16 +57,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "la_punt_chamues_ch": {
-   "name": "La Punt Chamues-ch",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "davos_frauenkirch": {
    "name": "Davos Frauenkirch",
    "ok": true,
    "befunde": "Befunde: {'A': 1}",
+   "optionen": []
+  },
+  "la_punt_chamues_ch": {
+   "name": "La Punt Chamues-ch",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "s_chanf": {
@@ -149,6 +149,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "chur": {
+   "name": "Chur",
+   "ok": true,
+   "befunde": "Befunde: {'A': 1, 'B': 5, 'D': 1}",
+   "optionen": [
+    "--hauptgleise"
+   ]
+  },
   "bonaduz": {
    "name": "Bonaduz",
    "ok": true,
@@ -159,14 +167,6 @@
    "name": "Ems Werk",
    "ok": true,
    "befunde": "Befunde: {'D': 3}",
-   "optionen": [
-    "--hauptgleise"
-   ]
-  },
-  "chur": {
-   "name": "Chur",
-   "ok": true,
-   "befunde": "Befunde: {'A': 1, 'B': 5, 'D': 1}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -183,16 +183,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "reichenau_tamins": {
-   "name": "Reichenau-Tamins",
-   "ok": true,
-   "befunde": "Befunde: {'B': 4}",
-   "optionen": []
-  },
   "rodels_realta": {
    "name": "Rodels-Realta",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "reichenau_tamins": {
+   "name": "Reichenau-Tamins",
+   "ok": true,
+   "befunde": "Befunde: {'B': 4}",
    "optionen": []
   },
   "rothenbrunnen": {
@@ -363,14 +363,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "schiers_schlangenboden": {
-   "name": "Schiers Schlangenboden",
+  "kublis_ariesch": {
+   "name": "Küblis Ariesch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "kublis_ariesch": {
-   "name": "Küblis Ariesch",
+  "schiers_schlangenboden": {
+   "name": "Schiers Schlangenboden",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -435,14 +435,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "buel": {
-   "name": "Büel",
+  "carolina": {
+   "name": "Carolina",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "carolina": {
-   "name": "Carolina",
+  "buel": {
+   "name": "Büel",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -459,14 +459,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "muot": {
-   "name": "Muot",
+  "zizers_altloser": {
+   "name": "Zizers Altlöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zizers_altloser": {
-   "name": "Zizers Altlöser",
+  "muot": {
+   "name": "Muot",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
