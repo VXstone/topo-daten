@@ -197,6 +197,12 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - Chernex (Pin 5ve1): drei Weichen auf 43 m, der Abgang liegt im Plan vor der Einmündung (Überstand 10 px). Reihenfolge der Weichen beim Entzerren.
 - Egerkingen Süd (Pin 9tdb): gehört zum Gleisfeld Richtung Oberbuchsiten und Hägendorf, Pfeile beidseits sind richtig.
 
+### Reste aus Knicke und Treppen (2.1.2027, zu REGELN 1.2, 1.8, 5.1)
+- Neue Pins vom 2.1., mit dieser Fassung gelöst: nexn (Niederbipp Industrie), unze (Brugg). Noch nicht: m70j Oberbuchsiten (das Gleis steht am Pfeil rund 3 px über die
+  Rundung hinaus, `_knubbel` erkennt das Ende nicht), 8cks Suhr (Bogen nach oben auf einem Weg mit Weiche), afxr Oensingen–Niederbipp (Nebengleis läuft auf der freien
+  Strecke schräg zwischen zwei Abständen, statt mit einer Stufe), lo39 (Pfeil auf dem Gleis, zweiter Pfeil am selben Ort).
+- Gexi: ein Haken des Brückensymbols berührt das innere Gleis leicht.
+
 ### Reste aus DKW und Pfeile (1.1.2027, zu REGELN 1.14, 2.4, 3.6)
 - Biel (Pin rgid): die Anlage am Pfeil (Gl. 79, 95–99, Way 1222322701) auszeichnen und näher ans Streckengleis bringen; gehört zu den Ebenen in Biel (Pins 8v3x, r3fr).
 - Olten (Pin 38fn): Pfeil mitten im Gleisfeld, bleibt neben den Hand-Linien.
