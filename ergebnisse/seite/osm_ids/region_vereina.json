@@ -3,39 +3,18 @@
  "abdeckung": {
   "schicht": true,
   "gruppen": 82,
-  "laenge_mit_id": 151611,
+  "laenge_mit_id": 150684,
   "laenge_nur_strecke": 0,
   "laenge_ohne_id": 77,
   "anteil_mit_id": 0.999,
   "anteil_nur_strecke": 0.0,
   "ways": 1553,
   "knoten": {
-   "switch": 484,
+   "switch": 485,
    "buffer_stop": 103,
-   "railway_crossing": 5
+   "railway_crossing": 4
   },
   "knoten_mehrfach": []
  },
- "befunde": [
-  {
-   "regel": "GS",
-   "x": 1155.7,
-   "y": 2832.9,
-   "ways": [
-    208973116,
-    208973122
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973116 × 208973122 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)"
-  },
-  {
-   "regel": "GS",
-   "x": 1152.7,
-   "y": 2827.2,
-   "ways": [
-    208973122,
-    208973125
-   ],
-   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973122 × 208973125 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)"
-  }
- ]
+ "befunde": []
 }

@@ -3,11 +3,40 @@
  "plan": "region.svg",
  "weichen": 211,
  "orte": {
-  "plan": 201,
+  "plan": 200,
   "strecke": 10
  },
- "offen": 0,
- "stellen": [],
+ "offen": 1,
+ "stellen": [
+  {
+   "schluessel": "region_killwangen:HT8b:1219183231",
+   "region": "region_killwangen",
+   "regel": "HT8b",
+   "text": "Weiche fehlt im Plan",
+   "weichen": [
+    1219183231
+   ],
+   "orte": [],
+   "strecke": "Killwangen-Spreitenbach–Wettingen",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ],
+   "lage": [
+    1037.1,
+    -7.5
+   ],
+   "lagen": [
+    [
+     1037.1,
+     -7.5
+    ]
+   ],
+   "osm": [
+    "https://www.openstreetmap.org/node/1219183231"
+   ],
+   "status": "offen"
+  }
+ ],
  "register": [
   {
    "id": 25522428,
@@ -1582,9 +1611,7 @@
    "id": 1219183231,
    "lat": 47.435566,
    "lon": 8.3485329,
-   "orte": [
-    "plan:killwangen_spreitenbach"
-   ],
+   "orte": [],
    "gleise": [
     105880299,
     105880303
@@ -1592,7 +1619,11 @@
    "hauptgleis": true,
    "strecke": "Killwangen-Spreitenbach–Wettingen",
    "_si": 13,
-   "abstand_strecke_m": 7
+   "abstand_strecke_m": 7,
+   "befund": "HT8b",
+   "grund": [
+    "an keinem Ort gezeichnet"
+   ]
   },
   {
    "id": 1219183256,

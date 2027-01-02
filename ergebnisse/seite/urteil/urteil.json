@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 15 (SP1 basel, SP1 bern, SP1 mob__chamby, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 zofingen, SP2 basel, SP2 region_szu, SP2 region_vereina, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 46 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 3; Sperre SP: 15 (SP1 basel, SP1 bern, SP1 mob__chamby, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 zofingen, SP2 basel, SP2 region_killwangen, SP2 region_szu, SP3 olten, SP3 region)",
  "seit": "a867e34",
  "geeicht": [
   "GE",
@@ -41,29 +41,30 @@
    "falsch": 0
   },
   "region_killwangen": {
-   "offen": 7,
+   "offen": 8,
    "ungeeicht": 2,
-   "falsch": 0
+   "falsch": 1
   },
   "region_ne": {
    "offen": 1,
    "ungeeicht": 0,
    "falsch": 0
   },
-  "region_vereina": {
-   "offen": 2,
-   "ungeeicht": 6,
-   "falsch": 0
-  },
   "region": {
    "offen": 1,
    "ungeeicht": 1,
+   "falsch": 0
+  },
+  "region_vereina": {
+   "offen": 0,
+   "ungeeicht": 6,
    "falsch": 0
   }
  },
  "abgenommen": {},
  "plan_geaendert": {
   "basel": true,
+  "region_killwangen": true,
   "aarau": false,
   "bern": true,
   "ins": false,
@@ -78,7 +79,6 @@
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_killwangen": true,
   "region_mob": true,
   "region_ne": true,
   "region_szu": true,
@@ -102,12 +102,42 @@
    "x": 2013.3,
    "y": 284.4,
    "bahnhof": "basel"
+  },
+  {
+   "schluessel": "region_killwangen:HT8b:1219183231",
+   "plan": "region_killwangen",
+   "regel": "HT8b",
+   "art": "Weichen-Orte",
+   "text": "Weiche fehlt im Plan: Killwangen-Spreitenbach–Wettingen  an keinem Ort gezeichnet (OSM 1219183231)",
+   "x": 1037.1,
+   "y": -7.5,
+   "bahnhof": null
   }
  ],
  "neu_gemessen": [],
  "neu_ungeeicht": [],
  "neu_pins": [],
  "behoben": [
+  {
+   "schluessel": "region_vereina:GS:1156:2832",
+   "plan": "region_vereina",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973116 × 208973122 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)",
+   "x": 1156.2,
+   "y": 2831.8,
+   "bahnhof": null
+  },
+  {
+   "schluessel": "region_vereina:GS:1153:2826",
+   "plan": "region_vereina",
+   "regel": "GS",
+   "art": "Kreuzungen",
+   "text": "Kreuzung ohne OSM-Grund (IDs): Way 208973122 × 208973125 – kein gemeinsamer Knoten, gleiche Ebene (samedan / samedan)",
+   "x": 1153.2,
+   "y": 2826.1,
+   "bahnhof": null
+  },
   {
    "schluessel": "basel:HT2:438:610",
    "plan": "basel",
@@ -151,6 +181,11 @@
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
+   "sperre": "SP2",
+   "plan": "region_killwangen",
+   "text": "G0 schlechter als veröffentlicht: GS 6→8"
+  },
+  {
    "sperre": "SP1",
    "plan": "region_mob",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
@@ -174,11 +209,6 @@
    "sperre": "SP1",
    "plan": "region_vereina",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_vereina",
-   "text": "G0 schlechter als veröffentlicht: GT 2→3"
   },
   {
    "sperre": "SP1",
