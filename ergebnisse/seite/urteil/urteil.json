@@ -1,7 +1,7 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 46 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 5 falsch, 0 neu gemessen, 1 ungeeicht, 0 Pins; behoben 8; Sperre SP: 9 (SP1 kerzers, SP1 region, SP1 region_killwangen, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP2 region_vereina, SP3 olten, SP3 region)",
- "seit": "43d1708",
+ "zusammenfassung": "Topologie offen 46 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 0 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 0; Sperre SP: 5 (SP1 aarau, SP1 region, SP1 region_ne, SP3 olten, SP3 region)",
+ "seit": "eb66b0e",
  "geeicht": [
   "GE",
   "GGk",
@@ -43,7 +43,7 @@
   "region_killwangen": {
    "offen": 7,
    "ungeeicht": 2,
-   "falsch": 5
+   "falsch": 0
   },
   "region_ne": {
    "offen": 1,
@@ -63,12 +63,11 @@
  },
  "abgenommen": {},
  "plan_geaendert": {
-  "region_killwangen": true,
-  "aarau": false,
+  "aarau": true,
   "basel": false,
   "bern": false,
   "ins": false,
-  "kerzers": true,
+  "kerzers": false,
   "konolfingen": false,
   "mob__chamby": false,
   "mob__montbovon": false,
@@ -79,10 +78,11 @@
   "olten": false,
   "olten_hammer": false,
   "region": true,
+  "region_killwangen": false,
   "region_mob": false,
   "region_ne": true,
-  "region_szu": true,
-  "region_vereina": true,
+  "region_szu": false,
+  "region_vereina": false,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -92,158 +92,15 @@
   "zofingen": false
  },
  "messlatte": [],
- "neu_falsch": [
-  {
-   "schluessel": "region_killwangen:GE:-1368:1204",
-   "plan": "region_killwangen",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 190 px",
-   "x": -1367.6,
-   "y": 1203.6,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_killwangen:GGk:1514:-357",
-   "plan": "region_killwangen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1513.5,
-   "y": -356.9,
-   "bahnhof": "wurenlos"
-  },
-  {
-   "schluessel": "region_killwangen:GGk:-1018:-780",
-   "plan": "region_killwangen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.4 px² neben dem Gleis heraus, in das es mündet",
-   "x": -1017.9,
-   "y": -779.6,
-   "bahnhof": "brugg"
-  },
-  {
-   "schluessel": "region_killwangen:GGk:-702:-734",
-   "plan": "region_killwangen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.9 px² neben dem Gleis heraus, in das es mündet",
-   "x": -701.9,
-   "y": -734.1,
-   "bahnhof": "brugg"
-  },
-  {
-   "schluessel": "region_killwangen:HT3:-1066:618",
-   "plan": "region_killwangen",
-   "regel": "HT3",
-   "art": "Fahrwege wie OSM",
-   "text": "Gleis an falscher Weiche: Way 108961540 hängt im Plan an Weiche 251699046, in OSM an 966025076",
-   "x": -1066.0,
-   "y": 618.2,
-   "bahnhof": "othmarsingen"
-  }
- ],
+ "neu_falsch": [],
  "neu_gemessen": [],
- "neu_ungeeicht": [
-  {
-   "schluessel": "region_killwangen:PT3:1442:-117",
-   "plan": "region_killwangen",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 1442.0,
-   "y": -117.1,
-   "bahnhof": null
-  }
- ],
+ "neu_ungeeicht": [],
  "neu_pins": [],
- "behoben": [
-  {
-   "schluessel": "region_killwangen:GE:-1295:1079",
-   "plan": "region_killwangen",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "loses Gleisende, Stück 190 px",
-   "x": -1294.8,
-   "y": 1079.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_vereina:GE:-3741:-3242",
-   "plan": "region_vereina",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 2.5 px neben einem Gleis (Stoss), Stück 13 px",
-   "x": -3740.7,
-   "y": -3241.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_vereina:GE:-2878:-3868",
-   "plan": "region_vereina",
-   "regel": "GE",
-   "art": "lose Enden",
-   "text": "Gleisende 0.0 px neben einem Gleis (Stoss), Stück 11 px",
-   "x": -2878.2,
-   "y": -3868.2,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_killwangen:GGk:1395:-327",
-   "plan": "region_killwangen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.5 px² neben dem Gleis heraus, in das es mündet",
-   "x": 1394.8,
-   "y": -327.1,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_killwangen:GGk:-945:-701",
-   "plan": "region_killwangen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.4 px² neben dem Gleis heraus, in das es mündet",
-   "x": -945.2,
-   "y": -701.0,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_killwangen:GGk:-629:-656",
-   "plan": "region_killwangen",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.9 px² neben dem Gleis heraus, in das es mündet",
-   "x": -629.2,
-   "y": -655.5,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_vereina:GGk:-3742:-3239",
-   "plan": "region_vereina",
-   "regel": "GGk",
-   "art": "Gleis auf Gleis",
-   "text": "Knubbel: Gleisende sticht 0.2 px² neben dem Gleis heraus, in das es mündet",
-   "x": -3742.0,
-   "y": -3239.3,
-   "bahnhof": null
-  },
-  {
-   "schluessel": "region_killwangen:PT3:1310:-94",
-   "plan": "region_killwangen",
-   "regel": "PT3",
-   "art": "Portale",
-   "text": "Portal ohne OSM-Portalstelle",
-   "x": 1310.3,
-   "y": -94.2,
-   "bahnhof": null
-  }
- ],
+ "behoben": [],
  "sperre_sp": [
   {
    "sperre": "SP1",
-   "plan": "kerzers",
+   "plan": "aarau",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
   },
   {
@@ -253,28 +110,8 @@
   },
   {
    "sperre": "SP1",
-   "plan": "region_killwangen",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
    "plan": "region_ne",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_szu",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP1",
-   "plan": "region_vereina",
-   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
-  },
-  {
-   "sperre": "SP2",
-   "plan": "region_vereina",
-   "text": "G0 schlechter als veröffentlicht: GS 6→7"
   },
   {
    "sperre": "SP3",

@@ -4,22 +4,22 @@
 
 | Plan | HT1 | HT2 | HT3 | HT4 | HT5 | HT6 | HT7 | Summe |
 |---|---|---|---|---|---|---|---|---|
-| basel | **9** (Basis 0) | **16** (Basis 0) | **6** (Basis 0) | **1** (Basis 0) | **388** (Basis 0) | · | · | 420 |
+| basel | **9** (Basis 0) | **17** (Basis 0) | **6** (Basis 0) | **1** (Basis 0) | **388** (Basis 0) | · | · | 421 |
 | olten | 10 | 21 | 5 | 4 | 165 | · | · | 205 |
 | bern | **10** (Basis 0) | **5** (Basis 0) | · | **1** (Basis 0) | **10** (Basis 0) | · | · | 26 |
 | rothrist | 1 ↓2 | 1 ↓4 | · | · | 5 | · | · | 7 |
 | vereina__klosters_platz | 3 | · | · | · | 1 | · | · | 4 |
 | aarau | 3 | 0 ↓4 | · | 0 ↓1 | 0 ↓9 | · | · | 3 |
 | konolfingen | · | 0 ↓2 | · | · | 3 ↓6 | · | · | 3 |
-| mob__montbovon | **3** (Basis 2) | · | · | · | · | · | · | 3 |
 | solothurn | **3** (Basis 2) | 0 ↓1 | · | · | 0 ↓14 | · | · | 3 |
 | ins | · | · | · | · | **2** (Basis 0) | · | · | 2 |
+| mob__montbovon | 2 | · | · | · | · | · | · | 2 |
 | szu__zurich_giesshubel | · | 0 ↓2 | · | · | 2 | · | · | 2 |
 | vereina__sagliains | 0 ↓1 | 1 | · | · | 1 | · | · | 2 |
+| mob__montreux | · | 1 | · | · | · | · | · | 1 |
 | mob__zweisimmen | **1** (Basis 0) | 0 ↓3 | · | · | · | · | · | 1 |
 | zofingen | 1 | · | · | · | 0 ↓2 | · | · | 1 |
 | mob__chamby | 0 ↓1 | 0 ↓1 | · | 0 ↓1 | 0 ↓1 | · | · | 0 |
-| mob__montreux | · | 0 ↓1 | · | · | · | · | · | 0 |
 | murten | · | · | · | · | · | · | · | 0 |
 | neuchatel | · | · | · | · | · | · | · | 0 |
 | olten_hammer | · | · | · | · | · | · | · | 0 |
@@ -44,7 +44,7 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1404.2/658.4: OSM-Weiche 298822550 ohne Abzweig im Plan
   - 2015.9/309.2: OSM-Weiche 1900400034 ohne Abzweig im Plan
   - 1879.8/381.2: OSM-Weiche 1390731771 ohne Abzweig im Plan
-- **basel** HT2: 0 → 16
+- **basel** HT2: 0 → 17
   - 2057.5/237.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 466.9/573.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 658.1/573.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
@@ -61,6 +61,7 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
   - 1077.7/360.9: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 1010.5/477.2: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
   - 2091.9/360.4: Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung
+  - 2110.9/381.2: Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung
 - **basel** HT3: 0 → 6
   - 1911.5/350.5: Gleis (Way 182405579) im Plan an Knoten 1390731770 angebunden, in OSM nicht
   - 1096.8/381.2: Gleis (Way 27290878) im Plan an Knoten 299177311 angebunden, in OSM nicht
@@ -492,10 +493,6 @@ Regeln: HT1 = OSM-Weiche am Hauptgleis ohne Abzweig im Plan; HT2 = Abzweig am Ha
 - **ins** HT5: 0 → 2
   - 1016.8/206.0: Fahrweg Abgang 220 Bern (1242293762) ↔ Gl. 45 im Plan, nicht in OSM
   - 853.5/209.9: Fahrweg Abgang 256 Murten (444590867) ↔ Gl. 45 in OSM, fehlt im Plan
-- **mob__montbovon** HT1: 2 → 3
-  - 245.2/189.8: OSM-Weiche 427804058 ohne Abzweig im Plan
-  - 349.7/158.0: OSM-Weiche 6734556938 ohne Abzweig im Plan
-  - 254.0/110.0: OSM-Weiche 1800157314 ohne Abzweig im Plan
 - **mob__zweisimmen** HT1: 0 → 1
   - 459.3/272.0: OSM-Weiche 4030958947 ohne Abzweig im Plan
 - **solothurn** HT1: 2 → 3

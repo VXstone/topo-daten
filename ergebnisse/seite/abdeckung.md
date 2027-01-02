@@ -25,7 +25,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | ✓ | ce8r | solothurn | G6 | 12.7 | 90 Grad |
 | · | cw2j | aarau |  | 255.8 | Tunnel nur ein Gleis unter den anderen durch |
 | · | dmr7 | region |  | 617.6 | Weichen sehen wie DKW aus |
-| · | es9y | mob__montreux |  | 111.3 | Perronnummern braun Meterspur |
+| · | es9y | mob__montreux |  | 82.6 | Perronnummern braun Meterspur |
 | · | ezxj | konolfingen |  | 75.6 | grünes Perron? |
 | ✓ | f3mp | olten | VB1 | 36.9 | nicht ausgerundeter Knick |
 | ✓ | fmlk | aarau | VB1, VD1 | 29.2 | Zwischengeraden |
@@ -43,7 +43,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | lld9 | olten |  | 119.8 | Anschlussgleise südlich Olten |
 | · | lotw | mob__chamby |  | 60.4 | Pfeil andere Seite, Stumpen am Perron |
 | ✓ | mkad | aarau | VD1 | 30.1 | Meterspur-Perron? |
-| · | mp8h | mob__montreux |  | 110.2 | 90 Grad? |
+| · | mp8h | mob__montreux |  | 82.2 | 90 Grad? |
 | ✓ | obvp | solothurn | MK, MZ | 2.5 | 90 Grad Knick? |
 | ✓ | q31m | mob__zweisimmen | MQ | 15.5 | Meterspur an 6/7 nicht angebunden |
 | · | qotw | vereina__klosters_platz |  | 83.2 | Mittelperron zwischen 2 und 3 |
@@ -56,7 +56,7 @@ Befund < 40 px im selben Plan, ohne G2.
 | · | uyue | solothurn |  | 45.2 | Perron auf Gleis, gerader Knubbel |
 | · | v2w8 | region_mob |  | 225.0 | Riesenabstand Schiebebühne |
 | ✓ | vnyq | aarau | VB1, VD1 | 9.2 | Zwischengerade |
-| · | wvrp | mob__zweisimmen |  | 53.4 | kreuzt das andere oder biegt von DKW falsch ab |
+| · | wvrp | mob__zweisimmen |  | 55.7 | kreuzt das andere oder biegt von DKW falsch ab |
 | · | wyu2 | region_mob |  | 248.9 | dieser Perron? |
 | · | xke0 | solothurn |  | 119.8 | Zwischengerade, doppelter Abstand |
 | · | z6f2 | konolfingen |  | 63.0 | DKW? |

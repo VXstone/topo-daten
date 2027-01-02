@@ -643,6 +643,26 @@
 ]
 },
 {
+"regel": "VB2",
+"x": 2110.9,
+"y": 381.2,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+102315425,
+180565330,
+180565334,
+180565335,
+180565930,
+180565931,
+899275858,
+1304230211,
+1460031285
+],
+"farben": [
+"gruen"
+]
+},
+{
 "regel": "VD1",
 "x": 565.5,
 "y": 573.2,
@@ -850,7 +870,7 @@
 "info": {
 "dkw_osm_unvollstaendig": [],
 "gleise": 203,
-"knoten_plan": 113,
+"knoten_plan": 114,
 "dkw_plan": 31,
 "knoten_osm": 116,
 "versatz_y": 0.0,

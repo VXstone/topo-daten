@@ -34,12 +34,29 @@
 "farben": [
 "braun"
 ]
+},
+{
+"regel": "VB2",
+"x": 391.0,
+"y": 158.0,
+"text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+39846364,
+274706711,
+274706715,
+963691446,
+963691447,
+1517084789
+],
+"farben": [
+"braun"
+]
 }
 ],
 "info": {
 "dkw_osm_unvollstaendig": [],
 "gleise": 43,
-"knoten_plan": 24,
+"knoten_plan": 25,
 "dkw_plan": 3,
 "knoten_osm": 25,
 "versatz_y": 0.0,
