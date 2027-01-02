@@ -234,6 +234,8 @@ def osm_tags(pfad):
         elif e["type"] == "way": W[e["id"]] = e.get("nodes", [])
     for n in dkw_4arme_finden(E_):      # REGELN 2.4 (T-SZU1): X-förmige 4-Arm-Weiche = DKW, wie spurplan_schema
         T[n] = {**T.get(n, {}), "railway:switch": "double_slip", "dkw_4arme": "yes"}
+    for e in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "netz", "osm_luecken.json"))).get("weichenarten", []):      # REGELN 2.4: Weichenart als Ortswissen
+        if e["knoten"] in T: T[e["knoten"]] = {**T[e["knoten"]], "railway:switch": e["art"]}
     return T, W
 
 
