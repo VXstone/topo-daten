@@ -21,11 +21,11 @@
 | olten | 1 | 13 | 0 ↓1 | 1 | · | 4 | · | 24.0 |
 | olten_hammer | · | · | · | · | · | · | · | 24.0 |
 | region | 1 ↓8 | 15 ↓22 | 0 ↓2 | **4** (Basis 3) | 1 ↓3 | **11** (Basis 6) | 0 ↓27 | 10.08 |
-| region_killwangen | **6** (Basis 0) | **36** (Basis 0) | **2** (Basis 0) | **4** (Basis 0) | **2** (Basis 0) | **4** (Basis 0) | **1** (Basis 0) | 10.08 |
+| region_killwangen | **6** (Basis 0) | **36** (Basis 0) | **2** (Basis 0) | **3** (Basis 0) | **2** (Basis 0) | **4** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
 | region_ne | 1 | **8** (Basis 2) | **3** (Basis 1) | **2** (Basis 0) | **7** (Basis 0) | · | 0 ↓3 | 10.08 |
 | region_szu | 0 ↓12 | 1 ↓14 | 4 ↓8 | · | · | · | 0 ↓12 | 10.08 |
-| region_vereina | **7** (Basis 1) | **16** (Basis 5) | 2 | **5** (Basis 0) | **2** (Basis 0) | **3** (Basis 2) | 0 ↓2 | 10.08 |
+| region_vereina | **8** (Basis 1) | **17** (Basis 5) | 2 | **1** (Basis 0) | **2** (Basis 0) | 2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
 | solothurn | 0 ↓12 | 3 ↓4 | · | · | · | 0 ↓1 | 0 ↓11 | 24.0 |
 | szu__zurich_giesshubel | 0 ↓10 | 6 ↓16 | 5 ↓7 | · | · | 1 | 0 ↓6 | 24.0 |
@@ -186,9 +186,8 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **region_killwangen** GQ: 0 → 2
   - -930.4/-787.2: Querabstand nach dem Knick 21.9 px statt 15.6 px wie davor
   - 1509.8/-135.1: Querabstand nach dem Knick 10.0 px statt 15.5 px wie davor
-- **region_killwangen** GP: 0 → 4
+- **region_killwangen** GP: 0 → 3
   - -990.3/-783.6: Pfeil zeigt innert 15 px auf ein Gleis
-  - -997.1/-808.7: Pfeil zeigt innert 15 px auf ein Gleis
   - 1746.0/-147.5: Pfeil zeigt innert 15 px auf ein Gleis
   - -1063.0/-380.8: Pfeil zeigt innert 15 px auf ein Gleis
 - **region_killwangen** GW: 0 → 2
@@ -236,41 +235,35 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
   - 4179.0/-3806.1: Gleis stösst unter 77° auf ein anderes Gleis
   - 4179.0/-3806.1: Gleis stösst unter 77° auf ein anderes Gleis
   - 3464.4/-3288.7: Gleis stösst unter 80° auf ein anderes Gleis
-- **region_vereina** GS: 1 → 7
-  - 1637.3/-1404.5: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1605.4/-1411.2: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1771.7/-1315.3: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -2683.9/-3863.0: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - -4595.9/-1807.2: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1265.6/2954.5: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-  - 1262.4/2949.0: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
-- **region_vereina** GG: 5 → 16
-  - -3777.7/-3213.1: zwei Gleise 78 px aufeinander
-  - 1645.4/-1399.8: zwei Gleise 22 px aufeinander
-  - 1613.4/-1406.6: zwei Gleise 22 px aufeinander
-  - 1612.5/-1407.1: zwei Gleise 19 px aufeinander
-  - -4681.5/-1518.0: zwei Gleise 25 px aufeinander
-  - -4700.7/-1484.7: zwei Gleise 22 px aufeinander
-  - -4521.5/-1915.9: zwei Gleise 42 px aufeinander
-  - -5204.9/-564.1: zwei Gleise 34 px aufeinander
-  - -5240.4/-542.8: zwei Gleise 13 px aufeinander
-  - 635.3/2300.3: zwei Gleise 34 px aufeinander
-  - 1264.4/2934.5: zwei Gleise 20 px aufeinander
-  - 1105.0/2954.6: zwei Gleise 15 px aufeinander
-  - 1240.9/2866.1: zwei Gleise 87 px aufeinander
-  - 1678.8/1969.7: zwei Gleise 22 px aufeinander
-  - 2130.2/-1155.1: zwei Gleise 46 px aufeinander
-  - 1098.1/-1692.5: zwei Gleise 49 px aufeinander
-- **region_vereina** GP: 0 → 5
-  - -3071.3/-3857.1: Pfeil zeigt innert 15 px auf ein Gleis
-  - -3108.1/-3857.1: Pfeil zeigt innert 15 px auf ein Gleis
-  - -2864.4/-3836.9: Pfeil zeigt innert 15 px auf ein Gleis
-  - -3088.1/-3868.3: Pfeil zeigt innert 15 px auf ein Gleis
-  - -5528.0/-40.3: Pfeil zeigt innert 15 px auf ein Gleis
+- **region_vereina** GS: 1 → 8
+  - 1575.0/-1499.6: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1543.1/-1506.3: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1709.4/-1410.4: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -2743.0/-3956.3: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - -4623.5/-1915.3: Gleise kreuzen sich (18°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1156.4/2831.6: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1153.5/2781.3: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+  - 1153.2/2826.1: Gleise kreuzen sich (60°) ohne DKW, Kreuzung oder Niveautrennung
+- **region_vereina** GG: 5 → 17
+  - -3818.7/-3297.9: zwei Gleise 78 px aufeinander
+  - 1583.1/-1494.9: zwei Gleise 22 px aufeinander
+  - 1551.1/-1501.7: zwei Gleise 22 px aufeinander
+  - 1550.2/-1502.2: zwei Gleise 19 px aufeinander
+  - -2878.7/-3931.3: zwei Gleise 22 px aufeinander
+  - -4709.1/-1626.0: zwei Gleise 25 px aufeinander
+  - -4728.3/-1592.7: zwei Gleise 22 px aufeinander
+  - -4550.7/-2021.2: zwei Gleise 36 px aufeinander
+  - -5233.9/-669.7: zwei Gleise 34 px aufeinander
+  - -5269.4/-648.4: zwei Gleise 13 px aufeinander
+  - 544.6/2182.4: zwei Gleise 34 px aufeinander
+  - 1155.2/2811.6: zwei Gleise 20 px aufeinander
+  - 995.8/2831.7: zwei Gleise 15 px aufeinander
+  - 1132.9/2745.3: zwei Gleise 92 px aufeinander
+  - 1611.7/1773.9: zwei Gleise 22 px aufeinander
+  - 2068.9/-1249.6: zwei Gleise 46 px aufeinander
+  - 1036.4/-1787.2: zwei Gleise 49 px aufeinander
+- **region_vereina** GP: 0 → 1
+  - -3152.3/-3950.3: Pfeil zeigt innert 15 px auf ein Gleis
 - **region_vereina** GW: 0 → 2
-  - 1829.1/-1270.4: Knick 107° im Gleis
-  - -5864.6/538.0: Knick 105° im Gleis
-- **region_vereina** GT: 2 → 3
-  - -5260.2/-478.5: Treppe, Versatz 20.4 px
-  - -4389.6/-2046.0: Treppe, Versatz 44.9 px
-  - -4379.5/-2043.4: Treppe, Versatz 44.9 px
+  - 1766.8/-1365.5: Knick 107° im Gleis
+  - -5895.7/436.1: Knick 105° im Gleis

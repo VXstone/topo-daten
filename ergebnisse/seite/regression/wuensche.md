@@ -2,7 +2,7 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 
 | Plan | Gruppe | W53 | W55 | W56 | Summe |
 |---|---|---|---|---|---|
-| region_vereina | Region | 18 | 7 |  | 129 |
+| region_vereina | Region | 19 | 6 |  | 132 |
 | region | Region | 18 | 5 |  | 123 |
 | region_ne | Region | 16 | 6 |  | 114 |
 | region_killwangen | Region | 10 | 6 |  | 78 |

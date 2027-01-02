@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 9 (SP1 aarau, SP1 basel, SP1 bern, SP1 region, SP1 region_ne, SP2 basel, SP2 bern, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 2 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 12 (SP1 aarau, SP1 basel, SP1 bern, SP1 region, SP1 region_killwangen, SP1 region_ne, SP1 region_vereina, SP2 basel, SP2 bern, SP2 region_vereina, SP3 olten, SP3 region)",
  "seit": "eb66b0e",
  "geeicht": [
   "GE",
@@ -78,11 +78,11 @@
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_killwangen": false,
+  "region_killwangen": true,
   "region_mob": false,
   "region_ne": true,
   "region_szu": false,
-  "region_vereina": false,
+  "region_vereina": true,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -162,8 +162,23 @@
   },
   {
    "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region_ne",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_vereina",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GS 7→8, GG 16→17"
   },
   {
    "sperre": "SP3",
