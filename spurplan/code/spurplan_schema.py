@@ -3598,6 +3598,46 @@ if CFG.get("f10", True):
             if ARGS.dbg: print("F10", c["lane"], "->", ziel, [sg["way"] for sg in c["segs"]][:3])
             c["lane"] = ziel
 
+# REGELN 1.8 (2.1.2027, Pins v37l Chur, md5o Reichenau-Tamins: «Kurve weg und zurück», «Badewanne»): dasselbe, wenn das Gleis dazwischen über
+# Schrägen hängt. Ein Weg ohne Weiche zwischen zwei Gleisen (Knoten mit genau zwei Stücken) verlässt den Bereich ihrer beiden Ebenen
+# nicht: ein kurzes Stück darauf kommt auf die nähere der beiden, wenn sie dort frei ist. Kein Schalter.
+def _wege_ohne_weiche():
+    """Wege [(Knoten…), (Stücke…)] zwischen zwei Knoten, die keine reinen Zwischenknoten sind; nur Wege mit mindestens einer Schrägen."""
+    an = collections.defaultdict(list)
+    for sg in segs: an[sg["nodes"][0]].append(sg); an[sg["nodes"][-1]].append(sg)
+    zw = lambda n: len(an[n]) == 2 and not any(sg["cut0"] or sg["cut1"] for sg in an[n])
+    weg_, ges_ = [], set()
+    for n0 in an:
+        if zw(n0): continue
+        for s0_ in an[n0]:
+            if s0_["id"] in ges_: continue
+            kn_, st_, n, sg = [n0], [], n0, s0_
+            while True:
+                n = sg["nodes"][-1] if sg["nodes"][0] == n else sg["nodes"][0]; kn_.append(n); st_.append(sg); ges_.add(sg["id"])
+                if not zw(n) or len(st_) > 40: break
+                sg = next((x for x in an[n] if x is not sg), None)
+                if sg is None: break
+            if len(st_) > 1 and not zw(n) and any(not x["flat"] for x in st_): weg_.append((kn_, st_))
+    return weg_
+def _badewanne_schraeg():
+    kette = {sg["id"]: c for c in C for sg in c["segs"]}
+    an_k = collections.defaultdict(list)
+    for c in C:
+        for sg in c["segs"]:
+            for n in sg["nodes"]: an_k[n].append(c)
+    for kn_, st_ in _wege_ohne_weiche():
+        innen = list({id(kette[x["id"]]): kette[x["id"]] for x in st_ if x["id"] in kette}.values()); ids_ = {x["id"] for x in st_}
+        if not innen or any(c["s1"] - c["s0"] > 150 or any(sg["ref"] or sg["id"] not in ids_ for sg in c["segs"]) for c in innen): continue
+        rand_ = [[c for c in an_k[n] if c not in innen] for n in (kn_[0], kn_[-1])]
+        if not all(rand_): continue
+        la_, lb_ = (max(r, key=lambda c: c["s1"] - c["s0"])["lane"] for r in rand_)
+        for c in innen:
+            if min(la_, lb_) <= c["lane"] <= max(la_, lb_): continue
+            ziel = max(la_, lb_) if c["lane"] > max(la_, lb_) else min(la_, lb_)
+            if all(x is c or x["lane"] != ziel or min(x["s1"], c["s1"]) - max(x["s0"], c["s0"]) < 1 for x in C):
+                print(f"REGELN 1.8 Badewanne: Ways {sorted({x['way'] for x in c['segs']})} Ebene {c['lane']} -> {ziel}"); c["lane"] = ziel
+if CFG.get("f10", True): _badewanne_schraeg()
+
 # REGELN 1.4 (Daniel 24.12.2026, Zweisimmen k6rc: «zwei Abstände zwischen 6 und 7 ist viel Luft»): eine Ebene, auf der nur kurze
 # Verbindungsstücke liegen (ohne Nummer, beidseits angeschlossen, höchstens LEER_M), wird eingespart. Jedes Stück rückt auf die
 # Nachbarebene eines Gleises, an dem es hängt, wenn dort Platz ist. Sonst steigt die Strecke unnötig in Stufen, und zwischen den
@@ -3718,7 +3758,7 @@ def _verbindungsebene(weit=False):
         def verb(c):
             if len(c["segs"]) != 1 or c["s1"] - c["s0"] > VERB_M: return False
             sg = c["segs"][0]
-            if sg["pax"] or sg["ref"] or sg["cut0"] or sg["cut1"]: return False
+            if sg["pax"] and weit or sg["ref"] or sg["cut0"] or sg["cut1"]: return False
             # an den Enden hängt nur das Gleis der Nachbarebene, keine Schräge in eine andere Ebene (Jor, Les Cases: dort ist das Stück
             # ein eigenes Gleis mit Weiche)
             for n in (sg["nodes"][0], sg["nodes"][-1]):
@@ -3733,6 +3773,8 @@ def _verbindungsebene(weit=False):
                         if not kn[m_]: st_.append(m_)
             e_ = [{o["lane"] - l_ for o in kn[n] if o is not c} for n in (sg["nodes"][0], sg["nodes"][-1])]
             if weit: return all(e_) and (min(e_[0]) > 0 > max(e_[1]) or max(e_[0]) < 0 < min(e_[1]))
+            # Verbindung zweier Streckengleise (2.1.2027, Pin kmc1 Domat/Ems «sehr breiter Abstand»): auch über mehr als eine Ebene, sie ist immer eine Schräge
+            if sg["pax"]: return all(len(x_) == 1 for x_ in e_) and min(e_[0]) * min(e_[1]) < 0
             return (1 in e_[0] and -1 in e_[1]) or (-1 in e_[0] and 1 in e_[1])
         if not all(map(verb, L_)) or _mittelperron(l_ - 1, l_ + 1): continue
         rueck_ = 1
@@ -4773,6 +4815,27 @@ def _weichen_davor(g, b, lb):
         if len(ends_L.get(n_, [])) >= 2: xw_ = Xm(xs_over.get(n_, SD[n_][0])); break
     return xw_
 home.update(EBENE_AUF)
+# REGELN 1.8 (2.1.2027, Pin md5o Reichenau-Tamins): auch die Zwischenknoten eines Wegs ohne Weiche bleiben zwischen den Ebenen seiner Enden
+# (die Schätzung aus der Karte gab ihnen eine eigene Ebene: ein Buckel im Streckengleis)
+def _buckel_weg():
+    fl_ = [(seglane[sg["id"]], min(SD[sg["nodes"][0]][0], SD[sg["nodes"][-1]][0]), max(SD[sg["nodes"][0]][0], SD[sg["nodes"][-1]][0]), sg["id"])
+           for sg in segs if seglane.get(sg["id"]) is not None]
+    teile_ = []
+    for kn_, st_ in _wege_ohne_weiche():          # Abschnitte ohne eigene Ebene
+        i_ = 0
+        for frei_, g_ in itertools.groupby(st_, key=lambda x: seglane.get(x["id"]) is None):
+            n_ = len(list(g_))
+            if frei_ and n_ > 1: teile_.append((kn_[i_:i_ + n_ + 1], st_[i_:i_ + n_]))
+            i_ += n_
+    for kn_, st_ in teile_:
+        if any(n not in home or n not in SD for n in kn_): continue
+        lo_, hi_ = sorted((home[kn_[0]], home[kn_[-1]])); alt_ = [home[n] for n in kn_[1:-1]]
+        if all(lo_ - 0.01 <= h_ <= hi_ + 0.01 for h_ in alt_): continue
+        ziel = hi_ if max(alt_) > hi_ else lo_; s0_, s1_ = min(SD[n][0] for n in kn_), max(SD[n][0] for n in kn_)
+        if any(abs(l_ - ziel) < 0.5 and min(b_, s1_) - max(a_, s0_) > 1 for l_, a_, b_, _ in fl_): continue      # dort liegt schon ein Gleis
+        for n in kn_[1:-1]: home[n] = min(max(home[n], lo_), hi_)
+        print(f"REGELN 1.8 Buckel weg: Ways {[x['way'] for x in st_]} zwischen Ebene {lo_:g} und {hi_:g}")
+if CFG.get("f10", True): _buckel_weg()
 # REGELN 2.3 (26.12.2026, Biel Ost: 265 und Gl. B21 unterqueren die 410 nebeneinander): zwei Streckengleise, die im Tunnel als Schrägen in dieselbe
 # Richtung laufen und sich in OSM nicht kreuzen, behalten ihre Reihenfolge; die vordere rückt nach vorn, die hintere nach hinten.
 SCHRAEG_X = {}
@@ -8159,6 +8222,55 @@ def _rund_stub2(d_):
     if n_ != d_:
         m_ = re.match(r"M(-?[\d.]+),(-?[\d.]+)Q(-?[\d.]+),", n_); _RS.append((float(m_[1]), float(m_[3]), m_[2]))
     return n_
+def _pfeil_in_schraege():
+    """REGELN 5.1 (2.1.2027, Pins k1x3 Luterbach-Attisholz, k44m Rothrist, 6nc6 Brugg: «Treppenstufe»): kommt das Gleis schräg an und geht der
+    Pfeil gleich dahinter in derselben Richtung schräg weiter, ist es eine einzige Gerade; das kurze waagrechte Stück entfällt (ohne Weiche dort)."""
+    Z_ = r"(-?[\d.]+)"; n_ = []
+    for kp_ in (True, False):
+        for d_ in list(svg_paths[kp_]):
+            m_ = re.fullmatch(rf"M{Z_},{Z_}L{Z_},{Z_}", d_)
+            if not m_: continue
+            x0_, y0_, x1_, y1_ = map(float, m_.groups()); k_ = (round(x1_, 1), round(y1_, 1))
+            if k_ not in _stub_end or abs(y1_ - y0_) < 2: continue
+            sx_ = 1 if x1_ >= x0_ else -1; teile_ = [(kk_, i_, sp_) for kk_ in (True, False) for i_, v_ in enumerate(svg_paths[kk_]) for sp_ in re.split(r"(?=M)", v_) if sp_.strip()]
+            kurz_, frei_ = [], x0_                  # waagrechte Reststücke bis zum Pfeil
+            def _hp(sp_):
+                h_ = re.fullmatch(rf"M{Z_},{Z_}H{Z_}", sp_.strip()); return tuple(map(float, h_.groups())) if h_ else None
+            for t_ in teile_:
+                h_ = _hp(t_[2])
+                if h_ and abs(h_[1] - y0_) < 0.15 and abs(h_[2] - h_[0]) <= 8 and max(abs(h_[0] - x0_), abs(h_[2] - x0_)) <= 8: kurz_.append(t_); frei_ = min(frei_, h_[0], h_[2]) if sx_ > 0 else max(frei_, h_[0], h_[2])
+            treffer_ = []
+            for t_ in teile_:          # Schräge mit Ausrundung, die hier endet (vorwärts oder rückwärts geschrieben)
+                e_ = re.search(rf"L{Z_},{Z_}Q{Z_},{Z_} {Z_},{Z_}(?:H{Z_})?\s*$", t_[2]); b_ = re.match(rf"M{Z_},{Z_}(?:H{Z_})?Q{Z_},{Z_} {Z_},{Z_}L{Z_},{Z_}", t_[2])
+                if e_ and abs(float(e_[4]) - y0_) < 0.15:
+                    treffer_.append((t_, e_, (float(e_[1]), float(e_[2])), float(e_[3]), float(e_[7] or e_[5])))
+                if b_ and abs(float(b_[5]) - y0_) < 0.15:
+                    treffer_.append((t_, b_, (float(b_[8]), float(b_[9])), float(b_[4]), float(b_[1])))
+            treffer_ = list({q_[0][2]: q_ for q_ in treffer_ if min(abs(q_[4] - x0_), abs(q_[4] - frei_)) < 1.5}.values())      # dasselbe Gleis kann doppelt stehen
+            if len(treffer_) != 1: continue
+            t_, g_, (lx_, ly_), cx_, hx_ = treffer_[0]
+            if (cx_ - lx_) * sx_ <= 0 or (y0_ - ly_) * (y1_ - y0_) <= 0 or abs(abs(math.atan2(y0_ - ly_, cx_ - lx_)) - abs(math.atan2(y1_ - y0_, x1_ - x0_))) > 0.06: continue
+            # sonst hängt hier nichts: kein anderes Gleis beginnt, endet oder läuft an der Stelle durch
+            fremd_ = False
+            for u_ in teile_:
+                if u_[2] == t_[2] or u_ in kurz_ or u_[2].strip() == d_: continue
+                h_ = _hp(u_[2]); q_ = [(float(a_), float(b_)) for a_, b_ in re.findall(rf"{Z_},{Z_}", u_[2])]
+                if h_ and abs(h_[1] - y0_) < 1 and min(h_[0], h_[2]) < max(x0_, cx_) + 3 and max(h_[0], h_[2]) > min(x0_, cx_) - 3: fremd_ = True
+                if any(abs(a_ - min(max(a_, min(x0_, cx_)), max(x0_, cx_))) < 3 and abs(b_ - y0_) < 1 for a_, b_ in q_): fremd_ = True
+            if fremd_: continue
+            dx_ = cx_ - x0_; neu_ = t_[2][:g_.start()] + f"L{lx_:.1f},{ly_:.1f}L{cx_:.1f},{y0_:.1f}" if g_.re.pattern.startswith("L") else f"M{cx_:.1f},{y0_:.1f}L{lx_:.1f},{ly_:.1f}" + t_[2][g_.end():]
+            if g_.re.pattern.startswith("L") and t_[2].rstrip() != t_[2]: neu_ += " "
+            nx_ = round(x1_ + dx_, 1)
+            for kk_ in svg_paths:
+                svg_paths[kk_] = [f"M{cx_:.1f},{y0_:.1f}L{nx_:.1f},{y1_:.1f}" if v_ == d_ else "".join(neu_ if sp_ == t_[2] else "" if any(sp_ == q_[2] for q_ in kurz_) else sp_ for sp_ in re.split(r"(?=M)", v_)) for v_ in svg_paths[kk_]]
+            for q_, st_ in enumerate(STUBS):
+                if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[q_] = (nx_,) + tuple(st_[1:])
+            for q_, z_ in enumerate(PFEIL_ZIEL):
+                if math.dist(z_[:2], k_) < 1: PFEIL_ZIEL[q_] = (nx_,) + tuple(z_[1:])
+            _stub_end.add((nx_, round(y1_, 1))); _no_round.add((nx_, round(y1_, 1))); SCHRAEG_DURCH_P.add((round(cx_, 1), round(y0_, 1))); n_.append(f"{x0_:.0f}/{y0_:.0f}")
+    for kk_ in svg_paths: svg_paths[kk_] = [v_ for v_ in svg_paths[kk_] if v_.strip()]
+    if n_: print("REGELN 5.1 Pfeil in der Geraden der Schräge:", "; ".join(n_))
+_pfeil_in_schraege()
 svg_paths = {k_: [_rund_stub2(d_) for d_ in v_] for k_, v_ in svg_paths.items()}
 # Weiche mit Mini-Radius (Ast beginnt genau im Weichenknoten, Thun 14.10. "Weiche nach oben runden"): Ausrundung mit vollem
 # Radius, das gerade Stück davor liegt auf dem durchgehenden Gleis
@@ -8166,21 +8278,44 @@ _N = r"(-?[\d.]+)"
 _pat_s = re.compile(r"M%s,%sH\1Q%s,\2 %s,%sL%s,%s" % (_N, _N, _N, _N, _N, _N, _N))
 def _vollrad(m_):
     x0, y0, cx, ex, ey, lx, ly = map(float, m_.groups())
-    if abs(cx - x0) > 2.5: return m_[0]
+    if abs(cx - x0) > 4.5: return m_[0]
     ux, uy = lx - cx, ly - y0; L_ = math.hypot(ux, uy)
+    if abs(cx - x0) > 2.5 and not _flach_da(x0, cx - math.copysign(6.0, ux), y0): return m_[0]
     if L_ < 14 or abs(uy) < 1: return m_[0]
     ux, uy = ux / L_, uy / L_; r_ = 6.0; sx_ = 1 if ux > 0 else -1
     return f"M{cx - sx_ * r_:.1f},{y0:.1f}Q{cx:.1f},{y0:.1f} {cx + ux * r_:.1f},{y0 + uy * r_:.1f}L{lx:.1f},{ly:.1f}"
-_pat_e = re.compile(r"L%s,%sQ%s,%s %s,\4H\5(?=[\sM]|$)" % (_N, _N, _N, _N, _N))
+_pat_e = re.compile(r"%s,%sL%s,%sQ%s,%s %s,\6H\7(?=[\sM]|$)" % (_N, _N, _N, _N, _N, _N, _N))
+# REGELN 1.2 (2.1.2027, Pin gqwu Thusis «Knick und nicht Ausrundung?»): ist die Schräge so eingepasst, dass für die Rundung nur 1–4 px bleiben, läuft
+# sie auf dem anschliessenden waagrechten Gleis weiter; beginnt dieses erst dort, wird sein Anfang gekürzt (kein Knubbel, REGELN 1.6).
+_waag = [(float(y_), *sorted((float(a_), float(b_)))) for v_ in svg_paths.values() for d_ in v_ for a_, y_, b_ in re.findall(r"M%s,%sH%s" % (_N, _N, _N), d_)]
+def _flach_da(xa_, xb_, y_):
+    a_, b_ = sorted((xa_, xb_)); st_ = a_ + 0.3
+    for l_, r_ in sorted((w_[1], w_[2]) for w_ in _waag if abs(w_[0] - y_) < 0.3):
+        if l_ <= st_ + 0.3 and r_ > st_: st_ = r_
+    return st_ >= b_ - 0.3
+_teilst = [sp_.strip() for v_ in svg_paths.values() for d_ in v_ for sp_ in re.split(r"(?=M)", d_) if sp_.strip()]
+def _teilenden(sp_):
+    a_ = re.match(r"M%s,%s" % (_N, _N), sp_); z_ = re.search(r"H%s$" % _N, sp_); p_ = re.findall(r"%s,%s" % (_N, _N), sp_)
+    return (float(a_[1]), float(a_[2])), (float(z_[1]) if z_ else float(p_[-1][0]), float(p_[-1][1]))
+_teilend = [_teilenden(sp_) for sp_ in _teilst]; _KURZ_AB = {}          # (x, y) Anfang eines waagrechten Stücks -> neuer Anfang
 def _vollrad_e(m_):
-    lx, ly, cx, cy, ex = map(float, m_.groups())
-    if abs(ex - cx) > 2.5: return m_[0]
-    ux, uy = lx - cx, ly - cy; L_ = math.hypot(ux, uy)
-    if L_ < 14 or abs(uy) < 1: return m_[0]
-    ux, uy = ux / L_, uy / L_; r_ = 6.0; sx_ = 1 if ux > 0 else -1
-    return f"L{cx + ux * r_:.1f},{cy + uy * r_:.1f}Q{cx:.1f},{cy:.1f} {cx - sx_ * r_:.1f},{cy:.1f}"
+    px, py, lx, ly, cx, cy, ex = map(float, m_.groups())
+    if abs(ex - cx) > 4.5: return m_[0]
+    ux, uy = px - cx, py - cy; L_ = math.hypot(ux, uy)
+    if L_ < 6 or abs(uy) < 1: return m_[0]
+    ux, uy = ux / L_, uy / L_; r_ = min(6.0, L_ - 0.5); sx_ = 1 if ux > 0 else -1; nx_ = cx - sx_ * r_
+    if r_ < abs(ex - cx) + 1.5 or not _flach_da(ex, nx_, cy): return m_[0]
+    hier_ = [(a_ if abs(z_[0] - ex) < 0.3 and abs(z_[1] - cy) < 0.3 else z_, sp_) for (a_, z_), sp_ in zip(_teilend, _teilst) for q_ in (a_, z_) if math.dist(q_, (ex, cy)) < 0.3]
+    durch_ = any(abs(w_[0] - cy) < 0.3 and w_[1] < ex - 1 and w_[2] > ex + 1 for w_ in _waag)
+    if not durch_ and len(hier_) > 1:          # dasselbe Gleis geht hier waagrecht weiter: sein Anfang rückt hinter die Rundung
+        an_ = {(h_[0], sp_) for h_, sp_ in hier_ if re.fullmatch(r"M%s,%sH%s" % (_N, _N, _N), sp_)}; rest_ = {sp_ for _, sp_ in hier_} - {sp_ for _, sp_ in an_}
+        if len(an_) != 1 or len(rest_) > 1 or (next(iter(an_))[0] - nx_) * -sx_ < 1: return m_[0]
+        _KURZ_AB[(round(ex, 1), round(cy, 1))] = round(nx_, 1)
+    return f"{m_[1]},{m_[2]}L{cx + ux * r_:.1f},{cy + uy * r_:.1f}Q{cx:.1f},{cy:.1f} {nx_:.1f},{cy:.1f}"
 if RU.get("r46", True):
     svg_paths = {k_: [_pat_e.sub(_vollrad_e, _pat_s.sub(_vollrad, d_)) for d_ in v_] for k_, v_ in svg_paths.items()}
+    _kab = lambda x_, y_: f"{_KURZ_AB.get((round(float(x_), 1), round(float(y_), 1)), float(x_)):.1f}"
+    svg_paths = {k_: [re.sub(r"M%s,%sH%s(?=\s*M|\s*$)" % (_N, _N, _N), lambda m_: f"M{_kab(m_[1], m_[2])},{m_[2]}H{_kab(m_[3], m_[2])}", d_) if _KURZ_AB else d_ for d_ in v_] for k_, v_ in svg_paths.items()}
 # Regel 48 (opt-in, Verbindungsprüfung 15.10.): Spurwechsel, der an der Weiche ohne Ausrundung beginnt ("M x,y L ..." schräg),
 # bekommt am Anfang dieselbe Ausrundung wie am Ende (Rothrist, Zofingen)
 _pat48 = re.compile(r"(?:^|(?<=\s))M%s,%sL%s,%s(?=Q)" % (_N, _N, _N, _N))
