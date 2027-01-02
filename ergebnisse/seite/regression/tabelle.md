@@ -4,13 +4,13 @@
 |---|---|---|---|---|---|---|---|---|
 | basel | Grosse Knoten | veröffentlicht | 1 | falsch: 1 neue Topologie-Zeile(n) | Zahlen: Fehler? Topologie; VA1 9→12, VB1 10→9, VB2 18→19 | GS 21 · **GG 30 (Basis 21)** · GQ 5 · GP 1 · GT 4 · GE 1 | **HT1 8 (Basis 0)** · **HT2 18 (Basis 0)** · **HT3 6 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 394 (Basis 0)** | 2027-01-02T13:08 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 6 | Fehler? Topologie | G6 0→2, T7 3→4, W56 1→0 (Wunsch-Summe +5) | GG 2 | – | 2027-01-01T18:57 |
-| region_szu | Region | veröffentlicht | 8 | Fehler? Topologie | GS 0→1, W53 3→4 (Wunsch-Summe +6) | GS 1 · GG 1 · GQ 4 · **GT 2 (Basis 0)** | 0 | 2027-01-01T19:38 |
-| region_vereina | Region | veröffentlicht | 8 | Topologie offen: 2 | Zahlen: vermutlich besser; G2 19→18, GG 17→16, GS 8→7 | **GS 7 (Basis 1)** · **GG 16 (Basis 5)** · GQ 2 · **GP 1 (Basis 0)** · **GW 2 (Basis 0)** · **GT 3 (Basis 2)** | 0 | 2027-01-02T07:16 |
+| region_szu | Region | veröffentlicht | 8 | Fehler? Topologie | GS 0→1, W53 3→4 (Wunsch-Summe +6) | GS 1 · GG 1 · GQ 4 · **GT 2 (Basis 0)** | 0 | 2027-01-02T13:41 |
+| region_vereina | Region | veröffentlicht | 8 | Topologie offen: 2 | Zahlen: vermutlich besser; G2 19→18, GG 17→16, GS 8→7 | **GS 7 (Basis 1)** · **GG 16 (Basis 5)** · GQ 2 · **GP 1 (Basis 0)** · **GW 2 (Basis 0)** · **GT 3 (Basis 2)** | 0 | 2027-01-02T13:41 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 6 | schlechter? | T7 1→2 (Wunsch-Summe +8) | GQ 1 | **HT5 2 (Basis 0)** | 2027-01-01T04:18 |
-| region_mob | Region | veröffentlicht | 20 | schlechter? | G2 18→19, W53 3→4 (Wunsch-Summe +6) | GS 2 · **GG 8 (Basis 3)** · **GT 1 (Basis 0)** | 0 | 2027-01-01T16:21 |
+| region_mob | Region | veröffentlicht | 20 | schlechter? | G2 18→19, W53 3→4 (Wunsch-Summe +6) | GS 2 · **GG 8 (Basis 3)** · **GT 1 (Basis 0)** | 0 | 2027-01-02T13:41 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 9 | gleichwertig |  | GG 1 | HT1 1 | 2027-01-02T13:08 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-08 | 2 | gleichwertig |  | GG 1 · GT 1 | 0 | 2027-01-01T04:18 |
-| mob__chamby | MOB · Bahnhöfe | veröffentlicht | 2 | gleichwertig |  | GG 1 | 0 | 2027-01-01T04:18 |
+| mob__chamby | MOB · Bahnhöfe | veröffentlicht | 2 | gleichwertig |  | GG 1 | 0 | 2027-01-02T13:41 |
 | thun | Bahnhöfe ohne Regionalplan | Archivbeginn (Abnahme 2026-10-15) | 4 | vermutlich besser | G6 2→1, GE 2→0 | GG 2 · GT 1 | – | 2027-01-01T04:18 |
 | olten_hammer | Olten 1 · Knoten Olten | bestätigt 2026-11-07 | 3 | vermutlich besser | W56 2→1 (Wunsch-Summe -3) | 0 | 0 | 2027-01-01T04:18 |
 | olten | Olten 1 · Knoten Olten | bestätigt 2026-11-08 | 1 | vermutlich besser | GQ 1→0 | GS 1 · GG 13 · GP 1 · GT 4 | HT1 10 · HT2 21 · HT3 5 · HT4 4 · HT5 165 | 2027-01-01T04:18 |
