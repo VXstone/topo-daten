@@ -363,7 +363,7 @@ Pläne verändern, um diese Zahlen zu senken – auch abgenommene –, und der V
 
 | Nr | Wunsch | Messung | Gewicht | Stand |
 |---|---|---|---|---|
-| 5.1 | Keine Treppen (hin und zurück ohne Anschluss dazwischen) **Seit 2.1.2027 (Pins k1x3 Luterbach-Attisholz, k44m Rothrist, 6nc6 Brugg «Treppenstufe»):** kommt ein Gleis schräg an und geht sein Pfeil gleich dahinter in derselben Richtung weiter, ist es eine einzige Gerade (`_pfeil_in_schraege`); parallele Pfeilpaare gleichen einen anderen Abstand im letzten Knick aus (Pin 454z Chur). | T7 Treppe (ruhe.py) | 8 | gemessen: Bahnhofspläne + Regionen |
+| 5.1 | Keine Treppen (hin und zurück ohne Anschluss dazwischen) **Seit 2.1.2027 (Pins k1x3 Luterbach-Attisholz, k44m Rothrist, 6nc6 Brugg «Treppenstufe»):** kommt ein Gleis schräg an und geht sein Pfeil gleich dahinter in derselben Richtung weiter, ist es eine einzige Gerade (`_pfeil_in_schraege`). | T7 Treppe (ruhe.py) | 8 | gemessen: Bahnhofspläne + Regionen |
 | 5.2 | Keine unmotivierten Ecken (Knick > 8° mit kurzen Schenkeln, ohne Weiche/Gleiszahländerung) | T7 Ecke, Z | 4 | gemessen |
 | 5.3 | **Weniger S-Kurven** (zwei Gegenknicke auf einem durchgehenden Gleis, auch über Planränder) | W53 (`wuensche.py`; Gleise über Planränder verkettet), E, F3 | 6 | gemessen alle Pläne (17.11.) |
 | 5.4 | Parallele Bündel durch Knicke (QK) | QK | 6 | gemessen (alle Pläne) |

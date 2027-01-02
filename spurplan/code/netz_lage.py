@@ -1065,7 +1065,7 @@ if L0.get("pfeile_verbinden", True):
                     _cr_ = connector(_A0, _ua, _B0, _ub, pfeil=bool(_LINIEN))
                     _d0 = _cr_[1] - _cr_[0]; _d0 = _d0 / (np.linalg.norm(_d0) or 1); _n0 = np.array([-_d0[1], _d0[0]])
                     for t in _g:
-                        _bnd[id(t)] = track_line(_cr_, t[0][1], t[1][1], float((t[0][1] - _cr_[0]) @ _n0), defer_s=False, defer_e=True)      # anderer Abstand am Ende geht im letzten Knick auf, kein Haken davor (REGELN 5.1, Pin 454z Chur)
+                        _bnd[id(t)] = track_line(_cr_, t[0][1], t[1][1], float((t[0][1] - _cr_[0]) @ _n0), defer_s=False, defer_e=False)
             for _pp_ in _paare:
                 (qa, pa_, ua), (qb, pb_, ub) = _pp_
                 PF_WEG[a_n].add(qa["id"]); PF_WEG[b_n].add(qb["id"])

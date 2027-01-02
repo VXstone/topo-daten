@@ -8280,7 +8280,9 @@ def _vollrad(m_):
     x0, y0, cx, ex, ey, lx, ly = map(float, m_.groups())
     if abs(cx - x0) > 4.5: return m_[0]
     ux, uy = lx - cx, ly - y0; L_ = math.hypot(ux, uy)
-    if abs(cx - x0) > 2.5 and not _flach_da(x0, cx - math.copysign(6.0, ux), y0): return m_[0]
+    if abs(cx - x0) > 2.5 and (not _flach_da(x0, cx - math.copysign(6.0, ux), y0)
+                               # ein ganz kurzes Zwischenstück verschwände unter der Rundung und hinge lose daran (Vauseyon, Linie 223)
+                               or any(abs(w_[0] - y0) < 0.3 and w_[2] - w_[1] < 6 and min(abs(w_[1] - x0), abs(w_[2] - x0)) < 0.3 for w_ in _waag)): return m_[0]
     if L_ < 14 or abs(uy) < 1: return m_[0]
     ux, uy = ux / L_, uy / L_; r_ = 6.0; sx_ = 1 if ux > 0 else -1
     return f"M{cx - sx_ * r_:.1f},{y0:.1f}Q{cx:.1f},{y0:.1f} {cx + ux * r_:.1f},{y0 + uy * r_:.1f}L{lx:.1f},{ly:.1f}"
