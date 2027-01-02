@@ -551,3 +551,10 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Falle: kurze Verbindungen (3.6) erst als letzter Durchgang und nicht an reinen Kreuzungspunkten, sonst verliert Bern die Brücke bei Gl. 12/13 und Chur ein Gleis.
 - Offen: rgid, 38fn, b7nn, r2n5, ub1o, fb53, siehe IDEEN_REVIEW «Reste aus DKW und Pfeile».
 - Veröffentlicht als v263 (ergebnisse a867e34), 12 Pins «behoben»; ugc7 Yverdon folgt (Daniel 2.1.2027: DKW). Lage Vereina: Sagliains 15 statt −45, Scuol rechts unten (Daniel 2.1.2027: B, REGELN 4.15). Zwei «falsch» im Urteil sind Fehlalarme: Bern GS bei 794609904 ist in OSM eine Kreuzung, Basel HT5 ohne Änderung im Bild.
+
+### 2.1.2027 – Knicke, spitze Winkel und Treppen (15 Pins; wartet auf Daniels Ja nach Vorher/Nachher)
+- REGELN 1.2: Ecken unter 90 Grad im Regionalplan in zwei Schritten (`_spitz_teilen`), Pins gxna, 8d7x, 0ncr, 6wqy, afor, r0ap, ze3h; volle Ausrundung auch bei eng eingepassten Schrägen, Pin gqwu (kleine Änderung in rund drei Vierteln der Bahnhofpläne).
+- REGELN 1.4: Domat/Ems Gl. 1 und 2 eine Ebene näher, Pin kmc1. REGELN 1.8: Badewanne und Buckel auf Wegen ohne Weiche, Pins v37l, md5o. REGELN 5.1: Pfeil in der Geraden der Schräge, Pins k1x3, k44m, 6nc6.
+- Pin 454z (Chur, zwei Nebengleise mit Knick) war in v263 schon weg.
+- Falle: ein waagrechtes Zwischenstück unter 6 px verschwindet unter der vollen Ausrundung; dann greift «Schräge durchgezogen» (W8) nicht mehr. In Vauseyon war so die Linie 223 unterbrochen. Gefunden nur über Plangrösse und «verbindungen_abweichungen» in bericht.json: beides bei jeder Zeichenregel vergleichen.
+- Falle: `lauf.py` schreibt nach /tmp/spurplan_lauf; zwei Kopien gleichzeitig überschreiben sich und melden «nichts geändert».
