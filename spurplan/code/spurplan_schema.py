@@ -165,7 +165,10 @@ except (OSError, KeyError, ValueError): _NR_ORT = {}
 # REGELN 2.4 (Daniel 2.1.2027, Yverdon): Weichenart als Ortswissen geht vor dem OSM-Tag (gleich in osm_abgleich.py)
 try: _WA_ORT = {e_["knoten"]: e_["art"] for e_ in json.load(open(_osm_luecken_datei() or "osm_luecken.json")).get("weichenarten", [])}
 except (OSError, KeyError, ValueError): _WA_ORT = {}
-for n_ in _WA_ORT.keys() & ntag.keys(): ntag[n_] = {**ntag[n_], "railway:switch": _WA_ORT[n_]}
+for e in D:
+    if e["type"] == "node" and e["id"] in _WA_ORT:
+        a_ = _WA_ORT[e["id"]]; x_ = a_ == "railway_crossing"           # Durchschneidung: keine Weiche
+        e["tags"] = ntag[e["id"]] = {**{k_: v_ for k_, v_ in e["tags"].items() if not k_.startswith("railway")}, "railway": a_ if x_ else "switch", **({} if x_ else {"railway:switch": a_})}
 _NORM = {e["id"]: e for e in D if e["type"] == "way" and e["tags"].get("railway") == "rail" and e["tags"].get("gauge", "1435") == "1435"}
 _bleibt = lambda e: (e["tags"].get("service") not in _DROP or e["tags"].get("railway:track_ref") in OVR.get("pax", [])
                      or e["id"] in OVR.get("behalten", []))                      # Personengleise bleiben (Neuchâtel 19.10.)
@@ -7650,6 +7653,9 @@ def _dkw_durch():
             if r_ > 0: neu_ = f"M{x0:.1f},{y0:.1f}H{h0 + s_:.1f}Q{qa + s_:.1f},{y0:.1f} {a2 + s_:.1f},{ay:.1f}L{kx_:.1f},{yn_:.1f}L{kx_ + v_[0]:.1f},{yn_ + v_[1]:.1f}"
             else: neu_ = f"M{kx_ + v_[0]:.1f},{yn_ + v_[1]:.1f}L{kx_:.1f},{yn_:.1f}L{b1 + s_:.1f},{by:.1f}Q{qb + s_:.1f},{y1:.1f} {b2 + s_:.1f},{y1:.1f}H{h1:.1f}"
             _teilpfad_tausch(e_[4], neu_)
+            G_ = kreuz_ and VERB_PFAD.fullmatch(g_[0][4]); G_ = G_ and list(map(float, G_.groups()))      # Durchschneidung: auch die andere Hälfte ohne Bogen (Pin nyae)
+            if G_ and abs(G_[3] - kx_) < 1 and abs(G_[4] - yn_) < 0.6: _teilpfad_tausch(g_[0][4], f"M{kx_:.1f},{yn_:.1f}L{G_[7]:.1f},{G_[8]:.1f}Q{G_[9]:.1f},{G_[10]:.1f} {G_[11]:.1f},{G_[12]:.1f}H{G_[13]:.1f}")
+            elif G_ and abs(G_[9] - kx_) < 1 and abs(G_[10] - yn_) < 0.6: _teilpfad_tausch(g_[0][4], f"M{G_[0]:.1f},{G_[1]:.1f}H{G_[2]:.1f}Q{G_[3]:.1f},{G_[4]:.1f} {G_[5]:.1f},{G_[6]:.1f}L{kx_:.1f},{yn_:.1f}")
             if not kreuz_: R45_DKW[n_] = (kx_, yn_, e_[3] if r_ > 0 else -e_[3], -e_[3] if r_ > 0 else e_[3], any(x["pax"] for x in A_))
             NETZ_X[n_] = kx_
             return f"{n_} bei {kx_:.0f}/{yn_:.0f} um {s_:.0f} px"
@@ -7755,7 +7761,7 @@ for _ in range(20):
     print("REGELN 2.4 DKW gerade durch auf die halbe Ebene:", _dh)
 # Ebenso, wenn die zweite Linie gleich hinter der DKW nur noch als Pfeil weitergeht: Schräge und Pfeil sind eine gerade Linie (Pins pa3m,
 # Landquart 2235705183; ugc7, Yverdon 930937224)
-_STUB_GERADE = set(); ZUG_ = re.compile(rf"M{_ZV},{_ZV}(?:L{_ZV},{_ZV})+(?:H{_ZV})?")
+_STUB_GERADE = set(); _dp_dkw = set(); ZUG_ = re.compile(rf"M{_ZV},{_ZV}(?:L{_ZV},{_ZV})+(?:H{_ZV})?")
 def _dkw_pfeil():
     for n_, t_ in ntag.items():
         if "slip" not in t_.get("railway:switch", "") or n_ not in SD or n_ not in home or n_ in R45_DKW or n_ in R44_DKW: continue
@@ -7782,14 +7788,7 @@ def _dkw_pfeil():
                 if math.dist(z_[:2], st_[:2]) < 1: PFEIL_ZIEL[i_] = (nx_, st_[1]) + tuple(z_[2:])
             sg_ = o_ if dx_ < 0 else -o_                   # Seite der linken Schräge
             if "double" in t_["railway:switch"]:
-                R45_DKW[n_] = (kx_, yn_, sg_, -sg_, any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])))
-                # Platz für das Symbol: biegt das waagrechte Gleis gleich an der DKW ab, kleine Ausrundungen, damit es durch sie gerade läuft
-                for z_ in [q_ for _, _, q_ in _schraegen_lesen()[0] if VERB_PFAD.fullmatch(q_)]:
-                    L_ = list(map(float, VERB_PFAD.fullmatch(z_).groups())); l_ = math.dist(L_[5:7], L_[7:9]) or 1; ux_, uy_ = 3 * (L_[7] - L_[5]) / l_, 3 * (L_[8] - L_[6]) / l_
-                    if abs(L_[10] - yn_) < 0.6 and abs(L_[13] - xn_) < 1.5: xa_ = L_[2] + 3; xb_ = L_[9] + xa_ - L_[3]; d_ = L_[3] - xa_
-                    elif abs(L_[1] - yn_) < 0.6 and abs(L_[0] - xn_) < 1.5: xb_ = L_[11] - 3; xa_ = L_[3] + xb_ - L_[9]; d_ = xb_ - L_[9]
-                    else: continue
-                    if d_ > 0.5: _teilpfad_tausch(z_, f"M{L_[0]:.1f},{L_[1]:.1f}H{xa_ - 3:.1f}Q{xa_:.1f},{L_[4]:.1f} {xa_ + ux_:.1f},{L_[4] + uy_:.1f}L{xb_ - ux_:.1f},{L_[10] - uy_:.1f}Q{xb_:.1f},{L_[10]:.1f} {xb_ + 3:.1f},{L_[10]:.1f}H{L_[13]:.1f}")
+                _dp_dkw.add(n_); R45_DKW[n_] = (kx_, yn_, sg_, -sg_, any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])))
             NETZ_X[n_] = kx_
             return f"{n_} bei {kx_:.0f}/{yn_:.0f}"
     return None
@@ -7797,6 +7796,25 @@ for _ in range(20):
     _dp2 = _dkw_pfeil()
     if not _dp2: break
     print("REGELN 2.4 DKW gerade durch bis zum Pfeil:", _dp2)
+# Platz für das Symbol: biegt das waagrechte Gleis gleich an der DKW ab (ohne gerades Stück), bekommt es kleine Ausrundungen, damit es durch sie
+# gerade läuft (Daniel 1.1.2027: «eine gerade Ebene durch eine DKW»; Yverdon 930937224, Samedan 2192253546)
+def _dkw_platz():
+    for n_, t_ in ntag.items():
+        if t_.get("railway:switch") != "double_slip" or n_ not in SD or n_ not in home or n_ in R44_DKW: continue
+        xn_, yn_ = R45_DKW[n_][:2] if n_ in R45_DKW else (xpos(n_, SD[n_][0]), ypos(n_))
+        # nur wo die zweite Linie als gerade Schräge durch die DKW läuft (ein Stück, oder bis zum Pfeil)
+        g_ = [q_ for _, _, t2_ in _schraegen_lesen()[0] for v_ in [[tuple(map(float, p_)) for p_ in re.findall(rf"{_ZV},{_ZV}", t2_)]] for q_ in zip(v_, v_[1:])
+              if min(q_[0][1], q_[1][1]) < yn_ - 10 and max(q_[0][1], q_[1][1]) > yn_ + 10 and abs(q_[0][0] + (yn_ - q_[0][1]) * (q_[1][0] - q_[0][0]) / (q_[1][1] - q_[0][1]) - xn_) < 1]
+        w_ = [(float(m_[1]), float(m_[3])) for _, _, t2_ in _schraegen_lesen()[0] for m_ in [re.fullmatch(rf"M{_ZV},{_ZV}H{_ZV}", t2_)] if m_ and abs(float(m_[2]) - yn_) < 0.6]
+        if n_ not in _dp_dkw and not (g_ and any(a_ > xn_ - 1.5 and b_ > a_ + 20 and a_ < xn_ + 1.5 or b_ < xn_ + 1.5 and b_ > xn_ - 1.5 and a_ < b_ - 20 for a_, b_ in w_)): continue
+        for z_ in [q_ for _, _, q_ in _schraegen_lesen()[0] if VERB_PFAD.fullmatch(q_)]:
+            L_ = list(map(float, VERB_PFAD.fullmatch(z_).groups())); l_ = math.dist(L_[5:7], L_[7:9]) or 1; ux_, uy_ = 3 * (L_[7] - L_[5]) / l_, 3 * (L_[8] - L_[6]) / l_
+            if abs(L_[10] - yn_) < 0.6 and abs(L_[13] - xn_) < 2.5 and L_[11] > xn_ - 1.5: xa_ = L_[2] + 3; xb_ = L_[9] + xa_ - L_[3]; d_ = L_[3] - xa_
+            elif abs(L_[1] - yn_) < 0.6 and abs(L_[0] - xn_) < 2.5 and L_[2] < xn_ + 1.5: xb_ = L_[11] - 3; xa_ = L_[3] + xb_ - L_[9]; d_ = xb_ - L_[9]
+            else: continue
+            if d_ > 0.5:
+                _teilpfad_tausch(z_, f"M{L_[0]:.1f},{L_[1]:.1f}H{xa_ - 3:.1f}Q{xa_:.1f},{L_[4]:.1f} {xa_ + ux_:.1f},{L_[4] + uy_:.1f}L{xb_ - ux_:.1f},{L_[10] - uy_:.1f}Q{xb_:.1f},{L_[10]:.1f} {xb_ + 3:.1f},{L_[10]:.1f}H{L_[13]:.1f}")
+                print(f"REGELN 2.4 Platz für das DKW-Symbol: {n_} bei {xn_:.0f}/{yn_:.0f}")
 # Gehen beide Schrägen einer DKW auf dieselbe Seite (V), läuft im Plan kein Gleis durch sie. Das Gleis auf ihrer Ebene läuft waagrecht durch und
 # geht erst dahinter auf die Nachbarebene; das andere kommt als gerade Schräge herüber und läuft auf der nächsten freien Ebene weiter
 # (Pin m31s, Untervaz-Trimmis 2339746133; Daniel 1.1.2027: «eine gerade Ebene durch eine DKW, kein Kreuz»)
@@ -7842,6 +7860,7 @@ for _ in range(20):
     _dv = _dkw_v()
     if not _dv: break
     print("REGELN 2.4 DKW, ein Gleis gerade durch statt V:", _dv)
+_dkw_platz()
 # An einer reinen Kreuzung läuft in OSM jedes Gleis geradeaus weiter. Liegen beide Enden des einen auf derselben Ebene, ist es im Plan waagrecht
 # durchgezogen; das andere kommt als gerade Schräge darüber, statt dass das erste in sie einbiegt (1.1.2027, Pin 8dfm, Samedan 2192253546)
 def _kreuzung_waagrecht():
