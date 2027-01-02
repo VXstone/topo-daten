@@ -997,14 +997,6 @@
    }
   }
  },
- "erzeugt": "2026-11-02 11:40 UTC",
- "osm_stand": "2026-11-01T21:21:36Z",
- "nodes": 61474,
- "ways": 73631,
- "groesse_mb": {
-  "schweiz_bahn.json.gz": 11.1,
-  "bahn_schweiz.osm.pbf": 7.8
- },
  "dienststellen": {
   "erzeugt": "2026-12-03 04:20 UTC",
   "versucht": [
@@ -1378,5 +1370,13 @@
    ]
   },
   "lauf": "https://github.com/VXstone/topo-daten/actions/runs/47034481442"
+ },
+ "erzeugt": "2027-01-02 10:40 UTC",
+ "osm_stand": "2027-01-01T21:22:00Z",
+ "nodes": 61599,
+ "ways": 73856,
+ "groesse_mb": {
+  "schweiz_bahn.json.gz": 11.1,
+  "bahn_schweiz.osm.pbf": 7.8
  }
 }
