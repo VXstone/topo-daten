@@ -762,9 +762,10 @@ _OSM_LUECKEN = set()
 try:
     for e_ in json.load(open(_osm_luecken_datei() or "osm_luecken.json"))["luecken"]:
         _OSM_LUECKEN.add((e_["regel"], e_["way"], e_["ende"], e_.get("an", e_.get("auf_way"))))
+        if e_.get("zwischen"): _OSM_LUECKEN.add((e_["regel"], e_["way"], e_["ende"], frozenset(e_["zwischen"])))      # OSM teilt Ways (Saanen 2.1.2027): die Nachbarknoten bleiben
 except (OSError, KeyError, ValueError) as e_: print("WARNUNG osm_luecken.json nicht gelesen (keine Lücke wird geschlossen):", e_)
 def _tg1_luecke(d_):         # TG1 (15.12.): Protokoll jeder gefundenen Lücke (geschlossen = in der Liste, sonst OSM-Befund)
-    d_ = dict(d_, geschlossen=(d_["regel"], d_["way"], d_["ende"], d_.get("an", d_.get("auf_way"))) in _OSM_LUECKEN)
+    d_ = dict(d_, geschlossen=any((d_["regel"], d_["way"], d_["ende"], x_) in _OSM_LUECKEN for x_ in (d_.get("an", d_.get("auf_way")), frozenset(d_.get("zwischen") or ()))))
     if not d_["geschlossen"]: print("OSM-BEFUND Lücke nicht in osm_luecken.json, bleibt offen:", d_["regel"], d_["way"], d_["ende"])
     d_ = dict(d_, plan=key, hauptgleise=bool(getattr(ARGS, "hauptgleise", False)), ll=list(LL.get(d_["ende"], ())) if "LL" in globals() else None)
     print("TG1-LUECKE", json.dumps(d_))

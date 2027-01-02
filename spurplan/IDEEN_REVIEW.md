@@ -221,3 +221,6 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - **N1/N2** Fenster/Abgänge automatisch (Aarau), NE-Bahnhöfe wieder aus dem Code (Typvorlagen weg)
 - **5** Montbovon und Prüflauf SBB-Bahnhöfe
 - In T0 aufgegangen: F0–F3, M1, K, A2, R2, T-SZU2-Rest, Aarau West Linie 540 (Pins 64hb/8tuh); L1b ist Teil von L1; R4 durch E1 erledigt; V2 durch V2a.
+
+## Basel, Gleis B54 (2.1.2027)
+Seit den Bahndaten vom 2.1.2027 fehlt Gleis B54 (Way 102338419) in OSM; `bahnhoefe/basel/basel.json` enthält es noch. Der Plan ist unverändert gezeichnet, das Urteil meldet darum «Einmündung ohne OSM-Verbindung» (HT2), und der Lauf «seite» wird rot. Lösung mit BB1: Ausschnitt Basel aus den neuen Daten holen.
