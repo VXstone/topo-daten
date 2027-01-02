@@ -1,7 +1,7 @@
-# OSM-Verdacht (39) – Register 46 Bahnhöfe, 27 Pläne
+# OSM-Verdacht (40) – Register 46 Bahnhöfe, 27 Pläne
 
 - OB Betriebspunkt im Perimeter ohne Plan: 21
-- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 10
+- OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 11
 - OG Gleise mit Perron SBB ≠ OSM: 5
 - OR Abkürzung atlas ≠ OSM railway:ref: 1
 - OK Keine OSM-Station gefunden: 1
@@ -20,6 +20,7 @@
 | OZ | filisur | Plan filisur: Gleis 207932133 endet offen an Knoten 2181854992 (r27b, 7.33 m neben Gleis 324022469) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | felsberg | Plan felsberg: Gleis 219079744 endet offen an Knoten 2282865874 (r27b, 3.91 m neben Gleis 219050206) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | rodels_realta | Plan rodels_realta: Gleis 220800627 endet offen an Knoten 2298902266 (r27b, 10.83 m neben Gleis 257114239) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
+| OZ | saanen | Plan saanen: Gleis 230346928 endet offen an Knoten 2388599614 (r27b, 4.54 m neben Gleis 1574780726) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | rossiniere | Plan rossiniere: Gleis 230610188 endet offen an Knoten 2390971342 (r27b, 4.61 m neben Gleis 96700327) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | untervaz_trimmis | Plan untervaz_trimmis: Gleis 244690544 endet offen an Knoten 2519803104 (r27b, 5.3 m neben Gleis 93480918) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |
 | OZ | corcelles_nord | Plan corcelles_nord: Gleis 321270773 endet offen an Knoten 1975603051 (r27b, 11.85 m neben Gleis 186888753) – OSM-Lücke? nicht in osm_luecken.json, bleibt offen |

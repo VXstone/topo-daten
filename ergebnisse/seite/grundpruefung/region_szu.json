@@ -1,44 +1,62 @@
 {
  "ebene": 10.08,
  "zaehl": {
-  "GS": 0,
+  "GS": 1,
   "GG": 1,
   "GQ": 4,
   "GP": 0,
   "GW": 0,
-  "GT": 0,
+  "GT": 2,
   "GE": 0
  },
  "befunde": [
   {
+   "regel": "GS",
+   "x": 1642.7,
+   "y": 107.5,
+   "text": "Gleise kreuzen sich (59°) ohne DKW, Kreuzung oder Niveautrennung"
+  },
+  {
    "regel": "GG",
-   "x": 523.8,
-   "y": 121.8,
+   "x": 549.1,
+   "y": 102.5,
    "text": "zwei Gleise 31 px aufeinander"
   },
   {
    "regel": "GQ",
-   "x": 524.8,
-   "y": 36.9,
+   "x": 550.1,
+   "y": 17.6,
    "text": "Querabstand nach dem Knick 17.9 px statt 5.5 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 515.3,
-   "y": 45.2,
+   "x": 540.6,
+   "y": 25.9,
    "text": "Querabstand nach dem Knick 6.9 px statt 11.1 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 526.7,
-   "y": 34.1,
+   "x": 552.0,
+   "y": 14.8,
    "text": "Querabstand nach dem Knick 24.1 px statt 11.1 px wie davor"
   },
   {
    "regel": "GQ",
-   "x": 482.8,
-   "y": 75.7,
+   "x": 508.1,
+   "y": 56.4,
    "text": "Querabstand nach dem Knick 14.6 px statt 5.5 px wie davor"
+  },
+  {
+   "regel": "GT",
+   "x": 1642.7,
+   "y": 107.5,
+   "text": "Treppe, Versatz 20.1 px"
+  },
+  {
+   "regel": "GT",
+   "x": 1642.7,
+   "y": 107.5,
+   "text": "Treppe, Versatz 20.1 px"
   }
  ]
 }

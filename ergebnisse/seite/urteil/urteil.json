@@ -1,6 +1,6 @@
 {
  "veroeffentlichbar": false,
- "zusammenfassung": "Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 6 (SP1 basel, SP1 region, SP1 zofingen, SP2 basel, SP3 olten, SP3 region)",
+ "zusammenfassung": "Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 14 (SP1 basel, SP1 mob__chamby, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 zofingen, SP2 basel, SP2 region_szu, SP2 region_vereina, SP3 olten, SP3 region)",
  "seit": "a867e34",
  "geeicht": [
   "GE",
@@ -69,7 +69,7 @@
   "ins": false,
   "kerzers": false,
   "konolfingen": false,
-  "mob__chamby": false,
+  "mob__chamby": true,
   "mob__montbovon": false,
   "mob__montreux": false,
   "mob__zweisimmen": false,
@@ -78,11 +78,11 @@
   "olten": false,
   "olten_hammer": false,
   "region": true,
-  "region_killwangen": false,
-  "region_mob": false,
-  "region_ne": false,
-  "region_szu": false,
-  "region_vereina": false,
+  "region_killwangen": true,
+  "region_mob": true,
+  "region_ne": true,
+  "region_szu": true,
+  "region_vereina": true,
   "rothrist": false,
   "solothurn": false,
   "szu__zurich_giesshubel": false,
@@ -132,8 +132,48 @@
   },
   {
    "sperre": "SP1",
+   "plan": "mob__chamby",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
    "plan": "region",
    "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_killwangen",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_mob",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_ne",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_szu",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_szu",
+   "text": "G0 schlechter als veröffentlicht: GS 0→1, GT 0→2"
+  },
+  {
+   "sperre": "SP1",
+   "plan": "region_vereina",
+   "text": "Plan geändert, nicht in der Liste von Schritt – (keine)"
+  },
+  {
+   "sperre": "SP2",
+   "plan": "region_vereina",
+   "text": "G0 schlechter als veröffentlicht: GT 2→3"
   },
   {
    "sperre": "SP1",
