@@ -551,3 +551,10 @@ Falle: eine neue Region zuerst mit «regionen» auf dem Branch rechnen (Eingabe 
 - Falle: kurze Verbindungen (3.6) erst als letzter Durchgang und nicht an reinen Kreuzungspunkten, sonst verliert Bern die Brücke bei Gl. 12/13 und Chur ein Gleis.
 - Offen: rgid, 38fn, b7nn, r2n5, ub1o, fb53, siehe IDEEN_REVIEW «Reste aus DKW und Pfeile».
 - Veröffentlicht als v263 (ergebnisse a867e34), 12 Pins «behoben»; ugc7 Yverdon folgt (Daniel 2.1.2027: DKW). Lage Vereina: Sagliains 15 statt −45, Scuol rechts unten (Daniel 2.1.2027: B, REGELN 4.15). Zwei «falsch» im Urteil sind Fehlalarme: Bern GS bei 794609904 ist in OSM eine Kreuzung, Basel HT5 ohne Änderung im Bild.
+
+### 2.1.2027 – Seite v264 und neue Bahndaten
+- v264 seit 2.1.2027 14:45 auf der Seite: gegenüber v263 nur Yverdon als DKW (Pin ugc7 «behoben»). Nur `region_ne` stammt aus ergebnisse 5e03165, alles andere aus a867e34, weil dort schon die neuen Bahndaten (2.1.2027 11:40) drin waren.
+- REGELN 4.1: Doppelspur Zürich Selnau – HB SZU kreuzte sich mit den neuen Bahndaten (neuer Betriebspunkt HB SZU); behoben in `verkettung.py`, andere Regionen unverändert.
+- REGELN 6 (OSM-Lücken): Saanen verlor die östliche Weiche, weil OSM den Way geteilt hat; Eintrag greift jetzt über «zwischen».
+- Geprüft, richtig nach OSM: Zuoz (Gl. 1 und Abstellgleise in OSM gelöscht), Jenaz und Rossinière (Gleisnummern neu in OSM), Basel (Perron Gl. 16 neu).
+- Falle: Urteil «FALSCH basel HT2 2013.3/284.4» ist keine neue Zeichnung, siehe IDEEN_REVIEW «Basel, Gleis B54».
