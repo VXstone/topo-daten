@@ -8322,7 +8322,7 @@ def _vollrad_e(m_):
     ux, uy = ux / L_, uy / L_; r_ = min(6.0, L_ - 0.5); sx_ = 1 if ux > 0 else -1; nx_ = cx - sx_ * r_
     if r_ < abs(ex - cx) + 1.5 or not _flach_da(ex, nx_, cy): return m_[0]
     hier_ = [(a_ if abs(z_[0] - ex) < 0.3 and abs(z_[1] - cy) < 0.3 else z_, sp_) for (a_, z_), sp_ in zip(_teilend, _teilst) for q_ in (a_, z_) if math.dist(q_, (ex, cy)) < 0.3]
-    if abs(ex - cx) > 2.5 and _laeuft_durch(ex, cy): return m_[0]
+    if (abs(ex - cx) > 2.5 or math.hypot(lx - cx, ly - cy) < 14) and _laeuft_durch(ex, cy): return m_[0]
     if not _laeuft_durch(ex, cy) and len(hier_) > 1:          # dasselbe Gleis geht hier waagrecht weiter: sein Anfang rückt hinter die Rundung
         an_ = {(h_[0], sp_) for h_, sp_ in hier_ if re.fullmatch(r"M%s,%sH%s" % (_N, _N, _N), sp_)}; rest_ = {sp_ for _, sp_ in hier_} - {sp_ for _, sp_ in an_}
         if len(an_) != 1 or len(rest_) > 1 or (next(iter(an_))[0] - nx_) * -sx_ < 1: return m_[0]
