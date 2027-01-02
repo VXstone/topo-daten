@@ -162,6 +162,10 @@ def _osm_luecken_datei():    # Schema läuft oft als Kopie in /tmp: Umgebung OSM
 # REGELN 1.20 (Daniel 27.12.2026, Nidau und Brüttelen): Gleisnummer als Ortswissen, steht nur dort, wo sonst «?» stünde (Zeichnung bleibt gleich)
 try: _NR_ORT = {e_["way"]: str(e_["nr"]) for e_ in json.load(open(_osm_luecken_datei() or "osm_luecken.json")).get("gleisnummern", [])}
 except (OSError, KeyError, ValueError): _NR_ORT = {}
+# REGELN 2.4 (Daniel 2.1.2027, Yverdon): Weichenart als Ortswissen geht vor dem OSM-Tag (gleich in osm_abgleich.py)
+try: _WA_ORT = {e_["knoten"]: e_["art"] for e_ in json.load(open(_osm_luecken_datei() or "osm_luecken.json")).get("weichenarten", [])}
+except (OSError, KeyError, ValueError): _WA_ORT = {}
+for n_ in _WA_ORT.keys() & ntag.keys(): ntag[n_] = {**ntag[n_], "railway:switch": _WA_ORT[n_]}
 _NORM = {e["id"]: e for e in D if e["type"] == "way" and e["tags"].get("railway") == "rail" and e["tags"].get("gauge", "1435") == "1435"}
 _bleibt = lambda e: (e["tags"].get("service") not in _DROP or e["tags"].get("railway:track_ref") in OVR.get("pax", [])
                      or e["id"] in OVR.get("behalten", []))                      # Personengleise bleiben (Neuchâtel 19.10.)
@@ -7840,7 +7844,15 @@ def _dkw_pfeil():
             for i_, z_ in enumerate(PFEIL_ZIEL):
                 if math.dist(z_[:2], st_[:2]) < 1: PFEIL_ZIEL[i_] = (nx_, st_[1]) + tuple(z_[2:])
             sg_ = o_ if dx_ < 0 else -o_                   # Seite der linken Schräge
-            if "double" in t_["railway:switch"]: R45_DKW[n_] = (kx_, yn_, sg_, -sg_, any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])))
+            if "double" in t_["railway:switch"]:
+                R45_DKW[n_] = (kx_, yn_, sg_, -sg_, any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])))
+                # Platz für das Symbol: biegt das waagrechte Gleis gleich an der DKW ab, kleine Ausrundungen, damit es durch sie gerade läuft
+                for z_ in [q_ for _, _, q_ in _schraegen_lesen()[0] if VERB_PFAD.fullmatch(q_)]:
+                    L_ = list(map(float, VERB_PFAD.fullmatch(z_).groups())); l_ = math.dist(L_[5:7], L_[7:9]) or 1; ux_, uy_ = 3 * (L_[7] - L_[5]) / l_, 3 * (L_[8] - L_[6]) / l_
+                    if abs(L_[10] - yn_) < 0.6 and abs(L_[13] - xn_) < 1.5: xa_ = L_[2] + 3; xb_ = L_[9] + xa_ - L_[3]; d_ = L_[3] - xa_
+                    elif abs(L_[1] - yn_) < 0.6 and abs(L_[0] - xn_) < 1.5: xb_ = L_[11] - 3; xa_ = L_[3] + xb_ - L_[9]; d_ = xb_ - L_[9]
+                    else: continue
+                    if d_ > 0.5: _teilpfad_tausch(z_, f"M{L_[0]:.1f},{L_[1]:.1f}H{xa_ - 3:.1f}Q{xa_:.1f},{L_[4]:.1f} {xa_ + ux_:.1f},{L_[4] + uy_:.1f}L{xb_ - ux_:.1f},{L_[10] - uy_:.1f}Q{xb_:.1f},{L_[10]:.1f} {xb_ + 3:.1f},{L_[10]:.1f}H{L_[13]:.1f}")
             NETZ_X[n_] = kx_
             return f"{n_} bei {kx_:.0f}/{yn_:.0f}"
     return None
