@@ -54,6 +54,7 @@ def osm_laden(pfad):
             W[e["id"]] = e.get("nodes", []); WT[e["id"]] = e.get("tags", {})
             for n, g in zip(e.get("nodes", []), e.get("geometry") or []):
                 if g: K.setdefault(n, (g["lat"], g["lon"]))
+    OA.weichenarten(T)
     _OSM[pfad] = (T, W, K, WT)
     return _OSM[pfad]
 
