@@ -1289,6 +1289,34 @@ def _eigen(n_, e_, p_, v_):
         if np.linalg.norm(pos[n_] + q_ - p_) < 0.1: x_ = rotv(np.asarray(x_, float), ROT.get(n_, 0)); return x_ / (np.linalg.norm(x_) or 1)
     return np.asarray(v_, float)
 RAND_ECKE = {}          # Planrand mit einem flachen Knick (REGELN 4.5): Knoten -> Richtung zum Bahnhof
+def _spitz_teilen(ls):
+    """REGELN 1.2 (2.1.2027, Pins 0ncr, 6wqy, afor, 8d7x, gxna, r0ap, ze3h: «unter 90 Grad», «in mehrere Abschnitte unterteilen»): dreht die Strecke
+    an einer Ecke um mehr als 90°, dreht sie in zwei gleichen Schritten mit einer kurzen Geraden dazwischen. Die Gleise eines Bündels
+    bleiben dabei parallel im gleichen Querabstand (REGELN 2.7). Gleicher Gedanke wie beim U-Abgang (REGELN 4.12). Kein Schalter."""
+    ls = [[np.asarray(p_, float) for p_ in l] for l in ls]; rand_ = 1.2 * CFG["R"]; eck_ = []
+    for i_, l in enumerate(ls):
+        l[:] = [p_ for k_, p_ in enumerate(l) if k_ in (0, len(l) - 1) or np.linalg.norm(p_ - l[k_ - 1]) > 0.3]
+        k_ = 1
+        while k_ < len(l) - 2:          # zwei Ecken dicht hintereinander in dieselbe Richtung, zusammen über 90°: wie eine Ecke (Gexi, Gleis innen)
+            a_, q_, b_ = l[k_] - l[k_ - 1], l[k_ + 1] - l[k_], l[k_ + 2] - l[k_ + 1]; la_, lq_, lb_ = (np.linalg.norm(x_) for x_ in (a_, q_, b_))
+            if min(la_, lb_) > 0.3 and lq_ < 1.2 * CFG["R"] and _cr(a_, q_) * _cr(q_, b_) > 0 and max(turn(a_ / la_, q_ / lq_), turn(q_ / lq_, b_ / lb_)) < 90 \
+                    and turn(a_ / la_, q_ / lq_) + turn(q_ / lq_, b_ / lb_) > 90.5:
+                t_ = _cr(q_, b_) / _cr(a_, b_) * la_; X_ = l[k_] + a_ / la_ * t_
+                if 0 < t_ < 3 * CFG["R"]: l[k_:k_ + 2] = [X_]
+            k_ += 1
+        for k_ in range(1, len(l) - 1):
+            a_, b_ = l[k_] - l[k_ - 1], l[k_ + 1] - l[k_]; la_, lb_ = np.linalg.norm(a_), np.linalg.norm(b_)
+            if min(la_, lb_) > 0.3 and 90.5 < turn(a_ / la_, b_ / lb_) < 170: eck_.append((i_, k_, l[k_], a_ / la_, b_ / lb_, la_, lb_))
+    neu_ = {}
+    while eck_:
+        e0_ = eck_[0]; g_ = [e_ for e_ in eck_ if turn(e_[3], e0_[3]) < 3 and turn(e_[4], e0_[4]) < 3]; eck_ = [e_ for e_ in eck_ if not any(e_ is q_ for q_ in g_)]
+        m_ = e0_[4] - e0_[3]; m_ = m_ / np.linalg.norm(m_); cw_ = float(m_ @ e0_[4]); n_ = np.array([-e0_[3][1], e0_[3][0]]); n_ = n_ if float(n_ @ m_) > 0 else -n_
+        inn_ = max(g_, key=lambda e_: float(e_[2] @ n_))          # innerstes Gleis der Kurve
+        d_ = [float((inn_[2] - e_[2]) @ n_) for e_ in g_]; zus_ = [float((inn_[2] - e_[2]) @ m_) / cw_ - q_ / cw_ for e_, q_ in zip(g_, d_)]
+        c_ = min([60.0] + [min(e_[5], e_[6]) - rand_ - z_ for e_, z_ in zip(g_, zus_)])
+        if c_ < CFG["R"]: continue                       # kein Platz: bleibt eine Ecke
+        for e_, z_ in zip(g_, zus_): neu_[(e_[0], e_[1])] = [e_[2] - e_[3] * (c_ + z_), e_[2] + e_[4] * (c_ + z_)]
+    return [[q_ for k_, p_ in enumerate(l) for q_ in neu_.get((i_, k_), [p_])] for i_, l in enumerate(ls)], len(neu_)
 def route_geom(r):
     na, nb = r["a"], r["b"]; ea, eb = r["first"], r["last"]
     k = max(1, min(6, r["tracks"])); kk = []
@@ -1530,6 +1558,10 @@ def route_geom(r):
                        and (G_[i].crosses(G_[j]) or G_[i].intersection(G_[j].buffer(0.5)).length > 6))
         if kn_ and _krz(neu_) <= _krz(best_[1]):
             best_ = (best_[0], neu_); print(f"  Ein Knick statt Haken: {nodes[na]['name']} – {nodes[nb]['name']}, {kn_} Gleise")
+    _sp, _nsp = _spitz_teilen(best_[1])
+    if _nsp:
+        best_ = (best_[0], _sp)
+        if k == 1: core = [np.asarray(p_, float) for p_ in _sp[0]]
     def _refs(n, e):
         a_ = anchor.get((id(e), n))
         if not a_ or not a_.get("refs"): return {}
