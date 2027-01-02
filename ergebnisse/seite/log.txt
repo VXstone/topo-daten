@@ -2,7 +2,7 @@
 18 Einträge
 Karten: 21 Bahnhofpläne, 212 nur im Regionalplan
 kappen (REGELN 1.6): 40 Enden ausgerichtet, 23 Enden gekürzt
-index.html 4788 KB, 33 Pläne
+index.html 4787 KB, 33 Pläne
 21 Hinweise, 21 Ausschnitte
 Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 ✓ 0bw9 solothurn                    MX                         8.1  Gleis nach unten, Knick, über anderen Gleisen nach oben
@@ -62,14 +62,16 @@ Hinweis-Abdeckung: 18/57 (Befund < 40 px, ohne G2)
 · xke0 solothurn                    -                        119.8  Zwischengerade, doppelter Abstand
 · z6f2 konolfingen                  -                         63.0  DKW?
 · zcz3 solothurn                    -                        232.5  nicht verbunden
-index.html 4798 KB, 34 Pläne
-Topologie-Inventur: offen 55 (Kreuzungen 23, Gleis auf Gleis 6, Weichen-Orte 0, Fahrwege wie OSM 14, lose Enden 4, Portale 8, Perrons 0), Ausnahmen 2
-index.html 4816 KB, 35 Pläne
+index.html 4796 KB, 34 Pläne
+Topologie-Inventur: offen 56 (Kreuzungen 24, Gleis auf Gleis 5, Weichen-Orte 0, Fahrwege wie OSM 15, lose Enden 4, Portale 8, Perrons 0), Ausnahmen 2
+index.html 4815 KB, 35 Pläne
 /home/runner/work/topo-daten/topo-daten/spurplan/code/alle_plaene_pruefen.py:255: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
   json.dump(dict(erzeugt=datetime.datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC"), plaene=len(zeilen), geaendert=len(gz),
 region                       veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: gleichwertig
 region_ne                    veröffentlicht                      0 Stellen  Topologie offen: 1  Zahlen: vermutlich besser; G2 59→57
 wirkung                      veröffentlicht                      1 Stellen  gleichwertig  
+basel                        veröffentlicht                      1 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; GP 2→1, VB2 17→18
+bern                         veröffentlicht                      2 Stellen  falsch: 1 neue Topologie-Zeile(n)  Zahlen: Fehler? Topologie; GG 32→31, GS 13→14, VB2 13→14
 thun                         Archivbeginn (Abnahme 2026-10-15)    4 Stellen  vermutlich besser  G6 2→1, GE 2→0
 olten                        bestätigt 2026-11-08                1 Stellen  vermutlich besser  GQ 1→0
 olten_hammer                 bestätigt 2026-11-07                3 Stellen  vermutlich besser  W56 2→1 (Wunsch-Summe -3)
@@ -80,6 +82,6 @@ ins                          Archivbeginn (Abnahme 2026-10-26)    6 Stellen  sch
 kerzers                      bestätigt 2026-11-07                6 Stellen  Fehler? Topologie  G6 0→2, T7 3→4, W56 1→0 (Wunsch-Summe +5)
 neuchatel                    bestätigt 2026-11-08                2 Stellen  gleichwertig  
 murten                       bestätigt 2026-11-07                0 Stellen  gleichwertig  
-Regression: 31 Pläne, 9 geändert {'gleichwertig': 4, 'vermutlich besser': 3, 'schlechter?': 1, 'Fehler? Topologie': 1}
+Regression: 31 Pläne, 11 geändert {'gleichwertig': 4, 'falsch': 2, 'vermutlich besser': 3, 'schlechter?': 1, 'Fehler? Topologie': 1}
 Ausnahmen: 791 Einträge, 130 Orte: {'Ortswissen': 160, 'Geometrie': 177, 'Schalter': 329, 'Typvorlage': 125} | ohne Grund: 6
 Schalter ohne Regel: 16 · nur-hier-Schalter: 60 (mit Ausnahmezeile 0) · Parameter je Ort: 44 · Handlinien (Quelle): 147 · Override-Schlüssel: 340
