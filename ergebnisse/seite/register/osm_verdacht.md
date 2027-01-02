@@ -1,4 +1,4 @@
-# OSM-Verdacht (39) – Register 47 Bahnhöfe, 27 Pläne
+# OSM-Verdacht (39) – Register 46 Bahnhöfe, 27 Pläne
 
 - OB Betriebspunkt im Perimeter ohne Plan: 21
 - OZ OSM-Lücke? Gleis endet offen, nicht in osm_luecken.json (TG1): 10

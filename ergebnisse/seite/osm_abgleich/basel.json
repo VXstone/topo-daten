@@ -31,6 +31,13 @@
 },
 {
 "regel": "VA1",
+"x": 1399.1,
+"y": 610.4,
+"text": "OSM-DKW 299146078 im Plan nicht als DKW gezeichnet",
+"osm": 299146078
+},
+{
+"regel": "VA1",
 "x": 1404.3,
 "y": 610.4,
 "text": "OSM-DKW 299146068 im Plan nicht als DKW gezeichnet",
@@ -45,10 +52,24 @@
 },
 {
 "regel": "VA1",
+"x": 1404.2,
+"y": 658.4,
+"text": "OSM-DKW 298822550 im Plan nicht als DKW gezeichnet",
+"osm": 298822550
+},
+{
+"regel": "VA1",
 "x": 1762.5,
 "y": 237.2,
 "text": "OSM-DKW 1181385954 im Plan nicht als DKW gezeichnet",
 "osm": 1181385954
+},
+{
+"regel": "VA1",
+"x": 1378.5,
+"y": 658.4,
+"text": "OSM-DKW 287458418 im Plan nicht als DKW gezeichnet",
+"osm": 287458418
 },
 {
 "regel": "VA1",
@@ -142,13 +163,6 @@
 "y": 405.2,
 "text": "OSM-Weiche 1390731750 ohne Abzweig im Plan",
 "osm": 1390731750
-},
-{
-"regel": "VB1",
-"x": 1404.2,
-"y": 658.4,
-"text": "OSM-Weiche 298822550 ohne Abzweig im Plan",
-"osm": 298822550
 },
 {
 "regel": "VB1",
@@ -571,6 +585,23 @@
 },
 {
 "regel": "VB2",
+"x": 2028.2,
+"y": 287.8,
+"text": "Gleise kreuzen sich (4 Richtungen), in OSM keine Weiche/Kreuzung",
+"ways": [
+102338419,
+179636781,
+179893574,
+319060424,
+380726876,
+396181908
+],
+"farben": [
+"gruen"
+]
+},
+{
+"regel": "VB2",
 "x": 956.6,
 "y": 110.0,
 "text": "Gleise berühren sich (3 Richtungen), in OSM keine Weiche/Kreuzung",
@@ -872,7 +903,7 @@
 "gleise": 203,
 "knoten_plan": 114,
 "dkw_plan": 31,
-"knoten_osm": 116,
+"knoten_osm": 113,
 "versatz_y": 0.0,
 "netz_auf_plan": 0.99
 }
