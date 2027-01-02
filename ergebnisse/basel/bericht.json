@@ -6,9 +6,9 @@
  "sbb_perrons": [
   "31 Dienstperron 235.0 [1797] → 1468 1828 OSM-Perron",
   "33/35 Mittelperron 425.0 [1795] → 1392 1817 SBB-Länge, um Bahnhofsmitte",
-  "5/6 Mittelperron 558.0 [1774, 1830, 2089] → 1770 2414 OSM-Perron",
+  "5/6 Mittelperron 558.0 [1774, 1799, 1851, 2089] → 1770 2414 OSM-Perron",
   "7/8 Mittelperron 556.0 [1795, 2081] → 1769 2305 OSM-Perron",
-  "9/10 Mittelperron 505.0 [2121, 1794, 1780, 2079] → 1770 2276 OSM-Perron",
+  "9/10 Mittelperron 505.0 [2121, 1780, 1794, 2079] → 1770 2276 OSM-Perron",
   "geschrieben basel_override.json"
  ],
  "topologie": "{'A': 4, 'C': 1, 'B': 53, 'F': 2}",
@@ -98,12 +98,6 @@
    "x": 1297.3,
    "y": 357.2,
    "text": "Gleisnummer 6 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
-  },
-  {
-   "regel": "D11",
-   "x": 1297.3,
-   "y": 610.4,
-   "text": "Gleisnummer 16 ohne Perron daneben (Perron fehlt oder Nummer zu viel)"
   },
   {
    "regel": "D11",
@@ -227,7 +221,7 @@
   "regel_G7": 3,
   "regel_G8": 1,
   "netz_T10": 1,
-  "netz_D11": 7,
+  "netz_D11": 6,
   "netz_W2": 1,
   "netz_F7": 1,
   "netz_A1": 5,

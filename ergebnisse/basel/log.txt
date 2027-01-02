@@ -1,18 +1,18 @@
 $ sbb_perrons.py
 0 Dienstperron 197.0 [2231] → 2034 2231 SBB-Länge, um Bahnhofsmitte
-1/2 Mittelperron 230.0 [2272, 2298] → 2098 2312 OSM-Perron
-11/12 Mittelperron 444.0 [1841, 1813, 1766] → 1736 2182 OSM-Perron
-14/15 Mittelperron 413.0 [1988, 1684, 2068, 2070, 1803] → 1674 2082 OSM-Perron
-16/17 Aussenperron 331.0 [1847, 1674, 1801, 1938, 1675] → übersprungen: Gleis 16/17 in OSM bei 2078–2078, SBB-Punkte daneben
+1/2 Mittelperron 230.0 [2298, 2272] → 2098 2312 OSM-Perron
+11/12 Mittelperron 444.0 [1813, 1841, 1766] → 1736 2182 OSM-Perron
+14/15 Mittelperron 413.0 [2068, 1988, 2070, 1684, 1803] → 1674 2082 OSM-Perron
+16 Aussenperron 331.0 [1675, 1801, 1847, 1674, 1938] → 1662 2082 OSM-Perron
 18 Aussenperron 343.0 [1703] → 1662 2129 OSM-Perron
 19/20 Mittelperron 460.0 [1730] → 1671 2129 OSM-Perron
 3/4 Mittelperron 414.0 [1930, 2296, 2270] → 1888 2357 OSM-Perron
-30/31 Mittelperron 572.0 [1798, 1833, 1861] → 1468 1828 OSM-Perron
+30/31 Mittelperron 572.0 [1833, 1799, 1861] → 1468 1828 OSM-Perron
 31 Dienstperron 235.0 [1797] → 1468 1828 OSM-Perron
 33/35 Mittelperron 425.0 [1795] → 1392 1817 SBB-Länge, um Bahnhofsmitte
-5/6 Mittelperron 558.0 [1774, 1830, 2089] → 1770 2414 OSM-Perron
+5/6 Mittelperron 558.0 [1774, 1799, 1851, 2089] → 1770 2414 OSM-Perron
 7/8 Mittelperron 556.0 [1795, 2081] → 1769 2305 OSM-Perron
-9/10 Mittelperron 505.0 [2121, 1794, 1780, 2079] → 1770 2276 OSM-Perron
+9/10 Mittelperron 505.0 [2121, 1780, 1794, 2079] → 1770 2276 OSM-Perron
 geschrieben basel_override.json
 
 $ spurplan_schema.py --src basel.json --nowarp --hauptgleise
@@ -205,10 +205,9 @@ Weichen ohne Ausrundung (Linienende unter >35° auf Gleis): 10
    x1929 y381  36°
    x2080 y381  60°
 
-Netzprüfung basel: {'A1': 5, 'D11': 7, 'F7': 1, 'T10': 1, 'W2': 1}; Durchfahrgleise 1
+Netzprüfung basel: {'A1': 5, 'D11': 6, 'F7': 1, 'T10': 1, 'W2': 1}; Durchfahrgleise 1
   T10  x=2087.1 y=654.8  Durchfahrgleis (beidseitig ans Streckengleis angeschlossen, 305 m Nebengleis, service=siding) schwarz gezeichnet  (way 102333997)
   D11  x=1297.3 y=357.2  Gleisnummer 6 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
-  D11  x=1297.3 y=610.4  Gleisnummer 16 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=1297.3 y=285.2  Gleisnummer 5 ohne Perron daneben (Perron fehlt oder Nummer zu viel)
   D11  x=None y=None  OSM-Perron ref 30 hat keine gleichnamige Gleisnummer im Plan
   D11  x=None y=None  OSM-Perron ref 31 hat keine gleichnamige Gleisnummer im Plan
