@@ -4,17 +4,17 @@ Wünsche je Plan (REGELN 5: W53 S-Kurven ×6, W55 Bahnhofsabstand ×3, W56 Leerl
 |---|---|---|---|---|---|
 | region | Region | 18 | 5 |  | 123 |
 | region_vereina | Region | 17 | 6 |  | 120 |
-| region_ne | Region | 16 | 6 |  | 114 |
+| region_ne | Region | 15 | 6 |  | 108 |
 | region_killwangen | Region | 10 | 6 |  | 78 |
 | aarau | Olten 3 · Olten – Aarau | 0 |  | 20 | 60 |
 | region_mob | Region | 4 | 7 |  | 45 |
-| basel | Grosse Knoten | 6 |  | 2 | 42 |
+| basel | Grosse Knoten | 5 |  | 2 | 36 |
 | bern | Grosse Knoten | 5 |  | 2 | 36 |
 | solothurn | Olten 5 · Olten – Solothurn | 5 |  | 0 | 30 |
 | olten | Olten 1 · Knoten Olten | 3 |  | 3 | 27 |
 | region_szu | Region | 4 |  |  | 24 |
 | neuchatel | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 2 |  | 1 | 15 |
-| murten | NE 3 · Lyss – Kerzers – Murten – Payerne | 1 |  | 3 | 15 |
+| murten | NE 3 · Lyss – Kerzers – Murten – Payerne | 0 |  | 3 | 9 |
 | thun | Bahnhöfe ohne Regionalplan | 1 |  | 0 | 6 |
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | 1 |  | 0 | 6 |
 | mob__chamby | MOB · Bahnhöfe | 1 |  | 0 | 6 |

@@ -23,7 +23,7 @@
 | region | 1 ↓8 | 15 ↓22 | 0 ↓2 | **4** (Basis 3) | 1 ↓3 | **11** (Basis 6) | 0 ↓27 | 10.08 |
 | region_killwangen | **8** (Basis 0) | **36** (Basis 0) | **1** (Basis 0) | **3** (Basis 0) | **2** (Basis 0) | **2** (Basis 0) | **1** (Basis 0) | 10.08 |
 | region_mob | 2 ↓3 | **8** (Basis 3) | 0 ↓1 | 0 ↓3 | · | **1** (Basis 0) | 0 ↓24 | 10.08 |
-| region_ne | 1 | **8** (Basis 2) | **3** (Basis 1) | **2** (Basis 0) | **7** (Basis 0) | · | 0 ↓3 | 10.08 |
+| region_ne | 1 | **8** (Basis 2) | **3** (Basis 1) | **2** (Basis 0) | **4** (Basis 0) | · | 0 ↓3 | 10.08 |
 | region_szu | 1 ↓12 | 1 ↓14 | 4 ↓8 | · | · | **2** (Basis 0) | 0 ↓12 | 10.08 |
 | region_vereina | **4** (Basis 1) | **14** (Basis 5) | 2 | **1** (Basis 0) | **2** (Basis 0) | 2 | 0 ↓2 | 10.08 |
 | rothrist | 0 ↓2 | 0 ↓1 | 0 ↓1 | · | · | 1 ↓2 | · | 24.0 |
@@ -211,29 +211,26 @@ Regeln: GS = Schnitt ohne DKW/Kreuzung/Niveautrennung; GG = Gleis auf Gleis; GQ 
 - **region_mob** GT: 0 → 1
   - -3223.9/1244.0: Treppe, Versatz 98.2 px
 - **region_ne** GG: 2 → 8
-  - -3627.3/729.2: zwei Gleise 12 px aufeinander
-  - -704.0/-925.0: zwei Gleise 15 px aufeinander
-  - 3303.3/-3184.2: zwei Gleise 33 px aufeinander
-  - 3349.9/-3269.3: zwei Gleise 17 px aufeinander
-  - 3117.7/-3170.1: zwei Gleise 47 px aufeinander
-  - 3287.5/-3244.9: zwei Gleise 40 px aufeinander
-  - 3307.4/-3198.1: zwei Gleise 28 px aufeinander
-  - 3659.8/-1075.2: zwei Gleise 18 px aufeinander
+  - -3626.0/729.2: zwei Gleise 12 px aufeinander
+  - -702.9/-924.8: zwei Gleise 15 px aufeinander
+  - 3304.0/-3183.9: zwei Gleise 33 px aufeinander
+  - 3350.6/-3269.0: zwei Gleise 17 px aufeinander
+  - 3118.4/-3169.8: zwei Gleise 47 px aufeinander
+  - 3288.2/-3244.6: zwei Gleise 40 px aufeinander
+  - 3308.1/-3197.8: zwei Gleise 28 px aufeinander
+  - 3660.2/-1075.1: zwei Gleise 18 px aufeinander
 - **region_ne** GQ: 1 → 3
-  - 2062.1/-200.4: Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor
-  - 3356.3/-779.3: Querabstand nach dem Knick 17.5 px statt 5.5 px wie davor
-  - 3596.8/-3206.5: Querabstand nach dem Knick 16.6 px statt 10.1 px wie davor
+  - 2062.4/-200.4: Querabstand nach dem Knick 23.2 px statt 15.9 px wie davor
+  - 3356.6/-779.2: Querabstand nach dem Knick 17.5 px statt 5.5 px wie davor
+  - 3597.5/-3206.2: Querabstand nach dem Knick 16.5 px statt 10.1 px wie davor
 - **region_ne** GP: 0 → 2
-  - 3324.8/-3125.4: Pfeil zeigt innert 15 px auf ein Gleis
-  - 3329.5/-3128.1: Pfeil zeigt innert 15 px auf ein Gleis
-- **region_ne** GW: 0 → 7
-  - 3350.5/-3127.9: Knick 120° im Gleis
-  - 3624.2/-3391.5: Knick 105° im Gleis
-  - -6012.6/2628.7: Knick 112° im Gleis
-  - -6039.0/2636.8: Knick 112° im Gleis
-  - 4179.0/-3806.1: Gleis stösst unter 77° auf ein anderes Gleis
-  - 4179.0/-3806.1: Gleis stösst unter 77° auf ein anderes Gleis
-  - 3464.4/-3288.7: Gleis stösst unter 80° auf ein anderes Gleis
+  - 3325.5/-3125.1: Pfeil zeigt innert 15 px auf ein Gleis
+  - 3330.2/-3127.8: Pfeil zeigt innert 15 px auf ein Gleis
+- **region_ne** GW: 0 → 4
+  - 3351.2/-3127.6: Knick 120° im Gleis
+  - 4179.7/-3805.8: Gleis stösst unter 77° auf ein anderes Gleis
+  - 4179.7/-3805.8: Gleis stösst unter 77° auf ein anderes Gleis
+  - 3465.1/-3288.4: Gleis stösst unter 80° auf ein anderes Gleis
 - **region_szu** GT: 0 → 2
   - 1642.7/107.5: Treppe, Versatz 20.1 px
   - 1642.7/107.5: Treppe, Versatz 20.1 px
