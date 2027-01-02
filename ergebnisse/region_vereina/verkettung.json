@@ -574,22 +574,6 @@
     ]
    ]
   },
-  "landquart|zizers_altloser": {
-   "landquart": [
-    [
-     "pfeile",
-     false,
-     null
-    ]
-   ],
-   "zizers_altloser": [
-    [
-     "ports",
-     true,
-     "920"
-    ]
-   ]
-  },
   "chur|felsberg": {
    "chur": [
     [
@@ -622,16 +606,6 @@
      "ports",
      true,
      "920"
-    ],
-    [
-     "pfeile",
-     false,
-     null
-    ],
-    [
-     "pfeile",
-     false,
-     null
     ]
    ],
    "chur_wiesental": [
@@ -639,16 +613,6 @@
      "ports",
      true,
      "920"
-    ],
-    [
-     "pfeile",
-     false,
-     null
-    ],
-    [
-     "pfeile",
-     false,
-     null
     ]
    ]
   },
@@ -1469,6 +1433,15 @@
      "910"
     ]
    ]
+  },
+  "landquart|zizers_altloser": {
+   "zizers_altloser": [
+    [
+     "ports",
+     true,
+     "920"
+    ]
+   ]
   }
  },
  "befunde": [
@@ -1485,10 +1458,10 @@
    "text": "Davos Dorf: 1 Gleis(e) nach Davos Platz, dort kommt keines zurück"
   },
   {
-   "regel": "V2",
-   "a": "landquart",
-   "b": "zizers_altloser",
-   "text": "Landquart – Zizers Altlöser: Gleis im einen Plan als Pfeil, im anderen als Abgang"
+   "regel": "V3",
+   "a": "zizers_altloser",
+   "b": "landquart",
+   "text": "Zizers Altlöser: 1 Gleis(e) nach Landquart, dort kommt keines zurück"
   },
   {
    "regel": "S1",

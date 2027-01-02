@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2027-01-01 19:57 UTC",
- "code_commit": "cafe515b3e9e59e9a370586481399f5f7941da1d",
+ "erzeugt": "2027-01-02 05:54 UTC",
+ "code_commit": "d24730b928ff7db4d59e88fdf4b0112011d4f5d9",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -51,16 +51,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_glaris": {
-   "name": "Davos Glaris",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "davos_frauenkirch": {
    "name": "Davos Frauenkirch",
    "ok": true,
    "befunde": "Befunde: {'A': 1}",
+   "optionen": []
+  },
+  "davos_glaris": {
+   "name": "Davos Glaris",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "la_punt_chamues_ch": {
@@ -138,7 +138,7 @@
   "landquart": {
    "name": "Landquart",
    "ok": true,
-   "befunde": "Befunde: {}",
+   "befunde": "Befunde: {'B': 2}",
    "optionen": [
     "--hauptgleise"
    ]
@@ -148,14 +148,6 @@
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
-  },
-  "chur": {
-   "name": "Chur",
-   "ok": true,
-   "befunde": "Befunde: {'A': 1, 'B': 5, 'D': 1}",
-   "optionen": [
-    "--hauptgleise"
-   ]
   },
   "bonaduz": {
    "name": "Bonaduz",
@@ -171,11 +163,13 @@
     "--hauptgleise"
    ]
   },
-  "rhazuns": {
-   "name": "Rhäzüns",
+  "chur": {
+   "name": "Chur",
    "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
+   "befunde": "Befunde: {'A': 1, 'B': 5, 'D': 1}",
+   "optionen": [
+    "--hauptgleise"
+   ]
   },
   "cazis": {
    "name": "Cazis",
@@ -183,8 +177,8 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "rodels_realta": {
-   "name": "Rodels-Realta",
+  "rhazuns": {
+   "name": "Rhäzüns",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -193,6 +187,12 @@
    "name": "Reichenau-Tamins",
    "ok": true,
    "befunde": "Befunde: {'B': 4}",
+   "optionen": []
+  },
+  "rodels_realta": {
+   "name": "Rodels-Realta",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "rothenbrunnen": {
@@ -267,14 +267,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_wolfgang": {
-   "name": "Davos Wolfgang",
+  "klosters_dorf": {
+   "name": "Klosters Dorf",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "klosters_dorf": {
-   "name": "Klosters Dorf",
+  "davos_wolfgang": {
+   "name": "Davos Wolfgang",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -363,14 +363,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "kublis_ariesch": {
-   "name": "Küblis Ariesch",
+  "schiers_schlangenboden": {
+   "name": "Schiers Schlangenboden",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "schiers_schlangenboden": {
-   "name": "Schiers Schlangenboden",
+  "kublis_ariesch": {
+   "name": "Küblis Ariesch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -435,14 +435,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "carolina": {
-   "name": "Carolina",
+  "buel": {
+   "name": "Büel",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "buel": {
-   "name": "Büel",
+  "carolina": {
+   "name": "Carolina",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -459,14 +459,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zizers_altloser": {
-   "name": "Zizers Altlöser",
+  "muot": {
+   "name": "Muot",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "muot": {
-   "name": "Muot",
+  "zizers_altloser": {
+   "name": "Zizers Altlöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -498,21 +498,21 @@
  },
  "verkettung": {
   "V1": 0,
-  "V2": 1,
-  "V3": 2,
+  "V2": 0,
+  "V3": 3,
   "S1": 3,
   "S2": 4,
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 739,
-  "ergebnis": 473,
+  "ausgang": 782,
+  "ergebnis": 494,
   "drehung": {
    "Filisur": 15,
-   "Sagliains": -45,
+   "Sagliains": 15,
    "Landquart": -180
   },
-  "varianten": 38
+  "varianten": 74
  },
  "netz_lage": 0,
  "topologie_region": {
@@ -520,14 +520,14 @@
  },
  "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [501830134, 507656826, 2235704110, 2235704150, 2235704331, 2235704397, 2242681363, 2242681394, 2242709045, 2282865870, 2282865928, 2298902295, 2517671309, 2517671342, 9177571114, 11261353107]\nTopologie-Register region_vereina: 291 Weichen, Orte {'plan': 289, 'strecke': 2}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 26,
-  "ecken": 7
+  "treppen": 27,
+  "ecken": 5
  },
  "regeln": {
   "G1?": 6,
-  "G2": 23,
+  "G2": 20,
   "G4": 1,
-  "G6": 2,
+  "G6": 3,
   "G8": 1
  },
  "perrons": {
@@ -535,48 +535,47 @@
  },
  "planrand": 2,
  "lage": {
-  "L2": 3,
-  "L3a": 10,
+  "L2": 2,
+  "L3a": 9,
   "L3": 1
  },
  "kennzahlen": {
   "topo_T6": 2,
   "verk_V1": 0,
-  "verk_V2": 1,
-  "verk_V3": 2,
+  "verk_V2": 0,
+  "verk_V3": 3,
   "verk_S1": 3,
   "verk_S2": 4,
   "verk_S3": 0,
   "perron_P1": 2,
   "regel_G1?": 6,
-  "regel_G2": 23,
+  "regel_G2": 20,
   "regel_G4": 1,
-  "regel_G6": 2,
+  "regel_G6": 3,
   "regel_G8": 1,
-  "ruhe_treppen": 26,
-  "ruhe_ecken": 7,
+  "ruhe_treppen": 27,
+  "ruhe_ecken": 5,
   "planrand": 2,
-  "lage_L2": 3,
-  "lage_L3a": 10,
+  "lage_L2": 2,
+  "lage_L3a": 9,
   "lage_L3": 1
  },
- "unruhe": 1027,
+ "unruhe": 1014,
  "unruhe_teile": {
   "topo_T6": 100,
-  "verk_V2": 50,
-  "verk_V3": 100,
+  "verk_V3": 150,
   "verk_S1": 150,
   "verk_S2": 200,
   "perron_P1": 60,
   "regel_G1?": 6,
-  "regel_G2": 46,
+  "regel_G2": 40,
   "regel_G4": 10,
-  "regel_G6": 6,
+  "regel_G6": 9,
   "regel_G8": 3,
-  "ruhe_treppen": 208,
-  "ruhe_ecken": 28,
+  "ruhe_treppen": 216,
+  "ruhe_ecken": 20,
   "planrand": 10,
-  "lage_L2": 30,
+  "lage_L2": 20,
   "lage_L3": 20
  },
  "vergleich": {
@@ -584,25 +583,24 @@
   "schlechter": {
    "perron_P1": 2,
    "planrand": 2,
-   "regel_G2": 19,
-   "ruhe_ecken": 7,
-   "ruhe_treppen": 20,
+   "regel_G2": 16,
+   "ruhe_ecken": 5,
+   "ruhe_treppen": 21,
    "topo_T6": 2,
    "verk_S1": 3,
    "verk_S2": 4,
-   "verk_V2": 1,
-   "verk_V3": 2
+   "verk_V3": 3
   },
   "besser": {},
   "topologie_offen": {},
   "neu": {
    "regel_G1?": 6,
    "regel_G4": 1,
-   "regel_G6": 2,
-   "lage_L2": 3,
-   "lage_L3a": 10
+   "regel_G6": 3,
+   "lage_L2": 2,
+   "lage_L3a": 9
   },
-  "unruhe": 1027,
-  "unruhe_basis": 131
+  "unruhe": 1014,
+  "unruhe_basis": 124
  }
 }
