@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2027-01-02 12:50 UTC",
- "code_commit": "41b0add55502f8b0626e7b9a064a98ddfdf3aad4",
+ "erzeugt": "2027-01-02 14:16 UTC",
+ "code_commit": "ffaacbaf224bfec358e43105d8f333c3cde9317d",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -57,16 +57,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "davos_frauenkirch": {
-   "name": "Davos Frauenkirch",
-   "ok": true,
-   "befunde": "Befunde: {'A': 1}",
-   "optionen": []
-  },
   "la_punt_chamues_ch": {
    "name": "La Punt Chamues-ch",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "davos_frauenkirch": {
+   "name": "Davos Frauenkirch",
+   "ok": true,
+   "befunde": "Befunde: {'A': 1}",
    "optionen": []
   },
   "s_chanf": {
@@ -171,6 +171,12 @@
     "--hauptgleise"
    ]
   },
+  "reichenau_tamins": {
+   "name": "Reichenau-Tamins",
+   "ok": true,
+   "befunde": "Befunde: {'B': 4}",
+   "optionen": []
+  },
   "cazis": {
    "name": "Cazis",
    "ok": true,
@@ -181,12 +187,6 @@
    "name": "Rhäzüns",
    "ok": true,
    "befunde": "Befunde: {}",
-   "optionen": []
-  },
-  "reichenau_tamins": {
-   "name": "Reichenau-Tamins",
-   "ok": true,
-   "befunde": "Befunde: {'B': 4}",
    "optionen": []
   },
   "rodels_realta": {
@@ -363,14 +363,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "schiers_schlangenboden": {
-   "name": "Schiers Schlangenboden",
+  "kublis_ariesch": {
+   "name": "Küblis Ariesch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "kublis_ariesch": {
-   "name": "Küblis Ariesch",
+  "schiers_schlangenboden": {
+   "name": "Schiers Schlangenboden",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -435,14 +435,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "buel": {
-   "name": "Büel",
+  "carolina": {
+   "name": "Carolina",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "carolina": {
-   "name": "Carolina",
+  "buel": {
+   "name": "Büel",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -505,8 +505,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 776,
-  "ergebnis": 492,
+  "ausgang": 609,
+  "ergebnis": 346,
   "drehung": {
    "Filisur": 15,
    "Sagliains": 15,
@@ -521,7 +521,7 @@
  "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [501830134, 507656826, 2235704110, 2235704150, 2235704331, 2235704397, 2242681363, 2242681394, 2242709045, 2282865870, 2282865928, 2298902295, 2517671309, 2517671342, 9177571114, 11261353107]\nTopologie-Register region_vereina: 289 Weichen, Orte {'plan': 287, 'strecke': 2}, Stellen offen 0 (Counter())",
  "ruhe": {
   "treppen": 28,
-  "ecken": 5
+  "ecken": 6
  },
  "regeln": {
   "G1?": 6,
@@ -554,13 +554,13 @@
   "regel_G6": 3,
   "regel_G8": 1,
   "ruhe_treppen": 28,
-  "ruhe_ecken": 5,
+  "ruhe_ecken": 6,
   "planrand": 2,
   "lage_L2": 2,
   "lage_L3a": 9,
   "lage_L3": 1
  },
- "unruhe": 1020,
+ "unruhe": 1024,
  "unruhe_teile": {
   "topo_T6": 100,
   "verk_V3": 150,
@@ -573,7 +573,7 @@
   "regel_G6": 9,
   "regel_G8": 3,
   "ruhe_treppen": 224,
-  "ruhe_ecken": 20,
+  "ruhe_ecken": 24,
   "planrand": 10,
   "lage_L2": 20,
   "lage_L3": 20
@@ -584,7 +584,7 @@
    "perron_P1": 2,
    "planrand": 2,
    "regel_G2": 15,
-   "ruhe_ecken": 5,
+   "ruhe_ecken": 6,
    "ruhe_treppen": 22,
    "topo_T6": 2,
    "verk_S1": 3,
@@ -600,7 +600,7 @@
    "lage_L2": 2,
    "lage_L3a": 9
   },
-  "unruhe": 1020,
+  "unruhe": 1024,
   "unruhe_basis": 124
  }
 }

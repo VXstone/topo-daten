@@ -1,16 +1,16 @@
 {
  "region": "killwangen",
- "erzeugt": "2027-01-02 12:39 UTC",
- "code_commit": "41b0add55502f8b0626e7b9a064a98ddfdf3aad4",
+ "erzeugt": "2027-01-02 14:00 UTC",
+ "code_commit": "ffaacbaf224bfec358e43105d8f333c3cde9317d",
  "bahnhoefe": {
-  "holderbank_ag": {
-   "name": "Holderbank AG",
+  "otelfingen": {
+   "name": "Otelfingen",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "otelfingen": {
-   "name": "Otelfingen",
+  "holderbank_ag": {
+   "name": "Holderbank AG",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -147,8 +147,8 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 556,
-  "ergebnis": 317,
+  "ausgang": 622,
+  "ergebnis": 360,
   "drehung": {
    "Würenlos": -30,
    "Wettingen": 15,
@@ -158,15 +158,15 @@
  },
  "netz_lage": 0,
  "topologie_region": {},
- "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [1203841563, 1251339626, 1251339721, 1251339867, 1295111497, 1295111538, 1295111610, 2090668365, 2090684940, 2090712427]\nTopologie-Register region_killwangen: 211 Weichen, Orte {'plan': 201, 'strecke': 10}, Stellen offen 0 (Counter())",
+ "topologie_register": "Weichen ohne befahrenes zweites Gleis (stillgelegt): [1203841563, 1251339626, 1251339721, 1251339867, 1295111497, 1295111538, 1295111610, 2090668365, 2090684940, 2090712427]\nTopologie-Register region_killwangen: 211 Weichen, Orte {'plan': 200, 'strecke': 10}, Stellen offen 1 (Counter({'HT8b': 1}))",
  "ruhe": {
   "treppen": 13,
   "ecken": 5
  },
  "regeln": {
   "G1?": 1,
-  "G2": 17,
-  "G6": 2
+  "G2": 15,
+  "G6": 1
  },
  "planrand": 4,
  "lage": {
@@ -182,8 +182,8 @@
   "verk_S2": 2,
   "verk_S3": 0,
   "regel_G1?": 1,
-  "regel_G2": 17,
-  "regel_G6": 2,
+  "regel_G2": 15,
+  "regel_G6": 1,
   "ruhe_treppen": 13,
   "ruhe_ecken": 5,
   "planrand": 4,
@@ -191,7 +191,7 @@
   "lage_L3a": 2,
   "lage_L3": 4
  },
- "unruhe": 575,
+ "unruhe": 568,
  "unruhe_teile": {
   "verk_V1": 50,
   "verk_V2": 50,
@@ -199,8 +199,8 @@
   "verk_S1": 50,
   "verk_S2": 100,
   "regel_G1?": 1,
-  "regel_G2": 34,
-  "regel_G6": 6,
+  "regel_G2": 30,
+  "regel_G6": 3,
   "ruhe_treppen": 104,
   "ruhe_ecken": 20,
   "planrand": 20,
