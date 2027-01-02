@@ -326,8 +326,9 @@ def _durchgehende_nebengleise(schon=(), min_m=180, max_m=600):
                 w2, c_, l2 = next(t for t in an[b_] if t[1] != a_)
                 a_, b_, L_ = b_, c_, L_ + l2; weg.add(w2)
             if L_ > max_m or b_ == u: continue
+            if not min_m and "railway_crossing" in {ntag.get(n_, {}).get("railway") for n_ in (u, b_)}: continue        # reine Gleiskreuzung, kein Anschluss (Bern 794139722)
             if b_ in kn:
-                if L_ >= min_m and any(x in da and vor(a_, b_, y) for x, y, _ in an[b_]): neu |= weg
+                if min_m <= L_ and any(x in da and vor(a_, b_, y) for x, y, _ in an[b_]): neu |= weg
             elif len(an[b_]) == 3: treff[b_].append((a_, weg, u, L_))
     def bis_gleis(n_, w_, y, l_):          # Ways ab n_ über y ohne weitere Weiche bis an ein gezeichnetes Gleis (höchstens 60 m), sonst None
         weg = {w_}
@@ -363,6 +364,9 @@ def _durchgehende_nebengleise(schon=(), min_m=180, max_m=600):
     return neu
 DURCH = _durchgehende_nebengleise() if _DROP else set()
 if DURCH: DURCH = DURCH | _durchgehende_nebengleise(DURCH)          # an ein durchgezogenes Gleis schliesst oft das nächste an
+# REGELN 3.6 (1.1.2027, Pins zc15, s70u, Landquart): auch eine kurze Verbindung (bis 40 m) zwischen zwei gezeichneten Gleisen wird gezeichnet; sonst
+# zeigten zwei Pfeile aufeinander. Zuletzt, damit die Gleisfelder oben gleich eingeteilt bleiben.
+if _DROP: DURCH = DURCH | _durchgehende_nebengleise(DURCH, 0, 40)
 if DURCH: print("REGELN 3.6 Nebengleis durchgezogen:", sorted(DURCH)); AUSGEZEICHNET = set(AUSGEZEICHNET) | DURCH
 ways = {i_: e for i_, e in _NORM.items() if _bleibt(e) or i_ in AUSGEZEICHNET}
 # REGELN 2.4 (S2, 17.11.2026, Daniel Konolfingen 1689231106 «A ist eine einfache Weiche»): eine OSM-DKW/EKW mit weniger
@@ -5450,7 +5454,8 @@ if SCHMAL_ALLE: CFG["green"] = CFG["black"] = MS_BRAUN        # reiner Schmalspu
 # REGELN 1.22 (Pins lu51, 4lyt, y32x, 1.1.2027): hat ein Plan nur Meterspur- und Dreischienengleise (Chur – Ems, Felsberg), sind
 # Perrons, Nummern, Prellböcke und Pfeile braun; nur das Dreischienengleis selbst bleibt zweifarbig
 _mit_meter = lambda x: bool(x.get("schmal")) or "1000" in str(x["tags"].get("spur", "")) + str(x["tags"].get("gauge", ""))
-NUR_METER = SCHMAL_GEMISCHT and all(_mit_meter(x) for x in segs)
+_meter_kn = {n_ for x in segs if _mit_meter(x) for n_ in (x["nodes"][0], x["nodes"][-1])}
+NUR_METER = SCHMAL_GEMISCHT and all(_mit_meter(x) or x["tags"].get("service") and x["nodes"][0] in _meter_kn and x["nodes"][-1] in _meter_kn for x in segs)      # kurze Normalspur-Verbindung dazwischen (Felsberg, Pin rsh2)
 green, black = CFG["green"], CFG["black"]
 # Regel 29: zweigen zwei Gleise derselben Richtung seitlich ab (Doppelspur, z. B. 451 in Aarburg), dürfen die
 # Abgänge nicht auf einer Linie liegen: der äussere Abgang wird stromaufwärts gelegt, so dass der innere
@@ -7623,7 +7628,8 @@ def _dkw_durch():
         for n_ in (sg["nodes"][0], sg["nodes"][-1]): arme_[n_].append(sg)
     for n_, A_ in arme_.items():
         if len(A_) != 4 or n_ not in SD or n_ not in home or n_ in R45_DKW or n_ in R44_DKW: continue
-        if ntag.get(n_, {}).get("railway") != "switch" or ntag[n_].get("railway:switch") == "default": continue      # reine Gleiskreuzung oder in OSM ausdrücklich einfache Weiche (Bern 794609904, Rothrist 1699941410)
+        kreuz_ = ntag.get(n_, {}).get("railway") == "railway_crossing"       # reine Kreuzung: gleiche Regel ohne Symbol (1.1.2027, Pin 0vou, Estavayer 1407525900)
+        if not kreuz_ and ntag.get(n_, {}).get("railway") != "switch" or ntag[n_].get("railway:switch") == "default": continue      # reine Gleiskreuzung oder in OSM ausdrücklich einfache Weiche (Bern 794609904, Rothrist 1699941410)
         teile_, enden_, punkte_, gerk_, _gerade = _schraegen_lesen()
         xn_, yn_ = xpos(n_, SD[n_][0]), ypos(n_); id_ = {x["id"] for x in A_}
         eig_ = [t_ for i_, d_ in DBG if i_ in id_ for t_ in re.split(r"(?=M)", d_) if t_.strip()]; eig_ = {t_.strip() for t_ in eig_}
@@ -7631,7 +7637,7 @@ def _dkw_durch():
         for e_ in kn_:
             m_ = VERB_PFAD.fullmatch(e_[4]); r_ = 1 if e_[2] * e_[3] < 0 else -1          # r_: Richtung, in der e_ zur DKW kommt (1 = nach rechts)
             if not m_ or any(x["pax"] for i_, d_ in DBG if e_[4] in d_ for x in A_ if x["id"] == i_): continue       # nur das Nebengleis rückt
-            g_ = [f_ for f_ in kn_ if f_[4] != e_[4] and f_[3] == -e_[3] and f_[2] * e_[2] > 0 and 0.5 < (f_[0] - e_[0]) * r_ < 40]
+            g_ = [f_ for f_ in ([q_ for q_ in enden_ if abs(q_[1] - yn_) < 0.6 and abs(q_[0] - xn_) < 6] if kreuz_ else kn_) if f_[4] != e_[4] and f_[3] == -e_[3] and f_[2] * e_[2] > 0 and 0.5 < (f_[0] - e_[0]) * r_ < 40]
             if len(g_) != 1 or not _gerade(yn_, e_[0], g_[0][0]): continue
             x0, y0, h0, qa, _, a2, ay, b1, by, qb, y1, b2, _, h1 = map(float, m_.groups()); s_ = g_[0][0] - e_[0]; kx_ = g_[0][0]
             fern_ = (qa, y0) if r_ > 0 else (qb, y1)                                              # Knick auf der Nebenebene
@@ -7640,7 +7646,8 @@ def _dkw_durch():
             if r_ > 0: neu_ = f"M{x0:.1f},{y0:.1f}H{h0 + s_:.1f}Q{qa + s_:.1f},{y0:.1f} {a2 + s_:.1f},{ay:.1f}L{kx_:.1f},{yn_:.1f}L{kx_ + v_[0]:.1f},{yn_ + v_[1]:.1f}"
             else: neu_ = f"M{kx_ + v_[0]:.1f},{yn_ + v_[1]:.1f}L{kx_:.1f},{yn_:.1f}L{b1 + s_:.1f},{by:.1f}Q{qb + s_:.1f},{y1:.1f} {b2 + s_:.1f},{y1:.1f}H{h1:.1f}"
             _teilpfad_tausch(e_[4], neu_)
-            R45_DKW[n_] = (kx_, yn_, e_[3] if r_ > 0 else -e_[3], -e_[3] if r_ > 0 else e_[3], any(x["pax"] for x in A_)); NETZ_X[n_] = kx_
+            if not kreuz_: R45_DKW[n_] = (kx_, yn_, e_[3] if r_ > 0 else -e_[3], -e_[3] if r_ > 0 else e_[3], any(x["pax"] for x in A_))
+            NETZ_X[n_] = kx_
             return f"{n_} bei {kx_:.0f}/{yn_:.0f} um {s_:.0f} px"
     return None
 for _ in range(20):
@@ -7678,6 +7685,9 @@ def _flucht_versetzen():
             X0, Y0, H0, QA, _, A2, AY, B1, BY, QB, Y1, B2, _, H1 = map(float, m2_.groups())
             r_ = 1 if g_[0] > xk_ else -1; v_ = FLUCHT_ZIEL - abs(xk_ - g_[0]); s_ = r_ * v_
             anf_ = abs(Y0 - yk_) < 0.6                            # gemeinsames Gleis am Anfang der Verbindung
+            # fast genau in Flucht: die Reihenfolge der beiden Weichen in OSM gibt die Richtung vor (1.1.2027, Pin 61el, Suhr 1222190288)
+            if abs(xk_ - g_[0]) < 4 and abs((X0 if anf_ else H1) - (x0 if vorn_ else h1)) > 4:
+                r_ = 1 if (X0 if anf_ else H1) > (x0 if vorn_ else h1) else -1; v_ = FLUCHT_ZIEL - (g_[0] - xk_) * r_; s_ = r_ * v_
             if (r_ > 0) == anf_: continue                         # das eigene Gleis müsste kürzer werden
             wx_ = X0 if anf_ else H1; ex_ = H1 if anf_ else X0     # Weiche am gemeinsamen Gleis, Anschluss am eigenen
             if not _gerade(yk_, wx_, wx_ + s_ * 1.3) or not _frei(yk_, wx_, wx_ + s_ * 1.3, g_[4]) or not _frei(Y1 if anf_ else Y0, ex_, ex_ + s_ * 1.3, g_[4]): continue
@@ -7707,6 +7717,150 @@ for _ in range(20):
     if not _fv: break
     print("REGELN 2.4 Flucht wie DKW versetzt:", "; ".join(_fv))
 
+# REGELN 2.4 (1.1.2027, Pin zc15, Landquart 9176158875): führt eine Linie einer DKW nur eine halbe Ebene weiter, ist ihre Schräge dort flacher und
+# setzt neben der anderen an. Sie läuft gerade durch wie in _dkw_durch: eine Schräge, das flache Stück auf der halben Ebene wird länger.
+def _dkw_halbe_ebene():
+    for n_, t_ in ntag.items():
+        if "double_slip" not in t_.get("railway:switch", "") or n_ not in SD or n_ not in home or n_ in R45_DKW or n_ in R44_DKW: continue
+        teile_, enden_, punkte_, gerk_, _gerade = _schraegen_lesen(); xn_, yn_ = xpos(n_, SD[n_][0]), ypos(n_)
+        for k_, d_, z_ in teile_:
+            m_ = VERB_PFAD.fullmatch(z_)
+            if not m_ or k_: continue
+            x0, y0, h0, qa, _, a2, ay, b1, by, qb, y1, b2, _, h1 = map(float, m_.groups())
+            if not 8 < abs(y1 - y0) < 16 or abs(qb - qa) < 0.7 * abs(y1 - y0): continue
+            for vorn_ in (True, False):                     # vorn_: die DKW liegt am linken Ende
+                xk_, yk_, xf_, yf_, xe_ = (qa, y0, qb, y1, h1) if vorn_ else (qb, y1, qa, y0, x0); r_ = 1 if vorn_ else -1
+                if abs(yk_ - yn_) > 0.6 or abs(xk_ - xn_) > 14: continue
+                g_ = [e_ for e_ in enden_ if e_[4] != z_ and abs(e_[1] - yk_) < 0.6 and e_[3] == (1 if yk_ > yf_ else -1) and e_[2] * (xf_ - xk_) / (yf_ - yk_) > 0 and 0 <= (xk_ - e_[0]) * r_ < 16]
+                if len(g_) != 1 or not VERB_PFAD.fullmatch(g_[0][4]) or not _gerade(yk_, g_[0][0], xk_): continue
+                kx_ = g_[0][0]; dx_ = abs(yf_ - yk_) / math.sqrt(3) * r_; o_ = 1 if yf_ > yk_ else -1; fx_ = kx_ + dx_
+                neu_ = f"M{kx_:.1f},{yk_:.1f}L{fx_ - r_ * 2.5:.1f},{yf_ - o_ * 4.3:.1f}Q{fx_:.1f},{yf_:.1f} {fx_ + r_ * 5:.1f},{yf_:.1f}H{xe_:.1f}"
+                if not vorn_: neu_ = f"M{xe_:.1f},{yf_:.1f}H{fx_ + 5:.1f}Q{fx_:.1f},{yf_:.1f} {fx_ + 2.5:.1f},{yf_ - o_ * 4.3:.1f}L{kx_:.1f},{yk_:.1f}".replace(f"H{fx_ + 5:.1f}", f"H{fx_ - 5:.1f}").replace(f"{fx_ + 2.5:.1f},", f"{fx_ + 2.5:.1f},")
+                # die andere Schräge endet gerade am gemeinsamen Knick
+                G_ = list(map(float, VERB_PFAD.fullmatch(g_[0][4]).groups()))
+                if abs(G_[10] - yk_) < 0.6: alt2_ = f"M{G_[0]:.1f},{G_[1]:.1f}H{G_[2]:.1f}Q{G_[3]:.1f},{G_[4]:.1f} {G_[5]:.1f},{G_[6]:.1f}L{kx_:.1f},{yk_:.1f}"
+                else: alt2_ = f"M{kx_:.1f},{yk_:.1f}L{G_[7]:.1f},{G_[8]:.1f}Q{G_[9]:.1f},{G_[10]:.1f} {G_[11]:.1f},{G_[12]:.1f}H{G_[13]:.1f}"
+                _teilpfad_tausch(z_, neu_); _teilpfad_tausch(g_[0][4], alt2_)
+                sg_ = g_[0][3] if r_ > 0 else o_
+                R45_DKW[n_] = (kx_, yk_, sg_, -sg_, any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1]))); NETZ_X[n_] = kx_
+                return f"{n_} bei {kx_:.0f}/{yk_:.0f}"
+    return None
+for _ in range(20):
+    _dh = _dkw_halbe_ebene()
+    if not _dh: break
+    print("REGELN 2.4 DKW gerade durch auf die halbe Ebene:", _dh)
+# Ebenso, wenn die zweite Linie gleich hinter der DKW nur noch als Pfeil weitergeht: Schräge und Pfeil sind eine gerade Linie (Pins pa3m,
+# Landquart 2235705183; ugc7, Yverdon 930937224)
+_STUB_GERADE = set(); ZUG_ = re.compile(rf"M{_ZV},{_ZV}(?:L{_ZV},{_ZV})+(?:H{_ZV})?")
+def _dkw_pfeil():
+    for n_, t_ in ntag.items():
+        if "slip" not in t_.get("railway:switch", "") or n_ not in SD or n_ not in home or n_ in R45_DKW or n_ in R44_DKW: continue
+        teile_, enden_, punkte_, gerk_, _gerade = _schraegen_lesen(); xn_, yn_ = xpos(n_, SD[n_][0]), ypos(n_)
+        for j_, st_ in enumerate(STUBS):
+            k0_ = next((z_ for _, _, z_ in teile_ for m_ in [re.fullmatch(rf"M{_ZV},{_ZV}L{_ZV},{_ZV}", z_)] if m_ and math.dist((float(m_[3]), float(m_[4])), st_[:2]) < 0.2 and abs(float(m_[1]) - xn_) < 1.5 and abs(float(m_[2]) - yn_) < 0.6), None)
+            if not k0_: continue
+            dx_, dy_ = st_[0] - xn_, st_[1] - yn_; o_ = 1 if dy_ > 0 else -1
+            if abs(dy_) < 8 or (round(st_[0], 1), round(st_[1], 1)) in _STUB_GERADE: continue
+            g_ = [(e_[0] + e_[2] * (yn_ - e_[1]), yn_) + tuple(e_[2:]) for e_ in enden_ if e_[4] != k0_ and abs(e_[1] - yn_) < (0.6 if VERB_PFAD.fullmatch(e_[4]) else 4) and e_[3] == -o_ and e_[2] * dx_ / dy_ > 0 and abs(e_[0] - xn_) < 10 and (VERB_PFAD.fullmatch(e_[4]) or ZUG_.fullmatch(e_[4]))]
+            if len(g_) != 1 or not _gerade(yn_, g_[0][0], xn_): continue
+            kx_ = g_[0][0]; G_ = VERB_PFAD.fullmatch(g_[0][4]); G_ = G_ and list(map(float, G_.groups()))
+            if not G_:                                   # gerade Kette durch mehrere Weichen: ein Linienzug, dessen Ausrundung am Knick wegfällt
+                zug_ = [tuple(map(float, q_)) for q_ in re.findall(rf"{_ZV},{_ZV}", g_[0][4])]; h_ = re.search(rf"H{_ZV}$", g_[0][4])
+                if h_: zug_.append((float(h_[1]), zug_[-1][1]))
+                vor_ = math.dist(zug_[0], (kx_, yn_)) < math.dist(zug_[-1], (kx_, yn_)); zug_ = zug_ if vor_ else zug_[::-1]
+                zug_ = [(kx_, yn_)] + [q_ for i_, q_ in enumerate(zug_) if math.dist(q_, (kx_, yn_)) > 12 or abs(q_[1] - yn_) > 8]
+                alt2_ = "M" + "L".join(f"{x_:.1f},{y_:.1f}" for x_, y_ in (zug_ if vor_ else zug_[::-1]))
+            elif abs(G_[10] - yn_) < 0.6: alt2_ = f"M{G_[0]:.1f},{G_[1]:.1f}H{G_[2]:.1f}Q{G_[3]:.1f},{G_[4]:.1f} {G_[5]:.1f},{G_[6]:.1f}L{kx_:.1f},{yn_:.1f}"
+            else: alt2_ = f"M{kx_:.1f},{yn_:.1f}L{G_[7]:.1f},{G_[8]:.1f}Q{G_[9]:.1f},{G_[10]:.1f} {G_[11]:.1f},{G_[12]:.1f}H{G_[13]:.1f}"
+            nx_ = round(kx_ + dx_, 1); _teilpfad_tausch(g_[0][4], alt2_); _teilpfad_tausch(k0_, f"M{kx_:.1f},{yn_:.1f}L{nx_:.1f},{st_[1]:.1f}")
+            STUBS[j_] = (nx_, st_[1]) + tuple(st_[2:]); _STUB_GERADE.add((nx_, round(st_[1], 1)))
+            for i_, z_ in enumerate(PFEIL_ZIEL):
+                if math.dist(z_[:2], st_[:2]) < 1: PFEIL_ZIEL[i_] = (nx_, st_[1]) + tuple(z_[2:])
+            sg_ = o_ if dx_ < 0 else -o_                   # Seite der linken Schräge
+            if "double" in t_["railway:switch"]: R45_DKW[n_] = (kx_, yn_, sg_, -sg_, any(x["pax"] for x in segs if n_ in (x["nodes"][0], x["nodes"][-1])))
+            NETZ_X[n_] = kx_
+            return f"{n_} bei {kx_:.0f}/{yn_:.0f}"
+    return None
+for _ in range(20):
+    _dp2 = _dkw_pfeil()
+    if not _dp2: break
+    print("REGELN 2.4 DKW gerade durch bis zum Pfeil:", _dp2)
+# Gehen beide Schrägen einer DKW auf dieselbe Seite (V), läuft im Plan kein Gleis durch sie. Das Gleis auf ihrer Ebene läuft waagrecht durch und
+# geht erst dahinter auf die Nachbarebene; das andere kommt als gerade Schräge herüber und läuft auf der nächsten freien Ebene weiter
+# (Pin m31s, Untervaz-Trimmis 2339746133; Daniel 1.1.2027: «eine gerade Ebene durch eine DKW, kein Kreuz»)
+def _dkw_v():
+    for n_, t_ in ntag.items():
+        if "double_slip" not in t_.get("railway:switch", "") or n_ not in SD or n_ not in home or n_ in R45_DKW or n_ in R44_DKW: continue
+        teile_, enden_, punkte_, gerk_, _gerade = _schraegen_lesen(); xn_, yn_ = xpos(n_, SD[n_][0]), ypos(n_)
+        vp_ = [(z_, list(map(float, VERB_PFAD.fullmatch(z_).groups()))) for _, _, z_ in teile_ if VERB_PFAD.fullmatch(z_)]
+        li_ = [(z_, G_) for z_, G_ in vp_ if abs(G_[10] - yn_) < 0.6 and abs(G_[13] - xn_) < 1.5]
+        re_ = [(z_, G_) for z_, G_ in vp_ if abs(G_[1] - yn_) < 0.6 and abs(G_[0] - xn_) < 1.5]
+        if len(li_) != 1 or len(re_) != 1: continue
+        (zl_, L_), (zr_, R_) = li_[0], re_[0]; h_ = L_[1] - yn_
+        if abs(h_) < 16 or abs(R_[10] - L_[1]) > 0.6: continue
+        fl_ = [z_ for _, _, z_ in teile_ for m_ in [re.fullmatch(rf"M{_ZV},{_ZV}H{_ZV}", z_)] if m_ and abs(float(m_[2]) - yn_) < 0.6 and abs(float(m_[3]) - xn_) < 1.5 and float(m_[1]) < xn_ - 20]
+        # das Nebengleis rechts auf der Ebene der DKW bis zu seinem Ende: nur gerade Stücke, nichts zweigt ab
+        kette_, xe_ = [], xn_
+        while True:
+            w_ = [(z_, float(m_[3])) for k_, _, z_ in teile_ for m_ in [re.fullmatch(rf"M{_ZV},{_ZV}H{_ZV}", z_)] if m_ and not k_ and abs(float(m_[2]) - yn_) < 0.6 and abs(float(m_[1]) - xe_) < 1.5 and float(m_[3]) > xe_ + 2]
+            if len(w_) != 1: break
+            kette_.append(w_[0][0]); xe_ = w_[0][1]
+        if len(fl_) != 1 or not kette_ or any(abs(q_[1] - yn_) < 0.6 and xn_ + 2 < q_[0] < xe_ + 2 and q_[2] not in kette_ + [zl_, zr_] for q_ in punkte_): continue
+        yz_ = yn_ - h_; lz_ = home[n_] * 2 - next(home[k_] for k_ in SD if k_ in home and abs(ypos(k_) - L_[1]) < 0.6)
+        if abs(Y(lz_) - yz_) > 0.6 or any(abs(g_[2] - yz_) < 16 and g_[2] != yn_ and abs(g_[2] - yn_) > 0.6 and min(g_[1], g_[3]) < xe_ + 8 and max(g_[1], g_[3]) > xn_ - 4 for g_ in gerk_): continue
+        # Platz für das Symbol: die zweite Weiche folgt eine gute Symbolbreite hinter der DKW
+        sl_, sr_ = xn_ - L_[9], xn_ + 24 - R_[3]; re2_ = R_[11] + sr_
+        nach_ = [(z_, float(m_[3])) for _, _, z_ in teile_ for m_ in [re.fullmatch(rf"M{_ZV},{_ZV}H{_ZV}", z_)] if m_ and abs(float(m_[2]) - R_[10]) < 0.6 and abs(float(m_[1]) - R_[13]) < 1.5]
+        if re2_ > R_[13] and (len(nach_) != 1 or nach_[0][1] < re2_ + 6) or any(abs(q_[1] - R_[10]) < 0.6 and xn_ < q_[0] < re2_ and q_[2] not in [zl_, zr_] + [z_ for z_, _ in nach_] for q_ in punkte_): continue
+        xr_ = max(re2_, R_[13]); o_ = 1 if yz_ > yn_ else -1; xz_ = xn_ + abs(h_) / math.sqrt(3)
+        _teilpfad_tausch(zl_, f"M{L_[0]:.1f},{L_[1]:.1f}H{L_[2] + sl_:.1f}Q{L_[3] + sl_:.1f},{L_[4]:.1f} {L_[5] + sl_:.1f},{L_[6]:.1f}L{xn_:.1f},{yn_:.1f}")
+        _teilpfad_tausch(zr_, f"M{xn_:.1f},{yn_:.1f}H{R_[2] + sr_:.1f}Q{R_[3] + sr_:.1f},{R_[4]:.1f} {R_[5] + sr_:.1f},{R_[6]:.1f}L{R_[7] + sr_:.1f},{R_[8]:.1f}Q{R_[9] + sr_:.1f},{R_[10]:.1f} {re2_:.1f},{R_[12]:.1f}H{xr_:.1f}")
+        if xr_ > R_[13]: _teilpfad_tausch(nach_[0][0], f"M{xr_:.1f},{R_[10]:.1f}H{nach_[0][1]:.1f}")
+        for i_, z_ in enumerate(kette_):
+            a_, b_ = re.fullmatch(rf"M{_ZV},{_ZV}H{_ZV}", z_).group(1, 3)
+            _teilpfad_tausch(z_, f"M{a_},{yz_:.1f}H{b_}" if i_ else f"M{xn_:.1f},{yn_:.1f}L{xz_ - 2.5:.1f},{yz_ - o_ * 4.3:.1f}Q{xz_:.1f},{yz_:.1f} {xz_ + 5:.1f},{yz_:.1f}H{b_}")
+        zu_ = {k_ for k_ in SD if k_ in home and k_ != n_ and abs(ypos(k_) - yn_) < 0.6 and xn_ < xpos(k_, SD[k_][0]) < xe_ + 2}
+        dots[:] = [(d_[0], yz_) + tuple(d_[2:]) if abs(d_[1] - yn_) < 0.6 and xn_ < d_[0] < xe_ + 2 else d_ for d_ in dots]
+        for k_ in zu_: home[k_] = lz_
+        _V_EBENEN.append(yz_)
+        R45_DKW[n_] = (xn_, yn_, -o_, o_, True); return f"{n_} bei {xn_:.0f}/{yn_:.0f}, Nebengleis auf {yz_:.0f}"
+    return None
+_V_EBENEN = []
+for _ in range(20):
+    _dv = _dkw_v()
+    if not _dv: break
+    print("REGELN 2.4 DKW, ein Gleis gerade durch statt V:", _dv)
+# An einer reinen Kreuzung läuft in OSM jedes Gleis geradeaus weiter. Liegen beide Enden des einen auf derselben Ebene, ist es im Plan waagrecht
+# durchgezogen; das andere kommt als gerade Schräge darüber, statt dass das erste in sie einbiegt (1.1.2027, Pin 8dfm, Samedan 2192253546)
+def _kreuzung_waagrecht():
+    arme_ = collections.defaultdict(list)
+    for sg in segs:
+        for n_, q_, m_ in ((sg["nodes"][0], sg["nodes"][1], sg["nodes"][-1]), (sg["nodes"][-1], sg["nodes"][-2], sg["nodes"][0])): arme_[n_].append((q_, m_))
+    for n_, A_ in arme_.items():
+        if ntag.get(n_, {}).get("railway") != "railway_crossing" or len(A_) != 4 or n_ not in home or n_ in _KR_WAAG or any(m_ not in home or q_ not in _ALL_LL for q_, m_ in A_): continue
+        q0_ = math.cos(math.radians(_ALL_LL[n_][0])); ri_ = [math.atan2(_ALL_LL[q_][0] - _ALL_LL[n_][0], (_ALL_LL[q_][1] - _ALL_LL[n_][1]) * q0_) for q_, _ in A_]
+        geg_ = max(range(1, 4), key=lambda i_: -math.cos(ri_[i_] - ri_[0])); rest_ = [i_ for i_ in range(1, 4) if i_ != geg_]
+        for (i_, j_), (k_, l_) in (((0, geg_), rest_), (rest_, (0, geg_))):
+            ya_ = ypos(A_[i_][1])
+            if abs(ya_ - ypos(A_[j_][1])) > 0.6 or min(abs(ya_ - ypos(A_[q_][1])) for q_ in (k_, l_)) < 8 or not 0.6 < abs(ypos(n_) - ya_) < 12: continue
+            teile_ = _schraegen_lesen()[0]; xn_, yn_ = xpos(n_, SD[n_][0]), ypos(n_)
+            welle_ = [z_ for _, _, z_ in teile_ if z_.startswith(f"M{xn_:.1f},{yn_:.1f}") and re.search(rf",{ya_:.1f}(?:H{_ZV})?$", z_)] + [z_ for _, _, z_ in teile_ if z_.startswith("M") and re.search(rf"^M{_ZV},{ya_:.1f}", z_) and re.search(rf"(?<![\d.]){xn_:.1f},{yn_:.1f}(?:H{xn_:.1f})?$", z_)]
+            bieg_ = [(z_, m_) for _, _, z_ in teile_ for m_ in [re.fullmatch(rf"M{_ZV},{ya_:.1f}[LH]{_ZV}(?:,{ya_:.1f})?Q{_ZV},{ya_:.1f} {_ZV},{_ZV}(L{_ZV},{_ZV}.*)", z_)] if m_ and abs(float(m_[3]) - xn_) < 14]
+            if len(welle_) != 1 or len(bieg_) != 1: continue
+            (bz_, m_), w_ = bieg_[0], welle_[0]; x2_, y2_, x3_, y3_ = float(m_[4]), float(m_[5]), float(m_[7]), float(m_[8])
+            zs_ = [tuple(map(float, e_)) for _, _, z_ in teile_ if z_ not in (bz_, w_) for e_ in re.findall(rf"{_ZV},{_ZV}$", z_)]
+            zs_ = [e_ for e_ in zs_ if (e_[1] - ya_) * (y2_ - ya_) < 0 and abs(e_[1] - ya_) < 26 and abs(e_[0] - x2_ - (x3_ - x2_) * (e_[1] - y2_) / (y3_ - y2_)) < 1.5]
+            if not zs_: continue
+            e_ = min(zs_, key=lambda e_: abs(e_[1] - ya_)); pw_ = [float(v_) for v_ in re.findall(rf"{_ZV},{ya_:.1f}", w_)] + [float(v_) for v_ in re.findall(rf"H{_ZV}$", w_)]
+            fern_ = max(pw_, key=lambda v_: abs(v_ - xn_))
+            _teilpfad_tausch(bz_, f"M{e_[0]:.1f},{e_[1]:.1f}{m_[6]}"); _teilpfad_tausch(w_, f"M{float(m_[1]):.1f},{ya_:.1f}H{fern_:.1f}")
+            _KR_WAAG.add(n_); NETZ_X[n_] = float(m_[3]); return f"{n_} bei {float(m_[3]):.0f}/{ya_:.0f}"
+    return None
+_KR_WAAG = set()
+for _ in range(20):
+    _kw = _kreuzung_waagrecht()
+    if not _kw: break
+    print("REGELN 2.4 Kreuzung waagrecht durchgezogen:", _kw)
 # REGELN 2.7 (F4, Selfranga): läuft ein Nebengleis neben der Strecke und knicken beide zur selben Seite, behalten sie auch auf der Schräge ihren
 # Querabstand. Das Nebengleis rückt samt seiner Weiche am anderen Ende, wenn beide Gleise dort gerade durchlaufen und keine andere
 # Weiche überholt wird oder näher als KNICK_FREI kommt. Sonst bleibt es. Alle Pläne ohne Handlinien, kein Schalter.
@@ -7784,7 +7938,7 @@ for k_ in (True, False):
                     z_ = sub.point(sub.ilength(t_ * L_)) if L_ > 0 else sub.point(0)
                     _samp.append((z_.real, z_.imag))
         except Exception: pass
-_samp = np.array(_samp) if _samp else np.zeros((0, 2)); _no_round = set()
+_samp = np.array(_samp) if _samp else np.zeros((0, 2)); _no_round = set(_STUB_GERADE)
 def _snap_stub(d_):
     m_ = re.fullmatch(r"M(-?[\d.]+),(-?[\d.]+)L(-?[\d.]+),(-?[\d.]+)", d_)
     if not m_ or not len(_samp): return d_
@@ -7811,6 +7965,17 @@ def _snap_stub(d_):
                 if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sx_ * 6, st_[1], st_[2])
             _stub_end.add((round(x1_ + sx_ * 6, 1), round(y1_, 1)))
             return f"M{x0_ + sx_ * 6:.1f},{y0_:.1f}L{x1_ + sx_ * 6:.1f},{y1_:.1f}"
+    # Weiche neben dem Ende einer Schräge, das Gleis wird gleich dahinter gerade: der Pfeil sitzt auf dem geraden Stück, sonst beginnt seine
+    # Ausrundung in der Luft (REGELN 1.14, 1.1.2027, Landquart 2235704583)
+    if abs(y1_ - y0_) >= 2 and 1.2 < dd_[i_] < 6:
+        for v_ in range(2, 23, 2):
+            n_ = [_samp[int(np.hypot(_samp[:, 0] - x0_ - sx_ * (v_ + q_), _samp[:, 1] - y0_).argmin())] for q_ in (-6, -3, 0)]
+            if max(abs(p_[0] - x0_ - sx_ * (v_ + q_)) for p_, q_ in zip(n_, (-6, -3, 0))) < 1.2 and max(p_[1] for p_ in n_) - min(p_[1] for p_ in n_) < 0.3 and abs(n_[2][1] - y0_) < 6:
+                dy_ = float(n_[2][1]) - y0_
+                for j_, st_ in enumerate(STUBS):
+                    if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (st_[0] + sx_ * v_, st_[1] + dy_, st_[2])
+                _stub_end.add((round(x1_ + sx_ * v_, 1), round(y1_ + dy_, 1)))
+                return f"M{x0_ + sx_ * v_:.1f},{y0_ + dy_:.1f}L{x1_ + sx_ * v_:.1f},{y1_ + dy_:.1f}"
     # Pfeilspitze trifft ein anderes Gleis (Thun: Überlappung mit Stumpengleis): Stummel kürzen
     de_ = np.hypot(_samp[:, 0] - x1_, _samp[:, 1] - y1_)
     if de_.min() < 6 and dd_[i_] < 2.5:
@@ -7868,6 +8033,29 @@ if len(_keep) < len(STUBS):
     svg_paths = {k_: [d_ for d_ in v_ if not _is_drop(d_)] for k_, v_ in svg_paths.items()}
     STUBS = _keep
     _stub_end = {(round(x_, 1), round(y_, 1)) for x_, y_, _ in STUBS}
+# Ein Pfeil zeigt nicht auf ein Gleis, das er nicht meint (REGELN 1.14, 1.1.2027, Pins z2a4 Ems Werk, gx9i Brugg): endet das Gleis dort und ist
+# es geradeaus frei, zeigt der Pfeil geradeaus weiter.
+def _pfeil_geradeaus(d_):
+    m_ = re.fullmatch(r"M(-?[\d.]+),(-?[\d.]+)L(-?[\d.]+),(-?[\d.]+)", d_)
+    if not m_ or not len(_samp): return d_
+    x0_, y0_, x1_, y1_ = map(float, m_.groups()); k_ = (round(x1_, 1), round(y1_, 1))
+    if k_ not in _stub_end or abs(y1_ - y0_) < 2: return d_
+    L_ = math.hypot(x1_ - x0_, y1_ - y0_); sx_ = 1 if x1_ >= x0_ else -1
+    if not any(np.hypot(_samp[:, 0] - x1_ - (x1_ - x0_) / L_ * t_, _samp[:, 1] - y1_ - (y1_ - y0_) / L_ * t_).min() < 2.5 for t_ in range(4, 25, 2)): return d_
+    v_ = (_samp[:, 0] - x0_) * sx_; h_ = np.abs(_samp[:, 1] - y0_)
+    if np.any((v_ > 14) & (v_ < 40) & (h_ < 10)) or np.any((v_ > 8) & (v_ < 40) & (h_ < 1.5)) or not np.any((v_ > -12) & (v_ < 1) & (h_ < 1)): return d_
+    if any(math.hypot(t_[0] - x0_ - sx_ * 20, t_[1] - y0_) < 18 for t_ in list(dots) + list(arrows) + [t_ for t_ in STUBS if (round(t_[0], 1), round(t_[1], 1)) != k_]): return d_
+    # hört dort ein Streckengleis nur am Planrand auf, ist es ein Abgang mit eigener Beschriftung, kein Pfeil (Wettingen nach Würenlos)
+    if any(sg["pax"] and sg.get(c_) and abs(xpos(n_, SD[n_][0]) - x0_) < 2 and abs(ypos(n_) - y0_) < 1 for sg in segs for c_, n_ in (("cut0", sg["nodes"][0]), ("cut1", sg["nodes"][-1])) if n_ in home and n_ in SD): return d_
+    nx_ = round(x0_ + sx_ * 14, 1); w_ = 0.0 if sx_ > 0 else math.pi
+    for j_, st_ in enumerate(STUBS):
+        if (round(st_[0], 1), round(st_[1], 1)) == k_: STUBS[j_] = (nx_, y0_, w_)
+    for j_, z_ in enumerate(PFEIL_ZIEL):
+        if math.dist(z_[:2], k_) < 1: PFEIL_ZIEL[j_] = (nx_, y0_, w_) + tuple(z_[3:])
+    _stub_end.add((nx_, round(y0_, 1)))
+    print(f"REGELN 1.14 Pfeil geradeaus statt auf ein Gleis: {x0_:.0f}/{y0_:.0f}")
+    return f"M{x0_:.1f},{y0_:.1f}L{nx_:.1f},{y0_:.1f}"
+svg_paths = {k_: [_pfeil_geradeaus(d_) for d_ in v_] for k_, v_ in svg_paths.items()}
 # R1 Bündel-Stummel (9.11.2026, Hinweis h9o9 Sagliains, Prüfstand F): schräge Stummel mit gleicher Richtung, die nebeneinander
 # den Plan verlassen, liegen quer zur Schräge im Gleisabstand (lane_px), nicht in einem zufälligen Abstand. Der äussere Stummel
 # rückt dazu entlang seines Gleises (waagrecht) so wenig wie möglich; Wurzel bleibt auf dem Gleis.
@@ -9429,6 +9617,24 @@ for _dp in OVR.get("dkw_px", []):
 out.extend(DKW_EXTRA)
 # REGELN 1.14 (26.12.2026, Daniel zum Gleisdreieck Biel: «ein Depotabgang als Pfeil?»): liegt hinter dem Stumpen ein grosses Gleisfeld
 # (3.6: mehr als GROSS_ENDEN Gleisenden oder GROSS_M Meter, oder es läuft aus den Daten weiter), endet er mit einem Pfeil längs statt mit einem Prellbock.
+# Endet gegenüber auf der nächsten Ebene ein Gleis, das in OSM kurz hinter der Weiche daran anschliesst (ohne Richtungswechsel), sind beide
+# dasselbe Gleis: es wird verbunden, und der Pfeil in die Anlage sitzt auf der Verbindung (1.1.2027, Pin 2ow4, Aarau 197766175/197765137: das
+# Ende mit Prellbock gibt es nicht).
+def _gegenueber(n_, e_, k_, max_m=80):
+    an_ = collections.defaultdict(list)
+    for i_, w_ in _NORM.items():
+        for p_, q_ in zip(w_["nodes"], w_["nodes"][1:]):
+            an_[p_].append((i_, q_)); an_[q_].append((i_, p_))
+    dx_ = lambda a_, b_: np.array([(_ALL_LL[b_][1] - _ALL_LL[a_][1]) * math.cos(math.radians(_ALL_LL[a_][0])), _ALL_LL[b_][0] - _ALL_LL[a_][0]]) * 111000
+    hq_, ges_ = [(float(np.linalg.norm(dx_(n_, v_))), v_, n_) for i_, v_ in an_[n_] if i_ == e_["id"]], set()
+    while hq_:
+        L_, v_, u_ = heapq.heappop(hq_)
+        if L_ > max_m or (v_, u_) in ges_: continue
+        ges_.add((v_, u_))
+        if v_ in home and v_ in SD: yield v_; continue
+        for i_, w_ in an_[v_]:
+            a_, b_ = dx_(u_, v_), dx_(v_, w_)
+            if i_ not in ways and w_ != u_ and a_ @ b_ > 0.5 * np.linalg.norm(a_) * np.linalg.norm(b_): heapq.heappush(hq_, (L_ + float(np.linalg.norm(b_)), w_, v_))
 for (_y, _xw), (_dr, _e, _n, _k, _gf) in R38_WEITER.items():
     _dt = min((d_ for d_ in dots if abs(d_[1] - _y) < 0.2 and 0 < (d_[0] - _xw) * _dr < 80 and not (len(d_) > 3 and d_[3])), key=lambda d_: abs(d_[0] - _xw), default=None)
     if _dt is None: continue
@@ -9449,6 +9655,23 @@ for (_y, _xw), (_dr, _e, _n, _k, _gf) in R38_WEITER.items():
         out[:] = [_neu(o_) if o_.startswith("<path") else o_ for o_ in out]          # die Gleise sind hier schon gezeichnet
         STUBS.remove(_st); _dt = (_nx,) + tuple(_dt[1:])
         print("REGELN 1.14 ein Pfeil für beide Zufahrten:", _w["id"], _e["id"])
+    _gg = next(((d_, g_) for g_ in _gegenueber(_n, _e, _k) for d_ in dots if g_ != _n and abs(d_[0] - xpos(g_, SD[g_][0])) < 30 and abs(d_[1] - ypos(g_)) < 0.6
+                and 3 < abs(d_[1] - _dt[1]) < 16 and abs(d_[0] - _dt[0]) < 30 and (d_[0] - _xw) * _dr > 24), None)
+    if _gg:
+        # eine Schräge vom Gleis der Weiche bis auf die Ebene des anderen Gleises, statt über die halbe Ebene des Pfeils
+        _dz = _gg[0]; _yn = ypos(_n); _o = 1 if _dz[1] > _yn else -1; _q = abs(_dz[1] - _yn) / math.sqrt(3); _xa = xpos(_n, SD[_n][0]) + _dr * 8
+        _alt = next((t_ for o_ in out if o_.startswith("<path d=") for t_ in re.split(r"(?=M)", o_.split('"')[1]) if re.search(rf"(?<![\d.]){_dt[0]:.1f}(,{_dt[1]:.1f})?\s*$", t_) and f",{_dt[1]:.1f}" in t_), "").strip()
+        _vb = (f"M{_xa - _dr * 6:.1f},{_yn:.1f}Q{_xa:.1f},{_yn:.1f} {_xa + _dr * 3:.1f},{_yn + _o * 5.2:.1f}L{_xa + _dr * (_q - 3):.1f},{_dz[1] - _o * 5.2:.1f}"
+               f"Q{_xa + _dr * _q:.1f},{_dz[1]:.1f} {_xa + _dr * (_q + 6):.1f},{_dz[1]:.1f}L{_dz[0]:.1f},{_dz[1]:.1f}")
+        _sp = (_dz[0] + _dr * 11, _dz[1] + _o * 19)
+        if _alt and abs(_dz[1] - _yn) > 11 and (_dz[0] - _xa) * _dr > _q + 8 and len(_samp) and np.hypot(_samp[:, 0] - _sp[0], _samp[:, 1] - _sp[1]).min() > 12:
+            _sl = f"M{_dz[0] - _dr * 6:.1f},{_dz[1]:.1f}Q{_dz[0]:.1f},{_dz[1]:.1f} {_dz[0] + _dr * 3:.1f},{_dz[1] + _o * 5.2:.1f}L{_sp[0]:.1f},{_sp[1]:.1f}"
+            out[:] = [o_.replace(_alt, _vb + " " + _sl) if o_.startswith("<path") else o_ for o_ in out]
+            for _k2 in svg_paths: svg_paths[_k2] = [d_.replace(_alt, _vb) for d_ in svg_paths[_k2]]
+            svg_paths[False].append(_sl)
+            dots = [d_ for d_ in dots if d_ is not _dz]; _w3 = math.atan2(_o * 13.8, _dr * 8)
+            STUBS.append((_sp[0], _sp[1], _w3)); PFEIL_ZIEL.append((_sp[0], _sp[1], _w3, dict(feld=1, way=int(_e["id"]), knoten=_n, ll=list(LL[_n]) if _n in LL else None)))
+            print("REGELN 1.14 Gleis gegenüber verbunden statt Pfeil und Prellbock:", _e["id"], "->", _gg[1]); continue
     STUBS.append((_dt[0], _dt[1], 0.0 if _dr > 0 else math.pi))
     PFEIL_ZIEL.append((_dt[0], _dt[1], STUBS[-1][2], dict(feld=1, way=int(_e["id"]), knoten=_n, ll=list(LL[_n]) if _n in LL else None,
                                                        aus_ll=[_e["geometry"][_k + 1 if _k < len(_e["nodes"]) - 1 else _k - 1][q] for q in ("lat", "lon")])))
@@ -10561,7 +10784,7 @@ for (ref, anc, town), grp in _LGROUPS:
     for k, t in enumerate(lines):
         out.append(f'<text x="{xx + dx_:.1f}" y="{yy + dy_ - 6 + 26 * k - 13 * (len(lines) - 1):.1f}" font-size="22" text-anchor="{anc}" fill="{black if (ref, town) in GUETER_LBL else green}">{t}</text>')
 # Titel unterhalb aller Gleise und Beschriftungen
-_ys = [Y(0)] + [e[1] + 10 for e in EXITS] + [y_ for _, y_, _ in STUBS] + ([MS_YMAX] if MS_YMAX is not None else [])
+_ys = [Y(0)] + [e[1] + 10 for e in EXITS] + [y_ for _, y_, _ in STUBS] + ([MS_YMAX] if MS_YMAX is not None else []) + _V_EBENEN
 ty = max(_ys) + 60
 if not ARGS.bare:
     out.append(f'<text x="{TITLE_X:.1f}" y="{ty:.1f}" font-size="38" font-weight="700" text-anchor="middle" fill="{green}">{CFG["title"]}</text>')

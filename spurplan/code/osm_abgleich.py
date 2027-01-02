@@ -124,10 +124,11 @@ def plan_knoten(gleise, luecken):
             x = g.intersection(G[j])
             for q in getattr(x, "geoms", [x]):
                 if not q.is_empty and q.geom_type == "Point": kand.append(q)
-    seen, out = [], []
+    seen, leer, out = [], [], []
     for p in kand:
-        if any(p.distance(s_) < 3 for s_ in seen): continue
-        seen.append(p)
+        # Ein Punkt ohne Abzweig (Naht zweier Teilpfade) sperrt nur sich selbst, nicht den Abzweig 2–3 px daneben (Landquart 1.1.2027)
+        if any(p.distance(s_) < 3 for s_ in seen) or any(p.distance(s_) < 0.3 for s_ in leer): continue
+        leer.append(p)
         if gap(p): continue
         idx = [int(j) for j in tree.query(p.buffer(1.2)) if G[int(j)].distance(p) < 1.2]
         if len(idx) < 2: continue
@@ -145,7 +146,10 @@ def plan_knoten(gleise, luecken):
             kurz = lambda j: _richtung(G[j], p, 6.0)
             vorstueck = any(_verschieden(kurz(j) + [r for k in idx if k != j for r in kurz(k)]) != (kurz(j) + [r for k in idx if k != j for r in kurz(k)])
                             for j in ende) and len(R) >= 3
+        naht = any(0.3 <= p.distance(s_) < 3 for s_ in leer)      # Abzweig neben einer Naht
+        if naht and vorstueck: continue                           # gehört zum Abzweig am Ende des Vorstücks (Neuchâtel)
         if len(R) >= 3:
+            seen.append(p)
             art = "X" if len(R) >= 4 and all(G[j].project(p) > 1.5 and G[j].project(p) < G[j].length - 1.5 for j in idx) else "W"
             # Ast mit Vorstück = Gleis, das hier beginnt und auf 30 px von allen anderen abweicht (nicht die Fortsetzung des Gleises)
             def _weg(j):
@@ -153,16 +157,17 @@ def plan_knoten(gleise, luecken):
                 o_ += [(q + 180) % 360 for q in o_]          # auch keine Fortsetzung (Gegenrichtung) eines anderen Gleises
                 return len(_verschieden(r + o_)) == len(_verschieden(o_)) + len(r)
             ende_ = {j for j in idx if min(Point(G[j].coords[0]).distance(p), Point(G[j].coords[-1]).distance(p)) < 1.2 and _weg(j)}
-            out.append([p.x, p.y, art, set(idx), len(R), vorstueck, ende_ if vorstueck else set()])
+            out.append([p.x, p.y, art, set(idx), len(R), vorstueck, ende_ if vorstueck else set(), naht])
     # ein Abzweig im Plan liefert oft zwei Punkte (Teilpfad endet an der Weiche, Ast beginnt 2–5 px daneben): 6 px zusammen
     # Abzweige mit geradem Vorstück (V4e) gehören zum Abzweig am Ende des Vorstücks (bis 12 px)
     zus = []
-    for o in sorted(out, key=lambda o: o[5]):
+    for o in sorted(out, key=lambda o: (o[7], o[5])):
         for z in zus:
             # Vorstück: nur mit dem Abzweig desselben Asts (das Gleis, das hier beginnt, gehört auch dorthin) – nicht mit
             # einer Nachbarweiche (Bevaix/Aarburg: Spurwechsel 8 px hinter dem Ende des vorigen)
             d_ = math.hypot(z[0] - o[0], z[1] - o[1])
-            if d_ < 6.6 or (d_ < 12 and ((o[5] and o[6] & z[3]) or (z[5] and z[6] & o[3]))):
+            # neben einer Naht gesehen: bis 15 px (Messweite der Richtungen) derselbe Abzweig (Olten: Naht 7 px vor der Weiche)
+            if d_ < 6.6 or (o[7] and d_ < 15) or (d_ < 12 and ((o[5] and o[6] & z[3]) or (z[5] and z[6] & o[3]))):
                 z[3] |= o[3]; z[4] = max(z[4], o[4]); break
         else: zus.append(o)
     return [tuple(z[:5]) for z in zus]

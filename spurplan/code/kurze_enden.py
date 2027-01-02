@@ -74,7 +74,7 @@ def ergaenze(el, ch):
             ns = ch.w[b]["nodes"]; i = ns.index(n)
             if ch.w[b]["tags"].get("service"): start += [(n, ns[j], b) for j in (i - 1, i + 1) if 0 <= j < len(ns)]
     spur = lambda e: e["tags"].get("spur") or e["tags"].get("gauge", "1435")
-    nur_schmal = all(spur(e) != "1435" for e in gl)           # Plan ohne reine Normalspur: ein Normalspurgleis kommt nicht dazu (Felsberg 970114208)
+    nur_schmal = all(spur(e) != "1435" for e in gl)           # Plan ohne reine Normalspur: ein Normalspurgleis kommt nur als Verbindung zweier Gleise dazu (Felsberg 970114208, Pin rsh2)
     strecke = [g for e in gl if not e["tags"].get("service") for g in e["geometry"]]
     def ueber(kn):                        # weitester Abstand der Knoten von der Strecke im Ausschnitt
         r = 0.0
@@ -86,20 +86,22 @@ def ergaenze(el, ch):
     am_rand, teil_ways = {}, set()        # Rest neben einem grossen Feld: Knoten am Rand -> Ways dahinter
     for n0, n1, b0 in start:
         if n1 in schon | dazu: continue
-        kanten, offen, kn, L, gut = set(), [(n0, n1, b0)], set(), 0.0, True
+        kanten, offen, kn, L, gut = set(), [(n0, n1, b0)], set(), 0.0, True; strecke_nah = normal = False
         while offen and gut:
             a, n, b = offen.pop(); k = (b, min(a, n), max(a, n))
             if k in kanten: continue
             kanten.add(k); L += ch.m(a, n)
             if L > REST_M: gut = False; break
             if n in innen: continue                 # mündet wieder in ein Gleis des Ausschnitts
-            if nur_schmal and spur(ch.w[b]) == "1435": gut = False; break
-            if n in ch.haupt: gut = False; break     # hängt an einer anderen Strecke
+            if nur_schmal and spur(ch.w[b]) == "1435": normal = True
+            if n in ch.haupt: gut = False; strecke_nah = L <= REST_KURZ_M; break     # hängt an einer anderen Strecke
             kn.add(n)
             for b2 in ch.an[n]:
                 ns = ch.w[b2]["nodes"]; i = ns.index(n)
                 offen += [(n, ns[j], b2) for j in (i - 1, i + 1) if 0 <= j < len(ns) and ns[j] != a]
         enden = [n for n in kn if ch.fest[n] == 1]
+        if normal and enden: gross.append(n0); continue
+        if strecke_nah and not kn: continue            # führt gleich auf die Strecke: kein Gleisfeld (Chur Gl. 37, Pin 0h19)
         if not gut or not kn: gross.append(n0); continue
         if len(enden) > REST_ENDEN: gross.append(n0); continue
         if L > REST_KURZ_M and max(ch.abstand_strecke(n) for n in kn) > REST_WEIT_M: gross.append(n0); continue

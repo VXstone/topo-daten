@@ -86,6 +86,7 @@ class Graph:
         self.fern = {}
         self.partner = {}                    # Kreuzung -> {linie: linie geradeaus} (nur OSM, aus allen Ways am Knoten)
         self.ekw = {}                        # Plan: EKW-Knoten -> {(ast, ast)} erlaubte Bogenfahrt (eine Klammer, V4e)
+        self.steil = {}                      # Plan: DKW aus zwei Schrägen -> {(ast, ast)} Winkel mit Bogen (REGELN 2.4)
 
     def kante(self, a, b, linie, da, db, doppelt_pruefen=False):
         if doppelt_pruefen:
@@ -109,9 +110,14 @@ class Graph:
                 continue
             S = _seiten([a[2] for a in A])
             partner = self.partner.get(n)
+            steil = self.steil.get(n)
             for p, (i, e, di, li) in enumerate(A):
                 for q, (j, f, dj, lj) in enumerate(A):
-                    if p == q or S[p] == S[q]: continue
+                    if p == q: continue
+                    if steil:                                     # Fahrwege nur geradeaus oder im Winkel mit Bogen
+                        if float(np.dot(di, dj)) > -0.9 and frozenset((p, q)) not in steil: continue
+                        U[(i, e)].append((j, f)); continue
+                    if S[p] == S[q]: continue
                     if n in self.ekw and li != lj and float(np.dot(di, dj)) > -0.9 and frozenset((p, q)) not in self.ekw[n]: continue
                     if n in self.kreuzung:
                         if partner is not None and li != lj:
@@ -311,7 +317,17 @@ def plan_graph(gleise, luecken, boegen):
         bs = [np.array([b.x - X.x, -(b.y - X.y)]) for b in boegen if math.hypot(b.x - dkw[j][0], b.y - dkw[j][1]) < 12]
         bs = [_einheit(v) for v in bs if np.linalg.norm(v) > 0.3]
         bs = [v for v in bs if v is not None]
-        if not bs or any(float(np.dot(bs[0], v)) < 0.3 for v in bs): continue          # Bögen in zwei Winkeln: DKW
+        if not bs: continue
+        zwei = any(float(np.dot(bs[0], v)) < 0.3 for v in bs)                          # Bögen in zwei Winkeln: DKW
+        # DKW aus zwei Schrägen (60° gegen 60°, Untervaz-Trimmis 1.1.2027): die Hauptrichtung der vier Äste ist dort senkrecht,
+        # die Seiten wären vertauscht – massgebend ist, in welchen Winkeln die Bögen gezeichnet sind
+        if zwei:
+            if len(A) != 4 or any(abs(float(a[2][0])) > 0.8 for a in A): continue
+            S_ = _seiten([a[2] for a in A])
+            P_ = {max((frozenset((p, q)) for p in range(4) for q in range(p + 1, 4) if float(np.dot(A[p][2], A[q][2])) > -0.9),
+                      key=lambda w: float(np.dot(_einheit(sum(A[i][2] for i in w)), v))) for v in bs}
+            if len(P_) == 2 and all(len({S_[i] for i in w}) == 1 for w in P_): G.steil[j] = P_
+            continue
         v = _einheit(np.sum(bs, axis=0))
         best = None
         for p in range(len(A)):

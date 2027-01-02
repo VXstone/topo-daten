@@ -197,6 +197,14 @@ Heute je mit einer Ausnahme gelöst. Erst angehen, wenn derselbe Fehler an einem
 - Chernex (Pin 5ve1): drei Weichen auf 43 m, der Abgang liegt im Plan vor der Einmündung (Überstand 10 px). Reihenfolge der Weichen beim Entzerren.
 - Egerkingen Süd (Pin 9tdb): gehört zum Gleisfeld Richtung Oberbuchsiten und Hägendorf, Pfeile beidseits sind richtig.
 
+### Reste aus DKW und Pfeile (1.1.2027, zu REGELN 1.14, 2.4, 3.6)
+- Biel (Pin rgid): die Anlage am Pfeil (Gl. 79, 95–99, Way 1222322701) auszeichnen und näher ans Streckengleis bringen; gehört zu den Ebenen in Biel (Pins 8v3x, r3fr).
+- Olten (Pin 38fn): Pfeil mitten im Gleisfeld, bleibt neben den Hand-Linien.
+- Samedan (Pin b7nn): die Ebenen von Way 208973122 und den Gleisen hinter Weiche 2192253500 sind vertauscht, die Schräge kreuzt zwei Gleise, die sie in OSM nicht kreuzt. Topologie, Reihenfolge der Ebenen.
+- Solothurn (Pins r2n5 630417549, ub1o 630418277): an der DKW hängt im Plan ein fünfter Ast bzw. ein Knick; die Weiche daneben (630417576) gehört auf das Gleis hinter der DKW.
+- Untervaz-Trimmis (Pin fb53, 2339746137): es ist eine DKW, OSM hat ihre beiden Bögen als eigene Ways (1176…218/219/220); der obere ist im Plan zusätzlich zum Symbol als Gleis gezeichnet. Kreuzungen mit solchen Bogen-Ways gibt es in der Schweiz rund 200, darum eigene Regel nötig.
+- Suhr (Pin 61el): durchgehende Achse über Gl. 3 oder 4 (Güterbahnhof) statt Gl. 5.
+
 ## Gestrichene Schritte (Daniel 4.12.2026, V2a) – erst wieder als neuer Schritt von Daniel
 - **V4d** NE ruhig + Nebengleise kürzen (Teile 1–4 erledigt v173–v176; Rest: lange Bahnhöfe kürzen, REGELN 4.5/5.9)
 - **V5/V6** ein Lauf für alle Regionen / Netz West Neuchâtel–Biel–Solothurn–Olten
