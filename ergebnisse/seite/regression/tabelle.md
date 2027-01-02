@@ -1,4 +1,4 @@
-31 Pläne, 12 geändert: 2 schlechter?, 1 Topologie offen, 2 Fehler? Topologie, 1 falsch, 3 vermutlich besser, 3 gleichwertig
+31 Pläne, 13 geändert: 2 schlechter?, 2 Topologie offen, 2 Fehler? Topologie, 1 falsch, 3 vermutlich besser, 3 gleichwertig
 
 | Plan | Gruppe | Basis | Stellen | Einordnung | Kennzahlen alt→neu | G0 | HT | letzte Änderung |
 |---|---|---|---|---|---|---|---|---|
@@ -6,6 +6,7 @@
 | kerzers | NE 1 · Neuchâtel – Ins – Kerzers – Bern | bestätigt 2026-11-07 | 6 | Fehler? Topologie | G6 0→2, T7 3→4, W56 1→0 (Wunsch-Summe +5) | GG 2 | – | 2027-01-01T18:57 |
 | region_szu | Region | veröffentlicht | 8 | Fehler? Topologie | GS 0→1, W53 3→4 (Wunsch-Summe +6) | GS 1 · GG 1 · GQ 4 · **GT 2 (Basis 0)** | 0 | 2027-01-02T13:41 |
 | region_vereina | Region | veröffentlicht | 8 | Topologie offen: 2 | Zahlen: vermutlich besser; G2 19→18, GG 17→16, GS 8→7 | **GS 7 (Basis 1)** · **GG 16 (Basis 5)** · GQ 2 · **GP 1 (Basis 0)** · **GW 2 (Basis 0)** · **GT 3 (Basis 2)** | 0 | 2027-01-02T13:41 |
+| bern | Grosse Knoten | veröffentlicht | 1 | Topologie offen: 9 | Zahlen: vermutlich besser; G2 5→6, GS 14→13, VB2 14→13 | GS 10 · **GG 31 (Basis 25)** · GQ 1 · GP 5 · GW 1 · GT 1 · GE 1 | **HT1 10 (Basis 0)** · **HT2 5 (Basis 0)** · **HT4 1 (Basis 0)** · **HT5 10 (Basis 0)** | 2027-01-02T06:43 |
 | ins | NE 1 · Neuchâtel – Ins – Kerzers – Bern | Archivbeginn (Abnahme 2026-10-26) | 6 | schlechter? | T7 1→2 (Wunsch-Summe +8) | GQ 1 | **HT5 2 (Basis 0)** | 2027-01-01T04:18 |
 | region_mob | Region | veröffentlicht | 20 | schlechter? | G2 18→19, W53 3→4 (Wunsch-Summe +6) | GS 2 · **GG 8 (Basis 3)** · **GT 1 (Basis 0)** | 0 | 2027-01-02T13:41 |
 | zofingen | Olten 2 · Olten – Aarburg – Rothrist / Zofingen – Safenwil | bestätigt 2026-11-08 | 9 | gleichwertig |  | GG 1 | HT1 1 | 2027-01-02T13:08 |

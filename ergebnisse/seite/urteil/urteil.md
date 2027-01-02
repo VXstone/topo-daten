@@ -1,6 +1,6 @@
 # Urteil AS – NICHT veröffentlichen (Code-Änderung bringt neue Topologie-Zeile)
 
-Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 14 (SP1 basel, SP1 mob__chamby, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 zofingen, SP2 basel, SP2 region_szu, SP2 region_vereina, SP3 olten, SP3 region)
+Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 1 falsch, 0 neu gemessen, 0 ungeeicht, 0 Pins; behoben 1; Sperre SP: 15 (SP1 basel, SP1 bern, SP1 mob__chamby, SP1 region, SP1 region_killwangen, SP1 region_mob, SP1 region_ne, SP1 region_szu, SP1 region_vereina, SP1 zofingen, SP2 basel, SP2 region_szu, SP2 region_vereina, SP3 olten, SP3 region)
 
 ## Sperre SP (REGELN Kopf «SP»): anhalten und Daniel fragen
 
@@ -8,6 +8,7 @@ Topologie offen 47 (geeicht) + 9 ungeeicht; neu gegen veröffentlicht: 1 falsch,
 |---|---|---|
 | SP1 | basel | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP2 | basel | HT schlechter als veröffentlicht: HT2 17→18, HT5 388→394 |
+| SP1 | bern | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP1 | mob__chamby | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP1 | region | Plan geändert, nicht in der Liste von Schritt – (keine) |
 | SP1 | region_killwangen | Plan geändert, nicht in der Liste von Schritt – (keine) |
