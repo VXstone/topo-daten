@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2027-01-02 14:14 UTC",
- "code_commit": "ffaacbaf224bfec358e43105d8f333c3cde9317d",
+ "erzeugt": "2027-01-02 16:02 UTC",
+ "code_commit": "aed1095fd973a10bc4823d9a16613bd8fe85846c",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -79,18 +79,16 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 164,
-  "ergebnis": 164,
+  "ausgang": 48,
+  "ergebnis": 48,
   "drehung": {},
   "varianten": 1
  },
  "netz_lage": 0,
- "topologie_region": {
-  "T2": 1
- },
+ "topologie_region": {},
  "topologie_register": "Topologie-Register region_szu: 34 Weichen, Orte {'plan': 31}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 6,
+  "treppen": 4,
   "ecken": 0
  },
  "regeln": {
@@ -102,7 +100,6 @@
   "L3a": 2
  },
  "kennzahlen": {
-  "topo_T2": 1,
   "verk_V1": 0,
   "verk_V2": 0,
   "verk_V3": 0,
@@ -110,17 +107,16 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G2": 4,
-  "ruhe_treppen": 6,
+  "ruhe_treppen": 4,
   "ruhe_ecken": 0,
   "planrand": 0,
   "lage_L2": 4,
   "lage_L3a": 2
  },
- "unruhe": 146,
+ "unruhe": 80,
  "unruhe_teile": {
-  "topo_T2": 50,
   "regel_G2": 8,
-  "ruhe_treppen": 48,
+  "ruhe_treppen": 32,
   "lage_L2": 40
  }
 }

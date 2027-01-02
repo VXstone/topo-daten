@@ -1,7 +1,7 @@
 {
  "region": "vereina",
- "erzeugt": "2027-01-02 14:16 UTC",
- "code_commit": "ffaacbaf224bfec358e43105d8f333c3cde9317d",
+ "erzeugt": "2027-01-02 16:05 UTC",
+ "code_commit": "aed1095fd973a10bc4823d9a16613bd8fe85846c",
  "bahnhoefe": {
   "jenaz": {
    "name": "Jenaz",
@@ -57,16 +57,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "la_punt_chamues_ch": {
-   "name": "La Punt Chamues-ch",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "davos_frauenkirch": {
    "name": "Davos Frauenkirch",
    "ok": true,
    "befunde": "Befunde: {'A': 1}",
+   "optionen": []
+  },
+  "la_punt_chamues_ch": {
+   "name": "La Punt Chamues-ch",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "s_chanf": {
@@ -149,12 +149,6 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "bonaduz": {
-   "name": "Bonaduz",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "ems_werk": {
    "name": "Ems Werk",
    "ok": true,
@@ -163,6 +157,12 @@
     "--hauptgleise"
    ]
   },
+  "bonaduz": {
+   "name": "Bonaduz",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "chur": {
    "name": "Chur",
    "ok": true,
@@ -170,12 +170,6 @@
    "optionen": [
     "--hauptgleise"
    ]
-  },
-  "reichenau_tamins": {
-   "name": "Reichenau-Tamins",
-   "ok": true,
-   "befunde": "Befunde: {'B': 4}",
-   "optionen": []
   },
   "cazis": {
    "name": "Cazis",
@@ -187,6 +181,12 @@
    "name": "Rhäzüns",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "reichenau_tamins": {
+   "name": "Reichenau-Tamins",
+   "ok": true,
+   "befunde": "Befunde: {'B': 4}",
    "optionen": []
   },
   "rodels_realta": {
@@ -207,16 +207,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "tiefencastel": {
-   "name": "Tiefencastel",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "thusis": {
    "name": "Thusis",
    "ok": true,
    "befunde": "Befunde: {'F': 1}",
+   "optionen": []
+  },
+  "tiefencastel": {
+   "name": "Tiefencastel",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "preda": {
@@ -339,14 +339,14 @@
    "befunde": "Befunde: {'B': 1, 'D': 1}",
    "optionen": []
   },
-  "sagliains_sasslatsch": {
-   "name": "Sagliains Sasslatsch",
+  "sasslatsch": {
+   "name": "Sasslatsch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "sasslatsch": {
-   "name": "Sasslatsch",
+  "sagliains_sasslatsch": {
+   "name": "Sagliains Sasslatsch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -363,14 +363,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "kublis_ariesch": {
-   "name": "Küblis Ariesch",
+  "schiers_schlangenboden": {
+   "name": "Schiers Schlangenboden",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "schiers_schlangenboden": {
-   "name": "Schiers Schlangenboden",
+  "kublis_ariesch": {
+   "name": "Küblis Ariesch",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -459,14 +459,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "muot": {
-   "name": "Muot",
+  "zizers_altloser": {
+   "name": "Zizers Altlöser",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zizers_altloser": {
-   "name": "Zizers Altlöser",
+  "muot": {
+   "name": "Muot",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -477,14 +477,14 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "serneus": {
-   "name": "Serneus",
+  "fuchsenwinkel": {
+   "name": "Fuchsenwinkel",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "fuchsenwinkel": {
-   "name": "Fuchsenwinkel",
+  "serneus": {
+   "name": "Serneus",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
