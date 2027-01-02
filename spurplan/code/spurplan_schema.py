@@ -8280,7 +8280,7 @@ def _vollrad(m_):
     x0, y0, cx, ex, ey, lx, ly = map(float, m_.groups())
     if abs(cx - x0) > 4.5: return m_[0]
     ux, uy = lx - cx, ly - y0; L_ = math.hypot(ux, uy)
-    if abs(cx - x0) > 2.5 and (not _flach_da(x0, cx - math.copysign(6.0, ux), y0)
+    if abs(cx - x0) > 2.5 and (_laeuft_durch(x0, y0) or not _flach_da(x0, cx - math.copysign(6.0, ux), y0)
                                # ein ganz kurzes Zwischenstück verschwände unter der Rundung und hinge lose daran (Vauseyon, Linie 223)
                                or any(abs(w_[0] - y0) < 0.3 and w_[2] - w_[1] < 6 and min(abs(w_[1] - x0), abs(w_[2] - x0)) < 0.3 for w_ in _waag)): return m_[0]
     if L_ < 14 or abs(uy) < 1: return m_[0]
@@ -8290,6 +8290,8 @@ _pat_e = re.compile(r"%s,%sL%s,%sQ%s,%s %s,\6H\7(?=[\sM]|$)" % (_N, _N, _N, _N, 
 # REGELN 1.2 (2.1.2027, Pin gqwu Thusis «Knick und nicht Ausrundung?»): ist die Schräge so eingepasst, dass für die Rundung nur 1–4 px bleiben, läuft
 # sie auf dem anschliessenden waagrechten Gleis weiter; beginnt dieses erst dort, wird sein Anfang gekürzt (kein Knubbel, REGELN 1.6).
 _waag = [(float(y_), *sorted((float(a_), float(b_)))) for v_ in svg_paths.values() for d_ in v_ for a_, y_, b_ in re.findall(r"M%s,%sH%s" % (_N, _N, _N), d_)]
+def _laeuft_durch(x_, y_):          # Weiche an einem durchlaufenden Gleis: die Rundung bleibt, wie sie ist (sonst rückt der Abzweig von seinem Knoten weg)
+    return any(abs(w_[0] - y_) < 0.3 and w_[1] < x_ - 1 and w_[2] > x_ + 1 for w_ in _waag)
 def _flach_da(xa_, xb_, y_):
     a_, b_ = sorted((xa_, xb_)); st_ = a_ + 0.3
     for l_, r_ in sorted((w_[1], w_[2]) for w_ in _waag if abs(w_[0] - y_) < 0.3):
@@ -8308,8 +8310,8 @@ def _vollrad_e(m_):
     ux, uy = ux / L_, uy / L_; r_ = min(6.0, L_ - 0.5); sx_ = 1 if ux > 0 else -1; nx_ = cx - sx_ * r_
     if r_ < abs(ex - cx) + 1.5 or not _flach_da(ex, nx_, cy): return m_[0]
     hier_ = [(a_ if abs(z_[0] - ex) < 0.3 and abs(z_[1] - cy) < 0.3 else z_, sp_) for (a_, z_), sp_ in zip(_teilend, _teilst) for q_ in (a_, z_) if math.dist(q_, (ex, cy)) < 0.3]
-    durch_ = any(abs(w_[0] - cy) < 0.3 and w_[1] < ex - 1 and w_[2] > ex + 1 for w_ in _waag)
-    if not durch_ and len(hier_) > 1:          # dasselbe Gleis geht hier waagrecht weiter: sein Anfang rückt hinter die Rundung
+    if abs(ex - cx) > 2.5 and _laeuft_durch(ex, cy): return m_[0]
+    if not _laeuft_durch(ex, cy) and len(hier_) > 1:          # dasselbe Gleis geht hier waagrecht weiter: sein Anfang rückt hinter die Rundung
         an_ = {(h_[0], sp_) for h_, sp_ in hier_ if re.fullmatch(r"M%s,%sH%s" % (_N, _N, _N), sp_)}; rest_ = {sp_ for _, sp_ in hier_} - {sp_ for _, sp_ in an_}
         if len(an_) != 1 or len(rest_) > 1 or (next(iter(an_))[0] - nx_) * -sx_ < 1: return m_[0]
         _KURZ_AB[(round(ex, 1), round(cy, 1))] = round(nx_, 1)
