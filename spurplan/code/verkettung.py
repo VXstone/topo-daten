@@ -147,6 +147,7 @@ def ziel_strang(own, it):
     st_ = SB["straenge"][best[1]]
     return (st_["b"] if st_["a"] == own else st_["a"]), best[1]
 
+WAHL_W = {}          # (Plan, Nachbar) -> [(Abgang, Kanten seines Wegs)], nur Abgänge, deren Strang erst nach einer Weiche beginnt
 BEF = []; PAAR = collections.defaultdict(lambda: collections.defaultdict(list))
 for k, p in PL.items():
     _pk = {it.get("knoten") for it in p.get("ports", [])}
@@ -172,7 +173,7 @@ for k, p in PL.items():
                           for i_, st_ in enumerate(SB["straenge"]) if {st_["a"], st_["b"]} == {k, it["ziel"]}
                           and (st_["knoten"][0] if st_["a"] == k else st_["knoten"][-1]) in P]
                     _frei = [c_ for c_ in _c if c_[2] not in _belegt]
-                    if _frei: it["strang"] = min(_frei, key=lambda c_: c_[1:])[2]; _wahl[it["ziel"]].append((it, _c))
+                    if _frei: it["strang"] = min(_frei, key=lambda c_: c_[1:])[2]; _wahl[it["ziel"]].append((it, _c)); WAHL_W.setdefault((k, it["ziel"]), []).append((it, {frozenset(e_) for e_ in zip(SPUR.get(k) or (), (SPUR.get(k) or ())[1:])}))
             if it.get("strang") is not None and art == "ports": _belegt.add(it["strang"])
             # derselbe Randknoten zweimal (Pfeil auf einem Abgang, zwei Pfeile übereinander): nur einmal zählen
             it["doppelt"] = (art == "pfeile" and it.get("knoten") in _pk) or (art, it.get("knoten"), it.get("way")) in _seen
@@ -188,6 +189,16 @@ for k, p in PL.items():
         jetzt = tuple(it["strang"] for it, _ in l_)
         best = min(itertools.permutations(st_), key=lambda v_: (sum(w_[x][0] for w_, x in zip(wert, v_)), v_ != jetzt))
         for (it, _), x in zip(l_, best): it["strang"] = x
+# Dasselbe Gleis hat in beiden Plänen denselben Strang (2.1.2027, Zürich Selnau – HB SZU; REGELN 4.1): beginnen die Stränge erst hinter
+# einem Spurwechsel, entschied in jedem Plan für sich der Abstand, und die Doppelspur kreuzte sich. Massgebend ist das gemeinsame Gleis.
+for (k, z_), la in sorted(WAHL_W.items(), key=lambda t: t[0]):
+    lb = WAHL_W.get((z_, k))
+    if k >= z_ or not lb or len(la) < 2 or len(la) != len(lb) or len({it["strang"] for it, _ in la}) != len(la) or {it["strang"] for it, _ in la} != {it["strang"] for it, _ in lb}: continue
+    gl_ = [[j for j, (_, wb) in enumerate(lb) if wa & wb] for _, wa in la]
+    if any(len(x) != 1 for x in gl_) or len({x[0] for x in gl_}) != len(la): continue
+    for (ia, _), x in zip(la, gl_):
+        if lb[x[0]][0]["strang"] != ia["strang"]: print(f"  Strang angeglichen: {k} – {z_}, Gleis {ia.get('way')}")
+        lb[x[0]][0]["strang"] = ia["strang"]
 
 # Welcher Pfeil des Nachbarplans dasselbe Gleis ist (25.12.2026, Pin 3i05; REGELN 4.7): beide Wege laufen über dasselbe Gleis und kein
 # dritter Pfeil läuft darauf ein. netz_lage verbindet nur solche Paare; die Reihenfolge quer allein verband auch Gleise, zwischen
