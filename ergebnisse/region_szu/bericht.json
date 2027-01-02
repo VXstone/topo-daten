@@ -1,7 +1,7 @@
 {
  "region": "szu",
- "erzeugt": "2027-01-02 05:52 UTC",
- "code_commit": "d24730b928ff7db4d59e88fdf4b0112011d4f5d9",
+ "erzeugt": "2027-01-02 12:49 UTC",
+ "code_commit": "41b0add55502f8b0626e7b9a064a98ddfdf3aad4",
  "bahnhoefe": {
   "uetliberg": {
    "name": "Uetliberg",
@@ -21,6 +21,12 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
+  "zurich_hauptbahnhof_szu": {
+   "name": "Zürich Hauptbahnhof SZU",
+   "ok": true,
+   "befunde": "Befunde: {}",
+   "optionen": []
+  },
   "zurich_saalsporthalle": {
    "name": "Zürich Saalsporthalle",
    "ok": true,
@@ -33,16 +39,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "zurich_friesenberg": {
-   "name": "Zürich Friesenberg",
-   "ok": true,
-   "befunde": "Befunde: {}",
-   "optionen": []
-  },
   "zurich_giesshubel": {
    "name": "Zürich Giesshübel",
    "ok": true,
    "befunde": "Befunde: {'B': 1, 'D': 2, 'F': 3}",
+   "optionen": []
+  },
+  "zurich_friesenberg": {
+   "name": "Zürich Friesenberg",
+   "ok": true,
+   "befunde": "Befunde: {}",
    "optionen": []
   },
   "zurich_schweighof": {
@@ -73,16 +79,18 @@
   "S3": 0
  },
  "lage_suche": {
-  "ausgang": 18,
-  "ergebnis": 18,
+  "ausgang": 164,
+  "ergebnis": 164,
   "drehung": {},
   "varianten": 1
  },
  "netz_lage": 0,
- "topologie_region": {},
+ "topologie_region": {
+  "T2": 1
+ },
  "topologie_register": "Topologie-Register region_szu: 34 Weichen, Orte {'plan': 31}, Stellen offen 0 (Counter())",
  "ruhe": {
-  "treppen": 4,
+  "treppen": 6,
   "ecken": 0
  },
  "regeln": {
@@ -90,10 +98,11 @@
  },
  "planrand": 0,
  "lage": {
-  "L2": 1,
-  "L3a": 1
+  "L2": 4,
+  "L3a": 2
  },
  "kennzahlen": {
+  "topo_T2": 1,
   "verk_V1": 0,
   "verk_V2": 0,
   "verk_V3": 0,
@@ -101,16 +110,17 @@
   "verk_S2": 0,
   "verk_S3": 0,
   "regel_G2": 4,
-  "ruhe_treppen": 4,
+  "ruhe_treppen": 6,
   "ruhe_ecken": 0,
   "planrand": 0,
-  "lage_L2": 1,
-  "lage_L3a": 1
+  "lage_L2": 4,
+  "lage_L3a": 2
  },
- "unruhe": 50,
+ "unruhe": 146,
  "unruhe_teile": {
+  "topo_T2": 50,
   "regel_G2": 8,
-  "ruhe_treppen": 32,
-  "lage_L2": 10
+  "ruhe_treppen": 48,
+  "lage_L2": 40
  }
 }

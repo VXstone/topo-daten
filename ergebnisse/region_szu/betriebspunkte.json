@@ -4,15 +4,12 @@
   "id": 1261444104,
   "lat": 47.3724695,
   "lon": 8.5318556,
-  "radius": 994.6711538357151,
+  "radius": 734.5588629235795,
   "spuren": [
    "1435"
   ],
-  "gleisenden": [
-   140399151,
-   1234955548
-  ],
-  "weichen": 6,
+  "gleisenden": [],
+  "weichen": 4,
   "normalspur": false,
   "dienst": false,
   "mitglieder": [
@@ -102,6 +99,23 @@
   ],
   "gleisenden": [],
   "weichen": 34,
+  "normalspur": false,
+  "dienst": false
+ },
+ "zurich_hauptbahnhof_szu": {
+  "name": "Zürich Hauptbahnhof SZU",
+  "id": 3228473453,
+  "lat": 47.3773718,
+  "lon": 8.5394445,
+  "radius": 500.0,
+  "spuren": [
+   "1435"
+  ],
+  "gleisenden": [
+   140399151,
+   1234955548
+  ],
+  "weichen": 4,
   "normalspur": false,
   "dienst": false
  },

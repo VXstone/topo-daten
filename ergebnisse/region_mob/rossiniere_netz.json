@@ -60,7 +60,7 @@
 "service": null,
 "usage": "branch",
 "ref": "120",
-"gleis": null,
+"gleis": "1",
 "spur": "1000",
 "stillgelegt": false
 },
@@ -78,7 +78,7 @@
 "service": null,
 "usage": "branch",
 "ref": "120",
-"gleis": null,
+"gleis": "1",
 "spur": "1000",
 "stillgelegt": false
 },
@@ -103,7 +103,7 @@
 "service": null,
 "usage": "branch",
 "ref": "120",
-"gleis": null,
+"gleis": "1",
 "spur": "1000",
 "stillgelegt": false
 },
@@ -185,11 +185,11 @@
 ],
 "ebene": 0,
 "y": 158.0,
-"pax": false,
+"pax": true,
 "service": "siding",
 "usage": null,
 "ref": "120",
-"gleis": null,
+"gleis": "2",
 "spur": "1000",
 "stillgelegt": false
 },
@@ -588,12 +588,23 @@
 "x1": 477.5
 }
 ],
-"nummern": [],
+"nummern": [
+{
+"text": "1",
+"x": 415.6,
+"y": 134.0
+},
+{
+"text": "2",
+"x": 415.6,
+"y": 158.0
+}
+],
 "perrons_osm": [
 {
 "way": 96700319,
 "name": "Rossinière",
-"ref": null,
+"ref": "2",
 "punkte": [
 [
 46.4647649,
@@ -608,7 +619,7 @@
 {
 "way": 96700325,
 "name": "Rossinière",
-"ref": null,
+"ref": "1",
 "punkte": [
 [
 46.464792,

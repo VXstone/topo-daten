@@ -20,6 +20,10 @@
    "name": "Zürich Saalsporthalle",
    "art": "station"
   },
+  "zurich_hauptbahnhof_szu": {
+   "name": "Zürich Hauptbahnhof SZU",
+   "art": "station"
+  },
   "zurich_binz": {
    "name": "Zürich Binz",
    "art": "station"
@@ -524,6 +528,63 @@
    "ref": "713",
    "refs": [
     "713"
+   ],
+   "spur": "1435"
+  },
+  {
+   "a": "zurich_selnau",
+   "b": "zurich_hauptbahnhof_szu",
+   "knoten": [
+    1234955552,
+    3068010453,
+    81967714,
+    3577043577,
+    2210287854,
+    10155487898,
+    81967712,
+    3577069528,
+    81967710,
+    3068019695,
+    81967708,
+    2205210662
+   ],
+   "ways": [
+    210451306,
+    302553084,
+    302553759,
+    324981474,
+    351900410,
+    351901640
+   ],
+   "laenge": 442.2,
+   "ref": "727",
+   "refs": [
+    "727"
+   ],
+   "spur": "1435"
+  },
+  {
+   "a": "zurich_selnau",
+   "b": "zurich_hauptbahnhof_szu",
+   "knoten": [
+    1234955566,
+    3068010454,
+    2210287851,
+    3577050251,
+    1234955551,
+    3068019692,
+    1234955559
+   ],
+   "ways": [
+    210451304,
+    302553082,
+    302553757,
+    351900413
+   ],
+   "laenge": 286.8,
+   "ref": "727",
+   "refs": [
+    "727"
    ],
    "spur": "1435"
   },
@@ -1430,7 +1491,7 @@
   "zurich_giesshubel|zurich_selnau": {
    "straenge": [
     1,
-    12
+    14
    ],
    "gleise": 2,
    "refs": [
@@ -1446,25 +1507,17 @@
     "713"
    ]
   },
-  "berghof|uitikon_waldegg": {
+  "zurich_hauptbahnhof_szu|zurich_selnau": {
    "straenge": [
-    3
-   ],
-   "gleise": 1,
-   "refs": [
-    "713"
-   ]
-  },
-  "ringlikon|uitikon_waldegg": {
-   "straenge": [
+    3,
     4
    ],
-   "gleise": 1,
+   "gleise": 2,
    "refs": [
-    "713"
+    "727"
    ]
   },
-  "borrweg|zurich_binz": {
+  "berghof|uitikon_waldegg": {
    "straenge": [
     5
    ],
@@ -1473,7 +1526,7 @@
     "713"
    ]
   },
-  "borrweg|zurich_friesenberg": {
+  "ringlikon|uitikon_waldegg": {
    "straenge": [
     6
    ],
@@ -1482,17 +1535,25 @@
     "713"
    ]
   },
-  "zurich_giesshubel|zurich_saalsporthalle": {
+  "borrweg|zurich_binz": {
    "straenge": [
-    7,
-    8
+    7
    ],
-   "gleise": 2,
+   "gleise": 1,
    "refs": [
-    "712"
+    "713"
    ]
   },
-  "_abgang_0|zurich_saalsporthalle": {
+  "borrweg|zurich_friesenberg": {
+   "straenge": [
+    8
+   ],
+   "gleise": 1,
+   "refs": [
+    "713"
+   ]
+  },
+  "zurich_giesshubel|zurich_saalsporthalle": {
    "straenge": [
     9,
     10
@@ -1502,16 +1563,17 @@
     "712"
    ]
   },
-  "zurich_binz|zurich_giesshubel": {
+  "_abgang_0|zurich_saalsporthalle": {
    "straenge": [
-    11
+    11,
+    12
    ],
-   "gleise": 1,
+   "gleise": 2,
    "refs": [
-    "713"
+    "712"
    ]
   },
-  "zurich_schweighof|zurich_triemli": {
+  "zurich_binz|zurich_giesshubel": {
    "straenge": [
     13
    ],
@@ -1520,9 +1582,18 @@
     "713"
    ]
   },
+  "zurich_schweighof|zurich_triemli": {
+   "straenge": [
+    15
+   ],
+   "gleise": 1,
+   "refs": [
+    "713"
+   ]
+  },
   "zurich_friesenberg|zurich_schweighof": {
    "straenge": [
-    14
+    16
    ],
    "gleise": 1,
    "refs": [
@@ -1607,6 +1678,16 @@
    "nach": "_abgang_0"
   },
   {
+   "von": "zurich_giesshubel",
+   "bp": "zurich_selnau",
+   "nach": "zurich_hauptbahnhof_szu"
+  },
+  {
+   "von": "zurich_hauptbahnhof_szu",
+   "bp": "zurich_selnau",
+   "nach": "zurich_giesshubel"
+  },
+  {
    "von": "zurich_saalsporthalle",
    "bp": "zurich_giesshubel",
    "nach": "zurich_selnau"
@@ -1644,13 +1725,22 @@
  ],
  "dreiecke": [],
  "befunde": [],
- "knotenplaene": [],
+ "knotenplaene": [
+  {
+   "haupt": "Zürich Selnau",
+   "mitglieder": [
+    "Zürich Selnau",
+    "Zürich Hauptbahnhof SZU"
+   ]
+  }
+ ],
  "anker_m": {
-  "zurich_selnau": 870.5,
+  "zurich_selnau": 204.3,
   "ringlikon": 271.6,
   "uetliberg": 157.5,
   "zurich_giesshubel": 426.3,
   "zurich_saalsporthalle": 400.7,
+  "zurich_hauptbahnhof_szu": 339.1,
   "berghof": 151.9,
   "borrweg": 250.9
  }

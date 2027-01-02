@@ -1,16 +1,16 @@
 {
  "region": "killwangen",
- "erzeugt": "2027-01-02 05:39 UTC",
- "code_commit": "d24730b928ff7db4d59e88fdf4b0112011d4f5d9",
+ "erzeugt": "2027-01-02 12:39 UTC",
+ "code_commit": "41b0add55502f8b0626e7b9a064a98ddfdf3aad4",
  "bahnhoefe": {
-  "otelfingen": {
-   "name": "Otelfingen",
+  "holderbank_ag": {
+   "name": "Holderbank AG",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "holderbank_ag": {
-   "name": "Holderbank AG",
+  "otelfingen": {
+   "name": "Otelfingen",
    "ok": true,
    "befunde": "Befunde: {}",
    "optionen": []
@@ -65,16 +65,16 @@
    "befunde": "Befunde: {}",
    "optionen": []
   },
-  "wildegg": {
-   "name": "Wildegg",
-   "ok": true,
-   "befunde": "Befunde: {'B': 2, 'F': 1}",
-   "optionen": []
-  },
   "turgi": {
    "name": "Turgi",
    "ok": true,
    "befunde": "Befunde: {}",
+   "optionen": []
+  },
+  "wildegg": {
+   "name": "Wildegg",
+   "ok": true,
+   "befunde": "Befunde: {'B': 2, 'F': 1}",
    "optionen": []
   },
   "hendschiken": {
